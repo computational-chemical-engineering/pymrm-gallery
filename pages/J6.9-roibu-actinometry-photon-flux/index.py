@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Roibu et al. (2018): photon flux by actinometry in a flow microreactor, and what a flat flux does not fix"
-# description: "The photon flux in a round microchannel from printed actinometer data: one fitted optical path and the chords of the circle fit the same table equally well and differ by 5 % in flux; a design rule for the experiment, and the channel cross-section resolved with pymrm."
+# description: "The photon flux in a round microchannel from printed actinometer data: one fitted optical path, and the chords of the circle with a fitted mean length, fit the same table equally well and differ by 5 % in flux; a design rule for the experiment, and the channel cross-section resolved with pymrm."
 # categories: [sec:J, struct:S2, struct:S6, tier:T2, data:tier2]
 # date: 2026-12-23
 # ---
@@ -753,9 +753,9 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 #   weak point.
 # - **Fit another diameter:** pass `lo` and `hi` around $\pi d/4$ to `fit`, because its default bounds are for 0.1 cm; `Fit.dof` assumes six runs.
 #   Set `d`, `length`, `eps`, `phi` and `flow_rates` of `Config` to your channel and actinometer first: with the defaults the flux comes out wrong without an error.
-# - **Another channel shape:** replace the distribution of the paths in `law`. For a rectangular channel under a normal beam all paths are equal, and one path is exact.
-# - **Another reaction or slower mixing:** `Channel.march` takes the Napierian absorbance on the radius (2.303 times the decadic one), the rate constant $K$ in 1/s and $D/R^2$ in 1/s. For a second species that absorbs, the ray integral needs both concentrations.
-# - **At absorbances of 10 and more over the diameter** the light is absorbed in a thin layer: refine the grid, or compare two diffusivities on the same grid as `design_flow` does.
+# - **Another channel shape:** replace the distribution of the paths in `law` and also `Config.volume`, which is that of a round channel: when you pass your own `times` to `fit`, the flux is proportional to it, and a wrong volume gives no error. `Channel` is for a round cross-section only. For a rectangular channel under a normal beam all paths are equal, and one path is exact.
+# - **Another actinometer or slower mixing:** `Channel.march` holds when the species that absorbs is the one that reacts, at a constant quantum yield. For a photocatalyst of constant concentration, change the rate and the Jacobian in `absorbed`; without that change the conversion is wrong without an error. `Channel.march` takes the Napierian absorbance on the radius (2.303 times the decadic one), the rate constant $K$ in 1/s and $D/R^2$ in 1/s. For a second species that absorbs, the ray integral needs both concentrations.
+# - **At high absorbance** the light is absorbed in a thin layer, and one grid gives a conversion that is too low: with 16 cells by a few per cent from an absorbance of about 7 over the diameter. Refine the grid, or extrapolate from two grids as `resolved` does. For the effect of slow mixing alone, compare two diffusivities on the same grid as `design_flow` does.
 # - **Related pages:** `J6.7` (diffusion limits in a photochemical microreactor), `J6.1` (light absorption with scattering in a slab), `A2.3` (laminar flow and diffusion in a tube).
 
 # %%

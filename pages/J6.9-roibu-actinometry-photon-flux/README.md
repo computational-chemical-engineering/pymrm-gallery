@@ -1,6 +1,6 @@
 # J6.9: Roibu et al. (2018): photon flux by actinometry in a flow microreactor, and what a flat flux does not fix
 
-Roibu et al. (2018) measure the photon flux in a round flow microreactor with a visible-light actinometer. They choose the one optical path for which the fluxes at six concentrations agree best. The page recovers their path and flux from their printed table, reads the same table with the chords of a circle, gives a design rule for the experiment, and resolves the channel cross-section with pymrm.
+Roibu et al. (2018) measure the photon flux in a round flow microreactor with a visible-light actinometer. They choose the one optical path for which the fluxes at six concentrations agree best. The page recovers the path of their analytical estimation, and the fluxes at that path, from their printed table, reads the same table with the chords of a circle, gives a design rule for the experiment, and resolves the channel cross-section with pymrm.
 
 - **Structures:** `S2` (plug-flow march), `S6` (resolved cross-section marched along the channel)
 - **Reference:** A. Roibu, S. Fransen, M. E. Leblebici, G. Meir, T. Van Gerven and S. Kuhn, Sci. Rep. 8, 5421 (2018), doi `10.1038/s41598-018-23735-2`, with its supplement. The paper describes the chords of the circle (p. 5) and then uses their average, and notes that a wrong path matters less at high concentration (p. 8). Keeping the spread of the chords in the fit, the intervals, the number for the absorbance and the resolved channel are added here.
@@ -29,6 +29,8 @@ With chords and no fitted path the flux is 9.2 <!-- claim: normal_gain_pct --> %
 
 - 2026-12-23: the page said "All absorbances are decadic." The class `Channel` needs the Napierian absorbance on the radius, 2.303 times the decadic one; with the decadic number it gives a conversion that is too low, without an error.
 - 2026-12-24: said that an error of `0.1 %` of the inlet concentration "shared by all samples" moves the flux by 5.0 %. The number is for an error in the inlet sample alone, which enters every difference from the inlet; an equal offset in all samples nearly cancels, and an equal factor goes into the flux about one to one.
+- 2026-12-28: the reuse advice left out conditions. For "Another channel shape" the volume in `Config.volume` must change as well as the paths. "Another reaction or slower mixing" holds only when the species that absorbs is the one that reacts. The warning for "absorbances of 10 and more over the diameter" came too late for a single grid of 16 cells.
+- 2026-12-28: said that the page "recovers their path and flux from their printed table". The printed table gives the path of the analytical estimation, which the paper calls an alternative; its reference path comes from a numerical integration over the spectrum.
 
 ## Files
 
