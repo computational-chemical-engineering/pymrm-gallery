@@ -5,7 +5,7 @@ Zeolite 13X is a porous solid that takes up much CO2 and little N2, and serves t
 - **Structures:** `S4`, `S5`, `S10`
 - **Reference:** N. S. Wilkins and A. Rajendran, Adsorption 25, 115-133 (2019), doi `10.1007/s10450-018-00004-2` (journal page = PDF page + 114). The electronic supplement was not at hand. Hefti et al. (2015), with which the paper compares its loadings, was not read.
 - **Data:** Tables 1 and 2 as printed; DIGITISED (tier 4) from vector figures: Fig. 4a, Fig. 5a (three times), the intervals of Fig. 6, Fig. 7; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

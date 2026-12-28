@@ -5,7 +5,7 @@ Lithium gradients stress the particles of a battery electrode, and stress wears 
 - **Structures:** `S4` (transient diffusion in one dimension), `S1` (slow loss over many cycles)
 - **Reference:** S. E. J. O'Kane et al., Phys. Chem. Chem. Phys. 24, 7909-7922 (2022), doi `10.1039/d2cp00417h`, with its supplement. The coupled equation is eq. 37 of X. Zhang, W. Shyy and A. M. Sastry, J. Electrochem. Soc. 154, A910 (2007), and eqs. 11 and 12 of W. Ai et al., J. Electrochem. Soc. 167, 013512 (2020). The open-circuit voltage and the origin of the diffusivity are from C.-H. Chen et al., J. Electrochem. Soc. 167, 080534 (2020).
 - **Data:** Figs. 5c, 5d, S2, S3 and two curves per panel of Fig. S4, DIGITISED (tier 6: results of the paper's program, not measurements); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

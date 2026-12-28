@@ -930,3 +930,19 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 903 | 2026-12-28 | `J6.11` | A cause for a factor ("more gas to cool", 23) is tested by switching the other mechanism off: 11.6 without reactions. |
 | 904 | 2026-12-28 | `J6.11` | Two versions of "GRI" gave a needed cooling constant that differs by a factor of 13: take constants from the mechanism file, not from a paper that quotes it. |
 | 905 | 2026-12-28 | `J6.11` | A claim tag behind "a factor of 2.5" pointed at the value 0.45: print the computed number itself, not its rounded reciprocal, or CI fails after 18 min. |
+| 906 | 2026-12-28 | `J1.20` | An inert tracer is also stored in the pores: a balance that uses helium as flow standard counts the gas in the pores, and a test on simulated lines without that effect cannot see that it is missing. |
+| 907 | 2026-12-28 | `J1.20` | A bias found in one test and carried to another needs its cause: the same excess gives -16 % as a delay in seconds, nothing left as a delay in volume and +10 % as a composition error. |
+| 908 | 2026-12-28 | `J1.20` | Size a scan of an error by what it must explain, not by a round 5 %: the composition error that removes the excess is 24 to 34 % of the feed, and at that size the verdict falls. |
+| 909 | 2026-12-28 | `J1.20` | "All inside the intervals" is checked for every constant that the source prints twice (two pore volumes, two bases of the flow), not only for the one the page uses. |
+| 910 | 2026-12-28 | `J1.20` | A figure title states what was read ("helium balance: above the table"), not a fact about the material ("more N2 than printed"). |
+| 911 | 2026-12-28 | `J3.50` | A refit changes which input counts: with D fitted to the same data the modulus counts in full, whatever the ratio of stress-driven to ordinary diffusion. Try an advice with the OTHER constants refitted. |
+| 912 | 2026-12-28 | `J3.50` | Conditions varied one at a time hid the case that reverses the headline (volume change and thermodynamic factor together: a tenfold modulus gives 14 to 37 times the loss): vary them together too. |
+| 913 | 2026-12-28 | `J3.50` | "Agrees with nothing fitted" is rerun at the source's own definition of each unprinted constant (0.17 to 0.38 instead of 0.94 to 1.01), and ALL unprinted constants are named wherever the agreement is stated. |
+| 914 | 2026-12-28 | `J3.50` | Free the exponent as well as the prefactor before saying that a pattern of data decides between two models. |
+| 915 | 2026-12-28 | `J3.50` | "The paper they take X from" is checked at the sentence that introduces X, not at the citation of a later user of X. |
+| 916 | 2026-12-28 | `J3.50` | Practical: check values printed with fewer digits than their rtol fail on rounding; a README claim tag reads "x %" as a fraction; a coordinator's wording in a fix brief needs the same check as the page. |
+| 917 | 2026-12-28 | `A4.2` | A scale that the page chose (an end time over 400 steps) is silent advice: name it where the geometry changes. |
+| 918 | 2026-12-28 | `A4.2` | "For a binary everyone agrees" stood beside an example that is not ideal: check a general sentence against the page's own cases. |
+| 919 | 2026-12-28 | `J6.11` | "Compared with the set of X" when one pair of it was compared: a reader takes the whole set for tested. Name the part. |
+| 920 | 2026-12-28 | `J6.11` | Two constants compared at one temperature hide that the difference moves from one to the other: give both ends of the range. |
+| 921 | 2026-12-28 | `J6.11` | Constants that fit each other may come from one source: say so before using the fit as a second witness. |
