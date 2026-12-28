@@ -29,7 +29,7 @@ With chords and no fitted path the flux is 9.2 <!-- claim: normal_gain_pct --> %
 
 - 2026-12-23: the page said "All absorbances are decadic." The class `Channel` needs the Napierian absorbance on the radius, 2.303 times the decadic one; with the decadic number it gives a conversion that is too low, without an error.
 - 2026-12-24: said that an error of `0.1 %` of the inlet concentration "shared by all samples" moves the flux by 5.0 %. The number is for an error in the inlet sample alone, which enters every difference from the inlet; an equal offset in all samples nearly cancels, and an equal factor goes into the flux about one to one.
-- 2026-12-28: the reuse advice left out conditions. For "Another channel shape" the volume in `Config.volume` must change as well as the paths. "Another reaction or slower mixing" holds only when the species that absorbs is the one that reacts. The warning for "absorbances of 10 and more over the diameter" came too late for a single grid of 16 cells.
+- 2026-12-28: the reuse advice left out conditions. For "Another channel shape" the volume in `Config.volume` must change as well as the paths when residence times are passed to `fit`. "Another reaction or slower mixing" holds only when the species that absorbs is the one that reacts. The warning for "absorbances of 10 and more over the diameter" came too late for a single grid of 16 cells.
 - 2026-12-28: said that the page "recovers their path and flux from their printed table". The printed table gives the path of the analytical estimation, which the paper calls an alternative; its reference path comes from a numerical integration over the spectrum.
 
 ## Files
