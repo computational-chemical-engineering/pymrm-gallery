@@ -443,7 +443,7 @@ say("**A kinetic model of heated gas that ends above the ceiling.** Vermeiren an
     "for gas that is only heated, with <<eV:.0f>> eV per molecule, quenched at <<mb:.0f>> mbar. That is the result of a kinetic model. The page's equilibrium at that "
     "pressure and energy gives <<x:.0f>> % and <<e:.0f>> % (<<T:.0f>> K); it gives <<xb:.0f>> % and <<eb:.0f>> % if O2 is not allowed to split into atoms (at fixed energy the "
     "two numbers are one agreement, not two). That is an agreement of numbers only: O atoms are among their species (Table 1, manuscript p. 8), and the page's gas without O atoms is at <<Tb:.0f>> K, while theirs reaches 4150 to 4200 K at most. "
-    "Why their model ends there is not established; their reaction list was not read. "
+    "Page `J6.11` repeats their calculation with their printed rate constants: most of the difference comes from one pair, CO2 + O = CO + O2, whose two constants do not fit the equilibrium constant. "
     "The authors ask for caution with their exact values (p. 33). In that model heated gas ends above the ceiling; whether real gas does so is not shown here. "
     "Van den Bekerom et al. calculate at a constant pressure of 100 mbar (p. 10). There the page's best efficiency is <<b:.1f>> % at <<be:.1f>> eV per molecule. "
     "Their Fig. 15 has 50 % at 4 eV, but their Fig. 14b and text (p. 11) put the maximum at 4.89 eV, drawn at about 52 %. The cause is not established.",
