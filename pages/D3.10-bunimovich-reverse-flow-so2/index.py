@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Reverse-flow SO2 oxidation (Bunimovich et al. 1995): the printed rate constants and the catalyst that remembers"
-# description: "A bed with periodic flow reversal and a vanadium catalyst with its own dynamics: the printed rate constants imply an equilibrium constant about five times too high; a repair read from the paper's own profiles comes close to its table of model variants, and gives the paper's sign of the catalyst memory at 3 and 9 % SO2, not its change with cycle period at 6 %."
+# description: "A bed with periodic flow reversal and a vanadium catalyst with its own dynamics: the printed rate constants imply an equilibrium constant about five times too high; a repair read from the paper's own profiles comes close to its table of model variants, and gives the paper's sign of the catalyst memory at 3 and 9 % SO2 for cycles of 20 to 80 min, not its change with cycle period at 6 %."
 # categories: [sec:D, struct:S4, struct:S10, struct:S5, tier:T1, data:tier6]
 # date: 2026-12-22
 # ---
@@ -349,15 +349,15 @@ SCALE_T = max(abs(PT[0] - fig11(0.06, "dynamic", 40)[1]), abs(PT[1] - fig11(0.06
 _gap = lambda col, i: PX[i] - fig11(0.06, ("dynamic", "quasi-steady")[i], 40)[0] if col == 0 else PT[i] - fig11(0.06, ("dynamic", "quasi-steady")[i], 40)[1]     # noqa: E731
 SCALE_X_RMS, SCALE_T_RMS = (float(np.sqrt(np.mean([_gap(c, i) ** 2 for i in (0, 1)]))) for c in (0, 1))
 say("**The rate constants printed by Bunimovich et al. (1995) for SO2 oxidation with flow reversal imply an equilibrium constant about <<r:.0f>> times the textbook one (497 °C).** "
-    "With them the model misses the paper's Table 2 (6 % SO2, 40 min cycle) by <<px:.1f>> conversion points and <<pt:.0f>> K (rms). "
+    "With them the model misses the paper's Table 2 (6 % SO2, 40 min cycle) by <<px:.1f>> conversion points and more than 50 K (rms). "
     "This page's repair (not unique), reverse constants <<lo:.1f>> to <<hi:.1f>> times larger, read from one steady state in its figures, misses by <<rx:.1f>> points and less than <<stl:.0f>> K. "
-    "With it, a slow instead of quasi-steady catalyst costs <<d3:.0f>> points at 3 % SO2 and gains about <<d9:.0f>> at 9 %, the paper's signs. "
+    "With it, a slow instead of quasi-steady catalyst costs <<d3:.0f>> points at 3 % SO2 and gains about <<d9:.0f>> at 9 % (40 min cycle), the paper's signs. "
     "Check this before using printed constants.\n\n"
     "- On average over all feeds and periods the repaired set's conversion stays <<m:.1f>> points above the paper's Fig. 11.\n"
     "- The paper's gain of the dynamic catalyst at 6 % SO2 for cycles longer than about 40 min is not reproduced.\n\n"
     "These conversions and temperatures come from states on 200 cells that are stored with the page (`variant_sets.py`). One of them is solved again here and compared (Validation). "
     "The independent program of the Validation section gives <<xc:.1f>> points and <<tc:.1f>> K for the same repaired set on 201 nodes, against <<rx:.1f>> points and <<rt:.1f>> K here.",
-    r=KP_RATIO[770.0], px=SCORE["printed"][0], pt=SCORE["printed"][1], lo=RATIO.min(), hi=RATIO.max(),
+    r=KP_RATIO[770.0], px=SCORE["printed"][0], lo=RATIO.min(), hi=RATIO.max(),
     rx=SCORE["repaired"][0], rt=SCORE["repaired"][1], m=F11_ALL["mean"], d3=-DX3, d9=DX9, stl=SCALE_T,
     xc=CHECK.loc["cyc_plateau_rms_X_points", "value"], tc=CHECK.loc["cyc_plateau_rms_T_K", "value"])
 
@@ -852,7 +852,7 @@ claims.value("fig11_all_rms_X", F11_ALL["X"], rtol=0.02, unit="points", note="al
 claims.value("fig11_all_rms_T", F11_ALL["T"], rtol=0.02, unit="K", note="the 21 temperatures of Fig. 11, 200 cells")
 claims.value("fig11_all_mean_X", F11_ALL["mean"], rtol=0.02, unit="points", note="page minus Fig. 11, mean")
 claims.bound("c3_rms_X", SCORE["printed"][0], min=1.9, basis=CH, note="C3: printed set, 200 cells")
-claims.bound("c3_rms_T", SCORE["printed"][1], min=11.0, basis=CH, note="C3: printed set, 200 cells")
+claims.bound("c3_rms_T", SCORE["printed"][1], min=50.0, basis=CH, note="C3: printed set, 200 cells; the value falls by a few K on finer grids")
 claims.value("c3_rms_X_value", SCORE["printed"][0], rtol=0.02, unit="points")
 claims.value("c3_rms_T_value", SCORE["printed"][1], rtol=0.02, unit="K")
 claims.bound("c4_rms_X", SCORE120["balanced"][0], max=1.9, basis=CH, note="C4: k-1..k-3 times the thermodynamic factor")
@@ -1009,9 +1009,11 @@ print("claims that a row was aimed at and did not move:", _missed or "none")
 # - **Another reversible reaction:** change `K_PRINTED`, `E_ACT`, `Bed.rates`, `Bed.local` (stoichiometry and closed form of the pellet gas), `kp_rates` and `Q_TOTAL`; for another
 #   stoichiometry also `equilibrium_conversion`, `adiabatic_exit`, `step_equilibria` and the reference `kp_froment`. Compute the equilibrium constant that the rate constants
 #   imply first (`kp_rates`).
-# - **Another variant:** `Case.f_theta` and `Case.f_so3` set the inertia of the catalyst and of dissolved SO3, `Case.step_iv` and `Case.heat_D` switch terms.
+# - **Another variant:** `Case()` has the constants of Table 1 as printed; for the repaired set pass `k=variant_sets.rate_sets()["repaired"]`. `Case.f_theta` and `Case.f_so3` set the inertia of the catalyst and of dissolved SO3, `Case.step_iv` and `Case.heat_D` switch terms.
 #   Tried on the repaired base case with 60 cells: `f_so3=0` and `heat_D=0` each reach a cyclic state. `f_theta=0` runs but does not settle to a repeating cycle, and
-#   the time step fails with both inertias 0 and with `step_iv=0` and `f_theta=0` together. So keep `f_theta` above 0, as the variants of this page do.
+#   the time step fails with both inertias 0 and with `step_iv=0` and `f_theta=0` together. So keep some inertia, as the variants of this page do: 5 %, or 1 % with
+#   `x3_linear=True` on 120 cells or more. If the time step still fails, start from the cyclic state of variant 1 and double `nt`: at a 60 min cycle on 120 cells this was needed
+#   (8 % SO2) and was enough.
 # - **Related pages:** `I1.7` (reverse flow with an irreversible, quasi-steady rate and the limit of fast reversal), `C1.3` (a redox rate law and a two-stage SO2 converter in steady plug flow),
 #   `D2.6` (what a moving front does after one change of the feed).
 
