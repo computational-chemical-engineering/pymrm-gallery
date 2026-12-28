@@ -39,12 +39,10 @@ also_read:
     year: 2021
     container: "Journal of Open Research Software 9, 14"
     note: "PyBaMM, files base_fickian.py and lithium_ion_parameters.py of release 22.1 and OKane2022.py of release 22.12, read and not run."
-
-origin_not_consulted:
   - authors: ["Zhang, X.", "Shyy, W.", "Sastry, A. M."]
     year: 2007
     container: "Journal of The Electrochemical Society 154(10), A910"
-    note: "Not read; cited by Ai et al. for the coupled equation."
+    note: "Eqs. 10 to 13 and 37: the coupled flux with the full concentration; p. A913. The erratum (154, S21) was not read."
 
 pymrm_min_version: "3.4.1"
 runtime_seconds: 100
@@ -67,7 +65,7 @@ adds: >
   tail of the charge and the runs with a thermodynamic factor.
 
 agreement: >
-  With the coupling, the printed constants and a time constant of one hour, which the paper does not print, the twelve loss constants read from Figs. 5c and 5d come out within 7 %, most of them a few per cent
+  With the coupling, the printed constants, a time constant of one hour and a reference concentration of zero (the paper prints neither value), the twelve loss constants read from Figs. 5c and 5d come out within 7 %, most of them a few per cent
   low; the cause was not established. Without the coupling the positive electrode is off by more than four orders of magnitude. The pattern over the six
   protocols alone does not decide, because two refitted constants can follow it without the coupling. The values are printed on the page and checked by CI.
 
