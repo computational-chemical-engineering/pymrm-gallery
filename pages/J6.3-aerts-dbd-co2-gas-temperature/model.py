@@ -23,11 +23,37 @@ T_PULSE = 0.029            # s between two pulses (Aerts et al. 2015, PDF p. 16)
 E_PULSE = 129.0 / 172.0    # J/cm3 per pulse in the model: 129 J/cm3 (Figs. 11, 12) in 5 s = 172 pulses
 N_FIG = 172                # pulses covered by Fig. 11
 SPECIES = ("CO2", "CO", "O", "O2", "O3")
+N_A = 6.02214076e23        # 1/mol
+R_CAL = 1.987204           # cal/(mol K)
+NU_RATIO = np.pi**2 / 7.541   # Nusselt number of plug flow over that of laminar flow between two plates at constant temperature
 
 
 def density(T, p_atm=1.0):
     """Molecules per cm3 of an ideal gas."""
     return p_atm * P_ATM / (KB * T) * 1e-6
+
+
+def falloff_three_body(T, low, high=None, factor=1.0, p_atm=1.0):
+    """Three-body constant (cm6/s) of a Lindemann fall-off reaction, for a gas that consists of the one collider.
+
+    Parameters
+    ----------
+    T : float
+        Temperature, K.
+    low : tuple
+        Low-pressure limit ``(A, E)``: A in cm6/mol2/s, E in cal/mol (GRI-Mech 3.0 units).
+    high : tuple or None
+        High-pressure limit ``(A, E)``: A in cm3/mol/s, E in cal/mol. None leaves the limit out.
+    factor : float
+        Collision efficiency of the gas as the third body, multiplying the low-pressure limit.
+    p_atm : float
+        Pressure in atm.
+    """
+    k0 = factor * low[0] / N_A**2 * np.exp(-low[1] / (R_CAL * T))
+    if high is None:
+        return float(k0)
+    kinf = high[0] / N_A * np.exp(-high[1] / (R_CAL * T))
+    return float(k0 / (1.0 + k0 * density(T, p_atm) / kinf))
 
 
 def temperature_of(n_cm3, p_atm=1.0):
@@ -278,7 +304,8 @@ def stop_conversion(T, k14, k15, k16, *, p_atm=1.0, k_split=1.12e-10, k_o3=2.0e-
     Raises
     ------
     ValueError
-        Outside these ranges, for a constant that is not positive and finite, or for a three-body constant that is not in cm6/s.
+        Outside these ranges, for a constant that is not positive and finite, for a three-body constant that is not in cm6/s
+        or for k15 outside 1e-18 to 1e-9 cm3/s.
 
     Warns
     -----
@@ -296,6 +323,8 @@ def stop_conversion(T, k14, k15, k16, *, p_atm=1.0, k_split=1.12e-10, k_o3=2.0e-
     for name in ("k14", "k16"):
         if not 1e-38 < given[name] < 1e-30:
             raise ValueError(f"{name} = {given[name]}: expected a three-body constant in cm6/s (1 m6/s = 1e12 cm6/s)")
+    if not 1e-18 < k15 < 1e-9:
+        raise ValueError(f"k15 = {k15}: expected a two-body constant in cm3/s (1 m3/s = 1e6 cm3/s)")
     table = Chemistry()
     default = dict(k14=table.k("k14", T), k15=table.k("k15", T), k16=table.k("k16", T), k_split=table.k1 + table.k2,
                    k_o3=table.k4, k_o2=table.k5, k_o2_ion=table.k6)
@@ -443,6 +472,29 @@ class Gap:
             means.append(self.mean(u))
         stored = float((H(u[:, 0] * self.case.T_wall) * V).sum()) - stored0
         return np.array(t), np.array(means), u, abs(put_in - lost - stored) / max(put_in, abs(stored))
+
+
+def peclet(case, ml_min):
+    """Peclet number of the flow in the gap: mean velocity times gap width over the thermal diffusivity of CO2 at the wall temperature."""
+    alpha = case.lam300 / (P_ATM / (R_GAS * case.T_wall) * case.cp300)
+    return case.velocity(ml_min) * (case.r_out - case.r_in) / alpha
+
+
+def length_behind(case, march, ml_min, *, expansion=True, laminar=True):
+    """Distance (cm) behind the electrode at which the mean gas temperature is within 1 K of the wall, for a flow in normal ml/min.
+
+    Parameters
+    ----------
+    march : dict
+        Result of `thermal_times`: the mean temperature behind the electrode against time (``t_cool``, ``T_cool``) and the time ``tcool``.
+    expansion : bool
+        Let the velocity follow the mean temperature (constant pressure); otherwise it stays at its value at the wall temperature.
+    laminar : bool
+        Multiply by `NU_RATIO`, the slower loss of heat of a laminar profile against plug flow (heat conduction only, no conduction along the flow).
+    """
+    t, T, tc = march["t_cool"], march["T_cool"], march["tcool"]
+    path = CubicSpline(t, T / case.T_wall).integrate(0.0, tc) if expansion else tc
+    return 100.0 * case.velocity(ml_min) * path * (NU_RATIO if laminar else 1.0)
 
 
 def crossing(t, y, level):

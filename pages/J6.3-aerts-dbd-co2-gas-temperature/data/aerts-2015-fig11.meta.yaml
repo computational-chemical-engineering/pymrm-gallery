@@ -21,11 +21,11 @@ acquisition:
   method: digitised
   resolution: 180 ppi raster, linear axes; 1 px is about 0.12e16 cm-3 s-1
   figure: Fig. 11, PDF page 9
-  tool: poppler pdfimages + numpy; the planner's digitise script dig12.py is kept in the build notes (gallery-p-notes/j63_scripts/),
+  tool: poppler pdfimages + numpy; the digitising script (dig12.py) is kept in the maintainer's build notes,
     not in the repository
   procedure: Colour threshold on the embedded raster image (180 ppi, 587 px wide); axes calibrated on the frame and tick
     marks to 0.3 px; curves read by column centroid.
-  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  operator: Claude Opus 5.6 (assisted)
   date: '2026-12-28'
   estimated_error: about 0.3e16 cm-3 s-1; the first points lie on steep curves
   completeness: 0.03 to 5 s; R8 not read at 0.2 s

@@ -35,7 +35,10 @@ acquisition:
   estimated_error: none in the copy; the constants of 2012 and the GRI prefactor also stand in the check values, a second
     transcription
 conditions: The caption of the table of Koelman et al. prints the units as m3s and m6s, taken as m3/s and m6/s. Aerts
-  et al. print no unit for reactions 66 and 76; cm6/s is taken, as for reaction 77.
+  et al. print no unit for reactions 66 and 76; cm6/s is taken, as for reaction 77. The gri30 row is the low-pressure limit of
+  O + CO (+M) in GRI-Mech 3.0, which is a fall-off reaction with collision efficiency 3.5 for CO2; its high-pressure limit
+  (1.8e10 cm3/mol/s with 2385 cal/mol, grimech30.dat lines 35 to 37) is not in this table, and the page takes it from the
+  file. The row of Kotov et al. (2023) takes its number from GRI-Mech (their reference 29), so it is not a second source.
 columns:
 - name: set
   unit: '-'

@@ -47,13 +47,21 @@ def test_stop_conversion_and_its_limits():
     k = dict(k14=c.k("k14", 400.0), k15=c.k("k15", 400.0), k16=c.k("k16", 400.0))
     ref, rtol = _check("rule_400")
     assert abs(M.stop_conversion(400.0, **k) / ref - 1) <= rtol
-    for bad in (dict(k16=-1.0), dict(k16=float("nan")), dict(k14=2e-46), dict(p_atm=1.5)):
+    for bad in (dict(k16=-1.0), dict(k16=float("nan")), dict(k14=2e-46), dict(p_atm=1.5), dict(k15=4.6e-20)):
         with pytest.raises(ValueError):
             M.stop_conversion(400.0, **{**k, **bad})
     with pytest.raises(ValueError):
         M.stop_conversion(299.0, **k)
     with pytest.warns(UserWarning):
         M.stop_conversion(400.0, **{**k, "k16": 20 * k["k16"]})
+
+
+def test_gri_fall_off_with_both_limits():
+    """O + CO (+M) of GRI-Mech 3.0 for CO2 at 1 atm and 400 K: the high-pressure limit lowers the constant to 1.29 times Table 1."""
+    low, high = (6.02e14, 3000.0), (1.8e10, 2385.0)
+    both = M.falloff_three_body(400.0, low, high, 3.5)
+    assert both < M.falloff_three_body(400.0, low, None, 3.5)
+    assert abs(both / M.Chemistry().k("k16", 400.0) / 1.293 - 1) < 2e-3
 
 
 def test_gap_refuses_wrong_input():

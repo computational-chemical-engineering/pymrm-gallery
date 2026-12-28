@@ -30,10 +30,10 @@ also_read:
   - "Vermeiren and Bogaerts (2020), J. Phys. Chem. C 124, 18401-18415, doi 10.1021/acs.jpcc.0c04257: supporting information, Table S4"
   - "Kotov, Kiefer and Hecimovic (2023), arXiv 2312.08808v1: Table 2"
   - "GRI-Mech 3.0, file grimech30.dat: O + CO (+M)"
-  - "Bird, Stewart and Lightfoot (2002), Transport Phenomena, 2nd ed., Table 9.1-2: conductivity and heat capacity of CO2"
+  - "Bird, Stewart and Lightfoot (2002), Transport Phenomena, 2nd ed., Table 9.1-2: conductivity of CO2 (the heat capacity is CHOSEN)"
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 95
+runtime_seconds: 110
 datasets:
   - aerts-2015-fig9.csv
   - aerts-2015-fig11.csv
@@ -46,7 +46,7 @@ validation:
   - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first claim; the rows of the pulsed runs share the page's pulse scheme, the others come from other routes"
   - "a hand rule for the level at which the conversion stops against the full set"
   - "LSODA against Radau for the pulses"
-  - "the steady gap temperature against a closed form; the planned window for the order of convergence is missed (the orders are higher) and the page says so"
+  - "the steady gap temperature against a closed form; the window set beforehand for the order of convergence is missed (the orders are higher) and the page says so"
   - "each claim has a break row that moves it"
 
 adds: >
@@ -59,6 +59,6 @@ agreement: >
 
 caveats: >
   The paper prints no gas temperature, pressure or dose per pulse for its model: each is CHOSEN or read from the figures.
-  Another pair of constants fits the figures at 300 K. The finding holds for the constants printed in 2015; with those
+  The figures alone do not exclude 300 K, if the pressure was 0.75 atm and two constants (k14 and k16) were others than printed. The finding holds for the constants printed in 2015; with those
   of the 2012 paper the temperature matters much less. The electron constants are held fixed. The gap model has conduction
   only, uniform heat and walls at 300 K.

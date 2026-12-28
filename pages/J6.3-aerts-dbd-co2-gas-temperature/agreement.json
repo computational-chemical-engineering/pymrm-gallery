@@ -63,6 +63,58 @@
       "value": 289.7563768882369,
       "rtol": 0.002
     },
+    "c4_diff_129": {
+      "kind": "value",
+      "value": 2.775918798120946,
+      "rtol": 0.002
+    },
+    "c4_e_over_stop": {
+      "kind": "value",
+      "value": 256.50605311574304,
+      "rtol": 0.002
+    },
+    "c4_ratio_129_dose15": {
+      "kind": "value",
+      "value": 1.2223527507542375,
+      "rtol": 0.002
+    },
+    "c4_ratio_990_dose15": {
+      "kind": "value",
+      "value": 1.7959035837207378,
+      "rtol": 0.002
+    },
+    "c4_ratio_129_const": {
+      "kind": "value",
+      "value": 1.3140000495231825,
+      "rtol": 0.002
+    },
+    "c4_ratio_990_const": {
+      "kind": "value",
+      "value": 2.2092266701387673,
+      "rtol": 0.002
+    },
+    "c4_near300_n": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.35861279171153093,
+      "min_margin": 0.05,
+      "note": "points of Fig. 9 up to 15 % that lie nearer to the 300 K run; margin: smallest distance difference in points"
+    },
+    "c6_k1416_x300_129": {
+      "kind": "value",
+      "value": 12.533899860366265,
+      "rtol": 0.002
+    },
+    "c6_k1416_x400_129": {
+      "kind": "value",
+      "value": 12.16265826173661,
+      "rtol": 0.002
+    },
+    "c6_k1416_ratio_129": {
+      "kind": "value",
+      "value": 1.0305230641723753,
+      "rtol": 0.002
+    },
     "c3_gap_fig9": {
       "kind": "bound",
       "value": -1.179340252056683,
@@ -136,12 +188,34 @@
       "value": 53.14217356173281,
       "rtol": 0.002
     },
+    "c6_stop_400_k16_koelman": {
+      "kind": "value",
+      "value": 21.55615960314877,
+      "rtol": 0.002
+    },
+    "c6_stop_400_gri_both": {
+      "kind": "value",
+      "value": 17.212431622387168,
+      "rtol": 0.002
+    },
     "c6_ratio": {
       "kind": "bound",
       "value": 4.709222553371407,
       "min": 3.0,
       "basis": "chosen",
       "note": "stop at 400 K, k16 of 2012 over k16 for CO2, steady electrons"
+    },
+    "c2_r16_above": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 0.18734778949906827,
+      "min_margin": 0.05,
+      "note": "points of Fig. 11 below the rate of the 400 K run; margin: smallest distance of the ratio from 1"
+    },
+    "c3_fig9_minus_fig12": {
+      "kind": "value",
+      "value": 2.3003743315508025,
+      "rtol": 0.002
     },
     "c1_T_12A": {
       "kind": "bound",
@@ -173,7 +247,7 @@
     },
     "c2_rms_rival": {
       "kind": "value",
-      "value": 1.1922969231829468,
+      "value": 1.1956383939235924,
       "rtol": 0.002
     },
     "c2_rms_r15": {
@@ -191,7 +265,12 @@
       "value": 1.2472556784270534,
       "max": 5.0,
       "basis": "chosen",
-      "note": "cm behind the electrode to within 1 K, 40 W, 500 ml/min"
+      "note": "cm behind the electrode to within 1 K, 40 W, 500 ml/min, plug flow at the wall velocity"
+    },
+    "c8_length_laminar_40": {
+      "kind": "value",
+      "value": 1.7126641803990552,
+      "rtol": 0.002
     },
     "c8_t90": {
       "kind": "value",
@@ -270,7 +349,24 @@
       "value": 1,
       "margin": 0.017322280398349488,
       "min_margin": 0.005,
-      "note": "of 8 orders in the planned window 1.8 to 2.2: a miss"
+      "note": "of 8 orders in the window 1.8 to 2.2 set beforehand: a miss"
+    },
+    "c7_order_mean_fine_40": {
+      "kind": "value",
+      "value": 2.025654319082558,
+      "rtol": 0.002
+    },
+    "c7_order_mean_fine_133": {
+      "kind": "value",
+      "value": 2.102089428028898,
+      "rtol": 0.002
+    },
+    "c7_constlam_order_dev": {
+      "kind": "bound",
+      "value": 0.0034707704969165754,
+      "max": 0.02,
+      "basis": "theory",
+      "note": "largest distance of an order of the mean from 2 with a constant conductivity, 20 to 640 cells"
     },
     "c5_rule_gap": {
       "kind": "bound",
@@ -314,6 +410,20 @@
       "kind": "value",
       "value": 1.4231264714472074,
       "rtol": 0.002
+    },
+    "c8_length_laminar_133": {
+      "kind": "bound",
+      "value": 2.0311465443907877,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "cm behind the electrode to within 1 K, 133 W, 500 ml/min, gas expansion and a laminar profile"
+    },
+    "c5_rule_gap_pulses": {
+      "kind": "bound",
+      "value": 0.6884928205741048,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points, hand rule minus the stop of the train of pulses, 300, 350, 400, 450 K"
     }
   },
   "quoted": {
@@ -323,32 +433,17 @@
     "c4_x400_129": [
       "8.8"
     ],
-    "c4_x300_990": [
-      "46"
+    "c6_k1416_x300_129": [
+      "12.5"
     ],
-    "c4_x400_990": [
-      "21"
-    ],
-    "c5_stop_300": [
-      "54"
-    ],
-    "c5_stop_400": [
-      "21"
-    ],
-    "c6_stop_400_k16_2012": [
-      "34"
-    ],
-    "c6_stop_400_k16_co2": [
-      "8"
-    ],
-    "c4_ratio_15": [
-      "1.5"
+    "c6_k1416_x400_129": [
+      "12.2"
     ]
   },
   "breaks": {
     "c4_x300_129": [
       "all runs made at 400 K",
-      "same energy per volume instead of per molecule",
+      "sensitivity: same energy per volume instead of per molecule",
       "300 K with k16 kept at its 400 K value"
     ],
     "c4_x400_129": [
@@ -357,7 +452,7 @@
     ],
     "c4_x300_990": [
       "all runs made at 400 K",
-      "same energy per volume instead of per molecule",
+      "sensitivity: same energy per volume instead of per molecule",
       "300 K with k16 kept at its 400 K value"
     ],
     "c4_x400_990": [
@@ -366,7 +461,7 @@
     ],
     "c4_ratio_129": [
       "all runs made at 400 K",
-      "same energy per volume instead of per molecule",
+      "sensitivity: same energy per volume instead of per molecule",
       "300 K with k16 kept at its 400 K value",
       "400 K with k16 kept at its 300 K value",
       "k16 of 2012 in place of Table 1"
@@ -379,21 +474,21 @@
     ],
     "c4_ratio_15": [
       "all runs made at 400 K",
-      "same energy per volume instead of per molecule",
+      "sensitivity: same energy per volume instead of per molecule",
       "300 K with k16 kept at its 400 K value",
       "400 K with k16 kept at its 300 K value",
       "k16 of 2012 in place of Table 1"
     ],
     "c4_ratio_10": [
       "all runs made at 400 K",
-      "same energy per volume instead of per molecule",
+      "sensitivity: same energy per volume instead of per molecule",
       "300 K with k16 kept at its 400 K value",
       "400 K with k16 kept at its 300 K value",
       "k16 of 2012 in place of Table 1"
     ],
     "c4_energy_factor": [
       "all runs made at 400 K",
-      "same energy per volume instead of per molecule",
+      "sensitivity: same energy per volume instead of per molecule",
       "300 K with k16 kept at its 400 K value",
       "400 K with k16 kept at its 300 K value",
       "k16 of 2012 in place of Table 1"
@@ -401,6 +496,55 @@
     "c4_e15": [
       "400 K with k16 kept at its 300 K value",
       "k16 of 2012 in place of Table 1"
+    ],
+    "c4_diff_129": [
+      "all runs made at 400 K",
+      "sensitivity: same energy per volume instead of per molecule",
+      "300 K with k16 kept at its 400 K value",
+      "400 K with k16 kept at its 300 K value",
+      "k16 of 2012 in place of Table 1"
+    ],
+    "c4_e_over_stop": [
+      "sensitivity: same energy per volume instead of per molecule",
+      "300 K with k16 kept at its 400 K value"
+    ],
+    "c4_ratio_129_dose15": [
+      "all runs made at 400 K",
+      "sensitivity: same energy per volume instead of per molecule",
+      "300 K with k16 kept at its 400 K value",
+      "400 K with k16 kept at its 300 K value",
+      "k16 of 2012 in place of Table 1"
+    ],
+    "c4_ratio_990_dose15": [
+      "all runs made at 400 K",
+      "sensitivity: same energy per volume instead of per molecule",
+      "300 K with k16 kept at its 400 K value",
+      "400 K with k16 kept at its 300 K value",
+      "k16 of 2012 in place of Table 1"
+    ],
+    "c4_ratio_129_const": [
+      "all runs made at 400 K"
+    ],
+    "c4_ratio_990_const": [
+      "all runs made at 400 K"
+    ],
+    "c4_near300_n": [
+      "all runs made at 400 K",
+      "sensitivity: same energy per volume instead of per molecule",
+      "300 K with k16 kept at its 400 K value",
+      "400 K with k16 kept at its 300 K value",
+      "k16 of 2012 in place of Table 1"
+    ],
+    "c6_k1416_x300_129": [
+      "all runs made at 400 K",
+      "constants of Table 1 in every set"
+    ],
+    "c6_k1416_x400_129": [
+      "constants of Table 1 in every set"
+    ],
+    "c6_k1416_ratio_129": [
+      "all runs made at 400 K",
+      "constants of Table 1 in every set"
     ],
     "c3_gap_fig9": [
       "400 K with k16 kept at its 300 K value",
@@ -449,8 +593,21 @@
     "c6_stop_400_k14_2012": [
       "constants of Table 1 in every set"
     ],
+    "c6_stop_400_k16_koelman": [
+      "constants of Table 1 in every set"
+    ],
+    "c6_stop_400_gri_both": [
+      "constants of Table 1 in every set",
+      "GRI-Mech 3.0 with its high-pressure limit left out"
+    ],
     "c6_ratio": [
       "constants of Table 1 in every set"
+    ],
+    "c2_r16_above": [
+      "figures scored at 300 K"
+    ],
+    "c3_fig9_minus_fig12": [
+      "drawn density of a gas at 300 K"
     ],
     "c1_T_12A": [
       "drawn density of a gas at 300 K"
@@ -482,6 +639,10 @@
     "c5_rule_gap_printed": [
       "hand rule without R6"
     ],
+    "c5_rule_gap_pulses": [
+      "hand rule without R6",
+      "hand rule without R6 and e + O3"
+    ],
     "c5_rule_gap_wide": [
       "hand rule without R6 and e + O3"
     ],
@@ -501,6 +662,18 @@
       "gap: 10 % less heat in the pymrm model only"
     ],
     "c7_orders_in_window": [
+      "gap: flat geometry in the divergence",
+      "gap: 10 % less heat in the pymrm model only"
+    ],
+    "c7_order_mean_fine_40": [
+      "gap: flat geometry in the divergence",
+      "gap: 10 % less heat in the pymrm model only"
+    ],
+    "c7_order_mean_fine_133": [
+      "gap: flat geometry in the divergence",
+      "gap: 10 % less heat in the pymrm model only"
+    ],
+    "c7_constlam_order_dev": [
       "gap: flat geometry in the divergence",
       "gap: 10 % less heat in the pymrm model only"
     ],
@@ -525,6 +698,10 @@
     "c8_length_500": [
       "gap: conductivity divided by 10"
     ],
+    "c8_length_laminar_40": [
+      "gap: conductivity divided by 10",
+      "gap: last time step 0.4 instead of 0.25 ms"
+    ],
     "c8_t90": [
       "gap: conductivity divided by 10",
       "gap: last time step 0.4 instead of 0.25 ms"
@@ -542,6 +719,9 @@
     "c8_length_133": [
       "gap: conductivity divided by 10"
     ],
+    "c8_length_laminar_133": [
+      "gap: conductivity divided by 10"
+    ],
     "c10_radau": [
       "k16 1 % higher in the Radau run only"
     ],
@@ -550,7 +730,12 @@
     ]
   },
   "rows": {
-    "defined": 21,
-    "recorded": 21
+    "defined": 22,
+    "recorded": 22
+  },
+  "rows_nan": {
+    "c4_e_over_stop": [
+      "all runs made at 400 K"
+    ]
   }
 }
