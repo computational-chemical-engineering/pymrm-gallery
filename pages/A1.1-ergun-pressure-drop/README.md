@@ -7,8 +7,8 @@ One page, four correlations, one dataset: the markers of Ergun's Figure 7.
 Morcom to 8.1 % <!-- claim: ergun_rms_not_fitted_panels --> rms, although by our reading of the paper it was not fitted to them.
 This is the average for N_Re/(1 − ε), the particle Reynolds number divided by the solid fraction, between 7.4 <!-- claim: not_fitted_panels_x_min --> and
 1820 <!-- claim: not_fitted_panels_x_max -->, without the mixtures and the beds narrower than ten particle diameters that
-Ergun left out of Burke & Plummer's data; for the 23 <!-- claim: n_not_fitted_above_600 --> markers above 600 it is 12.0 % <!-- claim: ergun_rms_above_600 -->, and the equation is on average
-7.4 % <!-- claim: ergun_bias_above_600 --> too high there. Refitting the two constants to those points
+Ergun left out of Burke & Plummer's data; for the 23 <!-- claim: n_not_fitted_above_600 --> markers above 600 it is 12.0 % <!-- claim: ergun_rms_above_600 -->, and the equation lies on average
+7.4 % <!-- claim: ergun_bias_above_600 --> above them. Refitting the two constants to those points
 gives 152.4 <!-- claim: k1_refit_not_fitted_panels --> and 1.68 <!-- claim: k2_refit_not_fitted_panels -->. The Kozeny–Carman equation, which has no inertial term, is within
 10 % of Ergun's only for N_Re/(1 − ε) between 7.8 <!-- claim: kc_within_10pct_lo --> and 28.6 <!-- claim: kc_within_10pct_hi -->; at 1000 its difference is
 -90.5 % <!-- claim: kc_vs_ergun_x1000 -->. The Eisfeld–Schnitzlein equation, which adds the effect of the tube wall, has for
@@ -100,7 +100,7 @@ N_Re = Re_dp = G dₚ / μ.
 ## Corrections
 
 - 2026-12-28: said that `bed_K` and `outlet_pressure` take "any $(A, B)$ pair, including a Forchheimer $(A,B)$ fitted to a
-  bed of your own". The fit described on the page gives 1/K and β, which are not A and B; passed as they are they gave `nan`. The new
+  bed of your own". The fit described on the page gives 1/K and β, which are not A and B; passed as they are they gave `nan`, or a wrong pressure at a very small flow. The new
   function `coeffs_from_permeability` converts them, and `outlet_pressure` raises an error when no outlet pressure exists.
 - 2026-12-28: the advice on which equation to use left out conditions: the kind of particle, the Reynolds range and the wall effect that is
   left above D/dₚ = 10 for Ergun's equation, the constant for creeping flow, and the mean pressure and the kind of error for the

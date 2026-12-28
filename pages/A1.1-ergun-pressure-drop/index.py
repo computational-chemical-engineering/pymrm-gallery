@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Four packed-bed pressure-drop correlations, on the data in Ergun's Figure 7"
-# description: "Ergun's equation describes 172 measurements by Burke & Plummer and by Morcom, which by our reading of his paper he did not fit, to 8.1 % rms. Kozeny-Carman, Darcy-Forchheimer and the Eisfeld-Schnitzlein equation without a wall are compared with it on the 244 markers recovered from his Figure 7. The wall correction is evaluated but not tested, because the markers carry no tube-to-particle ratio."
+# description: "Ergun's equation describes 172 measurements by Burke & Plummer and by Morcom, which by our reading of his paper he did not fit, to 8.1 % rms (12.0 % for the 23 markers above N_Re/(1-eps) = 600). Kozeny-Carman, Darcy-Forchheimer and the Eisfeld-Schnitzlein equation without a wall are compared with it on the 244 markers recovered from his Figure 7. The wall correction is evaluated but not tested, because the markers carry no tube-to-particle ratio."
 # categories: [sec:A, struct:S3, tier:T0, data:tier4, phase:gas-solid]
 # date: 2026-07-30
 # ---
@@ -34,7 +34,7 @@
 # This is the average for $N_{Re}/(1-\epsilon)$, the particle Reynolds number divided by the
 # solid fraction, between 7.4 and 1820, without the mixtures and the beds narrower than ten
 # particle diameters that Ergun left out of Burke & Plummer's data; for the 23 markers above 600 it is
-# 12.0 %, and the equation is on average 7.4 % too high there. Refitting the two
+# 12.0 %, and the equation lies on average 7.4 % above them. Refitting the two
 # constants to those 172 points gives 152.4 and 1.68. The Kozeny–Carman equation, which
 # has no inertial term, is within 10 % of Ergun's only for $N_{Re}/(1-\epsilon)$ between
 # 7.8 and 28.6 and is 90.5 % below it at 1000. The Eisfeld–Schnitzlein equation, which
@@ -1496,7 +1496,7 @@ equation (journal page 92), and the figure confirms it: it lies at $f_v$ = {KC_D
 # $$
 #
 # with $g_c = 1$ in SI. `bed_K` and `outlet_pressure` do the compressible-bed
-# integration (isothermal ideal gas, acceleration neglected) for the two coefficients of $f_v = A + Bx$. Pass `T`, `M`, `mu`, `dp`,
+# integration (isothermal ideal gas; acceleration neglected, so the outlet pressure must stay well above $G\sqrt{RT/M}$) for the two coefficients of $f_v = A + Bx$. Pass `T`, `M`, `mu`, `dp`,
 # `eps`, `L` and `p_in` of your own bed: what you leave out keeps the value of the example above. A permeability $K$ and a
 # coefficient $\beta$ measured on a medium must be converted first, with `coeffs_from_permeability`:
 # $A = \epsilon^3 d_p^2/[K(1-\epsilon)^2]$ and $B = \beta\,\epsilon^3 d_p/(1-\epsilon)$. Pass the same $\epsilon$ and $d_p$ to both
@@ -1510,14 +1510,14 @@ for _eps, _dp in ((0.40, 3e-3), (0.90, 1e-3)):
           f"pressure drop {_own['p_in'] - outlet_pressure(*_AB, 1.5, eps=_eps, dp=_dp, **_own):.2f} Pa")
 
 # %%
-WALL_10, WALL_40 = (float(eisfeld_fv(10.0, EPS, _r) / ergun_fv(10.0) - 1) for _r in (10.0, 40.0))
+WALL_10, WALL_40, WALL_10K, WALL_40K = (float(eisfeld_fv(_x, EPS, _r) / ergun_fv(_x) - 1) for _x in (10.0, 1000.0) for _r in (10.0, 40.0))
 display(Markdown(rf"""
 **Which one to use.**
 
-- $D/d_p > 10$, particles without holes, $x$ up to about 2300 (where the data in Ergun's Figure 6 end, read by eye), and you want
+- $D/d_p > 10$, particles without holes or other special shapes (saddles, for example), $x$ up to about 2500 (where the data in Ergun's Figure 6 end, read by eye), and you want
   one number: **Ergun**, with $D_p = 6/S_v$. The wall effect does not stop at 10: for spheres at $\epsilon$ = {EPS:.2f} and $x$ = 10,
-  Eisfeld & Schnitzlein's equation is {WALL_10:.0%} above Ergun's at $D/d_p$ = 10 and still {WALL_40:.0%} above it at 40. They find a relative rms of
-  {SIGMA_OTHERS*100:.0f} % for it on their sphere data and {SIGMA_ALL*100:.0f} % on all {N_ALL:.0f} points. That database includes beds
+  Eisfeld & Schnitzlein's equation is {WALL_10:.0%} above Ergun's at $D/d_p$ = 10 and still {WALL_40:.0%} above it at 40; at $x$ = 1000 it is {-WALL_10K:.0%} and {-WALL_40K:.0%} below. They find a relative rms of
+  {SIGMA_OTHERS*100:.0f} % for Ergun's equation on their sphere data and {SIGMA_ALL*100:.0f} % on all {N_ALL:.0f} points. That database includes beds
   down to $D/d_p$ = {R_SMALL:.1f} and part of the sources Ergun used or plotted, so it is an indication, not the error for a
   wide bed.
 - $D/d_p < 10$: **Eisfeld–Schnitzlein**, spheres coefficients
@@ -1536,7 +1536,8 @@ display(Markdown(rf"""
   `fit_forchheimer`: the intercept is $1/K$ and the slope is $\beta$. No $d_p$ or $\epsilon$ is needed.
   For a gas, take $\rho$ and $U$ at the mean of the inlet and outlet pressures. `fit_forchheimer` gives every point the same relative
   weight, which suits an error that is a fixed percentage of the pressure drop. If the error is a fixed number of pascals, fit
-  $\Delta P/L = \mu U/K + \beta\rho U^2$ directly, without weights.
+  $\Delta P/L = \mu U/K + \beta\rho U^2$ directly, without weights. With both, $s$ pascals and a fraction $r$, weight each point of
+  this last fit by $1/\sqrt{{s^2 + (r\,\Delta P)^2}}$.
 
 **Measure the voidage.** The pressure drop carries $(1-\epsilon)^2/\epsilon^3$ in the viscous term; at
 $\epsilon = {EPS:g}$ a {EPS_SENS:.0%} error in $\epsilon$ moves that term by {VF_LOW:+.1%} (voidage low) or {VF_HIGH:+.1%}
