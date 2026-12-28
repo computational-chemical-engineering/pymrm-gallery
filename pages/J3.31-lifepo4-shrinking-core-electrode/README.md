@@ -33,6 +33,7 @@ Which wins back more capacity, faster diffusion or a less resistive solid, depen
 
 - 2026-12-23: the reuse advice allowed `Params.d_by_hand` "only where ohmic losses are small and one size is a fair description". That is not enough near full charge: for one particle at `delta = 0.9525` the value is 1.07 <!-- claim: hand_ratio_J1 --> times the true one at a utilisation of `0.89` and 1.26 <!-- claim: hand_ratio_J0.5 --> times at `0.98`.
 - 2026-12-23: the reuse advice for another material said "change `Params`, `ocp` and its derivative `docp`". A particle model built without `delta` then kept `0.9525` without a message; `Electrode` now raises an error when a single value differs. A potential with a logarithmic term can make the resolved shell stop far above the cut-off, so the advice now says to look at `ended`.
+- 2026-12-28: the reuse advice was too short in four places. "Use the resolved shell for surface concentrations and for any other load": `Electrode.discharge` takes a constant current only, and `Electrode.step` stops with an error at zero current. A run that ends with "full" does not always give a capacity that is too low; the comparison with the pseudo-steady shell shows it. The state of an own particle model must not use the key `v`. The quick estimate `u0(J)` holds for a constant current into a particle that is empty at the start.
 
 ## Files
 

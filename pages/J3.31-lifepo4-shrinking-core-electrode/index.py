@@ -745,18 +745,18 @@ print(f"run time (here {time.time() - T_START:.0f} s: " + ", ".join(f"{k} {v:.1f
 # %% [markdown]
 # ## Reuse
 #
-# - **Quick estimate for a phase-change particle:** compute $J = i_n r_o/[D(c_{max}-c_{eq})F]$ and use `u0(J)`, the closed form of Subramanian et al. (2000). For $1-\delta$ up to 0.1 and $J$ from 0.05 to 300 the error stays below 2.4 %.
+# - **Quick estimate for a phase-change particle that is empty at the start and is filled at constant current:** compute $J = i_n r_o/[D(c_{max}-c_{eq})F]$. Then `u0(J)`, the closed form of Subramanian et al. (2000), is the share of the full charge that the particle takes up before its surface is full. For $1-\delta$ up to 0.1 and $J$ from 0.05 to 300 the error stays below 2.4 %.
 #   `Params.d_by_hand` turns a measured capacity into a diffusivity where ohmic losses are small, one size is a fair description and the particles are not nearly full. Near full charge
 #   a small error in charge is a large one in $D$: for one particle at $\delta$ = 0.9525 the value is 1.07 <!-- claim: hand_ratio_J1 --> times the true one at a utilisation of 0.89 and
 #   1.26 <!-- claim: hand_ratio_J0.5 --> times at 0.98.
-# - **Capacity at constant current:** `QuasiSteadyShell` in place of `ShellParticles` is enough at the currents computed here, if an error of about 3 mAh/g is accepted. Keep its default `count=1`, with which the shell counts as full: with `count=P.delta` it counts as $c_{eq}$ and the capacity is up to about 10.1 <!-- claim: count_eq_0.3 --> mAh/g too low. Use the resolved shell for surface concentrations and for any other load.
+# - **Capacity at constant current:** `QuasiSteadyShell` in place of `ShellParticles` is enough at the currents computed here, if an error of about 3 mAh/g is accepted. Keep its default `count=1`, with which the shell counts as full: with `count=P.delta` it counts as $c_{eq}$ and the capacity is up to about 10.1 <!-- claim: count_eq_0.3 --> mAh/g too low. Use the resolved shell for surface concentrations and for a discharge current that varies. `Electrode.discharge` takes a constant current only; for a varying one call `Electrode.step` yourself. It stops with an error at zero current.
 # - **Table I:** take the exchange current density in A/cm2 and correct the matrix conductivity; $i_0^{ref}$ and $R_c$ may then be refitted.
 # - **Another material:** change `Params` (with `delta`, `c_max` and `q_max`), set `M.ocp` and its derivative `M.docp` on the module, and give `discharge` the cut-off in `levels` (default 2.5 V).
 #   Look at `ended` in the result: only "V" means that the cut-off was reached. With a logarithmic term in the equilibrium potential the resolved shell can stop with "full" far above the
-#   cut-off, and the capacity is then too low; compare with `M.QuasiSteadyShell(P.delta)`.
-#   A particle model that you build yourself needs the phase boundary too, as in `M.QuasiSteadyShell(P.delta)`: its default is 0.9525, and `Electrode` raises an error when this single value differs from `Params.delta`. An array with one value per particle and a model of your own without `delta` are not checked. A particle model needs `initial`, `step` and `content` to work in `Electrode`; the cell below runs
+#   cut-off. The capacity can still be right, or it can be far too low. Compare with `M.QuasiSteadyShell(P.delta)`: a difference much larger than the 3 mAh/g above means that the resolved run stopped too early.
+#   A particle model that you build yourself needs the phase boundary too, as in `M.QuasiSteadyShell(P.delta)`: its default is 0.9525, and `Electrode` raises an error when this single value differs from `Params.delta`. An array with one value per particle and a model of your own without `delta` are not checked. A particle model needs `initial`, `step` and `content` to work in `Electrode`. Its state must not use the key `v`, which `Electrode` reserves for the pseudo-steady shell. Look at `ended` here too, because a model whose particles become full can stop too early. The cell below runs
 #   `SolidSolution` and such a minimal model there.
-# - **Not covered:** charge, a second front when the current reverses, a finite solubility in the core ($c_o > 0$), a counter electrode.
+# - **Not covered:** charge, a rest at zero current, a second front when the current reverses, a finite solubility in the core ($c_o > 0$), a counter electrode.
 # - **Related pages:** `J3.4` and `J3.5` (porous electrodes with solid solutions), `J3.17` (DFN with a measured parameter set), `J3.18` (a growing layer), `B3.1` (shrinking core of a reacting particle).
 
 # %%
