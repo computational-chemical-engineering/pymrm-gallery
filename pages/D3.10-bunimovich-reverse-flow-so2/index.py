@@ -468,7 +468,7 @@ F11_X = np.array([fig11(0.06, m, 40)[0] for m in ("dynamic", "quasi-steady")])
 F11_T = np.array([fig11(0.06, m, 40)[1] for m in ("dynamic", "quasi-steady")])
 FIG11_SCORE = M.rms(FINE["repaired"][0, :2], FINE["repaired"][1, :2], F11_X, F11_T)
 say("Grid error of these levels: on 200 cells the repaired set differs from the independent program by up to <<gx:.1f>> points and <<gt:.0f>> K; from 120 to 200 cells it "
-    "moves by up to <<mx:.1f>> points and <<mt:.0f>> K.\n\nThe repaired set is inside the yardstick (<<a:.1f>> points and <<b:.1f>> K on 200 cells; the independent program gives <<xc:.1f>> points and <<tc:.1f>> K), the printed set is not (<<c:.1f>> and <<d:.0f>>). "
+    "moves by up to <<mx:.1f>> points and <<mt:.0f>> K.\n\nThe repaired set is inside the yardstick (<<a:.1f>> points and <<b:.1f>> K on 200 cells; the independent program gives <<xc:.1f>> points and <<tc:.1f>> K), the printed set is not (<<c:.1f>> points and <<d:.0f>> K on 200 cells). "
     "**Against the same two runs as drawn in Fig. 11 the repaired set scores <<e:.1f>> points and <<f:.0f>> K, <<v>>**: Fig. 11 has lower conversions than Table 2. "
     "Over all <<n:d>> points of Fig. 11 (3, 6 and 9 % SO2, cycles of 20 to 120 min) the rms gap is <<ax:.1f>> points and <<at:.0f>> K (<<nt:d>> temperatures), and the page's conversion is "
     "<<am:.1f>> points higher on average<<hi>>.\n\n"
@@ -1009,10 +1009,11 @@ print("claims that a row was aimed at and did not move:", _missed or "none")
 # - **Another reversible reaction:** change `K_PRINTED`, `E_ACT`, `Bed.rates`, `Bed.local` (stoichiometry and closed form of the pellet gas), `kp_rates` and `Q_TOTAL`; for another
 #   stoichiometry also `equilibrium_conversion`, `adiabatic_exit`, `step_equilibria` and the reference `kp_froment`. Compute the equilibrium constant that the rate constants
 #   imply first (`kp_rates`).
-# - **Another variant:** `Case()` has the constants of Table 1 as printed; for the repaired set pass `k=variant_sets.rate_sets()["repaired"]`. `Case.f_theta` and `Case.f_so3` set the inertia of the catalyst and of dissolved SO3, `Case.step_iv` and `Case.heat_D` switch terms.
+# - **Another variant:** `Case()` has the constants of Table 1 as printed; for the repaired set pass `k=V.rate_sets()["repaired"]` (`V` is `variant_sets`). `Case.f_theta` and `Case.f_so3` set the inertia of the catalyst and of dissolved SO3, `Case.step_iv` and `Case.heat_D` switch terms.
 #   Tried on the repaired base case with 60 cells: `f_so3=0` and `heat_D=0` each reach a cyclic state. `f_theta=0` runs but does not settle to a repeating cycle, and
 #   the time step fails with both inertias 0 and with `step_iv=0` and `f_theta=0` together. So keep some inertia, as the variants of this page do: 5 %, or 1 % with
-#   `x3_linear=True` on 120 cells or more. If the time step still fails, start from the cyclic state of variant 1 and double `nt`: at a 60 min cycle on 120 cells this was needed
+#   `x3_linear=True` on 120 cells or more. If the run still stops (time step too small, or no cyclic state), do both: start from the cyclic state of
+#   variant 1, `S = M.solve(case)["start"]`, and double the steps, `M.solve(replace(case, nt=2 * case.nt).variant(i), S)`. At a 60 min cycle on 120 cells this was needed
 #   (8 % SO2) and was enough.
 # - **Related pages:** `I1.7` (reverse flow with an irreversible, quasi-steady rate and the limit of fast reversal), `C1.3` (a redox rate law and a two-stage SO2 converter in steady plug flow),
 #   `D2.6` (what a moving front does after one change of the feed).
