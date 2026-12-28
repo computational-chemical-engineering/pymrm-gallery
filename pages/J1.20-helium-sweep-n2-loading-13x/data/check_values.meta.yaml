@@ -1,0 +1,38 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (selectivity, isotherms, quadrature, column, helium balance)
+status: complete
+source:
+  authors:
+  - Wilkins, N. S.
+  - Rajendran, A.
+  year: 2019
+  title: Measurement of competitive CO2 and N2 adsorption on Zeolite 13X for post-combustion CO2 capture
+  container: Adsorption 25, 115-133
+  doi: 10.1007/s10450-018-00004-2
+  access: 'The equations and constants are those of the paper: Eqs. 1 to 11, 13, 15, 17, 18 (pp. 119 to 121), 19
+    to 21 and 26 (pp. 126, 128), Tables 1 to 3. The helium balance and the flow worth are the page''s own. The values
+    are computed by a second route, not read from the paper.'
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script j120_check_values.py (numpy, scipy and numba:
+    own finite volumes with scipy''s BDF, trapezoid rule on the digitised points; no pymrm, no page code), 2026-12-28'
+  date: '2026-12-28'
+  estimated_error: none beyond floating point for the alg_ and dig_ rows; the column rows change by less than 2e-4
+    (area) and 5e-4 (kappa) between 60 and 120 cells
+conditions: 'The nine CO2/N2 mixtures of Table 1; desorption runs 1 to 4 with half helium: y_CO2/y_N2 0.05/0.45,
+  0.10/0.40, 0.25/0.25, 0.40/0.10.'
+notes: 111 rows; the script's output, unchanged. alg_ rows guard the typing, dig_ rows the coding of the same quadrature,
+  col_ rows are an independent column, q_ and control_ rows use both. alg_n2_worth_sccm rows are in cm3/min at the
+  temperature and pressure of the run, not in sccm. The control_ rows were computed on the drawn lines before thinning.
+columns:
+- name: name
+  unit: '-'
+  description: quantity
+- name: value
+  unit: '-'
+  description: value computed by the second route; units as in the page
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

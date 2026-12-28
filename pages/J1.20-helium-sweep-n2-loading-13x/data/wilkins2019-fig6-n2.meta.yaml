@@ -1,0 +1,44 @@
+dataset_id: wilkins2019-fig6-n2
+title: 'Fig. 6 of Wilkins and Rajendran (2019): N2 loadings with their 95 % intervals'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Wilkins, N. S.
+  - Rajendran, A.
+  year: 2019
+  title: Measurement of competitive CO2 and N2 adsorption on Zeolite 13X for post-combustion CO2 capture
+  container: Adsorption 25, 115-133
+  doi: 10.1007/s10450-018-00004-2
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: vector coordinates
+  figure: Fig. 6a and 6b, journal page 126
+  tool: pdftocairo -svg and the planner's script j120_digitise.py, kept in the build notes, not in the repository
+  procedure: Ends of the drawn error bars and right-hand axis ticks read as coordinates.
+  operator: planner (Claude Opus 5.6, assisted); sidecar and thinning by the builder (Claude Opus 5.6, assisted)
+  date: '2026-12-28'
+  estimated_error: '0.0001 mol/kg: the centres reproduce Table 1 within that'
+  completeness: the nine CO2/N2 desorption runs
+conditions: 22 C; total CO2 + N2 pressure 0.98 bar (a) or 0.48 bar (b, half helium).
+columns:
+- name: P_total_bar
+  unit: bar
+  description: pressure of CO2 + N2 in the figure
+- name: run_yCO2_yN2
+  unit: '-'
+  description: run, by the mole fractions of Table 1
+- name: q_N2_centre
+  unit: mol/kg
+  description: marker
+- name: ci95_half_width
+  unit: mol/kg
+  description: half width of the drawn 95 % interval
+use: Intervals of the printed N2 loadings. The paper does not say how they were made.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
