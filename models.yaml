@@ -11716,8 +11716,8 @@ models:
       A kinetic model of CO2 splitting in warm plasmas (Vermeiren and Bogaerts, 2020) gives 81 % <!-- claim: c7_paper --> conversion for CO2 that
       is only heated, with 4 eV per molecule at 100 mbar, and cooled at once; equilibrium at that energy gives 69 % <!-- claim: c7_equilibrium -->. The
       page tests the printed rate constants against equilibrium, finds the pair that makes most of the difference, and repeats
-      the calculation with published sets whose forward and reverse constants fit. It shows that such sets need a larger cooling
-      constant than the printed ones, and that they differ strongly in how much larger, and a short pymrm ring model, after Wolf et al. (2020), follows a hot core that mixes
+      the calculation with published sets whose forward and reverse constants fit. It shows that such sets ask for faster cooling
+      than the printed ones, and how much of the spread between them is in the cooling constant and how little in K/s. A short pymrm ring model, after Wolf et al. (2020), follows a hot core that mixes
       with cold gas.
     section: J
     status: planned

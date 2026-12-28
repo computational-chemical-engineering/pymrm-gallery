@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Vermeiren and Bogaerts (2020): why heated CO2 passes its equilibrium there, and what that means for cooling"
-# description: "A published kinetic model of CO2 splitting gives 81 % conversion for CO2 that is only heated, where chemical equilibrium has 69 %. The page tests the printed rate constants against equilibrium, finds the pair that makes most of the difference, and repeats the calculation with sets whose pairs fit. The sets that fit ask for faster cooling than the printed constants do, but they differ too much to give one cooling rate."
+# description: "A published kinetic model of CO2 splitting gives 81 % conversion for CO2 that is only heated, where chemical equilibrium has 69 %. The page tests the printed rate constants against equilibrium, finds the pair that makes most of the difference, and repeats the calculation with sets whose pairs fit. The sets that fit ask for faster cooling than the printed constants do: 0.6 to 1.5 million K/s in place of 0.04 to keep nine tenths of the CO at 100 mbar, while the cooling constant of the paper that does this differs by a factor of 43 between them."
 # categories: [sec:J, struct:S1, struct:S6, tier:T3, data:tier2]
 # date: 2026-12-28
 # ---
@@ -30,8 +30,8 @@
 # and cooled at once at its highest conversion, Vermeiren and Bogaerts (2020) calculate that 81 % stays split, where chemical equilibrium at that energy has 69 %.
 # **Most of the difference comes from one pair of their rate constants: those printed for CO2 + O → CO + O2 and for its reverse have a ratio more than twenty times the equilibrium
 # constant, and this page's copy of the calculation falls from 77 % with the printed constants to between 59 % and 68 % with that pair made to fit or with published sets whose pairs fit.** Their advice, to cool fast from the highest conversion,
-# stands; the five sets tried here whose pairs fit all ask for faster cooling than the printed constants do, but they differ too much to give one cooling rate. The authors ask for caution with
-# their absolute values and rely on the trends, so use neither the conversion nor a single cooling rate as a design value.
+# stands; the five sets tried here whose pairs fit all ask for faster cooling than the printed constants do: to keep nine tenths of the CO, 0.6 to 1.5 million K/s on a straight line in time to 300 K, against 0.04.
+# The authors ask for caution with their absolute values and rely on the trends, so the conversion is no design value, and the cooling rate only a guide at these conditions.
 #
 # In these sentences *conversion* is the share of the CO2 that has been split; 4 eV per molecule is 386 kJ per mole of CO2; *cooled at once* means that the gas drops to 300 K so fast
 # that nothing reacts on the way (a *quench*). "Fit" means that the ratio of the two constants equals the equilibrium
@@ -111,12 +111,12 @@ COLOR = {"S4": "#D55E00", "S4_N5new": "#0072B2", "S4_N2new": "#56B4E9", "S4_rrr"
 #
 # **Others on the same question.** That the constants of a reaction and its reverse must have the equilibrium constant as ratio is textbook knowledge.
 # Van de Steeg et al. (2021) compared three sets used for hot CO2: Butylkin, GRI-Mech, and one derived from the NIST database, which Kozak et al., Koelman et al. and Pietanza et al. used (p. 2877).
-# They state that all three reasonably approach the equilibrium composition at long times (p. 2877), and that with the Kozak scheme the production of CO from CO2 + O exceeds that from the splitting
+# They state that all three reasonably approach the equilibrium composition at long times (p. 2877), and that the Kozak and GRI-Mech schemes are similar in CO production and power, although with the Kozak scheme the production of CO from CO2 + O exceeds that from the splitting
 # of CO2 at 120 mbar, which gives a negative O atom production rate that they call physically unfeasible (p. 2880). How Table S4 differs from these sets was not checked. Wolf et al. (2020, section on model accuracy) write of the
 # chemical mechanism they use that thermodynamic consistency is ensured while its characteristic time scales remain to be validated. Van den Bekerom et al. (2019, p. 8) already ran a parcel in which the plasma only heats the gas, with
 # 8 pairs of balanced reactions. Kotov and Koelman (2019, section 3.3 and the text after it) report that technical mistakes in the input file of the Kozak-Bogaerts-Koelman model had to be corrected, in particular that the lowering of the activation energy of N1, N2 and N5
 # for vibrationally excited reactants was not taken into account. They found a negligible effect on a barrier discharge and expect a large one on conversion in microwave discharges. That example concerns excited gas; whether other corrections touch Table S4 was not checked.
-# Wolf et al. (2020, introduction) cite global kinetics models for a cooling rate of at
+# Wolf et al. (2020, introduction and p. 22) cite global kinetics models for a cooling rate of at
 # least $10^6$ K/s and model a hot core that mixes with colder gas; Kotov et al. (2023) do the latter for a microwave torch at
 # 0.2 to 0.9 bar, without turbulence, and find the calculated conversions in good agreement with experiment, the temperatures not. The test of a rate set is therefore not new; its application
 # to this table is what the page adds.
@@ -528,6 +528,7 @@ KV2_C = {share: lab.c90(KV_PAIR3(2.0), share=share) for share in (SHARE, 0.7)}
 KV_50 = lab.c90(NAMED["KV"], p=5e3)
 PAIR1 = lambda f: lab.c90(replace(NAMED["GRI"], scale=(("1", f),))) / C90["S4"]     # c for nine tenths over that of Table S4
 PAIR1_SLOW, PAIR1_TENTH = PAIR1(0.01), PAIR1(0.1)
+B90_VARIED = lab.B90(OOM[100.0]), lab.B90(replace(NAMED["GRI"], scale=(("1", 0.1),)))     # K/s of the straight line: pair 3 times 100, pair 1 times 0.1
 PUBLISHED = ("GRI", "KV", "B1", "CK")
 KEPT_100 = {s: lab.slow(NAMED[s], c=100.0) / POINT[s]["X"] for s in PUBLISHED}
 C_HOT = [k / M.conductivity(3000.0) for k in (1.0, 3.0)]                             # effective conductivity of p. 11, W/(m K), over that of gas at 3000 K
@@ -555,8 +556,9 @@ claims.value("c8_c_min", min(C90[s] for s in C90 if s != "S4"), rtol=0.01)
 claims.value("c8_c_GRI", C90["GRI"], rtol=0.01)
 claims.value("c8_c_max", max(C90.values()), rtol=0.01)
 claims.bound("c8_ratio", min(RATIO.values()), min=50, basis="chosen", note="c of five sets that fit over c of Table S4; set with the planning value known")
-claims.bound("c9_min", min(B90[s] for s in SETS), min=2e5, basis="chosen", note="K/s, window [2e5, 2e6] for a straight line; set with the planning value known")
-claims.bound("c9_max", max(B90[s] for s in SETS), max=2e6, basis="chosen", note="same window")
+claims.bound("c9_min", min(B90[s] for s in SETS) / 1e6, min=0.2, basis="chosen", note="million K/s, window [0.2, 2] for a straight line; set with the planning value known")
+claims.bound("c9_max", max(B90[s] for s in SETS) / 1e6, max=2, basis="chosen", note="same window")
+claims.value("c9_S4", B90["S4"] / 1e6, rtol=0.02)
 claims.bound("c10_min", min(UP.values()), min=40, basis="chosen", note="rate at 1 bar over 100 mbar, window [40, 100]; set with the planning value known")
 claims.bound("c10_max", max(UP.values()), max=100, basis="chosen", note="same window")
 claims.value("c8_OOM10", OOM_C[10.0], rtol=0.02)
@@ -570,7 +572,7 @@ ALL_RATIOS = ([C90[s] / C90["S4"] for s in SETS] + [C80[s] / C80["S4"] for s in 
               + [KV2_C[SHARE] / C90["S4"], KV2_C[0.7] / C70["S4"]] + [c / C70["S4"] for c in OOM_70.values()])
 claims.bound("c8_c70_ratio", min(RATIO_70.values()), min=3, basis="chosen", note="c of the five sets over c of Table S4 for seven tenths; set with the value known")
 claims.bound("c8_ratio_all", min(ALL_RATIOS), min=3, basis="chosen", note="smallest c over c of Table S4: five sets at 7, 8, 9 tenths, pair 3 of GRI-Mech times 0.5 to 100, pair 3 of Kotov et al. times 2; each above 1, set with the value known")
-say("""**The conversion hardly depends on which set that fits is used; the cooling that is needed does, by a factor of <<z:.0f>>.** The constant $c$ must be <<a:.1f>> (Kotov et al.), <<b:.1f>> (van den Bekerom et al.), <<c:.0f>> (GRI-Mech), <<d:.0f>> (Ranzi et al.) or <<e:.0f>> (Table S4, all pairs made
+say("""**The conversion hardly depends on which set that fits is used. The cooling constant $c$ that is needed does, by a factor of <<z:.0f>>; the cooling rate of a straight line in time differs by a factor of <<z2:.1f>> only.** The constant $c$ must be <<a:.1f>> (Kotov et al.), <<b:.1f>> (van den Bekerom et al.), <<c:.0f>> (GRI-Mech), <<d:.0f>> (Ranzi et al.) or <<e:.0f>> (Table S4, all pairs made
 to fit); the printed Table S4 asks for <<f:.3f>>. With only pair 2 of Table S4 made to fit it is <<g:.0f>>. For eight tenths of the CO the order of the sets is the same and
 the spread is larger (<<h:.2g>> to <<i:.2g>>, against <<j:.2g>> for the printed Table S4).
 
@@ -587,9 +589,9 @@ with pair 1 ten times slower the set needs <<p10:.0f>> times the $c$ of Table S4
 The paper itself runs $c$ up to 1000 and calls a rise of the thermal conductivity by a factor 100 through turbulence ($c = 100$) "quite feasible for CO2 at room temperature" (p. 11); it expects $c = 1000$ only upon mixing with a cold gas. All the values above are below that. At $c = 100$ the four published sets keep <<t1:.0f>> to <<t2:.0f>> % of the CO.
 That factor rests on an effective conductivity of 1 to 3 W/(m K), estimated at 300 K (p. 11). The gas at 3000 K conducts <<lh:.2f>> W/(m K) by the formula of the paper, so there the same effective conductivity is only $c$ = <<h1:.0f>> to <<h2:.0f>>, and with a constant $c$ of that size the four sets keep <<w1:.0f>> to <<w2:.0f>> %.
 
-For a straight line in time to 300 K the five sets need <<n:.2f>> to <<o:.1f>> million K/s at 100 mbar, of the order of the $10^6$ K/s that Wolf et al. (2020) cite for cooling below 2000 K, for which they give no pressure. That number belongs to the straight line: cooling by Eq. 9 is fast first and slow later. As a guide, Eq. 9 with
+For a straight line in time to 300 K the five sets need <<n:.2f>> to <<o:.1f>> million K/s at 100 mbar, the printed Table S4 <<b4:.2f>>. This is of the order of the $10^6$ K/s that Wolf et al. (2020) cite for cooling the products from 3000 K or more to below 2000 K, for which they give no pressure. It is a guide and not a lower limit: GRI-Mech with pair 3 a hundred times faster needs <<b5:.2f>> and with pair 1 ten times slower <<b6:.2f>> million K/s. That number belongs to the straight line: cooling by Eq. 9 is fast first and slow later. As a guide, Eq. 9 with
 $c = 1$ cools the gas of 3000 K at <<q:.1f>> million K/s (no reaction). At 1 bar the straight line must be <<r:.0f>> to <<t:.0f>> times steeper than at 100 mbar, so that comparison holds at 100 mbar only.""",
-    z=max(C90[s] for s in SETS) / min(C90[s] for s in SETS), a=C90["KV"], b=C90["B1"], c=C90["GRI"], d=C90["CK"], e=C90["S4_rrr"], f=C90["S4"], g=C90["S4_N5new"], h=min(C80[s] for s in SETS), i=max(C80[s] for s in SETS), j=C80["S4"],
+    z=max(C90[s] for s in SETS) / min(C90[s] for s in SETS), z2=max(B90[s] for s in SETS) / min(B90[s] for s in SETS), b4=B90["S4"] / 1e6, b5=B90_VARIED[0] / 1e6, b6=B90_VARIED[1] / 1e6, a=C90["KV"], b=C90["B1"], c=C90["GRI"], d=C90["CK"], e=C90["S4_rrr"], f=C90["S4"], g=C90["S4_N5new"], h=min(C80[s] for s in SETS), i=max(C80[s] for s in SETS), j=C80["S4"],
     k=OOM_C[2.0], l=OOM_C[3.0], m=OOM_C[10.0], n=min(B90[s] for s in SETS) / 1e6, o=max(B90[s] for s in SETS) / 1e6, q=EQ9 / 1e6, r=min(UP.values()), t=max(UP.values()),
     u=min(100 * lab.slow(NAMED[s], c=grid[4]) / POINT[s]["X"] for s in FLAT), v=max(100 * lab.slow(NAMED[s], c=grid[8]) / POINT[s]["X"] for s in FLAT),
     p7=min(C70[s] for s in SETS), q7=max(C70[s] for s in SETS), s7=C70["S4"], o1=min(POINT[s]["O"] for s in SETS), o2=max(POINT[s]["O"] for s in SETS), o3=POINT["S4"]["O"],
@@ -657,7 +659,7 @@ claims.bound("c12_fifth_rest", max(v for s, v in late.items() if s != "B1"), max
 say("""At 100 mbar a core of 1 to 10 mm keeps <<a:.0f>> to <<b:.0f>> % of its CO with the sets of van den Bekerom et al., Ranzi et al., GRI-Mech and Table S4 made to fit (Kotov et al. up to <<c:.0f>> %). At 1 bar and 3 mm each set keeps less, by <<d:.0f>> to <<e:.0f>> points. The axis then cools <<f:.0f>> times more slowly (1 mm, van den Bekerom et al.): without reactions <<w:.0f>> times,
 because at ten times the density the same conduction has more gas to cool; the rest is heat set free by CO that burns.
 
-**Whether a warm mixture keeps its CO depends on the rate set.** With a fifth of the gas hot, the share of the example in `J6.10`, the mixture is at <<t1:.0f>> to <<t2:.0f>> K after 10 s. With the constants of van den Bekerom et al. the CO goes on burning: <<g:.0f>> % is left after 1 s and <<h:.0f>> % after 10 s. With the other four sets <<k1:.0f>> to <<k2:.0f>> % is left after 10 s, and at most
+**Whether a warm mixture keeps its CO depends on the rate set.** With a fifth of the gas hot, the share of the example in `J6.10`, the mixture is at <<t1:.0f>> to <<t2:.0f>> K after 10 s. With the constants of van den Bekerom et al. the CO goes on burning: <<g:.0f>> % is left after 1 s and <<h:.0f>> % after 10 s. These constants were taken from den Harder and Butylkin, and van de Steeg et al. (2021, p. 2880) write that the rates of the Butylkin set overestimate CO production. With the other four sets <<k1:.0f>> to <<k2:.0f>> % is left after 10 s, and at most
 <<i:.0f>> % of it is lost between 0.1 and 10 s. That example of `J6.10` follows a gas that is always at equilibrium, the limit of infinitely fast reactions.""",
     a=100 * CORE[0], b=100 * CORE[1], c=100 * max(RUNS["KV", r, P_LOW]["kept"] for r in CORES), d=100 * min(RUNS[s, 3e-3, P_LOW]["kept"] - RUNS[s, 3e-3, P_HIGH]["kept"] for s in SETS),
     e=100 * max(RUNS[s, 3e-3, P_LOW]["kept"] - RUNS[s, 3e-3, P_HIGH]["kept"] for s in SETS), f=FALL, g=100 * M.in_mixed_gas(FIFTH["B1"], 1.0), h=100 * FIFTH["B1"]["kept"], i=100 * max(v for s, v in late.items() if s != "B1"),
@@ -767,7 +769,7 @@ ROWS = [
     ("Table S4 counted among the sets whose pairs fit", {
         "c6_sets": lambda: POINT["S4"]["excess"], "c6_wide": lambda: max(WIDE["S4"]), "c6_wide_max": lambda: max(WIDE["S4"]),
         "c8_c70_ratio": lambda: C70["S4"] / C70["S4"], "c8_ratio_all": lambda: C70["S4"] / C70["S4"], "c6_scaled": lambda: max(M.scaled_sets(lab, "S4", (1.0, 100.0)).values()),
-        "c7_high": lambda: QUICK["S4"], "c7_sets_max": lambda: QUICK["S4"], "c8_ratio": lambda: C90["S4"] / C90["S4"], "c9_min": lambda: B90["S4"], "c10_min": lambda: B90_BAR["S4"] / B90["S4"],
+        "c7_high": lambda: QUICK["S4"], "c7_sets_max": lambda: QUICK["S4"], "c8_ratio": lambda: C90["S4"] / C90["S4"], "c9_min": lambda: B90["S4"] / 1e6, "c10_min": lambda: B90_BAR["S4"] / B90["S4"],
         "c11_slow": lambda: SLOW["S4"]}),
     ("bar at 5 eV read for 4 eV", {"c7_paper": lambda: BARS["quick"][3] / 100}),
     ("equilibrium at 1 bar in place of 100 mbar", {"c7_equilibrium": lambda: lab.thermo.at_energy(4, P_HIGH)[0][1], "c7_J610_gap": lambda: abs(lab.thermo.at_energy(4, P_HIGH)[0][1] - v610["v_X"] / 100)}),
@@ -779,7 +781,7 @@ ROWS = [
     ("c = 10 in place of c = 100 for the share kept", {"c8_kept100_min": lambda: min(lab.slow(NAMED[s], c=10.0) / POINT[s]["X"] for s in PUBLISHED),
                                                    "c8_kept100_max": lambda: max(lab.slow(NAMED[s], c=10.0) / POINT[s]["X"] for s in PUBLISHED)}),
     ("only pair 1 of Table S4 made to fit", {"c8_ratio": lambda: lab.c90(NAMED["S4_N1new"]) / C90["S4"]}),
-    ("rates at 1 bar for those at 100 mbar", {"c9_max": lambda: max(B90_BAR[s] for s in SETS)}),
+    ("rates at 1 bar for those at 100 mbar", {"c9_max": lambda: max(B90_BAR[s] for s in SETS) / 1e6, "c9_S4": lambda: B90_BAR["S4"] / 1e6}),
     ("0.3 bar in place of 1 bar", {"c10_min": lambda: lab.B90(NAMED["B1"], p=3e4) / B90["B1"]}),
     ("2 bar in place of 1 bar", {"c10_max": lambda: lab.B90(NAMED["B1"], p=2e5) / B90["B1"]}),
     ("heating ten times slower", {"c11_gain": lambda: min(hot_ten.values())}),
@@ -843,13 +845,13 @@ print(f"run time (here {time.time() - T_START:.0f} s: " + ", ".join(f"{k} {v:.0f
 # ## Reuse
 #
 # **In practice.** Before you use a table of rate constants near equilibrium, divide the two constants of each reaction by each other and compare with the equilibrium constant. If your question is how fast to cool, run several sets that
-# fit: here they agree on the conversion within a few points and differ by a factor of about 40 in $c$ (nine tenths of the CO, 4 eV per molecule, 100 mbar). Which set asks for the fastest cooling changes with the
+# fit: here they agree on the conversion within a few points and differ by a factor of about 40 in $c$ and of 2.4 in K/s on a straight line (nine tenths of the CO, 4 eV per molecule, 100 mbar). Which set asks for the fastest cooling changes with the
 # conditions, as the last lines of the cell below show, so no set is the safe one.
 #
 # - **`pair_ratio(kf, kr, T, thermo, reaction)`** does the test for any reaction among CO2, CO, O2 and O. Constants are in m, s and molecules. It stops for a temperature outside the data or a
 #   reaction that does not keep the atoms, and warns when the ratio is beyond 1000 either way: wrong units, forward and reverse exchanged, or a pair that really does not fit. An exchange in a reaction with $K$ near 1 cannot be seen.
 # - **`needed_cooling(lab, share, eV, p)`** gives $c$ of Eq. 9 and the straight-line rate that keep a wanted share of the CO, for each set. Use the spread, not one value. $c$ belongs to a tube of 7 mm radius: for another radius $R_2$ use
-#   $c\,(R_2/7\,\mathrm{mm})^2$. It takes 2 to 5 eV and 50 mbar to 1.2 bar; the heating time is that of the paper at 100 mbar at every pressure. A share that is kept without extra cooling, or cannot be kept with $c = 3000$, stops it.
+#   $c\,(R_2/7\,\mathrm{mm})^2$. It takes 2 to 5 eV and 50 mbar to 1.2 bar; the heating time is that of the paper at 100 mbar at every pressure. A share that is kept without extra cooling, or cannot be kept with $c = 3000$, stops it. One set that stops, stops the call: ask for a smaller share or for fewer sets.
 # - **`Core(kinetics, CoreSpec(radius, p, ratio, hold))`** follows a hot core in cold gas. A diffusivity $f$ times larger (turbulence) is the same as a core $\sqrt f$ times smaller.
 #
 # The cell shows both functions on inputs that the page does not use elsewhere.

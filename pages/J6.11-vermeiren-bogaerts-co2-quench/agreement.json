@@ -278,17 +278,22 @@
     },
     "c9_min": {
       "kind": "bound",
-      "value": 633171.042093024,
-      "min": 200000.0,
+      "value": 0.633171042093024,
+      "min": 0.2,
       "basis": "chosen",
-      "note": "K/s, window [2e5, 2e6] for a straight line; set with the planning value known"
+      "note": "million K/s, window [0.2, 2] for a straight line; set with the planning value known"
     },
     "c9_max": {
       "kind": "bound",
-      "value": 1546314.9352349504,
-      "max": 2000000.0,
+      "value": 1.5463149352349503,
+      "max": 2.0,
       "basis": "chosen",
       "note": "same window"
+    },
+    "c9_S4": {
+      "kind": "value",
+      "value": 0.04376971318848405,
+      "rtol": 0.02
     },
     "c10_min": {
       "kind": "bound",
@@ -646,6 +651,9 @@
       "c = 10 in place of c = 100 for the share kept"
     ],
     "c9_max": [
+      "rates at 1 bar for those at 100 mbar"
+    ],
+    "c9_S4": [
       "rates at 1 bar for those at 100 mbar"
     ],
     "c10_max": [
