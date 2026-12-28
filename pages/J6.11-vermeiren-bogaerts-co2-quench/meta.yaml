@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: J6.11
 slug: vermeiren-bogaerts-co2-quench
-title: "Vermeiren and Bogaerts (2020): why heated CO2 passes its equilibrium there, and how fast it must cool"
+title: "Vermeiren and Bogaerts (2020): why heated CO2 passes its equilibrium there, and what that means for cooling"
 section: J
 status: planned
 tier: T3
@@ -35,7 +35,7 @@ reference_secondary:
 
 also_read:
   - "Wolf et al. (2020), J. Phys. Chem. C 124, 16806-16819, manuscript: origin of the ring model"
-  - "van de Steeg et al. (2021), ACS Energy Lett. 6, 2876-2881, doi 10.1021/acsenergylett.1c01206: three other rate sets compared with equilibrium"
+  - "van de Steeg et al. (2021), ACS Energy Lett. 6, 2876-2881, doi 10.1021/acsenergylett.1c01206: three rate sets compared with equilibrium, one of them used by the group of Bogaerts"
   - "Kotov, Kiefer and Hecimovic (2023), arXiv 2312.08808: rate set of Table 2, and a model with radial transport compared with experiment"
   - "Wolf et al. (2020), Plasma Sources Sci. Technol. 29, 025005, doi 10.1088/1361-6595/ab5eca: size of the hot filament (p. 5)"
   - "GRI-Mech 3.0, mechanism file grimech30.dat"
@@ -68,5 +68,5 @@ agreement: >
   conversion after slow cooling is lower than in the paper. The values are printed on the page and checked by CI.
 
 caveats: >
-  The heating power, the heat capacities and the reaction heats of the paper are not printed: constant power and NASA data
+  The values of the heating power (the profile of the plasma, Eq. 4), the heat capacities and the reaction heats of the paper are not printed: constant power and NASA data
   are CHOSEN. Which constant of the pair is off is not established. The needed cooling depends strongly on the rate set.

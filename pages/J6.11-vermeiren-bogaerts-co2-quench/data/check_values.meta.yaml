@@ -24,7 +24,7 @@ acquisition:
     to 6 figures
 conditions: 100 mbar unless the name says 1 bar; heating at constant power for 0.9753, 2.1220, 3.4584 and 4.770 ms (2
   to 5 eV); c = 0.001 unless named; NASA TM-4513 data. The last 12 rows (GRI_*, KV_*, *_c90) were computed with the thermodynamic
-  file of Ranzi et al. (ranzi-2017-thermo.csv). Cores start at the 4 eV equilibrium, tube radius 5 core radii, 100 s
+  file of Ranzi et al. (ranzi-2017-thermo.csv); the page evaluates GRI_* and KV_* with that file and the six *_c90 rows with the NASA data, within the tolerance of each row. Cores start at the 4 eV equilibrium, tube radius 5 core radii, 100 s
   in the mixed gas.
 notes: '203 rows; the script''s output, unchanged. The core rows solve the same equation as the page: they guard its
   solution, not the equation.'

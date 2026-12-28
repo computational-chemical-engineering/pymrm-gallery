@@ -305,6 +305,17 @@ def pair_ratio(kf, kr, T, thermo, reaction=(-1, 1, 1, -1)):
 
 # ---------------------------------------------------------------------------------------------- closed parcel
 HEATING = {2: 0.9753e-3, 3: 2.1220e-3, 4: 3.4584e-3, 5: 4.770e-3}        # s, marks of Fig. 1(a); see the page
+FIRST_EV = 0.2216e-3                                                      # s, mark of 1 eV in Fig. 1(a)
+
+
+def power_steps(eV, time, first=FIRST_EV):
+    """Times and powers (W per mole of CO2) of a heating that deposits 1 eV per molecule between consecutive marks of Fig. 1(a).
+
+    The marks are those of 1 eV, 2 eV and so on up to ``eV``, all stretched by ``time`` over the time of the paper.
+    """
+    marks = [0.0, first] + [HEATING[e] for e in range(2, int(eV) + 1)]
+    marks = np.array(marks) * time / HEATING[eV]
+    return marks, EV / np.diff(marks)
 
 
 class Parcel:
@@ -343,15 +354,30 @@ class Parcel:
             raise RuntimeError(s.message)
         return s
 
-    def heat(self, eV, time=None, c=C_SLOW):
-        """Heat pure CO2 with ``eV`` per molecule in ``time`` seconds at constant power, then wait for the maximum of CO.
+    def _heating(self, eV, time, c, steps):
+        """Time and state along the heating, at constant power or at the stepwise power of ``power_steps``."""
+        y = [0.0, 0.0, self.thermo.h300 / 1e5]
+        if not steps:
+            a = self._solve(self._open, y, time, args=(eV * EV / time, c))
+            return a.t, a.y
+        marks, powers = power_steps(eV, time)
+        t, out = [0.0], [np.array(y)]
+        for t0, t1, power in zip(marks[:-1], marks[1:], powers):
+            a = self._solve(self._open, out[-1], t1 - t0, args=(power, c))
+            t.extend(t0 + a.t[1:])
+            out.extend(a.y[:, 1:].T)
+        return np.array(t), np.array(out).T
 
+    def heat(self, eV, time=None, c=C_SLOW, steps=False):
+        """Heat pure CO2 with ``eV`` per molecule in ``time`` seconds, then wait for the maximum of CO.
+
+        The power is constant, or with ``steps`` it falls in steps between the marks of Fig. 1(a) (``power_steps``).
         Returns a dict with the end of the heating, the maximum and the equilibrium conversion at the enthalpy there.
         """
         time = time or HEATING[eV]
         self.T = T0
-        a = self._solve(self._open, [0.0, 0.0, self.thermo.h300 / 1e5], time, args=(eV * EV / time, c))
-        hot = a.y[:, -1]
+        a_t, a_y = self._heating(eV, time, c, steps)
+        hot = a_y[:, -1]
         T_max = self.T = float(self.thermo.temperature(self.amounts(*hot[:2]), hot[2] * 1e5, self.T))
 
         def turn(t, y, power, cc):
@@ -365,7 +391,7 @@ class Parcel:
         self.T = T_top = float(self.thermo.temperature(n, top[2] * 1e5, T_max))
         eq = self.thermo.equilibrium_at(top[2] * 1e5, self.p)[0][1]
         return dict(X=top[0], O=top[1], T=T_top, T_max=T_max, X_eq=eq, excess=top[0] - eq, ms=1e3 * (time + b.t_events[0][0]),
-                    top=top, hot=hot, path=(np.r_[a.t, time + b.t], np.c_[a.y, b.y]))
+                    top=top, hot=hot, path=(np.r_[a_t, time + b.t], np.c_[a_y, b.y]))
 
     def _given_T(self, y, T_of_t, t_end):
         s = self._solve(lambda t, x: self._made(T_of_t(t), self.amounts(*x))[:2], y[:2], t_end)
@@ -597,16 +623,16 @@ class Lab:
         return Parcel(self.kinetics(spec, share), p)
 
     # codehealth: allow params -- the conditions of one heated parcel
-    def top(self, spec, eV=4, p=1e4, time=1.0, c=C_SLOW, share=0.0):
-        """Heating and maximum of CO; ``time`` multiplies the heating time."""
-        return self.once(("top", spec, eV, p, time, c, share),
-                         lambda: self.parcel(spec, p, share).heat(eV, HEATING[eV] * time, c))
+    def top(self, spec, eV=4, p=1e4, time=1.0, c=C_SLOW, share=0.0, steps=False):
+        """Heating and maximum of CO; ``time`` multiplies the heating time; ``steps`` heats with falling power."""
+        return self.once(("top", spec, eV, p, time, c, share, steps),
+                         lambda: self.parcel(spec, p, share).heat(eV, HEATING[eV] * time, c, steps))
 
     # codehealth: allow params -- the conditions of one heated parcel
-    def quenched(self, spec, eV=4, p=1e4, time=1.0, c=C_SLOW, share=0.0, at="top"):
+    def quenched(self, spec, eV=4, p=1e4, time=1.0, c=C_SLOW, share=0.0, at="top", steps=False):
         """Conversion after an instantaneous quench at the maximum (``top``) or at the end of the heating (``hot``)."""
-        state = self.top(spec, eV, p, time, c, share)[at]
-        return self.once(("quench", spec, eV, p, time, c, share, at), lambda: self.parcel(spec, p, share).at_once(state))
+        state = self.top(spec, eV, p, time, c, share, steps)[at]
+        return self.once(("quench", spec, eV, p, time, c, share, at, steps), lambda: self.parcel(spec, p, share).at_once(state))
 
     # codehealth: allow params -- the conditions of one heated parcel
     def slow(self, spec, eV=4, p=1e4, c=C_SLOW, share=0.0, c1=C_SLOW):
@@ -670,9 +696,9 @@ def off_balance(lab, factor=26.0, pairs=(1, 2, 3), sets=tuple(SETS)):
     return {(s, j): lab.top(replace(SETS[s], scale=((f"{j}r", 1 / factor),)))["excess"] for s in sets for j in pairs}
 
 
-def scaled_sets(lab, name="GRI", factors=(0.01, 1.0, 100.0)):
+def scaled_sets(lab, name="GRI", factors=(0.01, 1.0, 100.0), eV=4):
     """The same excess when each pair of a set is multiplied as a pair, so that all pairs still fit."""
-    return {(a, b, c): lab.top(replace(NAMED[name], scale=(("1", a), ("2", b), ("3", c))))["excess"]
+    return {(a, b, c): lab.top(replace(NAMED[name], scale=(("1", a), ("2", b), ("3", c))), eV)["excess"]
             for a in factors for b in factors for c in factors}
 
 
@@ -731,7 +757,7 @@ def _check_cooling(lab, second):
     for name in ("GRI", "KV"):
         out[f"{name}_Xmax"], out[f"{name}_Xinst"] = second.top(NAMED[name])["X"], second.quenched(NAMED[name])
     out["GRI_Xslow"], out["GRI_B90"] = second.slow(NAMED["GRI"]), second.B90(NAMED["GRI"])
-    out.update({f"{name}_c90": second.c90(NAMED[name]) for name in ("GRI", "KV", "B1", "CK", "S4_rrr", "S4")})
+    out.update({f"{name}_c90": lab.c90(NAMED[name]) for name in ("GRI", "KV", "B1", "CK", "S4_rrr", "S4")})
     return out
 
 
@@ -739,7 +765,7 @@ def check_table(lab, second, paper):
     """The page's value for every row of ``check_values.csv``.
 
     ``second`` is a ``Lab`` with the thermodynamic data of Ranzi et al., used for the row that names it and for the rows
-    ``GRI_*``, ``KV_*`` and ``*_c90``, which were computed with those data. ``paper`` holds X, the O density and T.
+    ``GRI_*`` and ``KV_*``, which were computed with those data. The six ``*_c90`` rows are evaluated with the data of ``lab``. ``paper`` holds X, the O density and T.
     """
     out = _check_ratios(lab, second, paper)
     for name in NAMED:
@@ -750,13 +776,21 @@ def check_table(lab, second, paper):
             out.update(_check_parcel(lab, name, eV))
     out.update(_check_cooling(lab, second))
     for name, r, p in CORE_ROWS:
-        out[f"{name}_core_{r * 1e3:g}mm_{p / 100:g}mbar_kept"] = without_grid_error(lab, NAMED[name], CoreSpec(r, p))
+        out[f"{name}_core_{r * 1e3:g}mm_{p / 100:g}mbar_kept"] = without_grid_error(lab, NAMED[name], CoreSpec(r, p), (name, r, p) in FINE_ROWS)
     return out
 
 
-def without_grid_error(lab, spec, core):
-    """CO kept, extrapolated from the grids m = 1 and m = 2 with the second order of the scheme (Richardson)."""
-    coarse, fine = (lab.core(spec, replace(core, m=m))["kept"] for m in (1, 2))
+# core rows at 1 bar whose gap to the SciPy route is within a factor 3 of the bound with 150 steps: run with 300
+FINE_ROWS = {("B1", 3e-3, 1e5), ("S4", 3e-3, 1e5)}
+
+
+def without_grid_error(lab, spec, core, halved=False):
+    """CO kept, extrapolated from the grids m = 1 and m = 2 with the second order of the scheme (Richardson).
+
+    With ``halved`` the marching step is halved (300 steps instead of 150).
+    """
+    steps = 2 * core.steps if halved else core.steps
+    coarse, fine = (lab.core(spec, replace(core, m=m, steps=steps))["kept"] for m in (1, 2))
     return fine + (fine - coarse) / 3
 
 

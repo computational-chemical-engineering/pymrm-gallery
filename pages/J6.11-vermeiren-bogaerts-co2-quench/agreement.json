@@ -84,6 +84,30 @@
       "basis": "chosen",
       "note": "O atoms at the maximum, DIGITISED; set with the planning value known"
     },
+    "c4_slow_S4": {
+      "kind": "value",
+      "value": 0.1959822262348099,
+      "rtol": 0.01
+    },
+    "c4_slow_paper": {
+      "kind": "value",
+      "value": 0.2738,
+      "rtol": 0.001
+    },
+    "c4_steps_change": {
+      "kind": "bound",
+      "value": 0.0006844645676847838,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "conversion after the quench, power in steps against constant power, 2 to 5 eV; set with the value known"
+    },
+    "c4_T_max_steps": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.19260810639412182,
+      "min_margin": 0.02,
+      "note": "of 3 (3, 4 and 5 eV) within 2 %, DIGITISED, power in steps"
+    },
     "c5_printed": {
       "kind": "bound",
       "value": 0.10834306461928989,
@@ -131,7 +155,12 @@
       "value": 0.00016726585802773197,
       "max": 0.005,
       "basis": "chosen",
-      "note": "27 sets: each pair of GRI-Mech times 0.01, 1 or 100"
+      "note": "27 sets: each pair of GRI-Mech times 0.01, 1 or 100 (4 eV, 100 mbar)"
+    },
+    "c6_wide_max": {
+      "kind": "value",
+      "value": 0.0010029953169159445,
+      "rtol": 0.05
     },
     "c7_paper": {
       "kind": "value",
@@ -280,6 +309,45 @@
       "value": 4.184626040464498,
       "rtol": 0.02
     },
+    "c8_c_KV2": {
+      "kind": "value",
+      "value": 1.6232381847429964,
+      "rtol": 0.02
+    },
+    "c8_pair1_slow": {
+      "kind": "value",
+      "value": 0.42619702247630203,
+      "rtol": 0.03
+    },
+    "c8_c_KV_50mbar": {
+      "kind": "value",
+      "value": 0.39836494057815663,
+      "rtol": 0.02
+    },
+    "c8_kept100_min": {
+      "kind": "value",
+      "value": 0.9322954341276212,
+      "rtol": 0.01
+    },
+    "c8_kept100_max": {
+      "kind": "value",
+      "value": 0.9841477688183763,
+      "rtol": 0.01
+    },
+    "c8_c70_ratio": {
+      "kind": "bound",
+      "value": 6.270822711895002,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "c of the five sets over c of Table S4 for seven tenths; set with the value known"
+    },
+    "c8_ratio_all": {
+      "kind": "bound",
+      "value": 4.4103081661884165,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "smallest c over c of Table S4: five sets at 7, 8, 9 tenths, pair 3 of GRI-Mech times 0.5 to 100, pair 3 of Kotov et al. times 2; each above 1, set with the value known"
+    },
     "c12_min": {
       "kind": "bound",
       "value": 0.7443650501051601,
@@ -312,6 +380,16 @@
     "c12_fifth_B1": {
       "kind": "value",
       "value": 0.1383391331440262,
+      "rtol": 0.02
+    },
+    "c12_fifth_min": {
+      "kind": "value",
+      "value": 0.6515497311500341,
+      "rtol": 0.02
+    },
+    "c12_fifth_max": {
+      "kind": "value",
+      "value": 0.8339318215024981,
       "rtol": 0.02
     },
     "c12_fifth_rest": {
@@ -362,10 +440,10 @@
     },
     "c15_gap": {
       "kind": "bound",
-      "value": 0.0008742892421453874,
-      "max": 0.001,
+      "value": 0.36189311215843273,
+      "max": 1.0,
       "basis": "chosen",
-      "note": "ring model against the SciPy route, 17 rows, both without grid error"
+      "note": "ring model against the SciPy route, 20 rows, gap over the tolerance of each row, both extrapolated from two grids"
     },
     "c17_heat": {
       "kind": "bound",
@@ -403,26 +481,11 @@
     "c7_equilibrium": [
       "69 %"
     ],
-    "c1_rho2_3000": [
-      "26"
-    ],
     "c7_low": [
       "59 %"
     ],
     "c7_high": [
       "68 %"
-    ],
-    "c8_c_min": [
-      "at least 3"
-    ],
-    "c8_c_GRI": [
-      "40"
-    ],
-    "c8_c_max": [
-      "134"
-    ],
-    "c8_c_S4": [
-      "0.03"
     ]
   },
   "breaks": {
@@ -465,6 +528,18 @@
     "c4_O": [
       "constants of van den Bekerom et al. for Table S4"
     ],
+    "c4_steps_change": [
+      "heating ten times slower, power in steps against constant power (sensitivity)"
+    ],
+    "c4_T_max_steps": [
+      "constants of van den Bekerom et al. for Table S4, power in steps"
+    ],
+    "c4_slow_paper": [
+      "quenched bar read for the bar after slow cooling"
+    ],
+    "c4_slow_S4": [
+      "constants of van den Bekerom et al. for the slowly cooled parcel"
+    ],
     "c4_T_miss_2eV": [
       "CO2 that takes up less heat"
     ],
@@ -493,6 +568,15 @@
       "Table S4 counted among the sets whose pairs fit"
     ],
     "c6_wide": [
+      "Table S4 counted among the sets whose pairs fit"
+    ],
+    "c6_wide_max": [
+      "Table S4 counted among the sets whose pairs fit"
+    ],
+    "c8_c70_ratio": [
+      "Table S4 counted among the sets whose pairs fit"
+    ],
+    "c8_ratio_all": [
       "Table S4 counted among the sets whose pairs fit"
     ],
     "c6_scaled": [
@@ -543,6 +627,21 @@
     "c8_OOM10": [
       "pair 3 of GRI-Mech times 3 in place of 10"
     ],
+    "c8_pair1_slow": [
+      "pair 1 of GRI-Mech times 0.1 in place of 0.01 (sensitivity)"
+    ],
+    "c8_c_KV2": [
+      "pair 3 of Kotov et al. times 3 in place of 2 (sensitivity)"
+    ],
+    "c8_c_KV_50mbar": [
+      "100 mbar in place of 50 mbar for Kotov et al."
+    ],
+    "c8_kept100_min": [
+      "c = 10 in place of c = 100 for the share kept"
+    ],
+    "c8_kept100_max": [
+      "c = 10 in place of c = 100 for the share kept"
+    ],
     "c9_max": [
       "rates at 1 bar for those at 100 mbar"
     ],
@@ -568,6 +667,12 @@
       "dt = dZ / c_C in the ring equation"
     ],
     "c12_fifth_B1": [
+      "1/25 of the gas hot in place of a fifth"
+    ],
+    "c12_fifth_min": [
+      "1/25 of the gas hot in place of a fifth"
+    ],
+    "c12_fifth_max": [
       "1/25 of the gas hot in place of a fifth"
     ],
     "c12_fifth_rest": [
@@ -602,7 +707,7 @@
     ]
   },
   "rows": {
-    "defined": 37,
-    "recorded": 37
+    "defined": 45,
+    "recorded": 45
   }
 }

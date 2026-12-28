@@ -16,25 +16,25 @@
 
 # %% [markdown]
 # ---
-# title: "Vermeiren and Bogaerts (2020): why heated CO2 passes its equilibrium there, and how fast it must cool"
-# description: "A published kinetic model of CO2 splitting gives 81 % conversion for CO2 that is only heated, where chemical equilibrium has 69 %. The page tests the printed rate constants against equilibrium, finds the pair that makes most of the difference, and repeats the calculation with sets whose pairs fit."
+# title: "Vermeiren and Bogaerts (2020): why heated CO2 passes its equilibrium there, and what that means for cooling"
+# description: "A published kinetic model of CO2 splitting gives 81 % conversion for CO2 that is only heated, where chemical equilibrium has 69 %. The page tests the printed rate constants against equilibrium, finds the pair that makes most of the difference, and repeats the calculation with sets whose pairs fit. The sets that fit ask for faster cooling than the printed constants do, but they differ too much to give one cooling rate."
 # categories: [sec:J, struct:S1, struct:S6, tier:T3, data:tier2]
 # date: 2026-12-28
 # ---
 #
-# # Vermeiren and Bogaerts (2020): why heated CO2 passes its equilibrium there, and how fast it must cool
+# # Vermeiren and Bogaerts (2020): why heated CO2 passes its equilibrium there, and what that means for cooling
 #
 # **Catalog ID:** `J6.11` · **Structures:** `S1`, `S6` · **Tier:** T3
 #
-# **Vermeiren and Bogaerts (2020) calculate that CO2 heated with 4 eV per molecule at 100 mbar, without any plasma effect, keeps 81 % conversion when it is cooled at once;
-# chemical equilibrium at that energy has 69 %. Most of the difference comes from one pair of their rate constants: at 3000 K the printed constants of CO2 + O → CO + O2 and
-# of its reverse have a ratio 26 times the equilibrium constant. With that pair made to fit, or with published sets whose pairs fit, the same calculation gives 59 % to 68
-# %. The advice of the paper, to cool fast at the maximum, stands, and faster cooling is needed: to keep nine tenths of the CO, the cooling constant c of the paper must be
-# at least 3, and with some sets 40 to 134, where the printed constants ask for 0.03. The authors ask for caution with their absolute values and rely on the trends.**
+# Hot CO2 splits into CO and oxygen, and the CO burns back to CO2 unless the gas is cooled fast. For CO2 that is only heated, with 4 eV per molecule at 100 mbar and no plasma effect,
+# and cooled at once at its highest conversion, Vermeiren and Bogaerts (2020) calculate that 81 % stays split, where chemical equilibrium at that energy has 69 %.
+# **Most of the difference comes from one pair of their rate constants: those printed for CO2 + O → CO + O2 and for its reverse have a ratio more than twenty times the equilibrium
+# constant, and with that pair made to fit, or with published sets whose pairs fit, the same calculation gives 59 % to 68 %.** Their advice, to cool fast from the highest conversion,
+# stands; the five sets tried here whose pairs fit all ask for faster cooling than the printed constants do, but they differ too much to give one cooling rate. The authors ask for caution with
+# their absolute values and rely on the trends, so use neither the conversion nor a single cooling rate as a design value.
 #
-# In these sentences *conversion* is the share of the CO2 that has been split; 4 eV per molecule is 386 kJ per mole of CO2;
-# *cooled at once* means that the gas drops to 300 K so fast that nothing reacts on the way (a *quench*); and $c$ multiplies the heat loss
-# by plain conduction in a tube of 7 mm radius, so $c = 1$ is conduction alone. "Fit" means that the ratio of the two constants equals the equilibrium
+# In these sentences *conversion* is the share of the CO2 that has been split; 4 eV per molecule is 386 kJ per mole of CO2; *cooled at once* means that the gas drops to 300 K so fast
+# that nothing reacts on the way (a *quench*). "Fit" means that the ratio of the two constants equals the equilibrium
 # constant, as it must when both describe the same reaction in both directions.
 
 # %%
@@ -105,12 +105,16 @@ COLOR = {"S4": "#D55E00", "S4_N5new": "#0072B2", "S4_N2new": "#56B4E9", "S4_rrr"
 # information.
 #
 # The authors do not present the number as exact. They write that they "focus more on the overall trends, rather than on the absolute values"
-# (p. 7), because uncertain rate constants "can lead to higher deviations at the higher temperatures considered here" (above 2000 K, p. 7), and
+# (p. 7), because uncertainties in the neutral reactions "can lead to higher deviations at the higher temperatures considered here", above the 2000 K of the study they quote (p. 7), and
 # that their values "should thus be considered with caution" while the trends "should be reliable" (p. 33). Pages are those of the authors' manuscript.
 #
 # **Others on the same question.** That the constants of a reaction and its reverse must have the equilibrium constant as ratio is textbook knowledge.
-# Van de Steeg et al. (2021, p. 2877) compared three sets used for hot CO2 (Butylkin, GRI-Mech, and one from the NIST database) and state that all of them come reasonably close to the
-# equilibrium composition; the table tested here is not among the three. Wolf et al. (2020, introduction) cite earlier work for a cooling rate of at
+# Van de Steeg et al. (2021) compared three sets used for hot CO2: Butylkin, GRI-Mech, and one derived from the NIST database, which Kozak et al., Koelman et al. and Pietanza et al. used (p. 2877).
+# They state that all three reasonably approach the equilibrium composition at long times (p. 2877), and that with the Kozak scheme the production of CO from CO2 + O exceeds that from the splitting
+# of CO2 at 120 mbar, which gives a negative O atom production rate that they call physically unfeasible (p. 2880). How Table S4 differs from these sets was not checked. Wolf et al. (2020, section on model accuracy) write of the
+# chemical mechanism they use that thermodynamic consistency is ensured while its characteristic time scales remain to be validated. Van den Bekerom et al. (2019, p. 8) already ran a parcel in which the plasma only heats the gas, with
+# 8 pairs of balanced reactions. Kotov and Koelman (2019, section 3.3 and the text after it) report that technical mistakes in the input file of the Kozak-Bogaerts-Koelman model had to be corrected; whether this touches Table S4 was not checked.
+# Wolf et al. (2020, introduction) cite global kinetics models for a cooling rate of at
 # least $10^6$ K/s and model a hot core that mixes with colder gas; Kotov et al. (2023) do the latter for a microwave torch near
 # atmospheric pressure, without turbulence, and compare with measured conversions. The test of a rate set is therefore not new; its application
 # to this table is what the page adds.
@@ -131,7 +135,7 @@ COLOR = {"S4": "#D55E00", "S4_N5new": "#0072B2", "S4_N2new": "#56B4E9", "S4_rrr"
 #
 # $$\frac{dn_i}{dt} = V\sum_j\nu_{ij}r_j,\qquad \frac{dH}{dt} = q(t) - V P_{ext},\qquad P_{ext} = c\,\frac{8\lambda(T)}{R^2}(T-300\,\mathrm{K}),$$
 #
-# with $\lambda = (0.071\,T - 2.33)\cdot10^{-3}$ W/(m K) and $R = 7$ mm (Eq. 9, p. 11). The enthalpy $H$ replaces the paper's temperature equation (Eq. 8), whose heat capacity
+# with $\lambda = (0.071\,T - 2.33)\cdot10^{-3}$ W/(m K) and $R = 7$ mm (Eq. 9, p. 11). The factor $c$ is the cooling constant of the paper: it multiplies the heat loss by plain conduction in a tube of 7 mm radius, so $c = 1$ is conduction alone. The enthalpy $H$ replaces the paper's temperature equation (Eq. 8), whose heat capacity
 # ratio and reaction heats are not given as numbers.
 #
 # **The story of a parcel.** CO2 at 300 K is heated with 2 to 5 eV per molecule. After the heating the conversion still rises for some
@@ -153,15 +157,15 @@ COLOR = {"S4": "#D55E00", "S4_N5new": "#0072B2", "S4_N2new": "#56B4E9", "S4_rrr"
 #
 # **CHOSEN by this page:**
 #
-# - The heating power of the thermal case is not printed. Constant power is used, over the times at which the plasma of Fig. 1(a) has received 2, 3, 4 and 5 eV (0.975, 2.12, 3.46 and 4.77 ms, DIGITISED).
+# - The thermal case gets the power profile of the plasma (Eq. 4, p. 9), whose values are not printed. The marks of Fig. 1(a) show that this power falls: the first eV takes 0.22 ms, the fourth 1.34 ms (DIGITISED). For simplicity constant power is used, over the times at which the plasma has received 2, 3, 4 and 5 eV (0.975, 2.12, 3.46 and 4.77 ms). Power that falls in steps between these marks is run in R3.
 # - The factors of N4 are printed for CO2, CO and O2 (7, 3, 12). For M = O the factor 1 is taken.
 # - Heats and equilibrium constants come from the NASA data of page `J6.10`.
 # - Slow cooling lasts 1000 s, the time at 300 K after a quench 100 s, "nine tenths of the CO" is the target for cooling.
 # - *Made to fit*: one constant of a pair is kept and the other is computed from it and $K(T)$. Which of the two is off is not established, so both ways are run.
 #
-# **The rate sets.** Beside Table S4: Van den Bekerom et al. (2019, Table 1), eight pairs with both constants printed, which they take from den Harder and Butylkin; GRI-Mech 3.0, a
+# **The rate sets.** Beside Table S4: Van den Bekerom et al. (2019, Table 1), eight pairs with both constants printed, which they take from den Harder and Butylkin (van de Steeg et al. write that the rates obtained with the Butylkin data set "overestimate CO production consistently, even beyond the error margins", p. 2880); GRI-Mech 3.0, a
 # combustion mechanism, read from its own file; the CO2 set of Kotov et al. (2023, Table 2), GRI-Mech for most rows and two other
-# compilations for two rows with O2 and O as partner; the gas-phase file of Ranzi et al. (2017), made for biomass pyrolysis; and Table S4 with all three
+# compilations for two rows with O2 and O as partner (its rows with C atoms are left out, as for Table S4); the gas-phase file of Ranzi et al. (2017), made for biomass pyrolysis; and Table S4 with all three
 # pairs made to fit (recombination constants kept). GRI-Mech, Kotov and Ranzi print one direction and get the other from equilibrium, so they
 # fit by construction, and they have nearly the same N5: they are not three independent witnesses. No set is called the best here; van de Steeg et al. recommend GRI-Mech and ask for a
 # new evaluation.
@@ -269,7 +273,7 @@ claims.bound("c2_pairs_min", B1_PAIRS.min(), min=0.4, basis="chosen", note="the 
 claims.bound("c2_pairs_max", B1_PAIRS.max(), max=1.1, basis="chosen", note="same")
 say("""**The two printed constants of pair 2 have a ratio about 26 times the equilibrium constant.** The factor is <<a:.1f>>, <<b:.1f>> and <<c:.1f>> at 2000, 3000 and 4000 K, and
 <<d:.1f>> at 3000 K with the second set of thermodynamic data. N2 and N5 are taken from two different papers (references S32 and S36 of the supporting information), so
-a fit is not built in. The authors state that the uncertainty of their neutral reactions can be larger above 2000 K (p. 7).
+a fit is not built in. The authors state that uncertain constants of the neutral reactions can lead to larger deviations at their temperatures, above the 2000 K of the study they quote (p. 7).
 Which of the two constants is off is **not established**: at 3000 K, N2 is close to the value of van den Bekerom et al. (<<e:.2f>> times), and N5 is <<f:.1f>> times below theirs; against the
 file of Ranzi et al. N2 is <<g:.1f>> times higher and N5 <<h:.1f>> times lower.
 
@@ -300,7 +304,7 @@ claims.bound("c3_drawn_rates", OWN["drawn"], min=0.95, max=1.05, basis="chosen",
 say("""At that maximum (<<X:.1f>> % conversion, <<T:.0f>> K, <<O:.4f>> O atoms per CO2 fed) the drawn rates of CO2 + O → CO + O2 and of its reverse are equal within
 <<d:.0f>> %: the pair is at rest. At chemical equilibrium the product of the amounts, $n_{CO}n_{O_2}/(n_{CO_2}n_O)$, would equal $K$; here it is <<q:.0f>> times $K$, which is what
 the ratio of R1 demands. For O2 = 2 O the same quotient is <<r:.4f>> times $K$: the gas has far fewer O atoms than an equilibrium gas. For the sum of
-pairs 1 and 2, 2 CO2 = 2 CO + O2, the printed constants are off by a factor of <<s:.2f>> only (3000 K), which fits the finding of `J6.10` that the end state looks like an
+pairs 1 and 2, 2 CO2 = 2 CO + O2, the printed constants are off by a factor of <<s:.2f>> only (3000 K, M = CO2), which fits the finding of `J6.10` that the end state looks like an
 equilibrium without O atoms. Energy does not forbid the state (it holds <<e:.2f>> of the 4 eV supplied); the sets whose pairs fit do not lead there (R3).""",
     X=100 * PAPER[0], T=PAPER[2], O=OWN["n"][3], d=100 * abs(OWN["drawn"] - 1), q=OWN["Q"][1], r=OWN["Q"][2], e=OWN["e"], s=rho_at[3000][0] * RHO["main"])
 
@@ -369,6 +373,17 @@ claims.bound("c4_rms", S4_SCORE["rms"], max=5, basis="chosen", note="points of c
 claims.count("c4_T_max", np.abs(S4_SCORE["T_miss"][1:]), 0.02, above=False, min_margin=0.02, note="of 3 (3, 4 and 5 eV) within 2 %, DIGITISED; the rule set before the run asked for all three")
 claims.value("c4_T_miss_2eV", S4_SCORE["T_miss"][0], rtol=0.02)
 claims.bound("c4_O", S4_SCORE["O"] / OWN["n"][3] - 1, min=-0.2, max=0.2, basis="chosen", note="O atoms at the maximum, DIGITISED; set with the planning value known")
+claims.value("c4_slow_S4", SLOW["S4"], rtol=0.01)
+claims.value("c4_slow_paper", BARS["slow"][2] / 100, rtol=1e-3)
+EVS = (2, 3, 4, 5)
+STEP_T = np.array([lab.top(NAMED["S4"], e, steps=True)["T_max"] for e in EVS])
+STEP_MISS = STEP_T / BARS["T_max"] - 1
+STEP_DX = max(abs(lab.quenched(NAMED["S4"], e, steps=True) - lab.quenched(NAMED["S4"], e)) for e in EVS)
+claims.bound("c4_steps_change", STEP_DX, max=1e-3, basis="chosen", note="conversion after the quench, power in steps against constant power, 2 to 5 eV; set with the value known")
+claims.count("c4_T_max_steps", np.abs(STEP_MISS[1:]), 0.02, above=False, min_margin=0.02, note="of 3 (3, 4 and 5 eV) within 2 %, DIGITISED, power in steps")
+say("""**Power that falls.** The plasma power of Fig. 1(a) falls (the first eV takes <<a:.2f>> ms, the fourth <<b:.2f>> ms). With power that is constant between its marks, 1 eV per interval, in place of constant power over the whole time, the conversions after the quench of Table S4 change by at most
+<<c:.2f>> points, and the highest temperature at 2 to 5 eV is <<d:.0f>> to <<e:.0f>> K lower; then <<n:d>> of the three at 3 to 5 eV is within 2 % of the drawn temperature, not <<m:d>>.""",
+    a=1e3 * M.FIRST_EV, b=1e3 * (M.HEATING[4] - M.HEATING[3]), c=100 * STEP_DX, d=min(S4_SCORE["T_max"] - STEP_T), e=max(S4_SCORE["T_max"] - STEP_T), n=claims["c4_T_max_steps"], m=claims["c4_T_max"])
 TIMES["parcels"] = time.time() - _s
 
 # %%
@@ -390,6 +405,7 @@ OFF = M.off_balance(lab)
 OFF_2 = [v for (s, j), v in OFF.items() if j == 2]
 OFF_REST = [v for (s, j), v in OFF.items() if j != 2]
 SCALED = M.scaled_sets(lab)
+SCALED_2EV = M.scaled_sets(lab, eV=2)
 FIT = {s: POINT[s]["excess"] for s in SETS}
 CASES = [(2, P_LOW), (3, P_LOW), (4, P_LOW), (5, P_LOW), (4, P_HIGH)]
 WIDE = {s: [lab.top(NAMED[s], e, p)["excess"] for e, p in CASES] for s in ("S4", *SETS)}
@@ -404,19 +420,20 @@ claims.bound("c5_converse", min(OFF_2), min=0.1, basis="chosen", note="only pair
 claims.bound("c5_converse_rest", max(OFF_REST), max=0.05, basis="chosen", note="only pair 1 or pair 3 off by 26; set with the planning value known")
 claims.bound("c6_sets", max(FIT.values()), max=0.005, basis="chosen", note="five sets whose pairs fit, 4 eV, 100 mbar; set with the planning value known")
 claims.bound("c6_wide", max(max(WIDE[s]) for s in SETS), max=0.005, basis="chosen", note="the same at 2, 3, 5 eV and at 1 bar")
-claims.bound("c6_scaled", max(SCALED.values()), max=0.005, basis="chosen", note="27 sets: each pair of GRI-Mech times 0.01, 1 or 100")
+claims.bound("c6_scaled", max(SCALED.values()), max=0.005, basis="chosen", note="27 sets: each pair of GRI-Mech times 0.01, 1 or 100 (4 eV, 100 mbar)")
+claims.value("c6_wide_max", max(max(WIDE[s]) for s in SETS), rtol=0.05)
 say("""**Pair 2 makes the excess (4 eV, 100 mbar).** With both constants of pair 2 as printed, the maximum lies <<a:.1f>> to <<b:.1f>> points above equilibrium, whatever is done to the other pairs (<<n:d>> combinations). With pair 2 made to
 fit by either constant it lies at most <<c:.1f>> point above (<<m:d>> combinations). The reverse test agrees: put only pair 2 out of balance by 26 in the five sets that fit, and the excess
 is <<d:.1f>> to <<e:.1f>> points; pair 1 or pair 3 out of balance by the same factor gives at most <<f:.1f>>. In Table S4 the excess goes when N5 is raised <<g:.1f>> times.
 
-**Sets whose pairs fit do not pass equilibrium here.** The five sets stay within <<h:.2f>> points above it at 2 to 5 eV and at 1 bar, and so do 27 more, made by multiplying each pair of GRI-Mech as a pair by 0.01, 1 or 100 (at most <<i:.2f>> points). Table S4 passes it in
-all five cases, by <<j:.1f>> points at 2 eV and <<k:.1f>> at 5 eV.
+**Sets whose pairs fit do not pass equilibrium here.** The five sets stay within <<h:.2f>> points above it at 2 to 5 eV (100 mbar) and at 4 eV and 1 bar. At 4 eV and 100 mbar so do 27 more, made by multiplying each pair of GRI-Mech as a pair by 0.01, 1 or 100
+(at most <<i:.2f>> points); at 2 eV one of these passes it by <<w:.1f>> points, against <<j:.1f>> for Table S4. Table S4 passes it in all five cases, by <<j:.1f>> points at 2 eV and <<k:.1f>> at 5 eV.
 
-**The conversion that is left.** After the quench at 4 eV the five sets and Table S4 with pair 2 made to fit give <<o:.1f>> to <<p:.1f>> %; the paper has <<q:.1f>> % (DIGITISED; printed as 81 %), Table S4 in this page's parcel <<r:.1f>> %. The heating
-power is not printed; ten times faster or slower heating leaves the excess of Table S4 at <<t:.1f>> and <<u:.1f>> points.""",
+**The conversion that is left.** After the quench at 4 eV the five sets and Table S4 with pair 2 made to fit give <<o:.1f>> to <<p:.1f>> %; the paper has <<q:.1f>> % (DIGITISED; printed as 81 %), Table S4 in this page's parcel <<r:.1f>> %. The values of the heating
+power are not printed; ten times faster or slower heating leaves the excess of Table S4 at <<t:.1f>> and <<u:.1f>> points.""",
     a=100 * min(KEPT), b=100 * max(KEPT), c=100 * max(REBUILT), n=len(KEPT), m=len(REBUILT), d=100 * min(OFF_2), e=100 * max(OFF_2), f=100 * max(OFF_REST), g=lab.balance_factor(),
     h=100 * max(max(WIDE[s]) for s in SETS), i=100 * max(SCALED.values()), j=100 * WIDE["S4"][0], k=100 * WIDE["S4"][3], o=100 * min(v for s, v in QUICK.items() if s != "S4"),
-    p=100 * max(v for s, v in QUICK.items() if s != "S4"), q=BARS["quick"][2], r=100 * QUICK["S4"], t=100 * lab.top(NAMED["S4"], time=0.1)["excess"], u=100 * lab.top(NAMED["S4"], time=10.0)["excess"])
+    p=100 * max(v for s, v in QUICK.items() if s != "S4"), q=BARS["quick"][2], r=100 * QUICK["S4"], t=100 * lab.top(NAMED["S4"], time=0.1)["excess"], u=100 * lab.top(NAMED["S4"], time=10.0)["excess"], w=100 * max(SCALED_2EV.values()))
 LOW, HIGH = min(v for s, v in QUICK.items() if s != "S4"), max(v for s, v in QUICK.items() if s != "S4")
 claims.value("c7_paper", BARS["quick"][2] / 100, rtol=1e-3)
 claims.value("c7_equilibrium", EQ[1], rtol=1e-4)
@@ -450,14 +467,16 @@ for k, v in SCORES.items():
     print(f"{k:<40} {rounded(v['quick'], '7.1f')} {v['rms']:10.1f} {v['rms_slow']:8.1f} {v['T_max'][0]:14.0f} {v['T_max'][2]:15.0f} {100 * v['X']:29.1f} {v['T']:9.0f} {v['ms']:5.1f} {100 * v['excess']:12.1f} {100 * v['rebuilt']:20.1f}")
 print(f"{'paper (DIGITISED)':<40} {rounded(BARS['quick'], '7.1f')} {'':>19} {BARS['T_max'][0]:14.0f} {BARS['T_max'][2]:15.0f} {100 * PAPER[0]:29.1f} {single['T_at_max']:9.0f} {single['time_of_max_after_start']:5.1f}")
 BEST = SCORES["the same, and N4 times 0.478"]
+_c = OWN["n"] / OWN["n"].sum() * P_LOW / (M.KB * PAPER[2])                            # number densities at the paper's maximum
+N4_NO12 = np.divide(*(lab.kinetics(sp).constants(PAPER[2], _c)[1][0] for sp in (Spec("S4", n4_factors=(7, 3, 1, 1)), NAMED["S4"])))
 claims.bound("c5_readings_printed", min(v["excess"] for v in SCORES.values()), min=0.05, basis="chosen", note="the verdict on pair 2 under all 7 readings, printed constants")
 claims.bound("c5_readings_rebuilt", max(v["rebuilt"] for v in SCORES.values()), max=0.005, basis="chosen", note="the same with pair 2 made to fit")
 claims.value("c4_rms_less_heat", BEST["rms"], rtol=0.05)
 say("""The verdict does not depend on the reading: the excess stays at <<a:.1f>> to <<b:.1f>> points and pair 2 made to fit takes it below zero in all <<n:d>>. As printed, the highest temperature at 2 eV is <<c:.0f>> % below the drawn one (<<n2:d>> of the three at 3 to 5 eV are within the 2 % that the page had set, the third
 is off by <<c5:.1f>> %). With less heat in CO2 and the drawn rate of N4 the bars are met within <<d:.1f>> points (rms, as printed <<e:.1f>>), so these two explain most of the gap between 77 and 81 % in this model. The first is inferred from the temperatures, since the heat capacity is not printed; why Fig. S2 draws N4 at about half
-of its table value is not established. The factors 7, 3, 12 on N1 too do as well on the bars (<<f:.1f>>) but miss the temperature at 4 eV by <<g:.0f>> K.""",
+of its table value is not established: leaving out the factor 12 for O2 would lower N4 at the paper's maximum to <<w:.2f>> of its value, so the match with the drawn rate is a fit, not a proof. The factors 7, 3, 12 on N1 too do as well on the bars (<<f:.1f>>) but miss the temperature at 4 eV by <<g:.0f>> K.""",
     a=100 * min(v["excess"] for v in SCORES.values()), b=100 * max(v["excess"] for v in SCORES.values()), n=len(SCORES), c=-100 * S4_SCORE["T_miss"][0], n2=claims["c4_T_max"], c5=100 * S4_SCORE["T_miss"][3],
-    d=BEST["rms"], e=S4_SCORE["rms"], f=SCORES["the factors 7, 3, 12 on N1 too"]["rms"], g=BARS["T_max"][2] - SCORES["the factors 7, 3, 12 on N1 too"]["T_max"][2])
+    d=BEST["rms"], e=S4_SCORE["rms"], f=SCORES["the factors 7, 3, 12 on N1 too"]["rms"], g=BARS["T_max"][2] - SCORES["the factors 7, 3, 12 on N1 too"]["T_max"][2], w=N4_NO12)
 TIMES["which pair"] = time.time() - _s
 
 # %% [markdown]
@@ -478,7 +497,7 @@ claims.bound("c11_gain", min(gain.values()), min=0.03, basis="chosen", note="que
 claims.bound("c11_slow", max(SLOW[s] for s in SETS), max=0.12, basis="chosen", note="conversion left after slow cooling, five sets; set with the planning value known")
 claims.bound("c11_same_end", max(ENDS.values()), max=1e-3, basis="identity", note="near equilibrium the gas forgets how much energy it got, for any such set of constants")
 say("""Both parts stay, with every set. A quench at the maximum gives <<a:.0f>> to <<b:.0f>> points more than at the end of this heating. Slow cooling ruins the result more than in the paper: the five sets whose pairs fit
-keep <<c:.0f>> to <<d:.0f>> %, Table S4 here <<e:.0f>> %, the paper 27 to 28 % (p. 32). What shrinks is the gain of moderate cooling, which the paper calls "already significant" at $c = 0.01$ (p. 33): from slow cooling to $c = 0.01$ Table S4 rises to <<f:.0f>> %, the five sets to
+keep <<c:.0f>> to <<d:.0f>> %, Table S4 here <<e:.0f>> %, the paper 27 to 28 % (p. 32). What shrinks is the gain of moderate cooling, which the paper calls "already significant for moderate cooling" (c = 0.01 against $10^{-3}$) for its Fig. 13, where $c$ holds during the heating too (p. 33): from slow cooling to $c = 0.01$ Table S4 rises to <<f:.0f>> %, the five sets to
 <<g:.0f>> to <<h:.0f>> %. (That 3, 4 and 5 eV end at the same value after slow cooling is an identity of such kinetics, not a finding: while the gas is near equilibrium it forgets its history.)""",
     a=100 * min(gain.values()), b=100 * max(gain.values()), c=100 * min(SLOW[s] for s in SETS), d=100 * max(SLOW[s] for s in SETS), e=100 * SLOW["S4"], f=100 * SOME["S4"],
     g=100 * min(SOME[s] for s in SETS), h=100 * max(SOME[s] for s in SETS))
@@ -492,14 +511,24 @@ keep <<c:.0f>> to <<d:.0f>> %, Table S4 here <<e:.0f>> %, the paper 27 to 28 % (
 _s = time.time()
 C90 = {s: lab.c90(NAMED[s], share=SHARE) for s in LABEL}
 C80 = {s: lab.c90(NAMED[s], share=0.8) for s in ("S4", *SETS)}
+C70 = {s: lab.c90(NAMED[s], share=0.7) for s in ("S4", *SETS)}
 B90 = {s: lab.B90(NAMED[s]) for s in LABEL}
 B90_BAR = {s: lab.B90(NAMED[s], p=P_HIGH) for s in ("S4", *SETS)}
 EQ9 = M.law_rate(lab.thermo, M.Parcel.amounts(*POINT["S4"]["top"][:2]), 3000.0, P_LOW)
-print("cooling that keeps nine tenths of the CO      c of Eq. 9   c for eight tenths   straight line to 300 K, K/s   the same at 1 bar   ratio")
+print("cooling that keeps nine tenths of the CO      c of Eq. 9   c for eight tenths   c for seven tenths   straight line to 300 K, K/s   the same at 1 bar   ratio")
 for s in LABEL:
-    print(f"{LABEL[s]:<44} {C90[s]:11.3g} " + (f"{C80[s]:16.3g}" if s in C80 else " " * 16) + f" {B90[s]:24.3g}" + (f" {B90_BAR[s]:22.3g} {B90_BAR[s] / B90[s]:10.0f}" if s in B90_BAR else ""))
-OOM = {f: replace(NAMED["GRI"], scale=(("3", f),)) for f in (0.5, 1.0, 2.0, 3.0, 10.0)}
+    print(f"{LABEL[s]:<44} {C90[s]:11.3g} " + (f"{C80[s]:16.3g}" if s in C80 else " " * 16) + (f"{C70[s]:20.3g}" if s in C70 else " " * 20) + f" {B90[s]:24.3g}" + (f" {B90_BAR[s]:22.3g} {B90_BAR[s] / B90[s]:10.0f}" if s in B90_BAR else ""))
+OOM = {f: replace(NAMED["GRI"], scale=(("3", f),)) for f in (0.5, 1.0, 2.0, 3.0, 10.0, 30.0, 100.0)}
 OOM_C = {f: lab.c90(s) for f, s in OOM.items()}
+OOM_70 = {f: lab.c90(OOM[f], share=0.7) for f in (30.0, 100.0)}
+KV_PAIR3 = lambda f: replace(NAMED["KV"], scale=(("3", f),))
+KV2_C = {share: lab.c90(KV_PAIR3(2.0), share=share) for share in (SHARE, 0.7)}
+KV_50 = lab.c90(NAMED["KV"], p=5e3)
+PAIR1 = lambda f: lab.c90(replace(NAMED["GRI"], scale=(("1", f),))) / C90["S4"]     # c for nine tenths over that of Table S4
+PAIR1_SLOW = PAIR1(0.01)
+PUBLISHED = ("GRI", "KV", "B1", "CK")
+KEPT_100 = {s: lab.slow(NAMED[s], c=100.0) / POINT[s]["X"] for s in PUBLISHED}
+O_LEFT = {s: 1 - POINT[s]["O"] / POINT[s]["X"] for s in SETS}
 print("\nGRI-Mech with pair 3 (2 O + M = O2 + M) multiplied:  " + ";  ".join(f"x {f:g}: {100 * lab.quenched(s):.1f} %, c = {OOM_C[f]:.3g}" for f, s in OOM.items()))
 
 grid = np.geomspace(1e-3, 1e3, 13)
@@ -527,19 +556,38 @@ claims.bound("c9_max", max(B90[s] for s in SETS), max=2e6, basis="chosen", note=
 claims.bound("c10_min", min(UP.values()), min=40, basis="chosen", note="rate at 1 bar over 100 mbar, window [40, 100]; set with the planning value known")
 claims.bound("c10_max", max(UP.values()), max=100, basis="chosen", note="same window")
 claims.value("c8_OOM10", OOM_C[10.0], rtol=0.02)
+claims.value("c8_c_KV2", KV2_C[SHARE], rtol=0.02)
+claims.value("c8_pair1_slow", PAIR1_SLOW, rtol=0.03)
+claims.value("c8_c_KV_50mbar", KV_50, rtol=0.02)
+claims.value("c8_kept100_min", min(KEPT_100.values()), rtol=0.01)
+claims.value("c8_kept100_max", max(KEPT_100.values()), rtol=0.01)
+RATIO_70 = {s: C70[s] / C70["S4"] for s in SETS}
+ALL_RATIOS = ([C90[s] / C90["S4"] for s in SETS] + [C80[s] / C80["S4"] for s in SETS] + list(RATIO_70.values()) + [c / C90["S4"] for c in OOM_C.values()]
+              + [KV2_C[SHARE] / C90["S4"], KV2_C[0.7] / C70["S4"]] + [c / C70["S4"] for c in OOM_70.values()])
+claims.bound("c8_c70_ratio", min(RATIO_70.values()), min=3, basis="chosen", note="c of the five sets over c of Table S4 for seven tenths; set with the value known")
+claims.bound("c8_ratio_all", min(ALL_RATIOS), min=3, basis="chosen", note="smallest c over c of Table S4: five sets at 7, 8, 9 tenths, pair 3 of GRI-Mech times 0.5 to 100, pair 3 of Kotov et al. times 2; each above 1, set with the value known")
 say("""**The conversion hardly depends on which set that fits is used; the cooling that is needed does, by a factor of <<z:.0f>>.** The constant $c$ must be <<a:.1f>> (Kotov et al.), <<b:.1f>> (van den Bekerom et al.), <<c:.0f>> (GRI-Mech), <<d:.0f>> (Ranzi et al.) or <<e:.0f>> (Table S4, all pairs made
 to fit); the printed Table S4 asks for <<f:.3f>>. With only pair 2 of Table S4 made to fit it is <<g:.0f>>. For eight tenths of the CO the order of the sets is the same and
-the spread is larger (<<h:.2g>> to <<i:.2g>>, against <<j:.2g>> for the printed Table S4). The curves show why $c$ is so uncertain: with GRI-Mech, Ranzi et al. and Table S4 made to fit, the share kept rises
-only from <<u:.0f>> to <<v:.0f>> % between $c = 0.1$ and $c = 10$, so a small change of the constants moves $c$ a lot.
+the spread is larger (<<h:.2g>> to <<i:.2g>>, against <<j:.2g>> for the printed Table S4).
+
+For seven tenths the order of the sets is another one and the need is much smaller: <<p7:.3f>> to <<q7:.2f>>, against <<s7:.4f>> for the printed Table S4. The step between the two comes from the O atoms. The sets that fit have <<o1:.3f>> to <<o2:.3f>> O atoms per CO2 fed at the maximum, the printed table <<o3:.3f>>.
+If each O atom burns one CO while the gas cools, <<l1:.0f>> to <<l2:.0f>> % of the CO is left, and there the curves of GRI-Mech, Ranzi et al. and Table S4 made to fit are nearly flat: between $c = 0.1$ and $c = 10$ they rise only from <<u:.0f>> to <<v:.0f>> %.
+Nine tenths lies above that step, so a small change of the constants moves $c$ a lot.
 
 One reason for the spread is pair 3. The sets of Kotov et al. and GRI-Mech share pairs 1 and 2 at low pressure, but in the first O atoms join faster when the partner is O2 or O, and then fewer O atoms are left to burn CO. Pair 3 of GRI-Mech
-times 2, 3 and 10 brings its $c$ from <<c:.0f>> to <<k:.0f>>, <<l:.0f>> and <<m:.1f>>. Van de Steeg et al. (2021, p. 2877) write that published rates of O2 recombination differ by up to four orders of magnitude. So $c$ is not known better than this range.
+times 2, 3 and 10 brings its $c$ from <<c:.0f>> to <<k:.0f>>, <<l:.0f>> and <<m:.1f>>. Van de Steeg et al. (2021, p. 2877) write that published rates of O2 recombination differ by up to four orders of magnitude. Pair 3 times 30 and 100, still inside that spread, gives <<k30:.2f>> and <<k100:.2f>>:
+so a smaller $c$ than the lowest of the five sets is possible. With pair 3 of Kotov et al. twice as fast, that set needs <<kv2:.1f>>, and at 50 mbar, with its constants unchanged, <<kv50:.1f>>.
+Nor must every set that fits ask for more than Table S4: GRI-Mech with pair 1 (CO2 + M = CO + O + M) a hundred times slower needs only <<p1:.2f>> times its $c$.
 
-For a straight line in time to 300 K the five sets need <<n:.2f>> to <<o:.1f>> million K/s, in line with the $10^6$ K/s that Wolf et al. (2020) cite. That number belongs to the straight line: cooling by Eq. 9 is fast first and slow later. As a guide, Eq. 9 with
-$c = 1$ cools the gas of 3000 K at <<q:.1f>> million K/s (no reaction). At 1 bar the straight line must be <<r:.0f>> to <<t:.0f>> times steeper than at 100 mbar.""",
+The paper itself runs $c$ up to 1000 and calls a rise of the thermal conductivity by a factor 100 through turbulence ($c = 100$) "quite feasible for CO2 at room temperature" (p. 11); it expects $c = 1000$ only upon mixing with a cold gas. All the values above are below that. At $c = 100$ the four published sets keep <<t1:.0f>> to <<t2:.0f>> % of the CO.
+
+For a straight line in time to 300 K the five sets need <<n:.2f>> to <<o:.1f>> million K/s at 100 mbar, of the order of the $10^6$ K/s that Wolf et al. (2020) cite for cooling below 2000 K, for which they give no pressure. That number belongs to the straight line: cooling by Eq. 9 is fast first and slow later. As a guide, Eq. 9 with
+$c = 1$ cools the gas of 3000 K at <<q:.1f>> million K/s (no reaction). At 1 bar the straight line must be <<r:.0f>> to <<t:.0f>> times steeper than at 100 mbar, so that comparison holds at 100 mbar only.""",
     z=max(C90[s] for s in SETS) / min(C90[s] for s in SETS), a=C90["KV"], b=C90["B1"], c=C90["GRI"], d=C90["CK"], e=C90["S4_rrr"], f=C90["S4"], g=C90["S4_N5new"], h=min(C80[s] for s in SETS), i=max(C80[s] for s in SETS), j=C80["S4"],
     k=OOM_C[2.0], l=OOM_C[3.0], m=OOM_C[10.0], n=min(B90[s] for s in SETS) / 1e6, o=max(B90[s] for s in SETS) / 1e6, q=EQ9 / 1e6, r=min(UP.values()), t=max(UP.values()),
-    u=min(100 * lab.slow(NAMED[s], c=grid[4]) / POINT[s]["X"] for s in FLAT), v=max(100 * lab.slow(NAMED[s], c=grid[8]) / POINT[s]["X"] for s in FLAT))
+    u=min(100 * lab.slow(NAMED[s], c=grid[4]) / POINT[s]["X"] for s in FLAT), v=max(100 * lab.slow(NAMED[s], c=grid[8]) / POINT[s]["X"] for s in FLAT),
+    p7=min(C70[s] for s in SETS), q7=max(C70[s] for s in SETS), s7=C70["S4"], o1=min(POINT[s]["O"] for s in SETS), o2=max(POINT[s]["O"] for s in SETS), o3=POINT["S4"]["O"],
+    l1=100 * min(O_LEFT.values()), l2=100 * max(O_LEFT.values()), k30=OOM_C[30.0], k100=OOM_C[100.0], kv2=KV2_C[SHARE], kv50=KV_50, p1=PAIR1_SLOW, t1=100 * min(KEPT_100.values()), t2=100 * max(KEPT_100.values()))
 TIMES["cooling"] = time.time() - _s
 
 # %% [markdown]
@@ -582,36 +630,41 @@ def core_window(sets=("B1", "CK", "GRI", "S4_rrr"), radii=CORES, high=P_HIGH, **
     return min(k), max(k), min(d)
 
 
-def rate_fall(**changed):
-    """Axis cooling rate at 100 mbar over that at 1 bar, core of 1 mm, constants of van den Bekerom et al."""
-    return M.axis_rate(lab.core(NAMED["B1"], CoreSpec(1e-3, P_LOW, **changed))) / M.axis_rate(lab.core(NAMED["B1"], CoreSpec(1e-3, P_HIGH, **changed)))
+def rate_fall(spec=NAMED["B1"], **changed):
+    """Axis cooling rate at 100 mbar over that at 1 bar, core of 1 mm, constants of van den Bekerom et al. unless ``spec`` says otherwise."""
+    return M.axis_rate(lab.core(spec, CoreSpec(1e-3, P_LOW, **changed))) / M.axis_rate(lab.core(spec, CoreSpec(1e-3, P_HIGH, **changed)))
 
 
 CORE = core_window()
 FALL = rate_fall()
+FALL_INERT = rate_fall(Spec("S4", scale=(("1", 0.0), ("2", 0.0), ("3", 0.0))))                 # no reactions: conduction alone
 late = {s: 1 - q["kept"] / M.in_mixed_gas(q, 0.1) for s, q in FIFTH.items()}
 claims.bound("c12_min", CORE[0], min=0.70, basis="chosen", note="12 runs, window [0.70, 0.95]; set with the planning value known")
 claims.bound("c12_max", CORE[1], max=0.95, basis="chosen", note="same window")
 claims.bound("c12_pressure", CORE[2], min=0.05, basis="chosen", note="share kept less at 1 bar, 3 mm, four sets; set with the planning value known")
 claims.bound("c13_fall", FALL, min=10, max=40, basis="chosen", note="a slower diffusivity per volume at higher pressure must slow the cooling; catches a unit error of the ring equation")
 claims.value("c12_fifth_B1", FIFTH["B1"]["kept"], rtol=0.02)
+OTHERS = [q["kept"] for s, q in FIFTH.items() if s != "B1"]
+claims.value("c12_fifth_min", min(OTHERS), rtol=0.02)
+claims.value("c12_fifth_max", max(OTHERS), rtol=0.02)
 claims.bound("c12_fifth_rest", max(v for s, v in late.items() if s != "B1"), max=0.12, basis="chosen", note="share of the CO of 0.1 s lost by 10 s, four sets; set with the planning value known")
-say("""At 100 mbar a core of 1 to 10 mm keeps <<a:.0f>> to <<b:.0f>> % of its CO with the sets of van den Bekerom et al., Ranzi et al., GRI-Mech and Table S4 made to fit (Kotov et al. up to <<c:.0f>> %). At 1 bar and 3 mm each set keeps less, by <<d:.0f>> to <<e:.0f>> points. The axis then cools <<f:.0f>> times more slowly (1 mm, van den Bekerom et al.),
-because at ten times the density the same conduction has more gas to cool.
+say("""At 100 mbar a core of 1 to 10 mm keeps <<a:.0f>> to <<b:.0f>> % of its CO with the sets of van den Bekerom et al., Ranzi et al., GRI-Mech and Table S4 made to fit (Kotov et al. up to <<c:.0f>> %). At 1 bar and 3 mm each set keeps less, by <<d:.0f>> to <<e:.0f>> points. The axis then cools <<f:.0f>> times more slowly (1 mm, van den Bekerom et al.): without reactions <<w:.0f>> times,
+because at ten times the density the same conduction has more gas to cool; the rest is heat set free by CO that burns.
 
-**Mixing protects the CO only when the mixture is cold.** With a fifth of the gas hot, the share of the example in `J6.10`, the mixture is at <<t1:.0f>> to <<t2:.0f>> K after 10 s. With the constants of van den Bekerom et al. the CO goes on burning: <<g:.0f>> % is left after 1 s and <<h:.0f>> % after 10 s. With the other four sets at most
+**Whether a warm mixture keeps its CO depends on the rate set.** With a fifth of the gas hot, the share of the example in `J6.10`, the mixture is at <<t1:.0f>> to <<t2:.0f>> K after 10 s. With the constants of van den Bekerom et al. the CO goes on burning: <<g:.0f>> % is left after 1 s and <<h:.0f>> % after 10 s. With the other four sets <<k1:.0f>> to <<k2:.0f>> % is left after 10 s, and at most
 <<i:.0f>> % of it is lost between 0.1 and 10 s. That example of `J6.10` follows a gas that is always at equilibrium, the limit of infinitely fast reactions.""",
     a=100 * CORE[0], b=100 * CORE[1], c=100 * max(RUNS["KV", r, P_LOW]["kept"] for r in CORES), d=100 * min(RUNS[s, 3e-3, P_LOW]["kept"] - RUNS[s, 3e-3, P_HIGH]["kept"] for s in SETS),
     e=100 * max(RUNS[s, 3e-3, P_LOW]["kept"] - RUNS[s, 3e-3, P_HIGH]["kept"] for s in SETS), f=FALL, g=100 * M.in_mixed_gas(FIFTH["B1"], 1.0), h=100 * FIFTH["B1"]["kept"], i=100 * max(v for s, v in late.items() if s != "B1"),
-    t1=min(q["T_axis"][-1] for q in FIFTH.values()), t2=max(q["T_axis"][-1] for q in FIFTH.values()))
+    t1=min(q["T_axis"][-1] for q in FIFTH.values()), t2=max(q["T_axis"][-1] for q in FIFTH.values()), w=FALL_INERT,
+    k1=100 * min(OTHERS), k2=100 * max(OTHERS))
 TIMES["cores"] = time.time() - _s
 
 # %% [markdown]
 # ## Validation
 #
-# - **Check values.** All rows of `check_values.csv` are met before the first result. The parcel rows come from another formulation (three reaction extents, Radau) and agree
-#   with a third (amounts and temperature) to 4e-9, as its author reports. The rows `GRI_*`, `KV_*` and `*_c90` come from a code with the thermodynamic data of Ranzi et al., so
-#   this page evaluates them with those data. The rows named `core` come from a method of lines with SciPy on the same rings; they are values without grid error, and so are the page's (grids $m$ = 1 and 2).
+# - **Check values.** All rows of `check_values.csv` are met before the first result. The parcel rows come from another formulation (three reaction extents, Radau). The rows `GRI_*` and `KV_*` come from a code
+#   with the thermodynamic data of Ranzi et al., so this page evaluates them with those data; the six `*_c90` rows come from that code too and are evaluated here with the NASA data of `J6.10`, within the tolerance of each row. The rows named `core` come from a method of lines with
+#   SciPy on the same rings; both are extrapolated from two grids (the page: $m$ = 1 and 2, second order) to rings of zero width, and the page's gap to the SciPy route is checked for all 20 rows against the tolerance of each row (two rows at 1 bar with 300 steps).
 #   They test the solution of the ring equation, not the equation.
 # - **The ring equation itself** is tested by its response to pressure (R6): with $dt = dZ/c_C$ in place of $dt = c_C\,dZ$ the axis would cool faster at the higher pressure.
 # - Orders in space and time, the enthalpy balance, and a run without reactions follow. $m$ sets the grid: $10m$ rings in the core and $15m$ outside.
@@ -629,13 +682,13 @@ def orders(name, **changed):
 
 
 def core_gap(**changed):
-    """Largest relative gap of the core rows with rtol 1e-3 to the SciPy route."""
+    """Largest relative gap of the core rows to the SciPy route, over the tolerance of each row."""
     ref = load_data("check_values.csv", page=PAGE).set_index("name")
     out = []
     for s, r, p in M.CORE_ROWS:
         row = ref.loc[f"{s}_core_{r * 1e3:g}mm_{p / 100:g}mbar_kept"]
-        if row["rtol"] <= 1e-3 and (not changed or (s, r, p) == ("B1", 3e-3, 1e4)):
-            out.append(abs(M.without_grid_error(lab, NAMED[s], CoreSpec(r, p, **changed)) / row["value"] - 1))
+        if not changed or (s, r, p) == ("B1", 3e-3, 1e4):
+            out.append(abs(M.without_grid_error(lab, NAMED[s], CoreSpec(r, p, **changed), (s, r, p) in M.FINE_ROWS) / row["value"] - 1) / row["rtol"])
     return max(out)
 
 
@@ -665,7 +718,7 @@ for s, (space, march) in ORD.items():
     claims.bound(f"c14_space_{s}", space["order"], min=1.4, max=2.4, basis="theory", note="second order")
     claims.bound(f"c14_time_{s}", march["order"], min=1.7, max=2.3, basis="theory", note="second order")
 claims.bound("c14_above_floor", min(q["change"] for pair in ORD.values() for q in pair) / FLOOR, min=10, basis="tolerance", note="smallest change of a ladder over the sum of all Newton tolerances")
-claims.bound("c15_gap", core_gap(), max=1e-3, basis="chosen", note="ring model against the SciPy route, 17 rows, both without grid error")
+claims.bound("c15_gap", core_gap(), max=1, basis="chosen", note="ring model against the SciPy route, 20 rows, gap over the tolerance of each row, both extrapolated from two grids")
 claims.bound("c17_heat", abs(HEAT["heat"]), max=1e-10, basis="identity", note="enthalpy in the tube is constant in flux form")
 claims.bound("c17_atoms", HEAT["atoms"], max=1e-10, basis="identity", structural=True, note="C and O are constant in every ring by construction (Lewis number 1), no row can move it")
 claims.bound("x_jacobian", jacobian_error(), max=1e-4, basis="tolerance")
@@ -694,6 +747,10 @@ ROWS = [
     ("drawn rate of N4 taken for that of N5", {"c3_drawn_rates": lambda: own_state(back="rate_N4_over_beta_at_max")["drawn"]}),
     ("constants of van den Bekerom et al. for Table S4", {
         "c4_rms": lambda: B1_SCORE["rms"], "c4_T_max": lambda: int(np.sum(np.abs(B1_SCORE["T_miss"][1:]) < 0.02)), "c4_O": lambda: B1_SCORE["O"] / OWN["n"][3] - 1}),
+    ("heating ten times slower, power in steps against constant power (sensitivity)", {"c4_steps_change": lambda: max(abs(lab.quenched(NAMED["S4"], e, time=10.0, steps=True) - lab.quenched(NAMED["S4"], e, time=10.0)) for e in EVS)}),
+    ("constants of van den Bekerom et al. for Table S4, power in steps", {"c4_T_max_steps": lambda: int(np.sum(np.abs(np.array([lab.top(NAMED["B1"], e, steps=True)["T_max"] for e in EVS[1:]]) / BARS["T_max"][1:] - 1) < 0.02))}),
+    ("quenched bar read for the bar after slow cooling", {"c4_slow_paper": lambda: BARS["quick"][2] / 100}),
+    ("constants of van den Bekerom et al. for the slowly cooled parcel", {"c4_slow_S4": lambda: SLOW["B1"]}),
     ("CO2 that takes up less heat", {"c4_T_miss_2eV": lambda: SCORES["CO2 takes up less heat (inferred)"]["T_miss"][0]}),
     ("real heat of CO2 in the reading with less heat", {"c4_rms_less_heat": lambda: SCORES["N4 times 0.478 (as Fig. S2 draws it)"]["rms"]}),
     ("GRI-Mech with N5 halved counted in both groups", {"c5_printed": lambda: min(g_kept), "c5_rebuilt": lambda: max(g_rebuilt)}),
@@ -702,13 +759,19 @@ ROWS = [
     ("pair 2 made to fit in the readings called printed", {"c5_readings_printed": lambda: min(reading(*v, keep="pfp")["rebuilt"] for v in READINGS.values())}),
     ("pair 2 left as printed in the readings called made to fit", {"c5_readings_rebuilt": lambda: max(reading(*v, keep="ppp")["rebuilt"] for v in READINGS.values())}),
     ("Table S4 counted among the sets whose pairs fit", {
-        "c6_sets": lambda: POINT["S4"]["excess"], "c6_wide": lambda: max(WIDE["S4"]), "c6_scaled": lambda: max(M.scaled_sets(lab, "S4", (1.0, 100.0)).values()),
+        "c6_sets": lambda: POINT["S4"]["excess"], "c6_wide": lambda: max(WIDE["S4"]), "c6_wide_max": lambda: max(WIDE["S4"]),
+        "c8_c70_ratio": lambda: C70["S4"] / C70["S4"], "c8_ratio_all": lambda: C70["S4"] / C70["S4"], "c6_scaled": lambda: max(M.scaled_sets(lab, "S4", (1.0, 100.0)).values()),
         "c7_high": lambda: QUICK["S4"], "c7_sets_max": lambda: QUICK["S4"], "c8_ratio": lambda: C90["S4"] / C90["S4"], "c9_min": lambda: B90["S4"], "c10_min": lambda: B90_BAR["S4"] / B90["S4"],
         "c11_slow": lambda: SLOW["S4"]}),
     ("bar at 5 eV read for 4 eV", {"c7_paper": lambda: BARS["quick"][3] / 100}),
     ("equilibrium at 1 bar in place of 100 mbar", {"c7_equilibrium": lambda: lab.thermo.at_energy(4, P_HIGH)[0][1], "c7_J610_gap": lambda: abs(lab.thermo.at_energy(4, P_HIGH)[0][1] - v610["v_X"] / 100)}),
     ("eight tenths of the CO kept in place of nine", {"c8_c_S4": lambda: C80["S4"], "c8_c_min": lambda: C80["KV"], "c8_c_GRI": lambda: C80["GRI"], "c8_c_max": lambda: C80["S4_rrr"]}),
     ("pair 3 of GRI-Mech times 3 in place of 10", {"c8_OOM10": lambda: OOM_C[3.0]}),
+    ("pair 1 of GRI-Mech times 0.1 in place of 0.01 (sensitivity)", {"c8_pair1_slow": lambda: PAIR1(0.1)}),
+    ("pair 3 of Kotov et al. times 3 in place of 2 (sensitivity)", {"c8_c_KV2": lambda: lab.c90(KV_PAIR3(3.0))}),
+    ("100 mbar in place of 50 mbar for Kotov et al.", {"c8_c_KV_50mbar": lambda: C90["KV"]}),
+    ("c = 10 in place of c = 100 for the share kept", {"c8_kept100_min": lambda: min(lab.slow(NAMED[s], c=10.0) / POINT[s]["X"] for s in PUBLISHED),
+                                                   "c8_kept100_max": lambda: max(lab.slow(NAMED[s], c=10.0) / POINT[s]["X"] for s in PUBLISHED)}),
     ("only pair 1 of Table S4 made to fit", {"c8_ratio": lambda: lab.c90(NAMED["S4_N1new"]) / C90["S4"]}),
     ("rates at 1 bar for those at 100 mbar", {"c9_max": lambda: max(B90_BAR[s] for s in SETS)}),
     ("0.3 bar in place of 1 bar", {"c10_min": lambda: lab.B90(NAMED["B1"], p=3e4) / B90["B1"]}),
@@ -720,7 +783,8 @@ ROWS = [
     ("Table S4 as printed in the ring model", {"c12_max": lambda: core_window(sets=("S4",), radii=(1e-2,))[1]}),
     ("100 mbar called 1 bar in the ring model", {"c12_pressure": lambda: core_window(sets=("B1",), high=P_LOW)[2]}),
     ("dt = dZ / c_C in the ring equation", {"c13_fall": lambda: rate_fall(swapped=True)}),
-    ("1/25 of the gas hot in place of a fifth", {"c12_fifth_B1": lambda: RUNS["B1", 3e-3, P_LOW]["kept"]}),
+    ("1/25 of the gas hot in place of a fifth", {"c12_fifth_B1": lambda: RUNS["B1", 3e-3, P_LOW]["kept"],
+                                               "c12_fifth_min": lambda: min(RUNS[s, 3e-3, P_LOW]["kept"] for s in SETS if s != "B1"), "c12_fifth_max": lambda: max(RUNS[s, 3e-3, P_LOW]["kept"] for s in SETS if s != "B1")}),
     ("the set of van den Bekerom et al. counted with the other four", {"c12_fifth_rest": lambda: late["B1"]}),
     ("core one ring too small", {f"c14_space_{s}": (lambda s=s: edge[s]["order"]) for s in edge}),
     ("backward Euler", {f"c14_time_{s}": (lambda s=s: euler[s]["order"]) for s in euler}),
@@ -742,7 +806,7 @@ print(f"{'injected defect':<66} claim: value on the page -> with the defect")
 for label, targets in ROWS:
     shown = []
     for name, broken in targets.items():
-        x = float(broken()) if name != "c4_T_max" else broken()
+        x = float(broken()) if name not in ("c4_T_max", "c4_T_max_steps") else broken()
         caught = claims.breaks(label, name, x)
         shown.append(f"{name}: {brief(claims[name])} -> {brief(x)}" + ("" if caught else " (not caught)"))
     print(f"{label:<66} " + "; ".join(shown))
@@ -750,8 +814,7 @@ TIMES["break table"] = time.time() - _s
 
 # %%
 # The numbers typed in the opening, tied to the claims behind them.
-for words, name in (("81 %", "c7_paper"), ("69 %", "c7_equilibrium"), ("26", "c1_rho2_3000"), ("59 %", "c7_low"), ("68 %", "c7_high"), ("at least 3", "c8_c_min"),
-                    ("40", "c8_c_GRI"), ("134", "c8_c_max"), ("0.03", "c8_c_S4")):
+for words, name in (("81 %", "c7_paper"), ("69 %", "c7_equilibrium"), ("59 %", "c7_low"), ("68 %", "c7_high")):
     claims.says(words, name)
 print(f"run time (here {time.time() - T_START:.0f} s: " + ", ".join(f"{k} {v:.0f}" for k, v in TIMES.items()) + ")")
 
