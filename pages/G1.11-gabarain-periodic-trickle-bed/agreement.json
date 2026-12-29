@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -265,29 +265,24 @@
       "value": 76.14836124828685,
       "rtol": 0.02
     },
-    "fig3_peak": {
-      "kind": "value",
-      "value": 76.5,
-      "rtol": 0.01
-    },
     "beads_factor_46": {
       "kind": "value",
-      "value": 1.270748153913469,
+      "value": 1.290973335417742,
       "rtol": 0.02
     },
     "beads_factor_54": {
       "kind": "value",
-      "value": 1.8360118247328698,
+      "value": 1.9119887584318267,
       "rtol": 0.02
     },
     "beads_need_low": {
       "kind": "value",
-      "value": 63.850304089788644,
+      "value": 62.304425728034914,
       "rtol": 0.02
     },
     "beads_need_high": {
       "kind": "value",
-      "value": 67.94079195268493,
+      "value": 66.08752060305694,
       "rtol": 0.02
     },
     "peak_mid_low": {
@@ -590,9 +585,6 @@
     "slow_product_9min": [
       "steady rate not lowered in the products of short pauses"
     ],
-    "fig3_peak": [
-      "plateau of Fig. 7B in place of the peak of Fig. 3"
-    ],
     "saturated_reaches": [
       "gas enters at 30 % in the saturated case"
     ],
@@ -670,7 +662,7 @@
     ]
   },
   "rows": {
-    "defined": 33,
-    "recorded": 33
+    "defined": 32,
+    "recorded": 32
   }
 }

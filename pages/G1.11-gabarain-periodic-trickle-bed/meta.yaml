@@ -40,7 +40,7 @@ also_read:
     year: 1989
     container: "AIChE Journal 35(9), 1437-1444"
     doi: "10.1002/aic.690350904"
-    note: "P. 1443: the gas as a heat transfer medium (oxidation of sulfur dioxide)."
+    note: "Pp. 1441, 1443 and 1444 and Table 3: wetting and rate, the gas as a heat transfer medium, the steady rate against the liquid flow (oxidation of sulfur dioxide)."
 
 pymrm_min_version: "3.4.1"
 runtime_seconds: 170

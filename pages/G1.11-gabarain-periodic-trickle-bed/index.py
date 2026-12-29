@@ -203,7 +203,8 @@ print(f"vapour pressure at 41 C {float(b.psat(b.TG)):.0f} Pa, saturation {float(
 # curves of Figs. 7A and 8. No error bars or repeats are printed; the text calls the reproducibility good (p. 168).
 #
 # Two measured points have two values: at split 0.1 and `10 min` Fig. 5 shows a higher gain than Fig. 1, and so does Fig. 6 at split 0.5
-# and `16 min`. The page scores Fig. 1. Not used: Fig. 2 (its run c is that of Fig. 3) and Fig. 4 (a sketch).
+# and `16 min`. The page scores Fig. 1. Not scored: Fig. 2 (its run c is that of Fig. 3; only its peak temperatures
+# are quoted, in Reuse) and Fig. 4 (a sketch). The points of Fig. 3 leave out the peak itself, 6.0 to 7.5 min, where arrows cross the line.
 
 # %%
 FILES = {k: f"gabarain-1997-{v}.csv" for k, v in dict(
@@ -218,7 +219,6 @@ PERIOD = np.ceil(D["gains"].period_min.to_numpy() - 0.15)   # markers sit 0.1 to
 GAIN = D["gains"].normalized_rate.to_numpy()
 HEAD = (S == 0.1) & (PERIOD == 60)                           # the headline run
 MEASURED = float(GAIN[HEAD][0])
-FIG3_PEAK = float(D["temperature"].temperature_C.max())
 F56 = D["curves"]
 _c = F56[(F56.figure == 5) & (F56.series == "RNm2")]
 THEIR_CURVE = float(_c.normalized_rate[_c.period_min > 50].iloc[0])
@@ -530,6 +530,8 @@ SHOW(f"**An assumption under the headline.** The runs at split `0.1` had a mean 
      f"{FIXED:.0f} drawn in Figs. 5 and 6 and {_m[0]:.0f} measured, which speaks against it. "
      f"For another reaction, the oxidation of sulfur dioxide, Haure et al. (1989, Table 3) list a steady rate that rises when the liquid flow falls "
      f"(67, 80 and 97 µmol/(kg s) at 1.7, 0.8 and 0.33 mm/s), which would leave 30 % further below. "
+     f"The same paper says that a relation between wetting and rate was demonstrated for the hydrogenation of alpha-methylstyrene on Pd/Al2O3 (p. 1441), and that rates "
+     f"go through minima when the liquid flow is varied in other trickle beds (p. 1444); both times it cites Morita and Smith (1978) and Herskowitz et al. (1979), not read here. On which side of such a minimum `0.1 cm³/s` lies is not known here. "
      f"**The paper's own expression for the wet bed (p. 170) points the other way.** Two of its three terms are transfer coefficients of the liquid. If they rise with the liquid "
      f"flow to the power 0.4 (an exponent chosen here; the source that the paper cites for them was not read), the steady rate at `0.1 cm³/s` is {min(WET_SLOWER):.1f} to {max(WET_SLOWER):.1f} times lower. "
      f"The gains measured after shorter pauses speak against that: at split 0.1 the product of a pause is {AFTER[0][1]:.0f}, {AFTER[1][1]:.0f} and {AFTER[2][1]:.0f} min of steady rate after "
@@ -682,7 +684,7 @@ SHOW(f"**The points of Fig. 1 do not separate the supplies.** With the drying pa
 SHOW(f"**The balance over the whole pause does not describe the pause better.** The rms rises to {min(WHOLE):.2f} to {max(WHOLE):.2f}. The burn-off gets "
      f"slower: 98 % of the liquid is gone after {min(T98.values()):.1f} to {max(T98.values()):.1f} min, against {PRINTED98:.1f} min in the "
      f"printed model. In the model the temperature in the middle of the bed, where the thermocouple sat (p. 167), peaks after {PEAK_LOW:.1f} to {PEAK_HIGH:.1f} min (over gas at 30 % and saturated, both sets and both closures); "
-     f"the measured one peaks between 6 and 7.5 min in Fig. 3 and after approximately 8 min in the text (p. 168). So the model is too slow and leaves something out; "
+     f"the measured one peaks between 6 and 7.5 min in Fig. 3 (at about 6.5 min) and after approximately 8 min in the text (p. 168). So the model is too slow and leaves something out; "
      f"what, is not established. The gain at a period of 60 min depends little on this late drying: with twice the rate constant of the dry surface the liquid is gone "
      f"(98 %) after {min(VAR['rate constant of the dry surface doubled'][0]):.1f} to {max(VAR['rate constant of the dry surface doubled'][0]):.1f} min and the gain at 30 % is "
      f"{min(VAR['rate constant of the dry surface doubled'][1]):.2f} to {max(VAR['rate constant of the dry surface doubled'][1]):.2f}; with half the heat loss, "
@@ -699,8 +701,9 @@ print(f"splits 0.5 and 0.7, pause of 10 min or more: {late.sum()} points; measur
 for k, v in ABOVE.items():
     print(f"  {k[0]}, {('printed drying part', 'closure 1', 'closure 2')[k[2]]:20s}", np.round(v, 2))
 def beads_factor(bed, T_beads):
-    """Vapour carried by gas saturated at ``T_beads`` (degC), over that at the entering gas temperature."""
-    return float(bed.Cs(T_beads + M.ZERO_C) / bed.Cs(bed.TG))
+    """Vapour carried by a given molar flow of gas saturated at ``T_beads`` (degC), over that at the entering gas temperature:
+    the ratio of the vapour pressures (both small beside 1 atm)."""
+    return float(bed.psat(T_beads + M.ZERO_C) / bed.psat(bed.TG))
 
 
 def beads_needed(bed, saturation, share=0.3):
@@ -781,7 +784,7 @@ SHOW(f"Dry gas over wet beads that receive no heat cools them to {WB[0]:.1f} °C
      f"At 30 % they would have to be at {min(NEED_T.values()):.0f} to {max(NEED_T.values()):.0f} °C to explain the measured gain. The liquid is no obstacle: saturating the gas for 54 min takes {BEADS:.2f} cm³, "
      f"{100 * BEADS / (VOID / 0.48):.1f} % of the volume of the bead section (its liquid content is not printed). So both 30 % and nearly full saturation are "
      f"possible values. Kulikov et al. (2000), as reported in the review of Silveston and Hanika (2002, p. 3379), found in a single-pellet reactor that the pellet temperature "
-     f"in this reaction depends strongly on the amount of alpha-methylstyrene vapour in the gas.")
+     f"in this reaction depends strongly on the amount of alpha-methylstyrene vapour in the gas and on the catalyst properties.")
 
 # %% [markdown]
 # ### R8. A bound on the gain
@@ -978,7 +981,7 @@ claims.bound("saturated_reaches", float(G[1.0].min()), min=1.76, **chosen)
 claims.value("flip_low", FLIP.min(), rtol=0.03); claims.value("flip_high", FLIP.max(), rtol=0.03)
 claims.value("pause_worth_low", WORTH.min(), rtol=0.03); claims.value("pause_worth_high", WORTH.max(), rtol=0.03)
 claims.value("wet_slower_low", min(WET_SLOWER), rtol=0.02); claims.value("wet_slower_high", max(WET_SLOWER), rtol=0.02)
-claims.value("slow_product_9min", SLOW_PRODUCT[:, 0].min(), rtol=0.02); claims.value("fig3_peak", FIG3_PEAK, rtol=0.01)
+claims.value("slow_product_9min", SLOW_PRODUCT[:, 0].min(), rtol=0.02)
 claims.value("beads_factor_46", BEADS_46, rtol=0.02); claims.value("beads_factor_54", BEADS_54, rtol=0.02)
 claims.value("beads_need_low", min(NEED_T.values()), rtol=0.02); claims.value("beads_need_high", max(NEED_T.values()), rtol=0.02)
 claims.value("peak_mid_low", PEAK_LOW, rtol=0.03); claims.value("peak_mid_high", PEAK_HIGH, rtol=0.03)
@@ -1054,7 +1057,6 @@ ROWS = {
         "gain_saturated_high": _hi.max(), **same("balanced_dry_rate rms_30_set1 rms_30_set2 rms_saturated_set1 rms_saturated_set2", _rich)},
     "surface term left out of the printed wet-bed rate": {"wet_slower_low": MEAN_FLOW, "wet_slower_high": MEAN_FLOW},
     "steady rate not lowered in the products of short pauses": {"slow_product_9min": slow_products([1.0, 1.0])[:, 0].min()},
-    "plateau of Fig. 7B in place of the peak of Fig. 3": {"fig3_peak": M.PLATEAU_DRAWN},
     "gas enters at 30 % in the saturated case": {"saturated_reaches": _short.min(), "gain_saturated_low": _short.min(),
                                                  "gain_saturated_high": _short.max(), **_thirty},
     "gas flow doubled": same("film_ratio film_ratio_30 heat_ratio supply30_set1 supply30_set2 rms_30_set1 rms_30_set2", _twice),
@@ -1115,7 +1117,7 @@ for literal, name in (("0.4", "supply30_set1"), ("0.4", "supply30_set2"), ("1.6"
 # - As long as liquid is left, the pause can run far above the steady rate. Switch the liquid on again once the rate has passed its peak and fallen to the mean
 #   rate of the cycle so far, the wet part counted at its own rate. On this bed that is close to the paper's rule, the time at which the liquid is used up, in every
 #   case of R9. This holds for a fixed wet time. At a fixed split compare with the mean rate of the pause alone,
-#   which ends it earlier.
+#   which ends it earlier as long as the wet part is slower than the mean of the pause.
 # - The rate in the pause cannot be read from liquid samples, which give one mean rate per cycle (p. 168). Start from the time of the temperature peak, which the authors take as the end
 #   of the liquid (p. 169), and measure the mean rate of a few cycles with a shorter and a longer pause. Check first that the catalyst and the reactor stand the peak:
 #   the paper warns of hot spots, sintering and runaway (pp. 166 and 167).
@@ -1130,6 +1132,7 @@ for literal, name in (("0.4", "supply30_set1"), ("0.4", "supply30_set2"), ("1.6"
 # **Functions.** `vapour_supply(flow, saturation_concentration, saturation)`, `gain_bound(split, period, store, supply, steady_rate)` and
 # `pause_model(bed, saturation, pause)` in `model.py`. Units: amounts in mol, flows in cm³/s, heat loss in W/K, heat capacity in J/K, rates in mol/s, times in min and
 # temperatures in K. **Exception:** `gain_bound` needs one time unit throughout, so with the period in min give supply and steady rate in mol/min (60 times the value in mol/s).
+# `best_pause(product, wet_time, lo, hi)` needs a spline, `CubicSpline(run.t, run.product)` of a `pause_model` run, and times in min.
 # The functions raise a `ValueError` for a negative flow, a split or a degree of saturation outside 0 to 1, a bed without liquid in its pores and a gas
 # temperature below `200 K` (a value in °C given by mistake). `pause_model` halves a step when a stage does not converge or leaves the range of the model, and raises a `RuntimeError`
 # if that does not help. It was tried against the second route (the BDF solution of the same equations) on nine beds with two constants changed at once (heat capacity with heat loss,
@@ -1139,7 +1142,8 @@ for literal, name in (("0.4", "supply30_set1"), ("0.4", "supply30_set2"), ("1.6"
 
 # %%
 SHOW(f"In the balanced model with set 1 the hottest cell of the bed reaches {min(PEAK_T.values()):.0f} to {max(PEAK_T.values()):.0f} °C, with gas entering at `41 °C`. "
-     f"The paper measured `75 °C` (p. 168; {FIG3_PEAK:.0f} °C in Fig. 3) with one thermocouple in the middle of the bed. **The model is colder than that: do not use it to decide whether "
+     f"The paper's text gives a maximum of `75 °C` (p. 168); its Fig. 3 peaks at about `78 °C`, and the peaks drawn in its Figs. 2b and 2c run from about `76` to `80 °C` (read by eye from the page "
+     f"image), all with one thermocouple in the middle of the bed. **The model is colder than that: do not use it to decide whether "
      f"the catalyst or the reactor stands the peak.**")
 other = replace(M.SET1, flow=45.0, TG=50.0 + M.ZERO_C)
 supply = M.vapour_supply(other.flow, float(other.Cs(other.TG)), 0.6)
