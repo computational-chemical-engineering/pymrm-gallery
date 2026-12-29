@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Alkaline hydrolysis of PET: two rate constants a factor of 140 apart at 120 °C (Wan 2001; Kumar and Guria 2005)"
-# description: "Two printed surface rate constants for dissolving PET bottle flakes in hot KOH, a factor of about 140 apart at 120 °C, put on one count of moles; what extra KOH and what 20 °C more bring in the two sets of runs; and a settled heap of flakes in still liquid as a test of slow diffusion."
+# description: "Two printed surface rate constants for dissolving PET bottle flakes in hot KOH, a factor of about 140 apart at 120 °C with Kumar and Guria's surface factor λ included, put on one count of moles; what extra KOH and what 20 °C more bring in the two sets of runs; and a settled heap of flakes in still liquid as a test of slow diffusion."
 # categories: [sec:B, struct:S1, struct:S12, struct:S4, tier:T1, data:tier4]
 # date: 2026-12-29
 # ---
@@ -26,9 +26,9 @@
 #
 # **Catalog ID:** `B3.13` · **Structures:** `S1`, `S12`, `S4` · **Tier:** T1
 #
-# **Two papers print a rate constant for dissolving PET bottle flakes in hot potassium hydroxide (KOH); at `120 °C` the two
-# differ by a factor of about 140. Nearly all of it is a way of counting: Kumar and Guria (2005) use a solid density in
-# moles of whole polymer chains, Wan, Kao and Cheng (2001) count repeat units, and with repeat units in both a factor of
+# **Two papers print a rate constant for dissolving PET bottle flakes in hot potassium hydroxide (KOH); at `120 °C` and `4 mol`
+# KOH per repeat unit they differ by a factor of about 140, with Kumar and Guria's factor λ for the KOH at the surface
+# included (178 without it). Nearly all of it is a way of counting: Kumar and Guria (2005) use a solid density in moles of whole polymer chains, Wan, Kao and Cheng (2001) count repeat units, and with repeat units in both a factor of
 # about 1 to 4 is left, in three readings of the area of the pieces. Extra KOH acts differently in the two sets of runs:
 # twice the KOH in the same liquid makes the step from `3.3` to `20 %` dissolved 2.6 times shorter in Wan et al. and 1.15
 # times in Kumar and Guria. Slow diffusion of KOH into a settled heap of flakes does not explain the small effect: with a
@@ -299,14 +299,14 @@ print(f"check rows reproduced: {len(ROWS)} of {len(load_data('check_values.csv',
 # %%
 b = BASE
 kw_, ks = Q["wan"], Q["kumar"]
-md(f"""**Wan et al.** The straight lines of Eq. 3 through Table 4 have slopes of {b['wan_slope_M1_e3']:.2f}, {b['wan_slope_M2_e3']:.2f} and
+md(f"""**Wan et al.** Straight lines through the first point of each run, as Eq. 3 asks and Fig. 4 shows, have slopes of {b['wan_slope_M1_e3']:.2f}, {b['wan_slope_M2_e3']:.2f} and
 {b['wan_slope_M4_e3']:.2f} (all 1e-3 per min) at 1, 2 and 4 mol KOH per unit. Their mean and standard deviation are {b['wan_mean_e3']:.2f} ± {b['wan_sd_e3']:.2f}; the paper prints
 `2.1 ± 0.3`. The smallest R² is {b['wan_R2_min']:.4f} (printed: "above 0.989"). The constant of Table 5 at `120 °C`, with one face as the area, gives
 {b['wan_slope_table5_e3']:.2f}, the slope of the run with 4 mol. The slope rises with the charge; the paper calls this a "slight difference" and gives two possible
 reasons (p. 512): the reaction volumes "were not correctly estimated", because ideal solutions were assumed, and the area per volume
 "was not easily controlled to be equal during the reaction".
 
-**Kumar and Guria.** Lines through the digitised points of Figs. 5 and 6, with their Eq. 8, their density and the listed size as $r_0$, return the
+**Kumar and Guria.** Lines with a free intercept through the digitised points of Figs. 5 and 6, with their Eq. 8, their density and the listed size as $r_0$, return the
 eight printed constants (four charges, four temperatures) within {100*b['kumar_worst']:.1f} %.
 
 The four sizes of Fig. 3 do not: the same rule gives {', '.join(f'{ks["fig3"][d]*1e6:.2f}' for d in sorted(ks["fig3"], reverse=True))}e-6 m/h
@@ -363,7 +363,7 @@ plt.show()
 
 # %%
 md(f"""20 °C more raises the printed constant {b['wan_T_factor']:.2f} times in Wan et al. (`120` to `140 °C`, Table 5) and {b['kumar_T_points']:.2f} times in Kumar and Guria
-(`110` to `130 °C`, p. 249; their own fitted slope of `3537.7 K` gives {b['kumar_T_fit']:.2f}). So the factor between the two constants grows. At `130 °C`, with Wan's constant interpolated in 1/T between `120` and `140 °C`, it is {b['ratio130_printed']:.0f} as printed, and {b['ratio130_min']:.1f} to {b['ratio130_max']:.1f} over the three readings of the area.
+(`110` to `130 °C`, p. 249; their own fitted slope of `3537.7 K` gives {b['kumar_T_fit']:.2f}). Wan et al. print an activation energy of `69 kJ/mol` (p. 512); the slope of Kumar and Guria corresponds to {8.314e-3 * 3537.7:.0f} kJ/mol. So the factor between the two constants grows. At `130 °C`, with Wan's constant interpolated in 1/T between `120` and `140 °C`, it is {b['ratio130_printed']:.0f} with λ, and {b['ratio130_min']:.1f} to {b['ratio130_max']:.1f} over the three readings of the area.
 The cause is not established.""")
 
 # %% [markdown]
@@ -688,6 +688,7 @@ claims.value("mixed28_ratio", MIXED28, rtol=0.02)
 
 # the opening
 claims.says("140", "printed_tens")
+claims.says("178", "against_k")
 claims.says("1", "c4_min")
 claims.says("4", "c4_max")
 claims.says("2.6", "step_wan_3.3_20")
@@ -809,8 +810,8 @@ md(f"""An arithmetic face mean at the heap surface shows in the orders, not in t
 #
 # To the two papers' own numbers, nothing: their laws are one ordinary differential equation with closed solutions, and the
 # count of moles is arithmetic. pymrm serves the heap: `construct_grad`, `construct_div` and `construct_coefficient_matrix` for
-# diffusion through a packed and a clear layer, `NumJac` for the local rate and `newton` for both fields at once. It gives the size of
-# an effect whose direction at the start follows from linearity. The comparison of the two constants and of the two effects of KOH, and the heap,
+# diffusion through a packed and a clear layer, `NumJac` for the local rate and `newton` for both fields at once. It gives how much
+# a heap changes the effect of extra KOH. At the very start linearity alone makes the rate proportional to the charge, with or without a heap. The comparison of the two constants and of the two effects of KOH, and the heap,
 # are in neither paper; no claim is made that others have not done it.
 #
 # ## Reuse
@@ -822,13 +823,16 @@ md(f"""An arithmetic face mean at the heap surface shows in the orders, not in t
 # 1. `k_per_repeat_unit(k, rho_molar, rho_kg, m_unit)`: k in any unit per area; `rho_molar` in mol/m³, the density that the source used *with* this k; `rho_kg` in
 #    kg/m³; `m_unit` in kg/mol. It returns the constant per repeat unit in the unit of k, without factors such as b or λ.
 # 2. `hours_wan(X, M, runs, X0)` and `hours_kumar(X, M, T, runs, X0)`: hours between two conversions (fractions) in the vessel of either paper, for M in mol
-#    KOH per mol repeat unit and T in K, only where that paper measured. `runs` is the table of The data: `WAN` or `FIG5`. They do not transfer to another
+#    KOH per mol repeat unit and T in K, only where that paper measured. `runs` is `WAN` for `hours_wan` and `FIG5` for `hours_kumar`; the other table is not refused. They do not transfer to another
 #    vessel or size; the constant of `hours_kumar` is a power of the KOH concentration fitted to Fig. 5.
 # 3. `HeapCase` with `heap_limit` or `Heap(case).march(...)`: your own heap. Set every input; the defaults are this page's case: `M` (mol KOH per mol repeat unit),
 #    `mass` (kg), `vessel` (inner diameter, m), `solid`, `volume` (liquid, m³), `D` (m²/s), `rho_kg` (kg/m³), `m_unit` (kg/mol), `a0` (m, the radius of the sphere
-#    with the same area per volume, 3 x volume / area; for thin flakes 1.5 times the thickness) and `kA` (m/h, per repeat unit and per m² of the whole surface).
-#    For Wan et al. `kA` is half their constant in m/h; for Kumar and Guria it is b λ times the result of function 1, as the cell below does. `heap_limit`
-#    returns X after 2 and 8 h at the higher charge of `pair`, X after 8 h at the lower, and the time factor. Take it as an estimate without flow in the liquid.
+#    with the same area per volume, 3 x volume / area; for thin flakes 1.5 times the thickness) and `kA` (m/h, per repeat unit and per m² of the whole surface), `n` (power of the KOH concentration in the surface
+#    rate, default 1) and `c_ref` (mol/m³, the concentration at which the rates of all powers are equal).
+#    For Wan et al. `kA` is half their constant in m/h; for Kumar and Guria it is b λ times the result of function 1, as the cell below does.
+#    `heap_limit(case, pair=(2, 4))` takes its two charges from `pair` and ignores `M`. It returns X after 2 and 8 h at the higher charge, X after 8 h at the
+#    lower, and the time factor from 3.3 to 20 %. For one charge use `Heap(case).march(t_end=8, steps=192)`, which does use `M`. Take both as an estimate
+#    without flow in the liquid.
 #
 # Related pages: `B3.1` (a shrinking core with a product layer left behind), `B3.10` (reduction of oxygen carriers), `J4.19` (PET and an
 # enzyme: what a constant counts there).
