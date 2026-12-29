@@ -1,0 +1,55 @@
+dataset_id: aerts-2015-fig11
+title: 'Fig. 11 of Aerts et al. (2015): rates averaged over a pulse, reduced model at 129 J/cm3'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED curves of a model drawn in the paper, not measurements and not a data table.
+source:
+  authors:
+  - Aerts, R.
+  - Somers, W.
+  - Bogaerts, A.
+  year: 2015
+  title: 'Carbon dioxide splitting in a dielectric barrier discharge plasma: A combined experimental and computational
+    study'
+  container: ChemSusChem 8(4), 702-716
+  doi: 10.1002/cssc.201402818
+  access: Authors' version (17 PDF pages, repository copy) held outside the repository (~/papers/pymrm-gallery/), lawful
+    access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 180 ppi raster, linear axes; 1 px is about 0.12e16 cm-3 s-1
+  figure: Fig. 11, PDF page 9
+  tool: poppler pdfimages + numpy; the digitising script (dig12.py) is kept in the maintainer's build notes,
+    not in the repository
+  procedure: Colour threshold on the embedded raster image (180 ppi, 587 px wide); axes calibrated on the frame and tick
+    marks to 0.3 px; curves read by column centroid.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-28'
+  estimated_error: about 0.3e16 cm-3 s-1; the first points lie on steep curves
+  completeness: 0.03 to 5 s; R8 not read at 0.2 s
+conditions: 129 J/cm3 in the model over 5 s. Temperature and pressure not printed.
+columns:
+- name: t_s
+  unit: s
+  description: residence time
+- name: R1_1e16
+  unit: 1e16 cm-3 s-1
+  description: rate of reaction 1 of Table 1
+- name: R2_1e16
+  unit: 1e16 cm-3 s-1
+  description: rate of reaction 2 of Table 1
+- name: R3_1e16
+  unit: 1e16 cm-3 s-1
+  description: rate of reaction 3 of Table 1
+- name: R16_1e16
+  unit: 1e16 cm-3 s-1
+  description: rate of reaction 16 of Table 1
+- name: R8_1e16
+  unit: 1e16 cm-3 s-1
+  description: rate of reaction 8 of Table 1
+use: 'DIGITISED READING of model curves: scores readings of the unprinted temperature; Fig. 11 also sets the dose of
+  the first 172 pulses.'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

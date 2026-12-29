@@ -11804,6 +11804,31 @@ models:
       Read from the author version and the supporting information (300 ppi). The values of the heating power (the profile of the plasma, Eq. 4), the heat
       capacities and the reaction heats are not printed; the page chooses constant power over the time marked in Fig. 1(a).
     related: [J6.10, B3.7, J7.1]
+  - id: J6.3
+    slug: aerts-dbd-co2-gas-temperature
+    title: "Aerts et al. (2015): conversion in a reduced CO2 plasma chemistry depends on the gas temperature"
+    description: >
+      The reduced chemistry of Aerts, Somers and Bogaerts (2015) for CO2 splitting in a dielectric barrier discharge, run pulse by
+      pulse from the printed rate constants. At equal energy per molecule the conversion at 300 K is 1.31 <!-- claim: c4_ratio_129 --> times that at 400 K
+      for `129 J/cm3` in the model (per cm3 of gas at 400 K) and 2.23 <!-- claim: c4_ratio_990 --> times for `990 J/cm3`, and with more energy it stops at a level (above the 15 % for which the authors advise the set) set by the gas
+      temperature and by the constants of O + O2 + M and O + CO + M, for which papers of the same group print different
+      values: a conversion computed with this set means little without the gas temperature, the source of these two constants and the basis of the energy. A pymrm model of conduction in the annular gap gives the temperature at a given power and how quickly the
+      gas loses it behind the electrode.
+    section: J
+    status: planned
+    tier: T2
+    priority: P2
+    structures: [S1, S4]
+    phases: [gas]
+    reference:
+      authors: ["Aerts, R.", "Somers, W.", "Bogaerts, A."]
+      year: 2015
+      title: "Carbon dioxide splitting in a dielectric barrier discharge plasma: A combined experimental and computational study"
+      container: "ChemSusChem 8(4), 702-716"
+      doi: 10.1002/cssc.201402818
+    pymrm_api: [construct_grad, construct_div, NumJac, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 4, method: digitised, status: partial, note: "Figs. 9, 11 and 12 of the authors' version digitised for this page"}
+    related: [J6.10, J6.11]
   - id: J6.8
     slug: visan-photocatalytic-film-light-order
     title: "Visan et al. (2019): how diffusion changes the order in light intensity of a photocatalytic film"

@@ -1,21 +1,6 @@
 id: J6.3
 section: J
-title: Non-thermal plasma reactor (DBD)
-catalog_reference: Bogaerts et al.; Aerts et al., ChemSusChem 8 (2015)
-priority: P3
-tier: T3
-structures: S1
 status: unclaimed
-reference:
-  authors:
-  - Aerts, R.
-  - Somers, W.
-  - Bogaerts, A.
-  year: 2015
-  title: 'Carbon Dioxide Splitting in a Dielectric Barrier Discharge Plasma: A Combined
-    Experimental and Computational Study'
-  container: ChemSusChem 8 702-716
-  doi: 10.1002/cssc.201402818
 paper:
   on_disk: Aerts2015-carbon-dioxide-splitting-dielectric-barrier-ChemSusChem8-702-repository-copy.pdf
   open_access: null
@@ -23,5 +8,20 @@ paper:
   identified_by: >
     Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml. 1 of 1 files are repository or preprint copies: check equations and data against the journal version when it arrives.
 blocker: null
-notes: null
-updated: '2026-12-13'
+title: "Gas temperature and one rate constant in a reduced CO2 plasma chemistry"
+catalog_reference: Aerts, Somers and Bogaerts, ChemSusChem 8 (2015) 702-716
+priority: P2
+tier: T2
+structures: [S1, S4]
+source_decision: >
+  Built from the authors' version (17 PDF pages; cite PDF pages). Table 1 prints 17 rate coefficients; the gas temperature and pressure
+  of the runs are not printed there. Aerts, Martens and Bogaerts (J. Phys. Chem. C 116, 2012, 23257, p. 23258) assume 400 K in the
+  description of the same model. Results are drawn (Figs. 9, 11, 12). Gas properties from Bird, Stewart and Lightfoot 2002 (Table 9.1-2).
+reference:
+  authors: ["Aerts, R.", "Somers, W.", "Bogaerts, A."]
+  year: 2015
+  title: "Carbon dioxide splitting in a dielectric barrier discharge plasma: A combined experimental and computational study"
+  container: "ChemSusChem 8(4), 702-716"
+  doi: 10.1002/cssc.201402818
+notes: "R15 exponent read as 17.13 kJ/mol. k16 differs between papers of the group (8.2e-34 to 5.8e-33 cm6/s before the exponential). Check against the journal version when it arrives. Two misprints (reaction 15 of the 2015 paper in the authors' version, reaction 66 of the 2012 paper), stated neutrally. Crossref searched 2026-12-28 before publication: no correction registered for 10.1002/cssc.201402818, 10.1021/jp307525t, 10.1002/ppap.201600155 and 10.1021/acs.jpcc.0c04257. The 2012 paper has a published correction (2014, J. Phys. Chem. C 118; read), which Crossref does not link; it does not list reaction 66."
+updated: '2026-12-28'
