@@ -805,6 +805,54 @@
       "value": 0.014011970304911081,
       "rtol": 0.01
     },
+    "static_v_min": {
+      "kind": "value",
+      "value": 0.9255570568210435,
+      "rtol": 0.001,
+      "note": "balance over the static volumetric loading of the authors plus the N2 in the pores"
+    },
+    "static_v_max": {
+      "kind": "value",
+      "value": 0.998892880202529,
+      "rtol": 0.001,
+      "note": "balance over the static volumetric loading of the authors plus the N2 in the pores"
+    },
+    "static_g_min": {
+      "kind": "value",
+      "value": 0.7878184905290266,
+      "rtol": 0.001,
+      "note": "balance over the static gravimetric loading of the authors plus the N2 in the pores"
+    },
+    "static_g_max": {
+      "kind": "value",
+      "value": 0.9600459764316673,
+      "rtol": 0.001,
+      "note": "balance over the static gravimetric loading of the authors plus the N2 in the pores"
+    },
+    "static_flat_v_min": {
+      "kind": "value",
+      "value": 0.8217552023725487,
+      "rtol": 0.001,
+      "note": "outlet flow = inlet flow, without the warm-bed factor, over the static volumetric loading plus the N2 in the pores"
+    },
+    "static_flat_v_max": {
+      "kind": "value",
+      "value": 0.8742322791671312,
+      "rtol": 0.001,
+      "note": "outlet flow = inlet flow, without the warm-bed factor, over the static volumetric loading plus the N2 in the pores"
+    },
+    "static_flat_g_min": {
+      "kind": "value",
+      "value": 0.732611346437531,
+      "rtol": 0.001,
+      "note": "outlet flow = inlet flow, without the warm-bed factor, over the static gravimetric loading plus the N2 in the pores"
+    },
+    "static_flat_g_max": {
+      "kind": "value",
+      "value": 0.8184380416164178,
+      "rtol": 0.001,
+      "note": "outlet flow = inlet flow, without the warm-bed factor, over the static gravimetric loading plus the N2 in the pores"
+    },
     "single_cold_excess_min": {
       "kind": "value",
       "value": 0.023877440545192696,
@@ -1074,6 +1122,18 @@
     ],
     "single_excess_max": [
       "23 %"
+    ],
+    "static_v_min": [
+      "0.93"
+    ],
+    "static_v_max": [
+      "1.00"
+    ],
+    "static_g_min": [
+      "0.79"
+    ],
+    "static_g_max": [
+      "0.96"
     ]
   },
   "breaks": {
@@ -1963,6 +2023,56 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: gas in the voids not subtracted",
       "N2 alone: warm-bed factor left out",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "static_v_min": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "N2 alone: warm-bed factor left out",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "static_v_max": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "N2 alone: warm-bed factor left out",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "static_g_min": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "N2 alone: warm-bed factor left out",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "static_g_max": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "N2 alone: warm-bed factor left out",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "static_flat_v_min": [
+      "balance: gas in the voids not subtracted",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "static_flat_v_max": [
+      "balance: gas in the voids not subtracted",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "static_flat_g_min": [
+      "balance: gas in the voids not subtracted",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "static_flat_g_max": [
+      "balance: gas in the voids not subtracted",
       "times of the N2/He curves 15 % shorter",
       "times of all digitised curves 5 % longer"
     ],
