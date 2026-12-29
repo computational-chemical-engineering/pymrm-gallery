@@ -1,30 +1,29 @@
 id: J3.23
 section: J
-title: CO2 reduction gas-diffusion electrode (Burdyny-Smith)
 catalog_reference: Burdyny & Smith, Energy & Environmental Science 12 (2019)
+title: "Burdyny and Smith (2019): why the CO2 at a gas-fed cathode falls with the current"
 priority: P1
 tier: T2
-structures: S3+S10
-status: needs-paper
+structures: S3
+status: planned
+source_decision: >
+  Article (CC BY 3.0) and ESI read on page images. The ESI prints the equations (S1 to S12), the layer thicknesses, the porosity and the Faradaic efficiency; it prints no diffusion coefficient, rate or equilibrium constant,
+  solubility or salting coefficient, and no condition at the gas side. Results are printed as curves only (Figs. 3, S1), digitised. The current is prescribed: no Tafel kinetics. Constants from Weng et al. 2018 (Table 1) and
+  Gupta et al. 2006 (Eqs. 3b, 4, Tables 1, 4), on disk. Salting-out coefficients: Weisenberger and Schumpe 1996 (Table 1, p. 299), on disk and read 2026-12-29.
 reference:
   authors:
   - Burdyny, T.
   - Smith, W. A.
   year: 2019
-  title: CO2 reduction on gas-diffusion electrodes and why catalytic performance must
-    be assessed at commercially-relevant conditions
-  container: Energy & Environmental Science 12 1442-1453
+  title: CO2 reduction on gas-diffusion electrodes and why catalytic performance must be assessed at commercially-relevant conditions
+  container: Energy & Environmental Science 12, 1442-1453
   doi: 10.1039/C8EE03134G
 paper:
-  on_disk: null
+  on_disk: Burdyny2019-CO2-reduction-gas-diffusion-electrodes-EnergyEnvironSci12-1442.pdf
+  supplementary: Burdyny2019-CO2-reduction-gas-diffusion-electrodes-EnergyEnvironSci12-1442-ESI.pdf
   open_access: true
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  licence: CC BY 3.0
+  checked: '2026-12-29'
+blocker: null
+notes: 'Model against model. Crossref looked up 2026-12-29: no correction or retraction registered for the article. Also read for constants: Gupta 2006 (p. 163, 164), Weng 2018 (p. 16977). Sibling J3.22 has the same four equations for an H-cell.'
+updated: '2026-12-29'

@@ -1,0 +1,36 @@
+dataset_id: burdyny-2019-figS1
+title: "Burdyny and Smith (2019), ESI Fig. S1: CO2 and pH at the cathode against current density"
+status: complete
+
+source:
+  authors: ["Burdyny, T.", "Smith, W. A."]
+  year: 2019
+  title: "CO2 reduction on gas-diffusion electrodes and why catalytic performance must be assessed at commercially-relevant conditions"
+  container: "Energy & Environmental Science 12, 1442-1453, Electronic Supplementary Information, PDF page 6"
+  doi: "10.1039/C8EE03134G"
+  access: "publisher ESI, embedded 220 ppi JPEG"
+  licence: "CC BY 3.0 (article, p. 1442; the ESI belongs to it); points extracted, no figure image reproduced"
+
+conditions:
+  quantity: "CO2 concentration and local pH in the catalyst layer (H-cell: at the electrode); curves of the authors' model, not measurements"
+  system: "gas-fed catalyst layer of 100 nm; liquid layer 50 um (a, b), 100 um (c, d), 200 um (e, f) by the caption; Faradaic efficiency 90 %"
+  figure: "ESI Fig. S1"
+
+acquisition:
+  method: digitised
+  tool: "numpy: colour segmentation of a 440 ppi rendering, middle of the coloured run in each pixel column followed along the curve, legend skipped, linear fit over +-1.2 mA/cm2 (H-cell 0.12) at the listed currents"
+  operator: "Claude Opus 5.6 (planner)"
+  date: 2026-12-29
+  calibration: "frame lines (x 0 to 225 mA/cm2; y 0 to 40 mM, pH 0 to 15), checked against the tick marks; points overlaid on the figure and inspected"
+  resolution: "0.05 mM and 0.02 pH per pixel (440 ppi rendering of a 220 ppi image)"
+  estimated_error: "0.1 mM, 0.03 pH, 0.5 mA/cm2 (steep parts of the pH curves: use the current); one pixel is 0.05 mM and 0.02 pH at 440 ppi, twice that in the embedded image"
+  notes: >
+    Read by the plan agent of this page with a numpy script that is not stored with the page.
+    Current 0 stands for the leftmost drawn part below 4 mA/cm2 (gas-fed panels). Points where one curve hides another are left out. Panels e and f carry the same layer thicknesses as Fig. 3c and d but show other curves; page J3.23 uses panel e (CO2) beside Fig. 3c for the decay constants and scores of R1 and R2, and panel f not at all. The curves of panel e are steep at the start: a second reading put the value of 0.1 M KHCO3 at zero current about 0.6 mM higher than the table does. The drop of the yellow curve at the right frame of a and c is not read.
+
+columns:
+  - {name: panel, unit: "-", description: "panel of the figure"}
+  - {name: quantity, unit: "-", description: "co2_mM or pH"}
+  - {name: electrolyte, unit: "-", description: "legend of the figure"}
+  - {name: current_mA_cm2, unit: mA/cm2, description: "current density"}
+  - {name: value, unit: "mM or pH", description: "read value"}
