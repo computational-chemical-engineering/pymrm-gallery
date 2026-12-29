@@ -6,7 +6,7 @@ Aerts, Somers and Bogaerts (2015) reduced a plasma chemistry for CO2 splitting t
 - **Reference:** R. Aerts, W. Somers and A. Bogaerts, ChemSusChem 8(4), 702-716 (2015), doi `10.1002/cssc.201402818`, read from the authors' version (its PDF pages are cited)
 - **Also read:** R. Aerts, T. Martens and A. Bogaerts, J. Phys. Chem. C 116, 23257-23273 (2012), doi `10.1021/jp307525t`, and its correction (2014); P. Koelman et al., Plasma Process. Polym. 14, 1600155 (2017), Table A3; V. Vermeiren and A. Bogaerts, J. Phys. Chem. C 124, 18401 (2020), SI Table S4; GRI-Mech 3.0 (mechanism file); V. Kotov et al., arXiv 2312.08808 (2023), Table 2
 - **Data:** Figs. 9, 11 and 12 DIGITISED (tier 4, curves of the paper's model); rate constants of the other papers (tier 2); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

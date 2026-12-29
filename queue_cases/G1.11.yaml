@@ -3,7 +3,7 @@ section: G
 catalog_reference: Silveston & Hanika
 priority: P3
 tier: T2
-status: needs-paper
+status: published
 title: "Gabarain et al. (1997): a trickle bed with the liquid switched off, and a model that uses more vapour than the gas brings"
 source_decision: 'DECIDED BY THE PLANNER 2026-12-29 FROM THE PAGE IMAGES (PLAN 2). ORIGIN OF THE MODEL: GABARAIN ET AL. 1997, ON DISK, READ IN FULL (AICHE J 43(1) 166-172, PAGE = PDF + 165).
   ALL EQUATIONS AND TABLE 4 ON P. 170; FOUR CONSTANTS ONLY BY CITATION, RECOVERED FROM THE DRAWN CURVES OF FIGS. 7A AND 8 WITH THE NIST VAPOUR PRESSURE. RESULTS ONLY AS FIGURES, DIGITISED BY THE
@@ -29,7 +29,7 @@ catalogue_reference:
   container: Chemical Engineering Science 57(16) 3373-3385
   doi: 10.1016/S0009-2509(02)00206-3
 paper:
-  on_disk: /home/eajfpeters/papers/pymrm-gallery/Gabarain1997-analysis-periodic-trickle-bed-AIChEJ43-166.pdf
+  on_disk: Gabarain1997-analysis-periodic-trickle-bed-AIChEJ43-166.pdf
   open_access: null
   checked: '2026-12-29'
 blocker: null

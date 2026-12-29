@@ -4,7 +4,7 @@ id: G1.11
 slug: gabarain-periodic-trickle-bed
 title: "Gabarain et al. (1997): a trickle bed with the liquid switched off, and a model that uses more vapour than the gas brings"
 section: G
-status: planned
+status: published
 tier: T2
 priority: P3
 structures: [S4, S7, S1]

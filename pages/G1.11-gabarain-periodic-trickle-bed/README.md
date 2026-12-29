@@ -5,7 +5,7 @@ On-off liquid feed of a small trickle bed in which alpha-methylstyrene is hydrog
 - **Structures:** `S4` (transient bed), `S7` (film, pores and gas coupled in every cell), `S1` (the printed model, one mixed cell in time)
 - **Reference:** L. Gabarain, A. T. Castellari, J. Cechini, A. Tobolski and P. Haure, AIChE J. 43(1), 166-172 (1997), doi `10.1002/aic.690430119`, read in full from the page images (journal page = PDF page + 165). Also read, in part: Khadilkar et al. (2005), Ind. Eng. Chem. Res. 44, 6354-6370 (pp. 6354, 6355, 6363 and Table 8); the review of Silveston and Hanika (2002), Chem. Eng. Sci. 57, 3373-3385 (p. 3379); Haure et al. (1989), AIChE J. 35(9), 1437-1444 (pp. 1441, 1443, 1444 and Table 3). Castellari and Haure (1995), which describes the measurements, was not available.
 - **Data:** Figs. 1, 3, 5, 6, 7A and 8, DIGITISED (tier 4). Figs. 1 and 3 and the series RN are measured; the series RNm1 and RNm2 and Figs. 7A and 8 are curves calculated by the authors. Vapour pressure and heat of vaporization from the NIST Chemistry WebBook. Independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
