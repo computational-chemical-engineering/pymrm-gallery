@@ -42,7 +42,7 @@ def test_jacobian():
 
 def test_wrong_side_raises():
     """Units and cases outside the model stop with an error."""
-    for bad in (dict(delta=150.0), dict(layer=0.1), dict(conc=0.5), dict(conc=1.0), dict(conc=9.0), dict(salt="NaCl"), dict(k_local=True), dict(fe=90.0)):
+    for bad in (dict(delta=150.0), dict(layer=0.1), dict(conc=0.5), dict(conc=1.0), dict(conc=9.0), dict(salt="NaCl"), dict(k_local=True), dict(fe=90.0), dict(pore=46.5)):
         with pytest.raises(ValueError):
             M.Case(**bad)
     case = M.Case()

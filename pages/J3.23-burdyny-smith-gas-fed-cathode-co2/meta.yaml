@@ -64,7 +64,7 @@ validation:
 adds: >
   The split of the fall of CO2 in the paper's figures between solubility and the catalyst layer, a rule in current times liquid thickness,
   the activity of the CO2 and numbers for the depth that CO2 can feed. In KHCO3 and KCl at high current two closed forms give the
-  headline; the pymrm solver gives the start of the curves, KOH, the depth and migration, and measures the rule.
+  headline; the pymrm solver gives the low-current part of the model curves, KOH, the depth and migration, and measures the rule.
 
 agreement: >
   With constants from other papers and nothing fitted the CO2 over its value at zero current follows the drawn curves of 0.1 M KHCO3, 1 M KCl and 1 M KOH
@@ -73,4 +73,4 @@ agreement: >
 caveats: >
   Model against model: the figures are the authors' model curves and no measured CO2 is compared. The salting-out coefficients are to be read in
   their source before publication, and the range over which they hold is not known here. The reaction is spread evenly over the
-  catalyst layer; there are no electrode kinetics, no gas in the pores and no precipitation.
+  catalyst layer; the liquid that touches the gas is assumed to be in equilibrium with CO2 at 1 atm, and the statement on the activity rests on that; there are no electrode kinetics, no gas in the pores and no precipitation.

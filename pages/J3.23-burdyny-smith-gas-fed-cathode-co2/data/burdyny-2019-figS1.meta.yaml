@@ -26,7 +26,7 @@ acquisition:
   estimated_error: "0.1 mM, 0.03 pH, 0.5 mA/cm2 (steep parts of the pH curves: use the current); one pixel is 0.05 mM and 0.02 pH at 440 ppi, twice that in the embedded image"
   notes: >
     Read by the plan agent of this page with a numpy script that is not stored with the page.
-    Current 0 stands for the leftmost drawn part below 4 mA/cm2 (gas-fed panels). Points where one curve hides another are left out. Panels e and f carry the same layer thicknesses as Fig. 3c and d but show other curves; page J3.23 uses panel e (CO2) beside Fig. 3c for the decay constants and scores of R1 and R2, and panel f not at all. The drop of the yellow curve at the right frame of a and c is not read.
+    Current 0 stands for the leftmost drawn part below 4 mA/cm2 (gas-fed panels). Points where one curve hides another are left out. Panels e and f carry the same layer thicknesses as Fig. 3c and d but show other curves; page J3.23 uses panel e (CO2) beside Fig. 3c for the decay constants and scores of R1 and R2, and panel f not at all. The curves of panel e are steep at the start: a second reading put the value of 0.1 M KHCO3 at zero current about 0.6 mM higher than the table does. The drop of the yellow curve at the right frame of a and c is not read.
 
 columns:
   - {name: panel, unit: "-", description: "panel of the figure"}

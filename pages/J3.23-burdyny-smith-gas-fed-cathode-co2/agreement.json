@@ -120,6 +120,18 @@
       "rtol": 0.001,
       "note": "DIGITISED model curves"
     },
+    "s1e_alone_200": {
+      "kind": "value",
+      "value": 0.22935520597880688,
+      "rtol": 0.001,
+      "note": "DIGITISED model curves"
+    },
+    "s1e_alone_500": {
+      "kind": "value",
+      "value": 0.0418240296890999,
+      "rtol": 0.001,
+      "note": "DIGITISED model curves"
+    },
     "gupta_d_score": {
       "kind": "value",
       "value": 0.032681590904296655,
@@ -178,6 +190,26 @@
     "reuse_high_sat": {
       "kind": "value",
       "value": 13.656069205943314,
+      "rtol": 0.001
+    },
+    "poor_rule": {
+      "kind": "value",
+      "value": 2.0541785042169955,
+      "rtol": 0.001
+    },
+    "poor_sat": {
+      "kind": "value",
+      "value": 2.63399394342424,
+      "rtol": 0.001
+    },
+    "poor_gap": {
+      "kind": "value",
+      "value": -22.012785589532292,
+      "rtol": 0.001
+    },
+    "poor_depth": {
+      "kind": "value",
+      "value": 1.0506037145985827,
       "rtol": 0.001
     },
     "score_two": {
@@ -835,6 +867,9 @@
     "fall_p": [
       "15.3"
     ],
+    "fall_m": [
+      "12.3"
+    ],
     "drop_p": [
       "0.4"
     ],
@@ -905,6 +940,14 @@
       "salting-out coefficient of HCO3- 0.30, scores (sensitivity)"
     ],
     "s1e_score_m": [
+      "solubility held at its bulk value, scores",
+      "salting-out coefficient of HCO3- 0.30, scores (sensitivity)"
+    ],
+    "s1e_alone_200": [
+      "solubility held at its bulk value, scores",
+      "salting-out coefficient of HCO3- 0.30, scores (sensitivity)"
+    ],
+    "s1e_alone_500": [
       "solubility held at its bulk value, scores",
       "salting-out coefficient of HCO3- 0.30, scores (sensitivity)"
     ],
@@ -1430,6 +1473,23 @@
     "reuse_high_sat": [
       "CO2 in pure water 30 mM",
       "rule with D of HCO3-, reuse case"
+    ],
+    "poor_rule": [
+      "CO2 in pure water 30 mM",
+      "rule with D of HCO3-, reuse case"
+    ],
+    "poor_sat": [
+      "CO2 in pure water 30 mM",
+      "rule with D of HCO3-, reuse case"
+    ],
+    "poor_gap": [
+      "CO2 in pure water 30 mM",
+      "rule with D of HCO3-, reuse case"
+    ],
+    "poor_depth": [
+      "CO2 in pure water 30 mM",
+      "rule with D of HCO3-, reuse case",
+      "depth read at 3 % instead of 2 %"
     ],
     "half_share": [
       "no salting out"

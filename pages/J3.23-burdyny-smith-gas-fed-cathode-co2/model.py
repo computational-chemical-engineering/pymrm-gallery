@@ -124,6 +124,8 @@ class Case:
                 raise ValueError(f"{name} = {getattr(self, name):g} m is outside 0 to 5e-3: give metres, not um")
         if not 0.0 < self.fe <= 1.0:
             raise ValueError("fe is a share, above 0 and at most 1")
+        if not 0.0 < self.pore <= 1.0:
+            raise ValueError("pore is a share of the diffusion coefficients, above 0 and at most 1")
 
 
 def check_current(current):
@@ -448,6 +450,7 @@ def saturation_rule(case, current):
     """CO2 at the gas side, mM, when all OH- leaves as carbonate: ``c_sat(0) exp(-j delta/Lambda)``.
 
     `current` in mA/cm2. For KHCO3 and KCl only; raises for KOH, whose liquid holds carbonate at zero current.
+    Tested at 1 atm of CO2; it is too low for a poorer gas.
     """
     check_current(current)
     if case.salt == "KOH":
@@ -664,19 +667,20 @@ def drawn_start(data, d, name, panels=PANELS):
     return float(np.mean([curve(data, e, name, panels=panels)[1][0] for e in PANELS if e != d]))
 
 
-def ratio_errors(data, names=tuple(ELECTROLYTES), currents=SCORED, quantity="co2_mM", mM=False, panels=PANELS, **kw):
+def ratio_errors(data, names=tuple(ELECTROLYTES), currents=SCORED, quantity="co2_mM", mM=False, panels=PANELS, layers=None, **kw):
     """Model minus figure: CO2 over its value at zero current, or the pH. Dict per (name, um) of arrays.
 
     Scored at the digitised points among `currents` (mA/cm2), or at all of them with ``currents=None``. The drawn
     CO2 is divided by its start (`drawn_start`). With `mM` the CO2 itself in mM is compared. `panels` names the
-    panels read (`PANELS`, or `PANELS_S1E`). `kw` as in `Case`.
+    panels read (`PANELS`, or `PANELS_S1E`); `layers` picks some of them, as ``{panel key: liquid layer of the model in um}``.
+    `kw` as in `Case`.
     """
     out = {}
     for name in names:
-        for d in PANELS:
+        for d, thick in (layers or {k: k for k in PANELS}).items():
             j, drawn = curve(data, d, name, quantity, panels)
             use = (j > 0) if currents is None else np.isin(j, currents)
-            o = sweep(electrolyte(name, delta=d * 1e-6, **kw), (0.0, *map(float, j[use])))
+            o = sweep(electrolyte(name, delta=thick * 1e-6, **kw), (0.0, *map(float, j[use])))
             if quantity == "co2_mM" and mM:
                 out[name, d] = np.array([s["co2"] for s in o[1:]]) - drawn[use]
             elif quantity == "co2_mM":
@@ -785,6 +789,8 @@ def study_scores(data, mod, rival=None, rival_s1e=None):
         out["score_margin"] = rival - out["score_all"]
     out["s1e_score_p"] = rms(ratio_errors(data, panels=PANELS_S1E, **kw))
     out["s1e_score_m"] = rms(ratio_errors(data, panels=PANELS_S1E, **{**kw, "migration": True}))
+    for um in (200, 500):       # Fig. S1e alone, scored as the printed thickness and as 500 um
+        out[f"s1e_alone_{um}"] = rms(ratio_errors(data, panels=PANELS_S1E, layers={200: um}, **kw))
     if rival_s1e is not None:
         out["s1e_score_rival"] = rms(ratio_errors(data, panels=PANELS_S1E, **rival_s1e))
     acts = []
@@ -1065,11 +1071,16 @@ def study_reuse(data, mod, far_end=0.02, rule_diff=None):
     if rule_diff is not None:
         high = replace(high, diff=(*DIFF[:2], rule_diff, DIFF[3]))
     sh = state(high, 500.0)
+    poor = replace(high, c_gas=0.1 * high.c_gas)
+    poor_sat = state(poor)["sat"]
     s, b = state(c, REUSE_CURRENT), bvp_route(c, REUSE_CURRENT)
     depth = feed_depth(c, REUSE_CURRENT, far_end=far_end)
     e = bvp_route(replace(c, layer=depth), REUSE_CURRENT)
     return {"reuse_high_rule": saturation_rule(high, 500.0), "reuse_high_sat": sh["sat"],
             "reuse_high": 100 * (saturation_rule(high, 500.0) / sh["sat"] - 1),
+            "poor_rule": saturation_rule(poor, 200.0), "poor_sat": poor_sat,
+            "poor_gap": 100 * (saturation_rule(poor, 200.0) / poor_sat - 1),
+            "poor_depth": 1e6 * feed_depth(poor, 200.0, far_end=far_end),
             "reuse_rule": saturation_rule(used, REUSE_CURRENT), "reuse_sat": s["sat"], "reuse_sat_bvp": b["sat"],
             "reuse_far": 100 * (saturation_rule(far, 250.0) / state(far, 250.0)["sat"] - 1),
             "reuse_loss": s["sat"] - s["co2"], "reuse_loss_bvp": b["sat"] - b["co2"],

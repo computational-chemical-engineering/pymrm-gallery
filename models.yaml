@@ -10331,7 +10331,7 @@ models:
     title: "Burdyny and Smith (2019): why the CO2 at a gas-fed cathode falls with the current"
     description: >
       In this model of a thin gas-fed cathode that reduces CO2, the CO2 concentration falls with the current mainly because the liquid beside the gas turns into a carbonate solution, which dissolves less CO2:
-      in 0.1 M KHCO3 at 200 mA/cm² only 0.4 of 15.3 mM is lost inside the catalyst layer, and the activity of the CO2 falls by 2 %. In KOH up to 19 % of the fall is lost inside the layer (34 % with 0.465 D).
+      in 0.1 M KHCO3 at 200 mA/cm² only 0.4 of 15.3 mM is lost inside the catalyst layer, and the activity of the CO2 falls by 2 % (liquid at the gas side assumed in equilibrium with CO2 at 1 atm). In KOH up to 19 % of the fall is lost inside the layer (34 % with 0.465 D).
       In a thicker, liquid-filled layer the salt shortens the depth over which CO2 can feed the reaction. A closed rule in current times liquid thickness gives the concentration in KHCO3 and KCl. Model against model; no
       measured CO2 is compared.
     section: J

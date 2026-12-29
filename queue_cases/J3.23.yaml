@@ -29,5 +29,5 @@ blocker:
   question: ''
   detail: 'Before publication, not before the build: Weisenberger, S. and Schumpe, A., AIChE Journal 42 (1996) 298-300 (salting-out coefficients).'
   artifacts: []
-notes: 'Model against model. Also read for constants: Gupta 2006 (p. 163, 164), Weng 2018 (p. 16977). Sibling J3.22 has the same four equations for an H-cell.'
+notes: 'Model against model. Crossref looked up 2026-12-29: no correction or retraction registered for the article. Also read for constants: Gupta 2006 (p. 163, 164), Weng 2018 (p. 16977). Sibling J3.22 has the same four equations for an H-cell.'
 updated: '2026-12-29'

@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Burdyny and Smith (2019): why the CO2 at a gas-fed cathode falls with the current"
-# description: "In this model of a thin gas-fed cathode that reduces CO2, the CO2 concentration falls with the current mainly because the liquid beside the gas turns into a carbonate solution, which dissolves less CO2: in 0.1 M KHCO3 at 200 mA/cm² only 0.4 of 15.3 mM is lost inside the catalyst layer, and the activity of the CO2 falls by 2 %. In KOH up to 19 % of the fall is lost inside the layer (34 % with 0.465 D). In a thicker, liquid-filled layer the salt shortens the depth over which CO2 can feed the reaction."
+# description: "In this model of a thin gas-fed cathode that reduces CO2, the CO2 concentration falls with the current mainly because the liquid beside the gas turns into a carbonate solution, which dissolves less CO2: in 0.1 M KHCO3 at 200 mA/cm² only 0.4 of 15.3 mM is lost inside the catalyst layer, and the activity of the CO2 falls by 2 % (liquid at the gas side assumed in equilibrium with CO2 at 1 atm). In KOH up to 19 % of the fall is lost inside the layer (34 % with 0.465 D). In a thicker, liquid-filled layer the salt shortens the depth over which CO2 can feed the reaction."
 # categories: [sec:J, struct:S3, tier:T2, data:tier4]
 # date: 2026-12-29
 # ---
@@ -30,9 +30,9 @@
 # there turns into a carbonate solution, which dissolves less CO2, and hardly because diffusion into the catalyst layer runs short.** Burdyny and Smith
 # (2019) draw this fall, as a model curve and not a measurement, for a catalyst layer of 100 nm (a thin porous coating with liquid in its pores, CO2 gas
 # on one side, still liquid on the other) behind 200 µm of still liquid: in 0.1 M KHCO3 from 32 mM without current to 18 mM at 200 mA/cm². With
-# constants from other papers this page finds a fall of 15.3 mM, of which only 0.4 mM is lost inside the catalyst layer. The liquid that touches the gas is
-# assumed to be in equilibrium with it, so the salt lowers the concentration of the CO2 there but not its activity (the measure that drives diffusion), and
-# in so thin a layer, up to 200 mA/cm², the activity stays close to that of the gas. Whether the lower concentration slows the reaction depends on kinetics
+# constants from other papers this page finds a fall of 15.3 mM (12.3 mM with migration of the ions), of which only 0.4 mM is lost inside the catalyst layer. The
+# liquid that touches the gas is assumed to be in equilibrium with it, CO2 at 1 atm, so the salt lowers the concentration of the CO2 there but not its activity (the
+# measure that drives diffusion), and in so thin a layer, up to 200 mA/cm², the activity stays close to that of the gas. Whether the lower concentration slows the reaction depends on kinetics
 # that this model does not have; in a thicker, liquid-filled catalyst layer the salt does shorten the distance over which CO2 can feed the reaction.
 #
 # The page solves their four diffusion-reaction equations, lets the solubility of CO2 follow the ions beside the gas, and asks whether the fall of the
@@ -285,9 +285,9 @@ say("**The other curves of Figs. S1a, S1c and 3c scale with the liquid layer.** 
     "| $\\Lambda$, 10⁴ (mA/cm²) µm | 50 µm | 100 µm | 200 µm |\n|---|---|---|---|\n"
     + "\n".join(f"| {n} | " + " | ".join(f"{B['lam'][n, d] / 1e4:.2f}" for d in M.LAYERS) + " |" for n in ("0.1 M KHCO3", "1 M KCl"))
     + "\n\nThe largest is <<r:.2f>> times the smallest. Fig. S1e, also labelled 200 µm, does not fit this: its constants are <<e1:.2f>> and <<e2:.2f>> × 10⁴ (0.1 M KHCO3, 1 M KCl), "
-    "and over all eight curves the largest is <<ra:.1f>> times the smallest. Both captions say 200 µm; this page cannot tell which of the two curves belongs to that thickness, "
-    "so the scaling is a property of the panels chosen (see R2). A loss inside the catalyst layer, 100 nm in every panel, would depend much less on the thickness of the liquid, only through the pH.",
-    r=B["lam_ratio"], e1=B["lam_s1e_khco3"] / 1e4, e2=B["lam_s1e_kcl"] / 1e4, ra=B["lam_ratio_all"])
+    "and over all eight curves the largest is <<ra:.1f>> times the smallest. Both captions say 200 µm. Read as 500 µm of liquid, Fig. S1e would join the others (<<f1:.2f>> and <<f2:.2f>> × 10⁴), but the supplement prints 200 µm and this page keeps that, "
+    "so the scaling is shown for Figs. S1a, S1c and 3c only (see R2). A loss inside the catalyst layer, 100 nm in every panel, would depend much less on the thickness of the liquid, only through the pH.",
+    r=B["lam_ratio"], e1=B["lam_s1e_khco3"] / 1e4, e2=B["lam_s1e_kcl"] / 1e4, f1=2.5 * B["lam_s1e_khco3"] / 1e4, f2=2.5 * B["lam_s1e_kcl"] / 1e4, ra=B["lam_ratio_all"])
 
 # %%
 fig, ax = plt.subplots(figsize=(7.2, 3.6))
@@ -308,7 +308,7 @@ plt.show()
 # %%
 say("At the test condition (0.1 M KHCO3, 200 µm, 200 mA/cm²) the printed equations take the CO2 from <<z:.1f>> to <<c:.1f>> mM, against <<dz:.1f>> and "
     "<<dc:.1f>> mM in the figure. Of this fall of <<f:.1f>> mM, <<s:.1f>> is lost solubility and <<d:.1f>> is lost inside the catalyst layer. The activity falls by "
-    "<<l:.1f>> %. **So the curve is not the approach to a limiting current.** With migration the CO2 ends at <<cm:.1f>> mM, <<dm:.1f>> mM is lost inside the layer and the activity falls by <<lm:.1f>> %. "
+    "<<l:.1f>> %. **So in this model, with the printed layer of 100 nm, the fall is not the approach to a limiting current.** With migration the CO2 ends at <<cm:.1f>> mM, <<dm:.1f>> mM is lost inside the layer and the activity falls by <<lm:.1f>> %. "
     "That the paper's constants are the ones chosen here cannot be concluded from the close agreement. The paper prints no diffusion coefficient, rate or equilibrium constant, solubility, salting-out "
     "coefficient or condition at the gas side, and the drawn curves are digitised model curves. K⁺ shows how much depends on such a choice: with K⁺ from the charge balance in the solubility sum only, "
     "the CO2 would be <<k:.1f>> mM and not <<c:.1f>> mM, so the closeness to the drawn <<dc:.1f>> mM does not support the constants.",
@@ -378,9 +378,9 @@ say("**What the constants chosen here do not reproduce.** The supplement does no
     "or a coefficient of 0.21 L/mol for HCO3⁻ (score <<g2:.3f>>, start <<g3:.1f>> mM). Neither shows what the authors used, and the activity stays at <<a1:.1f>> to <<a2:.1f>> % in both (with and without migration).\n\n"
     "Fig. S1e and f carry the same layer thicknesses as Fig. 3c and d but show other curves. Both captions say 200 µm, and this page cannot tell which of the two belongs to that thickness; the scores above use Fig. 3c. "
     "At 200 mA/cm² Fig. S1e gives <<se:.2f>> mM in 0.1 M KHCO3 where Fig. 3c gives <<dc:.1f>> mM. With Fig. S1e in place of Fig. 3c the model scores <<p1:.3f>> (<<p2:.3f>> with migration) and the rival, refitted for that set, <<p3:.3f>>. "
-    "The order of the two stays, so the conclusion against the rival stands, but neither describes all three panels then.",
+    "The order of the two stays, so the conclusion against the rival stands, but neither describes all three panels then. Fig. S1e alone scores <<x2:.3f>> with the printed equations at the printed 200 µm and <<x5:.3f>> if it is read as 500 µm; what thickness it was computed for is not known here.",
     o=up(B["ph_others"]), k=up(B["ph_k1"]), r=B["model_rise"], dc=B["drawn_200"], se=B["s1e_drawn_200"], sa=B["score_all"], g1=B["gupta_d_score"], g2=B["h21_score"], g3=B["h21_start"],
-    a1=B["alt_act_min"], a2=B["alt_act_max"], p1=B["s1e_score_p"], p2=B["s1e_score_m"], p3=B["s1e_score_rival"])
+    a1=B["alt_act_min"], a2=B["alt_act_max"], p1=B["s1e_score_p"], p2=B["s1e_score_m"], p3=B["s1e_score_rival"], x2=B["s1e_alone_200"], x5=B["s1e_alone_500"])
 
 # %% [markdown]
 # ### R3. A rule for the CO2 beside the gas
@@ -521,9 +521,9 @@ SPEC = [  # (name, kind, options)
     ("drawn_zero", "value", V(1e-6, note=FIG)), ("drawn_200", "value", V(1e-6, note=FIG)),
     *[(n, "value", V(1e-6, note=FIG)) for n in ("lam_s1e_khco3", "lam_s1e_kcl", "s1e_drop_min", "s1e_drop_max", "s1e_drawn_200")],
     ("lam_ratio_all", "bound", dict(min=2.0, basis=CH, note=f"largest over smallest decay constant of eight curves, Fig. S1e among them; {FIG}; {KNOWN}")),
-    *[(n, "value", V(1e-3, note=FIG)) for n in ("s1e_score_p", "s1e_score_m", "s1e_score_rival")],
+    *[(n, "value", V(1e-3, note=FIG)) for n in ("s1e_score_p", "s1e_score_m", "s1e_score_rival", "s1e_alone_200", "s1e_alone_500")],
     *[(n, "value", V()) for n in ("gupta_d_score", "h21_score", "h21_start", "alt_act_min", "alt_act_max", "lowp_activity", "lowp_co2", "layer_loss_min", "layer_loss_max",
-                                  "reuse_high", "reuse_high_rule", "reuse_high_sat")],
+                                  "reuse_high", "reuse_high_rule", "reuse_high_sat", "poor_rule", "poor_sat", "poor_gap", "poor_depth")],
     ("score_two", "bound", dict(max=0.025, basis=CH, note=f"rms of CO2/CO2(0), 0.1 M KHCO3 and 1 M KCl, three panels; {FIG}; {KNOWN}")),
     ("score_all", "value", V(1e-3, note=FIG)), ("score_k1", "value", V(1e-3, note=FIG)), ("score_full", "value", V(1e-3, note=FIG)),
     ("score_margin", "bound", dict(min=0.0, basis=CH, note=f"rms of the refitted constant solubility minus that of the model, four electrolytes; {FIG}")),
@@ -566,7 +566,7 @@ SPEC = [  # (name, kind, options)
 ]
 for name, kind, opt in SPEC:
     getattr(claims, kind)(name, int(B[name]) if kind == "exact" else float(B[name]), **opt)
-for literal, name in (("32", "drawn_zero"), ("18", "drawn_200"), ("15.3", "fall_p"), ("0.4", "drop_p"), ("0.4", "drop_m")):   # the opening
+for literal, name in (("32", "drawn_zero"), ("18", "drawn_200"), ("15.3", "fall_p"), ("12.3", "fall_m"), ("0.4", "drop_p"), ("0.4", "drop_m")):   # the opening
     claims.says(literal, name)
 
 # %%
@@ -625,7 +625,7 @@ print(f"(here {time.time() - T_START:.0f} s: " + ", ".join(f"{k} {v:.1f}" for k,
 # ## What pymrm adds
 #
 # The headline does not need the solver in KHCO3 and KCl at high current: the two closed forms of R3 give it. The solver, built on `construct_grad`, `construct_div`,
-# `construct_coefficient_matrix` and `newton`, gives the start of the curves, where the electrolyte still buffers, KOH, the depth in a thicker layer and migration, and it
+# `construct_coefficient_matrix` and `newton`, gives the low-current part of the model curves, where the electrolyte still buffers, KOH, the depth in a thicker layer and migration, and it
 # measures how good the rule is. `observed_orders`, `find_roots` and `check_jacobian` do the checking.
 #
 # To the paper this page adds how much of the fall is lost solubility and how much is lost inside the catalyst layer, the rule in current times liquid
@@ -638,7 +638,7 @@ print(f"(here {time.time() - T_START:.0f} s: " + ", ".join(f"{k} {v:.1f}" for k,
 # ## Reuse
 #
 # All functions take lengths in m, concentrations in mol/m³ (equal to mM; 0.5 M is 500) and currents in mA/cm², and raise an error for a negative current, a thickness above 5 mm, a
-# concentration below 10 mol/m³, or, in `state`, a layer in which the CO2 falls below zero. A 1 M solution entered as 1 instead of 1000 is caught; a current entered in A/m² is not.
+# concentration below 10 mol/m³, a `pore` outside 0 to 1, or, in `state`, a layer in which the CO2 falls below zero. A 1 M solution entered as 1 instead of 1000 is caught; a current entered in A/m² is not.
 # Migration is on unless `migration=False`.
 
 # %%
@@ -661,9 +661,9 @@ for word, call in (("a thickness in um", lambda: M.Case(delta=150.0)), ("mol/L",
 say("- **Check the activity before you call a falling CO2 curve a shortage.** Divide the CO2 by its value at the gas side at the same current. If that ratio stays near 1 (`state` returns it as `activity`), diffusion through the catalyst layer is not what lowers the CO2. "
     "The ratio does not see a gas poor in CO2, a film of liquid between the gas and the catalyst, or a rate that follows the concentration: with 0.1 atm of CO2 instead of 1 atm (`c_gas=<<cg:.2f>>`) it is still <<la:.2f>> at the test condition, "
     "while the layer holds <<lc:.1f>> mM instead of <<c0:.1f>>. Burdyny and Smith point out that the partial pressure of CO2 decreases throughout a device that reaches a high single-pass conversion (p. 1446).\n"
-    "- **For the concentration use `saturation_rule`** in KHCO3 and KCl. With migration it was within <<a:.1f>> % (KHCO3) and <<b:.1f>> % (KCl) of the solver for 0.1 and 1 M KHCO3 and 1 M KCl, 25 to 200 mA/cm² and 50 to 200 µm; in KCl it is too high, by <<kl:.0f>> to <<kh:.0f>> %. Beyond that range solve the layer: at 2 M KHCO3, 300 µm and 250 mA/cm² the rule is off by <<z:.1f>> %, and in 0.1 M KHCO3 behind 200 µm at 500 mA/cm² it gives <<hr:.1f>> mM against <<hs:.1f>> (<<hp:.0f>> %); "
+    "- **For the concentration use `saturation_rule`** in KHCO3 and KCl. With migration it was within <<a:.1f>> % (KHCO3) and <<b:.1f>> % (KCl) of the solver for 0.1 and 1 M KHCO3 and 1 M KCl, 25 to 200 mA/cm², 50 to 200 µm and 1 atm of CO2; in KCl it is too high, by <<kl:.0f>> to <<kh:.0f>> %. Beyond that range solve the layer: with 0.1 atm of CO2 the rule gives <<pr:.2f>> mM at the test condition against <<ps:.2f>> (<<pg:.0f>> %), at 2 M KHCO3, 300 µm and 250 mA/cm² the rule is off by <<z:.1f>> %, and in 0.1 M KHCO3 behind 200 µm at 500 mA/cm² it gives <<hr:.1f>> mM against <<hs:.1f>> (<<hp:.0f>> %); "
     "it does not raise there. In KOH the function raises.\n"
-    "- **For a thicker, liquid-filled layer use `feed_depth`.** It assumes an even reaction and, unless the `Case` sets `pore`, the diffusion coefficients of free liquid; with `pore=<<pp:.3f>>` the depth at the test condition is <<dp:.1f>> µm and not <<dm:.1f>>. It is the depth at which the CO2 has run out, not a thickness to aim for: 10 % of the activity is already lost at <<ten:.2f>> µm. Where the bulk electrolyte is saturated with CO2 and the current is low, CO2 also comes from the liquid side; the depth may then not exist and the function raises. In a thicker layer a thinner liquid layer does help: the depth in 0.1 M KHCO3 is <<d50:.1f>> µm behind 50 µm of liquid and <<d200:.1f>> µm behind 200 µm.\n"
+    "- **For a thicker, liquid-filled layer use `feed_depth`.** It assumes an even reaction and, unless the `Case` sets `pore`, the diffusion coefficients of free liquid; with `pore=<<pp:.3f>>` the depth at the test condition is <<dp:.1f>> µm and not <<dm:.1f>>. Both are for 1 atm of CO2; with 0.1 atm and free liquid it is <<dl:.2f>> µm, so take the CO2 pressure where the gas is poorest. It is the depth at which the CO2 has run out, not a thickness to aim for: 10 % of the activity is already lost at <<ten:.2f>> µm. Where the bulk electrolyte is saturated with CO2 and the current is low, CO2 also comes from the liquid side; the depth may then not exist and the function raises. A thinner liquid layer lengthens this depth: in 0.1 M KHCO3 it is <<d50:.1f>> µm behind 50 µm of liquid and <<d200:.1f>> µm behind 200 µm.\n"
     "- **`layer_loss`** estimates the loss inside a thin layer without a solver, usually on the high side in KHCO3 and KCl because it takes the largest amount of carbonate that the current can make (between <<l1:.2f>> and <<l2:.1f>> times the solver in KHCO3 and KCl, 50 to 200 µm and 50 to 200 mA/cm², the largest in <<lw0:s>> at <<lw1:d>> µm and <<lw2:.0f>> mA/cm²); in KOH it asks for the CO2 uptake.\n"
     "- **What the fall costs depends on the kinetics, which this page does not have.** If the reaction is first order in CO2 and 118 mV per decade (CHOSEN), the fall at the test condition costs <<c:.0f>> mV when the rate follows the concentration (<<d:.0f>> with migration) and "
     "<<e:.0f>> mV when it follows the activity; this page does not decide between them. Burdyny and Smith expect that an increased CO2 concentration \"helps to kinetically ensure that CO2 rather than protons are able to populate the reaction surface\" (p. 1448).\n"
@@ -671,7 +671,7 @@ say("- **Check the activity before you call a falling CO2 curve a shortage.** Di
     "- **Related pages:** `J3.22` (the same reactions in an H-cell), `J3.11` (a gas-diffusion electrode with kinetics and a constant solubility), `F3.5` (gas absorption with reaction), `B1.1` (diffusion and reaction in a pellet).",
     a=up(B["rule_khco3_m"]), b=up(B["rule_kcl_m"]), z=B["reuse_far"], kl=B["rule_kcl_signed_m"][0], kh=B["rule_kcl_signed_m"][1], d50=B["depths"]["m", "0.1 M KHCO3", 50, 1.0][0], d200=B["depth_m"],
     k1=B["k_low"] / 1e3, k2=B["k_high"] / 1e3, c=B["mv_conc_p"], d=B["mv_conc_m"], e=B["mv_act_p"],
-    cg=0.1 * M.C_GAS, la=B["lowp_activity"], lc=B["lowp_co2"], c0=B["co2_m"], hr=B["reuse_high_rule"], hs=B["reuse_high_sat"], hp=B["reuse_high"],
+    cg=0.1 * M.C_GAS, la=B["lowp_activity"], lc=B["lowp_co2"], c0=B["co2_m"], hr=B["reuse_high_rule"], hs=B["reuse_high_sat"], hp=B["reuse_high"], pr=B["poor_rule"], ps=B["poor_sat"], pg=B["poor_gap"], dl=B["poor_depth"],
     pp=M.EPS**1.5, dp=B["depth_pore_m"], dm=B["depth_m"], ten=B["ten_m"],
     l1=B["layer_loss_min"], l2=B["layer_loss_max"], lw0=B["layer_loss_where"][0], lw1=B["layer_loss_where"][1], lw2=B["layer_loss_where"][2])
 
