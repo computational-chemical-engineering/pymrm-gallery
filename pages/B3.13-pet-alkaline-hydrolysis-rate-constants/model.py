@@ -10,6 +10,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.interpolate import CubicSpline
 from scipy.optimize import least_squares
+from scipy.stats import t as student
 
 import pymrm
 from pymrm.checks import find_roots
@@ -42,6 +43,12 @@ class Config:
         Leave K's constant per chain in the comparison.
     swap_koh : bool
         In the fits of the rate laws, exchange the charges of the runs at 2 and 4 mol KOH per unit.
+    k_E_over_R : float
+        K: the fitted slope of ln k against 1/T printed on p. 249, K.
+    k_fig3_mean : float
+        K: the average of lambda k over the four sizes of Fig. 3, m/h (p. 246).
+    k_thin : float
+        Thickness (cm) assumed for K's pieces in the flat reading when W's `0.039 cm` is too thick; K print none.
     """
 
     w_thickness: float = 0.039
@@ -69,6 +76,9 @@ class Config:
     k_density_unit: bool = False
     chain_count_kept: bool = False
     swap_koh: bool = False
+    k_E_over_R: float = 3537.7
+    k_thin: float = 0.025
+    k_fig3_mean: float = 1.68e-6
 
     @property
     def m_unit(self):
@@ -197,35 +207,59 @@ def kumar_study(fig3, fig5, fig6, cfg=Config()):
     dev = ([f5[M] / (cfg.lam(M) * cfg.k_of_T(403.0)) - 1 for M in f5] + [f6[T] / cfg.k_of_T(T) - 1 for T in f6])
     p = np.polyfit(1 / np.array(cfg.k_T), np.log(cfg.k_k), 1)
     K3 = [line(np.r_[0.0, t], kt_sphere(np.r_[0.0, X], 4.0))[0] for t, X in fig3.values()]
+    ls, lk = np.log(list(fig3)), np.log(K3)
+    slope = line(ls, lk)[0]
+    resid = lk - (slope * ls + lk.mean() - slope * ls.mean())
+    se = np.sqrt(resid @ resid / (len(ls) - 2) / np.sum((ls - ls.mean()) ** 2))
+    flat = np.polyfit(ls, np.log(2 / (cfg.w_thickness * 1e-2) + 4 / np.array(list(fig3))), 1)[0]
+    lamk = np.array(list(f3.values()))
     return {"fig5": f5, "fig6": f6, "fig3": f3, "dev": np.array(dev), "worst": np.abs(dev).max(),
-            "size_exponent": line(np.log(list(fig3)), np.log(K3))[0], "E_over_R": -p[0], "k0": np.exp(p[1])}
+            "size_exponent": slope, "size_exponent_ci": student.ppf(0.975, len(ls) - 2) * se, "flat_size_exponent": flat,
+            "fig3_min": lamk.min(), "fig3_max": lamk.max(),
+            "fig3_dev": np.abs(lamk / cfg.k_fig3_mean - 1).max(), "E_over_R": -p[0], "k0": np.exp(p[1])}
 
 
 # --------------------------------------------------------------------------------------------------------------
 # one count of moles
 
 
-def count_study(flake_run, cfg=Config()):
-    """Both constants at 120 degC (393 K) and 4 mol KOH per unit as mol repeat units / (m2 h) / (mol/m3), i.e. m/h.
+def wan_k_at(cfg, T):
+    """W's constant (L/min/cm2) at K's nominal temperature T (K), taken as T - 273 degC, ln k linear in 1/T."""
+    Tc = T - 273.0
+    if abs(Tc - cfg.w_T[0]) < 1e-9:
+        return cfg.w_k[0]
+    inv = 1 / (np.array(cfg.w_T[:2]) + 273.15)
+    p = np.polyfit(inv, np.log(cfg.w_k[:2]), 1)
+    return float(np.exp(np.polyval(p, 1 / (Tc + 273.15))))
+
+
+def count_study(flake_run, cfg=Config(), T=393.0):
+    """Both constants at T (393 K = 120 degC) and 4 mol KOH per unit as mol repeat units / (m2 h) / (mol/m3), i.e. m/h.
 
     Parameters
     ----------
     flake_run : tuple
-        ``(t in h, X)`` of K's run at 393 K, for the reading of the pieces as flat flakes.
+        ``(t in h, X)`` of K's run at T, for the reading of the pieces as flat flakes.
+    T : float
+        K's temperature, 393 or 403 K; W's constant is interpolated in 1/T for 403 K.
     """
-    lam_k = cfg.lam(4.0) * cfg.k_of_T(393.0)
-    one_face = cfg.w_k[0] * 1e-3 * 1e4 * 60  # L -> m3, 1/cm2 -> 1/m2, 1/min -> 1/h
+    lam_k = cfg.lam(4.0) * cfg.k_of_T(T)
+    one_face = wan_k_at(cfg, T) * 1e-3 * 1e4 * 60  # L -> m3, 1/cm2 -> 1/m2, 1/min -> 1/h
     w_whole = one_face / 2
     count = 1.0 if cfg.chain_count_kept else cfg.factor
     radius = cfg.k_b * lam_k * count
     t, X = flake_run
     K_flat = line(np.r_[0.0, t], kt_flat(np.r_[0.0, X], 4.0))[0]
-    side, thick = cfg.k_size, cfg.w_thickness * 1e-2
-    per_volume = 2 / thick + 4 / side
-    flake = K_flat * cfg.rho_unit / per_volume / (cfg.k_units / cfg.k_volume) * count / cfg.factor
-    return {"one_face": one_face, "against_k": one_face / cfg.k_of_T(393.0), "printed": one_face / lam_k,
+
+    def flake_rate(thick):
+        per_volume = 2 / thick + 4 / cfg.k_size
+        return K_flat * cfg.rho_unit / per_volume / (cfg.k_units / cfg.k_volume) * count / cfg.factor
+
+    flake, thin = flake_rate(cfg.w_thickness * 1e-2), flake_rate(cfg.k_thin * 1e-2)
+    return {"one_face": one_face, "against_k": one_face / cfg.k_of_T(T), "printed": one_face / lam_k,
             "after_count": one_face / lam_k / count, "radius": w_whole / radius, "diameter": 2 * w_whole / radius,
-            "flake": w_whole / flake, "kA_radius": radius, "kA_flake": flake, "kA_wan": w_whole}
+            "flake": w_whole / flake, "flake_thin": w_whole / thin, "kA_radius": radius, "kA_flake": flake,
+            "kA_wan": w_whole}
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -383,10 +417,11 @@ class HeapCase:
     n : float
         Power of the KOH concentration in the surface rate (-).
     kA : float
-        Surface constant, mol units / (m2 h) / (mol/m3), i.e. m/h, for n = 1. For other n the constant is scaled so
-        that the rate at ``c_ref`` is the same.
+        Surface constant per repeat unit and per m2 of the whole surface of the pieces, mol units / (m2 h) / (mol/m3),
+        i.e. m/h, for n = 1. For other n the constant is scaled so that the rate at ``c_ref`` is the same.
     a0 : float
-        Radius of the pieces, taken as spheres, m.
+        Radius of the sphere with the same area per volume as the pieces, 3 x volume / area, m (a thin flake: 1.5 times
+        its thickness).
     mass, volume : float
         PET (kg) and liquid (m3).
     rho_kg, m_unit : float
@@ -576,7 +611,11 @@ def heap_numbers(case, cells=40, steps=96, pair=(2.0, 4.0), lo=0.033, hi=0.20):
 
 
 def heap_limit(case, cells=40, steps=48, **kw):
-    """heap_numbers extrapolated: order 2 in the cells (n, 2n), orders 1 and 2 in the step (m, 2m, 4m)."""
+    """heap_numbers extrapolated: order 2 in the cells (n, 2n), orders 1 and 2 in the step (m, 2m, 4m).
+
+    Returns the four numbers of :func:`heap_numbers` (X after 2 h and after 8 h at the higher charge of ``pair``, X
+    after 8 h at the lower, the time factor) and the largest KOH balance error.
+    """
     q = {}
     bal = 0.0
     for c, s in ((cells, steps), (cells, 2 * steps), (cells, 4 * steps), (2 * cells, steps)):
@@ -777,6 +816,40 @@ def with_start(run):
     return np.r_[0.0, run[0]], np.r_[0.0, run[1]]
 
 
+def light_claims(data, cfg=Config()):
+    """The numbers of :func:`paper_claims` that need no fit of a rate law (a few milliseconds), by name.
+
+    Temperature, counts and areas, sizes of Fig. 3, the density and the steps in conversion; ``data`` as in
+    :func:`paper_claims`.
+    """
+    wan, fig3, fig5, fig6 = data
+    c, c130, kq = count_study(fig6[393.0], cfg), count_study(fig6[403.0], cfg, 403.0), kumar_study(fig3, fig5, fig6, cfg)
+    ratios = [c130["radius"], c130["diameter"], c130["flake"]]
+    dens = cfg.k_density / (1e3 * cfg.w_density)
+    out = {"size_exponent": kq["size_exponent"], "size_exponent_ci": kq["size_exponent_ci"],
+           "flat_size_exponent": kq["flat_size_exponent"],
+           "size_ci_reach": max(abs(kq["size_exponent"] + 1), abs(kq["size_exponent"] - kq["flat_size_exponent"]))
+           / kq["size_exponent_ci"],
+           "fig3_lamk_min_e6": kq["fig3_min"] * 1e6, "fig3_lamk_max_e6": kq["fig3_max"] * 1e6,
+           "fig3_dev": kq["fig3_dev"], "wan_T_factor": cfg.w_k[1] / cfg.w_k[0],
+           "kumar_T_points": cfg.k_of_T(403.0) / cfg.k_of_T(383.0),
+           "kumar_T_fit": float(np.exp(cfg.k_E_over_R * (1 / 383.0 - 1 / 403.0))),
+           "ratio130_printed": c130["printed"], "ratio130_min": min(ratios), "ratio130_max": max(ratios),
+           "koh_conc_wan_4": 4 * koh_units(cfg)[0] / 1e3, "koh_conc_kumar_4": 4 * koh_units(cfg)[1] / 1e3,
+           "lambda_max": max(cfg.k_lambda), "mw_chain_eq13": 3.61e1 * cfg.k_viscosity**1.46,
+           "ratio_flake_thin": c["flake_thin"], "density_ratio": dens,
+           "rho_chain_half_units": abs(cfg.k_density / (3.61e1 * cfg.k_viscosity**1.46) - cfg.k_rho_molar) / 0.5e-4}
+    out |= {f"ratio_{n}_kd": c[n] * dens for n in ("radius", "diameter", "flake")}
+    for lo, hi in ((3.3, 20), (5, 20), (3.3, 10), (10, 20)):
+        out[f"step_wan_{lo:g}_{hi:g}"] = step_ratio(wan, 2.0, 4.0, lo / 100, hi / 100, False)
+        out[f"step_kumar_{lo:g}_{hi:g}"] = step_ratio(fig5, 2.0, 4.0, lo / 100, hi / 100, True)
+    try:
+        out["step_kumar_20_50"] = step_ratio(fig5, 2.0, 4.0, 0.2, 0.5, True)
+    except ValueError:  # a run of the break table that does not reach 50 %
+        out["step_kumar_20_50"] = float("nan")
+    return out
+
+
 def paper_claims(data, cfg=Config()):
     """The numbers of :func:`paper_numbers` that the page states, by name (rms and conversions in points = %).
 
@@ -811,6 +884,7 @@ def paper_claims(data, cfg=Config()):
     two = [fit_law({m: fig5[m] for m in (2.0, 4.0)}, "power", g, True, cfg.swap_koh)["q"][0] for g in (0.0, 2 / 3)]
     out["power_kumar_two_min"], out["power_kumar_two_max"] = min(two), max(two)
     out["power_lambda"], out["size_exponent"] = q["lambda_power"], q["kumar"]["size_exponent"]
+    out |= light_claims(data, cfg)
     out["kumar_power_max"] = max([loo["kumar", g][1] for g in ("flat", "sphere")]
                                  + [out["power_kumar_flat"], out["power_kumar_sphere"]])
     out["wan_power_min"] = min([loo["wan", g][0] for g in ("flat", "sphere")]
@@ -851,7 +925,8 @@ def k_per_repeat_unit(k, rho_molar, rho_kg, m_unit):
     k : float
         Printed constant, any unit that is per area and proportional to moles of solid.
     rho_molar : float
-        Molar density of the solid that the source used together with k, mol/m3.
+        Molar density of the solid that the source used together with k, mol/m3. Refused when it counts neither one
+        repeat unit nor a chain of 20 to 5000 units.
     rho_kg : float
         Density of the solid, kg/m3.
     m_unit : float
@@ -870,9 +945,9 @@ def k_per_repeat_unit(k, rho_molar, rho_kg, m_unit):
     if k <= 0 or rho_molar <= 0:
         raise ValueError("k and rho_molar must be positive")
     units = rho_kg / m_unit / rho_molar
-    if not (abs(units - 1) < 0.05 or units >= 20):
+    if not (abs(units - 1) < 0.05 or 20 <= units <= 5000):
         raise ValueError(f"rho_molar means {units:.3g} repeat units per mole counted: neither one unit nor a "
-                         "chain of 20 or more. Is it in mol/m3, not kg/m3?")
+                         "chain of 20 to 5000. Is it in mol/m3, not kg/m3?")
     return k * units
 
 
@@ -893,7 +968,8 @@ def hours_wan(X, M, runs, X0=0.0, cfg=Config()):
     if not min(runs) <= M <= max(runs):
         raise ValueError(f"W measured charges from {min(runs):g} to {max(runs):g} mol KOH per unit")
     if not 0 <= X0 < X <= _top(runs, M):
-        raise ValueError(f"needs 0 <= X0 < X <= {_top(runs, M):.3f}, the measured range near this charge")
+        raise ValueError(f"needs 0 <= X0 < X <= {_top(runs, M):.3f}, the measured range near this charge "
+                         "(Table 4 ends there)")
     return float(kt_flat(X, M, X0)) / (cfg.w_k[0] * wan_area(cfg) / cfg.w_volume) / 60
 
 

@@ -74,3 +74,20 @@ def test_stored_claim():
     """A stored claim: the factor that extra KOH brings in Fig. 5."""
     assert abs(M.step_ratio(FIG5, 2.0, 4.0, 0.033, 0.20, True) / load_claims(PAGE)["step_kumar_3.3_20"] - 1) < 1e-9
     assert np.isclose(replace(M.Config(), k_chain=0.0).m_unit, 0.19199, atol=1e-5)
+
+
+def test_chained_example():
+    """Function 1 to kA to the heap, for Kumar and Guria at 403 K and 4 mol: the page's own base heap."""
+    cfg = M.Config()
+    k1 = M.k_per_repeat_unit(cfg.k_of_T(403.0), cfg.k_rho_molar, cfg.k_density, cfg.m_unit)
+    kA = cfg.k_b * cfg.lam(4.0) * k1
+    base = M.HeapCase()
+    assert abs(kA / base.kA - 1) < 1e-8
+    x = [M.Heap(replace(base, kA=k), 40).march(8.0, 48)["X"][-1] for k in (kA, base.kA)]
+    assert abs(x[0] - x[1]) < 1e-8
+    assert abs(M.Heap(replace(base, kA=k1), 40).march(8.0, 48)["X"][-1] - x[1]) > 1e-2
+
+
+def test_upper_limit_of_the_count():
+    with pytest.raises(ValueError):
+        M.k_per_repeat_unit(1e-6, 0.05234, 1385.4, 0.192)

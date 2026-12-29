@@ -274,14 +274,104 @@
       "value": -0.8321014940090833,
       "rtol": 0.05
     },
-    "wan_inside_min": {
+    "size_exponent_ci": {
       "kind": "value",
-      "value": 2.290288656009811,
+      "value": 0.43327853823093715,
       "rtol": 0.05
     },
-    "wan_inside_max": {
+    "flat_size_exponent": {
       "kind": "value",
-      "value": 3.718565107837246,
+      "value": -0.4200101126445668,
+      "rtol": 0.05
+    },
+    "fig3_lamk_min_e6": {
+      "kind": "value",
+      "value": 1.514399651445764,
+      "rtol": 0.05
+    },
+    "fig3_lamk_max_e6": {
+      "kind": "value",
+      "value": 1.8002062817212439,
+      "rtol": 0.05
+    },
+    "fig3_dev": {
+      "kind": "value",
+      "value": 0.09857163604418817,
+      "rtol": 0.05
+    },
+    "wan_T_factor": {
+      "kind": "value",
+      "value": 2.503012048192771,
+      "rtol": 0.05
+    },
+    "kumar_T_points": {
+      "kind": "value",
+      "value": 1.4285714285714286,
+      "rtol": 0.05
+    },
+    "kumar_T_fit": {
+      "kind": "value",
+      "value": 1.5815457803057427,
+      "rtol": 0.05
+    },
+    "ratio130_printed": {
+      "kind": "value",
+      "value": 190.3721691186691,
+      "rtol": 0.05
+    },
+    "ratio130_min": {
+      "kind": "value",
+      "value": 1.3809275624962034,
+      "rtol": 0.05
+    },
+    "ratio130_max": {
+      "kind": "value",
+      "value": 5.244797868589563,
+      "rtol": 0.05
+    },
+    "koh_conc_wan_4": {
+      "kind": "value",
+      "value": 3.472333333333333,
+      "rtol": 0.05
+    },
+    "koh_conc_kumar_4": {
+      "kind": "value",
+      "value": 2.0833999999999997,
+      "rtol": 0.05
+    },
+    "lambda_max": {
+      "kind": "value",
+      "value": 4.69,
+      "rtol": 0.05
+    },
+    "mw_chain_eq13": {
+      "kind": "value",
+      "value": 26.467933651163662,
+      "rtol": 0.0001
+    },
+    "ratio_flake_thin": {
+      "kind": "value",
+      "value": 4.939880131908473,
+      "rtol": 0.05
+    },
+    "density_ratio": {
+      "kind": "value",
+      "value": 1.1740677966101696,
+      "rtol": 0.05
+    },
+    "ratio_radius_kd": {
+      "kind": "value",
+      "value": 1.1760236729438176,
+      "rtol": 0.05
+    },
+    "ratio_diameter_kd": {
+      "kind": "value",
+      "value": 2.352047345887635,
+      "rtol": 0.05
+    },
+    "ratio_flake_kd": {
+      "kind": "value",
+      "value": 4.411778822196102,
       "rtol": 0.05
     },
     "step_wan_3.3_20": {
@@ -322,6 +412,21 @@
     "step_kumar_10_20": {
       "kind": "value",
       "value": 1.1523363067033057,
+      "rtol": 0.05
+    },
+    "step_kumar_20_50": {
+      "kind": "value",
+      "value": 1.0497945689203945,
+      "rtol": 0.02
+    },
+    "wan_inside_min": {
+      "kind": "value",
+      "value": 2.290288656009811,
+      "rtol": 0.05
+    },
+    "wan_inside_max": {
+      "kind": "value",
+      "value": 3.718565107837246,
       "rtol": 0.05
     },
     "step_kumar_error": {
@@ -465,6 +570,20 @@
       "max": 2.0,
       "basis": "chosen",
       "note": "points; power law, mixed vessel, spheres"
+    },
+    "rho_chain_half_units": {
+      "kind": "bound",
+      "value": 0.3505595903163794,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "Eq. 13 molar mass of a chain against the printed density, in half units of its last digit"
+    },
+    "size_ci_reach": {
+      "kind": "bound",
+      "value": 0.9511003777086972,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "distance of -1 and of the flat reading from the size power, in 95 % half-widths"
     },
     "c7_drop": {
       "kind": "bound",
@@ -727,13 +846,33 @@
     },
     "refit_max": {
       "kind": "value",
-      "value": 11.982385115835358,
+      "value": 10.996309076407297,
       "rtol": 0.05
     },
-    "table3_power": {
+    "late_heap": {
       "kind": "value",
-      "value": 1.1529042147620432,
+      "value": 3.383964465443331,
+      "rtol": 0.003
+    },
+    "late_mixed": {
+      "kind": "value",
+      "value": 3.4010554603446908,
+      "rtol": 0.003
+    },
+    "mixed28_X8_4mol": {
+      "kind": "value",
+      "value": 58.388492507628754,
       "rtol": 0.05
+    },
+    "mixed28_X8_2mol": {
+      "kind": "value",
+      "value": 48.85574174541898,
+      "rtol": 0.05
+    },
+    "mixed28_ratio": {
+      "kind": "value",
+      "value": 1.2369810456142794,
+      "rtol": 0.02
     },
     "hours_wan_low": {
       "kind": "value",
@@ -765,6 +904,13 @@
       "max": 2e-05,
       "basis": "chosen",
       "note": "another heap, against the second route"
+    },
+    "chain_gap": {
+      "kind": "bound",
+      "value": 9.345657581150135e-11,
+      "max": 1e-08,
+      "basis": "chosen",
+      "note": "X(8 h): function 1 chained into the heap against the page's base heap"
     }
   },
   "quoted": {
@@ -785,6 +931,9 @@
     ],
     "c3_factor_rounded": [
       "138"
+    ],
+    "mw_chain_eq13": [
+      "26.4679"
     ],
     "rho_unit": [
       "7216"
@@ -1005,34 +1154,142 @@
     "size_exponent": [
       "smallest and largest size exchanged"
     ],
+    "size_exponent_ci": [
+      "smallest and largest size exchanged"
+    ],
+    "flat_size_exponent": [
+      "thickness of Wan's flakes entered in mm in place of cm"
+    ],
+    "fig3_lamk_min_e6": [
+      "density per repeat unit in Kumar and Guria's Eq. 8",
+      "lines of Kumar and Guria through the origin",
+      "smallest and largest size exchanged",
+      "repeat units charged by Kumar and Guria entered ten times too large"
+    ],
+    "fig3_lamk_max_e6": [
+      "density per repeat unit in Kumar and Guria's Eq. 8",
+      "lines of Kumar and Guria through the origin",
+      "smallest and largest size exchanged",
+      "repeat units charged by Kumar and Guria entered ten times too large"
+    ],
+    "fig3_dev": [
+      "density per repeat unit in Kumar and Guria's Eq. 8",
+      "lines of Kumar and Guria through the origin",
+      "smallest and largest size exchanged",
+      "repeat units charged by Kumar and Guria entered ten times too large"
+    ],
+    "wan_T_factor": [
+      "Wan's constant at 140 \u00b0C read for 120 \u00b0C"
+    ],
+    "kumar_T_points": [
+      "constant of Kumar and Guria at 403 K read for 383 K"
+    ],
+    "kumar_T_fit": [
+      "sign of the fitted slope of Kumar and Guria reversed"
+    ],
+    "ratio130_printed": [
+      "every lambda equal to 1",
+      "Wan's constant at 140 \u00b0C read for 120 \u00b0C"
+    ],
+    "ratio130_min": [
+      "molar mass of KOH for the repeat unit",
+      "chains kept in the comparison",
+      "every lambda equal to 1",
+      "Wan's constant at 140 \u00b0C read for 120 \u00b0C",
+      "repeat units charged by Kumar and Guria entered ten times too large"
+    ],
+    "ratio130_max": [
+      "molar mass of KOH for the repeat unit",
+      "chains kept in the comparison",
+      "Wan's constant at 140 \u00b0C read for 120 \u00b0C",
+      "thickness of Wan's flakes entered in mm in place of cm"
+    ],
+    "koh_conc_wan_4": [
+      "molar mass of KOH for the repeat unit",
+      "repeat units charged by Kumar and Guria entered ten times too large"
+    ],
+    "koh_conc_kumar_4": [
+      "repeat units charged by Kumar and Guria entered ten times too large"
+    ],
+    "lambda_max": [
+      "every lambda equal to 1"
+    ],
+    "mw_chain_eq13": [
+      "intrinsic viscosity of Kumar and Guria read as 0.81"
+    ],
+    "ratio_flake_thin": [
+      "molar mass of KOH for the repeat unit",
+      "chains kept in the comparison",
+      "run at 403 K read for 393 K",
+      "Wan's constant at 140 \u00b0C read for 120 \u00b0C",
+      "thickness of Kumar and Guria's pieces entered in mm in place of cm"
+    ],
+    "density_ratio": [
+      "density of Wan's flakes entered in kg/m\u00b3"
+    ],
+    "ratio_radius_kd": [
+      "molar mass of KOH for the repeat unit",
+      "chains kept in the comparison",
+      "every lambda equal to 1",
+      "Wan's constant at 140 \u00b0C read for 120 \u00b0C",
+      "density of Wan's flakes entered in kg/m\u00b3",
+      "repeat units charged by Kumar and Guria entered ten times too large"
+    ],
+    "ratio_diameter_kd": [
+      "molar mass of KOH for the repeat unit",
+      "chains kept in the comparison",
+      "every lambda equal to 1",
+      "Wan's constant at 140 \u00b0C read for 120 \u00b0C",
+      "density of Wan's flakes entered in kg/m\u00b3",
+      "repeat units charged by Kumar and Guria entered ten times too large"
+    ],
+    "ratio_flake_kd": [
+      "molar mass of KOH for the repeat unit",
+      "chains kept in the comparison",
+      "run at 403 K read for 393 K",
+      "Wan's constant at 140 \u00b0C read for 120 \u00b0C",
+      "thickness of Wan's flakes entered in mm in place of cm",
+      "density of Wan's flakes entered in kg/m\u00b3"
+    ],
+    "step_wan_3.3_20": [
+      "conversions made with a first-order law",
+      "run with 4 mol read for the run with 2 mol"
+    ],
+    "step_kumar_3.3_20": [
+      "conversions made with a first-order law",
+      "run with 4 mol read for the run with 2 mol"
+    ],
+    "step_wan_5_20": [
+      "conversions made with a first-order law",
+      "run with 4 mol read for the run with 2 mol"
+    ],
+    "step_kumar_5_20": [
+      "conversions made with a first-order law",
+      "run with 4 mol read for the run with 2 mol"
+    ],
+    "step_wan_3.3_10": [
+      "conversions made with a first-order law",
+      "run with 4 mol read for the run with 2 mol"
+    ],
+    "step_kumar_3.3_10": [
+      "conversions made with a first-order law",
+      "run with 4 mol read for the run with 2 mol"
+    ],
+    "step_wan_10_20": [
+      "conversions made with a first-order law",
+      "run with 4 mol read for the run with 2 mol"
+    ],
+    "step_kumar_10_20": [
+      "conversions made with a first-order law",
+      "run with 4 mol read for the run with 2 mol"
+    ],
+    "step_kumar_20_50": [
+      "run with 4 mol read for the run with 2 mol"
+    ],
     "wan_inside_min": [
       "conversions made with a first-order law"
     ],
     "wan_inside_max": [
-      "conversions made with a first-order law"
-    ],
-    "step_wan_3.3_20": [
-      "conversions made with a first-order law"
-    ],
-    "step_kumar_3.3_20": [
-      "conversions made with a first-order law"
-    ],
-    "step_wan_5_20": [
-      "conversions made with a first-order law"
-    ],
-    "step_kumar_5_20": [
-      "conversions made with a first-order law"
-    ],
-    "step_wan_3.3_10": [
-      "conversions made with a first-order law"
-    ],
-    "step_kumar_3.3_10": [
-      "conversions made with a first-order law"
-    ],
-    "step_wan_10_20": [
-      "conversions made with a first-order law"
-    ],
-    "step_kumar_10_20": [
       "conversions made with a first-order law"
     ],
     "step_kumar_error": [
@@ -1123,6 +1380,12 @@
       "charges of the runs with 2 and 4 mol exchanged",
       "conversions made with a first-order law"
     ],
+    "rho_chain_half_units": [
+      "intrinsic viscosity of Kumar and Guria read as 0.81"
+    ],
+    "size_ci_reach": [
+      "smallest and largest size exchanged"
+    ],
     "c7_drop": [
       "surface power 0.28 in the heap",
       "D = 1e-4 m\u00b2/s in the heap"
@@ -1193,6 +1456,12 @@
     "mixed_X8_2mol": [
       "surface power 0.28 in the heap"
     ],
+    "late_heap": [
+      "surface power 0.28 in the heap"
+    ],
+    "late_mixed": [
+      "surface power 0.28 in the heap"
+    ],
     "scan_excess": [
       "surface power 0.28 in the heap"
     ],
@@ -1217,8 +1486,14 @@
     "weak_heap_ratio_D1e-08_15mm": [
       "first-order surface in place of the power 0.28"
     ],
-    "table3_power": [
-      "charges 2 and 4 exchanged in Table 3"
+    "mixed28_X8_4mol": [
+      "first-order surface in place of the power 0.28"
+    ],
+    "mixed28_X8_2mol": [
+      "first-order surface in place of the power 0.28"
+    ],
+    "mixed28_ratio": [
+      "first-order surface in place of the power 0.28"
     ],
     "mixed_ratio": [
       "surface power 0.28 in the heap"
@@ -1282,10 +1557,19 @@
     ],
     "refused": [
       "a density of chains given to the refusal test"
+    ],
+    "chain_gap": [
+      "result of function 1 put into the heap without b and lambda",
+      "printed constant put into the heap without function 1"
     ]
   },
   "rows": {
-    "defined": 27,
-    "recorded": 27
+    "defined": 36,
+    "recorded": 36
+  },
+  "rows_nan": {
+    "step_kumar_20_50": [
+      "conversions made with a first-order law"
+    ]
   }
 }

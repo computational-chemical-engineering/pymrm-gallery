@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: B3.13
 slug: pet-alkaline-hydrolysis-rate-constants
-title: "Alkaline hydrolysis of PET: two rate constants a factor of 140 apart (Wan 2001; Kumar and Guria 2005)"
+title: "Alkaline hydrolysis of PET: two rate constants a factor of 140 apart at 120 °C (Wan 2001; Kumar and Guria 2005)"
 section: B
 status: planned
 tier: T1
@@ -34,7 +34,7 @@ reference_second:
     and 6 (pp. 244-246), constants (pp. 246 and 249). No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 110
+runtime_seconds: 99
 datasets:
   - wan-2001-table4.csv
   - kumar-guria-2005-fig3.csv
@@ -54,12 +54,12 @@ adds: >
   construct_coefficient_matrix, NumJac, newton) solves the settled heap, which neither paper contains.
 
 agreement: >
-  Each paper's printed constants return from its own data. On one count of moles the two constants differ by a factor
-  that depends on the area given to the pieces. The effect of the KOH charge differs between the two sets of runs, and a
-  first-order surface reaction in a heap of flakes does not give the small one. The values are printed on the page
-  and checked by CI.
+  The printed constants return from each paper's data, except those of Kumar and Guria's four sizes. On one count of
+  moles the two constants differ by a factor that depends on the area given to the pieces. The effects of the KOH charge
+  and of temperature differ between the two sets of runs, and a first-order surface reaction in a heap of flakes does
+  not give the small effect of KOH over the step compared. The values are printed on the page and checked by CI.
 
 caveats: >
   Kumar and Guria print their conversions in figures only; they are digitised. Vessel, packing and diffusivity of the
   heap are CHOSEN, and free convection is left out. The molar mass of the repeat unit is taken from Kumar and Guria for
-  both papers. The cause of the different effects of KOH is not established.
+  both papers. The cause of the different effects of KOH and of temperature is not established.

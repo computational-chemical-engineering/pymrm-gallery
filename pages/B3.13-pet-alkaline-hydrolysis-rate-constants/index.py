@@ -16,30 +16,32 @@
 
 # %% [markdown]
 # ---
-# title: "Alkaline hydrolysis of PET: two rate constants a factor of 140 apart (Wan 2001; Kumar and Guria 2005)"
-# description: "Two printed surface rate constants for dissolving PET bottle flakes in hot KOH, put on one count of moles; what extra KOH brings in the two sets of runs; and a settled heap of flakes in still liquid as a test of slow diffusion."
+# title: "Alkaline hydrolysis of PET: two rate constants a factor of 140 apart at 120 °C (Wan 2001; Kumar and Guria 2005)"
+# description: "Two printed surface rate constants for dissolving PET bottle flakes in hot KOH, a factor of about 140 apart at 120 °C, put on one count of moles; what extra KOH and what 20 °C more bring in the two sets of runs; and a settled heap of flakes in still liquid as a test of slow diffusion."
 # categories: [sec:B, struct:S1, struct:S12, struct:S4, tier:T1, data:tier4]
 # date: 2026-12-29
 # ---
 #
-# # Alkaline hydrolysis of PET: two rate constants a factor of 140 apart (Wan 2001; Kumar and Guria 2005)
+# # Alkaline hydrolysis of PET: two rate constants a factor of 140 apart at 120 °C (Wan 2001; Kumar and Guria 2005)
 #
 # **Catalog ID:** `B3.13` · **Structures:** `S1`, `S12`, `S4` · **Tier:** T1
 #
-# **Two papers print a rate constant for dissolving PET bottle flakes in hot potassium hydroxide (KOH), and the two
+# **Two papers print a rate constant for dissolving PET bottle flakes in hot potassium hydroxide (KOH); at `120 °C` the two
 # differ by a factor of about 140. Nearly all of it is a way of counting: Kumar and Guria (2005) use a solid density in
-# moles of whole polymer chains, Wan, Kao and Cheng (2001) count repeat units, and on one count a factor of 1 to 4 is
-# left, which depends on the area given to the pieces. What the papers do not share is the effect of extra KOH:
-# doubling it from 2 to 4 mol per repeat unit shortens the same step in conversion by a factor of 2.6 in the data of
-# Wan et al. and of 1.15 in those of Kumar and Guria. A heap of flakes in still liquid does not explain the small
-# effect: with a first-order surface reaction, slow diffusion makes extra KOH count for more, not less. Before paying
-# for more KOH, run two charges in your own reactor.**
+# moles of whole polymer chains, Wan, Kao and Cheng (2001) count repeat units, and with repeat units in both a factor of
+# about 1 to 4 is left, in three readings of the area of the pieces. Extra KOH acts differently in the two sets of runs:
+# twice the KOH in the same liquid makes the step from `3.3` to `20 %` dissolved 2.6 times shorter in Wan et al. and 1.15
+# times in Kumar and Guria. Slow diffusion of KOH into a settled heap of flakes does not explain the small effect: with a
+# first-order surface reaction it makes extra KOH count for more over this step, not less. Before paying for more KOH,
+# run the same amount of flakes in the same volume at two KOH concentrations, up to the conversion you need.**
 #
 # PET, poly(ethylene terephthalate), is the plastic of drink bottles: a long chain of one small group of atoms, the
-# repeat unit, joined by ester bonds that KOH cuts. The constants are compared at `120 °C` and a charge of `4 mol` KOH
-# per mole of repeat units; for Kumar and Guria that is the product of their constant and their coefficient lambda at
-# this charge. The effect of KOH is read between `3.3` and `20 %` conversion, at `120 °C` in Wan et al. and `130 °C` in
-# Kumar and Guria. The heap is this page's own model, with a vessel size, a packing and a diffusivity that are CHOSEN.
+# repeat unit, joined by ester bonds that KOH cuts. Dissolving `1 mol` of repeat units takes `2 mol` KOH. The constants are
+# compared at `120 °C` and a charge of `4 mol` KOH per mole of repeat units; for Kumar and Guria that is the product of
+# their constant and their coefficient lambda at this charge. The effect of KOH is the step from `2` to `4 mol` per unit,
+# read between `3.3` and `20 %` conversion, at `120 °C` in Wan et al. and `130 °C` in Kumar and Guria. The two papers
+# also differ in the effect of temperature (Results). The heap is this page's own model, with a vessel size, a packing
+# and a diffusivity that are CHOSEN.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -110,7 +112,7 @@ def md(text):
 # $$2 k\,\frac{N_{As}}{V}\,t = \ln\frac{M-2X_0}{M-2X}\qquad(\texttt{kt\_flat})$$
 #
 # with $X_0$ the conversion when the vessel is hot. The area is the weight divided by the density and by the
-# thickness ($N_{As}$, `wan_area`): that is one face of each flake. A second-order form (Eq. 4) is also tested in the paper and found worse.
+# thickness ($N_{As}$, `wan_area`): that is one face of each flake. A second-order form (Eq. 4) fits each run better (R² above `0.996` against `0.989`), but its constant varies more with the charge, so the paper takes Eq. 3 (p. 512).
 #
 # **Kumar and Guria** take spheres that shrink (Eqs. 5 to 8, pp. 240 to 241):
 #
@@ -121,13 +123,16 @@ def md(text):
 # in the bulk. They determine one λ for each charge: `1.005`, `1.288`, `2.798` and `4.690` at `6`, `4`, `2` and
 # `1 mol` KOH per unit (p. 249). The integrated forms are their Eqs. 9 to 12 (`kt_sphere`).
 #
-# **What the density counts.** The printed `52.34 mol/m³` is `1385.4 kg/m³` divided by the molar mass of a whole chain,
-# `26.468 kg/mol`. With it, k gives moles of chains dissolved per area and time, which suits the authors' view that the
-# reaction runs mainly at the chain ends ("the major hydrolytic decomposition reaction occurs at the polymer chain end
-# section of the PET surface", p. 242; on p. 239 they also write of "random scission of ester linkage on the solid PET
-# surface"). Their text defines $N_A$ as moles of repeating units (p. 240); on that count the density is `7216 mol/m³`
-# and the constant 138 times larger. The conversion curves are the same either way. We found no statement in the paper
-# of which moles the density counts.
+# **What the density counts.** The printed `52.34 mol/m³` is `1385.4 kg/m³` divided by the molar mass of a whole chain.
+# Their Eq. 13 gives that mass as `26.4679 kg/mol`, and the quotient agrees with the printed `52.3426` within half a unit
+# of its last digit, so the density counts chains. With it, b k λ C is the moles of chains dissolved per area and time.
+# The view that the reaction runs mainly at the chain ends does not settle the count. Kumar and Guria hold it ("the major
+# hydrolytic decomposition reaction occurs at the polymer chain end section of the PET surface", p. 242; on p. 239 they
+# also write of "random scission of ester linkage on the solid PET surface"). Wan et al. hold it too ("However, the
+# reaction occurring on the polymer chain end section should be the major reaction", p. 513) and count repeat units. By
+# Eqs. 1 to 3 of Kumar and Guria (p. 239) each two KOH release one repeat unit. Their text defines $N_A$ as moles of
+# repeating units (p. 240); on that count the density is `7216 mol/m³` and the constant 138 times larger. The conversion
+# curves are the same either way. We found no statement in the paper of which moles the density counts.
 #
 # **A settled heap (this page's own addition; neither paper contains it).** We found no stirring inside the autoclave
 # mentioned by Kumar and Guria; the oil bath around it has an agitator (p. 241). They do not say that the pieces lay in a heap. The
@@ -156,7 +161,7 @@ def md(text):
 # - the windows of conversion in which times are compared. `3.3 %` is the first point of Wan's run with 4 mol.
 #
 # Free convection, swelling and the change of the heap's height are not in the heap model.
-# The thresholds of the claims were set before this run, but with planning values known.
+# The limits that decide pass or fail were set before the final run, with approximate values known.
 
 # %%
 CFG = M.Config()
@@ -176,8 +181,9 @@ md(f"""| quantity | value |
 # Table 4 of Wan et al. is printed and was transcribed. Kumar and Guria give their conversions in figures only; their
 # Figs. 3 (size), 5 (charge) and 6 (temperature) were digitised with a reading error of `0.3` conversion points, `0.5`
 # where symbols overlap (at `1` and `2 h`). The run with 4 mol at `403 K` is drawn in all three figures.
+# The legend of Fig. 6 prints `303 K` for the run that the text (p. 245) and the legend of Fig. 11 give as `393 K`.
 # The clocks differ: Wan's starts when the vessel is hot, with some PET already dissolved; Kumar and Guria's
-# vessels go cold into the bath and their curves start at zero conversion.
+# vessels are heated in the bath (p. 241) and their curves start at zero conversion.
 
 
 # %%
@@ -194,14 +200,14 @@ FIG6 = runs("kumar-guria-2005-fig6.csv", "temperature_K", "time_h", "conversion_
 DATA = (WAN, FIG3, FIG5, FIG6)
 
 
-def table3_power(charges=(1, 2, 4)):
-    """Power of the charge in Table 3 of Wan et al. (p. 511): conversions of 3.6, 8.6 and 17.8 %."""
-    return M.line(np.log(charges), np.log([3.6, 8.6, 17.8]))[0]
+lo_c, hi_c = (M.koh_units(CFG)[1] * m for m in (1.0, 6.0))
+md(f"""**What the runs hold fixed.** Wan et al. used `15 g` of flakes in `90 mL` for the three charges (Table 3, p. 511; p. 512 treats the volume and the PET per volume as constants):
+twice the KOH is twice the concentration in the same liquid. Kumar and Guria print the amounts for 4 mol only (`1.0 g` of pieces, `1.1667 g` KOH, `10 mL`, p. 241). The starting
+concentrations of their Fig. 10, about `520` to `3100 mol/m³`, are those of `1 g` in `10 mL` at the four charges ({lo_c:.0f} to {hi_c:.0f}).
+Wan et al. also ran `5` to `25 g` of PET in `90 mL` at `1.73 mol/L` and found nearly the same conversion, `8 %` after half an hour (p. 511):
+in their vessel the KOH concentration counts, not the KOH per repeat unit.
 
-
-md(f"""**Left out.** Wan et al. at `140` and `160 °C` (Figs. 2 and 4: one charge, so nothing on KOH), their test with four amounts of PET at one KOH concentration (p. 511), and their Table 3, conversions after `30 min` at three
-charges with the heating included; those rise with the charge to the power {table3_power():.2f}, close to proportional as well. Figs. 7 to 12 of Kumar and Guria are derived from the points used here. The papers also print activation energies, `69 kJ/mol` and
-`3537.7 K` times the gas constant, {3537.7*M.GAS:.0f} kJ/mol; they rest on three and four temperatures and are not judged here.""")
+**Left out.** Wan et al. at `140` and `160 °C`, for the constants only (Figs. 2 and 4: one charge, so nothing on KOH). Their Table 3 matches the `30 min` rows of Table 4 (`3.6`, `8.6`, `17.8 %` against `3.7`, `8.6`, `17.8 %`), so it is no second test. The point at `60 min` with 4 mol in their Figs. 2 and 3, close to `30 %`, is not in Table 4 and is not used.""")
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -288,7 +294,7 @@ print(f"check rows reproduced: {len(ROWS)} of {len(load_data('check_values.csv',
 # %% [markdown]
 # ## Results
 #
-# ### Each paper's own numbers return
+# ### Most printed constants return
 
 # %%
 b = BASE
@@ -301,10 +307,14 @@ reasons (p. 512): the reaction volumes "were not correctly estimated", because i
 "was not easily controlled to be equal during the reaction".
 
 **Kumar and Guria.** Lines through the digitised points of Figs. 5 and 6, with their Eq. 8, their density and the listed size as $r_0$, return the
-eight printed constants (four charges, four temperatures) within {100*b['kumar_worst']:.1f} %.""")
+eight printed constants (four charges, four temperatures) within {100*b['kumar_worst']:.1f} %.
+
+The four sizes of Fig. 3 do not: the same rule gives {', '.join(f'{ks["fig3"][d]*1e6:.2f}' for d in sorted(ks["fig3"], reverse=True))}e-6 m/h
+for `1.68`, `1.2`, `1.0` and `0.70 mm`, where the paper has an average of `1.68e-6 m/h` and "almost identical values" (p. 246). The largest departure
+from that average is {100*b['fig3_dev']:.0f} %. We did not find the reason.""")
 
 # %% [markdown]
-# ### On one count of moles, a factor of 1 to 4 is left
+# ### On one count of moles, a factor of about 1 to 4 is left at 120 °C
 
 # %%
 c = Q["count"]
@@ -318,11 +328,15 @@ md(f"""At `120 °C` and 4 mol KOH per unit, Wan's constant is `3.32e-7 L/min/cm�
 | area: spheres, the listed size is the diameter | {b['ratio_diameter']:.2f} |
 | area: flat squares, 1 mm x 0.39 mm | {b['ratio_flake']:.2f} |
 
+The last row takes the thickness of Wan's flakes, `0.39 mm`; Kumar and Guria print none, and at `0.25 mm` it is {b['ratio_flake_thin']:.1f}. If Wan's flakes had the density
+that Kumar and Guria measured (a factor of {b['density_ratio']:.2f}), the three rows would be {b['ratio_radius_kd']:.2f}, {b['ratio_diameter_kd']:.2f} and {b['ratio_flake_kd']:.2f}.
+
 The comparison with k alone, the value for concentrated KOH, starts at {b['against_k']:.0f}. In the second row two conventions cancel: the factor $b = 1/2$ of Kumar
 and Guria, and the one face that Wan's area rule counts where a flake has two. That this row is so close to 1 is a coincidence of conventions, not a confirmation. The last
 three rows use the whole surface of the pieces in both papers. Kumar and Guria list "average particle diameters (r0)" (p. 241) and put the same
 numbers in Eq. 8 as $r_0$, the start of the radius; their Fig. 4 plots half of them. The runs do not tell which area is right: over the four sizes of Fig. 3 the rate goes
-as the size to the power {b['size_exponent']:.2f}, from four points, and one constant area describes the curves better than a shrinking sphere (rms in Fig. 5, with a constant for each run:
+as the size to the power {b['size_exponent']:.2f} ± {b['size_exponent_ci']:.2f} (95 %, four points), which includes -1 (sphere) and {b['flat_size_exponent']:.2f} (flat squares);
+Kumar and Guria read an inverse proportion (p. 242). One constant area describes the curves better than a shrinking sphere (rms in Fig. 5, with a constant for each run:
 {b['rms_kumar_own_flat']:.1f} against {b['rms_kumar_own_sphere']:.1f} points).
 
 These ratios are at equal charge, not at equal concentration: 4 mol per unit is {4*M.koh_units(CFG)[0]/1e3:.2f} mol/L in Wan's vessel and {4*M.koh_units(CFG)[1]/1e3:.2f} mol/L in the other. At one KOH concentration, with
@@ -345,6 +359,14 @@ plt.tight_layout()
 plt.show()
 
 # %% [markdown]
+# ### The factor between the two constants grows with temperature
+
+# %%
+md(f"""20 °C more raises the printed constant {b['wan_T_factor']:.2f} times in Wan et al. (`120` to `140 °C`, Table 5) and {b['kumar_T_points']:.2f} times in Kumar and Guria
+(`110` to `130 °C`, p. 249; their own fitted slope of `3537.7 K` gives {b['kumar_T_fit']:.2f}). So the factor between the two constants grows. At `130 °C`, with Wan's constant interpolated in 1/T between `120` and `140 °C`, it is {b['ratio130_printed']:.0f} as printed, and {b['ratio130_min']:.1f} to {b['ratio130_max']:.1f} over the three readings of the area.
+The cause is not established.""")
+
+# %% [markdown]
 # ### Extra KOH: a large effect in one set of runs, a small one in the other
 
 # %%
@@ -355,8 +377,8 @@ for ax, rr, tscale, s0, name, key in (
     for m, (t, X) in rr.items():
         t, X = (M.with_start((t, X)) if s0 else (t, X))
         main = m in (2.0, 4.0)
-        ax.plot(t * tscale, 100 * X, "o-", color=COLOR[m] if main else "#c3c2b7", ms=5 if main else 3.5,
-                lw=2 if main else 1, label=f"{m:g} mol KOH per unit")
+        ax.plot(t * tscale, 100 * X, marker="o", ls={1.0: ":", 6.0: "--"}.get(m, "-"), color=COLOR[m] if main else "#8a8984",
+                ms=5 if main else 3.5, lw=2 if main else 1.3, label=f"{m:g} mol KOH per unit")
     for m, y in ((2.0, 25.5), (4.0, 28.0)):
         t, X = (M.with_start(rr[m]) if s0 else rr[m])
         a, e = (np.interp(v, X, t) * tscale for v in (0.033, 0.20))
@@ -373,6 +395,8 @@ plt.show()
 
 table = "\n".join(f"| {lo:g} to {hi:g} % | {b[f'step_wan_{lo:g}_{hi:g}']:.2f} | {b[f'step_kumar_{lo:g}_{hi:g}']:.2f} | "
                   f"{M.law_step_ratio(2, 4, lo/100, hi/100):.2f} |" for lo, hi in ((3.3, 20), (5, 20), (3.3, 10), (10, 20)))
+table += f"\n| 20 to 50 % | not reached | {b['step_kumar_20_50']:.2f} | {M.law_step_ratio(2, 4, 0.2, 0.5):.2f} |"
+wk, kk = (u / 1e3 for u in M.koh_units(CFG))
 md(f"""Factor by which 4 instead of 2 mol KOH per repeat unit shortens a step in conversion, read from the points with straight lines between them, no model:
 
 | step | Wan et al. | Kumar and Guria | rate proportional to KOH |
@@ -380,13 +404,14 @@ md(f"""Factor by which 4 instead of 2 mol KOH per repeat unit shortens a step in
 {table}
 
 A reading error of 0.5 points in every digitised point gives the {b['step_kumar_3.3_20']:.2f} a standard error of {b['step_kumar_error']:.2f}; the two other drawings of the run with 4 mol give {b['step_copy_fig3']:.2f}
-and {b['step_copy_fig6']:.2f}. The step from 10 to 20 % lies after the first hour in both runs of Kumar and Guria, so what happens in the first hour, when the cold vessel heats up, does not make the small factor. From 1 to 2 mol, Wan's runs give
-{b['step_wan_low']:.2f} (3.7 to 10.2 %).
+and {b['step_copy_fig6']:.2f}. The step from 10 to 20 % lies after the first hour in both runs of Kumar and Guria, so what happens in the first hour, when the vessel heats up, does not make the small factor. From 1 to 2 mol, Wan's runs give
+{b['step_wan_low']:.2f} (`3.7` to `10.2 %`; proportional: {M.law_step_ratio(1, 2, 0.037, 0.102):.2f}), at {wk:.2f} and {2*wk:.2f} mol/L, near the {2*kk:.2f} and {4*kk:.2f} mol/L of Kumar and Guria's step from 2 to 4 mol.
 
 **How the authors put it.** Wan et al. find the rate "roughly proportional to the concentration of potassium hydroxide" (p. 511). Kumar and Guria write that "bulk concentration has a
 marked effect on depolymerization kinetics" (p. 245): from 1 to 6 mol the conversion after `8 h` rises from {100*FIG5[1.0][1][-1]:.0f} to {100*FIG5[6.0][1][-1]:.0f} %. "Small" is this page's word, against a rate proportional to
 KOH. Their model does carry it: λ falls as the charge rises, so λ times the starting concentration changes little ({Q['lambda_C'].min()/1e3:.1f} to {Q['lambda_C'].max()/1e3:.1f} mol/L over the four charges). They say that a constant λ holds "only at higher molar
-concentrations of KOH" and at lower conversions (p. 245). The printed λ alone would give a factor of {b['step_lambda']:.2f} for the step from 3.3 to 20 %, the points give {b['step_kumar_3.3_20']:.2f}: the lines behind λ do not have to pass through the start.""")
+concentrations of KOH" and at lower conversions (p. 245). They read λ as an equilibrium at the surface (p. 240) that rises with dilution (p. 245): KOH at the surface up to {b['lambda_max']:.1f} times that in the liquid.
+λ comes from these runs, so they do not test this reading. The printed λ alone would give a factor of {b['step_lambda']:.2f} for the step from 3.3 to 20 %, the points give {b['step_kumar_3.3_20']:.2f}: the lines behind λ do not have to pass through the start.""")
 
 # %%
 md(f"""**One law for all runs of a paper.** With a rate proportional to $C^n$ and one constant per paper (rms difference in conversion points; flat pieces, then spheres):
@@ -404,52 +429,64 @@ Leaving out one run at a time, the power stays between {b['power_wan_loo_min']:.
 {b['power_kumar_two_min']:.2f} to {b['power_kumar_two_max']:.2f}, and the printed λ alone {b['power_lambda']:.2f}. With the exponent of (1 - X) free as well, the fit gives a power of {b['free_power']:.2f}, an exponent of {b['free_area_exponent']:.2f} and an rms of {b['rms_free']:.1f}. So a power
 between 0.1 and 0.3 describes the runs of Kumar and Guria. It is a description: a rate that saturates does nearly as well.
 
-Wan's power is a number *between* runs. Fitted inside one run it is {b['wan_inside_min']:.1f} to {b['wan_inside_max']:.1f}: within a run the rate falls faster than a power near 1.2 allows. The cause is not established.
+Wan's power is a number *between* runs. Fitted inside one run it is {b['wan_inside_min']:.1f} to {b['wan_inside_max']:.1f}: within a run the rate falls faster than a power near 1.2 allows. The two R² of Wan et al. (p. 512: `0.996` for Eq. 4 against `0.989` for Eq. 3) point the same way. The cause is not established.
 
 **A rival reading for Kumar and Guria.** The recipe is printed for 4 mol only (p. 241). Had the other charges been made with one KOH concentration and different amounts of PET, a proportional rate with one constant would leave
-{b['rms_kumar_equal_flat']:.1f} to {b['rms_kumar_equal_sphere']:.1f} points, not far from the power law. Two things speak against it. Their Fig. 10 plots the four charges at starting concentrations of about `520`, `1040`, `2080` and `3120 mol/m³`. And inside the run
+{b['rms_kumar_equal_flat']:.1f} to {b['rms_kumar_equal_sphere']:.1f} points, not far from the power law. Three things speak against it. The caption of their Fig. 5 is "Effects of bulk concentration of KOH solution on PET depolymerization". Their Fig. 10 plots the four charges at starting concentrations of about `520`, `1040`, `2080` and `3120 mol/m³`. And inside the run
 with 2 mol the KOH falls to {100*b['koh_left_inside']:.0f} % of its value at `1 h`, while the rate stays between {b['rate_inside_min']:.1f} and {b['rate_inside_max']:.1f} points per hour from `1` to `8 h`.""")
 
 # %% [markdown]
-# ### A settled heap makes extra KOH count for more
+# ### Over this step a settled heap makes extra KOH count for more
 
 # %%
 REFIT_D = (1e-7, 1e-8, 1e-9)
-REFIT = {(D, v): M.heap_refit(FIG5, D, v) for D in REFIT_D for v in (0.025, 0.015)}
+REFIT = {(D, v): M.heap_refit(FIG5, D, v) for D in REFIT_D for v in (0.025, 0.015) if v == 0.025 or D == 1e-8}
 OTHER = {f: limits([(1e-8, 0.025), (3e-9, 0.025)], solid=f) for f in (0.15, 0.40)}
 LOW = {cs: M.heap_limit(replace(HEAP, D=cs[0], vessel=cs[1]), pair=(1.0, 2.0)) for cs in (CASES[0], CASES[3])}
 
 
-def scan(n=1.0):
+def scan(n=1.0, exponents=np.arange(-10, -6.9, 0.5)):
     """Time ratio 2 -> 4 mol against D, 20 cells, 48 and 96 steps extrapolated."""
     out = {}
     for v in (0.025, 0.015):
-        for D in 10.0 ** np.arange(-10, -6.9, 0.5):
+        for D in 10.0 ** exponents:
             cs = replace(HEAP, D=D, vessel=v, n=n)
             out[D, v] = 2 * M.heap_numbers(cs, 20, 96)[0][3] - M.heap_numbers(cs, 20, 48)[0][3]
     return out
 
 
 SCAN = scan()
+LATE = M.spectral_numbers(HEAP, lo=0.4, hi=0.7)[3]
+LATE_MIXED = M.law_step_ratio(2, 4, 0.4, 0.7, 1.0, 2 / 3)
+
+
+def mixed28(m):
+    """X(8 h) in % of a mixed vessel with the surface power 0.28 and the charge m."""
+    f = M.law_rate("power", np.array([m]), 2 / 3)
+    return 100 * M._march_law(lambda X: replace(HEAP, n=0.28).K * f(X, [0.28]), np.zeros(1), np.array([[8.0]]), 200)[0, 0]
+
+
+MIXED28 = M.law_step_ratio(2, 4, 0.033, 0.2, 0.28, 2 / 3)
 drop = 100 * (MIXED_X8[4.0] - FIRST[CASES[0]][0][1])
 rows = "\n".join(f"| 1 | {D:.0e} | {1e3*v:.0f} | {100*q[1]:.1f} | {100*q[2]:.1f} | {q[3]:.2f} |" for (D, v), (q, _) in FIRST.items())
-rows += "\n" + "\n".join(f"| 0.28 | {D:.0e} | {1e3*v:.0f} | {100*q[1]:.1f} | {100*q[2]:.1f} | {q[3]:.2f} |" for (D, v), (q, _) in WEAK.items())
+rows += f"\n| 0.28 | mixed | | {mixed28(4.0):.1f} | {mixed28(2.0):.1f} | {MIXED28:.2f} |\n" + "\n".join(f"| 0.28 | {D:.0e} | {1e3*v:.0f} | {100*q[1]:.1f} | {100*q[2]:.1f} | {q[3]:.2f} |" for (D, v), (q, _) in WEAK.items())
 md(f"""| power of KOH at the surface | D, m²/s | vessel, mm | X(8 h) with 4 mol, % | X(8 h) with 2 mol, % | factor 2 to 4 mol, 3.3 to 20 % |
 |---|---|---|---|---|---|
 | 1 | mixed | | {100*MIXED_X8[4.0]:.1f} | {100*MIXED_X8[2.0]:.1f} | {MIXED[2.0, 4.0]:.2f} |
 {rows}
 
-The heap slows the reaction: after `8 h` with 4 mol the conversion falls from {100*MIXED_X8[4.0]:.0f} % in a mixed vessel to {100*min(q[1] for q, _ in FIRST.values()):.0f} % in the worst of the four cases. With a first-order surface the
-factor for extra KOH rises above the mixed value in all of them, up to {max(q[3] for q, _ in FIRST.values()):.2f}. The data of Kumar and Guria give {b['step_kumar_3.3_20']:.2f}.
+The heap slows the reaction: after `8 h` with 4 mol the conversion falls from {100*MIXED_X8[4.0]:.0f} % in a mixed vessel to {100*min(q[1] for q, _ in FIRST.values()):.0f} % in the worst of the four cases. Over the step from 3.3 to 20 % the
+factor for extra KOH with a first-order surface rises above the mixed value in all of them, up to {max(q[3] for q, _ in FIRST.values()):.2f}. The data of Kumar and Guria give {b['step_kumar_3.3_20']:.2f}.
 
-The direction follows without a grid. With a first-order surface the equations are linear in the KOH concentration, so the starting rate is proportional to the charge for any vessel shape and any constant diffusivity; after that the low charge runs out
-first, near the bottom of the heap. The size does need the grid. For D from `1e-10` to `1e-7 m²/s` in both vessels the factor lies between {min(SCAN.values()):.2f} and {max(SCAN.values()):.2f}. A solid fraction of `0.15` or `0.40` in the `25 mm` vessel
+For the start this follows without a grid: the pieces are still whole, the equations are linear in the KOH concentration, and the starting rate is proportional to the charge for any vessel shape and any constant diffusivity.
+It is not a rule for the whole run: in the `25 mm` vessel at `1e-8 m²/s` the factor from `40` to `70 %` conversion is {LATE:.2f}, against {LATE_MIXED:.2f} in a mixed vessel. It stays far above the factors of Kumar and Guria, {b['step_kumar_3.3_20']:.2f} from 3.3 to 20 % and {b['step_kumar_20_50']:.2f} from 20 to 50 %.
+The size does need the grid. For D from `1e-10` to `1e-7 m²/s` in both vessels the factor lies between {min(SCAN.values()):.2f} and {max(SCAN.values()):.2f}. A solid fraction of `0.15` or `0.40` in the `25 mm` vessel
 gives {min(q[3] for t in OTHER.values() for q, _ in t.values()):.2f} to {max(q[3] for t in OTHER.values() for q, _ in t.values()):.2f}, and the step from 1 to 2 mol gives {LOW[CASES[0]][0][3]:.2f} and {LOW[CASES[3]][0][3]:.2f} where a mixed vessel gives {MIXED[1.0, 2.0]:.2f}.
 
-**Refit.** With a first-order surface in a heap, one free constant for the 20 points of Fig. 5 leaves an rms of {100*min(r for _, r in REFIT.values()):.1f} to {100*max(r for _, r in REFIT.values()):.1f} points for D of `1e-7`, `1e-8` and `1e-9 m²/s` in both vessels; the power law in a mixed vessel
-leaves {b['rms_kumar_power_flat']:.1f} to {b['rms_kumar_power_sphere']:.1f}. So poor mixing by diffusion does not give the small KOH effect if the surface reaction is first order. The cause of the small effect is not established. Density-driven flow in the liquid is not in this model.
+**Refit.** With a first-order surface in a heap, one free constant for the 20 points of Fig. 5 leaves an rms of {100*min(r for _, r in REFIT.values()):.1f} to {100*max(r for _, r in REFIT.values()):.1f} points for D of `1e-7`, `1e-8` and `1e-9 m²/s` in the `25 mm` vessel and `1e-8 m²/s` in the `15 mm` vessel; the power law in a mixed vessel
+leaves {b['rms_kumar_power_flat']:.1f} to {b['rms_kumar_power_sphere']:.1f}. So poor mixing by diffusion does not give the small KOH effect if the surface reaction is first order. Beyond Kumar and Guria's own reading, an equilibrium at the surface that these runs do not test, the cause of the small effect is not established. Density-driven flow in the liquid is not in this model.
 
-Around one separate piece no grid is needed: the KOH concentration at its surface is at most {100*2*HEAP.kA/3600*HEAP.a0/HEAP.D:.1f} % below the bulk (2 k_A a₀/D at `1e-8 m²/s`), below 1 %.""")
+Around one separate piece no grid is needed: the KOH concentration at its surface is at most {100*2*HEAP.kA/3600*HEAP.a0/HEAP.D:.1f} % below the bulk (2 k_A a₀/D at `1e-8 m²/s`), below 1 %, and {100*2*HEAP.kA/3600*HEAP.a0/3e-9:.1f} % at `3e-9 m²/s`.""")
 
 # %%
 fig, axes = plt.subplots(1, 2, figsize=(9.4, 3.9))
@@ -479,10 +516,11 @@ plt.show()
 # ### What a designer can take over
 
 # %%
-md(f"""- **Wan's constant**: a stirred reactor, flakes about `0.4 mm` thick, `120 °C`, `0.9` to `3.5 mol/L` KOH, up to 20 % conversion. Use `3.32e-7 L/min/cm²` with their own area rule (volume of solid divided by thickness, one face), first order in KOH; or
+md(f"""- **Enough KOH first**: full conversion uses `2 mol` per unit, and with `1 mol` at most half of the PET can dissolve. The factors above hold for the steps named, so run both charges to the conversion you need.
+- **Wan's constant**: a stirred reactor, flakes about `0.4 mm` thick, `120 °C`, `0.9` to `3.5 mol/L` KOH, up to {100*WAN[4.0][1][-1]:.1f} % conversion, where Table 4 ends. Use `3.32e-7 L/min/cm²` with their own area rule (volume of solid divided by thickness, one face), first order in KOH; or
 {b['kA_wan_e4']:.2f}e-4 m/h on the whole surface with a solid density of {b['rho_unit_wan']:.0f} mol units/m³ (`1180 kg/m³`). The slope differs by charge, from {b['wan_slope_M1_e3']:.2f} to {b['wan_slope_M4_e3']:.2f}e-3 per min, and the printed constant is that of the largest charge. At `140` and `160 °C` the paper has one charge (4 mol);
 at `160 °C` its line "did not fit to the data with conversions higher than 90%" (p. 512).
-- **Kumar and Guria's constant**: as the printed set only: λk at the charge used, `52.34 mol/m³`, the listed size as $r_0$, a sphere; sizes `0.7` to `1.7 mm`, `383` to `408 K`. Do not scale it with the KOH concentration at constant λ. For another charge between 1 and 6 mol at `403 K`, a power of
+- **Kumar and Guria's constant**: as the printed set only: λk at the charge used, `52.34 mol/m³`, the listed size as $r_0$, a sphere; sizes `0.7` to `1.7 mm`, `383` to `408 K`. Do not scale it with the KOH concentration at constant λ. For another charge between 1 and 6 mol at `403 K` (see `hours_kumar`), a power of
 {b['power_kumar_sphere']:.2f} with one constant leaves {b['rms_kumar_power_sphere']:.1f} points rms.
 - **The spread to expect**: at the same charge (4 mol) and temperature (`120 °C`, `393 K`) the step from 3.3 to 20 % took {b['hours_wan']:.2f} h in Wan et al. and {b['hours_kumar']:.2f} h in Kumar and Guria, read from the points without a model: a factor of
 {b['hours_ratio']:.1f}. The two differ in KOH concentration ({4*M.koh_units(CFG)[0]/1e3:.2f} against {4*M.koh_units(CFG)[1]/1e3:.2f} mol/L), size, stirring and clock, so no single cause can be named.""")
@@ -547,9 +585,10 @@ same balances: this tests the numbers, not the model.
 - **Newton.** The Jacobian agrees with central differences to {jacobian_error():.0e}; no step failed to converge, and nothing is restarted.""")
 
 # %%
-# Claims. The verdict rules were fixed before this run, with planning values known.
-RT = {"step_first": 0.01, "step_kumar_3.3_20": 0.02, "wan_mean_e3": 0.01}
-SKIP = {"kumar_worst", "wan_R2_min", "wan_power_min", "kumar_power_max", "step_wan_min", "step_kumar_max", "chain_length"}
+# Claims: the numbers of the text, with their limits.
+RT = {"step_first": 0.01, "step_kumar_3.3_20": 0.02, "wan_mean_e3": 0.01, "step_kumar_20_50": 0.02, "mw_chain_eq13": 1e-4}
+SKIP = {"kumar_worst", "wan_R2_min", "wan_power_min", "kumar_power_max", "step_wan_min", "step_kumar_max", "chain_length",
+        "rho_chain_half_units", "size_ci_reach"}
 for name, v in BASE.items():
     if name not in SKIP:
         claims.value(name, v, rtol=RT.get(name, 0.05))
@@ -562,7 +601,9 @@ def verdicts(p):
             "c2_worst": p["kumar_worst"], "c3_factor_rounded": int(round(p["factor"])),
             "printed_tens": int(10 * round(p["printed_ratio"] / 10)), "c4_min": min(ratios), "c4_max": max(ratios),
             "c5_kumar": p["kumar_power_max"], "c5_wan": p["wan_power_min"], "c6_wan": p["step_wan_min"],
-            "c6_kumar": p["step_kumar_max"], "c9_power_law": p["rms_kumar_power_sphere"]}
+            "c6_kumar": p["step_kumar_max"], "c9_power_law": p["rms_kumar_power_sphere"],
+            "rho_chain_half_units": p["rho_chain_half_units"],
+            "size_ci_reach": max(abs(p["size_exponent"] + 1), abs(p["size_exponent"] - p["flat_size_exponent"])) / p["size_exponent_ci"]}
 
 
 V = verdicts(BASE)
@@ -579,6 +620,10 @@ claims.bound("c5_wan", V["c5_wan"], min=1.1, basis="chosen", note="smallest powe
 claims.bound("c6_wan", V["c6_wan"], min=2.2, basis="chosen", note="windows 3.3 to 20 and 5 to 20 %")
 claims.bound("c6_kumar", V["c6_kumar"], max=1.3, basis="chosen", note="windows 3.3 to 20 and 5 to 20 %")
 claims.bound("c9_power_law", V["c9_power_law"], max=2.0, basis="chosen", note="points; power law, mixed vessel, spheres")
+claims.bound("rho_chain_half_units", V["rho_chain_half_units"], max=1.0, basis="chosen",
+             note="Eq. 13 molar mass of a chain against the printed density, in half units of its last digit")
+claims.bound("size_ci_reach", V["size_ci_reach"], max=1.0, basis="chosen",
+             note="distance of -1 and of the flat reading from the size power, in 95 % half-widths")
 
 
 def heap_values(first, other, low):
@@ -635,7 +680,11 @@ claims.value("mixed_X8_2mol", 100 * MIXED_X8[2.0])
 claims.value("scan_max", max(SCAN.values()))
 claims.value("solid_max", max(q[3] for t in OTHER.values() for q, _ in t.values()))
 claims.value("refit_max", 100 * max(r for _, r in REFIT.values()))
-claims.value("table3_power", table3_power())
+claims.value("late_heap", LATE, rtol=0.003)
+claims.value("late_mixed", LATE_MIXED, rtol=0.003)
+claims.value("mixed28_X8_4mol", mixed28(4.0))
+claims.value("mixed28_X8_2mol", mixed28(2.0))
+claims.value("mixed28_ratio", MIXED28, rtol=0.02)
 
 # the opening
 claims.says("140", "printed_tens")
@@ -644,6 +693,7 @@ claims.says("4", "c4_max")
 claims.says("2.6", "step_wan_3.3_20")
 claims.says("1.15", "step_kumar_3.3_20")
 claims.says("138", "c3_factor_rounded")
+claims.says("26.4679", "mw_chain_eq13")
 claims.says("7216", "rho_unit")
 
 # %% [markdown]
@@ -667,13 +717,23 @@ PAPER_ROWS = {
     "every lambda equal to 1": (DATA, replace(CFG, k_lambda=(1.0, 1.0, 1.0, 1.0))),
     "Wan's constant at 140 °C read for 120 °C": (DATA, replace(CFG, w_k=(8.31e-7, 8.31e-7, 22.4e-7))),
 }
+LIGHT_ROWS = {
+    "constant of Kumar and Guria at 403 K read for 383 K": (DATA, replace(CFG, k_k=(1.66e-6, 1.30e-6, 1.12e-6, 1.30e-6))),
+    "sign of the fitted slope of Kumar and Guria reversed": (DATA, replace(CFG, k_E_over_R=-3537.7)),
+    "thickness of Kumar and Guria's pieces entered in mm in place of cm": (DATA, replace(CFG, k_thin=0.25)),
+    "thickness of Wan's flakes entered in mm in place of cm": (DATA, replace(CFG, w_thickness=0.39)),
+    "density of Wan's flakes entered in kg/m³": (DATA, replace(CFG, w_density=1180.0)),
+    "repeat units charged by Kumar and Guria entered ten times too large": (DATA, replace(CFG, k_units=5.2085e-2)),
+    "intrinsic viscosity of Kumar and Guria read as 0.81": (DATA, replace(CFG, k_viscosity=0.81)),
+    "run with 4 mol read for the run with 2 mol": (({**WAN, 2.0: WAN[4.0]}, FIG3, {**FIG5, 2.0: FIG5[4.0]}, FIG6), CFG),
+}
 R_WEAK, R_FAST, R_KOH = "surface power 0.28 in the heap", "D = 1e-4 m²/s in the heap", "1 KOH per unit in pymrm only"
 R_ARITH, R_LADDER, R_TOL = ("arithmetic face mean at the heap surface", "first time level with 24 steps, not 48",
                             "Newton tolerances of 1 and 10")
-R_FULL, R_T3 = "first-order surface in place of the power 0.28", "charges 2 and 4 exchanged in Table 3"
+R_FULL = "first-order surface in place of the power 0.28"
 R_SELF, R_D6, R_JAC, R_D9 = ("refit to points made by the heap model", "closed form compared at D = 1e-6 m²/s",
                              "rate left out of the Jacobian", "single piece at D = 1e-9 m²/s")
-claims.define_rows([*PAPER_ROWS, R_WEAK, R_FAST, R_KOH, R_ARITH, R_LADDER, R_TOL, R_SELF, R_D6, R_JAC, R_D9, R_FULL, R_T3])
+claims.define_rows([*PAPER_ROWS, *LIGHT_ROWS, R_WEAK, R_FAST, R_KOH, R_ARITH, R_LADDER, R_TOL, R_SELF, R_D6, R_JAC, R_D9, R_FULL])
 HIT = {}
 
 
@@ -687,6 +747,10 @@ for row, (data, cfg) in PAPER_ROWS.items():
     for name, v in {**{k: v for k, v in p.items() if k not in SKIP}, **verdicts(p)}.items():
         broken(row, name, v)
 
+for row, (data, cfg) in LIGHT_ROWS.items():
+    for name, v in M.light_claims(data, cfg).items():
+        broken(row, name, v)
+
 weak4 = {**WEAK, **limits(CASES[1:2], n=0.28), **limits(CASES[3:], n=0.28)}
 low4 = {cs: M.heap_limit(replace(HEAP, D=cs[0], vessel=cs[1], n=0.28), pair=(1.0, 2.0)) for cs in LOW}
 solid4 = {f: limits([(1e-8, 0.025)], n=0.28, solid=f) for f in (0.15, 0.40)}
@@ -697,14 +761,18 @@ hw |= {"solid_max": max(q[3] for t in solid4.values() for q, _ in t.values()),
 f28 = M.law_rate("power", np.array([2.0]), 2 / 3)
 hw["mixed_X8_2mol"] = 100 * M._march_law(lambda X: replace(HEAP, n=0.28).K * f28(X, [0.28]),
                                          np.zeros(1), np.array([[8.0]]), 200)[0, 0]
+hw |= {"late_heap": M.spectral_numbers(replace(HEAP, n=0.28), lo=0.4, hi=0.7)[3],
+       "late_mixed": M.law_step_ratio(2, 4, 0.4, 0.7, 0.28, 2 / 3)}
 for name, v in hw.items():
     broken(R_WEAK, name, v)
-weak_scan = scan(0.28)
+weak_scan = scan(0.28, np.array([-9.0, -8.0]))
 broken(R_WEAK, "scan_excess", min(weak_scan.values()) - MIXED[2.0, 4.0])
 broken(R_WEAK, "scan_max", max(weak_scan.values()))
 for name, v in heap_table({cs: FIRST[cs] for cs in WEAK}).items():
     broken(R_FULL, "weak_" + name, v)
-broken(R_T3, "table3_power", table3_power((1, 4, 2)))
+broken(R_FULL, "mixed28_X8_4mol", 100 * MIXED_X8[4.0])
+broken(R_FULL, "mixed28_X8_2mol", 100 * MIXED_X8[2.0])
+broken(R_FULL, "mixed28_ratio", MIXED[2.0, 4.0])
 broken(R_WEAK, "mixed_ratio", M.law_step_ratio(2, 4, 0.033, 0.2, 0.28, 2 / 3))
 broken(R_WEAK, "mixed_X8", 100 * ROWS["mixed_X8_M4_n0.28"])
 fast = M.heap_limit(replace(HEAP, D=1e-4))[0]
@@ -733,7 +801,7 @@ broken(R_JAC, "jacobian_error", jacobian_error(False))
 broken(R_D9, "single_piece", 100 * 2 * HEAP.kA / 3600 * HEAP.a0 / 1e-9)
 
 md("| defect | claims it fails |\n|---|---|\n" + "\n".join(f"| {row} | {', '.join(HIT.get(row, ['none']))} |" for row in
-                                                             [*PAPER_ROWS, R_WEAK, R_FAST, R_KOH, R_ARITH, R_LADDER, R_TOL, R_SELF, R_D6, R_JAC, R_D9, R_FULL, R_T3]))
+                                                             [*PAPER_ROWS, *LIGHT_ROWS, R_WEAK, R_FAST, R_KOH, R_ARITH, R_LADDER, R_TOL, R_SELF, R_D6, R_JAC, R_D9, R_FULL]))
 md(f"""An arithmetic face mean at the heap surface shows in the orders, not in the result: at this grid it leaves a gap of only {arith_gap:.0e} to the second route.""")
 
 # %% [markdown]
@@ -742,20 +810,25 @@ md(f"""An arithmetic face mean at the heap surface shows in the orders, not in t
 # To the two papers' own numbers, nothing: their laws are one ordinary differential equation with closed solutions, and the
 # count of moles is arithmetic. pymrm serves the heap: `construct_grad`, `construct_div` and `construct_coefficient_matrix` for
 # diffusion through a packed and a clear layer, `NumJac` for the local rate and `newton` for both fields at once. It gives the size of
-# an effect whose direction follows from linearity. The comparison of the two constants and of the two effects of KOH, and the heap,
+# an effect whose direction at the start follows from linearity. The comparison of the two constants and of the two effects of KOH, and the heap,
 # are in neither paper; no claim is made that others have not done it.
 #
 # ## Reuse
 #
 # Before you use a surface rate constant from any paper, ask three things: which moles it counts (units or chains), which area it is divided by,
-# and whether one or both faces of a flake are in that area. Three functions of `model.py` to take away; each raises an error on an input outside its range.
+# and whether one or both faces of a flake are in that area. Three functions of `model.py` to take away. The first two raise an error outside
+# their range; the heap refuses only impossible values, so check the units of `D`, `a0` and `kA` yourself.
 #
 # 1. `k_per_repeat_unit(k, rho_molar, rho_kg, m_unit)`: k in any unit per area; `rho_molar` in mol/m³, the density that the source used *with* this k; `rho_kg` in
 #    kg/m³; `m_unit` in kg/mol. It returns the constant per repeat unit in the unit of k, without factors such as b or λ.
-# 2. `hours_wan(X, M, runs, X0)` and `hours_kumar(X, M, T, runs, X0)`: hours between two conversions (fractions) in the vessel of either
-#    paper, for M in mol KOH per mol repeat unit and T in K, only where that paper measured. They do not transfer to another vessel or size.
-# 3. `HeapCase` with `heap_limit` or `Heap(case).march(...)`: your own heap, from the mass of flakes (kg), the vessel diameter (m), the solid
-#    fraction, the liquid volume (m³), D (m²/s) and a constant per repeat unit (m/h). Take it as an estimate without flow in the liquid.
+# 2. `hours_wan(X, M, runs, X0)` and `hours_kumar(X, M, T, runs, X0)`: hours between two conversions (fractions) in the vessel of either paper, for M in mol
+#    KOH per mol repeat unit and T in K, only where that paper measured. `runs` is the table of The data: `WAN` or `FIG5`. They do not transfer to another
+#    vessel or size; the constant of `hours_kumar` is a power of the KOH concentration fitted to Fig. 5.
+# 3. `HeapCase` with `heap_limit` or `Heap(case).march(...)`: your own heap. Set every input; the defaults are this page's case: `M` (mol KOH per mol repeat unit),
+#    `mass` (kg), `vessel` (inner diameter, m), `solid`, `volume` (liquid, m³), `D` (m²/s), `rho_kg` (kg/m³), `m_unit` (kg/mol), `a0` (m, the radius of the sphere
+#    with the same area per volume, 3 x volume / area; for thin flakes 1.5 times the thickness) and `kA` (m/h, per repeat unit and per m² of the whole surface).
+#    For Wan et al. `kA` is half their constant in m/h; for Kumar and Guria it is b λ times the result of function 1, as the cell below does. `heap_limit`
+#    returns X after 2 and 8 h at the higher charge of `pair`, X after 8 h at the lower, and the time factor. Take it as an estimate without flow in the liquid.
 #
 # Related pages: `B3.1` (a shrinking core with a product layer left behind), `B3.10` (reduction of oxygen carriers), `J4.19` (PET and an
 # enzyme: what a constant counts there).
@@ -784,7 +857,9 @@ R_CASE = "the page's heap in place of the reader's"
 R_140 = "hours of Wan with the constant at 140 °C"
 R_REV = "hours of Kumar and Guria for points made with a first-order law"
 R_CHECK = "a density of chains given to the refusal test"
-claims.define_rows([R_CASE, R_140, R_REV, R_CHECK])
+R_NOBL = "result of function 1 put into the heap without b and lambda"
+R_NOFN1 = "printed constant put into the heap without function 1"
+claims.define_rows([R_CASE, R_140, R_REV, R_CHECK, R_NOBL, R_NOFN1])
 claims.breaks(R_CASE, "reuse_gap", np.abs(FIRST[CASES[0]][0] - other_route)[:3].max())
 hot = replace(CFG, w_k=(8.31e-7, 8.31e-7, 22.4e-7))
 bad = [M.hours_wan(x, m, WAN, X[0], hot) * 60 / t_ for m, (t, X) in WAN.items() for t_, x in zip(t[1:], X[1:])]
@@ -796,9 +871,27 @@ bad = [M.hours_kumar(x, m, 403.0, flat_runs) / t_ for m, (t, X) in FIG5.items() 
 claims.breaks(R_REV, "hours_kumar_low", min(bad))
 claims.breaks(R_REV, "hours_kumar_high", max(bad))
 claims.breaks(R_CHECK, "refused", len(refused) - int(M.k_per_repeat_unit(1e-6, 52.34, 1385.4, 0.192) > 1e-6))
+k403 = CFG.k_of_T(403.0)
+k1 = M.k_per_repeat_unit(k403, CFG.k_rho_molar, CFG.k_density, CFG.m_unit)
+bl = CFG.k_b * CFG.lam(4.0)
+
+
+def chained(kA):
+    """X(8 h) of the page's heap (25 mm, 1e-8 m2/s, 4 mol; 40 cells, 48 steps) with the surface constant kA."""
+    return M.Heap(replace(HEAP, kA=kA), 40).march(8.0, 48)["X"][-1]
+
+
+X_CHAIN, X_BASE = chained(bl * k1), chained(HEAP.kA)
+claims.bound("chain_gap", abs(X_CHAIN - X_BASE), max=1e-8, basis="chosen", note="X(8 h): function 1 chained into the heap against the page's base heap")
+claims.breaks(R_NOBL, "chain_gap", abs(chained(k1) - X_BASE))
+claims.breaks(R_NOFN1, "chain_gap", abs(chained(bl * k403) - X_BASE))
 md(f"""Tried on another case, 5 g of a solid of `1200 kg/m³` in `60 mL`, `40 mm` vessel, 1.5 and 3 mol KOH: the four numbers of the heap ({', '.join(f'{v:.4f}' for v in got)}) agree with the second
 route within {np.abs(got - other_route)[:3].max():.0e} in the conversions. The hours of function 2 over the measured hours are {min(dev_w):.2f} to {max(dev_w):.2f} for Wan (lowest at 1 mol, because the printed constant is that of 4 mol)
-and {min(dev_k):.2f} to {max(dev_k):.2f} for Kumar and Guria. Refused as they should be: {len(refused)} of 4 ({'; '.join(refused)}).""")
+and {min(dev_k):.2f} to {max(dev_k):.2f} for Kumar and Guria. Refused as they should be: {len(refused)} of 4 ({'; '.join(refused)}).
+
+Chained for Kumar and Guria at `403 K` and 4 mol: function 1 turns their k of {k403:.2e} m/h into {k1:.3e} m/h per repeat unit; times b λ = {bl:.3f} it gives `kA` = {bl*k1:.4e} m/h, and `HeapCase` with
+this `kA` returns X after `8 h` = {100*X_CHAIN:.2f} %, that of the page's base heap ({100*X_BASE:.2f} %). Without b and λ it gives {100*chained(k1):.1f} %, with the printed k in place of function 1 {100*chained(bl*k403):.1f} %.
+For Wan et al., `kA` is half the printed constant: {BASE['kA_wan_e4']:.2f}e-4 m/h.""")
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
