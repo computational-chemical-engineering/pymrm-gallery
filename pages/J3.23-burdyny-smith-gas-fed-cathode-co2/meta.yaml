@@ -39,7 +39,7 @@ constants_read_from:
   - authors: ["Hoff, K. A."]
     year: 2003
     container: "thesis, NTNU"
-    note: "pp. 64 and 65 (activity coefficient of a dissolved gas), p. 204 (second set of salting-out coefficients)."
+    note: "pp. 64 and 65 (activity coefficient of a dissolved gas), p. 204 (HCO3-, CO3--, CO2 of a trial set of salting-out coefficients; its K+, OH- and Cl- values were not read)."
 
 origin_not_consulted:
   - authors: ["Weisenberger, S.", "Schumpe, A."]
@@ -48,7 +48,7 @@ origin_not_consulted:
     note: "Salting-out coefficients; to be read in the paper before publication."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 115
+runtime_seconds: 142
 datasets:
   - burdyny-2019-fig3.csv
   - burdyny-2019-figS1.csv
@@ -68,7 +68,7 @@ adds: >
 
 agreement: >
   With constants from other papers and nothing fitted the CO2 over its value at zero current follows the drawn curves of 0.1 M KHCO3, 1 M KCl and 1 M KOH
-  closely and that of 1 M KHCO3 poorly; in mM it is up to 3 mM rms off, because the start of the curves is missed; the drawn pH is not reproduced. The scores are printed on the page and checked by CI.
+  closely and that of 1 M KHCO3 poorly; this depends on keeping K+ at its bulk value in the solubility (with K+ from the charge balance 0.1 M KHCO3 ends at 9.6 <!-- claim: co2_klocal --> and not 17.7 <!-- claim: co2_p --> mM); with Fig. S1e in place of Fig. 3c, also labelled 200 um, the scores are worse; in mM it is up to 3 mM rms off, because the start of the curves is missed; the drawn pH is not reproduced. The scores are printed on the page and checked by CI.
 
 caveats: >
   Model against model: the figures are the authors' model curves and no measured CO2 is compared. The salting-out coefficients are to be read in

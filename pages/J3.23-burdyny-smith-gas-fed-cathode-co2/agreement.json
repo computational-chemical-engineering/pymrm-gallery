@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -64,6 +64,121 @@
       "value": 18.009999999999998,
       "rtol": 1e-06,
       "note": "DIGITISED model curves"
+    },
+    "lam_s1e_khco3": {
+      "kind": "value",
+      "value": 28438.03217956747,
+      "rtol": 1e-06,
+      "note": "DIGITISED model curves"
+    },
+    "lam_s1e_kcl": {
+      "kind": "value",
+      "value": 27376.529244663707,
+      "rtol": 1e-06,
+      "note": "DIGITISED model curves"
+    },
+    "s1e_drop_min": {
+      "kind": "value",
+      "value": 2.33263643442954,
+      "rtol": 1e-06,
+      "note": "DIGITISED model curves"
+    },
+    "s1e_drop_max": {
+      "kind": "value",
+      "value": 2.661428903655057,
+      "rtol": 1e-06,
+      "note": "DIGITISED model curves"
+    },
+    "s1e_drawn_200": {
+      "kind": "value",
+      "value": 8.445,
+      "rtol": 1e-06,
+      "note": "DIGITISED model curves"
+    },
+    "lam_ratio_all": {
+      "kind": "bound",
+      "value": 2.7646236719552872,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "largest over smallest decay constant of eight curves, Fig. S1e among them; DIGITISED model curves; bound set with the value known"
+    },
+    "s1e_score_p": {
+      "kind": "value",
+      "value": 0.13930322006062806,
+      "rtol": 0.001,
+      "note": "DIGITISED model curves"
+    },
+    "s1e_score_m": {
+      "kind": "value",
+      "value": 0.15422637506735293,
+      "rtol": 0.001,
+      "note": "DIGITISED model curves"
+    },
+    "s1e_score_rival": {
+      "kind": "value",
+      "value": 0.17322339277442442,
+      "rtol": 0.001,
+      "note": "DIGITISED model curves"
+    },
+    "gupta_d_score": {
+      "kind": "value",
+      "value": 0.032681590904296655,
+      "rtol": 0.001
+    },
+    "h21_score": {
+      "kind": "value",
+      "value": 0.027551783724785343,
+      "rtol": 0.001
+    },
+    "h21_start": {
+      "kind": "value",
+      "value": 18.459762367611802,
+      "rtol": 0.001
+    },
+    "alt_act_min": {
+      "kind": "value",
+      "value": 97.79129915828403,
+      "rtol": 0.001
+    },
+    "alt_act_max": {
+      "kind": "value",
+      "value": 98.22793985507529,
+      "rtol": 0.001
+    },
+    "lowp_activity": {
+      "kind": "value",
+      "value": 0.9105928926424877,
+      "rtol": 0.001
+    },
+    "lowp_co2": {
+      "kind": "value",
+      "value": 2.3984961641454716,
+      "rtol": 0.001
+    },
+    "layer_loss_min": {
+      "kind": "value",
+      "value": 0.9938557569106969,
+      "rtol": 0.001
+    },
+    "layer_loss_max": {
+      "kind": "value",
+      "value": 2.615523797359077,
+      "rtol": 0.001
+    },
+    "reuse_high": {
+      "kind": "value",
+      "value": -26.14063278123465,
+      "rtol": 0.001
+    },
+    "reuse_high_rule": {
+      "kind": "value",
+      "value": 10.086286302466405,
+      "rtol": 0.001
+    },
+    "reuse_high_sat": {
+      "kind": "value",
+      "value": 13.656069205943314,
+      "rtol": 0.001
     },
     "score_two": {
       "kind": "bound",
@@ -717,6 +832,9 @@
     "drawn_200": [
       "18"
     ],
+    "fall_p": [
+      "15.3"
+    ],
     "drop_p": [
       "0.4"
     ],
@@ -755,8 +873,57 @@
     "drawn_200": [
       "figure: 1 M KCl read instead of 0.1 M KHCO3 for the fall"
     ],
+    "lam_s1e_khco3": [
+      "figure: Fig. 3c taken as 100 um of liquid",
+      "figure: Fig. S1e taken as 500 um of liquid"
+    ],
+    "lam_s1e_kcl": [
+      "figure: Fig. 3c taken as 100 um of liquid",
+      "figure: Fig. S1e taken as 500 um of liquid"
+    ],
+    "s1e_drop_min": [
+      "figure: Fig. 3c taken as 100 um of liquid",
+      "figure: Fig. S1a taken as 100 um of liquid",
+      "figure: Fig. S1e taken as 500 um of liquid"
+    ],
+    "s1e_drop_max": [
+      "figure: Fig. 3c taken as 100 um of liquid",
+      "figure: Fig. S1a taken as 100 um of liquid",
+      "figure: Fig. S1e taken as 500 um of liquid"
+    ],
+    "s1e_drawn_200": [
+      "figure: 1 M KCl read instead of 0.1 M KHCO3 for the fall"
+    ],
+    "lam_ratio_all": [
+      "figure: Fig. S1e taken as 500 um of liquid"
+    ],
     "start_kcl_drawn": [
       "figure: 0.1 M KHCO3 read instead of 1 M KCl for the starts"
+    ],
+    "s1e_score_p": [
+      "solubility held at its bulk value, scores",
+      "salting-out coefficient of HCO3- 0.30, scores (sensitivity)"
+    ],
+    "s1e_score_m": [
+      "solubility held at its bulk value, scores",
+      "salting-out coefficient of HCO3- 0.30, scores (sensitivity)"
+    ],
+    "gupta_d_score": [
+      "solubility held at its bulk value, scores",
+      "salting-out coefficient of HCO3- 0.30, scores (sensitivity)"
+    ],
+    "h21_score": [
+      "solubility held at its bulk value, scores",
+      "salting-out coefficient of HCO3- 0.30, scores (sensitivity)"
+    ],
+    "h21_start": [
+      "salting-out coefficient of HCO3- 0.30, scores (sensitivity)"
+    ],
+    "alt_act_min": [
+      "solubility held at its bulk value, scores"
+    ],
+    "alt_act_max": [
+      "solubility held at its bulk value, scores"
     ],
     "score_two": [
       "solubility held at its bulk value, scores"
@@ -818,6 +985,37 @@
     ],
     "koh_trend_rival": [
       "rival taken with the local ions"
+    ],
+    "s1e_score_rival": [
+      "rival refitted for Fig. S1e taken with the local ions"
+    ],
+    "lowp_activity": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "lowp_co2": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "layer_loss_min": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "layer_loss_max": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
     ],
     "share_p": [
       "catalyst layer of 1 um",
@@ -1221,6 +1419,18 @@
     "balance": [
       "source with the porosity in the numerator"
     ],
+    "reuse_high": [
+      "CO2 in pure water 30 mM",
+      "rule with D of HCO3-, reuse case"
+    ],
+    "reuse_high_rule": [
+      "CO2 in pure water 30 mM",
+      "rule with D of HCO3-, reuse case"
+    ],
+    "reuse_high_sat": [
+      "CO2 in pure water 30 mM",
+      "rule with D of HCO3-, reuse case"
+    ],
     "half_share": [
       "no salting out"
     ],
@@ -1297,7 +1507,7 @@
     ]
   },
   "rows": {
-    "defined": 23,
-    "recorded": 23
+    "defined": 25,
+    "recorded": 25
   }
 }

@@ -35,8 +35,9 @@ EPS = 0.6                # porosity of the catalyst layer: ESI p. 3
 # Salting-out coefficients in L/mol, base 10, attributed to Weisenberger and Schumpe (1996).
 # TO BE READ IN THAT PAPER BEFORE PUBLICATION: the values below were typed from memory.
 SALTING = {"K": 0.0922, "Cl": 0.0318, "HCO3": 0.0967, "CO3": 0.1423, "OH": 0.0839, "CO2": -0.0172}
-# A second set in the van Krevelen form, log10(H/H0) = h I, L/mol: HCO3-, CO3(2-) and CO2 are printed in
-# Hoff (2003), p. 204, after Browning and Weiland (1994); K+, Cl- and OH- are typed from memory (Danckwerts).
+# A trial set in the van Krevelen form, log10(H/H0) = h I, L/mol: HCO3-, CO3(2-) and CO2 are printed in
+# Hoff (2003), p. 204, after Browning and Weiland (1994); K+, Cl- and OH- are typed from memory (Danckwerts) and
+# were not read in a source, so the set is not an independent source.
 SALTING_HOFF = {"K": 0.074, "Cl": 0.021, "HCO3": 0.073, "CO3": 0.021, "OH": 0.066, "CO2": -0.019}
 CHARGE = np.array([0.0, 1.0, 2.0, 1.0])           # number of negative charges
 SCALE = np.array([10.0, 100.0, 1000.0, 100.0])    # typical sizes, mol/m3
@@ -612,6 +613,7 @@ def feed_depth(case, current=200.0, far_end=0.02, loss=None, span=(3e-7, 6e-5), 
 ELECTROLYTES = {"0.1 M KHCO3": ("KHCO3", 100.0), "1 M KHCO3": ("KHCO3", 1000.0),
                 "1 M KCl": ("KCl", 1000.0), "1 M KOH": ("KOH", 1000.0)}
 PANELS = {50: ("S1", "a", "b"), 100: ("S1", "c", "d"), 200: ("3", "c", "d")}     # liquid layer in um: CO2, pH
+PANELS_S1E = {**PANELS, 200: ("S1", "e", "f")}   # Fig. S1e and f, also labelled 200 um, in place of Fig. 3c and d
 SCORED = (20.0, 50.0, 100.0, 150.0, 190.0)
 
 
@@ -621,15 +623,15 @@ def electrolyte(name, **kw):
     return Case(salt=salt, conc=conc, **kw)
 
 
-def curve(data, delta_um, name, quantity="co2_mM"):
+def curve(data, delta_um, name, quantity="co2_mM", panels=PANELS):
     """Digitised current (mA/cm2) and value of one drawn curve; `data` is ``{"3": table, "S1": table}``."""
-    fig, co2, ph = PANELS[delta_um]
+    fig, co2, ph = panels[delta_um]
     d = data[fig]
     d = d[(d.panel == (co2 if quantity == "co2_mM" else ph)) & (d.electrolyte == name)]
     return d.current_mA_cm2.to_numpy(float), d.value.to_numpy(float)
 
 
-def drawn_constants(data, names=("0.1 M KHCO3", "1 M KCl"), least=100.0, label=None):
+def drawn_constants(data, names=("0.1 M KHCO3", "1 M KCl"), least=100.0, label=None, panels=PANELS):
     """``j delta/ln(CO2(0)/CO2)`` in (mA/cm2) um per curve: mean over the points at `least` mA/cm2 and more.
 
     `label` replaces the thickness of a panel (a defect for the break table).
@@ -637,7 +639,7 @@ def drawn_constants(data, names=("0.1 M KHCO3", "1 M KCl"), least=100.0, label=N
     out = {}
     for name in names:
         for d in PANELS:
-            j, c = curve(data, d, name)
+            j, c = curve(data, d, name, panels=panels)
             use = j >= least
             out[name, d] = np.mean(j[use] * (label or {}).get(d, d) / np.log(c[0] / c[use]))
     return out
@@ -653,31 +655,32 @@ def drawn_rise(data, name="1 M KHCO3"):
     return out
 
 
-def drawn_start(data, d, name):
+def drawn_start(data, d, name, panels=PANELS):
     """Drawn CO2 (mM) at zero current. Where the curve's start is hidden (it begins above zero current: 1 M KHCO3
     at 50 um) it is the mean of the starts of the other two panels."""
-    j, c = curve(data, d, name)
+    j, c = curve(data, d, name, panels=panels)
     if j[0] == 0:
         return c[0]
-    return float(np.mean([curve(data, e, name)[1][0] for e in PANELS if e != d]))
+    return float(np.mean([curve(data, e, name, panels=panels)[1][0] for e in PANELS if e != d]))
 
 
-def ratio_errors(data, names=tuple(ELECTROLYTES), currents=SCORED, quantity="co2_mM", mM=False, **kw):
+def ratio_errors(data, names=tuple(ELECTROLYTES), currents=SCORED, quantity="co2_mM", mM=False, panels=PANELS, **kw):
     """Model minus figure: CO2 over its value at zero current, or the pH. Dict per (name, um) of arrays.
 
     Scored at the digitised points among `currents` (mA/cm2), or at all of them with ``currents=None``. The drawn
-    CO2 is divided by its start (`drawn_start`). With `mM` the CO2 itself in mM is compared. `kw` as in `Case`.
+    CO2 is divided by its start (`drawn_start`). With `mM` the CO2 itself in mM is compared. `panels` names the
+    panels read (`PANELS`, or `PANELS_S1E`). `kw` as in `Case`.
     """
     out = {}
     for name in names:
         for d in PANELS:
-            j, drawn = curve(data, d, name, quantity)
+            j, drawn = curve(data, d, name, quantity, panels)
             use = (j > 0) if currents is None else np.isin(j, currents)
             o = sweep(electrolyte(name, delta=d * 1e-6, **kw), (0.0, *map(float, j[use])))
             if quantity == "co2_mM" and mM:
                 out[name, d] = np.array([s["co2"] for s in o[1:]]) - drawn[use]
             elif quantity == "co2_mM":
-                out[name, d] = np.array([s["co2"] for s in o[1:]]) / o[0]["co2"] - drawn[use] / drawn_start(data, d, name)
+                out[name, d] = np.array([s["co2"] for s in o[1:]]) / o[0]["co2"] - drawn[use] / drawn_start(data, d, name, panels)
             else:
                 out[name, d] = np.array([s["pH"] for s in o[1:]]) - drawn[use]
     return out
@@ -692,11 +695,11 @@ def rms(errors, names=None):
 RIVAL_BOUNDS = {"layer": (1e-7, 1e-5), "k1f": (0.2, 50.0), "source": (0.6, 1.7), "pore": (0.2, 1.0)}
 
 
-def refit_constant_solubility(data, starts=((1.5e-6, 0.5, 0.7, 0.5),), max_nfev=5, **kw):
+def refit_constant_solubility(data, starts=((1.5e-6, 0.5, 0.7, 0.5),), max_nfev=5, panels=PANELS, **kw):
     """Best fit of the figures with the solubility held at its bulk value.
 
     The thickness of the catalyst layer, `k1f`, `source` and `pore` are free within `RIVAL_BOUNDS`; all four
-    electrolytes and three panels are fitted (least squares on `ratio_errors`, 8 + 40 cells, from each start).
+    electrolytes and three panels (`panels`) are fitted (least squares on `ratio_errors`, 8 + 40 cells, from each start).
     Returns the parameters and the rms on the page's grid.
     """
     names = tuple(RIVAL_BOUNDS)
@@ -707,7 +710,7 @@ def refit_constant_solubility(data, starts=((1.5e-6, 0.5, 0.7, 0.5),), max_nfev=
 
     def misfit(v):
         try:
-            return np.concatenate(list(ratio_errors(data, n_cat=8, n_liq=40, **case(v)).values()))
+            return np.concatenate(list(ratio_errors(data, n_cat=8, n_liq=40, panels=panels, **case(v)).values()))
         except RuntimeError:                          # no state: far from any fit
             return np.full(size, 1.0)
 
@@ -716,7 +719,7 @@ def refit_constant_solubility(data, starts=((1.5e-6, 0.5, 0.7, 0.5),), max_nfev=
         r = least_squares(misfit, np.log(x0), bounds=(low - 1e-9, high + 1e-9), max_nfev=max_nfev, diff_step=1e-3)
         if best is None or r.cost < best.cost:
             best = r
-    errors = ratio_errors(data, **case(best.x))
+    errors = ratio_errors(data, panels=panels, **case(best.x))
     return case(best.x), rms(errors), errors
 
 
@@ -729,11 +732,20 @@ WEAK = ("0.1 M KHCO3", "1 M KHCO3", "1 M KCl")    # the electrolytes other than 
 LAYERS = tuple(PANELS)                            # liquid layers, um
 HIGH = (50.0, 100.0, 200.0)                       # currents of the tables, mA/cm2
 HOFF = {"law": "krevelen", "salting": tuple(SALTING_HOFF.items())}
+GUPTA_DIFF = (1.91e-9, 9.23e-10, 1.19e-9, 5.27e-9)  # Gupta et al. (2006), Table 2, as printed (HCO3- and CO3-- the other way round than Weng)
+ALTERNATIVES = {"gupta_d": {"diff": GUPTA_DIFF}, "h21": {"salting": tuple({**SALTING, "HCO3": 0.21}.items())}}
 
 
-def study_figure(data, mod, label=None, rise_of="1 M KHCO3", fall_of="0.1 M KHCO3", start_of="1 M KCl"):
-    """The drawn curves alone: decay constants, and the rise of the CO2 in 1 M KHCO3."""
+def study_figure(data, mod, label=None, rise_of="1 M KHCO3", fall_of="0.1 M KHCO3", start_of="1 M KCl", label_s1e=None):
+    """The drawn curves alone: decay constants, and the rise of the CO2 in 1 M KHCO3.
+
+    `label` replaces the thickness of a panel (also of Fig. S1e in place of 3c), `label_s1e` that of Fig. S1e only.
+    """
     lam = drawn_constants(data, label=label)
+    lam_e = drawn_constants(data, label={**(label or {}), **(label_s1e or {})}, panels=PANELS_S1E)
+    e_names = ("0.1 M KHCO3", "1 M KCl")
+    drops = [lam[n, 50] / lam_e[n, 200] for n in e_names]
+    je, ce = curve(data, 200, fall_of, panels=PANELS_S1E)
     rise = drawn_rise(data, rise_of)
     start = np.mean([rise[100][0], rise[200][0]])       # the start at 50 um is hidden behind another curve
     place = [(label or {}).get(d, d) * v[2] for d, v in rise.items()]
@@ -744,11 +756,18 @@ def study_figure(data, mod, label=None, rise_of="1 M KHCO3", fall_of="0.1 M KHCO
             "rise_least": min(v[1] for v in rise.values()) - start,
             "rise_place_min": min(place), "rise_place_max": max(place),
             "drawn_zero": c[0], "drawn_200": c[near].mean(),
+            "lam_s1e_khco3": lam_e[e_names[0], 200], "lam_s1e_kcl": lam_e[e_names[1], 200],
+            "lam_ratio_all": max(*lam.values(), *(lam_e[n, 200] for n in e_names)) / min(*lam.values(), *(lam_e[n, 200] for n in e_names)),
+            "s1e_drop_min": min(drops), "s1e_drop_max": max(drops), "s1e_drawn_200": ce[np.isin(je, (190.0, 210.0))].mean(),
             "start_kcl_drawn": float(np.mean([drawn_start(data, d, start_of) for d in PANELS]))}
 
 
-def study_scores(data, mod, rival=None):
-    """Scores of the model without migration on the drawn curves; `rival` is the rms of the refitted rival."""
+def study_scores(data, mod, rival=None, rival_s1e=None):
+    """Scores of the model without migration on the drawn curves; `rival` is the rms of the refitted rival.
+
+    Also the scores on Fig. S1e in place of Fig. 3c, with `rival_s1e` (Case fields) as the rival, and two single
+    changes of the constants: the diffusion coefficients as printed in Table 2 of Gupta et al. (2006), and 0.21 L/mol
+    for HCO3-."""
     kw = {"migration": False, **mod}
     e, full = ratio_errors(data, **kw), ratio_errors(data, currents=None, **kw)
     ph = ratio_errors(data, quantity="pH", currents=None, **kw)
@@ -764,6 +783,17 @@ def study_scores(data, mod, rival=None):
     out["score_k1"] = out["score"]["1 M KHCO3"]
     if rival is not None:
         out["score_margin"] = rival - out["score_all"]
+    out["s1e_score_p"] = rms(ratio_errors(data, panels=PANELS_S1E, **kw))
+    out["s1e_score_m"] = rms(ratio_errors(data, panels=PANELS_S1E, **{**kw, "migration": True}))
+    if rival_s1e is not None:
+        out["s1e_score_rival"] = rms(ratio_errors(data, panels=PANELS_S1E, **rival_s1e))
+    acts = []
+    for key, change in ALTERNATIVES.items():
+        ka = {**change, **kw}
+        e = ratio_errors(data, **ka)
+        out[key + "_score"], out[key + "_start"] = rms(e), bulk_state(electrolyte("1 M KHCO3", **ka))["c"][0]
+        acts += [100 * state(replace(Case(), **{**ka, "migration": m}))["activity"] for m in (False, True)]
+    out["alt_act_min"], out["alt_act_max"] = min(acts), max(acts)
     return out
 
 
@@ -821,6 +851,17 @@ def study_test(data, mod, relative_to="gas"):
             out[f"gain_act_{word}_{t}"] = 100 * gain[word]
         out["gain_diff_" + t] = 100 * (gain["layer"] - gain["liquid"])
         out["mv_conc_" + t], out["mv_act_" + t] = -118 * np.log10(out["ratio_" + t]), -118 * np.log10(s["activity"])
+    c = replace(Case(), **mod)
+    low = state(replace(c, c_gas=0.1 * c.c_gas))
+    out["lowp_activity"], out["lowp_co2"] = low["activity"], low["co2"]
+    ratios = {}
+    for name in WEAK:
+        for d in LAYERS:
+            e = replace(electrolyte(name, delta=d * 1e-6), **mod)
+            for o in sweep(e, (0.0, *HIGH))[1:]:
+                ratios[name, d, o["current"]] = layer_loss(e, o["current"]) / (o["sat"] - o["co2"])
+    worst = max(ratios, key=ratios.get)
+    out["layer_loss_min"], out["layer_loss_max"], out["layer_loss_where"] = min(ratios.values()), ratios[worst], worst
     c = replace(Case(migration=False), **mod)
     out["closed_fall"] = bulk_state(c)["c"][0] - saturation_rule(c, 200.0) + layer_loss(c, 200.0)
     out["co2_klocal"] = state(replace(c, k_local=True))["co2"]
@@ -1020,10 +1061,16 @@ def study_reuse(data, mod, far_end=0.02, rule_diff=None):
     far = Case(**{"conc": 2000.0, "delta": 300e-6, **mod})        # outside the range of the rule's table
     if rule_diff is not None:
         far = replace(far, diff=(*DIFF[:2], rule_diff, DIFF[3]))
+    high = replace(Case(), **mod)
+    if rule_diff is not None:
+        high = replace(high, diff=(*DIFF[:2], rule_diff, DIFF[3]))
+    sh = state(high, 500.0)
     s, b = state(c, REUSE_CURRENT), bvp_route(c, REUSE_CURRENT)
     depth = feed_depth(c, REUSE_CURRENT, far_end=far_end)
     e = bvp_route(replace(c, layer=depth), REUSE_CURRENT)
-    return {"reuse_rule": saturation_rule(used, REUSE_CURRENT), "reuse_sat": s["sat"], "reuse_sat_bvp": b["sat"],
+    return {"reuse_high_rule": saturation_rule(high, 500.0), "reuse_high_sat": sh["sat"],
+            "reuse_high": 100 * (saturation_rule(high, 500.0) / sh["sat"] - 1),
+            "reuse_rule": saturation_rule(used, REUSE_CURRENT), "reuse_sat": s["sat"], "reuse_sat_bvp": b["sat"],
             "reuse_far": 100 * (saturation_rule(far, 250.0) / state(far, 250.0)["sat"] - 1),
             "reuse_loss": s["sat"] - s["co2"], "reuse_loss_bvp": b["sat"] - b["co2"],
             "reuse_loss_closed": layer_loss(c, REUSE_CURRENT), "reuse_depth": 1e6 * depth,
