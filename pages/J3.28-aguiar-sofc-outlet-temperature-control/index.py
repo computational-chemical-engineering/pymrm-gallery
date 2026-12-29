@@ -33,10 +33,10 @@
 # outlet hot makes most of the cell colder and lowers its voltage. In the cell of Aguiar et al. (2005), 0.4 m long and here calculated at 40 % of its design load, the first 84 % of
 # the length is then colder than when the air simply follows the load, the voltage is 27 mV lower, and the temperature climbs three times as
 # steeply towards the outlet. Less air brings less heat to the inlet, where the reforming takes heat up; the colder part then passes less current,
-# and the current moves with its heat to the hot end. The authors report the lower voltage and mean temperature at 60 % load and growing
-# oscillations at 40 %, and propose a lower outlet temperature at low load; in this calculation the cell alone is stable at 40 % load, and it
-# swings once the controller, as read from their curves, is connected. In a cell of 0.1 m the voltage loss at this load is gone, but the steeper
-# climb is not.**
+# and the current moves with its heat to the hot end. The authors report the lower voltage, the lower mean temperature and the steeper
+# climb at 60 % load and growing oscillations at 40 %, and propose a lower outlet temperature at low load; in this calculation the cell alone is stable at 40 % load, and it
+# swings once the controller, as read from their curves, is connected. In a cell of 0.1 m, or with half of the methane reformed
+# upstream, the voltage loss at this load is gone, but the steeper climb is not.**
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -118,7 +118,7 @@ def say(text, **v):
 # to an extent where the cell operation becomes very sensitive to any further changes". They write that the controller "has not been
 # comprehensively tuned" (p. 142), and that for economic reasons the cell is not expected to run at 0.3 A/cm² or less "for a long period" (p. 144).
 # If temperature gradients caused by the reforming prove harmful, they name the degree of upstream reforming and the activity of the anode as
-# factors that may be changed (p. 141). Their remedy for the oscillations is a set-point that goes down with the load (pp. 144 to 146); they also suggest a table that sets the air ratio after a load change,
+# factors that may be changed (p. 141). Their remedy for the oscillations and for the steep gradients is a set-point that goes down with the load (pp. 144 to 146); they also suggest a table that sets the air ratio after a load change,
 # beside the controller (p. 146). **The advice to run with a cooler outlet at low load is theirs.** The page adds how the cooling comes about,
 # and where along the cell the sign turns. It adds the size at 0.2 A/cm², the length and the feed at which the voltage loss ends there, and the
 # stability of the cell without its controller.
@@ -154,7 +154,8 @@ def say(text, **v):
 # $$\lambda = 8.93 + K\Big[e + \frac{1}{\tau_i}\int e\,dt + \frac{\tau_d}{\tau_f}(T - f)\Big], \qquad e = T_f(L) - T_{set},\quad \tau_f\frac{df}{dt} = T - f,$$
 #
 # kept between 2 and 14 (Table 2, p. 141). The form with the filtered derivative is a common one; the paper prints four constants, "controller gain = 0.5
-# (reverse action), reset time = 100, derivative time = 100, and derivative time limit = 100" (p. 142), without units. The paper describes the
+# (reverse action), reset time = 100, derivative time = 100, and derivative time limit = 100" (p. 142), without units. In the drawn curves a colder outlet gets less air (Fig. 5), and the page's law has that
+# sign, whatever "reverse action" stands for in the authors' program. The paper describes the
 # derivative action as acting on the rate of change of the error signal (p. 140); the page lets it act on the measured temperature, which is the
 # same while the set-point is constant. R6 shows what the other reading does to the count of controllers.
 #
@@ -364,6 +365,7 @@ _fine = [RUN.state(replace(M.at_load(B, 0.2), scheme="box"), 1600, T).report()["
 _paper = [(0.5, None), (0.3, 1123.0)]                       # the two states that the paper draws: 0.5 A/cm2, and 0.3 held
 _f40, _f100 = ([-RUN.state(M.at_load(B, j), n, T).report()["fall"] for j, T in _paper] for n in (40, 100))
 _f800 = [RUN.state(replace(M.at_load(B, 0.2), scheme="box"), 800, T).report()["fall"] for T in (None, 1123.0)]
+_pap800, _pap1600 = ([RUN.state(replace(M.at_load(B, j), scheme="box"), n, T).report()["fall"] for j, T in _paper] for n in (800, 1600))
 _fig8 = D["8_0.3_inlet"]
 _dQ = (B.air - m2["air_held"]) * 2000 * B.L * B.W / (4 * M.F) / M.O2 * sum(
     y * (TH.H(s, 1023.0) - TH.H(s, 298.15)) for s, y in (("O2", M.O2), ("N2", 1 - M.O2)))
@@ -389,16 +391,16 @@ temperature gradients due to the heat accumulation along the gas flow direction 
 not exceed 10 K cm⁻¹". The page follows the same rise.
 
 **The fall behind the inlet.** On p. 141 the authors call the cooling at the entrance slight (53 K in the fuel, around 17 K in the plate) and write that, "while this is true for the operating conditions and kinetic data used in the present model, temperature gradients due to DIR should always be carefully monitored".
-Behind the inlet the calculated plate falls, and how steeply depends on the grid. In the two states that the paper draws, 0.5 A/cm² and 0.3 A/cm² with the outlet held, it is <<s1:.0f>> and <<s2:.0f>> K/cm on 40 volumes and <<t1:.0f>> and <<t2:.0f>> K/cm on 100.
-At 0.2 A/cm² it is <<a1:.0f>> K/cm let go and <<a2:.0f>> held on 100 volumes, <<b1:.0f>> and <<b2:.0f>> on 200, and <<c1:.0f>> and <<c2:.0f>> on 400. With 1600 volumes of the second-order scheme it is <<d1:.0f>> and <<d2:.0f>>,
-close to the limit: the values with 800 and with 1600 volumes of that scheme differ by <<x:.0f>> %. The papers do not give their grid; they name "the finite difference integration method" (p. 140). In their Fig. 8 (p. 143) the curve for 0.3 A/cm² falls by <<fz:.0f>> K between <<x0:.1f>> and <<x1:.1f>> cm
+Behind the inlet the calculated plate falls, and how steeply depends on the grid. In the two states that the paper draws, 0.5 A/cm² and 0.3 A/cm² with the outlet held, it is <<s1:.0f>> and <<s2:.0f>> K/cm on 40 volumes and <<t1:.0f>> and <<t2:.0f>> K/cm on 100. With 1600 volumes of a second-order scheme it is <<v1:.0f>> and <<v2:.0f>> K/cm.
+At 0.2 A/cm² it is <<a1:.0f>> K/cm let go and <<a2:.0f>> held on 100 volumes, <<b1:.0f>> and <<b2:.0f>> on 200, and <<c1:.0f>> and <<c2:.0f>> on 400. With 1600 volumes of that scheme it is <<d1:.0f>> and <<d2:.0f>>,
+close to the limit: the values with 800 and with 1600 volumes of that scheme differ by up to about <<x:.0f>> % in these four states. The papers do not give their grid; they name "the finite difference integration method" (p. 140). In their Fig. 8 (p. 143) the curve for 0.3 A/cm² falls by <<fz:.0f>> K between <<x0:.1f>> and <<x1:.1f>> cm
 from the inlet (read on the embedded image, one pixel is 0.5 K and 0.08 cm).
 
 **What the voltage is worth.** The let-go cell takes <<f:.2f>> times as much air. In the air channel alone, laminar flow and a blower of 60 % efficiency (CHOSEN) cost <<dW:.2f>> W more, against <<G:.2f>> W from the higher voltage: about <<pc:.0f>> % of the gain. The extra air must also
 be preheated from 298 K to 1023 K, which takes <<q:.0f>> W, to be recovered from the exhaust. Whether a plant gains is not calculated.""",
-    a1=-_fall[100][0], a2=-_fall[100][1], b1=-_fall[200][0], b2=-_fall[200][1], c1=-_fall[400][0], c2=-_fall[400][1], d1=-_fine[0], d2=-_fine[1],
+    a1=-_fall[100][0], a2=-_fall[100][1], b1=-_fall[200][0], b2=-_fall[200][1], c1=-_fall[400][0], c2=-_fall[400][1], d1=-_fine[0], d2=-_fine[1], v1=-_pap1600[0], v2=-_pap1600[1],
     f=B.air / m2["air_held"], dW=_dW, G=_gain, pc=100 * _dW / _gain, q=_dQ, s1=_f40[0], s2=_f40[1], t1=_f100[0], t2=_f100[1],
-    x=100 * max(abs(a / b - 1) for a, b in zip(_fine, _f800)), x0=40 * _fig8[0, 0], x1=40 * _fig8[-1, 0], fz=_fig8[0, 1] - _fig8[-1, 1])
+    x=100 * max(abs(a / b - 1) for a, b in zip(_fine + _pap1600, _f800 + _pap800)), x0=40 * _fig8[0, 0], x1=40 * _fig8[-1, 0], fz=_fig8[0, 1] - _fig8[-1, 1])
 
 # %%
 _loads = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7)
@@ -952,6 +954,7 @@ print(f"\n{len(ROWS)} rows; {len(_caught)} of {len(claims.metrics)} claims are f
 # For another cell use `Config` with **SI units**: load in A/m² (0.2 A/cm² is 2000), lengths in m, temperatures in K, fractions from 0 to 1. The functions raise an error when the load, the air ratio, the fuel utilisation, the upstream reforming, the length, an inlet temperature, or the conductivity or thickness of the interconnect is outside the range that was tried;
 # when any other number in `Config` whose default is not zero is more than a factor of 5 from its default (the pressure is in bar, lengths and thicknesses in m); and when a set-point or a resulting air ratio is out of range. They do not check that a combination of inputs is physical, nor a result.
 # They take the **closed** heat balance (`OWN`), not the paper's. They describe **co-flow only** (fuel and air enter at the same end): do not use them for a counter-flow or cross-flow cell.
+# They describe a cell in the middle of a large stack, without heat loss, and were not compared with a measurement.
 #
 # - `reuse_steady(run, cfg, outlet)`: voltage (V), air ratio, temperatures (K) and steepest rise (K/cm), for the air ratio in `cfg` or for a fuel outlet held at `outlet` (K). It leaves the fall behind the inlet out.
 # - `reuse_conduction_number(run, cfg)`: the number of R4 (dimensionless) and its let-go air ratio. Use it to compare lengths and interconnects under one feed and load; its critical value is not a constant (R4).
@@ -964,9 +967,10 @@ for _j in (2000.0, 1000.0):                                    # 0.2 and 0.1 A/c
     _lam0 = M.reuse_conduction_number(RUN, _c0)[1]
     _l0, _h0 = M.reuse_steady(RUN, replace(_c0, air=_lam0)), M.reuse_steady(RUN, _c0, 1123.0)
     _adv[_j] = dict(dU=1e3 * (_h0["U"] - _l0["U"]), dT=_h0["Tmean"] - _l0["Tmean"], r0=_l0["grad"], r1=_h0["grad"])
-say("""**Before you hold the outlet of a methane-fed, co-flow cell at low load,** compare the held state with the let-go one in `reuse_steady`. For the let-go state put the air ratio that `reuse_conduction_number` returns in `cfg.air`. Look at the voltage and at the steepest rise.
+say("""**Before you hold the outlet of a methane-fed, co-flow cell at low load,** compare the held state with the let-go one in `reuse_steady`. For the let-go state put in `cfg.air` the air ratio at which your cell runs at its design load. If you do not know it, `reuse_steady` at the design load,
+with the outlet held at its design temperature, returns it (`lam`). The air ratio from `reuse_conduction_number` is that number only for a design load of 0.5 A/cm² and a fuel outlet 100 K above the inlet. Look at the voltage and at the steepest rise.
 The mean temperature alone can mislead: at 0.1 A/cm² a cell of 0.1 m is <<dT1:.0f>> K warmer when held and gives <<u1:.0f>> mV less. A higher voltage alone can mislead too: at 0.2 A/cm² that cell gives <<u2:.0f>> mV more, and its steepest rise goes from <<a:.0f>> to <<b:.0f>> K/cm, where the authors allow 10.
-**Before you use a mean of thermocouples as the signal,** check its sign: more air has to lower it.""",
+**Before you use a mean of thermocouples as the signal,** check the sign of its settled change, not of its first minutes: more air has to lower it.""",
     dT1=_adv[1000.0]["dT"], u1=-_adv[1000.0]["dU"], u2=_adv[2000.0]["dU"], a=_adv[2000.0]["r0"], b=_adv[2000.0]["r1"])
 
 # %% [markdown]
