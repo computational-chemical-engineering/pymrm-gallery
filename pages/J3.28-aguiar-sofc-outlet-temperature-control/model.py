@@ -521,7 +521,7 @@ def reference_controller(th, cfg, gain=0.021, times=100.0):
     return Controller(gain, t, t, t)
 
 
-SECONDS_PID = Controller(0.0275, 100.0, 100.0, 100.0)      # the printed 100 read as seconds
+SECONDS_PID = Controller(0.0275, 100.0, 100.0, 100.0)      # the printed 100 read as seconds; the gain is not the printed 0.5 (no unit)
 SECONDS_PI = Controller(0.0275, 100.0, 0.0, 100.0)
 
 

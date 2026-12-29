@@ -10635,13 +10635,13 @@ models:
 
   - id: J3.28
     slug: aguiar-sofc-outlet-temperature-control
-    title: "Aguiar et al. (2005): why keeping the outlet hot at low load cools most of a long, methane-fed fuel cell"
+    title: "Aguiar et al. (2005): why keeping the outlet hot at low load cools most of a long, methane-fed, co-flow fuel cell"
     description: >
-      The dynamic one-dimensional solid oxide fuel cell of Aguiar, Adjiman and Brandon, with internal reforming, two gas streams, cell
+      The dynamic one-dimensional co-flow solid oxide fuel cell of Aguiar, Adjiman and Brandon, with internal reforming, two gas streams, cell
       and interconnect under one voltage, and the controller that holds the fuel outlet temperature with the air flow. Rebuilt from the
       printed equations, it gives the printed steady states and redraws the load steps. The page shows why cutting the air at low load
       makes the outlet hotter and most of the cell colder, what that costs in voltage and temperature gradient, and, with the eigenvalues
-      of the cell and of the loop, that the cell is stable where the controlled system is not. In a cell of 0.1 m, or with half of the
+      of the cell and of the loop, that the cell is stable where the cell with the controller, as read from the paper's curves, is not. In a cell of 0.1 m, or with half of the
       methane reformed upstream, the voltage loss at 0.2 A/cm2 disappears, but the steeper rise of the temperature does not. A calculation; no stack was measured.
     section: J
     status: planned

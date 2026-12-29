@@ -16,21 +16,21 @@
 
 # %% [markdown]
 # ---
-# title: "Aguiar et al. (2005): why keeping the outlet hot at low load cools most of a long, methane-fed fuel cell"
-# description: "A solid oxide fuel cell that reforms methane inside, rebuilt from the printed equations with its outlet temperature controller: at low load, less cooling air makes the outlet hotter and most of the cell colder; where the voltage loss ends, and why the controlled cell swings although the cell alone is stable. A calculation; no stack was measured."
+# title: "Aguiar et al. (2005): why keeping the outlet hot at low load cools most of a long, methane-fed, co-flow fuel cell"
+# description: "A co-flow solid oxide fuel cell that reforms methane inside, rebuilt from the printed equations with its outlet temperature controller: at low load, less cooling air makes the outlet hotter and most of the cell colder; where the voltage loss ends, and that the cell alone is stable where the cell with a controller read from the paper's curves swings. A calculation; no stack was measured."
 # categories: [sec:J, struct:S4, struct:S7, struct:S10, tier:T1, data:tier6]
 # date: 2026-12-29
 # ---
 #
-# # Aguiar et al. (2005): why keeping the outlet hot at low load cools most of a long, methane-fed fuel cell
+# # Aguiar et al. (2005): why keeping the outlet hot at low load cools most of a long, methane-fed, co-flow fuel cell
 #
 # **Catalog ID:** `J3.28` · **Structures:** `S4`, `S7`, `S10` · **Tier:** T1
 #
 # A solid oxide fuel cell is a thin ceramic plate at 700 to 850 °C that makes electricity and heat from a fuel gas on one side and air on the
 # other; the air also cools it.
 #
-# **In a long solid oxide fuel cell that reforms methane inside, cutting the cooling air at low load to keep the outlet hot makes most of the cell
-# colder and lowers its voltage. In the cell of Aguiar et al. (2005), 0.4 m long and here calculated at 40 % of its design load, the first 84 % of
+# **By calculation, in a long, methane-fed solid oxide fuel cell with fuel and air in co-flow, cutting the cooling air at low load to keep the
+# outlet hot makes most of the cell colder and lowers its voltage. In the cell of Aguiar et al. (2005), 0.4 m long and here calculated at 40 % of its design load, the first 84 % of
 # the length is then colder than when the air simply follows the load, the voltage is 27 mV lower, and the temperature climbs three times as
 # steeply towards the outlet. Less air brings less heat to the inlet, where the reforming takes heat up; the colder part then passes less current,
 # and the current moves with its heat to the hot end. The authors report the lower voltage and mean temperature at 60 % load and growing
@@ -117,7 +117,8 @@ def say(text, **v):
 # performance if any introduced disturbance does not imply a significant change in the operating point". The second: the controller "reduces the air ratio
 # to an extent where the cell operation becomes very sensitive to any further changes". They write that the controller "has not been
 # comprehensively tuned" (p. 142), and that for economic reasons the cell is not expected to run at 0.3 A/cm² or less "for a long period" (p. 144).
-# Their remedy is a set-point that goes down with the load (pp. 144 to 146); they also suggest a table that sets the air ratio after a load change,
+# If temperature gradients caused by the reforming prove harmful, they name the degree of upstream reforming and the activity of the anode as
+# factors that may be changed (p. 141). Their remedy for the oscillations is a set-point that goes down with the load (pp. 144 to 146); they also suggest a table that sets the air ratio after a load change,
 # beside the controller (p. 146). **The advice to run with a cooler outlet at low load is theirs.** The page adds how the cooling comes about,
 # and where along the cell the sign turns. It adds the size at 0.2 A/cm², the length and the feed at which the voltage loss ends there, and the
 # stability of the cell without its controller.
@@ -323,10 +324,10 @@ _sh1, _sh2 = A["shares"], M.heat_shares(TH, _s2)
 _all = list(_sh1.values())
 say("""**Three printed results are not met.** The causes are not established, and nothing below uses these numbers.
 
-- The anode limiting current density of part I (p. 130, Fig. 5: 1073 K, a fully reformed fuel mixture) is printed as 5.64, 2.98 and 1.83 A/cm² at 50, 75 and 85 % fuel utilisation. The rebuilt cell gives <<l1:.2f>>, <<l2:.2f>> and <<l3:.2f>>. That is <<p1:.0f>> to <<p2:.0f>> % lower.
-- The fall of the plate temperature at the inlet is "only 18 K" in part I (p. 131, air ratio 8.5) and "around 17 K" in part II (p. 141, air ratio 8.93). Here it is <<d1:.0f>> and <<d2:.0f>> K on 100 volumes, and <<e1:.0f>> and <<e2:.0f>> K with 800 volumes of the second-order scheme. The fall is the plate at the inlet face less its lowest value.
+- The anode limiting current density of part I (p. 130, Fig. 5: 1073 K, a fully reformed fuel mixture) is printed as 5.64, 2.98 and 1.83 A/cm² at 50, 75 and 85 % fuel utilisation. The rebuilt cell gives <<l1:.2f>>, <<l2:.2f>> and <<l3:.2f>>. That is <<p1:.0f>> to <<p2:.0f>> % lower. At 0 % utilisation the printed 10.1 is met (<<l0:.1f>>).
+- The fall of the plate temperature at the inlet is "only 18 K" in part I (p. 131, air ratio 8.5) and "around 17 K" in part II (p. 141, air ratio 8.93). Here it is <<d1:.0f>> and <<d2:.0f>> K on 100 volumes, and <<e1:.0f>> and <<e2:.0f>> K with 800 volumes of the second-order scheme. The fall is the plate at the inlet face less its lowest value. On 100 volumes the gap to the printed values is 1 to 2 K.
 - Both papers say that the heat consumed by the reforming is 45 % of "the total heat produced in the cell" (part I, p. 131; part II, p. 141). The page's definition, the reforming heat over the heat released in the cell plate, gives <<r1:.0f>> % at the air ratio of part I and <<r2:.0f>> % at that of part II. Five definitions give <<lo:.0f>> to <<hi:.0f>> %: they net the shift reaction off, count it as produced, or add the heat of condensing the product water. The nearest to 45 is <<nr:.1f>> %. The papers do not say how their share is formed.""",
-    l1=_lim[0], l2=_lim[1], l3=_lim[2], p1=100 * (1 - _lim[0] / _printed[0]), p2=100 * (1 - _lim[2] / _printed[2]), d1=_drop[0], d2=_drop[1], e1=_drop[2], e2=_drop[3],
+    l0=M.limiting_current(TH, B, 0.0), l1=_lim[0], l2=_lim[1], l3=_lim[2], p1=100 * (1 - _lim[0] / _printed[0]), p2=100 * (1 - _lim[2] / _printed[2]), d1=_drop[0], d2=_drop[1], e1=_drop[2], e2=_drop[3],
     r1=_sh1["page"], r2=_sh2["page"], lo=min(_all), hi=max(_all), nr=min(_all, key=lambda v: abs(v - 45)))
 
 # %% [markdown]
@@ -364,7 +365,8 @@ _paper = [(0.5, None), (0.3, 1123.0)]                       # the two states tha
 _f40, _f100 = ([-RUN.state(M.at_load(B, j), n, T).report()["fall"] for j, T in _paper] for n in (40, 100))
 _f800 = [RUN.state(replace(M.at_load(B, 0.2), scheme="box"), 800, T).report()["fall"] for T in (None, 1123.0)]
 _fig8 = D["8_0.3_inlet"]
-_dQ = (B.air - m2["air_held"]) * 2000 * B.L * B.W / (4 * M.F) / M.O2 * M.Cell(TH, B, 2).c_air * (1023.0 - 298.15)
+_dQ = (B.air - m2["air_held"]) * 2000 * B.L * B.W / (4 * M.F) / M.O2 * sum(
+    y * (TH.H(s, 1023.0) - TH.H(s, 298.15)) for s, y in (("O2", M.O2), ("N2", 1 - M.O2)))
 _bl = [M.blower(M.at_load(B, 0.2), a) for a in (B.air, m2["air_held"])]
 _gain, _dW = A["c5_loss"] * 1e-3 * 2000 * B.L * B.W, _bl[0]["power"] - _bl[1]["power"]
 say("""| 0.2 A/cm², calculated | let go | held | difference |
@@ -386,7 +388,7 @@ say("""**The word "rise".** The authors follow only the gradient towards the out
 temperature gradients due to the heat accumulation along the gas flow direction are monitored" (DIR is the reforming inside the cell, the maximum is 10 K/cm). On p. 144: "temperature gradients caused by DIR do
 not exceed 10 K cm⁻¹". The page follows the same rise.
 
-**The fall behind the inlet.** On p. 141 the authors add that, "while this is true for the operating conditions and kinetic data used in the present model, temperature gradients due to DIR should always be carefully monitored".
+**The fall behind the inlet.** On p. 141 the authors call the cooling at the entrance slight (53 K in the fuel, around 17 K in the plate) and write that, "while this is true for the operating conditions and kinetic data used in the present model, temperature gradients due to DIR should always be carefully monitored".
 Behind the inlet the calculated plate falls, and how steeply depends on the grid. In the two states that the paper draws, 0.5 A/cm² and 0.3 A/cm² with the outlet held, it is <<s1:.0f>> and <<s2:.0f>> K/cm on 40 volumes and <<t1:.0f>> and <<t2:.0f>> K/cm on 100.
 At 0.2 A/cm² it is <<a1:.0f>> K/cm let go and <<a2:.0f>> held on 100 volumes, <<b1:.0f>> and <<b2:.0f>> on 200, and <<c1:.0f>> and <<c2:.0f>> on 400. With 1600 volumes of the second-order scheme it is <<d1:.0f>> and <<d2:.0f>>,
 close to the limit: the values with 800 and with 1600 volumes of that scheme differ by <<x:.0f>> %. The papers do not give their grid; they name "the finite difference integration method" (p. 140). In their Fig. 8 (p. 143) the curve for 0.3 A/cm² falls by <<fz:.0f>> K between <<x0:.1f>> and <<x1:.1f>> cm
@@ -488,7 +490,7 @@ say("""**For small changes too.** At the held state, one more unit of air ratio 
 outlet and warms the rest.""", a=A["c7_outlet"], b=A["c7_mean"], c=A["c7_three"])
 
 # %% [markdown]
-# ### R4. Where the voltage loss ends: short cells, and methane reformed upstream
+# ### R4. Where the voltage loss at 0.2 A/cm² ends: short cells, and methane reformed upstream
 #
 # The 0.4 m of the model are, in the authors' words, "four individual cells in series, each of 10 cm × 10 cm" (part II, p. 138). Heat conducted along the plates works against the effect, and it counts more in a
 # short cell. In each variant the let-go air ratio is set by the authors' rule: the fuel leaves 100 K above the inlet at 0.5 A/cm². The **conduction number** compares the two:
@@ -583,8 +585,8 @@ _mis = {"reference": M.controller_misfit(D["runs"], D["loads"], _ref.gain, _ref.
         "fitted": M.controller_misfit(D["runs"], D["loads"], M.FITTED["gain"], *(2 * M.FITTED[k] for k in ("reset", "derivative", "filter")))[:, 0],
         "gain from the jump, times as reference": M.controller_misfit(D["runs"], D["loads"], A["c8_jump_gain"], _ref.reset, _ref.derivative, _ref.filter)[:, 0],
         "gain from the jump, other times": M.controller_misfit(D["runs"], D["loads"], _J["gain"], _J["reset"], _J["derivative"], _J["filter"])[:, 0],
-        "100 as seconds, PID": np.array([M.controller_misfit([r], [0.5], M.SECONDS_PID.gain, 100, 100, 100)[0, 0] for r in D["runs"]]),
-        "100 as seconds, PI": np.array([M.controller_misfit([r], [0.5], M.SECONDS_PID.gain, 100, 0, 100)[0, 0] for r in D["runs"]])}
+        "times 100 s, gain 0.0275, PID": np.array([M.controller_misfit([r], [0.5], M.SECONDS_PID.gain, 100, 100, 100)[0, 0] for r in D["runs"]]),
+        "times 100 s, gain 0.0275, PI": np.array([M.controller_misfit([r], [0.5], M.SECONDS_PID.gain, 100, 0, 100)[0, 0] for r in D["runs"]])}
 print("\nrms of the air ratio on the six drawn runs, with the drawn temperature (same order)")
 for k, v in _mis.items():
     print(f"  {k:34s}" + " ".join(f"{x:.3f}" for x in v))
@@ -634,7 +636,7 @@ TIMES["load steps"] = time.time() - _s
 # The circles are model curves of the paper, not measurements. The lines rest on the unprinted values named above and on the controller read from the same curves.
 
 # %% [markdown]
-# ### R6. At 0.2 A/cm² the cell is stable, the controlled cell is not
+# ### R6. At 0.2 A/cm² the cell is stable, the cell with the controller as read is not
 
 # %%
 _s = time.time()
@@ -676,14 +678,14 @@ print("0.2 A/cm2, controller as read, turning points of the outlet, K: " + ", ".
 say("""At 0.2 A/cm² a steady state with the outlet at 1123 K exists, at an air ratio of <<l:.2f>>, well inside the allowed 2 to 14. **The cell alone is stable there**: its leading eigenvalue is <<a:.2f>> ± <<b:.1f>>i 1/ks, so a disturbance dies out. The largest real part over 0.1, 0.2, 0.3, 0.5 and 0.7 A/cm² is <<c:.2f>> 1/ks. Set at once to this air flow, without a controller,
 the cell settles after an overshoot to <<j1:.0f>> K and a steepest rise of <<j2:.0f>> K/cm (blue line).
 
-**With the controller the swing grows**: <<d:+.2f>> ± <<e:.1f>>i 1/ks at 0.2 A/cm² with the reference and <<f:+.2f>> with the fitted controller; at 0.3 A/cm², where the paper's run settles, <<g:+.2f>> and <<h:+.2f>>. The reference loop starts to grow below <<k:.3f>> A/cm². With a quarter of the reference gain it is damped, slowly (<<m:+.2f>> 1/ks, green line).
+**With the controller the swing grows**: <<d:+.2f>> ± <<e:.1f>>i 1/ks at 0.2 A/cm² with the reference and <<f:+.2f>> with the fitted controller; at 0.3 A/cm², where the paper's run settles, <<g:+.2f>> and <<h:+.2f>>. With the chosen gas conductivities the reference loop starts to grow below <<k:.3f>> A/cm²; for <<turn>> W/(m K) it already grows at 0.3 (R2). With a quarter of the reference gain it is damped, slowly (<<m:+.2f>> 1/ks, green line).
 
 The paper says of this case: "No FSP case is shown for the case of a step load change of 0.5 to 0.2 A cm⁻² as no stable solution exists for this case" (p. 145; FSP is the fixed set-point). In the rebuilt cell that holds for the cell with this controller; the cell with the same air flow and no controller is stable, and so is the loop with a quarter of the gain. The page has the
 paper's program only through its figures.
 
 **The moving current takes part in the swing.** With the current profile kept, the same loop at 0.2 A/cm² is damped (<<n:.2f>> 1/ks; the voltage is then the current-weighted mean of the local voltages).""",
     l=m2["air_held"], a=_w2.real, b=abs(_w2.imag), c=A["c10_worst"], j1=(JUMP["table"][:, 1] - JUMP["shift"]).max(), j2=JUMP["table"][:, 4].max(), d=A["c11_ref_02"], e=A["im_ref_02"],
-    f=A["c11_fit_02"], g=A["c11_ref_03"], h=A["c11_fit_03"], k=A["c12_load"], m=_soft.real, n=_froz["c11_ref_02"])
+    f=A["c11_fit_02"], g=A["c11_ref_03"], h=A["c11_fit_03"], k=A["c12_load"], turn=" and ".join(_turn), m=_soft.real, n=_froz["c11_ref_02"])
 
 # %%
 _real, _wr = A["count_real"], A["count_worst"]
@@ -702,14 +704,14 @@ A second remark, made after the fact: all <<t:d>> controllers below an rms of 0.
 
 With the derivative on the error signal, as p. 140 describes it, <<ek:d>> controllers redraw the curves and <<ed:d>> of them are damped at 0.2 A/cm².
 
-Read as 100 s, the printed constants do not redraw the paper (R5) and are not in this count. With them the loop at 0.2 A/cm² grows too (PID <<p2:+.2f>>, without derivative <<i2:+.2f>> 1/ks); at 0.3 the PID is damped (<<p3:+.2f>>) and the PI controller just grows (<<i3:+.2f>>), and a quarter of the PID gain is not enough at 0.2 (<<sq:+.2f>>).
+With the three times read as 100 s and a gain of <<sg:.4f>> 1/K (near the <<jg:.3f>> that the jump of Fig. 10 asks for; the printed 0.5 has no unit) the controller does not redraw the paper (R5) and is not in this count. With it the loop at 0.2 A/cm² grows too (PID <<p2:+.2f>>, without derivative <<i2:+.2f>> 1/ks); at 0.3 the PID is damped (<<p3:+.2f>>) and the PI controller just grows (<<i3:+.2f>>), and a quarter of the PID gain is not enough at 0.2 (<<sq:+.2f>>).
 
 **Two limits.** The cell alone is not stable for every input: with the air entering at 943 K instead of 1023 K and the outlet at 1123 K its own eigenvalue is <<c:+.2f>> 1/ks. And a coarse grid hides the growing swing: the loop at 0.2 A/cm² gives <<n10:+.2f>>, <<n20:+.2f>>, <<n25:+.2f>>, <<n50:+.2f>>, <<n100:+.2f>> and <<n200:+.2f>> 1/ks on 10, 20, 25, 50, 100 and 200 volumes.
 The first-order upwind scheme acts like extra mixing of the gas; the second-order scheme gives <<bx:+.2f>> already on 25 volumes. For the reference controller the verdict holds from 50 upwind volumes up. In the ammonia converter of `D3.11` too, dispersion supplied by the grid moves the limit of stability.""",
     N=O.draws, k=A["c11_kept"], m=A["c11_not_growing"], x1=np.sort(_real)[0], x2=np.sort(_real)[1], g=int(np.sum(_real > 0)), mx=_real.max(),
     w1=_wr[np.argsort(_real)[0]], w2=_wr[np.argsort(_real)[1]], t=int(_tight.sum()), tm=_real[_tight].min(), ek=_err["c11_kept"], ed=_err["c11_not_growing"], s1=_seeds[0]["c11_not_growing"], k1=_seeds[0]["c11_kept"],
     s2=_seeds[1]["c11_not_growing"], k2=_seeds[1]["c11_kept"], d3=_d3["c11_not_growing"], p2=_sec["PID", 0.2].real, i2=_sec["PI", 0.2].real, p3=_sec["PID", 0.3].real,
-    bx=1e3 * M.loop_value(RUN, replace(O, base=replace(B, scheme="box")), 0.2, _q, 25).real, i3=_sec["PI", 0.3].real, sq=_sq.real, c=_cold.real, **{f"n{n}": v for n, v in _ten.items()})
+    bx=1e3 * M.loop_value(RUN, replace(O, base=replace(B, scheme="box")), 0.2, _q, 25).real, i3=_sec["PI", 0.3].real, sq=_sq.real, sg=M.SECONDS_PID.gain, jg=A["c8_jump_gain"], c=_cold.real, **{f"n{n}": v for n, v in _ten.items()})
 assert _real[_tight].min() > 0 and int(np.sum(_real <= 0)) == 2
 _opp = M.study_thermocouples(RUN, replace(O, signal_sign=-1.0))
 _tc = [M.extrapolate(O, lambda n, j=j: (lambda q: q.gain(q.mean_plate((0.25, 0.5, 0.75))))(M.Linear(RUN.state(M.at_load(B, j), n, 1123.0)))) for j in _loads]
@@ -739,11 +741,11 @@ ax.contour(_L, _T, _grow, levels=[0], colors=[LET], linewidths=2.2, linestyles="
 ax.plot([], [], color="k", label="10 K/cm, the authors' limit")
 ax.plot([], [], color=LET, ls="--", lw=2.2, label="loop grows above this line")
 ax.plot([0.2, 0.3], [1073, 1098], "o", color="k", mfc="w", ms=8, label="set-points the authors chose")
-ax.set(xlabel="load, A/cm²", ylabel="set-point of the fuel outlet, K", title="At low load the set-point has to come down (100 volumes)")
+ax.set(xlabel="load, A/cm²", ylabel="set-point of the fuel outlet, K", title="Set-point against load, controller as read from the curves (100 volumes)")
 ax.legend(fontsize=8.5, loc="lower right")
 fig.tight_layout()
 plt.show()
-say("""At 0.2 A/cm² the reference loop is damped for set-points up to <<a:.0f>> K, and the steepest rise stays below 10 K/cm up to <<b:.0f>> K (both extrapolated). The set-point of 1073 K that the authors chose for this load lies below both. The map covers the rise and small swings of one controller on one cell. It leaves out the fall behind the inlet (R2) and what a large load step does on its way.""",
+say("""At 0.2 A/cm² the reference loop (controller read from the curves) is damped for set-points up to <<a:.0f>> K, and the steepest rise stays below 10 K/cm up to <<b:.0f>> K (both extrapolated). The set-point of 1073 K that the authors chose for this load lies below both. The map covers the rise and small swings of one controller on one cell. It leaves out the fall behind the inlet (R2) and what a large load step does on its way.""",
     a=A["set_damped"], b=A["set_rise"])
 TIMES["map"] = time.time() - _s
 
@@ -889,7 +891,7 @@ ROWS = [  # (label, options, studies rerun)
     ("entropy of the cell reaction 4 J/(mol K) higher", dict(base=replace(B, dS_extra=4.0)), ("rebuilt",)),
     ("feed with half of the methane reformed", dict(base=replace(B, upstream=0.5)), ("message", "cause", "sign", "balances")),
     ("the 100 s law instead of the drawn air ratio", dict(law_only=True), ("curves",)),
-    ("time runs with the printed 100 as seconds", dict(seconds=True), ("redraw",)),
+    ("time runs with times of 100 s, gain 0.0275", dict(seconds=True), ("redraw",)),
     ("plates twice as heavy", dict(base=replace(B, rc_P=2 * B.rc_P, rc_I=2 * B.rc_I)), ("redraw",)),
     ("air enters at 943 K", dict(base=replace(B, T_air=943.0)), ("cell", "message")),
     ("loop with the current profile kept", dict(frozen=True), ("loop", "jump")),
@@ -949,7 +951,7 @@ print(f"\n{len(ROWS)} rows; {len(_caught)} of {len(claims.metrics)} claims are f
 #
 # For another cell use `Config` with **SI units**: load in A/m² (0.2 A/cm² is 2000), lengths in m, temperatures in K, fractions from 0 to 1. The functions raise an error when the load, the air ratio, the fuel utilisation, the upstream reforming, the length, an inlet temperature, or the conductivity or thickness of the interconnect is outside the range that was tried;
 # when any other number in `Config` whose default is not zero is more than a factor of 5 from its default (the pressure is in bar, lengths and thicknesses in m); and when a set-point or a resulting air ratio is out of range. They do not check that a combination of inputs is physical, nor a result.
-# They take the **closed** heat balance (`OWN`), not the paper's.
+# They take the **closed** heat balance (`OWN`), not the paper's. They describe **co-flow only** (fuel and air enter at the same end): do not use them for a counter-flow or cross-flow cell.
 #
 # - `reuse_steady(run, cfg, outlet)`: voltage (V), air ratio, temperatures (K) and steepest rise (K/cm), for the air ratio in `cfg` or for a fuel outlet held at `outlet` (K). It leaves the fall behind the inlet out.
 # - `reuse_conduction_number(run, cfg)`: the number of R4 (dimensionless) and its let-go air ratio. Use it to compare lengths and interconnects under one feed and load; its critical value is not a constant (R4).
@@ -962,7 +964,7 @@ for _j in (2000.0, 1000.0):                                    # 0.2 and 0.1 A/c
     _lam0 = M.reuse_conduction_number(RUN, _c0)[1]
     _l0, _h0 = M.reuse_steady(RUN, replace(_c0, air=_lam0)), M.reuse_steady(RUN, _c0, 1123.0)
     _adv[_j] = dict(dU=1e3 * (_h0["U"] - _l0["U"]), dT=_h0["Tmean"] - _l0["Tmean"], r0=_l0["grad"], r1=_h0["grad"])
-say("""**Before you hold the outlet of a methane-fed cell at low load,** compare the held state with the let-go one in `reuse_steady`. For the let-go state put the air ratio that `reuse_conduction_number` returns in `cfg.air`. Look at the voltage and at the steepest rise.
+say("""**Before you hold the outlet of a methane-fed, co-flow cell at low load,** compare the held state with the let-go one in `reuse_steady`. For the let-go state put the air ratio that `reuse_conduction_number` returns in `cfg.air`. Look at the voltage and at the steepest rise.
 The mean temperature alone can mislead: at 0.1 A/cm² a cell of 0.1 m is <<dT1:.0f>> K warmer when held and gives <<u1:.0f>> mV less. A higher voltage alone can mislead too: at 0.2 A/cm² that cell gives <<u2:.0f>> mV more, and its steepest rise goes from <<a:.0f>> to <<b:.0f>> K/cm, where the authors allow 10.
 **Before you use a mean of thermocouples as the signal,** check its sign: more air has to lower it.""",
     dT1=_adv[1000.0]["dT"], u1=-_adv[1000.0]["dU"], u2=_adv[2000.0]["dU"], a=_adv[2000.0]["r0"], b=_adv[2000.0]["r1"])

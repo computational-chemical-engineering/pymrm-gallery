@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: J3.28
 slug: aguiar-sofc-outlet-temperature-control
-title: "Aguiar et al. (2005): why keeping the outlet hot at low load cools most of a long, methane-fed fuel cell"
+title: "Aguiar et al. (2005): why keeping the outlet hot at low load cools most of a long, methane-fed, co-flow fuel cell"
 section: J
 status: planned
 tier: T1
@@ -62,7 +62,7 @@ agreement: >
   The rebuilt cell gives the printed steady states and redraws the drawn load steps with no fitted cell property; the gas
   conductivities and the thermochemistry are not printed and are chosen, the pressure rule and the controller are read from the
   drawn curves. All of this is agreement between two calculations. One expectation is missed: a few of the
-  controllers that redraw the curves are damped at the low load. Three printed results are not met: the anode limiting currents, the fall of the
+  controllers that redraw the curves are damped at the low load. Three printed results are not met: the anode limiting currents at 50 to 85 % utilisation, the fall of the
   plate temperature at the inlet and the share of the reforming heat. The values are printed on the page and checked by CI.
 
 caveats: >
