@@ -5803,13 +5803,12 @@ cases:
   basis: both
   evidence: 1314 citations; the paper that moved CO2RR evaluation to GDEs, with a compact 1-D model of CO2 and OH-
     in the catalyst layer and boundary layer; widely reused for teaching and design.
-  reproduce: 1-D CO2 diffusion-reaction in the wetted catalyst layer with Tafel kinetics, OH- generation and CO2
+  reproduce: 1-D CO2 diffusion-reaction in the wetted catalyst layer at a prescribed current, OH- generation and CO2
     + OH- homogeneous chemistry; CO2 concentration and pH profiles and the reaction-zone thickness vs current density
-    (figures, equations and parameters printed in the paper and ESI).
+    (figures and equations printed in the paper and ESI; the constants come from other papers).
   data: figures
   structures:
   - S3
-  - S10
   tier: T2
   priority: P1
   overlaps: J3.11 (Weng, Bell & Weber 2018 PCCP, full GDE multiphysics). This is the compact reference model that
