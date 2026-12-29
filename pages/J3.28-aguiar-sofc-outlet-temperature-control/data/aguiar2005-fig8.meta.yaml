@@ -1,0 +1,47 @@
+dataset_id: aguiar2005-fig8
+title: 'Fig. 8 of Aguiar et al. (2005): cell plate temperature along the cell at 0.3 A/cm2, outlet held at 1123 K'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED figure reads of the authors' own simulations, MODEL curves, not data tables and not measurements.
+source:
+  authors:
+  - Aguiar, P.
+  - Adjiman, C. S.
+  - Brandon, N. P.
+  year: 2005
+  title: Anode-supported intermediate-temperature direct internal reforming solid oxide fuel cell. II. Model-based dynamic
+    performance and control
+  container: Journal of Power Sources 147, 136-147
+  doi: 10.1016/j.jpowsour.2005.01.017
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 200 ppi embedded image; 1 px = 0.51 K and 0.0021 of the length
+  figure: Fig. 8, journal page 143
+  tool: poppler pdfimages + the builder's script digitise_aguiar_fig8.py (numpy, Pillow), kept in the build notes (gallery-p-notes/j328_data/),
+    not in the repository
+  procedure: Axes from the detected grid lines; the thin solid line followed column by column from x/L 0.02 to 0.95,
+    centroid of the dark run nearest to the previous position; no model value was used; columns and rows on grid lines
+    dropped; every fourth point kept.
+  operator: builder (Claude Opus 5.6, assisted)
+  date: '2026-12-29'
+  estimated_error: +-0.5 K (1 px); +-0.3 K from the axis fit
+conditions: New steady state after the step from 0.5 to 0.3 A/cm2 with the fixed set-point. MODEL curve of the paper,
+  not a measurement. The four other curves of the figure were not read.
+columns:
+- name: panel_curve
+  unit: '-'
+  description: figure, load (A/cm2)
+- name: x_over_L
+  unit: '-'
+  description: position along the cell over its length
+- name: temperature_K
+  unit: K
+  description: temperature of the cell plate (PEN)
+use: 'DIGITISED reading of model curves: scores the rebuilt cell and the readings of the controller.'
+redistribution_basis: 'Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+
+  '

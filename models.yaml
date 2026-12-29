@@ -10633,6 +10633,38 @@ models:
     data: {tier: 6, method: digitised, status: complete}
     related: [J3.8, J3.9, J3.27, J3.1, D3.8, H1.14]
 
+  - id: J3.28
+    slug: aguiar-sofc-outlet-temperature-control
+    title: "Aguiar et al. (2005): why keeping the outlet hot at low load cools most of a long, methane-fed fuel cell"
+    description: >
+      The dynamic one-dimensional solid oxide fuel cell of Aguiar, Adjiman and Brandon, with internal reforming, two gas streams, cell
+      and interconnect under one voltage, and the controller that holds the fuel outlet temperature with the air flow. Rebuilt from the
+      printed equations, it gives the printed steady states and redraws the load steps. The page shows why cutting the air at low load
+      makes the outlet hotter and most of the cell colder, what that costs in voltage and temperature gradient, and, with the eigenvalues
+      of the cell and of the loop, that the cell is stable where the controlled system is not. In a cell of 0.1 m, or with half of the
+      methane reformed upstream, the voltage loss at 0.2 A/cm2 disappears. A calculation; no stack was measured.
+    section: J
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S4, S7, S10]
+    phases: [gas-solid]
+    reference:
+      authors: ["Aguiar, P.", "Adjiman, C. S.", "Brandon, N. P."]
+      year: 2005
+      container: "Journal of Power Sources 147, 136-147"
+      doi: 10.1016/j.jpowsour.2005.01.017
+    also:
+      - authors: ["Aguiar, P.", "Adjiman, C. S.", "Brandon, N. P."]
+        year: 2004
+        container: "Journal of Power Sources 138, 120-136"
+        doi: 10.1016/j.jpowsour.2004.06.040
+        note: "Part I: the equations, all cell data and the steady results."
+    predicts: [cell voltage and temperatures along the cell at a given load and air ratio, response to a load step with and without temperature control, stability limit of the outlet temperature controller]
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, checks.observed_orders, checks.check_jacobian]
+    data: {tier: 6, method: digitised, status: complete}
+    related: [J3.8, J3.26, J3.27, D3.11, D3.8]
+
   - id: J4.1
     slug: monod
     title: "Monod: what a growth curve can and cannot pick out of the family"

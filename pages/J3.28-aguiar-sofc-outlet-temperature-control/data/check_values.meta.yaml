@@ -1,0 +1,40 @@
+dataset_id: check-values
+title: 'Independent check values: thermochemistry, isothermal curves, steady states, gains, eigenvalues and the critical
+  load'
+status: complete
+source:
+  authors:
+  - Aguiar, P.
+  - Adjiman, C. S.
+  - Brandon, N. P.
+  year: 2005
+  title: Anode-supported intermediate-temperature direct internal reforming solid oxide fuel cell. II. Model-based dynamic
+    performance and control
+  container: Journal of Power Sources 147, 136-147
+  doi: 10.1016/j.jpowsour.2005.01.017
+  access: The equations are those of the two papers (part I, doi 10.1016/j.jpowsour.2004.06.040, Eqs. 1-41, Tables 5
+    and 7; part II, pp. 140-146). The values are computed from these equations by a second route, not read from the papers.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script j328_check_values.py (numpy and scipy: steady states
+    with solve_bvp, eigenvalues as roots of the linearised cell solved by collocation at a complex frequency; no pymrm,
+    no page code, no matrix eigenvalues), 2026-12-29; nine rows for a cell of 0.1 m added by the coordinating agent with
+    the same script'
+  date: '2026-12-29'
+  estimated_error: 'closed-form rows: floating point. Cell rows: tolerances 1e-5 to 1e-7 of solve_bvp agree to 9 digits'
+conditions: Heat balance and pressures of the paper; gas conductivities 0.15 and 0.07 W/(m K) and NIST thermochemistry
+  (CHOSEN); reference controller of the page. Closed-form rows (U0, K, enthalpies, heat capacities, feed, area resistances,
+  iso*, fig8*, residence) guard the transcription only.
+notes: 119 rows; the script's output, unchanged.
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units SI, eigenvalues in 1/s, slopes in K/cm
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet
