@@ -45,6 +45,64 @@
 # On three curves of N2 alone the same balance, corrected for a warm bed, reads 11 % to 23 % above the paper's Table 1, but 0.93 to
 # 1.00 times the static N2 loadings in the authors' supplement (volumetric rows, N2 in the pores added; 0.79 to 0.96 times for the
 # gravimetric rows), so the four loadings are a rough check of the table, not better values.
+
+# %%
+# Bootstrap: the pymrm this page was checked with, and the gallery files it was
+# published with. Works in a checkout, in CI and on a fresh Colab VM.
+GALLERY_REF = "main"  # replaced by the release tag at publication
+PYMRM = ">=3.4.1,<4"  # equals meta.yaml pymrm_min_version, up to the next major
+PAGE = "J1.20-helium-sweep-n2-loading-13x"  # equals the page directory
+
+import os, sys, urllib.request
+from pathlib import Path
+_shared = next((p / "shared" for p in (Path.cwd(), *Path.cwd().parents)
+                if (p / "shared" / "gallery_bootstrap.py").is_file()), None)
+if _shared is None:
+    _shared = (Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
+               / "pymrm-gallery" / GALLERY_REF)
+    _shared.mkdir(parents=True, exist_ok=True)
+    urllib.request.urlretrieve(
+        "https://raw.githubusercontent.com/computational-chemical-engineering/"
+        f"pymrm-gallery/{GALLERY_REF}/shared/gallery_bootstrap.py",
+        _shared / "gallery_bootstrap.py")
+sys.path.insert(0, str(_shared))
+sys.modules.pop("gallery_bootstrap", None)
+from gallery_bootstrap import setup
+setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the path
+
+# %%
+# Imports. pymrm (in model.py): ConvFluxTVD, the convection, gradient and divergence operators, NumJac, newton and
+# the checks. numpy and scipy: quadrature, one spline and a bounded minimum.
+import re
+import time
+from dataclasses import replace
+
+import numpy as np
+import matplotlib.pyplot as plt
+from IPython.display import Markdown, display
+from gallery_utils import Claims, assert_check_values, load_data, load_meta, cite_data
+import model as M
+
+plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3, "font.size": 9})
+claims = Claims(PAGE.split("-")[0])
+T_START = time.time()
+
+
+def fill(text, **v):
+    """Fill ``<<name:fmt>>`` in ``text`` from ``v``."""
+    def sub(m):
+        name, _, fmt = m.group(1).partition(":")
+        return format(v[name], fmt)
+    return re.sub(r"<<([^<>]+)>>", sub, text)
+
+
+def say(text, **v):
+    """Prose whose numbers are written by code, so they cannot drift."""
+    display(Markdown(fill(text, **v)))
+
+
+# %% [markdown]
+# ## Background
 #
 # To design a process that takes CO2 out of flue gas one must know how much N2 the solid still holds beside the CO2.
 # Wilkins and Rajendran measured it on zeolite 13X in a bed of 23 g. In the breakthrough tests with CO2 and N2 the
