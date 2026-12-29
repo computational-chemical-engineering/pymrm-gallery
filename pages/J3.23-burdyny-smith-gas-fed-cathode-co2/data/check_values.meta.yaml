@@ -1,0 +1,28 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (closed forms, bulk states, states at 200 mA/cm2, loss of activity and depth)"
+status: complete
+source:
+  authors: ["Burdyny, T.", "Smith, W. A."]
+  year: 2019
+  title: "CO2 reduction on gas-diffusion electrodes and why catalytic performance must be assessed at commercially-relevant conditions"
+  container: "Energy & Environmental Science 12, 1442-1453, Electronic Supplementary Information"
+  doi: 10.1039/C8EE03134G
+  access: >
+    The equations are those of the supplement: Eqs. S7 to S12 (PDF p. 4), with one OH- per electron over the layer. The charge
+    balance, the solubility at the local ions and the closed forms are the page's own. The values are computed from these
+    equations by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach on its finest mesh (64 + 480 cells)"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script j323_check_values.py (numpy and scipy: solve_bvp collocation with the reaction of HCO3- and OH- at equilibrium and the fluxes of charge and carbon from the balances, brentq; no pymrm, no page code), 2026-12-29"
+  date: 2026-12-29
+  estimated_error: "relative tolerance of the collocation 1e-8 to 1e-6; closed forms to floating point"
+conditions: >
+  Catalyst layer 100 nm, liquid layer 50, 100 or 200 um, 200 mA/cm2, 90 % of the current to CO, 25 C, 1 atm of CO2; K01, K1, KCl and KOH are
+  0.1 M KHCO3, 1 M KHCO3, 1 M KCl and 1 M KOH; dif is without and mig with migration. The salting-out coefficients are those of the page.
+notes: "52 rows; the script's output, unchanged. The rows lambda_, bulk_ and drop_closed are closed forms and guard the transcription only."
+columns:
+  - {name: name, unit: "-", description: "quantity: electrolyte, liquid layer, current, version, result (mM, pH, mA/cm2, um or a ratio)"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

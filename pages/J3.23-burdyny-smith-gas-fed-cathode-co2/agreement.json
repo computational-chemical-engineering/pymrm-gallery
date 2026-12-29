@@ -1,0 +1,1173 @@
+{
+  "page": "J3.23",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "lam_ratio": {
+      "kind": "bound",
+      "value": 1.2186390110994645,
+      "max": 1.35,
+      "basis": "chosen",
+      "note": "largest over smallest decay constant of six curves; DIGITISED model curves; window set with the planning value known"
+    },
+    "lam_min": {
+      "kind": "value",
+      "value": 62106.825824892345,
+      "rtol": 1e-06,
+      "note": "DIGITISED model curves"
+    },
+    "lam_max": {
+      "kind": "value",
+      "value": 75685.80080577348,
+      "rtol": 1e-06,
+      "note": "DIGITISED model curves"
+    },
+    "rise_least": {
+      "kind": "bound",
+      "value": 0.7250000000000014,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "mM, 1 M KHCO3 above its start, smallest of three panels; DIGITISED model curves, reading error 0.1; window set with the planning value known"
+    },
+    "rise_start": {
+      "kind": "value",
+      "value": 18.395,
+      "rtol": 1e-06,
+      "note": "DIGITISED model curves"
+    },
+    "rise_place_min": {
+      "kind": "value",
+      "value": 6000.0,
+      "rtol": 1e-06,
+      "note": "DIGITISED model curves"
+    },
+    "rise_place_max": {
+      "kind": "value",
+      "value": 6500.0,
+      "rtol": 1e-06,
+      "note": "DIGITISED model curves"
+    },
+    "drawn_zero": {
+      "kind": "value",
+      "value": 32.06,
+      "rtol": 1e-06,
+      "note": "DIGITISED model curves"
+    },
+    "drawn_200": {
+      "kind": "value",
+      "value": 18.009999999999998,
+      "rtol": 1e-06,
+      "note": "DIGITISED model curves"
+    },
+    "score_two": {
+      "kind": "bound",
+      "value": 0.013146822177608488,
+      "max": 0.025,
+      "basis": "chosen",
+      "note": "rms of CO2/CO2(0), 0.1 M KHCO3 and 1 M KCl, three panels; DIGITISED model curves; window set with the planning value known"
+    },
+    "score_all": {
+      "kind": "value",
+      "value": 0.053378282170114755,
+      "rtol": 0.001,
+      "note": "DIGITISED model curves"
+    },
+    "score_k1": {
+      "kind": "value",
+      "value": 0.10775764448525413,
+      "rtol": 0.001,
+      "note": "DIGITISED model curves"
+    },
+    "score_full": {
+      "kind": "value",
+      "value": 0.05098734408763959,
+      "rtol": 0.001,
+      "note": "DIGITISED model curves"
+    },
+    "score_margin": {
+      "kind": "bound",
+      "value": 0.015574787058547368,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "rms of the refitted constant solubility minus that of the model, four electrolytes; DIGITISED model curves"
+    },
+    "ph_others": {
+      "kind": "value",
+      "value": 0.7823185624478963,
+      "rtol": 0.001,
+      "note": "DIGITISED model curves"
+    },
+    "ph_k1": {
+      "kind": "value",
+      "value": 1.5392960095733752,
+      "rtol": 0.001,
+      "note": "DIGITISED model curves"
+    },
+    "model_rise": {
+      "kind": "bound",
+      "value": 0.008052042600180442,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "mM, rise of the model in 1 M KHCO3; the reading error of the figure"
+    },
+    "share_p": {
+      "kind": "bound",
+      "value": 0.9740538173699573,
+      "min": 0.955,
+      "max": 0.985,
+      "basis": "chosen",
+      "note": "window set with the planning value known"
+    },
+    "share_m": {
+      "kind": "bound",
+      "value": 0.9671471681610142,
+      "min": 0.955,
+      "max": 0.985,
+      "basis": "chosen",
+      "note": "window set with the planning value known"
+    },
+    "loss_p": {
+      "kind": "bound",
+      "value": 0.02204493308847122,
+      "min": 0.015,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "window set with the planning value known"
+    },
+    "loss_m": {
+      "kind": "bound",
+      "value": 0.019218888150111635,
+      "min": 0.015,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "window set with the planning value known"
+    },
+    "zero_p": {
+      "kind": "value",
+      "value": 33.004805921480084,
+      "rtol": 0.001
+    },
+    "co2_p": {
+      "kind": "value",
+      "value": 17.6610267564871,
+      "rtol": 0.001
+    },
+    "co2_m": {
+      "kind": "value",
+      "value": 20.673708630497796,
+      "rtol": 0.001
+    },
+    "fall_p": {
+      "kind": "value",
+      "value": 15.343779164992984,
+      "rtol": 0.001
+    },
+    "fall_m": {
+      "kind": "value",
+      "value": 12.33109729097863,
+      "rtol": 0.001
+    },
+    "fall_sat_p": {
+      "kind": "value",
+      "value": 14.945666668543033,
+      "rtol": 0.001
+    },
+    "drop_p": {
+      "kind": "value",
+      "value": 0.398112516917589,
+      "rtol": 0.001
+    },
+    "drop_m": {
+      "kind": "value",
+      "value": 0.40511148615834003,
+      "rtol": 0.001
+    },
+    "held_fall_p": {
+      "kind": "value",
+      "value": 0.41632580066597313,
+      "rtol": 0.001
+    },
+    "off_fall_p": {
+      "kind": "value",
+      "value": 4.3455285088388855,
+      "rtol": 0.001
+    },
+    "off_pH_p": {
+      "kind": "value",
+      "value": 13.881389637936534,
+      "rtol": 0.001
+    },
+    "pH_p": {
+      "kind": "value",
+      "value": 12.817786126906311,
+      "rtol": 0.001
+    },
+    "uptake_p": {
+      "kind": "value",
+      "value": 355.0443552017419,
+      "rtol": 0.001
+    },
+    "co3_p": {
+      "kind": "value",
+      "value": 2117.424355652272,
+      "rtol": 0.001
+    },
+    "co3_m": {
+      "kind": "value",
+      "value": 735.2967341092677,
+      "rtol": 0.001
+    },
+    "k_m": {
+      "kind": "value",
+      "value": 1526.0443738733368,
+      "rtol": 0.001
+    },
+    "act_co2_p": {
+      "kind": "value",
+      "value": 17.338837594348618,
+      "rtol": 0.001
+    },
+    "act_co2_m": {
+      "kind": "value",
+      "value": 20.412502015424717,
+      "rtol": 0.001
+    },
+    "gain_liquid_p": {
+      "kind": "value",
+      "value": 6.431398750917722,
+      "rtol": 0.001
+    },
+    "gain_liquid_m": {
+      "kind": "value",
+      "value": 5.322369983401138,
+      "rtol": 0.001
+    },
+    "gain_layer_p": {
+      "kind": "value",
+      "value": 0.19335581177736927,
+      "rtol": 0.001
+    },
+    "gain_layer_m": {
+      "kind": "value",
+      "value": 0.196568808938963,
+      "rtol": 0.001
+    },
+    "gain_act_liquid_p": {
+      "kind": "value",
+      "value": 0.6206539524876598,
+      "rtol": 0.001
+    },
+    "gain_act_liquid_m": {
+      "kind": "value",
+      "value": 0.4095563087048504,
+      "rtol": 0.001
+    },
+    "gain_act_layer_p": {
+      "kind": "value",
+      "value": 1.0981010124959667,
+      "rtol": 0.001
+    },
+    "gain_act_layer_m": {
+      "kind": "value",
+      "value": 0.9574085940913357,
+      "rtol": 0.001
+    },
+    "mv_conc_p": {
+      "kind": "value",
+      "value": 32.04422570867645,
+      "rtol": 0.001
+    },
+    "mv_conc_m": {
+      "kind": "value",
+      "value": 23.97273747411733,
+      "rtol": 0.001
+    },
+    "mv_act_p": {
+      "kind": "value",
+      "value": 1.1423696622604627,
+      "rtol": 0.001
+    },
+    "mv_act_m": {
+      "kind": "value",
+      "value": 0.994492967789454,
+      "rtol": 0.001
+    },
+    "closed_fall": {
+      "kind": "value",
+      "value": 16.155430243495264,
+      "rtol": 0.001
+    },
+    "gain_diff_p": {
+      "kind": "bound",
+      "value": 0.47744706000830694,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "% of the gas: gain of activity by half the catalyst layer minus that by half the liquid layer"
+    },
+    "gain_diff_m": {
+      "kind": "bound",
+      "value": 0.5478522853864853,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "the same with migration"
+    },
+    "loss_weak": {
+      "kind": "bound",
+      "value": 2.576910370805474,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "%, KHCO3 and KCl, 50 to 200 mA/cm2 and um, both versions; window set with the planning value known"
+    },
+    "loss_koh": {
+      "kind": "bound",
+      "value": 5.6381726901338025,
+      "max": 6.0,
+      "basis": "chosen",
+      "note": "%, KOH, the same cases; window set with the planning value known"
+    },
+    "share_weak_p": {
+      "kind": "value",
+      "value": 0.9040933816252235,
+      "rtol": 0.001
+    },
+    "share_weak_m": {
+      "kind": "value",
+      "value": 0.8998032182116884,
+      "rtol": 0.001
+    },
+    "share_weak_p_pore": {
+      "kind": "value",
+      "value": 0.8143907074509437,
+      "rtol": 0.001
+    },
+    "share_weak_m_pore": {
+      "kind": "value",
+      "value": 0.8070527122014036,
+      "rtol": 0.001
+    },
+    "share_koh_p": {
+      "kind": "value",
+      "value": 0.8186144377599796,
+      "rtol": 0.001
+    },
+    "share_koh_m": {
+      "kind": "value",
+      "value": 0.8120739689992971,
+      "rtol": 0.001
+    },
+    "share_koh_p_pore": {
+      "kind": "value",
+      "value": 0.6677207562968677,
+      "rtol": 0.001
+    },
+    "share_koh_m_pore": {
+      "kind": "value",
+      "value": 0.6629963757545969,
+      "rtol": 0.001
+    },
+    "k_low": {
+      "kind": "value",
+      "value": 1526.044373873335,
+      "rtol": 0.001
+    },
+    "k_high": {
+      "kind": "value",
+      "value": 2966.9874231726585,
+      "rtol": 0.001
+    },
+    "co3_low": {
+      "kind": "value",
+      "value": 735.2967341092668,
+      "rtol": 0.001
+    },
+    "co3_high": {
+      "kind": "value",
+      "value": 1370.9525876472778,
+      "rtol": 0.001
+    },
+    "flip_salting_p": {
+      "kind": "value",
+      "value": 0.019493465085828998,
+      "rtol": 0.001
+    },
+    "flip_salting_m": {
+      "kind": "value",
+      "value": 0.026694067571656287,
+      "rtol": 0.001
+    },
+    "flip_layer_m": {
+      "kind": "value",
+      "value": 3.8197834267257846,
+      "rtol": 0.001
+    },
+    "depth_ratio_p": {
+      "kind": "bound",
+      "value": 0.5882771914620221,
+      "min": 0.55,
+      "max": 0.75,
+      "basis": "chosen",
+      "note": "window set with the planning value known"
+    },
+    "depth_ratio_m": {
+      "kind": "bound",
+      "value": 0.6853100240857162,
+      "min": 0.55,
+      "max": 0.75,
+      "basis": "chosen",
+      "note": "window set with the planning value known"
+    },
+    "depth_p": {
+      "kind": "value",
+      "value": 4.987026710852806,
+      "rtol": 0.001
+    },
+    "depth_m": {
+      "kind": "value",
+      "value": 5.814973034295505,
+      "rtol": 0.001
+    },
+    "depth_held_p": {
+      "kind": "value",
+      "value": 8.477341605678687,
+      "rtol": 0.001
+    },
+    "depth_held_m": {
+      "kind": "value",
+      "value": 8.485171425959164,
+      "rtol": 0.001
+    },
+    "ten_p": {
+      "kind": "value",
+      "value": 0.4669717445793402,
+      "rtol": 0.001
+    },
+    "ten_m": {
+      "kind": "value",
+      "value": 0.5373676192376553,
+      "rtol": 0.001
+    },
+    "ten_held_p": {
+      "kind": "value",
+      "value": 0.81973913153532,
+      "rtol": 0.001
+    },
+    "ten_held_m": {
+      "kind": "value",
+      "value": 0.80522145587468,
+      "rtol": 0.001
+    },
+    "depth_ratio_min": {
+      "kind": "value",
+      "value": 0.5282372416602239,
+      "rtol": 0.001
+    },
+    "depth_ratio_max": {
+      "kind": "value",
+      "value": 0.9045631357654217,
+      "rtol": 0.001
+    },
+    "rule_p": {
+      "kind": "bound",
+      "value": 5.732129455430135,
+      "max": 6.0,
+      "basis": "chosen",
+      "note": "%, rule against solver, KHCO3 and KCl, printed equations; window set with the planning value known, narrow"
+    },
+    "rule_khco3_m": {
+      "kind": "value",
+      "value": 2.54774731941394,
+      "rtol": 0.001
+    },
+    "rule_kcl_m": {
+      "kind": "value",
+      "value": 10.128053935032643,
+      "rtol": 0.001
+    },
+    "lambda_p": {
+      "kind": "value",
+      "value": 61832.953925413356,
+      "rtol": 1e-06
+    },
+    "lambda_m": {
+      "kind": "value",
+      "value": 84354.44423194339,
+      "rtol": 1e-06
+    },
+    "half_share": {
+      "kind": "bound",
+      "value": 0.9431743788125279,
+      "min": 0.9,
+      "basis": "chosen",
+      "note": "share with all salting-out coefficients halved, smaller of the two versions; window set with the planning value known"
+    },
+    "half_co2_m": {
+      "kind": "value",
+      "value": 26.26985408594034,
+      "rtol": 0.001
+    },
+    "more_co2_m": {
+      "kind": "value",
+      "value": 16.535014476417373,
+      "rtol": 0.001
+    },
+    "more_share_m": {
+      "kind": "value",
+      "value": 0.9753210614281231,
+      "rtol": 0.001
+    },
+    "hoff_co2": {
+      "kind": "value",
+      "value": 22.396391969183615,
+      "rtol": 0.001
+    },
+    "hoff_share": {
+      "kind": "value",
+      "value": 0.9621510189010412,
+      "rtol": 0.001
+    },
+    "order_min": {
+      "kind": "bound",
+      "value": 1.903780021123425,
+      "min": 1.8,
+      "max": 2.3,
+      "basis": "theory",
+      "note": "self-convergence of the mean CO2, second order"
+    },
+    "order_max": {
+      "kind": "bound",
+      "value": 2.1938037565637254,
+      "min": 1.8,
+      "max": 2.3,
+      "basis": "theory",
+      "note": "self-convergence of the mean CO2, second order"
+    },
+    "exact_min": {
+      "kind": "value",
+      "value": 1.8417230512649319,
+      "rtol": 0.05
+    },
+    "exact_max": {
+      "kind": "value",
+      "value": 2.52943231418439,
+      "rtol": 0.05
+    },
+    "route_gap": {
+      "kind": "bound",
+      "value": 1.7650989567741249e-06,
+      "max": 2e-05,
+      "basis": "tolerance",
+      "note": "extrapolated mean CO2 against solve_bvp"
+    },
+    "balance": {
+      "kind": "bound",
+      "value": 2.814415367424772e-13,
+      "max": 1e-08,
+      "basis": "identity",
+      "note": "negative charge out over that made, minus 1"
+    },
+    "check_count": {
+      "kind": "exact",
+      "value": 52,
+      "note": "rows of data/check_values.csv within their rtol"
+    },
+    "check_worst": {
+      "kind": "bound",
+      "value": 0.16563833088589774,
+      "max": 1.0,
+      "basis": "tolerance",
+      "note": "largest deviation over its rtol, 64 + 480 cells"
+    },
+    "oh_grid_p": {
+      "kind": "value",
+      "value": 0.0003222784045191496,
+      "rtol": 0.02
+    },
+    "oh_grid_m": {
+      "kind": "value",
+      "value": 0.0016964089842774754,
+      "rtol": 0.02
+    },
+    "reuse_rule": {
+      "kind": "value",
+      "value": 23.126187340489682,
+      "rtol": 0.001
+    },
+    "reuse_sat": {
+      "kind": "value",
+      "value": 23.015949131484465,
+      "rtol": 0.001
+    },
+    "reuse_loss": {
+      "kind": "value",
+      "value": 0.22333925961789447,
+      "rtol": 0.001
+    },
+    "reuse_depth": {
+      "kind": "value",
+      "value": 10.692968613857289,
+      "rtol": 0.001
+    },
+    "reuse_far": {
+      "kind": "value",
+      "value": -10.424481460019697,
+      "rtol": 0.001
+    },
+    "reuse_rule_gap": {
+      "kind": "bound",
+      "value": 0.4805568371418101,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "%, rule against the second route at the reuse case"
+    },
+    "reuse_depth_gap": {
+      "kind": "bound",
+      "value": 0.0024671892622273317,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "far end over 2 % by the second route at the depth found, minus 1"
+    }
+  },
+  "quoted": {
+    "drawn_zero": [
+      "32"
+    ],
+    "drawn_200": [
+      "18"
+    ],
+    "drop_p": [
+      "0.4"
+    ],
+    "drop_m": [
+      "0.4"
+    ]
+  },
+  "breaks": {
+    "lam_ratio": [
+      "figure: Fig. 3c taken as 100 um of liquid",
+      "figure: Fig. S1a taken as 100 um of liquid"
+    ],
+    "lam_min": [
+      "figure: Fig. 3c taken as 100 um of liquid"
+    ],
+    "lam_max": [
+      "figure: Fig. S1a taken as 100 um of liquid"
+    ],
+    "rise_least": [
+      "figure: 1 M KCl read instead of 1 M KHCO3 for the rise"
+    ],
+    "rise_start": [
+      "figure: 1 M KCl read instead of 1 M KHCO3 for the rise"
+    ],
+    "rise_place_min": [
+      "figure: Fig. 3c taken as 100 um of liquid",
+      "figure: 1 M KCl read instead of 1 M KHCO3 for the rise"
+    ],
+    "rise_place_max": [
+      "figure: Fig. S1a taken as 100 um of liquid",
+      "figure: 1 M KCl read instead of 1 M KHCO3 for the rise"
+    ],
+    "drawn_zero": [
+      "figure: 1 M KCl read instead of 0.1 M KHCO3 for the fall"
+    ],
+    "drawn_200": [
+      "figure: 1 M KCl read instead of 0.1 M KHCO3 for the fall"
+    ],
+    "score_two": [
+      "solubility held at its bulk value, scores"
+    ],
+    "score_all": [
+      "solubility held at its bulk value, scores",
+      "salting-out coefficient of HCO3- 0.30, scores"
+    ],
+    "score_k1": [
+      "solubility held at its bulk value, scores",
+      "salting-out coefficient of HCO3- 0.30, scores"
+    ],
+    "score_full": [
+      "solubility held at its bulk value, scores",
+      "salting-out coefficient of HCO3- 0.30, scores"
+    ],
+    "score_margin": [
+      "solubility held at its bulk value, scores",
+      "salting-out coefficient of HCO3- 0.30, scores"
+    ],
+    "ph_others": [
+      "solubility held at its bulk value, scores",
+      "salting-out coefficient of HCO3- 0.30, scores"
+    ],
+    "ph_k1": [
+      "solubility held at its bulk value, scores",
+      "salting-out coefficient of HCO3- 0.30, scores"
+    ],
+    "model_rise": [
+      "salting-out coefficient of HCO3- 0.30, scores"
+    ],
+    "share_p": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "no salting out"
+    ],
+    "share_m": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "no salting out"
+    ],
+    "loss_p": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "no salting out"
+    ],
+    "loss_m": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "no salting out"
+    ],
+    "zero_p": [
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "co2_p": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "co2_m": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "fall_p": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "fall_m": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "fall_sat_p": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "drop_p": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "drop_m": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "held_fall_p": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "off_fall_p": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "off_pH_p": [
+      "source with the porosity in the numerator"
+    ],
+    "pH_p": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "uptake_p": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "co3_p": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "co3_m": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "k_m": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "act_co2_p": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "act_co2_m": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "gain_liquid_p": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "gain_liquid_m": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "gain_layer_p": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "gain_layer_m": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "gain_act_liquid_p": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "activity taken relative to the CO2 at zero current",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "gain_act_liquid_m": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "activity taken relative to the CO2 at zero current",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "gain_act_layer_p": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "activity taken relative to the CO2 at zero current",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "gain_act_layer_m": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "activity taken relative to the CO2 at zero current",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "mv_conc_p": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "mv_conc_m": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "mv_act_p": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "mv_act_m": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "closed_fall": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "gain_diff_p": [
+      "activity taken relative to the CO2 at zero current"
+    ],
+    "gain_diff_m": [
+      "activity taken relative to the CO2 at zero current"
+    ],
+    "loss_weak": [
+      "catalyst layer of 1 um",
+      "0.465 D in the layer",
+      "0.2 D in the layer"
+    ],
+    "loss_koh": [
+      "catalyst layer of 1 um",
+      "0.465 D in the layer",
+      "0.2 D in the layer"
+    ],
+    "share_weak_p": [
+      "catalyst layer of 1 um",
+      "0.465 D in the layer",
+      "0.2 D in the layer"
+    ],
+    "share_weak_m": [
+      "catalyst layer of 1 um",
+      "0.465 D in the layer",
+      "0.2 D in the layer"
+    ],
+    "share_weak_p_pore": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer"
+    ],
+    "share_weak_m_pore": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer"
+    ],
+    "share_koh_p": [
+      "catalyst layer of 1 um",
+      "0.465 D in the layer",
+      "0.2 D in the layer"
+    ],
+    "share_koh_m": [
+      "catalyst layer of 1 um",
+      "0.465 D in the layer",
+      "0.2 D in the layer"
+    ],
+    "share_koh_p_pore": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer"
+    ],
+    "share_koh_m_pore": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer"
+    ],
+    "k_low": [
+      "catalyst layer of 1 um",
+      "0.465 D in the layer",
+      "0.2 D in the layer"
+    ],
+    "k_high": [
+      "catalyst layer of 1 um",
+      "0.465 D in the layer",
+      "0.2 D in the layer"
+    ],
+    "co3_low": [
+      "catalyst layer of 1 um",
+      "0.465 D in the layer",
+      "0.2 D in the layer"
+    ],
+    "co3_high": [
+      "catalyst layer of 1 um",
+      "0.465 D in the layer",
+      "0.2 D in the layer"
+    ],
+    "flip_salting_p": [
+      "source with the porosity in the numerator"
+    ],
+    "flip_salting_m": [
+      "source with the porosity in the numerator"
+    ],
+    "flip_layer_m": [
+      "source with the porosity in the numerator"
+    ],
+    "depth_ratio_p": [
+      "solubility held at its bulk value, depth"
+    ],
+    "depth_ratio_m": [
+      "source with the porosity in the numerator",
+      "solubility held at its bulk value, depth"
+    ],
+    "depth_p": [
+      "source with the porosity in the numerator",
+      "solubility held at its bulk value, depth"
+    ],
+    "depth_m": [
+      "source with the porosity in the numerator",
+      "solubility held at its bulk value, depth"
+    ],
+    "depth_held_p": [
+      "source with the porosity in the numerator"
+    ],
+    "depth_held_m": [
+      "source with the porosity in the numerator"
+    ],
+    "ten_p": [
+      "source with the porosity in the numerator",
+      "solubility held at its bulk value, depth"
+    ],
+    "ten_m": [
+      "source with the porosity in the numerator",
+      "solubility held at its bulk value, depth"
+    ],
+    "ten_held_p": [
+      "source with the porosity in the numerator"
+    ],
+    "ten_held_m": [
+      "source with the porosity in the numerator"
+    ],
+    "depth_ratio_min": [
+      "source with the porosity in the numerator",
+      "solubility held at its bulk value, depth"
+    ],
+    "depth_ratio_max": [
+      "source with the porosity in the numerator",
+      "solubility held at its bulk value, depth"
+    ],
+    "order_min": [
+      "half cell at the gas side taken as a whole cell"
+    ],
+    "order_max": [
+      "source with the porosity in the numerator",
+      "half cell at the gas side taken as a whole cell"
+    ],
+    "exact_min": [
+      "source with the porosity in the numerator",
+      "half cell at the gas side taken as a whole cell",
+      "k1f 1 % higher in the finite volumes only"
+    ],
+    "exact_max": [
+      "source with the porosity in the numerator",
+      "half cell at the gas side taken as a whole cell",
+      "k1f 1 % higher in the finite volumes only"
+    ],
+    "route_gap": [
+      "half cell at the gas side taken as a whole cell",
+      "k1f 1 % higher in the finite volumes only"
+    ],
+    "balance": [
+      "source with the porosity in the numerator"
+    ],
+    "half_share": [
+      "no salting out"
+    ],
+    "half_co2_m": [
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "more_co2_m": [
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "more_share_m": [
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "hoff_co2": [
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "hoff_share": [
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "reuse_rule": [
+      "CO2 in pure water 30 mM",
+      "rule with D of HCO3-, reuse case"
+    ],
+    "reuse_sat": [
+      "CO2 in pure water 30 mM"
+    ],
+    "reuse_loss": [
+      "CO2 in pure water 30 mM"
+    ],
+    "reuse_depth": [
+      "CO2 in pure water 30 mM",
+      "depth read at 3 % instead of 2 %"
+    ],
+    "reuse_far": [
+      "CO2 in pure water 30 mM",
+      "rule with D of HCO3-, reuse case"
+    ],
+    "reuse_rule_gap": [
+      "rule with D of HCO3-, reuse case"
+    ],
+    "reuse_depth_gap": [
+      "depth read at 3 % instead of 2 %"
+    ],
+    "rule_p": [
+      "rule with D of HCO3-"
+    ],
+    "rule_khco3_m": [
+      "rule with D of HCO3-"
+    ],
+    "rule_kcl_m": [
+      "rule with D of HCO3-"
+    ],
+    "lambda_p": [
+      "rule with D of HCO3-"
+    ],
+    "lambda_m": [
+      "rule with D of HCO3-"
+    ],
+    "check_count": [
+      "CO2 in pure water 34.1 mM"
+    ],
+    "check_worst": [
+      "CO2 in pure water 34.1 mM"
+    ],
+    "oh_grid_p": [
+      "CO2 in pure water 34.1 mM"
+    ],
+    "oh_grid_m": [
+      "CO2 in pure water 34.1 mM"
+    ]
+  },
+  "rows": {
+    "defined": 20,
+    "recorded": 20
+  }
+}

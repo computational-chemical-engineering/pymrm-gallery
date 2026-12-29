@@ -10326,6 +10326,36 @@ models:
       the caption of Fig. 6 names no product mix, p. 165 names Table 3 for the calculations at different current densities. The rate constant of CO2 with water is that of Weng et al. (2018).
     related: [J3.11, J3.1, F3.1, F3.5]
 
+  - id: J3.23
+    slug: burdyny-smith-gas-fed-cathode-co2
+    title: "Burdyny and Smith (2019): why the CO2 at a gas-fed cathode falls with the current"
+    description: >
+      Burdyny and Smith compute the CO2 and the pH in a thin catalyst layer that reduces CO2 from the gas, beside a layer of still liquid. The page solves their four diffusion-reaction equations
+      with a solubility that follows the local ions. The CO2 concentration falls with the current because hydroxide from the electrode turns CO2 into carbonate, which lowers the solubility; hardly any of the fall is lost inside the catalyst layer.
+      The activity of the CO2 hardly falls; the salt shortens the depth over which CO2 can feed a thicker layer. A closed rule in current times liquid thickness gives the concentration in KHCO3 and KCl. Model against model; no
+      measured CO2 is compared.
+    section: J
+    status: planned
+    tier: T2
+    priority: P1
+    structures: [S3]
+    phases: [gas-liquid, liquid-solid]
+    predicts:
+      - CO2 and pH in the catalyst layer against current density for KHCO3, KCl and KOH
+      - the parts of the fall of CO2 that solubility and the catalyst layer take
+      - the depth that CO2 reaches in a thicker catalyst layer
+      - the effect of the liquid layer thickness and of migration
+    pymrm_api: [construct_grad, construct_div, construct_coefficient_matrix, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    reference:
+      authors: ["Burdyny, T.", "Smith, W. A."]
+      year: 2019
+      container: "Energy & Environmental Science 12, 1442-1453"
+      doi: 10.1039/C8EE03134G
+    data: {tier: 4, method: digitised, status: complete, note: "Figs. 3 and S1 are the authors' model curves, digitised for this page"}
+    note: >
+      Article and supplement read from the page images (300 ppi). The paper prints no transport, rate or solubility constants for this model; they are from Weng et al. (2018), Gupta et al. (2006) and Weisenberger and Schumpe (1996).
+    related: [J3.22, J3.11, F3.5, B1.1]
+
   - id: J3.19
     slug: hatchard-lithium-cell-oven-test
     title: "Hatchard et al. (2001): a lithium-ion cell in an oven, and what sets the temperature at which it runs away"
