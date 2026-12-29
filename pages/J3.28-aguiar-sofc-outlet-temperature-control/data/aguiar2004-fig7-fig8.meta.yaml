@@ -1,0 +1,46 @@
+dataset_id: aguiar2004-fig7-fig8
+title: 'Figs. 7 and 8 of Aguiar et al. (2004): temperatures, current density and voltages along the cell'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED figure reads of the authors' own simulations, MODEL curves, not data tables and not measurements.
+source:
+  authors:
+  - Aguiar, P.
+  - Adjiman, C. S.
+  - Brandon, N. P.
+  year: 2004
+  title: 'Anode-supported intermediate temperature direct internal reforming solid oxide fuel cell. I: model-based steady-state
+    performance'
+  container: Journal of Power Sources 138, 120-136
+  doi: 10.1016/j.jpowsour.2004.06.040
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 600 ppi line art averaged to 200 ppi; 1 px = 0.47 K, 0.0021 A/cm2, 0.0011 V, 0.002 of the length
+  figure: Figs. 7 and 8, journal page 131
+  tool: poppler pdfimages + the planner's script digitise_aguiar.py (numpy, Pillow), kept in the build notes (gallery-p-notes/j328_data/),
+    not in the repository
+  procedure: Axes from the detected grid lines; each curve followed column by column (path of darkness between waypoints
+    read by eye), centroid of the line per column; columns on vertical grid lines dropped; every fourth point kept.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-29'
+  estimated_error: about 1 px; about 2 px for the dotted lines (T_PEN, T_I, T_fuel and the two voltage lines)
+conditions: 'Table 7 of the paper: 0.5 A/cm2, air ratio 8.5. MODEL curves of the paper, not measurements.'
+columns:
+- name: curve
+  unit: '-'
+  description: T_PEN (cell plate), T_I (interconnect), T_fuel, T_air in K; j in A/cm2; OCV and the two lines below it
+    in V
+- name: x_over_L
+  unit: '-'
+  description: position along the cell over its length
+- name: value
+  unit: K, A/cm2 or V
+  description: value read
+use: 'DIGITISED reading of model curves: scores the rebuilt cell and the readings of the controller.'
+redistribution_basis: 'Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+
+  '
