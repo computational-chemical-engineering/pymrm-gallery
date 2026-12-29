@@ -17,9 +17,9 @@ source:
   licence: all rights reserved (facts extracted; no figure or page image is reproduced)
 acquisition:
   method: transcribed
-  table: SI Table 2, supplement page 2 (the page is printed turned by 90 degrees), the columns 0 C and 25 C
-  procedure: 'Typed from the 300 ppi page image, turned upright; a second reading against the text layer of the PDF agrees in all 72 pairs. The column 25 C has the first row (0, 0). The method is not printed in the table: it is set from the pressure pattern.
-    Rows at 0.18, 0.39, 0.59, 0.79, 0.99, 1.19, 1.39, 1.6, 1.79, 1.99, 2.49, 2.99, 3.5, 4, 4.5 and 5.01 bar (the pressures at which SI Table 1 lists the CO2 loadings at 125 and 150 C) are labelled gravimetric, all other rows volumetric (the paper gives the volumetric range as 1 mbar to 1.2 bar and the gravimetric range as from 0.2 bar).'
+  table: SI Table 2, supplement printed page 2, PDF page 3 (the page is printed turned by 90 degrees), the columns 0 C and 25 C
+  procedure: 'Typed from the 300 ppi page image, turned upright; a second reading against the text layer of the PDF agrees in all 72 pairs. The column 25 C has the first row (0, 0). The method is not printed in the table.
+    Rows at 0.18, 0.39, 0.59, 0.79, 0.99, 1.19, 1.39, 1.6, 1.79, 1.99, 2.49, 2.99, 3.5, 4, 4.5 and 5.01 bar are labelled gravimetric, all other rows volumetric. Basis: Fig. 3b of the paper draws gravimetric data as squares and volumetric data as circles; its red squares and circles (25 C) lie on the rows so labelled.'
   operator: Claude Sonnet 5.5 (assisted)
   date: '2026-12-29'
   estimated_error: none beyond the printed digits
@@ -30,7 +30,7 @@ columns:
   description: temperature of the isotherm (0 or 25)
 - name: method
   unit: '-'
-  description: volumetric, gravimetric or origin (the row 0, 0), set from the pressure pattern
+  description: volumetric, gravimetric or origin (the row 0, 0), set from the markers of Fig. 3b
 - name: pressure_bar
   unit: bar
   description: N2 pressure

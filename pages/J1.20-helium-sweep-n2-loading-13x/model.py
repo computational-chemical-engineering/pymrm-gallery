@@ -810,8 +810,8 @@ class Lab:
         """Static N2 loading (mol/kg, adsorbed phase only) of the authors' data at the conditions of N2/He run ``k``.
 
         The N2 pressure of the run is p = P y. Volumetric rows: ln q is interpolated in p at 0 and at 25 C (linear
-        in p between printed rows) and then taken linear in 1/T between the two temperatures. Gravimetric rows exist
-        at 25 C only: their loading at p is multiplied by the ratio of the volumetric loading at the run temperature
+        in p between printed rows) and then taken linear in 1/T between the two temperatures. The table has
+        no gravimetric rows at 0 C: the gravimetric loading at 25 C and p is multiplied by the ratio of the volumetric loading at the run temperature
         to the volumetric loading at 25 C. No extrapolation: a pressure or a temperature outside the printed rows
         raises ``ValueError``. The N2 in the pores of the particles, which the loading of this page also counts, is
         not included; ``pore_n2`` gives it.

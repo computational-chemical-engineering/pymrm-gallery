@@ -42,9 +42,9 @@
 # Read this way, their four curves with half helium give 1.1 to 1.8 times the printed N2 loading in the two runs with
 # least CO2 and 0.5 to 0.7 times in the other two, inside the wide printed 95 % intervals, though not for every reading
 # of the pore volume, the delay and the flow that the paper leaves open.
-# On three curves of N2 alone the same balance, corrected for a warm bed, reads 11 % to 23 % above the paper's Table 1, but 0.93 to
-# 1.00 times the static N2 loadings in the authors' supplement (volumetric rows, N2 in the pores added; 0.79 to 0.96 times for the
-# gravimetric rows), so the four loadings are a rough check of the table, not better values.
+# On three curves of N2 alone the same balance, corrected for a warm bed, reads 11 % to 23 % above the loadings that the authors took
+# from these runs (Table 1), and 0.93 to 1.00 times the loadings that they measured without flow by dosing gas, or 0.79 to 0.96 times
+# those by weighing (supplement, N2 in the pores added), so the four loadings are a rough check of the table, not better values.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -219,7 +219,7 @@ def say(text, **v):
 # ## The data
 #
 # Tables 1 and 2 as printed, Table 2 of the electronic supplement (SI Table 2) as printed for N2 at 0 and 25 °C (static loadings, volumetric and gravimetric rows; the table does not name the
-# method, so the rows are labelled from their pressure pattern, see the sidecar), and four sets of points taken from the vector paths of the figures (DIGITISED): the four N2/CO2 desorption
+# method, so the rows are labelled from the markers of Fig. 3b, see the sidecar), and four sets of points taken from the vector paths of the figures (DIGITISED): the four N2/CO2 desorption
 # curves with half helium and the sixteen simulated lines of Fig. 7, the three N2/He breakthrough curves of Fig. 4a, and the
 # 95 % intervals of Fig. 6. How the intervals were made is not stated in the paper.
 #
@@ -376,8 +376,8 @@ _wide = "; ".join(f"{k} ({f['spread']:.2f})" for k, f in FLAGS.items() if f["spr
 _low, _top = (sum(bool(x) for x in v) for v in ([f["loss"].min() < 0.30 for f in FLAGS.values()], [f["loss"].max() > 0.75 for f in FLAGS.values()]))
 assert min(B["ratio_low_1"], B["ratio_low_2"]) > 1 > max(B["ratio_high_3"], B["ratio_high_4"]), "direction against Table 1 changes with the end of the range"
 say("""**The loadings are ranges, not bounds.** The three curves of N2 alone (R3) read above Table 1. The lower end of each range reads the desorption curves as if Table 1 were right for N2 alone: it carries the mean of that excess over, in two ways, as a
-delay that is the same in seconds (0.19 or 0.29 bed volumes here), or as times 13 % too long. Both lower the reading. The upper end is the balance as it comes out. Against the static N2 loadings of the supplement
-the balance has no excess to carry over (R3), so that reference supports the upper end and Table 1 the lower end; the page does not decide between them. Against Table 1, runs 1 and 2 lie above it and runs 3 and 4 below it at both ends,
+delay that is the same in seconds (0.29 bed volumes here; the reading with 0.19, the value against the EES isotherm, lies between the ends), or as times 13 % too long. Both lower the reading. The upper end is the balance as it comes out. Against the static N2 loadings of the supplement
+the balance has no excess to carry over but a deficit, small for the volumetric rows and larger for the gravimetric rows (R3). So Table 1 supports the lower end, the volumetric rows the upper end or slightly more, and the gravimetric rows more than the upper end; the page does not decide between them. Against Table 1, runs 1 and 2 lie above it and runs 3 and 4 below it at both ends,
 so that direction does not depend on the choice. Two other ways do not give these numbers.
 A delay by a fixed volume of gas would be <<volume_lag_row:.1f>> to <<volume_lag_table:.1f>> bed volumes and would leave <<volume_left_max:.3f>> mol/kg or less, in runs 3 and 4 """
     + ("less than nothing" if max(B["volume_left_3"], B["volume_left_4"]) < 0 else "<<volume_left_3:.4f>> and <<volume_left_4:.4f>> or less") + """. A composition signal that reads
@@ -539,9 +539,9 @@ R2. For the apparatus the paper prints a spread of about 0.3 bed volumes in a bl
 In the CO2/N2 breakthrough of Fig. 5d the measured N2 also comes later than all four simulated lines, as the authors note (p. 129).""", **B)
 
 # %% [markdown]
-# **Against the static N2 loadings of the supplement.** SI Table 2 prints static N2 loadings of the authors at 0 and 25 °C, volumetric and gravimetric rows. They are interpolated to the N2 pressure of each run
-# (pressure times fraction) and, for the volumetric rows, to its temperature with $\ln q$ linear in $1/T$ between 0 and 25 °C (`Lab.static_n2`; no extrapolation). Gravimetric rows exist at 25 °C only, so their
-# temperature dependence is taken from the volumetric rows. The page's loading counts the N2 in the pores of the particles, and the static loading does not, so that N2 is added to it.
+# **Against the static N2 loadings of the supplement.** SI Table 2 prints static N2 loadings of the authors from 0 to 150 °C, volumetric (gas dosed) and gravimetric (sample weighed); the rows at 0 and 25 °C are used. They are interpolated to the N2 pressure of each run
+# (pressure times fraction) and, for the volumetric rows, to its temperature with $\ln q$ linear in $1/T$ between 0 and 25 °C (`Lab.static_n2`; no extrapolation). At 0 °C the table has no gravimetric rows,
+# so for these the temperature dependence is taken from the volumetric rows. The page's loading counts the N2 in the pores of the particles, and the static loading does not, so that N2 is added to it.
 
 # %%
 _ref = {m: np.array([lab.static_n2(k, m) + lab.pore_n2(k) for k in range(3)]) for m in ("volumetric", "gravimetric")}
@@ -549,10 +549,17 @@ print(f"{'y_N2 fed':>9} {'p_N2, bar':>9} {'Table 1':>8} {'balance':>8} {'F_out =
 for k in range(3):
     print(f"{lab.single[k, 3]:9.2f} {lab.single[k, 2] * lab.single[k, 3]:9.3f} {one['table'][k]:8.4f} {one['warm'][k]:8.4f} {one['flat'][k]:12.4f} | "
           + " | ".join(f"{_ref[m][k]:11.4f} {one['warm'][k] / _ref[m][k]:8.3f} {one['flat'][k] / _ref[m][k]:9.3f} {one['table'][k] / _ref[m][k]:12.3f}" for m in _ref))
+_s, _p = (np.array([f(k) for k in range(3)]) for f in (lab.static_n2, lab.pore_n2))
+_e, _b = 1 - one["row"] / _s, one["warm"] / (one["row"] + _p) - 1
+_fw = {m: one["flat"] * one["cold"] / _ref[m] for m in _ref}
 say("""Over the static volumetric rows with the N2 in the pores added the balance reads <<static_v_min:.2f>> to <<static_v_max:.2f>> times, over the gravimetric rows <<static_g_min:.2f>> to <<static_g_max:.2f>> times:
 level with or below the first and below the second. The plain assumption that the outlet flow equals the inlet flow reads <<static_flat_v_min:.2f>> to <<static_flat_v_max:.2f>> and <<static_flat_g_min:.2f>> to <<static_flat_g_max:.2f>>
-times, so against these rows the balance is closer than that assumption, where against Table 1 it is not. The two references differ: the last column of the printout gives Table 1 over each. The page does not decide between them.
-SI Table 2 does not name the method of a row; the rows are labelled from their pressure pattern (data sidecar).""", **B)
+times without the warm-bed factor (""" + f"{_fw['volumetric'].min():.2f} to {_fw['volumetric'].max():.2f} and {_fw['gravimetric'].min():.2f} to {_fw['gravimetric'].max():.2f}" + """ with it), so against these rows the balance is closer than that assumption, where against Table 1 it is not. The two references differ: the last column of the printout gives Table 1 over each. The page does not decide between them.
+SI Table 2 does not name the method of a row; the rows are labelled from the markers of Fig. 3b, squares gravimetric and circles volumetric (data sidecar). The lowest gravimetric ratio (0.25 N2) uses the row
+at 0.18 bar, below the 0.2 bar from which the paper says this balance can measure (p. 118). The paper calls the volumetric and gravimetric data consistent (p. 121).
+
+The EES isotherm, which the paper fits to its volumetric data (p. 127), gives with the constants of Table 2 """ + f"{_e.min():.0%} to {_e.max():.0%}" + """ less than the volumetric rows at these three states. With the N2 in the pores
+added, the balance is """ + f"{_b.min():.0%} to {_b.max():.0%}" + """ above EES, though not above the rows.""", **B)
 
 # %% [markdown]
 # ### R4. The column against the drawn lines, and fitted to the measured curves
