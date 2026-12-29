@@ -10642,7 +10642,7 @@ models:
       printed equations, it gives the printed steady states and redraws the load steps. The page shows why cutting the air at low load
       makes the outlet hotter and most of the cell colder, what that costs in voltage and temperature gradient, and, with the eigenvalues
       of the cell and of the loop, that the cell is stable where the controlled system is not. In a cell of 0.1 m, or with half of the
-      methane reformed upstream, the voltage loss at 0.2 A/cm2 disappears. A calculation; no stack was measured.
+      methane reformed upstream, the voltage loss at 0.2 A/cm2 disappears, but the steeper rise of the temperature does not. A calculation; no stack was measured.
     section: J
     status: planned
     tier: T1

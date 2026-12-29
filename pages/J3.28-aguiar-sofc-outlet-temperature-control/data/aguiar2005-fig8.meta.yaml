@@ -28,12 +28,14 @@ acquisition:
   operator: builder (Claude Opus 5.6, assisted)
   date: '2026-12-29'
   estimated_error: +-0.5 K (1 px); +-0.3 K from the axis fit
+  second_key: '8_0.3_inlet holds 13 points of the same thin curve over the first 1.2 cm from the inlet (x/L 0.0045 to 0.0296), read column by
+    column on the same embedded 200 ppi image by hand, with the same axes; 1 pixel = 0.5 K and 0.083 cm; no model value was used.'
 conditions: New steady state after the step from 0.5 to 0.3 A/cm2 with the fixed set-point. MODEL curve of the paper,
   not a measurement. The four other curves of the figure were not read.
 columns:
 - name: panel_curve
   unit: '-'
-  description: figure, load (A/cm2)
+  description: figure, load (A/cm2); key 8_0.3_inlet is the inlet end of the same curve
 - name: x_over_L
   unit: '-'
   description: position along the cell over its length

@@ -12,7 +12,7 @@ otherwise: current density in A/m2, temperature in K, length in m.
 * ``Options`` and the studies: the page's results as functions of one set of options, for the break table.
 """
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, fields, replace
 from functools import lru_cache
 
 import numpy as np
@@ -740,28 +740,33 @@ def drawn_run(T_curve, lam_curve, set_point, T0=1123.1, dt=2.0, t_end=1790.0):
     return dict(t=t, T=T, set_point=set_point, lam=lam_curve)
 
 
-def law_on_curve(run, gain, reset, derivative, filt, bias=8.93):  # codehealth: allow params -- controller constants
-    """Air ratio that controllers (arrays of constants) give for a drawn temperature, clipped to 2 to 14."""
+def law_on_curve(run, gain, reset, derivative, filt, bias=8.93, on_error=False):  # codehealth: allow params -- controller constants
+    """Air ratio that controllers (arrays of constants) give for a drawn temperature, clipped to 2 to 14.
+
+    The derivative acts on the measured temperature; ``on_error`` puts it on the error signal, as p. 140 describes it
+    (the error then starts from zero, so a lowered set-point gives a kick at time zero).
+    """
     t, T, h = run["t"], run["T"], run["t"][1] - run["t"][0]
     gain, reset, derivative, filt = (np.atleast_1d(np.asarray(v, float)) for v in (gain, reset, derivative, filt))
     e = T - run["set_point"]
     I = np.append(0.0, np.cumsum(0.5 * (e[1:] + e[:-1]) * h))
-    g, f = np.exp(-h / filt), np.full(filt.shape, T[0])
+    x = e if on_error else T
+    g, f = np.exp(-h / filt), np.full(filt.shape, 0.0 if on_error else T[0])
     lag = np.empty((len(t),) + filt.shape)
     lag[0] = f
     for i in range(1, len(t)):
-        f = g * f + (1 - g) * 0.5 * (T[i] + T[i - 1])
+        f = g * f + (1 - g) * 0.5 * (x[i] + x[i - 1])
         lag[i] = f
-    raw = bias + gain * (e[:, None] + I[:, None] / reset + derivative / filt * (T[:, None] - lag))
+    raw = bias + gain * (e[:, None] + I[:, None] / reset + derivative / filt * (x[:, None] - lag))
     return np.clip(raw, 2.0, 14.0)
 
 
-def controller_misfit(runs, loads, gain, reset, derivative, filt):  # codehealth: allow params -- controller constants
+def controller_misfit(runs, loads, gain, reset, derivative, filt, on_error=False):  # codehealth: allow params -- controller constants
     """Rms of the air ratio on every drawn run; the times hold at 0.5 A/cm2 and are proportional to 1/load."""
     out = []
     for run, load in zip(runs, loads):
         s = 0.5 / load
-        law = law_on_curve(run, gain, np.multiply(reset, s), np.multiply(derivative, s), np.multiply(filt, s))
+        law = law_on_curve(run, gain, np.multiply(reset, s), np.multiply(derivative, s), np.multiply(filt, s), on_error=on_error)
         at = np.clip(np.searchsorted(run["t"], run["lam"][:, 0]), 1, len(run["t"]) - 1)
         w = (run["lam"][:, 0] - run["t"][at - 1]) / (run["t"][at] - run["t"][at - 1])
         inside = run["lam"][:, 0] <= run["t"][-1]
@@ -817,7 +822,12 @@ OWN = replace(BASE, balance="closed")
 
 
 def check_inputs(cfg, outlet=None):
-    """Raise ValueError for an input outside the range in which the model was tried, or in another unit."""
+    """Raise ValueError for an input outside the range in which the model was tried, or in another unit.
+
+    Eight fields have their own range; every other numeric field must lie within a factor of 5 of its default in
+    ``BASE`` (fields whose default is zero are not checked). Nothing else is checked: not a combination of inputs, not
+    the plausibility of a result.
+    """
     ranges = {"j_mean": (1000.0, 7000.0, "A/m2 (0.2 A/cm2 is 2000 A/m2)"), "air": (1.5, 25.0, "oxygen fed per needed"),
               "use": (0.5, 0.9, "fraction"), "upstream": (0.0, 0.7, "fraction of the methane"),
               "L": (0.08, 0.5, "m (40 cm is 0.4 m)"), "T_fuel": (950.0, 1100.0, "K"), "T_air": (900.0, 1100.0, "K"),
@@ -826,6 +836,10 @@ def check_inputs(cfg, outlet=None):
         v = getattr(cfg, name)
         if not lo <= v <= hi:
             raise ValueError(f"{name} = {v} is outside {lo} to {hi}, {unit}")
+    for f in fields(cfg):                      # every other number: within a factor of 5 of its default (zero defaults left out)
+        v, d = getattr(cfg, f.name), getattr(BASE, f.name)
+        if f.name not in ranges and not isinstance(d, str) and d and not 0.2 <= v / d <= 5:
+            raise ValueError(f"{f.name} = {v} is more than a factor 5 from {d} (SI units, pressure in bar)")
     if cfg.balance == "paper":
         raise ValueError("use balance='closed' or 'reversible' for an own cell")
     if outlet is not None and not cfg.T_fuel + 20 <= outlet <= 1200:
@@ -923,6 +937,11 @@ class Options:
     number_conduct: float = 1.0     # conduction told to the conduction number over the one in the cell
     maxfev: int = 30
     keep_balance: bool = False      # the balance study with the paper's balance
+    design: float = 0.5             # design load, A/cm2: the loads of the page are quoted as shares of it
+    short_length: float = 0.1       # m, the short cell of R4
+    identity_factor: float = 4.0    # conduction of the cell of the full length that equals half the length, in the identity check
+    error_derivative: bool = False  # derivative action on the error signal (p. 140), not on the measured temperature
+    rises_first: int = 0            # study_rises: only the first so many variants (0: all)
 
 
 def at_load(cfg, load, **changes):
@@ -970,7 +989,41 @@ def study_rebuilt(run, o, data):
              (dict(use=0.85), 53.6), (dict(use=0.95), 59.8), (dict(j_mean=7500.0), 42.7)]
     out["efficiencies"] = [(efficiency(run.state(replace(b, air=8.5, **k), n)), printed) for k, printed in cases]
     out["c4_gap"] = max(abs(x - y) for x, y in out["efficiencies"])
+    out["limits"] = [limiting_current(run.th, b, u) for u in (0.5, 0.75, 0.85)]
+    out["lim_75"] = out["limits"][1]
+    out["inlet_drop"] = inlet_drop(s)
+    out["shares"] = heat_shares(run.th, s)
+    out["share_reform"] = out["shares"]["page"]
     return out
+
+
+def limiting_current(th, cfg, use, T=1073.0):
+    """Anode limiting current density (A/cm2) of a fully reformed fuel at fuel utilisation ``use``: 2 F D y P / (R T t)."""
+    g = composition(th, 0.0, 4 * use, T)
+    return 2 * F * cfg.D_anode * g["H2"] / sum(g.values()) * cfg.P * BAR / (R * T * cfg.t_anode) / 1e4
+
+
+def inlet_drop(state):
+    """Fall of the plate temperature behind the inlet (K): the plate at the inlet face (zero gradient, quadratic
+    extrapolation) minus its lowest value."""
+    T = state.T_P
+    return float((9 * T[0] - T[1]) / 8 - T.min())
+
+
+def heat_shares(th, state):
+    """Heat taken up by the reforming over the heat produced in the cell (%), under five definitions.
+
+    ``page``: over the heat released in the cell plate. ``net``: reforming and shift together. ``shift_added``: the heat
+    of the shift reaction counted as produced. ``net_shift_added``: both. ``hhv``: heat of condensing the product water
+    added to the heat produced (higher heating value of hydrogen).
+    """
+    h, c = state.heats(), state.cell
+    dx = c.cfg.L / c.n
+    ref, heat = h["reform"].sum() * dx, h["heat"].sum() * dx
+    shift = float((c.N_C * np.diff(np.append(c.feed["CO2"], h["gas"]["CO2"])) * th.H("shift", state.T_f)).sum())
+    latent = 44e3 * c.cfg.j_mean * c.cfg.L / (2 * F)
+    return {"page": 100 * ref / heat, "net": 100 * (ref + shift) / heat, "shift_added": 100 * ref / (heat - shift),
+            "net_shift_added": 100 * (ref + shift) / (heat - shift), "hhv": 100 * ref / (heat + latent)}
 
 
 def crossing(let, held):
@@ -983,11 +1036,20 @@ def crossing(let, held):
     return float(let.x[i] - d[i] * (let.x[i + 1] - let.x[i]) / (d[i + 1] - d[i]))
 
 
+def mean_voltage_terms(th, state):
+    """Mean open-circuit voltage and mean sum of the losses along the cell (V); their difference is the voltage."""
+    h = state.heats()
+    p = voltage_parts(th, state.cell.cfg, h["j"], h["T_p"], h["p"]["H2"], h["p"]["H2O"], h["p_O2"])
+    return float(p["open circuit"].mean()), float(sum(v.mean() for k, v in p.items() if k != "open circuit"))
+
+
 def compare(run, cfg, n, outlet=1123.0, rise=None):
     """Held against let go on one grid: voltage and temperature differences, steepest rises, crossing."""
     a, b = run.pair(cfg, n, outlet, rise)
     p, q = a.report(), b.report()
+    (oa, la_), (ob, lb) = (mean_voltage_terms(run.th, s) for s in (a, b))
     return {"dU": 1e3 * (q["U"] - p["U"]), "dT": q["Tmean"] - p["Tmean"], "drop": outlet - p["Tf"],
+            "d_open": 1e3 * (ob - oa), "d_loss": 1e3 * (lb - la_), "colder": float(np.mean(b.T_P < a.T_P)),
             "rise_let": p["grad"], "rise_held": q["grad"], "ratio": q["grad"] / p["grad"], "cross": crossing(a, b),
             "air_let": p["lam"], "air_held": q["lam"], "U_let": p["U"], "U_held": q["U"], "T_let": p["Tf"],
             "largest": float((b.T_P - a.T_P).min())}
@@ -999,6 +1061,7 @@ def study_message(run, o, data=None):
     e = extrapolate(o, lambda n: compare(run, at_load(o.base, 0.3), n))
     return {"c5_loss": -c["dU"], "c5_rise_let": c["rise_let"], "c5_rise_held": c["rise_held"], "c5_cross": c["cross"],
             "c5_drop": c["drop"], "c5_ratio": c["rise_held"] / c["rise_let"], "c5_dT": c["dT"], "c6_loss": -e["dU"],
+            "pct_02": 100 * 0.2 / o.design, "pct_03": 100 * 0.3 / o.design,
             "c6_gap": abs(-e["dU"] - 11.0), "c10_air": c["air_held"], "message": c, "at03": e}
 
 
@@ -1012,9 +1075,15 @@ def kept_profile(run, cfg, n, outlet=1123.0):
 def study_cause(run, o, data=None):
     """Mean plate temperature when only the air is cut, and when the current may move too."""
     def fun(n):
-        a, k, b = kept_profile(run, at_load(o.base, 0.2), n)
-        return {"cause_air": k.T_P.mean() - a.T_P.mean(), "cause_all": b.T_P.mean() - a.T_P.mean()}
-    return extrapolate(o, fun)
+        cfg = at_load(o.base, 0.2)
+        a, k, b = kept_profile(run, cfg, n)
+        c = Cell(run.th, replace(cfg, air=a.air), n, frozen=b.j).solve(b.z)      # the other order: the current moves first
+        colder = lambda s, r: float(np.mean(s.T_P < r.T_P))
+        return {"cause_air": k.T_P.mean() - a.T_P.mean(), "cause_all": b.T_P.mean() - a.T_P.mean(),
+                "cause_cur1": c.T_P.mean() - a.T_P.mean(),
+                "steps_colder": np.array([colder(k, a), colder(b, k), colder(c, a), colder(b, c)])}
+    out = extrapolate(o, fun)
+    return dict(out, steps_colder_min=float(out["steps_colder"].min()))
 
 
 def study_sign(run, o, data=None):
@@ -1037,7 +1106,10 @@ def study_curves(run, o, data):
         out.append((load, (end - 8.93) / total))
     four = np.array(out[:4])
     per = four[:, 1] / four[:, 0]
-    return {"c8_ratio": four[:, 1].max() / four[:, 1].min(), "c8_per_load": per.max() / per.min(), "integral": out}
+    jumps = [((law_on_curve(r, SECONDS_PID.gain, 100.0, 100.0, 100.0)[0, 0] if o.law_only else r["lam"][0, 1]) - 8.93)
+             / (r["T"][0] - r["set_point"]) for r in data["runs"][4:]]       # the two runs with a lowered set-point
+    return {"c8_ratio": four[:, 1].max() / four[:, 1].min(), "c8_per_load": per.max() / per.min(), "integral": out,
+            "c8_jump_gain": float(np.mean(jumps))}
 
 
 def load_step(run, o, load, set_point=None, ctrl=None, air=8.93, t_end=1800.0, dt=None):
@@ -1094,10 +1166,24 @@ def study_loop(run, o, data=None):
     return out
 
 
+JUMPED = {"gain": 0.0270, "reset": 57.5, "derivative": 42.2, "filter": 74.1}   # times at 0.5 A/cm2, s: least squares on the six runs with the jump of Fig. 10 as extra data
+
+
+def study_jump(run, o, data):
+    """The controller whose gain follows the jump of Fig. 10: rms of the air ratio on the six drawn runs, loop at 0.2 and 0.3 A/cm2 (1/ks)."""
+    q = JUMPED
+    misfit = controller_misfit(data["runs"], data["loads"], q["gain"] * o.gain_factor, q["reset"], q["derivative"], q["filter"])[:, 0]
+    out = {"jump_misfit": misfit, "jump_worst": float(misfit.max())}
+    for load, tag in ((0.2, "02"), (0.3, "03")):
+        ctrl = Controller(q["gain"], *(q[k] * 0.5 / load for k in ("reset", "derivative", "filter")))
+        out[f"c11_jump_{tag}"] = 1e3 * extrapolate(o, lambda n, c=ctrl, j=load: loop_value(run, o, j, c, n)).real
+    return out
+
+
 def study_count(run, o, data):
     """Random controllers that redraw the six drawn air ratios, and how many of them damp the loop."""
     P = draw_controllers(o.draws, o.seed)
-    worst = controller_misfit(data["runs"], data["loads"], *P).max(axis=0)
+    worst = controller_misfit(data["runs"], data["loads"], *P, on_error=o.error_derivative).max(axis=0)
     keep = np.flatnonzero(worst < 0.25)
     lin = [Linear(run.state(at_load(o.base, o.count_load), n, 1123.0)) for n in o.grids]
     s, real = 0.5 / o.count_load, []
@@ -1207,14 +1293,43 @@ def study_ends(run, o, data=None):
     """Conduction number at which the voltage change is zero, on the path of the length and of the conductivity."""
     L = zero_of(run, o, "L", 0.08, 0.4)
     lam = zero_of(run, o, "lam_I", 25.0, 900.0 if o.base.conduct < 1 else 400.0)
+    at_zero = extrapolate(o, lambda n: compare(run, at_load(o.base, 0.2, L=L), n, 1123.0, 100.0))
     return {"c18_length": number_at(run, o, L=L), "c18_conductivity": number_at(run, o, lam_I=lam),
-            "zero_L": L, "zero_lam_I": lam}
+            "zero_L": L, "zero_lam_I": lam, "zero_dT": at_zero["dT"], "zero_cross": at_zero["cross"]}
+
+
+def study_identity(run, o, data=None):
+    """Half the length against ``identity_factor`` times the conduction at the full length: same equations (mV)."""
+    short = voltage_change(run, o, L=o.base.L / 2)
+    equal = voltage_change(run, replace(o, base=replace(o.base, conduct=o.base.conduct * o.identity_factor)))
+    return {"c18_identity": abs(short - equal), "len_base": o.base.L}
+
+
+R4_PATHS = {"length": [dict(L=v) for v in (0.4, 0.3, 0.2, 0.15, 0.13, 0.1)],
+            "conductivity": [dict(lam_I=v) for v in (25.0, 50.0, 100.0, 200.0, 400.0)],
+            "length, half the conductivity": [dict(L=v, lam_I=12.5) for v in (0.2, 0.1)]}
+R4_UPSTREAM, R4_JOINT_L, R4_JOINT_U = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6), (0.1, 0.2, 0.4), (0.1, 0.3, 0.5)
+R4_OTHER = {"base": {}, "inlets at 973 K": dict(T_fuel=973.0, T_air=973.0), "fuel utilisation 0.85": dict(use=0.85),
+            "fuel utilisation 0.65": dict(use=0.65), "closed balance": dict(balance="closed")}
+
+
+def study_rises(run, o, data=None):
+    """Steepest rise held over let go at 0.2 A/cm2 (100 volumes) in every variant of R4: the smallest ratio."""
+    variants = [c for v in R4_PATHS.values() for c in v] + [dict(upstream=u) for u in R4_UPSTREAM] + [
+        dict(L=L, upstream=u) for L in R4_JOINT_L for u in R4_JOINT_U] + list(R4_OTHER.values())
+    ratios = []
+    for c in variants[:o.rises_first or None]:
+        cfg = at_load(o.base, 0.2, **c)
+        q = compare(run, cfg, 100, cfg.T_fuel + 100.0, 100.0)
+        ratios.append(q["rise_held"] / q["rise_let"])
+    return {"rise_ratio_min": min(ratios), "rise_ratios": ratios, "n_variants": len(ratios)}
 
 
 def study_short(run, o, data=None):
     """The cell of 0.1 m at 0.2 A/cm2, held against let go."""
-    c = extrapolate(o, lambda n: compare(run, at_load(o.base, 0.2, L=0.1), n, 1123.0, 100.0))
-    return {"c19_dU": c["dU"], "c19_dT": c["dT"], "short": c}
+    c = extrapolate(o, lambda n: compare(run, at_load(o.base, 0.2, L=o.short_length), n, 1123.0, 100.0))
+    return {"c19_dU": c["dU"], "c19_dT": c["dT"], "c19_cross": c["cross"], "c19_rise_held": c["rise_held"],
+            "len_short": o.short_length, "short": c}
 
 
 def study_upstream(run, o, data=None):
@@ -1234,6 +1349,18 @@ def study_balances(run, o, data=None):
         sets[name], out[f"loss_{name}"] = dict(c, loop=w.real), -c["dU"]
         out[f"gap_{name}"] = abs(enthalpy_gap(run.state(cfg, o.grids[-1], 1123.0)))
     return dict(out, sets=sets)
+
+
+def sensitivity(run, o, data, **changes):
+    """Voltage given up at 0.2 A/cm2 (mV), real part of the reference loop at 0.2 and 0.3 A/cm2 (1/ks) and rms of the
+    outlet temperature on the twelve printed states (K) for a cell with ``changes`` in its ``Config``."""
+    oo = replace(o, base=replace(o.base, **changes))
+    loops = [1e3 * extrapolate(oo, lambda n, j=j: loop_value(run, oo, j, reference_controller(run.th, at_load(oo.base, j)), n)).real
+             for j in (0.2, 0.3)]
+    dT = [run.state(at_load(oo.base, r.load_A_cm2, air=r.air_ratio), o.grid).report()["Tf"] - r.T_fuel_out_K
+          for r in data["states"].itertuples()]
+    loss = -extrapolate(oo, lambda n: compare(run, at_load(oo.base, 0.2), n)["dU"])
+    return {"loss": loss, "loop_02": loops[0], "loop_03": loops[1], "T_rms": rms(dT)}
 
 
 def study_set_point(run, o, data=None):
@@ -1316,4 +1443,5 @@ def isothermal(th, cfg, T, peak):
 STUDIES = {f.__name__[6:]: f for f in (study_rebuilt, study_message, study_cause, study_sign, study_curves, study_redraw,
                                        study_cell, study_loop, study_count, study_critical, study_growth,
                                        study_thermocouples, study_order, study_check, study_restarts, study_ends,
-                                       study_short, study_upstream, study_balances, study_set_point)}
+                                       study_short, study_upstream, study_balances, study_set_point, study_jump,
+                                       study_identity, study_rises)}

@@ -33,7 +33,7 @@ also:
     note: "Part I: Eqs. 1-41 (pp. 124-128), Tables 5 and 7 (pp. 127, 129), Figs. 7 and 8 (p. 131); journal page = PDF page + 119."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 165
+runtime_seconds: 191
 datasets:
   - aguiar2004-fig7-fig8.csv
   - aguiar2005-fig4.csv
@@ -56,15 +56,16 @@ validation:
 adds: >
   One Jacobian from the pymrm operators and NumJac serves the steady cell, the time steps and the linearised cell with its
   controller. The numerics are textbook. The page adds to the papers the split of the cooling into two steps, the cell length
-  and upstream reforming at which it ends, and the eigenvalues of the cell and of the loop.
+  and upstream reforming at which the voltage loss at 0.2 A/cm2 ends, and the eigenvalues of the cell and of the loop.
 
 agreement: >
   The rebuilt cell gives the printed steady states and redraws the drawn load steps with no fitted cell property; the gas
   conductivities and the thermochemistry are not printed and are chosen, the pressure rule and the controller are read from the
-  drawn curves. All of this is agreement between two calculations. One rule set before the run is missed: a few of the
-  controllers that redraw the curves are damped at the low load. The values are printed on the page and checked by CI.
+  drawn curves. All of this is agreement between two calculations. One expectation is missed: a few of the
+  controllers that redraw the curves are damped at the low load. Three printed results are not met: the anode limiting currents, the fall of the
+  plate temperature at the inlet and the share of the reforming heat. The values are printed on the page and checked by CI.
 
 caveats: >
-  No stack was measured. One co-flow cell; counter-flow and cross-flow were not computed. The critical conduction number holds
+  No stack was measured. One co-flow cell; counter-flow (computed in part I at 0.5 A/cm2) and cross-flow were not computed here. The critical conduction number holds
   for one feed and load. The steep fall of the plate temperature behind the inlet depends on the grid. The controller of the
   authors' program is inferred from figures.

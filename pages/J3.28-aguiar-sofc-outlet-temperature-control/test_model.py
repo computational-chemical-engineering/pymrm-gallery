@@ -41,7 +41,7 @@ def test_closed_balance_closes(run):
 
 def test_wrong_units_are_refused(run):
     """Loads in A/cm2, lengths in cm, percentages and a set-point below the inlet raise."""
-    for bad in (dict(j_mean=0.2), dict(L=40.0), dict(use=75.0), dict(upstream=10.0), dict(air=0.9)):
+    for bad in (dict(j_mean=0.2), dict(L=40.0), dict(use=75.0), dict(upstream=10.0), dict(air=0.9), dict(P=101325.0), dict(h=1.0)):
         with pytest.raises(ValueError):
             M.reuse_steady(run, replace(M.OWN, **bad))
     with pytest.raises(ValueError, match="set-point"):
@@ -51,3 +51,12 @@ def test_wrong_units_are_refused(run):
 def test_stored_claim(run):
     """A stored claim: the voltage given up at 0.2 A/cm2."""
     assert abs(M.study_message(run, M.Options())["c5_loss"] / load_claims(PAGE)["c5_loss"] - 1) < 1e-4
+
+
+def test_variants_of_the_page_are_not_refused():
+    """Every variant that R4 computes passes the input check of the reuse functions."""
+    variants = [c for v in M.R4_PATHS.values() for c in v] + [dict(upstream=u) for u in M.R4_UPSTREAM] + list(M.R4_OTHER.values())
+    for load in (1000.0, 2000.0, 3000.0, 7000.0):
+        for c in variants:
+            M.check_inputs(replace(M.OWN, j_mean=load, **c))
+    M.check_inputs(replace(M.OWN, conduct=0.5))
