@@ -1,0 +1,77 @@
+dataset_id: rate-constants-other-papers
+title: Constants of O + O + M, O + O2 + M, O + O3 and O + CO + M printed in other CO2 kinetics papers, in their printed
+  units
+status: complete
+provenance_tier:
+  tier: 2
+  note: Printed tables and one mechanism file.
+source:
+  authors:
+  - Aerts, R.
+  - Martens, T.
+  - Bogaerts, A.
+  year: 2012
+  title: Influence of Vibrational States on CO2 Splitting by Dielectric Barrier Discharges
+  container: The Journal of Physical Chemistry C 116(44), 23257-23273
+  doi: 10.1021/jp307525t
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image
+    is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+other_sources:
+- 'Koelman, Heijkers, Tadayon Mousavi, Graef, Mihailova, Kozak, Bogaerts and van Dijk 2017, Plasma Process. Polym. 14,
+  1600155, doi 10.1002/ppap.201600155: Table A3, p. 16 of 20'
+- 'Vermeiren and Bogaerts 2020, J. Phys. Chem. C 124, 18401, doi 10.1021/acs.jpcc.0c04257: supporting information, Table
+  S4, p. S-5'
+- 'Smith et al., GRI-Mech 3.0: file grimech30.dat from combustion.berkeley.edu/gri-mech'
+- 'Kotov, Kiefer and Hecimovic 2023, arXiv 2312.08808v1: Table 2, p. 7'
+acquisition:
+  method: transcribed from the printed table
+  resolution: as printed
+  tool: none (typed by hand)
+  procedure: Read on page images at 200 to 220 ppi; the GRI-Mech rows from the text file. Rows 74 and 76 of Aerts et
+    al. 2012 agree with the correction of 2014 (J. Phys. Chem. C 118, 28330).
+  operator: Claude Opus 5.6 (assisted; builder)
+  date: '2026-12-28'
+  estimated_error: none in the copy; the constants of 2012 and the GRI prefactor also stand in the check values, a second
+    transcription
+conditions: The caption of the table of Koelman et al. prints the units as m3s and m6s, taken as m3/s and m6/s. Aerts
+  et al. print no unit for reactions 66 and 76; cm6/s is taken, as for reaction 77. The gri30 row is the low-pressure limit of
+  O + CO (+M) in GRI-Mech 3.0, which is a fall-off reaction with collision efficiency 3.5 for CO2; its high-pressure limit
+  (1.8e10 cm3/mol/s with 2385 cal/mol, grimech30.dat lines 35 to 37) is not in this table, and the page takes it from the
+  file. The row of Kotov et al. (2023) takes its number from GRI-Mech (their reference 29), so it is not a second source.
+columns:
+- name: set
+  unit: '-'
+  description: source
+- name: constant
+  unit: '-'
+  description: name on the page (number of the reaction in Table 1 of Aerts et al. 2015)
+- name: label
+  unit: '-'
+  description: number or name in the source
+- name: A
+  unit: A_unit
+  description: prefactor
+- name: A_unit
+  unit: '-'
+  description: unit of A
+- name: n
+  unit: '-'
+  description: temperature exponent
+- name: Tref_K
+  unit: K
+  description: reference temperature
+- name: E
+  unit: E_unit
+  description: 'activation energy (K: E/R)'
+- name: E_unit
+  unit: '-'
+  description: unit of E
+- name: factor_CO2
+  unit: '-'
+  description: printed factor for CO2 as the third body; empty when none is printed
+- name: place
+  unit: '-'
+  description: where it is printed
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

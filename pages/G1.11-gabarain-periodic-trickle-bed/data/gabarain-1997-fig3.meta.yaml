@@ -1,0 +1,42 @@
+dataset_id: gabarain-1997-fig3
+title: 'Fig. 3: measured bed temperature in the pause (Gabarain et al. 1997)'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Gabarain, L.
+  - Castellari, A. T.
+  - Cechini, J.
+  - Tobolski, A.
+  - Haure, P.
+  year: 1997
+  title: Analysis of rate enhancement in a periodically operated trickle-bed reactor
+  container: AIChE Journal 43(1), 166-172
+  doi: 10.1002/aic.690430119
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi bilevel page bitmaps
+  figure: Fig. 3, journal page 169
+  tool: poppler pdfimages + the planner's script digitise_gabarain.py (numpy, scipy.ndimage), kept in the build
+    notes, not in the repository
+  procedure: Axes interpolated between the drawn ticks or gridlines; middle of the drawn line per half minute. No
+    model was used.
+  operator: plan agent (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-29'
+  estimated_error: +-0.5 C, +-0.1 min
+  completeness: the pause; the arrow heads and dashed lines between 6.0 and 7.5 min are left out
+conditions: MEASURED, thermocouple in the middle of the catalyst; split 0.5, period 40 min. The drawn line runs
+  through a few recorded points only.
+columns:
+- name: time_in_pause_min
+  unit: min
+  description: time since the liquid was switched off
+- name: temperature_C
+  unit: degC
+  description: temperature
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

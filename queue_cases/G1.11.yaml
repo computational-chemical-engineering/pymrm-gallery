@@ -1,15 +1,26 @@
 id: G1.11
 section: G
-title: Periodic/liquid-induced operation
 catalog_reference: Silveston & Hanika
 priority: P3
 tier: T2
-status: needs-paper
-source_decision: 'PARKED BY THE PLANNER 2026-12-28 FROM THE PAGE IMAGES. THE REVIEW PRINTS NO EQUATION, TABLE, RATE LAW OR PARAMETER LIST. ITS LEVER RULE
-  (P. 3375, FIG. 2) IS IN WORDS AND IN A SCHEMATIC WITHOUT AXIS NUMBERS, FROM HAURE ET AL. (1989). A MODEL BUILT FROM IT WOULD HAVE EVERY CONSTANT CHOSEN.
-  THE ONE USABLE DATA SET, FIG. 4, IS A REPRINT FROM GABARAIN ET AL. (1997).'
-structures: [S4]        # provisional: a transient particle; settle it on Gabarain et al. (1997)
+status: published
+title: "Gabarain et al. (1997): a trickle bed with the liquid switched off, and a model that uses more vapour than the gas brings"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-29 FROM THE PAGE IMAGES (PLAN 2). ORIGIN OF THE MODEL: GABARAIN ET AL. 1997, ON DISK, READ IN FULL (AICHE J 43(1) 166-172, PAGE = PDF + 165).
+  ALL EQUATIONS AND TABLE 4 ON P. 170; FOUR CONSTANTS ONLY BY CITATION, RECOVERED FROM THE DRAWN CURVES OF FIGS. 7A AND 8 WITH THE NIST VAPOUR PRESSURE. RESULTS ONLY AS FIGURES, DIGITISED BY THE
+  PLANNER. THE REVIEW SILVESTON AND HANIKA 2002 STAYS THE ORIGIN OF THE CATALOGUE ENTRY. CRITICAL PAGE: THE MODEL HAS NO BALANCE ON THE GAS.'
+structures: [S4, S7, S1]
 reference:
+  authors:
+  - Gabarain, L.
+  - Castellari, A. T.
+  - Cechini, J.
+  - Tobolski, A.
+  - Haure, P.
+  year: 1997
+  title: Analysis of rate enhancement in a periodically operated trickle-bed reactor
+  container: AIChE Journal 43(1) 166-172
+  doi: 10.1002/aic.690430119
+catalogue_reference:
   authors:
   - Silveston, P. L.
   - Hanika, J.
@@ -18,16 +29,12 @@ reference:
   container: Chemical Engineering Science 57(16) 3373-3385
   doi: 10.1016/S0009-2509(02)00206-3
 paper:
-  on_disk: /home/eajfpeters/papers/pymrm-gallery/Silveston2002-periodic-operation-trickle-bed-CES57-3373.pdf
+  on_disk: Gabarain1997-analysis-periodic-trickle-bed-AIChEJ43-166.pdf
   open_access: null
-  checked: '2026-12-28'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'Gabarain, Castellari, Cechini, Tobolski and Haure (1997), AIChE J. 43(1), 166-172, doi 10.1002/aic.690430119 (particle model and Fig. 4), and Haure,
-    Hudgins and Silveston (1989), AIChE J. 35(9), 1437-1444, doi 10.1002/aic.690350904 (lever rule, Figs. 1 and 2). Fallback: Khadilkar, Al-Dahhan and Dudukovic
-    (2005), Ind. Eng. Chem. Res. 44, 6354-6370, doi 10.1021/ie0402261. None on disk.'
-  artifacts: []
-notes: 'Review. Misprints: p. 3383 gives 600 s and 0.00026 Hz for the same runs; the Notation calls the period dimensionless. Evidence, scores of five page ideas and
-  the plan for the day the papers arrive: gallery-p-notes/g111_PLAN.md.'
-updated: '2026-12-28'
+  checked: '2026-12-29'
+blocker: null
+notes: 'Misprints: sign of the evaporation heat, holdup in mol where the balance needs a volume fraction, shortest period 10 min beside a point at 6 min, two measured points with two values
+  (Fig. 1 against Figs. 5 and 6). Khadilkar et al. 2005 list the gas flow as 900 mL/s; Gabarain et al. print 900 cm3/min five times. Also on disk: Haure et al. 1989, AIChE J. 35(9) 1437-1444,
+  doi 10.1002/aic.690350904. Not on disk and not needed: Castellari and Haure 1995, Goto and Smith 1975. Crossref
+  searched 2026-12-29 before publication: no correction registered for 10.1002/aic.690430119, 10.1002/aic.690350904 and 10.1016/S0009-2509(02)00206-3. Evidence: gallery-p-notes/g111_PLAN.md.'
+updated: '2026-12-29'

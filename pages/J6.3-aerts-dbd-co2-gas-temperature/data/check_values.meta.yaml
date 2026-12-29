@@ -1,0 +1,40 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (constants, stops, pulsed runs, gap temperatures and times)
+status: complete
+source:
+  authors:
+  - Aerts, R.
+  - Somers, W.
+  - Bogaerts, A.
+  year: 2015
+  title: 'Carbon dioxide splitting in a dielectric barrier discharge plasma: A combined experimental and computational
+    study'
+  container: ChemSusChem 8(4), 702-716
+  doi: 10.1002/cssc.201402818
+  access: The constants are those of Table 1 (PDF p. 9) and of the papers named in rate-constants-other-papers.meta.yaml;
+    the pulse scheme, the hand rule and the heat balance of the gap are the page's own, not the paper's. The values are
+    computed, not read from the paper.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second script, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script j63_check_values.py (numpy and scipy: LSODA between
+    pulses, BDF for the steady state and for the gap by the method of lines, quad for the gap means; no pymrm, no page
+    code), 2026-12-28; rows net_* come from the plan checker''s own network of all 17 reactions with explicit ions and
+    a resolved pulse'
+  date: '2026-12-28'
+  estimated_error: none beyond floating point for the closed forms; 1e-7 for the steady states; net_* are rounded to
+    three digits
+conditions: 1 atm, 300 to 450 K; pulses of 0.75 J/cm3 every 0.029 s; gap of 13 to 16.54 mm, walls at 300 K.
+notes: 92 rows; the script's output, unchanged. Rows X_*, p400_* and p300_* use the same pulse scheme as the page and
+  guard the transcription only; net_*, steady_*, gap_* and heat_* come from other routes.
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name (cm, s, K)
+- name: value
+  unit: '-'
+  description: value computed by the second script
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

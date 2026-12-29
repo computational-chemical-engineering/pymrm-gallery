@@ -946,3 +946,18 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 919 | 2026-12-28 | `J6.11` | "Compared with the set of X" when one pair of it was compared: a reader takes the whole set for tested. Name the part. |
 | 920 | 2026-12-28 | `J6.11` | Two constants compared at one temperature hide that the difference moves from one to the other: give both ends of the range. |
 | 921 | 2026-12-28 | `J6.11` | Constants that fit each other may come from one source: say so before using the fit as a second witness. |
+| 922 | 2026-12-29 | `J6.3` | A steady state reached by a long BDF integration drifts by 2e-4: solve it algebraically. |
+| 923 | 2026-12-29 | `J6.3` | Take the "stop" of a curve from the same model as the curve (pulsed or steady), and name the model at every number. |
+| 924 | 2026-12-29 | `J6.3` | Score a figure inside the range of validity that the source itself gives. |
+| 925 | 2026-12-29 | `J6.3` | An observed order above its window: add two finer grids and take the nonlinearity out before calling it a miss of the scheme. |
+| 926 | 2026-12-29 | `J6.3` | A length for plug flow needs the Peclet number and the laminar factor beside it; without conduction along the flow it was 9 times too short at 10 ml/min. |
+| 927 | 2026-12-29 | `J6.3` | "At equal energy" is not a condition: say per molecule or per volume at every comparison, also in the sensitivity runs. The conclusion about two constants changed with it. |
+| 928 | 2026-12-29 | `J6.3` | A factor between a model energy and a measured one per cm3 hides the reference state of the metered gas: 7 per cm3 was 9 to 10 per molecule. |
+| 929 | 2026-12-29 | `J6.3` | A number typed in the text and guarded by a bound twice as wide is not guarded: register it as a value. |
+| 930 | 2026-12-29 | `G1.11` | A closed balance and Newton success do not show a physical state: pause_model returned -2e5 min with a balance gap of 3e-12. Try a reuse function on beds with two parameters changed together, against the second route, and halve the step also on a state outside the model. |
+| 931 | 2026-12-29 | `G1.11` | Test the assumption under a headline by the factor at which the verdict flips (1.5), not by one chosen factor (3.5), and put that factor in the opening. |
+| 932 | 2026-12-29 | `G1.11` | "Saturated" needs its temperature: 5 K is a factor of 1.3; at a fixed molar gas flow the ratio is that of the vapour pressures, not of the concentrations. |
+| 933 | 2026-12-29 | `G1.11` | Units stated for a list of functions must hold for each of them: gain_bound with mol/s and min gave 58.8 for 1.43. Run each function in the units that the text names. |
+| 934 | 2026-12-29 | `G1.11` | When the page sends a reader to check a safety limit, print the measured extreme beside the model's, read on the image: the digitised file had left out the peak. |
+| 935 | 2026-12-29 | `G1.11` | Search for the smallest proof before the model: a balance on liquid and vapour alone already gives at most 1.43 to 1.56 against 1.86 measured. |
+| 936 | 2026-12-29 | `G1.11` | u/(u+delta) needs a Newton bound against its pole; a field that goes to zero needs `scale` in `newton`. |
