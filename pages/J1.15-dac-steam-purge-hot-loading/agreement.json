@@ -122,6 +122,36 @@
       "basis": "chosen",
       "note": "stirred cell low by, smallest flow"
     },
+    "mixed_paper_pct": {
+      "kind": "value",
+      "value": 3.4532106574319377,
+      "rtol": 0.05
+    },
+    "mixed_dev_co2": {
+      "kind": "value",
+      "value": 1.5845444035340197,
+      "rtol": 0.02
+    },
+    "mixed_dev_heat": {
+      "kind": "value",
+      "value": 0.7942165349019584,
+      "rtol": 0.02
+    },
+    "mixed_dev_bare": {
+      "kind": "value",
+      "value": 0.9971194458868795,
+      "rtol": 0.02
+    },
+    "mixed_A_co2": {
+      "kind": "value",
+      "value": 1.175134921098869,
+      "rtol": 0.02
+    },
+    "mixed_B_co2": {
+      "kind": "value",
+      "value": 1.138163100927131,
+      "rtol": 0.02
+    },
     "c6_cp": {
       "kind": "bound",
       "value": 2055.232297835091,
@@ -507,8 +537,17 @@
     "c2_ratio_equal": [
       "8"
     ],
-    "c11_co2": [
-      "1.8"
+    "mixed_paper_pct": [
+      "3"
+    ],
+    "mixed_dev_co2": [
+      "1.6"
+    ],
+    "mixed_dev_heat": [
+      "0.8"
+    ],
+    "mixed_B_co2": [
+      "1.1"
     ],
     "c11_one_change_co2": [
       "1.9"
@@ -521,9 +560,6 @@
     ],
     "c12_A_co2": [
       "1.3"
-    ],
-    "c12_B_co2": [
-      "1.2"
     ],
     "c12_A_heat": [
       "1.0"
@@ -610,6 +646,24 @@
     ],
     "c5_developers_steam": [
       "20 cells in place of the stirred cell"
+    ],
+    "mixed_paper_pct": [
+      "10 cells in place of the stirred cell, the gains"
+    ],
+    "mixed_dev_co2": [
+      "10 cells in place of the stirred cell, the gains"
+    ],
+    "mixed_dev_heat": [
+      "10 cells in place of the stirred cell, the gains"
+    ],
+    "mixed_dev_bare": [
+      "10 cells in place of the stirred cell, the gains"
+    ],
+    "mixed_A_co2": [
+      "10 cells in place of the stirred cell, the gains"
+    ],
+    "mixed_B_co2": [
+      "10 cells in place of the stirred cell, the gains"
     ],
     "c5_paper_none": [
       "paper's and developers' isotherms exchanged"
@@ -769,7 +823,7 @@
     ]
   },
   "rows": {
-    "defined": 27,
-    "recorded": 27
+    "defined": 28,
+    "recorded": 28
   }
 }
