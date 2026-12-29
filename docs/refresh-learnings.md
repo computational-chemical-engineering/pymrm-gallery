@@ -961,3 +961,9 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 934 | 2026-12-29 | `G1.11` | When the page sends a reader to check a safety limit, print the measured extreme beside the model's, read on the image: the digitised file had left out the peak. |
 | 935 | 2026-12-29 | `G1.11` | Search for the smallest proof before the model: a balance on liquid and vapour alone already gives at most 1.43 to 1.56 against 1.86 measured. |
 | 936 | 2026-12-29 | `G1.11` | u/(u+delta) needs a Newton bound against its pole; a field that goes to zero needs `scale` in `newton`. |
+| 937 | 2026-12-29 | `J3.23` | OH- needs a finer grid than CO2 beside the electrode: test the grid on each species that the page prints, not on the headline only. |
+| 938 | 2026-12-29 | `J3.23` | Print the absolute error (mM) beside a normalised score: dividing by the start hid a start that is 5.6 mM off in 1 M KHCO3. |
+| 939 | 2026-12-29 | `J3.23` | A curve that is left out of a score must be named with its number: Fig. S1e broke the scaling argument (spread 2.8, not 1.22) and the page said only "not used". |
+| 940 | 2026-12-29 | `J3.23` | The range of a closed formula needs every input of the function: `saturation_rule` was tested at 1 atm only, and the bullet above it offered 0.1 atm, where it is 22 % too low without an error. |
+| 941 | 2026-12-29 | `J3.23` | A ratio to the gas side cannot see a poor gas: say what a diagnostic number does not see beside the advice to use it. |
+| 942 | 2026-12-29 | `J3.23` | The paper behind a constant also prints its range (Sechenov's relation, usually good to about 2 mol/L): a value copied from a secondary source loses the range, and the page works above it. |

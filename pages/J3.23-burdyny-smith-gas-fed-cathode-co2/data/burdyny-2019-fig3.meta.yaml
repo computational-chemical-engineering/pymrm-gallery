@@ -1,0 +1,36 @@
+dataset_id: burdyny-2019-fig3
+title: "Burdyny and Smith (2019), Fig. 3: CO2 and pH at the cathode against current density"
+status: complete
+
+source:
+  authors: ["Burdyny, T.", "Smith, W. A."]
+  year: 2019
+  title: "CO2 reduction on gas-diffusion electrodes and why catalytic performance must be assessed at commercially-relevant conditions"
+  container: "Energy & Environmental Science 12, 1442-1453, p. 1446"
+  doi: "10.1039/C8EE03134G"
+  access: "publisher PDF (open access), embedded 300 ppi JPEG"
+  licence: "CC BY 3.0 (stated on p. 1442); points extracted, no figure image reproduced"
+
+conditions:
+  quantity: "CO2 concentration and local pH in the catalyst layer (H-cell: at the electrode); curves of the authors' model, not measurements"
+  system: "a, b: H-cell, 50 um diffusion layer; c, d: gas-fed catalyst layer of 100 nm with 200 um of liquid; Faradaic efficiency 90 %"
+  figure: "Fig. 3"
+
+acquisition:
+  method: digitised
+  tool: "numpy: colour segmentation of a 300 ppi rendering, middle of the coloured run in each pixel column followed along the curve, legend skipped, linear fit over +-1.2 mA/cm2 (H-cell 0.12) at the listed currents"
+  operator: "Claude Opus 5.6 (planner)"
+  date: 2026-12-29
+  calibration: "frame lines (x 0 to 30 or 225 mA/cm2; y 0 to 40 mM, pH 0 to 15), checked against the tick marks; points overlaid on the figure and inspected"
+  resolution: "0.08 mM and 0.03 pH per pixel (300 ppi)"
+  estimated_error: "0.1 mM, 0.03 pH, 0.5 mA/cm2 (steep parts of the pH curves: use the current); one pixel is 0.08 mM and 0.03 pH"
+  notes: >
+    Read by the plan agent of this page with a numpy script that is not stored with the page.
+    Current 0 stands for the leftmost drawn part below 4 mA/cm2 (gas-fed panels). Points where one curve hides another are left out.
+
+columns:
+  - {name: panel, unit: "-", description: "panel of the figure"}
+  - {name: quantity, unit: "-", description: "co2_mM or pH"}
+  - {name: electrolyte, unit: "-", description: "legend of the figure"}
+  - {name: current_mA_cm2, unit: mA/cm2, description: "current density"}
+  - {name: value, unit: "mM or pH", description: "read value"}
