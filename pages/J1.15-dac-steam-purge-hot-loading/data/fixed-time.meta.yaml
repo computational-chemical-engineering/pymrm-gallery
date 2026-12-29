@@ -1,0 +1,42 @@
+dataset_id: fixed-time
+title: Cycles at a fixed desorption time
+status: complete
+source:
+  authors:
+  - PyMRM Gallery contributors
+  year: 2026
+  title: Stored runs of the model of this page
+  container: computed for this page, not data from a paper
+  access: open
+  licence: computed values
+acquisition:
+  method: computed offline with model.py of this page; COMPUTED, not measured
+  resolution: 7 significant digits
+  tool: data/make_tables.py in this folder
+  operator: builder (Claude Opus 5.6, assisted)
+  date: '2026-12-29'
+  estimated_error: time steps 0.15 % on the production; the grid error is removed on the page by extrapolation
+conditions: Bed and operation of Stampi-Bombelli et al. (2020), 50 mbar; desorption 12,000 s for the paper's isotherm,
+  8000 s for the others. Used for the check values.
+columns:
+- name: law
+  unit: '-'
+  description: isotherm
+- name: steam_mol_s
+  unit: mol/s
+  description: steam flow
+- name: t4_s
+  unit: s
+  description: desorption time
+- name: cells
+  unit: '-'
+  description: cells
+- name: production_kg_h
+  unit: kg/h
+  description: CO2 leaving in the desorption step over the cycle time
+- name: heat_J_kg
+  unit: J/kg
+  description: heat from the jacket and in the steam per kg of CO2
+- name: swing_mol_kg
+  unit: mol/kg
+  description: CO2 leaving in the desorption step

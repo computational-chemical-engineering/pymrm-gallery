@@ -1,0 +1,42 @@
+dataset_id: stampi2020-fig1a-markers
+title: Fig. 1a (the panel with the CO2 isotherms) of Stampi-Bombelli et al. (2020)
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Stampi-Bombelli, V.
+  - van der Spek, M.
+  - Mazzotti, M.
+  year: 2020
+  title: Analysis of direct capture of CO2 from ambient air via steam-assisted temperature-vacuum swing adsorption
+  container: Adsorption 26, 1183-1197
+  doi: 10.1007/s10450-020-00249-w
+  access: Open access (CC BY 4.0). No PDF and no page image is stored in this repository.
+  licence: CC BY 4.0; points re-plotted, no figure image reproduced
+acquisition:
+  method: digitised
+  figure: Fig. 1a (the panel with the CO2 isotherms), journal page 1187
+  tool: poppler pdfimages/pdftoppm, numpy, scipy.ndimage (the planner's scripts make_data.py and digitising code,
+    kept in the build notes, gallery-p-notes/j115_data/, not in the repository)
+  procedure: Native 300 ppi image; centre of the bounding box of every solid marker that stands free. Markers below
+    8 kPa (343 K) and those that touch others are left out.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-29'
+  estimated_error: +-0.005 mol/kg, +-0.2 kPa
+  resolution: 300 ppi page image
+conditions: Dry CO2 loadings measured by Gebald et al. (2014), as re-plotted by the source.
+columns:
+- name: T_K
+  unit: K
+  description: temperature
+- name: p_CO2_kPa
+  unit: kPa
+  description: CO2 pressure
+- name: q_CO2_mol_kg
+  unit: mol/kg
+  description: CO2 loading
+use: Measured dry points in the isotherm figure.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

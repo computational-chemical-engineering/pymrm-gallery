@@ -1,0 +1,35 @@
+dataset_id: dry-scan
+title: Dry heating run for a range of rates and start loadings
+status: complete
+source:
+  authors:
+  - PyMRM Gallery contributors
+  year: 2026
+  title: Stored runs of the model of this page
+  container: computed for this page, not data from a paper
+  access: open
+  licence: computed values
+acquisition:
+  method: computed offline with model.py of this page; COMPUTED, not measured
+  resolution: 7 significant digits
+  tool: data/make_tables.py in this folder
+  operator: builder (Claude Opus 5.6, assisted)
+  date: '2026-12-29'
+  estimated_error: 0.01 K
+conditions: Square bed of Wurzbacher et al. (2016), 62 mbar, 12 x 12 cells on a quarter, time step 60 s.
+columns:
+- name: law
+  unit: '-'
+  description: isotherm
+- name: start_mol_kg
+  unit: mol/kg
+  description: CO2 loading at the start
+- name: k_1_s
+  unit: 1/s
+  description: CO2 uptake rate
+- name: rms_K
+  unit: K
+  description: rms difference from the measured centre temperature after 30 min
+- name: released_mol_kg
+  unit: mol/kg
+  description: CO2 that left

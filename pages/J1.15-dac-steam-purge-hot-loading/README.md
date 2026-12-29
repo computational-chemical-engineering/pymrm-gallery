@@ -1,0 +1,24 @@
+# J1.15: Steam purge in direct air capture: the hot isotherm decides whether it pays
+
+Direct air capture takes CO2 out of air with a solid sorbent and gets it back by heating the sorbent under vacuum. Steam that flows through the bed in the hot step (a steam purge) dilutes the gas, so that more CO2 comes off, but it costs heat. Stampi-Bombelli et al. (2020) simulate this cycle with and without steam. The page rebuilds it in pymrm and runs it with two printed isotherms of the same sorbent and with two combinations of its own.
+
+- **Structures:** `S4`, `S6`, `S7`, `S10` (packed bed through a cycle, gas and sorbent coupled, with heat)
+- **Reference:** V. Stampi-Bombelli, M. van der Spek and M. Mazzotti, Adsorption 26, 1183-1197 (2020), doi `10.1007/s10450-020-00249-w` (journal page = PDF page + 1182). The authors corrected three constants of Table 2 in 2022 (Adsorption 28, 105, doi `10.1007/s10450-021-00351-7`); the page uses the corrected ones. The developers of the sorbent: J. A. Wurzbacher et al., Chem. Eng. J. 283, 1329-1338 (2016), doi `10.1016/j.cej.2015.08.035`, with its supporting information; Wurzbacher et al., Environ. Sci. Technol. 46, 9191-9198 (2012), doi `10.1021/es301953k`; C. Gebald et al., Environ. Sci. Technol. 48, 2497-2504 (2014), doi `10.1021/es404430g`. That steam needs accurate binary isotherms at high temperature is said by Stampi-Bombelli and Mazzotti, Ind. Eng. Chem. Res. 63, 19728-19743 (2024), p. 19740, doi `10.1021/acs.iecr.4c02303`.
+- **Data:** Table 1 of Gebald et al. and the closed cycles of 2012 (printed, tier 2); points read from figures (DIGITISED, tier 4); stored runs of the page's own model (COMPUTED) and independent check values. Each file has a provenance sidecar.
+- **Status:** planned in `models.yaml` (set to published at publication)
+- **Runtime:** see `meta.yaml` `runtime_seconds`
+
+## Finding
+
+**Whether a steam purge pays in direct air capture depends on how much CO2 the hot, humid sorbent gives up when steam dilutes the gas, and for this sorbent, an amine on cellulose, that loading is extrapolated, not measured.** In the simulated cycle of Stampi-Bombelli et al. (2020), which regenerates the sorbent with heat (`95 °C`) and vacuum (`50 mbar`), the smallest steam flow adds 6 <!-- claim: small_gain_pct --> % CO2 per hour and takes half as much heat again per kg. The isotherm (the equilibrium loading) printed by the developers of the sorbent, like theirs fitted to data up to `70 °C`, leaves about eight times as much CO2 on the dry sorbent at `95 °C` and `50 mbar` of CO2: in the same cycle the same steam then gives 1.8 <!-- claim: c11_co2 --> times the CO2 for 0.7 <!-- claim: c11_heat --> times the heat, or only 1.2 <!-- claim: c12_B_co2 --> to 1.3 <!-- claim: c12_A_co2 --> times for about the same heat if water still binds extra CO2 when hot. A dry heating run, started from the measured loading, agrees with the developers' isotherm; the runs with humid sorbent do not decide. So test the bed itself: hold the hot step until no more CO2 comes, then open a little steam for an hour; the extra CO2, as a fraction of what came before, is close to the gain in hourly production.
+
+- **The paper in its own terms.** Without steam the page finds 9.2 <!-- claim: c4_large_less --> % less CO2 per hour and 71 <!-- claim: c4_large_heat_less --> % less heat per kg than with the largest flow; the paper prints `9 %` and `70 %` (p. 1194).
+- **Water.** The two cases with little gain are the page's own combinations: the developers' dry isotherm with the paper's form for water. At a slower hot uptake rate they take more heat.
+- **Metal.** Without the wall the heat ratio is 0.87 <!-- claim: c13_developers --> for the developers' isotherm, 1.84 <!-- claim: c13_paper --> for the paper's.
+- **Dry run.** Held at the measured start loading, the developers' isotherm follows the measured temperature to 0.55 <!-- claim: c8_developers --> K, the paper's to 1.10 <!-- claim: c8_paper_best --> K at its best rate. With a free start the paper's reaches 0.15 <!-- claim: c8_paper_free --> K, so the start loading carries this conclusion.
+- **The test.** With the paper's slow rate CO2 still comes after two hours; counting it reads 0.20 <!-- claim: c10_wrong_reading --> instead of 0.04 <!-- claim: c10_paper -->. A small leak acts like steam.
+- **Limits.** All cycles are simulations. Which isotherm holds for hot, humid sorbent is open.
+
+## Files
+
+`index.py` (the notebook source, paired with `index.ipynb`), `model.py` (the isotherms, the bed and its cycle, the best desorption time, the steam test, the dry heating run, and the reuse functions `steam_gain` and `steam_test_extra`), `test_model.py`, `data/` (tables, digitised points, stored runs with the script `make_tables.py` that makes them, and check values, each table with a provenance sidecar).

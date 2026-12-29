@@ -1,0 +1,53 @@
+dataset_id: steam-tests
+title: Simulated steam tests and the gain of the cycle
+status: complete
+source:
+  authors:
+  - PyMRM Gallery contributors
+  year: 2026
+  title: Stored runs of the model of this page
+  container: computed for this page, not data from a paper
+  access: open
+  licence: computed values
+acquisition:
+  method: computed offline with model.py of this page; COMPUTED, not measured
+  resolution: 7 significant digits
+  tool: data/make_tables.py in this folder
+  operator: builder (Claude Opus 5.6, assisted)
+  date: '2026-12-29'
+  estimated_error: compare the rows "page" and "page, 20 cells"
+conditions: 10 cells unless the bed column says 20; the test is described on the page.
+columns:
+- name: bed
+  unit: '-'
+  description: bed and operation
+- name: law
+  unit: '-'
+  description: isotherm
+- name: k_hot_1_s
+  unit: 1/s
+  description: CO2 uptake rate when hot
+- name: steam_mol_s
+  unit: mol/s
+  description: steam flow of the test and of the cycle
+- name: before_mol_kg
+  unit: mol/kg
+  description: CO2 that left before the steam is opened
+- name: with_steam_mol_kg
+  unit: mol/kg
+  description: CO2 in the hour with steam
+- name: without_mol_kg
+  unit: mol/kg
+  description: CO2 in the same hour without steam
+- name: cold_before_mol_kg
+  unit: mol/kg
+  description: the same three for a test started at the end of the heating step
+- name: cold_with_mol_kg
+  unit: mol/kg
+  description: see cold_before_mol_kg
+- name: cold_without_mol_kg
+  unit: mol/kg
+  description: see cold_before_mol_kg
+- name: gain
+  unit: '-'
+  description: production with that steam flow over production without, minus 1

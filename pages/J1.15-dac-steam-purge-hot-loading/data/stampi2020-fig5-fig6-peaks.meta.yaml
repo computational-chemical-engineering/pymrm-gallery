@@ -1,0 +1,49 @@
+dataset_id: stampi2020-fig5-fig6-peaks
+title: Figs. 5b and 6b of Stampi-Bombelli et al. (2020)
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Stampi-Bombelli, V.
+  - van der Spek, M.
+  - Mazzotti, M.
+  year: 2020
+  title: Analysis of direct capture of CO2 from ambient air via steam-assisted temperature-vacuum swing adsorption
+  container: Adsorption 26, 1183-1197
+  doi: 10.1007/s10450-020-00249-w
+  access: Open access (CC BY 4.0). No PDF and no page image is stored in this repository.
+  licence: CC BY 4.0; points re-plotted, no figure image reproduced
+acquisition:
+  method: digitised
+  figure: Figs. 5b and 6b, journal page 1193
+  tool: poppler pdfimages/pdftoppm, numpy, scipy.ndimage (the planner's scripts make_data.py and digitising code,
+    kept in the build notes, gallery-p-notes/j115_data/, not in the repository)
+  procedure: Native 300 ppi images enlarged four times; top of each curve (centre of the line), abscissa at the
+    top.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-29'
+  estimated_error: +-0.01e-5 kg/h, +-0.5 MJ/kg
+  resolution: 300 ppi page image
+conditions: 'MODEL results of the source: highest CO2 production over the desorption time, and the heat per kg CO2
+  there.'
+columns:
+- name: p_L_mbar
+  unit: mbar
+  description: evacuation pressure
+- name: F_s_cm3_s
+  unit: cm3/s
+  description: steam flow as labelled
+- name: production_1e-5_kg_h
+  unit: 1e-5 kg/h
+  description: CO2 production
+- name: heat_MJ_kg
+  unit: MJ/kg
+  description: specific thermal energy
+- name: figure
+  unit: '-'
+  description: panel
+use: Scores the rebuilt cycle; drawn points of the headline figure.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
