@@ -1,0 +1,13 @@
+table,case,load_A_cm2,air_ratio,T_fuel_out_K,voltage_V
+3,initial,0.5,8.93,1123,0.664
+3,open loop,0.3,8.93,1093.2,0.733
+3,open loop,0.4,8.93,1108.6,0.695
+3,open loop,0.6,8.93,1137.2,0.638
+3,open loop,0.7,8.93,1150.8,0.616
+4,open loop,0.2,8.93,1076.2,0.783
+4,fixed set-point,0.3,6.10,1123.2,0.722
+3,fixed set-point,0.4,7.47,1123,0.691
+3,fixed set-point,0.6,10.5,1123,0.640
+3,fixed set-point,0.7,12.3,1123,0.617
+4,adjustable set-point,0.2,9.48,1073.1,0.784
+4,adjustable set-point,0.3,8.29,1098.1,0.731

@@ -6149,7 +6149,7 @@ models:
       and equilibrium constants. The comparisons also use C2.1's equilibrium correlation and an SVNA enthalpy band. The comparison is with the authors' simulated outlets; no measured data are
       judged.
     page: pages/D3.8-degroote-froment-cpox-adiabatic-reformer/
-    related: [D3.1, C2.1, I1.9, D3.7, D3.5, J3.27, H1.11, J3.26]
+    related: [D3.1, C2.1, I1.9, D3.7, D3.5, J3.27, H1.11, J3.26, J3.28]
 
   - id: D3.9
     slug: korsten-hoffmann-hds-trickle-bed
@@ -6247,7 +6247,7 @@ models:
     data: {tier: 6, method: digitised, status: placeholder}
     note: >
       Digitised points are the authors' own simulations. The plant recording of Fig. 1 is not used.
-    related: [D3.2, D2.6, D2.4, I1.21]
+    related: [D3.2, D2.6, D2.4, I1.21, J3.28]
 
   - id: D3.13
     slug: geisselbrecht-lohc-evaporation
@@ -10019,7 +10019,7 @@ models:
       Read in full from the page images (300 ppi). Channel heat transfer coefficients, channel heights, effective in-plane conductivity
       and the area of the reforming rate are not printed; the page sets the conduction number and the area factor on the
       cross-flow case, chooses the rest with all of Table 2 in view, and scans them. Stack ends, load change and recycling are not treated.
-    related: [J3.1, J3.6, D3.1, D3.8, C2.1, J3.26]
+    related: [J3.1, J3.6, D3.1, D3.8, C2.1, J3.26, J3.28]
 
   - id: J3.9
     slug: marangio-pem-electrolyser-pressure
@@ -10581,7 +10581,7 @@ models:
     predicts: [current density and gas composition along the fuel channel, pressure rise in the anode, current with equilibrated and with frozen reforming]
     pymrm_api: [construct_grad, construct_div, BlockLayout, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
     data: {tier: 4, method: digitised, status: complete}
-    related: [A4.3, A4.5, D3.1, D3.8, J3.1, J3.6, J3.26]
+    related: [A4.3, A4.5, D3.1, D3.8, J3.1, J3.6, J3.26, J3.28]
 
   - id: J3.48
     slug: msmr-open-circuit-potential
@@ -10662,7 +10662,40 @@ models:
     predicts: [cell voltage at a given current, temperature and current density along the cell, voltage and outlet temperature of an aged stack against a cell held at fixed temperature]
     pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, checks.observed_orders, checks.check_jacobian, checks.find_roots]
     data: {tier: 6, method: digitised, status: complete}
-    related: [J3.8, J3.9, J3.27, J3.1, D3.8, H1.14]
+    related: [J3.8, J3.9, J3.27, J3.1, D3.8, H1.14, J3.28]
+
+  - id: J3.28
+    slug: aguiar-sofc-outlet-temperature-control
+    title: "Aguiar et al. (2005): why keeping the outlet hot at low load cools most of a long, methane-fed, co-flow fuel cell"
+    description: >
+      The dynamic one-dimensional co-flow solid oxide fuel cell of Aguiar, Adjiman and Brandon, with internal reforming, two gas streams, cell
+      and interconnect under one voltage, and the controller that holds the fuel outlet temperature with the air flow. Rebuilt from the
+      printed equations, it gives the printed steady states and redraws the load steps. The page shows why cutting the air at low load
+      makes the outlet hotter and most of the cell colder, what that costs in voltage and temperature gradient, and, with the eigenvalues
+      of the cell and of the loop, that the cell is stable where the cell with the controller, as read from the paper's curves, is not. In a cell of 0.1 m, or with half of the
+      methane reformed upstream, the voltage loss at 0.2 A/cm2 disappears, but the steeper rise of the temperature does not. A calculation; no stack was measured.
+    section: J
+    status: published
+    page: pages/J3.28-aguiar-sofc-outlet-temperature-control/
+    tier: T1
+    priority: P2
+    structures: [S4, S7, S10]
+    phases: [gas-solid]
+    reference:
+      authors: ["Aguiar, P.", "Adjiman, C. S.", "Brandon, N. P."]
+      year: 2005
+      container: "Journal of Power Sources 147, 136-147"
+      doi: 10.1016/j.jpowsour.2005.01.017
+    also:
+      - authors: ["Aguiar, P.", "Adjiman, C. S.", "Brandon, N. P."]
+        year: 2004
+        container: "Journal of Power Sources 138, 120-136"
+        doi: 10.1016/j.jpowsour.2004.06.040
+        note: "Part I: the equations, all cell data and the steady results."
+    predicts: [cell voltage and temperatures along the cell at a given load and air ratio, response to a load step with and without temperature control, stability limit of the outlet temperature controller]
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, checks.observed_orders, checks.check_jacobian]
+    data: {tier: 6, method: digitised, status: complete}
+    related: [J3.8, J3.26, J3.27, D3.11, D3.8]
 
   - id: J4.1
     slug: monod

@@ -1,0 +1,879 @@
+{
+  "page": "J3.28",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_plate_max": {
+      "kind": "bound",
+      "value": 1135.4159798887138,
+      "min": 1133.5,
+      "max": 1136.5,
+      "basis": "chosen",
+      "note": "K; printed 1135 (part I, p. 131)"
+    },
+    "c1_plate_min": {
+      "kind": "bound",
+      "value": 981.1513610576543,
+      "min": 979.5,
+      "max": 982.5,
+      "basis": "chosen",
+      "note": "K; printed 981"
+    },
+    "c1_fuel_min": {
+      "kind": "bound",
+      "value": 970.0124172342728,
+      "min": 967.5,
+      "max": 970.5,
+      "basis": "chosen",
+      "note": "K; printed 54 K below 1023 K"
+    },
+    "c2_T_rms": {
+      "kind": "bound",
+      "value": 1.2630128538940983,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "K, 12 printed states"
+    },
+    "c2_T_max": {
+      "kind": "bound",
+      "value": 3.1655222236888676,
+      "max": 4.0,
+      "basis": "chosen",
+      "note": "K"
+    },
+    "c2_U_max": {
+      "kind": "bound",
+      "value": 4.227806038783921,
+      "max": 6.0,
+      "basis": "chosen",
+      "note": "mV"
+    },
+    "c3_T_PEN": {
+      "kind": "bound",
+      "value": 0.8509115138567369,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "K rms, DIGITISED Fig. 7 of part I"
+    },
+    "c3_T_fuel": {
+      "kind": "bound",
+      "value": 0.7165086263066945,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "K rms, DIGITISED"
+    },
+    "c3_T_I": {
+      "kind": "bound",
+      "value": 0.8121231618179927,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "K rms, DIGITISED"
+    },
+    "c3_T_air": {
+      "kind": "bound",
+      "value": 0.6998413159106877,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "K rms, DIGITISED"
+    },
+    "c3_j": {
+      "kind": "bound",
+      "value": 0.0033725963193877756,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "A/cm2 rms, DIGITISED Fig. 8 of part I"
+    },
+    "c3_fig8": {
+      "kind": "value",
+      "value": 2.063845100393373,
+      "rtol": 0.001,
+      "note": "K rms, DIGITISED Fig. 8 of part II, 0.3 A/cm2; no threshold"
+    },
+    "c4_gap": {
+      "kind": "bound",
+      "value": 0.21630257714625856,
+      "max": 0.4,
+      "basis": "chosen",
+      "note": "points of %, six efficiencies of part I"
+    },
+    "c5_loss": {
+      "kind": "bound",
+      "value": 27.063402423947338,
+      "min": 20.0,
+      "basis": "chosen",
+      "note": "mV given up at 0.2 A/cm2"
+    },
+    "c5_rise_let": {
+      "kind": "bound",
+      "value": 4.6306794508273015,
+      "max": 6.0,
+      "basis": "chosen",
+      "note": "K/cm"
+    },
+    "c5_rise_held": {
+      "kind": "bound",
+      "value": 14.002085633577734,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "K/cm"
+    },
+    "c5_cross": {
+      "kind": "bound",
+      "value": 0.8447099952391661,
+      "min": 0.8,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "x/L up to which the held cell is colder"
+    },
+    "c5_drop": {
+      "kind": "value",
+      "value": 46.33075826270942,
+      "rtol": 0.001,
+      "note": "K, outlet cools when let go"
+    },
+    "c5_ratio": {
+      "kind": "value",
+      "value": 3.023764823772496,
+      "rtol": 0.001,
+      "note": "steepest rise, held over let go"
+    },
+    "c5_dT": {
+      "kind": "value",
+      "value": -23.977402483593096,
+      "rtol": 0.001,
+      "note": "K, mean cell plate"
+    },
+    "cause_air": {
+      "kind": "value",
+      "value": -5.46413772474591,
+      "rtol": 0.001,
+      "note": "K, less air with the current profile kept"
+    },
+    "c6_loss": {
+      "kind": "value",
+      "value": 12.55725208490366,
+      "rtol": 0.001,
+      "note": "mV at 0.3 A/cm2"
+    },
+    "c6_gap": {
+      "kind": "bound",
+      "value": 1.5572520849036593,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "mV from the printed 11 mV"
+    },
+    "c7_outlet": {
+      "kind": "bound",
+      "value": -22.68830287991115,
+      "max": -15.0,
+      "basis": "chosen",
+      "note": "K per unit of air ratio"
+    },
+    "c7_mean": {
+      "kind": "bound",
+      "value": 11.743477439701474,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "K per unit of air ratio"
+    },
+    "c7_three": {
+      "kind": "bound",
+      "value": 17.4075983005908,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "K per unit of air ratio, three thermocouples"
+    },
+    "c8_ratio": {
+      "kind": "bound",
+      "value": 2.2397642439390495,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "DIGITISED: largest over smallest integral gain"
+    },
+    "c8_per_load": {
+      "kind": "bound",
+      "value": 1.1146929090347872,
+      "max": 1.3,
+      "basis": "chosen",
+      "note": "DIGITISED: the same per load"
+    },
+    "c9_03": {
+      "kind": "bound",
+      "value": 1.0982204725847426,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "K rms, DIGITISED"
+    },
+    "c9_07": {
+      "kind": "bound",
+      "value": 0.6407800016352517,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "K rms, DIGITISED"
+    },
+    "c9_02": {
+      "kind": "bound",
+      "value": 0.9338188399057751,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "K rms, DIGITISED, set-point 1073 K"
+    },
+    "c10_worst": {
+      "kind": "bound",
+      "value": -0.47338316464028946,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "1/ks, cell alone, largest of 0.1, 0.2, 0.3, 0.5, 0.7 A/cm2"
+    },
+    "c10_air": {
+      "kind": "value",
+      "value": 5.038669036829362,
+      "rtol": 0.001,
+      "note": "air ratio held at 0.2 A/cm2; allowed 2 to 14"
+    },
+    "c11_ref_02": {
+      "kind": "bound",
+      "value": 0.8070413411003258,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "1/ks, reference controller, 0.2 A/cm2"
+    },
+    "c11_fit_02": {
+      "kind": "bound",
+      "value": 0.8534855904669572,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "1/ks, fitted controller, 0.2 A/cm2"
+    },
+    "c11_ref_03": {
+      "kind": "bound",
+      "value": -0.5880096896403685,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "1/ks, reference controller, 0.3 A/cm2"
+    },
+    "c11_fit_03": {
+      "kind": "bound",
+      "value": -0.4332136606590878,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "1/ks, fitted controller, 0.3 A/cm2"
+    },
+    "c11_not_growing": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.010941777812593456,
+      "min_margin": 0.001,
+      "note": "expected 0, MISSED; margin in 1/ks"
+    },
+    "c11_kept": {
+      "kind": "exact",
+      "value": 200,
+      "margin": 0.00028596200888750256,
+      "min_margin": 1e-07,
+      "note": "of 4000, worst rms below 0.25; seed 1"
+    },
+    "c12_load": {
+      "kind": "bound",
+      "value": 0.27206239127102977,
+      "min": 0.2,
+      "max": 0.3,
+      "basis": "chosen",
+      "note": "A/cm2"
+    },
+    "c13_rate": {
+      "kind": "bound",
+      "value": 0.007768893902355245,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "time run against eigenvalue, relative"
+    },
+    "c13_frequency": {
+      "kind": "bound",
+      "value": 0.0020222236523010917,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "relative"
+    },
+    "c14_least": {
+      "kind": "bound",
+      "value": 0.03426253168318416,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "1/ks, three gains, controller on three thermocouples"
+    },
+    "c14_full": {
+      "kind": "value",
+      "value": 2.4091056730912017,
+      "rtol": 0.001,
+      "note": "1/ks"
+    },
+    "c15_order": {
+      "kind": "bound",
+      "value": 0.935987877743424,
+      "min": 0.85,
+      "max": 1.15,
+      "basis": "theory",
+      "note": "first-order upwind, self-convergence"
+    },
+    "grid_25": {
+      "kind": "value",
+      "value": -0.1928292374285802,
+      "rtol": 0.001,
+      "note": "1/ks on 25 volumes"
+    },
+    "grid_50": {
+      "kind": "value",
+      "value": 0.2763313218672489,
+      "rtol": 0.001,
+      "note": "1/ks on 50 volumes"
+    },
+    "c16_re": {
+      "kind": "bound",
+      "value": 0.004923799151885788,
+      "max": 0.008,
+      "basis": "tolerance",
+      "note": "against the check value"
+    },
+    "c16_im": {
+      "kind": "bound",
+      "value": 0.00047588263171682854,
+      "max": 0.002,
+      "basis": "tolerance",
+      "note": "against the check value"
+    },
+    "c16_gain": {
+      "kind": "bound",
+      "value": 0.0004277829612620021,
+      "max": 0.002,
+      "basis": "tolerance",
+      "note": "against the check value"
+    },
+    "c16_U": {
+      "kind": "bound",
+      "value": 9.354767331881675e-05,
+      "max": 0.0002,
+      "basis": "tolerance",
+      "note": "V, against the check value"
+    },
+    "c17_restarts": {
+      "kind": "exact",
+      "value": 0,
+      "note": "halved continuation steps, five controlled states"
+    },
+    "c18_length": {
+      "kind": "bound",
+      "value": 0.12441887230610002,
+      "min": 0.1,
+      "max": 0.15,
+      "basis": "chosen",
+      "note": "conduction number at zero voltage difference"
+    },
+    "c18_conductivity": {
+      "kind": "bound",
+      "value": 0.12456512247263662,
+      "min": 0.1,
+      "max": 0.15,
+      "basis": "chosen",
+      "note": "the same, interconnect conductivity changed; same equations as c18_length, not a second confirmation"
+    },
+    "c19_dU": {
+      "kind": "value",
+      "value": 17.740765227833748,
+      "rtol": 0.002,
+      "note": "mV, cell of 0.1 m, held minus let go"
+    },
+    "c19_dT": {
+      "kind": "value",
+      "value": 20.256132807996437,
+      "rtol": 0.002,
+      "note": "K"
+    },
+    "c20_upstream": {
+      "kind": "bound",
+      "value": 0.4479257253712708,
+      "min": 0.4,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "fraction of the methane"
+    },
+    "c20_half": {
+      "kind": "bound",
+      "value": 1.466094449653288,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "mV, half of the methane reformed upstream"
+    },
+    "loss_closed": {
+      "kind": "value",
+      "value": 25.285776397397264,
+      "rtol": 0.001,
+      "note": "mV, closed balance"
+    },
+    "loss_reversible": {
+      "kind": "value",
+      "value": 22.836381843094777,
+      "rtol": 0.001,
+      "note": "mV, closed balance, reversible reforming"
+    },
+    "gap_closed": {
+      "kind": "bound",
+      "value": 0.00015136507854024867,
+      "max": 0.001,
+      "basis": "tolerance",
+      "note": "enthalpy gap over power, 200 volumes"
+    },
+    "gap_reversible": {
+      "kind": "bound",
+      "value": 0.00015045285495073507,
+      "max": 0.001,
+      "basis": "tolerance",
+      "note": "the same, reversible reforming"
+    },
+    "set_damped": {
+      "kind": "value",
+      "value": 1102.3118501966367,
+      "rtol": 0.0001,
+      "note": "K, highest set-point with a damped loop at 0.2 A/cm2"
+    },
+    "set_rise": {
+      "kind": "value",
+      "value": 1106.8904545703879,
+      "rtol": 0.0001,
+      "note": "K, set-point with a steepest rise of 10 K/cm"
+    },
+    "pct_02": {
+      "kind": "value",
+      "value": 40.0,
+      "rtol": 0.001,
+      "note": "% of the design load of 0.5 A/cm2"
+    },
+    "pct_03": {
+      "kind": "value",
+      "value": 60.0,
+      "rtol": 0.001,
+      "note": "% of the design load"
+    },
+    "len_base": {
+      "kind": "value",
+      "value": 0.4,
+      "rtol": 0.001,
+      "note": "m, the long cell"
+    },
+    "len_short": {
+      "kind": "value",
+      "value": 0.1,
+      "rtol": 0.001,
+      "note": "m, the short cell of R4"
+    },
+    "cause_cur1": {
+      "kind": "value",
+      "value": -10.268418743142433,
+      "rtol": 0.001,
+      "note": "K, mean plate when only the current moves, at the let-go air"
+    },
+    "steps_colder_min": {
+      "kind": "value",
+      "value": 0.65,
+      "rtol": 0.01,
+      "note": "smallest share of the length that gets colder in one of the four steps of R3"
+    },
+    "rise_ratio_min": {
+      "kind": "bound",
+      "value": 1.54998586498344,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "steepest rise, held over let go, smallest over every variant of R4 at 0.2 A/cm2 (100 volumes)"
+    },
+    "c18_identity": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "mV, half the length against four times the conduction"
+    },
+    "c19_cross": {
+      "kind": "value",
+      "value": 0.2973782458920416,
+      "rtol": 0.002,
+      "note": "x/L up to which the held cell of 0.1 m is colder"
+    },
+    "c19_rise_held": {
+      "kind": "value",
+      "value": 32.25953617521881,
+      "rtol": 0.002,
+      "note": "K/cm, cell of 0.1 m held"
+    },
+    "zero_L": {
+      "kind": "value",
+      "value": 0.130328120171971,
+      "rtol": 0.01,
+      "note": "m, length at which the voltage difference is zero"
+    },
+    "zero_dT": {
+      "kind": "value",
+      "value": -11.823678193489513,
+      "rtol": 0.05,
+      "note": "K, mean plate difference at that length"
+    },
+    "c8_jump_gain": {
+      "kind": "value",
+      "value": 0.026860000000000002,
+      "rtol": 0.001,
+      "note": "1/K, gain that the jump of the air ratio at the start of the two runs with a lowered set-point asks for"
+    },
+    "jump_worst": {
+      "kind": "bound",
+      "value": 0.08778094072196635,
+      "max": 0.25,
+      "basis": "chosen",
+      "note": "rms of the air ratio on the six drawn runs, controller with that gain; the limit of the 4000 controllers"
+    },
+    "c11_jump_02": {
+      "kind": "bound",
+      "value": 0.9019471151370754,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "1/ks, controller with the gain of the jump, 0.2 A/cm2"
+    },
+    "c11_jump_03": {
+      "kind": "bound",
+      "value": -0.3218916946772421,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "1/ks, the same, 0.3 A/cm2"
+    },
+    "lim_75": {
+      "kind": "value",
+      "value": 2.566010701954691,
+      "rtol": 0.001,
+      "note": "A/cm2, anode limiting current at 75 % utilisation (printed 2.98)"
+    },
+    "inlet_drop": {
+      "kind": "value",
+      "value": 19.551207716290946,
+      "rtol": 0.001,
+      "note": "K, fall of the plate behind the inlet, 100 volumes (printed 18)"
+    },
+    "share_reform": {
+      "kind": "value",
+      "value": 56.11752547802506,
+      "rtol": 0.001,
+      "note": "% of the heat produced, taken by the reforming (printed 45)"
+    }
+  },
+  "quoted": {
+    "len_base": [
+      "0.4"
+    ],
+    "pct_02": [
+      "40"
+    ],
+    "pct_03": [
+      "60"
+    ],
+    "len_short": [
+      "0.1"
+    ],
+    "c5_cross": [
+      "0.84"
+    ],
+    "c5_loss": [
+      "27"
+    ],
+    "c5_ratio": [
+      "3"
+    ]
+  },
+  "breaks": {
+    "c1_plate_max": [
+      "partial pressures from mole fractions",
+      "entropy of the cell reaction 4 J/(mol K) higher"
+    ],
+    "c1_plate_min": [
+      "partial pressures from mole fractions"
+    ],
+    "c1_fuel_min": [
+      "partial pressures from mole fractions"
+    ],
+    "c2_T_rms": [
+      "partial pressures from mole fractions",
+      "entropy of the cell reaction 4 J/(mol K) higher"
+    ],
+    "c2_T_max": [
+      "partial pressures from mole fractions",
+      "entropy of the cell reaction 4 J/(mol K) higher"
+    ],
+    "c2_U_max": [
+      "partial pressures from mole fractions",
+      "entropy of the cell reaction 4 J/(mol K) higher"
+    ],
+    "c3_T_PEN": [
+      "partial pressures from mole fractions",
+      "entropy of the cell reaction 4 J/(mol K) higher"
+    ],
+    "c3_T_fuel": [
+      "partial pressures from mole fractions"
+    ],
+    "c3_T_I": [
+      "partial pressures from mole fractions"
+    ],
+    "c3_T_air": [
+      "partial pressures from mole fractions",
+      "entropy of the cell reaction 4 J/(mol K) higher"
+    ],
+    "c3_j": [
+      "partial pressures from mole fractions"
+    ],
+    "c3_fig8": [
+      "partial pressures from mole fractions",
+      "entropy of the cell reaction 4 J/(mol K) higher",
+      "anode diffusivity 10 % lower"
+    ],
+    "c4_gap": [
+      "partial pressures from mole fractions",
+      "entropy of the cell reaction 4 J/(mol K) higher"
+    ],
+    "set_damped": [
+      "partial pressures from mole fractions",
+      "controller gain doubled"
+    ],
+    "set_rise": [
+      "partial pressures from mole fractions"
+    ],
+    "lim_75": [
+      "anode diffusivity 10 % lower"
+    ],
+    "inlet_drop": [
+      "partial pressures from mole fractions",
+      "entropy of the cell reaction 4 J/(mol K) higher",
+      "anode diffusivity 10 % lower"
+    ],
+    "share_reform": [
+      "partial pressures from mole fractions",
+      "entropy of the cell reaction 4 J/(mol K) higher",
+      "anode diffusivity 10 % lower"
+    ],
+    "c5_loss": [
+      "feed with half of the methane reformed",
+      "air enters at 943 K"
+    ],
+    "c5_rise_let": [
+      "air enters at 943 K"
+    ],
+    "c5_rise_held": [
+      "feed with half of the methane reformed"
+    ],
+    "c5_cross": [
+      "feed with half of the methane reformed"
+    ],
+    "c5_drop": [
+      "feed with half of the methane reformed",
+      "air enters at 943 K"
+    ],
+    "c5_ratio": [
+      "feed with half of the methane reformed",
+      "air enters at 943 K"
+    ],
+    "c5_dT": [
+      "feed with half of the methane reformed",
+      "air enters at 943 K"
+    ],
+    "cause_air": [
+      "feed with half of the methane reformed"
+    ],
+    "c6_loss": [
+      "feed with half of the methane reformed",
+      "air enters at 943 K"
+    ],
+    "c6_gap": [
+      "feed with half of the methane reformed",
+      "air enters at 943 K"
+    ],
+    "c7_outlet": [
+      "feed with half of the methane reformed"
+    ],
+    "c7_mean": [
+      "feed with half of the methane reformed"
+    ],
+    "c7_three": [
+      "feed with half of the methane reformed"
+    ],
+    "c10_air": [
+      "feed with half of the methane reformed",
+      "air enters at 943 K"
+    ],
+    "loss_closed": [
+      "feed with half of the methane reformed",
+      "enthalpy gap taken from the paper's balance"
+    ],
+    "loss_reversible": [
+      "feed with half of the methane reformed",
+      "enthalpy gap taken from the paper's balance"
+    ],
+    "gap_closed": [
+      "enthalpy gap taken from the paper's balance"
+    ],
+    "gap_reversible": [
+      "enthalpy gap taken from the paper's balance"
+    ],
+    "pct_02": [
+      "(sensitivity) design load 0.6 A/cm2"
+    ],
+    "pct_03": [
+      "(sensitivity) design load 0.6 A/cm2"
+    ],
+    "cause_cur1": [
+      "feed with half of the methane reformed"
+    ],
+    "steps_colder_min": [
+      "feed with half of the methane reformed"
+    ],
+    "c8_ratio": [
+      "the 100 s law instead of the drawn air ratio"
+    ],
+    "c8_per_load": [
+      "the 100 s law instead of the drawn air ratio"
+    ],
+    "c8_jump_gain": [
+      "the 100 s law instead of the drawn air ratio"
+    ],
+    "c9_03": [
+      "plates twice as heavy"
+    ],
+    "c9_07": [
+      "time runs with times of 100 s, gain 0.0275"
+    ],
+    "c9_02": [
+      "plates twice as heavy"
+    ],
+    "c10_worst": [
+      "air enters at 943 K"
+    ],
+    "c11_ref_02": [
+      "loop with the current profile kept"
+    ],
+    "c11_fit_02": [
+      "loop with the current profile kept"
+    ],
+    "c11_ref_03": [
+      "controller gain doubled"
+    ],
+    "c11_fit_03": [
+      "controller gain doubled"
+    ],
+    "jump_worst": [
+      "controller gain doubled"
+    ],
+    "c11_jump_02": [
+      "loop with the current profile kept"
+    ],
+    "c11_jump_03": [
+      "controller gain doubled"
+    ],
+    "c11_not_growing": [
+      "redrawing controllers tested at 0.3 A/cm2",
+      "another seed (2) for the controllers"
+    ],
+    "c11_kept": [
+      "another seed (2) for the controllers"
+    ],
+    "c12_load": [
+      "25 volumes, not extrapolated"
+    ],
+    "c16_re": [
+      "25 and 50 volumes instead of 100 and 200",
+      "oxygen pressure left out of the linearisation"
+    ],
+    "c16_im": [
+      "25 and 50 volumes instead of 100 and 200"
+    ],
+    "c16_gain": [
+      "25 and 50 volumes instead of 100 and 200",
+      "oxygen pressure left out of the linearisation"
+    ],
+    "c16_U": [
+      "25 and 50 volumes instead of 100 and 200"
+    ],
+    "c13_rate": [
+      "growth run with steps of 20 s"
+    ],
+    "c13_frequency": [
+      "growth run with steps of 20 s"
+    ],
+    "c14_least": [
+      "sign of the thermocouple controller reversed"
+    ],
+    "c14_full": [
+      "sign of the thermocouple controller reversed"
+    ],
+    "c15_order": [
+      "second-order gas scheme in the order study"
+    ],
+    "grid_25": [
+      "second-order gas scheme in the order study"
+    ],
+    "grid_50": [
+      "second-order gas scheme in the order study"
+    ],
+    "c17_restarts": [
+      "newton stopped after 5 iterations"
+    ],
+    "c18_length": [
+      "half the conduction in the cell, not in the number"
+    ],
+    "c18_conductivity": [
+      "half the conduction in the cell, not in the number"
+    ],
+    "zero_L": [
+      "half the conduction in the cell, not in the number"
+    ],
+    "zero_dT": [
+      "half the conduction in the cell, not in the number"
+    ],
+    "c19_dU": [
+      "no conduction along the plates",
+      "(sensitivity) short cell of 0.12 m"
+    ],
+    "c19_dT": [
+      "no conduction along the plates",
+      "(sensitivity) short cell of 0.12 m"
+    ],
+    "len_short": [
+      "(sensitivity) short cell of 0.12 m"
+    ],
+    "c19_cross": [
+      "no conduction along the plates",
+      "(sensitivity) short cell of 0.12 m"
+    ],
+    "c19_rise_held": [
+      "no conduction along the plates",
+      "(sensitivity) short cell of 0.12 m"
+    ],
+    "c20_upstream": [
+      "fuel utilisation 0.60"
+    ],
+    "c20_half": [
+      "fuel utilisation 0.60"
+    ],
+    "len_base": [
+      "(sensitivity) long cell of 0.3 m"
+    ],
+    "c18_identity": [
+      "equivalent cell with 3 times the conduction, not 4"
+    ],
+    "rise_ratio_min": [
+      "conduction along the plates 400 times, first six variants"
+    ]
+  },
+  "rows": {
+    "defined": 28,
+    "recorded": 28
+  }
+}

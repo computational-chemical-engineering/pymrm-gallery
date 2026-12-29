@@ -1,31 +1,32 @@
 id: J3.28
 section: J
-title: IT-SOFC with direct internal reforming
 catalog_reference: Aguiar et al., Journal of Power Sources 138 (2004)
 priority: P2
 tier: T1
-structures: S2+S7+S10
-status: needs-paper
+status: published
+title: "Aguiar et al. (2005): why keeping the outlet hot at low load cools most of a long, methane-fed, co-flow fuel cell"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-29 FROM THE PAGE IMAGES (300 PPI). BOTH PAPERS ON DISK. PART I (2004, PAGE = PDF + 119): EQS. 1-41, TABLES 5 AND 7. PART II (2005, PAGE = PDF + 135): CONTROLLER,
+  TABLES 2, 3, 4, FIGS. 4-11. NOT PRINTED: GAS PROPERTIES AND STANDARD POTENTIAL (NIST; TWO CONDUCTIVITIES CHOSEN), THE PRESSURE RULE (P = C R T, DECIDED ON FIG. 8 OF PART I), UNITS OF THE CONTROLLER (READ FROM THE DRAWN CURVES). NO MEASUREMENTS IN EITHER PAPER.'
+structures: [S4, S7, S10]
 reference:
   authors:
   - Aguiar, P.
   - Adjiman, C. S.
   - Brandon, N. P.
+  year: 2005
+  title: 'Anode-supported intermediate-temperature direct internal reforming solid oxide fuel cell. II. Model-based dynamic performance and control'
+  container: Journal of Power Sources 147, 136-147
+  doi: 10.1016/j.jpowsour.2005.01.017
+also:
+- authors: [Aguiar, P., Adjiman, C. S., Brandon, N. P.]
   year: 2004
-  title: 'Anode-supported intermediate temperature direct internal reforming solid
-    oxide fuel cell. I: model-based steady-state performance'
-  container: Journal of Power Sources 138 120-136
+  title: 'Anode-supported intermediate temperature direct internal reforming solid oxide fuel cell. I: model-based steady-state performance'
+  container: Journal of Power Sources 138, 120-136
   doi: 10.1016/j.jpowsour.2004.06.040
 paper:
-  on_disk: null
+  on_disk: '/home/eajfpeters/Zotero/data/storage/YSWZZA2L/ (2005) and /home/eajfpeters/Zotero/data/storage/2I4MIYLC/ (2004)'
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-29'
+blocker: null
+notes: 'Model against model. Crossref looked up 2026-12-29: no correction or retraction registered for either article. The case file said that the PDF is not on disk: both are. Its 2004 reference was right; the message rests on part II, so 2005 is now the main reference. Structures corrected (S2 out, S4 in).'
+updated: '2026-12-29'

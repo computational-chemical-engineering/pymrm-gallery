@@ -1,0 +1,52 @@
+dataset_id: aguiar2005-tables3-4
+title: 'Tables 3 and 4 of Aguiar et al. (2005): the twelve different steady states'
+status: complete
+provenance_tier:
+  tier: 6
+  note: PRINTED tables of calculated values, typed as printed.
+source:
+  authors:
+  - Aguiar, P.
+  - Adjiman, C. S.
+  - Brandon, N. P.
+  year: 2005
+  title: Anode-supported intermediate-temperature direct internal reforming solid oxide fuel cell. II. Model-based dynamic
+    performance and control
+  container: Journal of Power Sources 147, 136-147
+  doi: 10.1016/j.jpowsour.2005.01.017
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  resolution: printed digits kept
+  figure: Table 3, journal page 143; Table 4, journal page 145
+  procedure: Read from the page images; states that both tables print are listed once.
+  operator: planner and builder (Claude Opus 5.6, assisted), read twice
+  date: '2026-12-29'
+  estimated_error: half a unit of the last printed digit
+conditions: 'Calculated steady states after load steps from 0.5 A/cm2. Table 3 prints no temperature for its four controlled
+  states; 1123 K is the set-point (p. 143). The fuel efficiencies of the tables are left out: they follow from the voltage.'
+columns:
+- name: table
+  unit: '-'
+  description: table number
+- name: case
+  unit: '-'
+  description: 'open loop: air ratio kept; fixed or adjustable set-point: temperature control'
+- name: load_A_cm2
+  unit: A/cm2
+  description: mean current density
+- name: air_ratio
+  unit: '-'
+  description: oxygen fed per oxygen needed
+- name: T_fuel_out_K
+  unit: K
+  description: fuel outlet temperature
+- name: voltage_V
+  unit: V
+  description: cell voltage
+use: Scores the rebuilt cell (R1).
+redistribution_basis: 'Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+
+  '

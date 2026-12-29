@@ -1,0 +1,47 @@
+dataset_id: aguiar2005-fig10
+title: 'Fig. 10 of Aguiar et al. (2005): air ratio, fixed and adjustable set-point'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED figure reads of the authors' own simulations, MODEL curves, not data tables and not measurements.
+source:
+  authors:
+  - Aguiar, P.
+  - Adjiman, C. S.
+  - Brandon, N. P.
+  year: 2005
+  title: Anode-supported intermediate-temperature direct internal reforming solid oxide fuel cell. II. Model-based dynamic
+    performance and control
+  container: Journal of Power Sources 147, 136-147
+  doi: 10.1016/j.jpowsour.2005.01.017
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 200 ppi embedded image; 62.7 px per unit; 1 px = 0.016, 4.0 s
+  figure: Fig. 10, journal page 145
+  tool: poppler pdfimages + the planner's script digitise_aguiar.py (numpy, Pillow), kept in the build notes (gallery-p-notes/j328_data/),
+    not in the repository
+  procedure: Axes from the detected grid lines; each curve followed column by column (path of darkness between waypoints
+    read by eye), centroid of the line per column; columns on vertical grid lines dropped; every fourth point kept.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-29'
+  estimated_error: about 1 px (see resolution); the paper's own curves carry no error
+conditions: Load steps from 0.5 A/cm2, air ratio 8.93 at the start. MODEL curves of the paper (gPROMS), not measurements.
+columns:
+- name: panel_curve
+  unit: '-'
+  description: 'figure and panel, then the load after the step (A/cm2); OL without temperature control, ASP adjustable
+    set-point, FSP fixed set-point; no prefix in Figs. 4b, 5, 7b: fixed set-point 1123 K; Figs. 4a, 7a: without temperature
+    control'
+- name: time_s
+  unit: s
+  description: time after the load step
+- name: air_ratio
+  unit: '-'
+  description: oxygen fed per oxygen needed
+use: 'DIGITISED reading of model curves: scores the rebuilt cell and the readings of the controller.'
+redistribution_basis: 'Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+
+  '

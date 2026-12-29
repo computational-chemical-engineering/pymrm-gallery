@@ -1,0 +1,71 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J3.28
+slug: aguiar-sofc-outlet-temperature-control
+title: "Aguiar et al. (2005): why keeping the outlet hot at low load cools most of a long, methane-fed, co-flow fuel cell"
+section: J
+status: published
+tier: T1
+priority: P2
+structures: [S4, S7, S10]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Aguiar, P.", "Adjiman, C. S.", "Brandon, N. P."]
+  year: 2005
+  title: "Anode-supported intermediate-temperature direct internal reforming solid oxide fuel cell. II. Model-based dynamic performance and control"
+  container: "Journal of Power Sources 147, 136-147"
+  doi: "10.1016/j.jpowsour.2005.01.017"
+  note: >
+    Read from the page images (journal page = PDF page + 135): Eqs. 1-6 and Tables 1 to 4 (pp. 138-145), the
+    controller (pp. 140, 142), Figs. 4 to 11 (pp. 142-145). No PDF and no page image is stored in the repository.
+
+also:
+  - authors: ["Aguiar, P.", "Adjiman, C. S.", "Brandon, N. P."]
+    year: 2004
+    title: "Anode-supported intermediate temperature direct internal reforming solid oxide fuel cell. I: model-based steady-state performance"
+    container: "Journal of Power Sources 138, 120-136"
+    doi: "10.1016/j.jpowsour.2004.06.040"
+    note: "Part I: Eqs. 1-41 (pp. 124-128), Tables 5 and 7 (pp. 127, 129), Figs. 7 and 8 (p. 131); journal page = PDF page + 119."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 191
+datasets:
+  - aguiar2004-fig7-fig8.csv
+  - aguiar2005-fig4.csv
+  - aguiar2005-fig5.csv
+  - aguiar2005-fig7.csv
+  - aguiar2005-fig8.csv
+  - aguiar2005-fig9.csv
+  - aguiar2005-fig10.csv
+  - aguiar2005-fig11.csv
+  - aguiar2005-tables3-4.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (solve_bvp and collocation at a complex frequency, no pymrm, no page code) agrees within its rtol before the first result"
+  - "grid order of the deciding eigenvalue on three grids, and its limit against the check value"
+  - "growth of a small swing in the nonlinear time run against the eigenvalue of the same grid, with two time steps"
+  - "enthalpy balance of the cell with the closed heat balance"
+  - "each claim has a break row that moves it"
+
+adds: >
+  One Jacobian from the pymrm operators and NumJac serves the steady cell, the time steps and the linearised cell with its
+  controller. The numerics are textbook. The page adds to the papers the split of the cooling into two steps, the cell length
+  and upstream reforming at which the voltage loss at 0.2 A/cm2 ends, and the eigenvalues of the cell and of the loop.
+
+agreement: >
+  The rebuilt cell gives the printed steady states and redraws the drawn load steps with no fitted cell property; the gas
+  conductivities and the thermochemistry are not printed and are chosen, the pressure rule and the controller are read from the
+  drawn curves. All of this is agreement between two calculations. One expectation is missed: a few of the
+  controllers that redraw the curves are damped at the low load. Three printed results are not met: the anode limiting currents at 50 to 85 % utilisation, the fall of the
+  plate temperature at the inlet and the share of the reforming heat. The values are printed on the page and checked by CI.
+
+caveats: >
+  No stack was measured. One co-flow cell; counter-flow (computed in part I at 0.5 A/cm2) and cross-flow were not computed here. The critical conduction number holds
+  for one feed and load. The steep fall of the plate temperature behind the inlet depends on the grid. The controller of the
+  authors' program is inferred from figures.
