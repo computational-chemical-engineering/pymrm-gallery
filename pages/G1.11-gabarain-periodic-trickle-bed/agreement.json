@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -249,6 +249,26 @@
       "kind": "value",
       "value": 75.75217738788604,
       "rtol": 0.03
+    },
+    "wet_slower_low": {
+      "kind": "value",
+      "value": 2.176313764255748,
+      "rtol": 0.02
+    },
+    "wet_slower_high": {
+      "kind": "value",
+      "value": 2.2980231969992215,
+      "rtol": 0.02
+    },
+    "slow_product_9min": {
+      "kind": "value",
+      "value": 76.14836124828685,
+      "rtol": 0.02
+    },
+    "fig3_peak": {
+      "kind": "value",
+      "value": 76.5,
+      "rtol": 0.01
     },
     "beads_factor_46": {
       "kind": "value",
@@ -561,6 +581,18 @@
       "gas kept at its entering concentration (no balance)",
       "gas enters at 30 % in the saturated case"
     ],
+    "wet_slower_low": [
+      "surface term left out of the printed wet-bed rate"
+    ],
+    "wet_slower_high": [
+      "surface term left out of the printed wet-bed rate"
+    ],
+    "slow_product_9min": [
+      "steady rate not lowered in the products of short pauses"
+    ],
+    "fig3_peak": [
+      "plateau of Fig. 7B in place of the peak of Fig. 3"
+    ],
     "saturated_reaches": [
       "gas enters at 30 % in the saturated case"
     ],
@@ -638,7 +670,7 @@
     ]
   },
   "rows": {
-    "defined": 30,
-    "recorded": 30
+    "defined": 33,
+    "recorded": 33
   }
 }
