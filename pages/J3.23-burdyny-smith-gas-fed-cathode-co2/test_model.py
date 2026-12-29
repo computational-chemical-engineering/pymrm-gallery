@@ -42,7 +42,7 @@ def test_jacobian():
 
 def test_wrong_side_raises():
     """Units and cases outside the model stop with an error."""
-    for bad in (dict(delta=150.0), dict(layer=0.1), dict(conc=0.5), dict(salt="NaCl"), dict(fe=90.0)):
+    for bad in (dict(delta=150.0), dict(layer=0.1), dict(conc=0.5), dict(conc=1.0), dict(conc=9.0), dict(salt="NaCl"), dict(k_local=True), dict(fe=90.0)):
         with pytest.raises(ValueError):
             M.Case(**bad)
     case = M.Case()
@@ -52,6 +52,19 @@ def test_wrong_side_raises():
                  lambda: M.layer_loss(replace(case, salt="KOH"), 1.0)):
         with pytest.raises(ValueError):
             call()
+
+
+def test_units_limits():
+    """A concentration of 10 mol/m3 (0.01 M) is the lowest accepted; a current in A/m2 is not caught."""
+    M.Case(conc=10.0)
+    M.check_current(2000.0)
+
+
+def test_k_local_jacobian():
+    """K+ from the charge balance in the solubility only: exact Jacobian."""
+    layer = M.Layer(M.Case(migration=False, k_local=True, n_cat=4, n_liq=10))
+    u = np.random.default_rng(2).uniform(0.3, 1.5, layer.shape)
+    assert check_jacobian(lambda v: layer.residual(v, 100.0), u)["ok"]
 
 
 def test_stored_claim():

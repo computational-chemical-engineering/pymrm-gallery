@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -14,7 +14,7 @@
       "value": 1.2186390110994645,
       "max": 1.35,
       "basis": "chosen",
-      "note": "largest over smallest decay constant of six curves; DIGITISED model curves; window set with the planning value known"
+      "note": "largest over smallest decay constant of six curves; DIGITISED model curves; bound set with the value known"
     },
     "lam_min": {
       "kind": "value",
@@ -33,7 +33,7 @@
       "value": 0.7250000000000014,
       "min": 0.5,
       "basis": "chosen",
-      "note": "mM, 1 M KHCO3 above its start, smallest of three panels; DIGITISED model curves, reading error 0.1; window set with the planning value known"
+      "note": "mM, 1 M KHCO3 above its start, smallest of three panels; DIGITISED model curves, reading error 0.1; bound set with the value known"
     },
     "rise_start": {
       "kind": "value",
@@ -70,29 +70,29 @@
       "value": 0.013146822177608488,
       "max": 0.025,
       "basis": "chosen",
-      "note": "rms of CO2/CO2(0), 0.1 M KHCO3 and 1 M KCl, three panels; DIGITISED model curves; window set with the planning value known"
+      "note": "rms of CO2/CO2(0), 0.1 M KHCO3 and 1 M KCl, three panels; DIGITISED model curves; bound set with the value known"
     },
     "score_all": {
       "kind": "value",
-      "value": 0.053378282170114755,
+      "value": 0.056081512456637964,
       "rtol": 0.001,
       "note": "DIGITISED model curves"
     },
     "score_k1": {
       "kind": "value",
-      "value": 0.10775764448525413,
+      "value": 0.11339619107915812,
       "rtol": 0.001,
       "note": "DIGITISED model curves"
     },
     "score_full": {
       "kind": "value",
-      "value": 0.05098734408763959,
+      "value": 0.05332076911491429,
       "rtol": 0.001,
       "note": "DIGITISED model curves"
     },
     "score_margin": {
       "kind": "bound",
-      "value": 0.015574787058547368,
+      "value": 0.01517398715111598,
       "min": 0.0,
       "basis": "chosen",
       "note": "rms of the refitted constant solubility minus that of the model, four electrolytes; DIGITISED model curves"
@@ -122,7 +122,7 @@
       "min": 0.955,
       "max": 0.985,
       "basis": "chosen",
-      "note": "window set with the planning value known"
+      "note": "bound set with the value known"
     },
     "share_m": {
       "kind": "bound",
@@ -130,7 +130,7 @@
       "min": 0.955,
       "max": 0.985,
       "basis": "chosen",
-      "note": "window set with the planning value known"
+      "note": "bound set with the value known"
     },
     "loss_p": {
       "kind": "bound",
@@ -138,7 +138,7 @@
       "min": 0.015,
       "max": 0.03,
       "basis": "chosen",
-      "note": "window set with the planning value known"
+      "note": "bound set with the value known"
     },
     "loss_m": {
       "kind": "bound",
@@ -146,7 +146,7 @@
       "min": 0.015,
       "max": 0.03,
       "basis": "chosen",
-      "note": "window set with the planning value known"
+      "note": "bound set with the value known"
     },
     "zero_p": {
       "kind": "value",
@@ -322,14 +322,14 @@
       "value": 2.576910370805474,
       "max": 3.0,
       "basis": "chosen",
-      "note": "%, KHCO3 and KCl, 50 to 200 mA/cm2 and um, both versions; window set with the planning value known"
+      "note": "%, KHCO3 and KCl, 50 to 200 mA/cm2 and um, both versions; bound set with the value known"
     },
     "loss_koh": {
       "kind": "bound",
       "value": 5.6381726901338025,
       "max": 6.0,
       "basis": "chosen",
-      "note": "%, KOH, the same cases; window set with the planning value known"
+      "note": "%, KOH, the same cases; bound set with the value known"
     },
     "share_weak_p": {
       "kind": "value",
@@ -391,6 +391,83 @@
       "value": 1370.9525876472778,
       "rtol": 0.001
     },
+    "mm_k01": {
+      "kind": "value",
+      "value": 0.21812202026087854,
+      "rtol": 0.001
+    },
+    "mm_k1": {
+      "kind": "value",
+      "value": 2.73271911967929,
+      "rtol": 0.001
+    },
+    "mm_kcl": {
+      "kind": "value",
+      "value": 2.865984444792503,
+      "rtol": 0.001
+    },
+    "mm_koh": {
+      "kind": "value",
+      "value": 1.349888390352798,
+      "rtol": 0.001
+    },
+    "start_k1_model": {
+      "kind": "value",
+      "value": 23.962167853997077,
+      "rtol": 0.001
+    },
+    "start_kcl_model": {
+      "kind": "value",
+      "value": 27.824419091704552,
+      "rtol": 0.001
+    },
+    "co2_klocal": {
+      "kind": "value",
+      "value": 9.601488536837055,
+      "rtol": 0.001
+    },
+    "flip_loss_m": {
+      "kind": "value",
+      "value": 53.71704675510387,
+      "rtol": 0.001
+    },
+    "loss_koh_gupta": {
+      "kind": "value",
+      "value": 7.159918937281773,
+      "rtol": 0.001
+    },
+    "depth_pore_m": {
+      "kind": "value",
+      "value": 2.907396075941578,
+      "rtol": 0.001
+    },
+    "start_kcl_drawn": {
+      "kind": "value",
+      "value": 24.536666666666665,
+      "rtol": 1e-06,
+      "note": "DIGITISED model curves"
+    },
+    "rival_growth": {
+      "kind": "bound",
+      "value": 2.7534649166770397,
+      "min": 2.5,
+      "basis": "chosen",
+      "note": "decay constant of the refitted rival at 200 over 50 um, smaller of 0.1 M KHCO3 and 1 M KCl; bound set with the value known"
+    },
+    "koh_trend_m": {
+      "kind": "bound",
+      "value": 3.44945252148362,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "mM, CO2 in 1 M KOH at zero current behind 50 um minus behind 200 um, model; the drawn curves fall the same way"
+    },
+    "koh_trend_rival": {
+      "kind": "bound",
+      "value": -2.0125186421303756,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "the same for the refitted constant solubility, which goes the other way"
+    },
     "flip_salting_p": {
       "kind": "value",
       "value": 0.019493465085828998,
@@ -412,7 +489,7 @@
       "min": 0.55,
       "max": 0.75,
       "basis": "chosen",
-      "note": "window set with the planning value known"
+      "note": "bound set with the value known"
     },
     "depth_ratio_m": {
       "kind": "bound",
@@ -420,7 +497,7 @@
       "min": 0.55,
       "max": 0.75,
       "basis": "chosen",
-      "note": "window set with the planning value known"
+      "note": "bound set with the value known"
     },
     "depth_p": {
       "kind": "value",
@@ -477,7 +554,7 @@
       "value": 5.732129455430135,
       "max": 6.0,
       "basis": "chosen",
-      "note": "%, rule against solver, KHCO3 and KCl, printed equations; window set with the planning value known, narrow"
+      "note": "%, rule against solver, KHCO3 and KCl, printed equations; bound set with the value known, narrow"
     },
     "rule_khco3_m": {
       "kind": "value",
@@ -504,7 +581,7 @@
       "value": 0.9431743788125279,
       "min": 0.9,
       "basis": "chosen",
-      "note": "share with all salting-out coefficients halved, smaller of the two versions; window set with the planning value known"
+      "note": "share with all salting-out coefficients halved, smaller of the two versions; bound set with the value known"
     },
     "half_co2_m": {
       "kind": "value",
@@ -678,35 +755,69 @@
     "drawn_200": [
       "figure: 1 M KCl read instead of 0.1 M KHCO3 for the fall"
     ],
+    "start_kcl_drawn": [
+      "figure: 0.1 M KHCO3 read instead of 1 M KCl for the starts"
+    ],
     "score_two": [
       "solubility held at its bulk value, scores"
     ],
     "score_all": [
       "solubility held at its bulk value, scores",
-      "salting-out coefficient of HCO3- 0.30, scores"
+      "salting-out coefficient of HCO3- 0.30, scores (sensitivity)"
     ],
     "score_k1": [
       "solubility held at its bulk value, scores",
-      "salting-out coefficient of HCO3- 0.30, scores"
+      "salting-out coefficient of HCO3- 0.30, scores (sensitivity)"
     ],
     "score_full": [
       "solubility held at its bulk value, scores",
-      "salting-out coefficient of HCO3- 0.30, scores"
+      "salting-out coefficient of HCO3- 0.30, scores (sensitivity)"
     ],
     "score_margin": [
       "solubility held at its bulk value, scores",
-      "salting-out coefficient of HCO3- 0.30, scores"
+      "salting-out coefficient of HCO3- 0.30, scores (sensitivity)"
     ],
     "ph_others": [
       "solubility held at its bulk value, scores",
-      "salting-out coefficient of HCO3- 0.30, scores"
+      "salting-out coefficient of HCO3- 0.30, scores (sensitivity)"
     ],
     "ph_k1": [
       "solubility held at its bulk value, scores",
-      "salting-out coefficient of HCO3- 0.30, scores"
+      "salting-out coefficient of HCO3- 0.30, scores (sensitivity)"
     ],
     "model_rise": [
-      "salting-out coefficient of HCO3- 0.30, scores"
+      "salting-out coefficient of HCO3- 0.30, scores (sensitivity)"
+    ],
+    "mm_k01": [
+      "solubility held at its bulk value, offset",
+      "CO2 in pure water 30 mM"
+    ],
+    "mm_k1": [
+      "solubility held at its bulk value, offset",
+      "CO2 in pure water 30 mM"
+    ],
+    "mm_kcl": [
+      "solubility held at its bulk value, offset",
+      "CO2 in pure water 30 mM"
+    ],
+    "mm_koh": [
+      "solubility held at its bulk value, offset",
+      "CO2 in pure water 30 mM"
+    ],
+    "start_k1_model": [
+      "CO2 in pure water 30 mM"
+    ],
+    "start_kcl_model": [
+      "CO2 in pure water 30 mM"
+    ],
+    "koh_trend_m": [
+      "solubility held at its bulk value, offset"
+    ],
+    "rival_growth": [
+      "rival taken with the local ions"
+    ],
+    "koh_trend_rival": [
+      "rival taken with the local ions"
     ],
     "share_p": [
       "catalyst layer of 1 um",
@@ -1015,6 +1126,25 @@
       "0.465 D in the layer",
       "0.2 D in the layer"
     ],
+    "co2_klocal": [
+      "catalyst layer of 1 um",
+      "0.2 D in the layer",
+      "source with the porosity in the numerator",
+      "CO2 in pure water 30 mM",
+      "no salting out"
+    ],
+    "loss_koh_gupta": [
+      "catalyst layer of 1 um",
+      "0.465 D in the layer",
+      "0.2 D in the layer"
+    ],
+    "flip_loss_m": [
+      "source with the porosity in the numerator"
+    ],
+    "depth_pore_m": [
+      "source with the porosity in the numerator",
+      "solubility held at its bulk value, depth"
+    ],
     "flip_salting_p": [
       "source with the porosity in the numerator"
     ],
@@ -1167,7 +1297,7 @@
     ]
   },
   "rows": {
-    "defined": 20,
-    "recorded": 20
+    "defined": 23,
+    "recorded": 23
   }
 }

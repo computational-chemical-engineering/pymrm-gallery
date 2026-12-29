@@ -78,6 +78,9 @@ class Case:
         Constants in the units of this module; see the module constants.
     n_cat, n_liq : int
         Cells in the catalyst layer (uniform) and in the liquid (growing).
+    k_local : bool
+        Only with the paper's equations, in KHCO3: K+ in the sum of the solubility from the charge balance instead of
+        its bulk value (a competing reading, see the page).
     gas_cell : float
         1.0; a factor on the distance between the gas and the first cell centre, a defect for the break table.
     """
@@ -104,14 +107,17 @@ class Case:
     n_cat: int = 12
     n_liq: int = 120
     gas_cell: float = 1.0
+    k_local: bool = False
 
     def __post_init__(self):
         if self.salt not in SALTS:
             raise ValueError(f"salt must be one of {SALTS}, not {self.salt!r}")
         if self.solubility not in ("local", "bulk") or self.law not in ("sechenov", "krevelen"):
             raise ValueError("solubility is 'local' or 'bulk'; law is 'sechenov' or 'krevelen'")
-        if not 1.0 <= self.conc <= 5000.0:
-            raise ValueError(f"conc = {self.conc:g} mol/m3 is outside 1 to 5000: give mol/m3, not mol/L")
+        if not 10.0 <= self.conc <= 5000.0:
+            raise ValueError(f"conc = {self.conc:g} mol/m3 is outside 10 to 5000: give mol/m3, not mol/L")
+        if self.k_local and (self.migration or self.salt != "KHCO3"):
+            raise ValueError("k_local is for the paper's equations (migration=False) in KHCO3")
         for name in ("delta", "layer"):
             if not 0.0 < getattr(self, name) <= 5e-3:
                 raise ValueError(f"{name} = {getattr(self, name):g} m is outside 0 to 5e-3: give metres, not um")
@@ -240,6 +246,10 @@ class Layer:
     def salting(self, c):
         """``S = log10(c_gas/c_sat)`` for rows of concentrations, and its derivatives to the four species."""
         q = c[:, 1:] @ CHARGE[1:]
+        if self.case.k_local:           # K+ = negative charge of the carbon species and OH-, in the sum only
+            ds = np.zeros_like(c)
+            ds[:, 1:] = self.w[2:] + self.w[0] * CHARGE[1:]
+            return self.w[0] * q + c[:, 1:] @ self.w[2:], ds
         k, cl, r = self.cation(q)
         s = self.w[0] * k + self.w[1] * cl + c[:, 1:] @ self.w[2:]
         ds = np.zeros_like(c)
@@ -643,12 +653,20 @@ def drawn_rise(data, name="1 M KHCO3"):
     return out
 
 
-def ratio_errors(data, names=tuple(ELECTROLYTES), currents=SCORED, quantity="co2_mM", **kw):
+def drawn_start(data, d, name):
+    """Drawn CO2 (mM) at zero current. Where the curve's start is hidden (it begins above zero current: 1 M KHCO3
+    at 50 um) it is the mean of the starts of the other two panels."""
+    j, c = curve(data, d, name)
+    if j[0] == 0:
+        return c[0]
+    return float(np.mean([curve(data, e, name)[1][0] for e in PANELS if e != d]))
+
+
+def ratio_errors(data, names=tuple(ELECTROLYTES), currents=SCORED, quantity="co2_mM", mM=False, **kw):
     """Model minus figure: CO2 over its value at zero current, or the pH. Dict per (name, um) of arrays.
 
     Scored at the digitised points among `currents` (mA/cm2), or at all of them with ``currents=None``. The drawn
-    CO2 is divided by the first digitised point of its curve (zero current; 30 mA/cm2 for 1 M KHCO3 at 50 um, whose
-    start is hidden). `kw` as in `Case`.
+    CO2 is divided by its start (`drawn_start`). With `mM` the CO2 itself in mM is compared. `kw` as in `Case`.
     """
     out = {}
     for name in names:
@@ -656,8 +674,10 @@ def ratio_errors(data, names=tuple(ELECTROLYTES), currents=SCORED, quantity="co2
             j, drawn = curve(data, d, name, quantity)
             use = (j > 0) if currents is None else np.isin(j, currents)
             o = sweep(electrolyte(name, delta=d * 1e-6, **kw), (0.0, *map(float, j[use])))
-            if quantity == "co2_mM":
-                out[name, d] = np.array([s["co2"] for s in o[1:]]) / o[0]["co2"] - drawn[use] / drawn[0]
+            if quantity == "co2_mM" and mM:
+                out[name, d] = np.array([s["co2"] for s in o[1:]]) - drawn[use]
+            elif quantity == "co2_mM":
+                out[name, d] = np.array([s["co2"] for s in o[1:]]) / o[0]["co2"] - drawn[use] / drawn_start(data, d, name)
             else:
                 out[name, d] = np.array([s["pH"] for s in o[1:]]) - drawn[use]
     return out
@@ -711,7 +731,7 @@ HIGH = (50.0, 100.0, 200.0)                       # currents of the tables, mA/c
 HOFF = {"law": "krevelen", "salting": tuple(SALTING_HOFF.items())}
 
 
-def study_figure(data, mod, label=None, rise_of="1 M KHCO3", fall_of="0.1 M KHCO3"):
+def study_figure(data, mod, label=None, rise_of="1 M KHCO3", fall_of="0.1 M KHCO3", start_of="1 M KCl"):
     """The drawn curves alone: decay constants, and the rise of the CO2 in 1 M KHCO3."""
     lam = drawn_constants(data, label=label)
     rise = drawn_rise(data, rise_of)
@@ -723,7 +743,8 @@ def study_figure(data, mod, label=None, rise_of="1 M KHCO3", fall_of="0.1 M KHCO
             "lam_min": min(lam.values()), "lam_max": max(lam.values()),
             "rise_least": min(v[1] for v in rise.values()) - start,
             "rise_place_min": min(place), "rise_place_max": max(place),
-            "drawn_zero": c[0], "drawn_200": c[near].mean()}
+            "drawn_zero": c[0], "drawn_200": c[near].mean(),
+            "start_kcl_drawn": float(np.mean([drawn_start(data, d, start_of) for d in PANELS]))}
 
 
 def study_scores(data, mod, rival=None):
@@ -743,6 +764,34 @@ def study_scores(data, mod, rival=None):
     out["score_k1"] = out["score"]["1 M KHCO3"]
     if rival is not None:
         out["score_margin"] = rival - out["score_all"]
+    return out
+
+
+def study_offset(data, mod, rival_case=None):
+    """What the scores on ratios hide: the CO2 in mM against the figures, the starts of the curves, the CO2 at zero
+    current in 1 M KOH against the liquid thickness, and the decay constants of the rival `rival_case` (Case fields)."""
+    kw = {"migration": False, **mod}
+    out = {}
+    mm = ratio_errors(data, mM=True, **kw)
+    for key, n in (("k01", "0.1 M KHCO3"), ("k1", "1 M KHCO3"), ("kcl", "1 M KCl"), ("koh", "1 M KOH")):
+        out["mm_" + key] = rms(mm, (n,))
+    out["start_k1_model"] = bulk_state(electrolyte("1 M KHCO3", **kw))["c"][0]
+    out["start_kcl_model"] = bulk_state(electrolyte("1 M KCl", **kw))["c"][0]
+    zero = {d: sweep(electrolyte("1 M KOH", delta=d * 1e-6, **kw), (0.0,))[0]["co2"] for d in LAYERS}
+    out["koh_zero"] = zero
+    out["koh_trend_m"] = zero[50] - zero[200]
+    if rival_case is not None:
+        rv = {d: sweep(electrolyte("1 M KOH", delta=d * 1e-6, **{**rival_case, "n_cat": 12, "n_liq": 120}), (0.0,))[0]["co2"]
+              for d in LAYERS}
+        out["koh_zero_rival"], out["koh_trend_rival"] = rv, rv[50] - rv[200]
+        grow = []
+        for n in ("0.1 M KHCO3", "1 M KCl"):
+            lam = {}
+            for d in (50, 200):
+                o = sweep(electrolyte(n, delta=d * 1e-6, **{**rival_case, "n_cat": 12, "n_liq": 120}), (0.0, 100.0, 150.0, 200.0))
+                lam[d] = np.mean([jj * d / np.log(o[0]["co2"] / s["co2"]) for jj, s in zip((100.0, 150.0, 200.0), o[1:])])
+            grow.append(lam[200] / lam[50])
+        out["rival_growth"] = min(grow)
     return out
 
 
@@ -774,6 +823,7 @@ def study_test(data, mod, relative_to="gas"):
         out["mv_conc_" + t], out["mv_act_" + t] = -118 * np.log10(out["ratio_" + t]), -118 * np.log10(s["activity"])
     c = replace(Case(migration=False), **mod)
     out["closed_fall"] = bulk_state(c)["c"][0] - saturation_rule(c, 200.0) + layer_loss(c, 200.0)
+    out["co2_klocal"] = state(replace(c, k_local=True))["co2"]
     return out
 
 
@@ -797,6 +847,8 @@ def study_survey(data, mod):
                 out[f"share_{group}_{t}{tag}"] = min(v[3] for v in rows)
     out["loss_weak"] = max(out["loss_weak_p"], out["loss_weak_m"])
     out["loss_koh"] = max(out["loss_koh_p"], out["loss_koh_m"])
+    out["loss_koh_gupta"] = 100 * max(s["loss"] for _, m in CASES for d in LAYERS for s in sweep(
+        electrolyte("1 M KOH", **{"delta": d * 1e-6, "migration": m, **mod, "k1f": 5.93})) if s["current"] in HIGH)
     salt = [table["m", n, 200, 200.0] for n in ELECTROLYTES]
     out["k_low"], out["k_high"] = min(v[5] for v in salt), max(v[5] for v in salt)
     out["co3_low"], out["co3_high"] = min(v[6] for v in salt), max(v[6] for v in salt)
@@ -820,6 +872,7 @@ def study_flip(data, mod):
         return (o[0]["sat"] - o[-1]["sat"]) / (o[0]["co2"] - o[-1]["co2"]) - 0.5
     r = find_roots(by_layer, np.log(2e-7), np.log(5.5e-6), n_scan=6, xtol=1e-6)["roots"]
     out["flip_layer_m"] = 1e6 * float(np.exp(r[0])) if len(r) == 1 else np.nan
+    out["flip_loss_m"] = 100 * sweep(replace(c, layer=out["flip_layer_m"] * 1e-6, n_cat=60))[-1]["loss"]
     return out
 
 
@@ -841,8 +894,22 @@ def study_depth(data, mod, rows=(("0.1 M KHCO3", 200),)):
         out["share_at_depth_" + t] = (end[0]["sat"] - end[-1]["sat"]) / (end[0]["co2"] - end[-1]["co2"])
     ratios = [a / b for a, b in table.values()]
     out["depth_ratio_min"], out["depth_ratio_max"] = min(ratios), max(ratios)
+    out["depth_pore_m"] = table["m", *rows[0], EPS**1.5][0]
     out["depths"] = table
     return out
+
+
+def study_depth_sens(data, mod):
+    """Depth (um, with migration, test condition) for other coefficients, other D and 100 mA/cm2: rows of
+    (local ions, solubility of the bulk), CHOSEN variations."""
+    rows = {"salting x 0.5": ({"salting_factor": 0.5}, 200.0), "salting x 1.5": ({"salting_factor": 1.5}, 200.0),
+            "second set": (HOFF, 200.0), "all D x 0.75": ({"diff": tuple(0.75 * x for x in DIFF)}, 200.0),
+            "100 mA/cm2": ({}, 100.0)}
+    out = {}
+    for word, (kw, current) in rows.items():
+        c = replace(Case(), **{**kw, **mod})
+        out[word] = tuple(1e6 * feed_depth(replace(c, solubility=s), current) for s in ("local", "bulk"))
+    return {"depth_sens": out}
 
 
 DEPTH_ROWS = (("0.1 M KHCO3", 200), ("0.1 M KHCO3", 50), ("1 M KHCO3", 200), ("1 M KCl", 200), ("1 M KOH", 200))
@@ -862,6 +929,8 @@ def study_rule(data, mod, rule_diff=None):
                 for s in sweep(c):
                     if s["current"] >= 25:
                         err[name, d, s["current"]] = 100 * (saturation_rule(used, s["current"]) / s["sat"] - 1)
+        out["rule_kcl_signed_" + t] = (min(v for k, v in err.items() if "KCl" in k[0]),
+                                       max(v for k, v in err.items() if "KCl" in k[0]))
         out["rule_" + t] = max(map(abs, err.values()))
         out["rule_khco3_" + t] = max(abs(v) for k, v in err.items() if "KHCO3" in k[0])
         out["rule_kcl_" + t] = max(abs(v) for k, v in err.items() if "KCl" in k[0])
@@ -963,9 +1032,9 @@ def study_reuse(data, mod, far_end=0.02, rule_diff=None):
             "reuse_depth_gap": abs(e["end"] / e["sat"] / 0.02 - 1)}
 
 
-STUDIES = {"figure": study_figure, "scores": study_scores, "test": study_test, "survey": study_survey,
+STUDIES = {"figure": study_figure, "scores": study_scores, "offset": study_offset, "test": study_test, "survey": study_survey,
            "flip": study_flip, "depth": study_depth, "rule": study_rule, "salting": study_salting,
-           "grid": study_grid, "check": study_check, "reuse": study_reuse}
+           "depth_sens": study_depth_sens, "grid": study_grid, "check": study_check, "reuse": study_reuse}
 
 
 def run(names, data, mod=None, **options):

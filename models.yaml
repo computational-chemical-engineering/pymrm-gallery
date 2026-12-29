@@ -10330,9 +10330,9 @@ models:
     slug: burdyny-smith-gas-fed-cathode-co2
     title: "Burdyny and Smith (2019): why the CO2 at a gas-fed cathode falls with the current"
     description: >
-      Burdyny and Smith compute the CO2 and the pH in a thin catalyst layer that reduces CO2 from the gas, beside a layer of still liquid. The page solves their four diffusion-reaction equations
-      with a solubility that follows the local ions. The CO2 concentration falls with the current because hydroxide from the electrode turns CO2 into carbonate, which lowers the solubility; hardly any of the fall is lost inside the catalyst layer.
-      The activity of the CO2 hardly falls; the salt shortens the depth over which CO2 can feed a thicker layer. A closed rule in current times liquid thickness gives the concentration in KHCO3 and KCl. Model against model; no
+      In this model of a thin gas-fed cathode that reduces CO2, the CO2 concentration falls with the current mainly because the liquid beside the gas turns into a carbonate solution, which dissolves less CO2:
+      in 0.1 M KHCO3 at 200 mA/cm² only 0.4 of 15.3 mM is lost inside the catalyst layer, and the activity of the CO2 falls by 2 %. In KOH up to 19 % of the fall is lost inside the layer (34 % with 0.465 D).
+      In a thicker, liquid-filled layer the salt shortens the depth over which CO2 can feed the reaction. A closed rule in current times liquid thickness gives the concentration in KHCO3 and KCl. Model against model; no
       measured CO2 is compared.
     section: J
     status: planned
@@ -10353,7 +10353,7 @@ models:
       doi: 10.1039/C8EE03134G
     data: {tier: 4, method: digitised, status: complete, note: "Figs. 3 and S1 are the authors' model curves, digitised for this page"}
     note: >
-      Article and supplement read from the page images (300 ppi). The paper prints no transport, rate or solubility constants for this model; they are from Weng et al. (2018), Gupta et al. (2006) and Weisenberger and Schumpe (1996).
+      Article and supplement read from the page images (300 ppi). The paper prints no transport, rate or solubility constants for this model; they are from Weng et al. (2018) and Gupta et al. (2006); the salting-out coefficients in use are attributed to Weisenberger and Schumpe (1996), not read yet.
     related: [J3.22, J3.11, F3.5, B1.1]
 
   - id: J3.19
