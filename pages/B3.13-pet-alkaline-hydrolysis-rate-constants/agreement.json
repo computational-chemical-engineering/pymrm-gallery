@@ -1,0 +1,1291 @@
+{
+  "page": "B3.13",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "wan_mean_e3": {
+      "kind": "value",
+      "value": 2.071978180281322,
+      "rtol": 0.01
+    },
+    "wan_sd_e3": {
+      "kind": "value",
+      "value": 0.33230405623019676,
+      "rtol": 0.05
+    },
+    "wan_slope_table5_e3": {
+      "kind": "value",
+      "value": 2.4047515572939298,
+      "rtol": 0.05
+    },
+    "factor": {
+      "kind": "value",
+      "value": 137.85818625746523,
+      "rtol": 0.05
+    },
+    "against_k": {
+      "kind": "value",
+      "value": 177.85714285714283,
+      "rtol": 0.05
+    },
+    "printed_ratio": {
+      "kind": "value",
+      "value": 138.08784383318542,
+      "rtol": 0.05
+    },
+    "after_count": {
+      "kind": "value",
+      "value": 1.001665897267002,
+      "rtol": 0.05
+    },
+    "ratio_radius": {
+      "kind": "value",
+      "value": 1.001665897267002,
+      "rtol": 0.05
+    },
+    "ratio_diameter": {
+      "kind": "value",
+      "value": 2.003331794534004,
+      "rtol": 0.05
+    },
+    "ratio_flake": {
+      "kind": "value",
+      "value": 3.757686596067129,
+      "rtol": 0.05
+    },
+    "kA_wan_e4": {
+      "kind": "value",
+      "value": 0.996,
+      "rtol": 0.05
+    },
+    "rho_unit": {
+      "kind": "value",
+      "value": 7215.8559,
+      "rtol": 0.05
+    },
+    "rho_unit_wan": {
+      "kind": "value",
+      "value": 6146.03,
+      "rtol": 0.05
+    },
+    "wan_slope_M1_e3": {
+      "kind": "value",
+      "value": 1.7668212132788477,
+      "rtol": 0.05
+    },
+    "wan_slope_M2_e3": {
+      "kind": "value",
+      "value": 2.0230984673634755,
+      "rtol": 0.05
+    },
+    "wan_slope_M4_e3": {
+      "kind": "value",
+      "value": 2.4260148602016423,
+      "rtol": 0.05
+    },
+    "same_C_870_radius": {
+      "kind": "value",
+      "value": 0.4422705880499374,
+      "rtol": 0.05
+    },
+    "same_C_870_diameter": {
+      "kind": "value",
+      "value": 0.8845411760998748,
+      "rtol": 0.05
+    },
+    "same_C_870_flake": {
+      "kind": "value",
+      "value": 1.5787205397414763,
+      "rtol": 0.05
+    },
+    "same_C_3100_radius": {
+      "kind": "value",
+      "value": 1.4743571135572902,
+      "rtol": 0.05
+    },
+    "same_C_3100_diameter": {
+      "kind": "value",
+      "value": 2.9487142271145803,
+      "rtol": 0.05
+    },
+    "same_C_3100_flake": {
+      "kind": "value",
+      "value": 5.563432247216187,
+      "rtol": 0.05
+    },
+    "power_wan_flat": {
+      "kind": "value",
+      "value": 1.2293703825353586,
+      "rtol": 0.05
+    },
+    "rms_wan_power_flat": {
+      "kind": "value",
+      "value": 0.5263122051301883,
+      "rtol": 0.05
+    },
+    "rms_wan_first_flat": {
+      "kind": "value",
+      "value": 1.2893883777619297,
+      "rtol": 0.05
+    },
+    "rms_wan_own_flat": {
+      "kind": "value",
+      "value": 0.5705603608743934,
+      "rtol": 0.05
+    },
+    "power_wan_sphere": {
+      "kind": "value",
+      "value": 1.2461687909741188,
+      "rtol": 0.05
+    },
+    "rms_wan_power_sphere": {
+      "kind": "value",
+      "value": 0.38748812166553664,
+      "rtol": 0.05
+    },
+    "rms_wan_first_sphere": {
+      "kind": "value",
+      "value": 1.2863034836398874,
+      "rtol": 0.05
+    },
+    "rms_wan_own_sphere": {
+      "kind": "value",
+      "value": 0.4285611319894209,
+      "rtol": 0.05
+    },
+    "power_kumar_flat": {
+      "kind": "value",
+      "value": 0.2380773914887087,
+      "rtol": 0.05
+    },
+    "rms_kumar_power_flat": {
+      "kind": "value",
+      "value": 1.292055760947224,
+      "rtol": 0.05
+    },
+    "rms_kumar_first_flat": {
+      "kind": "value",
+      "value": 11.322914564872178,
+      "rtol": 0.05
+    },
+    "rms_kumar_own_flat": {
+      "kind": "value",
+      "value": 1.44437179858185,
+      "rtol": 0.05
+    },
+    "power_kumar_sphere": {
+      "kind": "value",
+      "value": 0.28179079881259067,
+      "rtol": 0.05
+    },
+    "rms_kumar_power_sphere": {
+      "kind": "value",
+      "value": 1.8302300253445676,
+      "rtol": 0.05
+    },
+    "rms_kumar_first_sphere": {
+      "kind": "value",
+      "value": 9.892015614058414,
+      "rtol": 0.05
+    },
+    "rms_kumar_own_sphere": {
+      "kind": "value",
+      "value": 2.5067499630731915,
+      "rtol": 0.05
+    },
+    "rms_kumar_equal_flat": {
+      "kind": "value",
+      "value": 2.4545253580875817,
+      "rtol": 0.05
+    },
+    "rms_kumar_equal_sphere": {
+      "kind": "value",
+      "value": 3.535803746099512,
+      "rtol": 0.05
+    },
+    "rms_kumar_saturating_flat": {
+      "kind": "value",
+      "value": 1.4982650741287191,
+      "rtol": 0.05
+    },
+    "rms_kumar_saturating_sphere": {
+      "kind": "value",
+      "value": 2.0249789826138933,
+      "rtol": 0.05
+    },
+    "free_power": {
+      "kind": "value",
+      "value": 0.24791948330870286,
+      "rtol": 0.05
+    },
+    "free_area_exponent": {
+      "kind": "value",
+      "value": 0.13889875870602764,
+      "rtol": 0.05
+    },
+    "rms_free": {
+      "kind": "value",
+      "value": 1.2326384976632618,
+      "rtol": 0.05
+    },
+    "power_wan_loo_min": {
+      "kind": "value",
+      "value": 1.219864652251124,
+      "rtol": 0.05
+    },
+    "power_wan_loo_max": {
+      "kind": "value",
+      "value": 1.2798213668285057,
+      "rtol": 0.05
+    },
+    "power_kumar_loo_min": {
+      "kind": "value",
+      "value": 0.20227221257159794,
+      "rtol": 0.05
+    },
+    "power_kumar_loo_max": {
+      "kind": "value",
+      "value": 0.3048130157031428,
+      "rtol": 0.05
+    },
+    "power_kumar_two_min": {
+      "kind": "value",
+      "value": 0.1307853395039773,
+      "rtol": 0.05
+    },
+    "power_kumar_two_max": {
+      "kind": "value",
+      "value": 0.14243787974977903,
+      "rtol": 0.05
+    },
+    "power_lambda": {
+      "kind": "value",
+      "value": 0.10603955022527758,
+      "rtol": 0.05
+    },
+    "size_exponent": {
+      "kind": "value",
+      "value": -0.8321014940090833,
+      "rtol": 0.05
+    },
+    "wan_inside_min": {
+      "kind": "value",
+      "value": 2.290288656009811,
+      "rtol": 0.05
+    },
+    "wan_inside_max": {
+      "kind": "value",
+      "value": 3.718565107837246,
+      "rtol": 0.05
+    },
+    "step_wan_3.3_20": {
+      "kind": "value",
+      "value": 2.6003482240573077,
+      "rtol": 0.05
+    },
+    "step_kumar_3.3_20": {
+      "kind": "value",
+      "value": 1.1494886590720892,
+      "rtol": 0.02
+    },
+    "step_wan_5_20": {
+      "kind": "value",
+      "value": 2.638156072818435,
+      "rtol": 0.05
+    },
+    "step_kumar_5_20": {
+      "kind": "value",
+      "value": 1.1331124164274842,
+      "rtol": 0.05
+    },
+    "step_wan_3.3_10": {
+      "kind": "value",
+      "value": 2.2535463037711914,
+      "rtol": 0.05
+    },
+    "step_kumar_3.3_10": {
+      "kind": "value",
+      "value": 1.1452497977224145,
+      "rtol": 0.05
+    },
+    "step_wan_10_20": {
+      "kind": "value",
+      "value": 2.806004507920908,
+      "rtol": 0.05
+    },
+    "step_kumar_10_20": {
+      "kind": "value",
+      "value": 1.1523363067033057,
+      "rtol": 0.05
+    },
+    "step_kumar_error": {
+      "kind": "value",
+      "value": 0.046140644506563876,
+      "rtol": 0.05
+    },
+    "step_copy_fig3": {
+      "kind": "value",
+      "value": 1.1316917688018089,
+      "rtol": 0.05
+    },
+    "step_copy_fig6": {
+      "kind": "value",
+      "value": 1.1573363528523668,
+      "rtol": 0.05
+    },
+    "step_first": {
+      "kind": "value",
+      "value": 2.136842035873215,
+      "rtol": 0.01
+    },
+    "step_lambda": {
+      "kind": "value",
+      "value": 0.9846952679534188,
+      "rtol": 0.05
+    },
+    "step_wan_low": {
+      "kind": "value",
+      "value": 2.947426067907996,
+      "rtol": 0.05
+    },
+    "rate_inside_min": {
+      "kind": "value",
+      "value": 6.15,
+      "rtol": 0.05
+    },
+    "rate_inside_max": {
+      "kind": "value",
+      "value": 6.800000000000001,
+      "rtol": 0.05
+    },
+    "koh_left_inside": {
+      "kind": "value",
+      "value": 0.526984126984127,
+      "rtol": 0.05
+    },
+    "hours_wan": {
+      "kind": "value",
+      "value": 0.6182795698924732,
+      "rtol": 0.05
+    },
+    "hours_kumar": {
+      "kind": "value",
+      "value": 2.61528114070487,
+      "rtol": 0.05
+    },
+    "hours_ratio": {
+      "kind": "value",
+      "value": 4.229932975400919,
+      "rtol": 0.05
+    },
+    "c1_mean_rounded": {
+      "kind": "exact",
+      "value": 2.1
+    },
+    "c1_sd_rounded": {
+      "kind": "exact",
+      "value": 0.3
+    },
+    "c1_R2": {
+      "kind": "bound",
+      "value": 0.989355111084997,
+      "min": 0.989,
+      "max": 0.995,
+      "basis": "chosen",
+      "note": "the paper prints 'above 0.989'"
+    },
+    "c2_worst": {
+      "kind": "bound",
+      "value": 0.025766236410299292,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "eight printed constants of Kumar and Guria"
+    },
+    "c3_factor_rounded": {
+      "kind": "exact",
+      "value": 138
+    },
+    "printed_tens": {
+      "kind": "exact",
+      "value": 140
+    },
+    "c4_min": {
+      "kind": "bound",
+      "value": 1.001665897267002,
+      "min": 0.9,
+      "max": 4.0,
+      "basis": "chosen",
+      "note": "smallest ratio over three readings of the area"
+    },
+    "c4_max": {
+      "kind": "bound",
+      "value": 3.757686596067129,
+      "min": 0.9,
+      "max": 4.0,
+      "basis": "chosen",
+      "note": "largest ratio over three readings of the area"
+    },
+    "c5_kumar": {
+      "kind": "bound",
+      "value": 0.3048130157031428,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "largest power, both areas, every leave-one-out"
+    },
+    "c5_wan": {
+      "kind": "bound",
+      "value": 1.219864652251124,
+      "min": 1.1,
+      "basis": "chosen",
+      "note": "smallest power between runs, both areas, every leave-one-out"
+    },
+    "c6_wan": {
+      "kind": "bound",
+      "value": 2.6003482240573077,
+      "min": 2.2,
+      "basis": "chosen",
+      "note": "windows 3.3 to 20 and 5 to 20 %"
+    },
+    "c6_kumar": {
+      "kind": "bound",
+      "value": 1.1494886590720892,
+      "max": 1.3,
+      "basis": "chosen",
+      "note": "windows 3.3 to 20 and 5 to 20 %"
+    },
+    "c9_power_law": {
+      "kind": "bound",
+      "value": 1.8302300253445676,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "points; power law, mixed vessel, spheres"
+    },
+    "c7_drop": {
+      "kind": "bound",
+      "value": 3.4587374685964845,
+      "min": 2.0,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "points of X(8 h), 25 mm, 1e-8 m2/s, 4 mol"
+    },
+    "c8_excess": {
+      "kind": "bound",
+      "value": 0.053131941255021076,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "time ratio above the mixed one, four cases"
+    },
+    "solid_excess": {
+      "kind": "bound",
+      "value": 0.03646060906124848,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "solid fractions 0.15 and 0.40"
+    },
+    "low_excess": {
+      "kind": "bound",
+      "value": 0.02663001126655251,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "pair 1 and 2 mol"
+    },
+    "scan_excess": {
+      "kind": "bound",
+      "value": -6.17823889865754e-05,
+      "min": -0.002,
+      "basis": "chosen",
+      "note": "D 1e-10 to 1e-7, both vessels"
+    },
+    "heap_ratio_max": {
+      "kind": "value",
+      "value": 2.8834703807016813,
+      "rtol": 0.05
+    },
+    "heap_X8_min": {
+      "kind": "value",
+      "value": 38.73149030114144,
+      "rtol": 0.05
+    },
+    "mixed_X8": {
+      "kind": "value",
+      "value": 53.62699100365005,
+      "rtol": 0.05
+    },
+    "mixed_ratio": {
+      "kind": "value",
+      "value": 2.139112856936076,
+      "rtol": 0.02
+    },
+    "c9_heap_rms": {
+      "kind": "bound",
+      "value": 9.903671995696781,
+      "min": 9.0,
+      "basis": "chosen",
+      "note": "points; first-order heap refitted to Fig. 5"
+    },
+    "c10_gap": {
+      "kind": "bound",
+      "value": 1.0403964684768674e-06,
+      "max": 2e-05,
+      "basis": "chosen",
+      "note": "conversions, pymrm against spectral elements"
+    },
+    "c10_gap_ratio": {
+      "kind": "bound",
+      "value": 3.16906450961163e-05,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "time ratios, pymrm against spectral elements"
+    },
+    "c11_cells_min": {
+      "kind": "bound",
+      "value": 1.995754618934183,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory"
+    },
+    "c11_cells_max": {
+      "kind": "bound",
+      "value": 2.0001941409791457,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory"
+    },
+    "c11_steps_min": {
+      "kind": "bound",
+      "value": 0.9625535118467562,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory"
+    },
+    "c11_steps_max": {
+      "kind": "bound",
+      "value": 0.9946422649107689,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory"
+    },
+    "c11_companion": {
+      "kind": "bound",
+      "value": 29411024.634588037,
+      "min": 1000.0,
+      "basis": "tolerance",
+      "note": "finest difference over round-off and Newton tolerance"
+    },
+    "c12_balance": {
+      "kind": "bound",
+      "value": 2.8910207561239076e-13,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "KOH + 2X - M"
+    },
+    "mixed_gap": {
+      "kind": "bound",
+      "value": 4.2195361438235324e-07,
+      "max": 1e-05,
+      "basis": "theory",
+      "note": "D = 1e-3 m2/s against Eqs. 9 to 12"
+    },
+    "jacobian_error": {
+      "kind": "bound",
+      "value": 1.0637028032461767e-08,
+      "max": 0.0001,
+      "basis": "tolerance"
+    },
+    "single_piece": {
+      "kind": "bound",
+      "value": 0.6411937416666667,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "% below the bulk"
+    },
+    "heap_X8_4mol_D1e-08_25mm": {
+      "kind": "value",
+      "value": 50.168253535053566,
+      "rtol": 0.05
+    },
+    "heap_X8_2mol_D1e-08_25mm": {
+      "kind": "value",
+      "value": 27.46220299616169,
+      "rtol": 0.05
+    },
+    "heap_ratio_D1e-08_25mm": {
+      "kind": "value",
+      "value": 2.192244798191097,
+      "rtol": 0.05
+    },
+    "heap_X8_4mol_D3e-09_25mm": {
+      "kind": "value",
+      "value": 45.657227240076416,
+      "rtol": 0.05
+    },
+    "heap_X8_2mol_D3e-09_25mm": {
+      "kind": "value",
+      "value": 24.560370878232128,
+      "rtol": 0.05
+    },
+    "heap_ratio_D3e-09_25mm": {
+      "kind": "value",
+      "value": 2.359525620284853,
+      "rtol": 0.05
+    },
+    "heap_X8_4mol_D1e-08_15mm": {
+      "kind": "value",
+      "value": 42.30107519582688,
+      "rtol": 0.05
+    },
+    "heap_X8_2mol_D1e-08_15mm": {
+      "kind": "value",
+      "value": 22.501485211338903,
+      "rtol": 0.05
+    },
+    "heap_ratio_D1e-08_15mm": {
+      "kind": "value",
+      "value": 2.5480184617006465,
+      "rtol": 0.05
+    },
+    "heap_X8_4mol_D3e-09_15mm": {
+      "kind": "value",
+      "value": 38.73149030114144,
+      "rtol": 0.05
+    },
+    "heap_X8_2mol_D3e-09_15mm": {
+      "kind": "value",
+      "value": 20.374833563223696,
+      "rtol": 0.05
+    },
+    "heap_ratio_D3e-09_15mm": {
+      "kind": "value",
+      "value": 2.8834703807016813,
+      "rtol": 0.05
+    },
+    "weak_heap_X8_4mol_D1e-08_25mm": {
+      "kind": "value",
+      "value": 57.05843367153616,
+      "rtol": 0.05
+    },
+    "weak_heap_X8_2mol_D1e-08_25mm": {
+      "kind": "value",
+      "value": 46.55761348988284,
+      "rtol": 0.05
+    },
+    "weak_heap_ratio_D1e-08_25mm": {
+      "kind": "value",
+      "value": 1.2701393291303045,
+      "rtol": 0.05
+    },
+    "weak_heap_X8_4mol_D1e-08_15mm": {
+      "kind": "value",
+      "value": 52.9130979271888,
+      "rtol": 0.05
+    },
+    "weak_heap_X8_2mol_D1e-08_15mm": {
+      "kind": "value",
+      "value": 37.39384321798692,
+      "rtol": 0.05
+    },
+    "weak_heap_ratio_D1e-08_15mm": {
+      "kind": "value",
+      "value": 1.341945918271489,
+      "rtol": 0.05
+    },
+    "low_ratio_D1e-08_25mm": {
+      "kind": "value",
+      "value": 2.36711182942149,
+      "rtol": 0.05
+    },
+    "low_ratio_D3e-09_15mm": {
+      "kind": "value",
+      "value": 4.283493620488079,
+      "rtol": 0.05
+    },
+    "mixed_low_ratio": {
+      "kind": "value",
+      "value": 2.3404818181549376,
+      "rtol": 0.02
+    },
+    "mixed_X8_2mol": {
+      "kind": "value",
+      "value": 29.846682060923197,
+      "rtol": 0.05
+    },
+    "scan_max": {
+      "kind": "value",
+      "value": 3.891979466861985,
+      "rtol": 0.05
+    },
+    "solid_max": {
+      "kind": "value",
+      "value": 2.385975856064924,
+      "rtol": 0.05
+    },
+    "refit_max": {
+      "kind": "value",
+      "value": 11.982385115835358,
+      "rtol": 0.05
+    },
+    "table3_power": {
+      "kind": "value",
+      "value": 1.1529042147620432,
+      "rtol": 0.05
+    },
+    "hours_wan_low": {
+      "kind": "value",
+      "value": 0.7135542531960682,
+      "rtol": 0.05
+    },
+    "hours_wan_high": {
+      "kind": "value",
+      "value": 1.0924147144670002,
+      "rtol": 0.05
+    },
+    "hours_kumar_low": {
+      "kind": "value",
+      "value": 0.7626246383334886,
+      "rtol": 0.05
+    },
+    "hours_kumar_high": {
+      "kind": "value",
+      "value": 1.1556199239539375,
+      "rtol": 0.05
+    },
+    "refused": {
+      "kind": "exact",
+      "value": 4
+    },
+    "reuse_gap": {
+      "kind": "bound",
+      "value": 2.8827627773786446e-06,
+      "max": 2e-05,
+      "basis": "chosen",
+      "note": "another heap, against the second route"
+    }
+  },
+  "quoted": {
+    "printed_tens": [
+      "140"
+    ],
+    "c4_min": [
+      "1"
+    ],
+    "c4_max": [
+      "4"
+    ],
+    "step_wan_3.3_20": [
+      "2.6"
+    ],
+    "step_kumar_3.3_20": [
+      "1.15"
+    ],
+    "c3_factor_rounded": [
+      "138"
+    ],
+    "rho_unit": [
+      "7216"
+    ]
+  },
+  "breaks": {
+    "wan_mean_e3": [
+      "1 KOH per repeat unit in the lines of Wan",
+      "conversions made with a first-order law"
+    ],
+    "wan_sd_e3": [
+      "1 KOH per repeat unit in the lines of Wan",
+      "conversions made with a first-order law"
+    ],
+    "wan_slope_table5_e3": [
+      "1 KOH per repeat unit in the lines of Wan",
+      "Wan's constant at 140 \u00b0C read for 120 \u00b0C"
+    ],
+    "factor": [
+      "molar mass of KOH for the repeat unit"
+    ],
+    "against_k": [
+      "Wan's constant at 140 \u00b0C read for 120 \u00b0C"
+    ],
+    "printed_ratio": [
+      "every lambda equal to 1",
+      "Wan's constant at 140 \u00b0C read for 120 \u00b0C"
+    ],
+    "after_count": [
+      "molar mass of KOH for the repeat unit",
+      "chains kept in the comparison",
+      "every lambda equal to 1",
+      "Wan's constant at 140 \u00b0C read for 120 \u00b0C"
+    ],
+    "ratio_radius": [
+      "molar mass of KOH for the repeat unit",
+      "chains kept in the comparison",
+      "every lambda equal to 1",
+      "Wan's constant at 140 \u00b0C read for 120 \u00b0C"
+    ],
+    "ratio_diameter": [
+      "molar mass of KOH for the repeat unit",
+      "chains kept in the comparison",
+      "every lambda equal to 1",
+      "Wan's constant at 140 \u00b0C read for 120 \u00b0C"
+    ],
+    "ratio_flake": [
+      "molar mass of KOH for the repeat unit",
+      "chains kept in the comparison",
+      "run at 403 K read for 393 K",
+      "Wan's constant at 140 \u00b0C read for 120 \u00b0C"
+    ],
+    "kA_wan_e4": [
+      "Wan's constant at 140 \u00b0C read for 120 \u00b0C"
+    ],
+    "rho_unit": [
+      "molar mass of KOH for the repeat unit"
+    ],
+    "rho_unit_wan": [
+      "molar mass of KOH for the repeat unit"
+    ],
+    "wan_slope_M1_e3": [
+      "1 KOH per repeat unit in the lines of Wan",
+      "conversions made with a first-order law"
+    ],
+    "wan_slope_M2_e3": [
+      "1 KOH per repeat unit in the lines of Wan",
+      "conversions made with a first-order law"
+    ],
+    "wan_slope_M4_e3": [
+      "1 KOH per repeat unit in the lines of Wan",
+      "conversions made with a first-order law"
+    ],
+    "same_C_870_radius": [
+      "molar mass of KOH for the repeat unit",
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "same_C_870_diameter": [
+      "molar mass of KOH for the repeat unit",
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "same_C_870_flake": [
+      "molar mass of KOH for the repeat unit",
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "same_C_3100_radius": [
+      "molar mass of KOH for the repeat unit",
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "same_C_3100_diameter": [
+      "molar mass of KOH for the repeat unit",
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "same_C_3100_flake": [
+      "molar mass of KOH for the repeat unit",
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "power_wan_flat": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "rms_wan_power_flat": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "rms_wan_first_flat": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "rms_wan_own_flat": [
+      "conversions made with a first-order law"
+    ],
+    "power_wan_sphere": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "rms_wan_power_sphere": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "rms_wan_first_sphere": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "rms_wan_own_sphere": [
+      "conversions made with a first-order law"
+    ],
+    "power_kumar_flat": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "rms_kumar_power_flat": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "rms_kumar_first_flat": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "rms_kumar_own_flat": [
+      "conversions made with a first-order law"
+    ],
+    "power_kumar_sphere": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "rms_kumar_power_sphere": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "rms_kumar_first_sphere": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "rms_kumar_own_sphere": [
+      "conversions made with a first-order law"
+    ],
+    "rms_kumar_equal_flat": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "rms_kumar_equal_sphere": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "rms_kumar_saturating_flat": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "rms_kumar_saturating_sphere": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "free_power": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "free_area_exponent": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "rms_free": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "power_wan_loo_min": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "power_wan_loo_max": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "power_kumar_loo_min": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "power_kumar_loo_max": [
+      "conversions made with a first-order law"
+    ],
+    "power_kumar_two_min": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "power_kumar_two_max": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "power_lambda": [
+      "every lambda equal to 1"
+    ],
+    "size_exponent": [
+      "smallest and largest size exchanged"
+    ],
+    "wan_inside_min": [
+      "conversions made with a first-order law"
+    ],
+    "wan_inside_max": [
+      "conversions made with a first-order law"
+    ],
+    "step_wan_3.3_20": [
+      "conversions made with a first-order law"
+    ],
+    "step_kumar_3.3_20": [
+      "conversions made with a first-order law"
+    ],
+    "step_wan_5_20": [
+      "conversions made with a first-order law"
+    ],
+    "step_kumar_5_20": [
+      "conversions made with a first-order law"
+    ],
+    "step_wan_3.3_10": [
+      "conversions made with a first-order law"
+    ],
+    "step_kumar_3.3_10": [
+      "conversions made with a first-order law"
+    ],
+    "step_wan_10_20": [
+      "conversions made with a first-order law"
+    ],
+    "step_kumar_10_20": [
+      "conversions made with a first-order law"
+    ],
+    "step_kumar_error": [
+      "conversions made with a first-order law"
+    ],
+    "step_copy_fig3": [
+      "conversions made with a first-order law"
+    ],
+    "step_copy_fig6": [
+      "conversions made with a first-order law"
+    ],
+    "step_first": [
+      "1 KOH per repeat unit in the lines of Wan"
+    ],
+    "step_lambda": [
+      "every lambda equal to 1"
+    ],
+    "step_wan_low": [
+      "conversions made with a first-order law"
+    ],
+    "rate_inside_min": [
+      "conversions made with a first-order law"
+    ],
+    "rate_inside_max": [
+      "conversions made with a first-order law"
+    ],
+    "koh_left_inside": [
+      "conversions made with a first-order law"
+    ],
+    "hours_wan": [
+      "conversions made with a first-order law"
+    ],
+    "hours_kumar": [
+      "run at 403 K read for 393 K"
+    ],
+    "hours_ratio": [
+      "conversions made with a first-order law",
+      "run at 403 K read for 393 K"
+    ],
+    "c1_mean_rounded": [
+      "1 KOH per repeat unit in the lines of Wan",
+      "conversions made with a first-order law"
+    ],
+    "c1_sd_rounded": [
+      "1 KOH per repeat unit in the lines of Wan",
+      "conversions made with a first-order law"
+    ],
+    "c1_R2": [
+      "1 KOH per repeat unit in the lines of Wan",
+      "conversions made with a first-order law"
+    ],
+    "c2_worst": [
+      "density per repeat unit in Kumar and Guria's Eq. 8",
+      "lines of Kumar and Guria through the origin",
+      "conversions made with a first-order law",
+      "run at 403 K read for 393 K",
+      "every lambda equal to 1"
+    ],
+    "c3_factor_rounded": [
+      "molar mass of KOH for the repeat unit"
+    ],
+    "printed_tens": [
+      "every lambda equal to 1",
+      "Wan's constant at 140 \u00b0C read for 120 \u00b0C"
+    ],
+    "c4_min": [
+      "molar mass of KOH for the repeat unit",
+      "chains kept in the comparison"
+    ],
+    "c4_max": [
+      "chains kept in the comparison",
+      "Wan's constant at 140 \u00b0C read for 120 \u00b0C"
+    ],
+    "c5_kumar": [
+      "conversions made with a first-order law"
+    ],
+    "c5_wan": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "c6_wan": [
+      "conversions made with a first-order law"
+    ],
+    "c6_kumar": [
+      "conversions made with a first-order law"
+    ],
+    "c9_power_law": [
+      "charges of the runs with 2 and 4 mol exchanged",
+      "conversions made with a first-order law"
+    ],
+    "c7_drop": [
+      "surface power 0.28 in the heap",
+      "D = 1e-4 m\u00b2/s in the heap"
+    ],
+    "c8_excess": [
+      "surface power 0.28 in the heap"
+    ],
+    "heap_ratio_max": [
+      "surface power 0.28 in the heap"
+    ],
+    "heap_X8_min": [
+      "surface power 0.28 in the heap"
+    ],
+    "solid_excess": [
+      "surface power 0.28 in the heap"
+    ],
+    "low_excess": [
+      "surface power 0.28 in the heap"
+    ],
+    "heap_X8_4mol_D1e-08_25mm": [
+      "surface power 0.28 in the heap"
+    ],
+    "heap_X8_2mol_D1e-08_25mm": [
+      "surface power 0.28 in the heap"
+    ],
+    "heap_ratio_D1e-08_25mm": [
+      "surface power 0.28 in the heap"
+    ],
+    "heap_X8_4mol_D1e-08_15mm": [
+      "surface power 0.28 in the heap"
+    ],
+    "heap_X8_2mol_D1e-08_15mm": [
+      "surface power 0.28 in the heap"
+    ],
+    "heap_ratio_D1e-08_15mm": [
+      "surface power 0.28 in the heap"
+    ],
+    "heap_X8_4mol_D3e-09_25mm": [
+      "surface power 0.28 in the heap"
+    ],
+    "heap_X8_2mol_D3e-09_25mm": [
+      "surface power 0.28 in the heap"
+    ],
+    "heap_ratio_D3e-09_25mm": [
+      "surface power 0.28 in the heap"
+    ],
+    "heap_X8_4mol_D3e-09_15mm": [
+      "surface power 0.28 in the heap"
+    ],
+    "heap_X8_2mol_D3e-09_15mm": [
+      "surface power 0.28 in the heap"
+    ],
+    "heap_ratio_D3e-09_15mm": [
+      "surface power 0.28 in the heap"
+    ],
+    "low_ratio_D1e-08_25mm": [
+      "surface power 0.28 in the heap"
+    ],
+    "low_ratio_D3e-09_15mm": [
+      "surface power 0.28 in the heap"
+    ],
+    "solid_max": [
+      "surface power 0.28 in the heap"
+    ],
+    "mixed_low_ratio": [
+      "surface power 0.28 in the heap"
+    ],
+    "mixed_X8_2mol": [
+      "surface power 0.28 in the heap"
+    ],
+    "scan_excess": [
+      "surface power 0.28 in the heap"
+    ],
+    "scan_max": [
+      "surface power 0.28 in the heap"
+    ],
+    "weak_heap_X8_4mol_D1e-08_25mm": [
+      "first-order surface in place of the power 0.28"
+    ],
+    "weak_heap_X8_2mol_D1e-08_25mm": [
+      "first-order surface in place of the power 0.28"
+    ],
+    "weak_heap_ratio_D1e-08_25mm": [
+      "first-order surface in place of the power 0.28"
+    ],
+    "weak_heap_X8_4mol_D1e-08_15mm": [
+      "first-order surface in place of the power 0.28"
+    ],
+    "weak_heap_X8_2mol_D1e-08_15mm": [
+      "first-order surface in place of the power 0.28"
+    ],
+    "weak_heap_ratio_D1e-08_15mm": [
+      "first-order surface in place of the power 0.28"
+    ],
+    "table3_power": [
+      "charges 2 and 4 exchanged in Table 3"
+    ],
+    "mixed_ratio": [
+      "surface power 0.28 in the heap"
+    ],
+    "mixed_X8": [
+      "surface power 0.28 in the heap"
+    ],
+    "c10_gap": [
+      "1 KOH per unit in pymrm only"
+    ],
+    "c10_gap_ratio": [
+      "1 KOH per unit in pymrm only"
+    ],
+    "c12_balance": [
+      "1 KOH per unit in pymrm only"
+    ],
+    "c11_cells_min": [
+      "arithmetic face mean at the heap surface"
+    ],
+    "c11_cells_max": [
+      "arithmetic face mean at the heap surface"
+    ],
+    "c11_steps_min": [
+      "first time level with 24 steps, not 48"
+    ],
+    "c11_steps_max": [
+      "first time level with 24 steps, not 48"
+    ],
+    "c11_companion": [
+      "Newton tolerances of 1 and 10"
+    ],
+    "c9_heap_rms": [
+      "refit to points made by the heap model"
+    ],
+    "refit_max": [
+      "refit to points made by the heap model"
+    ],
+    "mixed_gap": [
+      "closed form compared at D = 1e-6 m\u00b2/s"
+    ],
+    "jacobian_error": [
+      "rate left out of the Jacobian"
+    ],
+    "single_piece": [
+      "single piece at D = 1e-9 m\u00b2/s"
+    ],
+    "reuse_gap": [
+      "the page's heap in place of the reader's"
+    ],
+    "hours_wan_low": [
+      "hours of Wan with the constant at 140 \u00b0C"
+    ],
+    "hours_wan_high": [
+      "hours of Wan with the constant at 140 \u00b0C"
+    ],
+    "hours_kumar_low": [
+      "hours of Kumar and Guria for points made with a first-order law"
+    ],
+    "hours_kumar_high": [
+      "hours of Kumar and Guria for points made with a first-order law"
+    ],
+    "refused": [
+      "a density of chains given to the refusal test"
+    ]
+  },
+  "rows": {
+    "defined": 27,
+    "recorded": 27
+  }
+}

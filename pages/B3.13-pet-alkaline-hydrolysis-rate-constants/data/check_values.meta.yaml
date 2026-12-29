@@ -1,0 +1,35 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (closed forms, constants, fits, time ratios and the heap)
+status: complete
+source:
+  authors:
+  - Kumar, S.
+  - Guria, C.
+  year: 2005
+  title: 'Alkaline Hydrolysis of Waste Poly(Ethylene Terephthalate): A Modified Shrinking Core Model'
+  container: 'Journal of Macromolecular Science, Part A: Pure and Applied Chemistry 42(3), 237-251'
+  doi: 10.1081/MA-200050346
+  access: The equations are Eqs. 5 to 13 of Kumar and Guria and Eqs. 1 to 3 of Wan et al. (doi 10.1021/ie0005304);
+    the heap is the page's own model. The values are computed, not read from the papers.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script b313_check_values.py (numpy and scipy; no pymrm,
+    no page code); the heap_ and mixed_ rows by the plan checker''s script heap2.py (finite volumes, adaptive integrator,
+    Richardson from 80 and 160 cells)'
+  date: '2026-12-29'
+  estimated_error: none beyond floating point for closed forms; five digits for the heap rows
+conditions: 'Printed constants of both papers; heap: 1 g in 10 mL, 403 K, solid fraction 0.25, vessel 15 and 25
+  mm, D 1e-8 and 3e-9 m2/s'
+notes: 115 rows; the script's output, unchanged. Rows dig_* depend on the digitised points.
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units in the row name or as in the page
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet
