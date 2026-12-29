@@ -967,3 +967,10 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 940 | 2026-12-29 | `J3.23` | The range of a closed formula needs every input of the function: `saturation_rule` was tested at 1 atm only, and the bullet above it offered 0.1 atm, where it is 22 % too low without an error. |
 | 941 | 2026-12-29 | `J3.23` | A ratio to the gas side cannot see a poor gas: say what a diagnostic number does not see beside the advice to use it. |
 | 942 | 2026-12-29 | `J3.23` | The paper behind a constant also prints its range (Sechenov's relation, usually good to about 2 mol/L): a value copied from a secondary source loses the range, and the page works above it. |
+| 943 | 2026-12-29 | `J3.28` | A page that names a reversal says which quantity reverses: voltage, mean temperature and steepest gradient changed sign at three different lengths and loads, and the first text spoke of "it". |
+| 944 | 2026-12-29 | `J3.28` | A split of an effect into two steps depends on the order: compute both orders and claim no share (here -5.5 K then -18.5 K, against -13.7 K after -10.3 K). |
+| 945 | 2026-12-29 | `J3.28` | The closing sentence of an opening lists every condition under which the finding ends; the feed (half of the methane reformed upstream) stood in models.yaml but not in the README. |
+| 946 | 2026-12-29 | `J3.28` | Advice that takes a reference value from a helper function is run once for another design state: the helper's air ratio fitted one design load only, and the advised comparison was off by a factor 2. |
+| 947 | 2026-12-29 | `J3.28` | Advice on the sign of a signal says at which time: more air first cools the thermocouple mean for some minutes and then warms it. |
+| 948 | 2026-12-29 | `J3.28` | "Raises an error outside the range that was tried" is tested input by input with a wrong unit; pressure in kPa and lengths in mm passed at first. |
+| 949 | 2026-12-29 | `J3.28` | A gradient that depends on the grid gets its converged value beside the coarse ones, for the very states that the paper draws, not only for the page's own state. |

@@ -5,7 +5,7 @@ Aguiar, Adjiman and Brandon calculate a solid oxide fuel cell that reforms metha
 - **Structures:** `S4` (two plates that conduct and store heat), `S7` (two gases and two solids), `S10` (local current, shift equilibrium and quasi-steady gases, one voltage)
 - **Reference:** P. Aguiar, C. S. Adjiman and N. P. Brandon, J. Power Sources 147, 136-147 (2005), doi `10.1016/j.jpowsour.2005.01.017` (journal page = PDF page + 135), and part I, J. Power Sources 138, 120-136 (2004), doi `10.1016/j.jpowsour.2004.06.040` (journal page = PDF page + 119).
 - **Data:** Tables 3 and 4 as printed; Figs. 4, 5 and 7 to 11 of part II and Figs. 7 and 8 of part I, DIGITISED (tier 6: the authors' own simulations); independent check values. No measurement of this cell exists in the papers. The NIST data are those of `D3.8`.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

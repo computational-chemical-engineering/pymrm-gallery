@@ -4,7 +4,7 @@ id: J3.28
 slug: aguiar-sofc-outlet-temperature-control
 title: "Aguiar et al. (2005): why keeping the outlet hot at low load cools most of a long, methane-fed, co-flow fuel cell"
 section: J
-status: planned
+status: published
 tier: T1
 priority: P2
 structures: [S4, S7, S10]

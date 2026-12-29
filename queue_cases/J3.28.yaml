@@ -3,7 +3,7 @@ section: J
 catalog_reference: Aguiar et al., Journal of Power Sources 138 (2004)
 priority: P2
 tier: T1
-status: needs-paper
+status: published
 title: "Aguiar et al. (2005): why keeping the outlet hot at low load cools most of a long, methane-fed, co-flow fuel cell"
 source_decision: 'DECIDED BY THE PLANNER 2026-12-29 FROM THE PAGE IMAGES (300 PPI). BOTH PAPERS ON DISK. PART I (2004, PAGE = PDF + 119): EQS. 1-41, TABLES 5 AND 7. PART II (2005, PAGE = PDF + 135): CONTROLLER,
   TABLES 2, 3, 4, FIGS. 4-11. NOT PRINTED: GAS PROPERTIES AND STANDARD POTENTIAL (NIST; TWO CONDUCTIVITIES CHOSEN), THE PRESSURE RULE (P = C R T, DECIDED ON FIG. 8 OF PART I), UNITS OF THE CONTROLLER (READ FROM THE DRAWN CURVES). NO MEASUREMENTS IN EITHER PAPER.'
