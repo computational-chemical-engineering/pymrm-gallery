@@ -30,10 +30,10 @@
 # KOH per repeat unit they differ by a factor of about 140, with Kumar and Guria's factor λ for the KOH at the surface
 # included (178 without it). Nearly all of it is a way of counting: Kumar and Guria (2005) use a solid density in moles of whole polymer chains, Wan, Kao and Cheng (2001) count repeat units, and with repeat units in both a factor of
 # about 1 to 4 is left, in three readings of the area of the pieces. Extra KOH acts differently in the two sets of runs:
-# twice the KOH in the same liquid makes the step from `3.3` to `20 %` dissolved 2.6 times shorter in Wan et al. and 1.15
-# times in Kumar and Guria. Slow diffusion of KOH into a settled heap of flakes does not explain the small effect: with a
+# `4` in place of `2 mol` per unit in the same liquid makes the step from `3.3` to `20 %` dissolved 2.6 times shorter in Wan et al.
+# (`120 °C`) and 1.15 times in Kumar and Guria (`130 °C`). Slow diffusion of KOH into a settled heap of flakes does not explain the small effect: with a
 # first-order surface reaction it makes extra KOH count for more over this step, not less. Before paying for more KOH,
-# run the same amount of flakes in the same volume at two KOH concentrations, up to the conversion you need.**
+# run the same amount of flakes in the same volume at two KOH concentrations, at your temperature and stirring, up to the conversion you need.**
 #
 # PET, poly(ethylene terephthalate), is the plastic of drink bottles: a long chain of one small group of atoms, the
 # repeat unit, joined by ester bonds that KOH cuts. Dissolving `1 mol` of repeat units takes `2 mol` KOH. The constants are
@@ -114,7 +114,7 @@ def md(text):
 # with $X_0$ the conversion when the vessel is hot. The area is the weight divided by the density and by the
 # thickness ($N_{As}$, `wan_area`): that is one face of each flake. A second-order form (Eq. 4) fits each run better (R² above `0.996` against `0.989`), but its constant varies more with the charge, so the paper takes Eq. 3 (p. 512).
 #
-# **Kumar and Guria** take spheres that shrink (Eqs. 5 to 8, pp. 240 to 241):
+# **Kumar and Guria** take spheres that shrink (Eqs. 5 to 8, p. 240):
 #
 # $$-\rho_A\frac{dr}{dt}=b\,k\,\lambda\,C,\qquad
 # \frac{dX}{dt}=K\,(M-2X)(1-X)^{2/3},\qquad K=\frac{3\,b\,\lambda\,k\,N_{A0}}{\rho_A r_0 V_0}$$
@@ -132,7 +132,7 @@ def md(text):
 # reaction occurring on the polymer chain end section should be the major reaction", p. 513) and count repeat units. By
 # Eqs. 1 to 3 of Kumar and Guria (p. 239) each two KOH release one repeat unit. Their text defines $N_A$ as moles of
 # repeating units (p. 240); on that count the density is `7216 mol/m³` and the constant 138 times larger. The conversion
-# curves are the same either way. We found no statement in the paper of which moles the density counts.
+# curves are the same either way. The paper calls it "the molar density of PET particles" (p. 240); we found no statement of which moles it counts.
 #
 # **A settled heap (this page's own addition; neither paper contains it).** We found no stirring inside the autoclave
 # mentioned by Kumar and Guria; the oil bath around it has an agitator (p. 241). They do not say that the pieces lay in a heap. The
@@ -205,7 +205,7 @@ md(f"""**What the runs hold fixed.** Wan et al. used `15 g` of flakes in `90 mL`
 twice the KOH is twice the concentration in the same liquid. Kumar and Guria print the amounts for 4 mol only (`1.0 g` of pieces, `1.1667 g` KOH, `10 mL`, p. 241). The starting
 concentrations of their Fig. 10, about `520` to `3100 mol/m³`, are those of `1 g` in `10 mL` at the four charges ({lo_c:.0f} to {hi_c:.0f}).
 Wan et al. also ran `5` to `25 g` of PET in `90 mL` at `1.73 mol/L` and found nearly the same conversion, `8 %` after half an hour (p. 511):
-in their vessel the KOH concentration counts, not the KOH per repeat unit.
+over that first half hour the KOH concentration counts, not the KOH per repeat unit.
 
 **Left out.** Wan et al. at `140` and `160 °C`, for the constants only (Figs. 2 and 4: one charge, so nothing on KOH). Their Table 3 matches the `30 min` rows of Table 4 (`3.6`, `8.6`, `17.8 %` against `3.7`, `8.6`, `17.8 %`), so it is no second test. The point at `60 min` with 4 mol in their Figs. 2 and 3, close to `30 %`, is not in Table 4 and is not used.""")
 
@@ -328,7 +328,7 @@ md(f"""At `120 °C` and 4 mol KOH per unit, Wan's constant is `3.32e-7 L/min/cm�
 | area: spheres, the listed size is the diameter | {b['ratio_diameter']:.2f} |
 | area: flat squares, 1 mm x 0.39 mm | {b['ratio_flake']:.2f} |
 
-The last row takes the thickness of Wan's flakes, `0.39 mm`; Kumar and Guria print none, and at `0.25 mm` it is {b['ratio_flake_thin']:.1f}. If Wan's flakes had the density
+For the last row the constant is fitted again, with a constant area, to the run at `393 K` of Fig. 6; it is not the area alone. It takes the thickness of Wan's flakes, `0.39 mm`; Kumar and Guria print none, and at `0.25 mm` it is {b['ratio_flake_thin']:.1f}. If Wan's flakes had the density
 that Kumar and Guria measured (a factor of {b['density_ratio']:.2f}), the three rows would be {b['ratio_radius_kd']:.2f}, {b['ratio_diameter_kd']:.2f} and {b['ratio_flake_kd']:.2f}.
 
 The comparison with k alone, the value for concentrated KOH, starts at {b['against_k']:.0f}. In the second row two conventions cancel: the factor $b = 1/2$ of Kumar
@@ -508,7 +508,7 @@ axes[1].text(0.05, 1.5, "heap", fontsize=9)
 axes[1].set(xlabel="KOH, mol/L", ylabel="height, mm", xlim=(0, 2.2), ylim=(0, 1e3 * show.depth),
             title="KOH after 4 h (dashed: mixed)")
 axes[1].legend(fontsize=8, loc="upper left")
-fig.suptitle("15 mm vessel, D = 1e-8 m²/s, 403 K", fontsize=10)
+fig.suptitle("15 mm vessel, D = 1e-8 m²/s (both CHOSEN), 403 K", fontsize=10)
 plt.tight_layout()
 plt.show()
 
@@ -829,7 +829,7 @@ md(f"""An arithmetic face mean at the heap surface shows in the orders, not in t
 #    `mass` (kg), `vessel` (inner diameter, m), `solid`, `volume` (liquid, m³), `D` (m²/s), `rho_kg` (kg/m³), `m_unit` (kg/mol), `a0` (m, the radius of the sphere
 #    with the same area per volume, 3 x volume / area; for thin flakes 1.5 times the thickness) and `kA` (m/h, per repeat unit and per m² of the whole surface), `n` (power of the KOH concentration in the surface
 #    rate, default 1) and `c_ref` (mol/m³, the concentration at which the rates of all powers are equal).
-#    For Wan et al. `kA` is half their constant in m/h; for Kumar and Guria it is b λ times the result of function 1, as the cell below does.
+#    For Wan et al. `kA` is half their constant in m/h; for Kumar and Guria it is b λ times the result of function 1, with the listed size as `a0`, as the cell below does.
 #    `heap_limit(case, pair=(2, 4))` takes its two charges from `pair` and ignores `M`. It returns X after 2 and 8 h at the higher charge, X after 8 h at the
 #    lower, and the time factor from 3.3 to 20 %. For one charge use `Heap(case).march(t_end=8, steps=192)`, which does use `M`. Take both as an estimate
 #    without flow in the liquid.

@@ -4365,7 +4365,7 @@ models:
       Two papers print a surface rate constant for dissolving PET bottle flakes in hot potassium hydroxide. The page puts both
       on one count of moles, which removes nearly all of the factor of about 140 between them at 120 °C (Kumar and Guria's constant taken times their surface factor λ), and shows what the
       area given to the pieces leaves open. It then compares what extra KOH and what a higher temperature bring in the two sets of runs, large
-      in one and small in the other, and tests with a model of a settled heap of flakes in still liquid whether slow
+      in one and small in the other, and tests with a model of a settled heap of flakes in still liquid, its sizes and diffusivity CHOSEN by the page, whether slow
       diffusion of KOH could hide a first-order surface reaction: over the step compared, it makes extra KOH count for more.
     section: B
     status: planned
