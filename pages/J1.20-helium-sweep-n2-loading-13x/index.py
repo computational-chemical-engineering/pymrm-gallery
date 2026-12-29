@@ -556,9 +556,9 @@ say("""Over the static volumetric rows with the N2 in the pores added the balanc
 level with or below the first and below the second. The plain assumption that the outlet flow equals the inlet flow reads <<static_flat_v_min:.2f>> to <<static_flat_v_max:.2f>> and <<static_flat_g_min:.2f>> to <<static_flat_g_max:.2f>>
 times without the warm-bed factor (""" + f"{_fw['volumetric'].min():.2f} to {_fw['volumetric'].max():.2f} and {_fw['gravimetric'].min():.2f} to {_fw['gravimetric'].max():.2f}" + """ with it), so against these rows the balance is closer than that assumption, where against Table 1 it is not. The two references differ: the last column of the printout gives Table 1 over each. The page does not decide between them.
 SI Table 2 does not name the method of a row; the rows are labelled from the markers of Fig. 3b, squares gravimetric and circles volumetric (data sidecar). The lowest gravimetric ratio (0.25 N2) uses the row
-at 0.18 bar, below the 0.2 bar from which the paper says this balance can measure (p. 118). The paper calls the volumetric and gravimetric data consistent (p. 121).
+at 0.18 bar, below the 0.2 bar from which the paper says its weighing instrument can measure (p. 118). The paper calls the volumetric and gravimetric data consistent (p. 121).
 
-The EES isotherm, which the paper fits to its volumetric data (p. 127), gives with the constants of Table 2 """ + f"{_e.min():.0%} to {_e.max():.0%}" + """ less than the volumetric rows at these three states. With the N2 in the pores
+The EES isotherm, which the paper fits to its volumetric data from 25 to 100 °C (p. 127; these runs are at about 22 °C), gives with the constants of Table 2 """ + f"{_e.min():.0%} to {_e.max():.0%}" + """ less than the volumetric rows at these three states. With the N2 in the pores
 added, the balance is """ + f"{_b.min():.0%} to {_b.max():.0%}" + """ above EES, though not above the rows.""", **B)
 
 # %% [markdown]

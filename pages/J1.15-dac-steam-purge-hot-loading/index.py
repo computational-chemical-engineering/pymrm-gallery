@@ -40,7 +40,8 @@
 # uptake rate, 2e-4 1/s. The developers' isotherm and the two variants (rivals A and B) get a chosen 2e-3 1/s in the hot steps, because
 # in a nitrogen run at 90 °C (Gebald et al. 2014) CO2 left the same kind of sorbent faster than 2e-4 1/s allows; the 1.9 is at the
 # paper's rate. Of the measurements, a dry heating run is closer to the developers' isotherm if its start loading is that of a small
-# sample; the dry loadings at 70 °C and the humid loadings up to 50 °C are closer to the paper's, whose constants were fitted to them;
+# sample; the dry loadings at 70 °C, to which both isotherms were fitted, are closer to the paper's, and so are the humid loadings up to
+# 50 °C, to which the paper's was fitted;
 # and the humid cycles do not decide. All of this is simulated.
 
 # %%
@@ -127,8 +128,10 @@ def rms(e):
 #
 # What the steam brings depends on what the hot sorbent still holds. That this matters is known. Young et al. (2021), one of them an author of the
 # 2020 paper, put four treatments of the CO2-water isotherm in a vacuum cycle without steam, for another amine sorbent (Lewatit VP OC 1065). One was the
-# form for water of the 2020 paper. The working capacity, the CO2 recovered per cycle, changed with the choice (p. 5388); they explain it by a form in which the effect of water does not depend on temperature, so
-# that it "also predicts higher loadings at desorption conditions". They "cautiously rejected"
+# form for water of the 2020 paper. The working capacity, the CO2 recovered per cycle, changed with the choice (p. 5388): about 50 % more than without
+# an effect of water with two of the forms, about the same as without it with the form of 2020. They explain the latter by an effect of
+# water that in this form does not depend on temperature, so that it "also predicts higher loadings at desorption conditions".
+# They "cautiously rejected"
 # the form of 2020 for "its failure to predict the capacity of the sorbent at higher temperatures" (p. 5390), and add: "However, it does present itself as a valuable option if only
 # the adsorption at one temperature is subject of study." Stampi-Bombelli and Mazzotti
 # (2024, p. 19740) write that "steam modeling necessitates accurate CO2-H2O binary isotherms, particularly at elevated
@@ -1139,7 +1142,8 @@ say("The cycle, its equations and its comparison with and without steam are thos
 #   It stops when the law gives a negative or non-finite loading, or one that falls with pressure or rises with temperature, between the air and the jacket temperature. It cannot see a pressure
 #   taken in kPa: look at the two loadings that it returns first. `p_L` in `Case` is in Pa too: 200 mbar is 20,000, and an entry of 200 gives a plausible ratio for the wrong vacuum. `k_hot` per hour passes unseen as well.
 # - **Your own test:** `model.steam_test_extra(before, with_steam, without)` takes three amounts of CO2 in the same unit and returns the extra fraction.
-#   It cannot see amounts in different units or in the wrong order: a value far above 1 is a sign of either, or of a short adsorption step.
+#   It cannot see amounts in different units or in the wrong order. A value far above 1 is a sign of different units or of a short adsorption step, a value far below 0.04 of
+#   different units; with the first two amounts swapped the value can look normal.
 #   Scale the steam with the bed: the smallest flow of this page is 1.78e-6 mol/s for 2.8 g of sorbent.
 # - **Another bed or operation:** change the fields of `model.Case` (SI units in the source).
 #
