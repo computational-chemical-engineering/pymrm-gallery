@@ -7754,6 +7754,30 @@ models:
       paper.
     related: [D3.9, G1.8, G1.5, G1.7, G1.1, C2.9]
 
+  - id: G1.11
+    slug: gabarain-periodic-trickle-bed
+    title: "Gabarain et al. (1997): a trickle bed with the liquid switched off, and more vapour than the gas brings"
+    description: >
+      On-off feeding of a trickle bed, for the hydrogenation of alpha-methylstyrene. The page rebuilds the authors' model of the pause
+      (film evaporation, reaction on dry patches, depletion, vapour from the wet packing above), adds the balance on the gas that it
+      lacks, and compares both with the measured gains: how much reactant the gas can bring once the bed is dry.
+    section: G
+    status: planned
+    tier: T2
+    priority: P3
+    structures: [S4, S7, S1]
+    phases: [gas-liquid-solid]
+    reference:
+      authors: ["Gabarain, L.", "Castellari, A. T.", "Cechini, J.", "Tobolski, A.", "Haure, P."]
+      year: 1997
+      container: "AIChE Journal 43(1) 166-172"
+      doi: 10.1002/aic.690430119
+    pymrm_api: [construct_convflux_upwind, construct_div, NumJac, newton]
+    data: {tier: 4, method: digitised, status: planned, note: "Fig. 1 measured gains; Figs. 5 to 8 the authors' calculated curves"}
+    note: >
+      Catalogued from the review of Silveston and Hanika (2002), Chem. Eng. Sci. 57(16) 3373-3385, whose Fig. 4 reprints Fig. 1 of this paper.
+    related: [G1.8, G1.5, G1.7, I1.7, D3.10, I1.24, D3.13]
+
   # ---------------------------------------------------------------- section H
   - id: H1.12
     slug: ammonia-membrane-reactor

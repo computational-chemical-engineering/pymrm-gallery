@@ -1,0 +1,520 @@
+{
+  "page": "G1.11",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "product_set2": {
+      "kind": "value",
+      "value": 49.77036193243005,
+      "rtol": 0.02
+    },
+    "fixed_mean": {
+      "kind": "value",
+      "value": 49.89,
+      "rtol": 0.02
+    },
+    "dry_rate_fig5": {
+      "kind": "value",
+      "value": 1.6211111111111107,
+      "rtol": 0.02
+    },
+    "dry_rate_fig6": {
+      "kind": "value",
+      "value": 1.5538227848101258,
+      "rtol": 0.02
+    },
+    "supply30_set1": {
+      "kind": "value",
+      "value": 0.3964157233488966,
+      "rtol": 0.02
+    },
+    "supply30_set2": {
+      "kind": "value",
+      "value": 0.4370061631066959,
+      "rtol": 0.02
+    },
+    "store_minutes": {
+      "kind": "value",
+      "value": 58.30317651789304,
+      "rtol": 0.02
+    },
+    "balanced_dry_rate": {
+      "kind": "value",
+      "value": 0.3904353024905799,
+      "rtol": 0.02
+    },
+    "heat_ratio": {
+      "kind": "value",
+      "value": 10.156718157783185,
+      "rtol": 0.02
+    },
+    "film_ratio": {
+      "kind": "value",
+      "value": 5.925874448060158,
+      "rtol": 0.02
+    },
+    "wet_bulb_share": {
+      "kind": "value",
+      "value": 0.6130225421114099,
+      "rtol": 0.02
+    },
+    "rms_30_set1": {
+      "kind": "value",
+      "value": 0.5310434127750321,
+      "rtol": 0.02
+    },
+    "rms_30_set2": {
+      "kind": "value",
+      "value": 0.4952012457735378,
+      "rtol": 0.02
+    },
+    "rms_saturated_set1": {
+      "kind": "value",
+      "value": 0.42717545819728564,
+      "rtol": 0.02
+    },
+    "rms_saturated_set2": {
+      "kind": "value",
+      "value": 0.4558438178819543,
+      "rtol": 0.02
+    },
+    "measured_gain": {
+      "kind": "value",
+      "value": 1.86,
+      "rtol": 0.01,
+      "unit": "-",
+      "note": "digitised, Fig. 1"
+    },
+    "their_curve_gain": {
+      "kind": "value",
+      "value": 2.151,
+      "rtol": 0.01,
+      "note": "digitised, Fig. 5, series RNm2"
+    },
+    "gain30_low": {
+      "kind": "value",
+      "value": 1.065012802700789,
+      "rtol": 0.02
+    },
+    "gain30_high": {
+      "kind": "value",
+      "value": 1.2689940362537377,
+      "rtol": 0.02
+    },
+    "gain_saturated_low": {
+      "kind": "value",
+      "value": 1.745786304070488,
+      "rtol": 0.02
+    },
+    "gain_saturated_high": {
+      "kind": "value",
+      "value": 2.0906865523131435,
+      "rtol": 0.02
+    },
+    "ratio_low": {
+      "kind": "value",
+      "value": 2.888390487916013,
+      "rtol": 0.03
+    },
+    "ratio_high": {
+      "kind": "value",
+      "value": 4.602572701185585,
+      "rtol": 0.03
+    },
+    "saturation_needed_set1": {
+      "kind": "value",
+      "value": 1.0031888791078265,
+      "rtol": 0.02
+    },
+    "saturation_needed_set2": {
+      "kind": "value",
+      "value": 0.8457482711133619,
+      "rtol": 0.02
+    },
+    "rms_whole_pause_low": {
+      "kind": "value",
+      "value": 0.5169160369913122,
+      "rtol": 0.03
+    },
+    "time_98_low": {
+      "kind": "value",
+      "value": 10.475156211374511,
+      "rtol": 0.02
+    },
+    "time_98_high": {
+      "kind": "value",
+      "value": 13.31743033667117,
+      "rtol": 0.02
+    },
+    "rebuilt_wetting": {
+      "kind": "bound",
+      "value": 0.004539190383644888,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "window set with planning values known"
+    },
+    "rebuilt_liquid": {
+      "kind": "bound",
+      "value": 0.009725893534743934,
+      "max": 0.015,
+      "basis": "chosen",
+      "note": "window set with planning values known"
+    },
+    "rebuilt_time_min": {
+      "kind": "bound",
+      "value": 0.07968510236754428,
+      "max": 0.15,
+      "basis": "chosen",
+      "note": "window set with planning values known"
+    },
+    "end_gap_min": {
+      "kind": "bound",
+      "value": 0.005396522701243356,
+      "max": 0.15,
+      "basis": "chosen",
+      "note": "window set with planning values known"
+    },
+    "product_gap": {
+      "kind": "bound",
+      "value": 0.08684705496135303,
+      "max": 0.12,
+      "basis": "chosen",
+      "note": "window set with planning values known"
+    },
+    "fixed_halfspread": {
+      "kind": "bound",
+      "value": 1.3099999999999987,
+      "max": 2.5,
+      "basis": "chosen",
+      "note": "window set with planning values known"
+    },
+    "ratio_stacked_min": {
+      "kind": "bound",
+      "value": 2.113865768033577,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "window set with planning values known"
+    },
+    "shortfall_30": {
+      "kind": "bound",
+      "value": 0.5910059637462624,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "window set with planning values known"
+    },
+    "saturated_reaches": {
+      "kind": "bound",
+      "value": 1.8568177086940785,
+      "min": 1.76,
+      "basis": "chosen",
+      "note": "window set with planning values known"
+    },
+    "heat_floor": {
+      "kind": "bound",
+      "value": 0.35773179033431113,
+      "min": 0.3,
+      "basis": "chosen",
+      "note": "window set with planning values known"
+    },
+    "points_above_saturated": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.13599227771512545,
+      "min_margin": 0.02
+    },
+    "points_below_bound": {
+      "kind": "exact",
+      "value": 21,
+      "margin": 0.002220766717269562,
+      "min_margin": 0.001
+    },
+    "best_pause_lead_min": {
+      "kind": "bound",
+      "value": 0.16184363236478028,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "set after the run; theory gives a positive lead"
+    },
+    "best_pause_near_end": {
+      "kind": "bound",
+      "value": 0.02573440769034363,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "set after the run"
+    },
+    "balance_gap": {
+      "kind": "bound",
+      "value": 1.6749054250810551e-15,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "conservation of the scheme, over the store"
+    },
+    "route_gap": {
+      "kind": "bound",
+      "value": 0.00038714666369510375,
+      "max": 0.001,
+      "basis": "tolerance",
+      "note": "extrapolated grids of both routes"
+    },
+    "closed_form_gap": {
+      "kind": "bound",
+      "value": 6.540835524826427e-05,
+      "max": 0.001,
+      "basis": "tolerance",
+      "note": "extrapolated grid"
+    },
+    "store_limit": {
+      "kind": "bound",
+      "value": 0.9999314248156115,
+      "min": 0.99,
+      "max": 1.01,
+      "basis": "theory",
+      "note": "all liquid reacts when no vapour leaves"
+    },
+    "grid_order_min": {
+      "kind": "bound",
+      "value": 0.9817472386383148,
+      "min": 0.85,
+      "max": 1.15,
+      "basis": "theory",
+      "note": "first-order upwind"
+    },
+    "grid_order_max": {
+      "kind": "bound",
+      "value": 1.0794645772794724,
+      "min": 0.85,
+      "max": 1.15,
+      "basis": "theory",
+      "note": "first-order upwind"
+    },
+    "order_noise": {
+      "kind": "bound",
+      "value": 1.9491825653138383e-13,
+      "max": 0.001,
+      "basis": "tolerance",
+      "note": "Newton tolerance over the finest grid change"
+    },
+    "time_step_gap": {
+      "kind": "bound",
+      "value": 2.5022020765375075e-06,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "200 against 400 steps"
+    }
+  },
+  "quoted": {
+    "supply30_set1": [
+      "0.4"
+    ],
+    "supply30_set2": [
+      "0.4"
+    ],
+    "dry_rate_fig5": [
+      "1.6"
+    ],
+    "dry_rate_fig6": [
+      "1.6"
+    ],
+    "gain30_low": [
+      "1.1"
+    ],
+    "gain30_high": [
+      "1.3"
+    ],
+    "their_curve_gain": [
+      "2.15"
+    ],
+    "measured_gain": [
+      "1.86"
+    ],
+    "gain_saturated_low": [
+      "1.7"
+    ],
+    "gain_saturated_high": [
+      "2.1"
+    ],
+    "points_above_saturated": [
+      "6"
+    ]
+  },
+  "breaks": {
+    "rebuilt_wetting": [
+      "C_B0 = 0, constants fitted again",
+      "evaporation heats the pellet, constants fitted again"
+    ],
+    "rebuilt_liquid": [
+      "C_B0 = 0, constants fitted again",
+      "evaporation heats the pellet, constants fitted again"
+    ],
+    "rebuilt_time_min": [
+      "C_B0 = 0, constants fitted again",
+      "evaporation heats the pellet, constants fitted again"
+    ],
+    "end_gap_min": [
+      "transfer from film to gas halved"
+    ],
+    "product_set2": [
+      "transfer from film to gas halved",
+      "reaction in the wet part left out of the product"
+    ],
+    "time_98_low": [
+      "gas enters saturated in the 30 % case"
+    ],
+    "time_98_high": [
+      "transfer from film to gas halved"
+    ],
+    "product_gap": [
+      "reaction in the wet part left out of the product"
+    ],
+    "fixed_mean": [
+      "fixed product read from the series with vapour"
+    ],
+    "fixed_halfspread": [
+      "fixed product read from the series with vapour"
+    ],
+    "dry_rate_fig5": [
+      "dry bed read from the series without vapour"
+    ],
+    "dry_rate_fig6": [
+      "dry bed read from the series without vapour"
+    ],
+    "supply30_set1": [
+      "gas flow 900 cm3/s instead of 900 cm3/min",
+      "gas flow doubled"
+    ],
+    "supply30_set2": [
+      "gas flow 900 cm3/s instead of 900 cm3/min",
+      "gas flow doubled"
+    ],
+    "balanced_dry_rate": [
+      "gas flow 900 cm3/s instead of 900 cm3/min",
+      "gas kept at its entering concentration (no balance)"
+    ],
+    "heat_ratio": [
+      "gas flow 900 cm3/s instead of 900 cm3/min",
+      "gas flow doubled"
+    ],
+    "film_ratio": [
+      "gas flow 900 cm3/s instead of 900 cm3/min",
+      "gas flow doubled",
+      "heat of vaporization doubled"
+    ],
+    "ratio_stacked_min": [
+      "gas flow 900 cm3/s instead of 900 cm3/min"
+    ],
+    "ratio_low": [
+      "gas flow 900 cm3/s instead of 900 cm3/min"
+    ],
+    "ratio_high": [
+      "gas flow 900 cm3/s instead of 900 cm3/min"
+    ],
+    "gain_saturated_high": [
+      "gas flow 900 cm3/s instead of 900 cm3/min",
+      "gas kept at its entering concentration (no balance)",
+      "gas enters at 30 % in the saturated case"
+    ],
+    "points_above_saturated": [
+      "gas flow 900 cm3/s instead of 900 cm3/min"
+    ],
+    "saturation_needed_set1": [
+      "gas flow 900 cm3/s instead of 900 cm3/min"
+    ],
+    "saturation_needed_set2": [
+      "gas flow 900 cm3/s instead of 900 cm3/min"
+    ],
+    "shortfall_30": [
+      "gas kept at its entering concentration (no balance)"
+    ],
+    "gain30_low": [
+      "gas kept at its entering concentration (no balance)",
+      "gas enters saturated in the 30 % case"
+    ],
+    "gain30_high": [
+      "gas kept at its entering concentration (no balance)",
+      "gas enters saturated in the 30 % case"
+    ],
+    "gain_saturated_low": [
+      "gas kept at its entering concentration (no balance)",
+      "gas enters at 30 % in the saturated case"
+    ],
+    "rms_30_set1": [
+      "gas kept at its entering concentration (no balance)",
+      "gas flow doubled"
+    ],
+    "rms_30_set2": [
+      "gas flow doubled"
+    ],
+    "rms_saturated_set1": [
+      "gas kept at its entering concentration (no balance)",
+      "gas enters at 30 % in the saturated case"
+    ],
+    "rms_saturated_set2": [
+      "gas kept at its entering concentration (no balance)",
+      "gas enters at 30 % in the saturated case"
+    ],
+    "saturated_reaches": [
+      "gas enters at 30 % in the saturated case"
+    ],
+    "wet_bulb_share": [
+      "heat of vaporization doubled"
+    ],
+    "heat_floor": [
+      "heat floor from the plateau drawn in Fig. 7B"
+    ],
+    "measured_gain": [
+      "Fig. 5 marker in place of Fig. 1"
+    ],
+    "their_curve_gain": [
+      "curve without vapour in place of the 30 % curve"
+    ],
+    "points_below_bound": [
+      "bound without the liquid left in the bed"
+    ],
+    "store_minutes": [
+      "liquid in the pores left out of the store"
+    ],
+    "best_pause_lead_min": [
+      "pause stopped at the steady rate, not at the mean rate"
+    ],
+    "best_pause_near_end": [
+      "wet time of 0.1 min in place of 6 and 20 min"
+    ],
+    "balance_gap": [
+      "film not used up by its own reaction"
+    ],
+    "route_gap": [
+      "saturation held at 41 C in the pymrm route only"
+    ],
+    "rms_whole_pause_low": [
+      "saturation held at 41 C in the pymrm route only"
+    ],
+    "closed_form_gap": [
+      "dry bed limited by transfer alone in the closed form"
+    ],
+    "store_limit": [
+      "full gas flow in the limit without vapour loss"
+    ],
+    "grid_order_min": [
+      "central face values for the gas"
+    ],
+    "grid_order_max": [
+      "central face values for the gas"
+    ],
+    "order_noise": [
+      "noise pair on 40 and 36 cells instead of one grid"
+    ],
+    "time_step_gap": [
+      "10 time steps instead of 200"
+    ]
+  },
+  "rows": {
+    "defined": 26,
+    "recorded": 26
+  }
+}

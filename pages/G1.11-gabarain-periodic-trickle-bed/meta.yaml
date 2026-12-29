@@ -1,0 +1,79 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: G1.11
+slug: gabarain-periodic-trickle-bed
+title: "Gabarain et al. (1997): a trickle bed with the liquid switched off, and more vapour than the gas brings"
+section: G
+status: planned
+tier: T2
+priority: P3
+structures: [S4, S7, S1]
+phases: [gas-liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Gabarain, L.", "Castellari, A. T.", "Cechini, J.", "Tobolski, A.", "Haure, P."]
+  year: 1997
+  title: "Analysis of rate enhancement in a periodically operated trickle-bed reactor"
+  container: "AIChE Journal 43(1) 166-172"
+  doi: "10.1002/aic.690430119"
+  note: >
+    Read in full from the page images (journal page = PDF page + 165): Tables 1 and 2 (p. 167), Table 3 and Figs. 1
+    and 2 (p. 168), Fig. 3 (p. 169), all equations and Table 4 (p. 170), Figs. 5 to 8 (p. 171), Notation (p. 172). No
+    PDF and no page image is stored in the repository.
+
+also_read:
+  - authors: ["Khadilkar, M. R.", "Al-Dahhan, M. H.", "Dudukovic, M. P."]
+    year: 2005
+    container: "Industrial & Engineering Chemistry Research 44(16), 6354-6370"
+    doi: "10.1021/ie0402261"
+    note: "Pp. 6354, 6355 and 6363 and Table 8: shortcomings of earlier models, and the gas flow."
+  - authors: ["Silveston, P. L.", "Hanika, J."]
+    year: 2002
+    container: "Chemical Engineering Science 57(16), 3373-3385"
+    doi: "10.1016/S0009-2509(02)00206-3"
+    note: "P. 3379: vapour in the gas and the pellet temperature (Kulikov et al. 2000, not read)."
+  - authors: ["Haure, P. M.", "Hudgins, R. R.", "Silveston, P. L."]
+    year: 1989
+    container: "AIChE Journal 35(9), 1437-1444"
+    doi: "10.1002/aic.690350904"
+    note: "P. 1443: the gas as a heat transfer medium (oxidation of sulfur dioxide)."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 150
+datasets:
+  - gabarain-1997-fig1.csv
+  - gabarain-1997-fig3.csv
+  - gabarain-1997-fig5-fig6.csv
+  - gabarain-1997-fig7a-rise.csv
+  - gabarain-1997-fig8-holdup.csv
+  - gabarain-1997-fig8-wetting.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result"
+  - "reactant balance over film, pores, product and vapour in every run"
+  - "the pymrm bed against an exact gas march per cell with BDF in time"
+  - "the dry bed against its closed form, and the limit in which no vapour leaves"
+  - "first-order grid convergence on three grids with extrapolation; time-step check"
+  - "each claim has a break row that moves it"
+
+adds: >
+  The headline is a balance on paper. pymrm supplies the whole pause along the bed with film, pores, temperature and gas
+  coupled in every cell (construct_convflux_upwind, construct_div, NumJac, newton): the bed dries behind a front that starts at the gas
+  inlet. This model does not describe the measured pause better than the printed one.
+
+agreement: >
+  The printed model redraws the authors' own curves of Figs. 7A and 8 with four constants recovered from those same curves.
+  With a balance on the gas, vapour at 30 % of saturation leaves the measured gain at split 0.1 and 60 min far out of reach, while
+  saturated gas comes close to it. At splits 0.5 and 0.7 the measured gains at long pauses lie above the model even with
+  saturated gas. The values are printed on the page and checked by CI.
+
+caveats: >
+  The paper does not print the steady rate, the transfer and heat loss coefficients, the heat capacity, the vapour pressure or the heat of
+  vaporization. All results of the paper are read from figures. The steady rate is taken equal at the two mean
+  liquid flows. How dry patches get their vapour is not settled, so two closures are run. The model describes the
+  drying more slowly than measured.

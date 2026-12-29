@@ -1,0 +1,42 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (vapour supply, recovered constants, the printed pause,
+  supply ratios, the balanced pause, gains)
+status: complete
+source:
+  authors:
+  - Gabarain, L.
+  - Castellari, A. T.
+  - Cechini, J.
+  - Tobolski, A.
+  - Haure, P.
+  year: 1997
+  title: Analysis of rate enhancement in a periodically operated trickle-bed reactor
+  container: AIChE Journal 43(1), 166-172
+  doi: 10.1002/aic.690430119
+  access: The equations are those of p. 170 with the constants of Tables 1 to 4; the balance on the gas is this
+    page's. The vapour pressure is that of the NIST Chemistry WebBook (SRD 69). The values are computed from these
+    by a second route, not read from the paper.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script g111_check_values.py (numpy and scipy: LSODA with
+    events for the printed model; an exact exponential gas march per cell and BDF, extrapolated from 40 and 80 cells,
+    for the balanced model; no pymrm, no page code), 2026-12-29'
+  date: '2026-12-29'
+  estimated_error: none beyond floating point for the closed forms; about 5e-4 for the rows of the balanced model;
+    the fit rows carry the flat minimum of the fit
+conditions: 41 C, 1 atm, 900 cm3/min at 41 C, constant set 1 (k 280.3 cm3/s, U 0.1708 W/K, heat capacity 4.574 J/K,
+  steady rate 4.145e-6 mol/s), delta 0.02.
+notes: 82 rows; the script's output, unchanged. The rows fig56_*, zoneC_rate_*, supply_ratio_*, figure5_* and measured_*
+  are arithmetic on digitised points and guard the transcription only.
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

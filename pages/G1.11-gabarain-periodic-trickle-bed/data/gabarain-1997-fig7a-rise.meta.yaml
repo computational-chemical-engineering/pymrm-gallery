@@ -1,0 +1,42 @@
+dataset_id: gabarain-1997-fig7a-rise
+title: 'Fig. 7A: calculated temperature, rising side (Gabarain et al. 1997)'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Gabarain, L.
+  - Castellari, A. T.
+  - Cechini, J.
+  - Tobolski, A.
+  - Haure, P.
+  year: 1997
+  title: Analysis of rate enhancement in a periodically operated trickle-bed reactor
+  container: AIChE Journal 43(1), 166-172
+  doi: 10.1002/aic.690430119
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi bilevel page bitmaps
+  figure: Fig. 7A, journal page 171
+  tool: poppler pdfimages + the planner's script digitise_gabarain.py (numpy, scipy.ndimage), kept in the build
+    notes, not in the repository
+  procedure: Axes interpolated between the drawn ticks or gridlines; rising side of the four drawn spikes, left
+    edge plus half a line width, mean of the four. No model was used.
+  operator: plan agent (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-29'
+  estimated_error: +-0.1 min, +-0.3 C; 1 min is 4.1 pixels
+  completeness: rising side of the spikes only
+conditions: 'CALCULATED BY THE AUTHORS: split 0.5, period 40 min, no vapour in zone C. Time counts from the start
+  of the pause at 20 min. The plateau after the spike in Fig. 7B, read by the same script, is 44.58 +- 0.1 C.'
+columns:
+- name: time_in_pause_min
+  unit: min
+  description: time since the start of the pause
+- name: temperature_C
+  unit: degC
+  description: temperature
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

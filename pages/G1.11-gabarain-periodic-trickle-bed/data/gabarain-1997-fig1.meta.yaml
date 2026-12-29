@@ -1,0 +1,46 @@
+dataset_id: gabarain-1997-fig1
+title: 'Fig. 1: measured gains against period, four splits (Gabarain et al. 1997)'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Gabarain, L.
+  - Castellari, A. T.
+  - Cechini, J.
+  - Tobolski, A.
+  - Haure, P.
+  year: 1997
+  title: Analysis of rate enhancement in a periodically operated trickle-bed reactor
+  container: AIChE Journal 43(1), 166-172
+  doi: 10.1002/aic.690430119
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi bilevel page bitmaps
+  figure: Fig. 1, journal page 168
+  tool: poppler pdfimages + the planner's script digitise_gabarain.py (numpy, scipy.ndimage), kept in the build
+    notes, not in the repository
+  procedure: Axes interpolated between the drawn ticks or gridlines; marker centre = bounding-box centre after a
+    morphological opening. No model was used.
+  operator: plan agent (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-29'
+  estimated_error: '+-0.02 in the rate, +-0.2 min in the period; read twice, from this scan and from the reprint
+    in Silveston and Hanika (2002): largest difference 0.02 in the rate, 0.3 min in the period'
+  completeness: all 22 markers
+conditions: MEASURED. Gas 900 cm3/min; mean liquid flow 2.27 cm3/s, for split 0.1 it is 0.1 cm3/s (caption). No
+  error bars are printed. The periods read 0.1 to 0.2 min below whole minutes; round up for use.
+columns:
+- name: split
+  unit: '-'
+  description: share of the period with the liquid on
+- name: period_min
+  unit: min
+  description: period of the cycle
+- name: normalized_rate
+  unit: '-'
+  description: mean rate of the cycle over the steady rate at the same mean liquid flow
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
