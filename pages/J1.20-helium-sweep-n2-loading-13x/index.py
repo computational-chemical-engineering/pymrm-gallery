@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "N2 beside CO2 on zeolite 13X: the helium sweep of a desorption test as its flow meter"
-# description: "With the loadings printed for zeolite 13X, the N2 held beside CO2 is worth less than the error of one flow controller in a breakthrough test. The page reads it from four published desorption curves instead, with the helium sweep as flow standard, and tests that on three curves of N2 alone, where it reads 11 to 23 % high."
+# description: "With the loadings printed for zeolite 13X, the N2 held beside CO2 is worth less than the error of one flow controller in a breakthrough test. The page reads it from four published desorption curves instead, with the helium sweep as flow standard, and tests that on three curves of N2 alone, where it reads 11 to 23 % above Table 1 and level with or below the static N2 loadings that the authors print in their supplement."
 # categories: [sec:J, struct:S4, struct:S5, struct:S10, tier:T2, data:tier4]
 # date: 2026-12-28
 # ---
@@ -42,66 +42,9 @@
 # Read this way, their four curves with half helium give 1.1 to 1.8 times the printed N2 loading in the two runs with
 # least CO2 and 0.5 to 0.7 times in the other two, inside the wide printed 95 % intervals, though not for every reading
 # of the pore volume, the delay and the flow that the paper leaves open.
-# On three curves of N2 alone the same balance, corrected for a warm bed, reads 11 % to 23 % above the table, for a reason
-# not established, so these numbers are a rough check of the table, not better values.
-
-# %%
-# Bootstrap: the pymrm this page was checked with, and the gallery files it was
-# published with. Works in a checkout, in CI and on a fresh Colab VM.
-GALLERY_REF = "main"  # replaced by the release tag at publication
-PYMRM = ">=3.4.1,<4"  # equals meta.yaml pymrm_min_version, up to the next major
-PAGE = "J1.20-helium-sweep-n2-loading-13x"  # equals the page directory
-
-import os, sys, urllib.request
-from pathlib import Path
-_shared = next((p / "shared" for p in (Path.cwd(), *Path.cwd().parents)
-                if (p / "shared" / "gallery_bootstrap.py").is_file()), None)
-if _shared is None:
-    _shared = (Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
-               / "pymrm-gallery" / GALLERY_REF)
-    _shared.mkdir(parents=True, exist_ok=True)
-    urllib.request.urlretrieve(
-        "https://raw.githubusercontent.com/computational-chemical-engineering/"
-        f"pymrm-gallery/{GALLERY_REF}/shared/gallery_bootstrap.py",
-        _shared / "gallery_bootstrap.py")
-sys.path.insert(0, str(_shared))
-sys.modules.pop("gallery_bootstrap", None)
-from gallery_bootstrap import setup
-setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the path
-
-# %%
-# Imports. pymrm (in model.py): ConvFluxTVD, the convection, gradient and divergence operators, NumJac, newton and
-# the checks. numpy and scipy: quadrature, one spline and a bounded minimum.
-import re
-import time
-from dataclasses import replace
-
-import numpy as np
-import matplotlib.pyplot as plt
-from IPython.display import Markdown, display
-from gallery_utils import Claims, assert_check_values, load_data, load_meta, cite_data
-import model as M
-
-plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3, "font.size": 9})
-claims = Claims(PAGE.split("-")[0])
-T_START = time.time()
-
-
-def fill(text, **v):
-    """Fill ``<<name:fmt>>`` in ``text`` from ``v``."""
-    def sub(m):
-        name, _, fmt = m.group(1).partition(":")
-        return format(v[name], fmt)
-    return re.sub(r"<<([^<>]+)>>", sub, text)
-
-
-def say(text, **v):
-    """Prose whose numbers are written by code, so they cannot drift."""
-    display(Markdown(fill(text, **v)))
-
-
-# %% [markdown]
-# ## Background
+# On three curves of N2 alone the same balance, corrected for a warm bed, reads 11 % to 23 % above the paper's Table 1, but 0.93 to
+# 1.00 times the static N2 loadings in the authors' supplement (volumetric rows, N2 in the pores added; 0.79 to 0.96 times for the
+# gravimetric rows), so the four loadings are a rough check of the table, not better values.
 #
 # To design a process that takes CO2 out of flue gas one must know how much N2 the solid still holds beside the CO2.
 # Wilkins and Rajendran measured it on zeolite 13X in a bed of 23 g. In the breakthrough tests with CO2 and N2 the
@@ -217,18 +160,19 @@ def say(text, **v):
 # %% [markdown]
 # ## The data
 #
-# Tables 1 and 2 as printed, and four sets of points taken from the vector paths of the figures (DIGITISED): the four N2/CO2 desorption
+# Tables 1 and 2 as printed, Table 2 of the electronic supplement (SI Table 2) as printed for N2 at 0 and 25 °C (static loadings, volumetric and gravimetric rows; the table does not name the
+# method, so the rows are labelled from their pressure pattern, see the sidecar), and four sets of points taken from the vector paths of the figures (DIGITISED): the four N2/CO2 desorption
 # curves with half helium and the sixteen simulated lines of Fig. 7, the three N2/He breakthrough curves of Fig. 4a, and the
 # 95 % intervals of Fig. 6. How the intervals were made is not stated in the paper.
 #
-# Not used: the five desorption runs without helium in the starting gas have no curve in the paper (the paper refers to its
-# supplement, which was not at hand), and the helium balance could not read their start; their loadings are in Table 1. Of the CO2/N2 breakthrough curves of Fig. 5 only the times at which the three drawn CO2 lines reach half the feed are used. Of Fig. 5c only the three peak temperatures are used, read by eye (R5). Of Fig. 4b only three temperatures are used, read by eye (R3). The curves of Fig. 4c and d are not used, and Figs. 2, 3, 8 and 9 hold no
+# Not used: the five desorption runs without helium in the starting gas have no curve in the paper; their curves stand in the supplement (SI Figs. 1 and 2), and the helium balance
+# cannot read their start, because the starting gas holds no helium; their loadings are in Table 1. Of the supplement only SI Table 2 (N2, 0 and 25 °C) is used; its other tables and figures are not. Of the CO2/N2 breakthrough curves of Fig. 5 only the times at which the three drawn CO2 lines reach half the feed are used. Of Fig. 5c only the three peak temperatures are used, read by eye (R5). Of Fig. 4b only three temperatures are used, read by eye (R3). The curves of Fig. 4c and d are not used, and Figs. 2, 3, 8 and 9 hold no
 # curve of this kind.
 
 # %%
-FILES = {k: f"wilkins2019-{k}.csv" for k in ("table1", "table2", "fig4a-n2", "fig6-n2", "fig7", "fig5a-half")}
+FILES = {k: f"wilkins2019-{k}.csv" for k in ("table1", "table2", "fig4a-n2", "fig6-n2", "fig7", "fig5a-half", "si-table2-n2")}
 frames = [load_data(f, page=PAGE) for f in FILES.values()]
-lab = M.Lab(*frames)
+lab = M.Lab(*frames[:6], static=frames[6])
 for f in FILES.values():
     print(f"{f}: {cite_data(load_meta(f, page=PAGE))}")
 print("\ndesorption with half helium, 50 cm3/min helium:")
@@ -372,12 +316,15 @@ _gap34 = np.abs(RES["as planned"]["q"] - _tab)[2:]
 _cross = [np.diff(np.sort(lab.curve(2, "experiment", q)[0])).mean() for q in ("yN2", "yCO2")]
 _wide = "; ".join(f"{k} ({f['spread']:.2f})" for k, f in FLAGS.items() if f["spread"] > 1.4)
 _low, _top = (sum(bool(x) for x in v) for v in ([f["loss"].min() < 0.30 for f in FLAGS.values()], [f["loss"].max() > 0.75 for f in FLAGS.values()]))
-say("""**The loadings are ranges, not bounds.** The three curves of N2 alone (R3) read high. The range carries the mean of that excess over in two ways: as a
-delay that is the same in seconds (0.19 or 0.29 bed volumes here), or as times 13 % too long. Both lower the reading. Two other ways do not give these numbers.
+assert min(B["ratio_low_1"], B["ratio_low_2"]) > 1 > max(B["ratio_high_3"], B["ratio_high_4"]), "direction against Table 1 changes with the end of the range"
+say("""**The loadings are ranges, not bounds.** The three curves of N2 alone (R3) read above Table 1. The lower end of each range reads the desorption curves as if Table 1 were right for N2 alone: it carries the mean of that excess over, in two ways, as a
+delay that is the same in seconds (0.19 or 0.29 bed volumes here), or as times 13 % too long. Both lower the reading. The upper end is the balance as it comes out. Against the static N2 loadings of the supplement
+the balance has no excess to carry over (R3), so that reference supports the upper end and Table 1 the lower end; the page does not decide between them. Against Table 1, runs 1 and 2 lie above it and runs 3 and 4 below it at both ends,
+so that direction does not depend on the choice. Two other ways do not give these numbers.
 A delay by a fixed volume of gas would be <<volume_lag_row:.1f>> to <<volume_lag_table:.1f>> bed volumes and would leave <<volume_left_max:.3f>> mol/kg or less, in runs 3 and 4 """
     + ("less than nothing" if max(B["volume_left_3"], B["volume_left_4"]) < 0 else "<<volume_left_3:.4f>> and <<volume_left_4:.4f>> or less") + """. A composition signal that reads
 low halfway up the curve would also make the N2 curves read high, but correcting it raises the desorption loadings. An error of 5 % of the feed at half scale raises them by <<mid_min:.0%>> to <<mid_max:.0%>>
-and takes only """ + f"{100 * _gone.min():.0f} to {100 * _gone.max():.0f}" + """ points off the excess of <<single_excess_min:.0%>> to <<single_excess_max:.0%>> on N2 alone. An error that removed the whole excess would be <<signal_zero_min:.0%>> to <<signal_zero_max:.0%>> of the feed. Run 2 is above its
+and takes only """ + f"{100 * _gone.min():.0f} to {100 * _gone.max():.0f}" + """ points off the excess over Table 1 of <<single_excess_min:.0%>> to <<single_excess_max:.0%>> on N2 alone. An error that removed the whole excess would be <<signal_zero_min:.0%>> to <<signal_zero_max:.0%>> of the feed. Run 2 is above its
 interval from <<signal_out_2:.1%>> of the feed on and run 1 from <<signal_out_1:.1%>>, so with an error of that size both runs, read as planned, would lie above their printed intervals.
 The range is not a confidence interval: other readings of the flow, the zero and the time axis, listed above, go beyond it.
 
@@ -500,8 +447,9 @@ and EES is a choice made after seeing all four. Simulated lines test the algebra
     pp_lo=B["control_pp_min"] - 1, pp_hi=B["control_pp_max"] - 1)
 
 # %% [markdown]
-# **Measured curves of N2 alone.** Fig. 4a shows three breakthroughs of N2 in helium in the same apparatus, at 350 cm³/min, and the authors
-# write that their loadings compare well with the static measurements (p. 122). For N2 entering a helium bed the helium balance reads
+# **Measured curves of N2 alone.** Fig. 4a shows three breakthroughs of N2 in helium in the same apparatus, at 350 cm³/min. The authors
+# write that the N2 loadings of these experiments, calculated with Eq. 13, "compare well with static equilibrium experiments (circles and squares) as shown in Fig. 3b and
+# reported in Table 1" (p. 122). The page's balance is a second calculation of these loadings and is held against both references, Table 1 and the static data of the supplement. For N2 entering a helium bed the helium balance reads
 #
 # $$q_2 = u\,\Big[y_{in} t_{end} - (1-y_{in})\int_0^{t_{end}}\frac{y_2}{1-y_2}\,d\bar t - (1+\beta)\,s - y_{in}\Big], \qquad t_{end} = 50 .$$
 #
@@ -522,8 +470,8 @@ they give about """ + ", ".join(f"{v:.2f}" for v in _warm) + """ with the EES se
 coefficients <<single_3h_min:.0%>> to <<single_3h_max:.0%>>. With the raw points, neither zero nor plateau adjusted, the ratios
 are <<single_raw_min:.2f>> to <<single_raw_max:.2f>>. On the drawn EES lines the same recipe is within <<single_line_max:.1%>> of the EES loading.
 
-On these single-gas curves the helium balance is not closer to the table than the plain assumption that the outlet flow equals the inlet flow
-(<<single_flat_min:.2f>> to <<single_flat_max:.2f>>, without the warm-bed factor). It is needed where the flow changes much, as in the desorption with half helium.
+Against Table 1 the helium balance is not closer than the plain assumption that the outlet flow equals the inlet flow
+(<<single_flat_min:.2f>> to <<single_flat_max:.2f>> times Table 1, without the warm-bed factor); against the static rows below it is closer. It is needed where the flow changes much, as in the desorption with half helium.
 
 Whether the excess comes from the time axis, a delay in the sampling, the flow or something else is not established. Read as a delay it is <<lag_seconds:.1f>> s on average against
 Table 1 (<<lag_seconds_1:.1f>>, <<lag_seconds_2:.1f>> and <<lag_seconds_3:.1f>> s for the three curves), or <<lag_table:.2f>> bed volumes at 50 cm³/min (<<lag_row:.2f>> against EES, which counts the adsorbed N2 only, and
@@ -531,6 +479,22 @@ Table 1 (<<lag_seconds_1:.1f>>, <<lag_seconds_2:.1f>> and <<lag_seconds_3:.1f>> 
 R2. For the apparatus the paper prints a spread of about 0.3 bed volumes in a blank run, which it calls negligible, and no correction was applied
 (p. 118). In the desorption curves a delay of 0.1 bed volumes costs <<lag01_cost_min:.0%>> to <<lag01_cost_max:.0%>> of the N2 loading, and one of 0.3 costs <<lag03_cost_min:.0%>> to <<lag03_cost_max:.0%>>.
 In the CO2/N2 breakthrough of Fig. 5d the measured N2 also comes later than all four simulated lines, as the authors note (p. 129).""", **B)
+
+# %% [markdown]
+# **Against the static N2 loadings of the supplement.** SI Table 2 prints static N2 loadings of the authors at 0 and 25 °C, volumetric and gravimetric rows. They are interpolated to the N2 pressure of each run
+# (pressure times fraction) and, for the volumetric rows, to its temperature with $\ln q$ linear in $1/T$ between 0 and 25 °C (`Lab.static_n2`; no extrapolation). Gravimetric rows exist at 25 °C only, so their
+# temperature dependence is taken from the volumetric rows. The page's loading counts the N2 in the pores of the particles, and the static loading does not, so that N2 is added to it.
+
+# %%
+_ref = {m: np.array([lab.static_n2(k, m) + lab.pore_n2(k) for k in range(3)]) for m in ("volumetric", "gravimetric")}
+print(f"{'y_N2 fed':>9} {'p_N2, bar':>9} {'Table 1':>8} {'balance':>8} {'F_out = F_in':>12} | " + " | ".join(f"{m:>11} {'bal/ref':>8} {'flat/ref':>9} {'Table 1/ref':>12}" for m in _ref))
+for k in range(3):
+    print(f"{lab.single[k, 3]:9.2f} {lab.single[k, 2] * lab.single[k, 3]:9.3f} {one['table'][k]:8.4f} {one['warm'][k]:8.4f} {one['flat'][k]:12.4f} | "
+          + " | ".join(f"{_ref[m][k]:11.4f} {one['warm'][k] / _ref[m][k]:8.3f} {one['flat'][k] / _ref[m][k]:9.3f} {one['table'][k] / _ref[m][k]:12.3f}" for m in _ref))
+say("""Over the static volumetric rows with the N2 in the pores added the balance reads <<static_v_min:.2f>> to <<static_v_max:.2f>> times, over the gravimetric rows <<static_g_min:.2f>> to <<static_g_max:.2f>> times:
+level with or below the first and below the second. The plain assumption that the outlet flow equals the inlet flow reads <<static_flat_v_min:.2f>> to <<static_flat_v_max:.2f>> and <<static_flat_g_min:.2f>> to <<static_flat_g_max:.2f>>
+times, so against these rows the balance is closer than that assumption, where against Table 1 it is not. The two references differ: the last column of the printout gives Table 1 over each. The page does not decide between them.
+SI Table 2 does not name the method of a row; the rows are labelled from their pressure pattern (data sidecar).""", **B)
 
 # %% [markdown]
 # ### R4. The column against the drawn lines, and fitted to the measured curves
@@ -686,6 +650,8 @@ SPEC = [  # (name, kind, options)
     ("single_excess_min", "value", V()), ("single_excess_max", "value", V()),
     ("single_cold_min", "value", V()), ("single_cold_max", "value", V()), ("single_flat_min", "value", V()), ("single_flat_max", "value", V()),
     ("single_raw_min", "value", V()), ("single_raw_max", "value", V()), ("single_line_max", "value", V(0.01)),
+    *[(f"static_{k}_{m}", "value", V(note=f"balance over the static {w} loading of the authors plus the N2 in the pores")) for k, w in (("v", "volumetric"), ("g", "gravimetric")) for m in ("min", "max")],
+    *[(f"static_flat_{k}_{m}", "value", V(note=f"outlet flow = inlet flow, without the warm-bed factor, over the static {w} loading plus the N2 in the pores")) for k, w in (("v", "volumetric"), ("g", "gravimetric")) for m in ("min", "max")],
     ("single_cold_excess_min", "value", V()), ("single_cold_excess_max", "value", V()), ("single_3h_min", "value", V()), ("single_3h_max", "value", V()),
     ("lag_row_pores", "value", V()), ("lag_seconds", "value", V()), ("lag_table", "value", V()), ("lag_row", "value", V()), ("factor_table", "value", V()), ("factor_row", "value", V()),
     *[(f"fit_{i}", "value", V(unit="mol/kg")) for i in (1, 2, 3, 4)], ("fit_gap", "value", V(0.01)),
@@ -765,7 +731,8 @@ print(f"run time (here {time.time() - T_START:.0f} s, of which {lab.seconds:.0f}
 # The numbers typed in the opening, tied to their claims.
 claims.says("at most 1.2", "w_max_printed")
 for text, name in (("1.1", "ratio_low_1"), ("1.8", "ratio_high_2"), ("0.5", "ratio_low_4"), ("0.7", "ratio_high_3"),
-                   ("11 %", "single_excess_min"), ("23 %", "single_excess_max")):
+                   ("11 %", "single_excess_min"), ("23 %", "single_excess_max"),
+                   ("0.93", "static_v_min"), ("1.00", "static_v_max"), ("0.79", "static_g_min"), ("0.96", "static_g_max")):
     claims.says(text, name)
 
 # %% [markdown]
@@ -790,7 +757,7 @@ say("""In numbers: the storage term takes <<share_min:.0%>> to <<share_max:.0%>>
 # **In practice:** if the gas you want to weigh is held much more weakly than the other one, compute the error that a breakthrough may have before you run it. With an outlet amount known to
 # 0.5 %, a loading good to 10 % needs a selectivity of 21 at most, and lower still if the balance runs longer than $t_s$ (both percentages are examples). Above that, saturate the
 # bed with a mixture that contains helium, desorb into a known helium flow, and record the composition. Keep the outlet flow meter as a second measurement: on
-# three curves of N2 alone this balance read 11 % to 23 % above the printed loadings, for a reason not established.
+# three curves of N2 alone this balance read 11 % to 23 % above the printed loadings of Table 1 and level with or below the static N2 loadings of the supplement: a rough check, not a better value.
 #
 # - `bearable_flow_error(accuracy, selectivity, time_ratio)` gives the relative error that the outlet amount of a breakthrough may have.
 # - `helium_sweep_loading(...)` gives the bracket, and with a `kappa` from a column also the value, from times (s), compositions (fractions), sweep flow (cm³/min), gas volume

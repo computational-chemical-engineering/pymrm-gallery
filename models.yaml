@@ -9366,7 +9366,7 @@ models:
       Wilkins and Rajendran (2019) could not get the N2 loading of zeolite 13X from CO2/N2 breakthrough, traced this to accumulated errors of flow and composition and desorbed the bed into helium instead. The page
       puts numbers on it: until the CO2 has filled the bed, the N2 held is one part in the selectivity of the N2 fed, with the printed loadings less than the accuracy of one flow
       controller in all nine mixed runs. It then reads the four published desorption curves with half helium in the feed by a helium balance, which replaces the outlet flow meter but needs the gas volume of the bed
-      with its pores, tests that balance on the paper's simulated curves and on its three measured N2/He curves, where it reads 11 to 23 % high, and gives the loadings as ranges, 1.1 to 1.8 times the
+      with its pores, tests that balance on the paper's simulated curves and on its three measured N2/He curves, where it reads 11 to 23 % above Table 1 and level with or below the static N2 loadings that the authors print in their supplement, and gives the loadings as ranges, 1.1 to 1.8 times the
       printed ones in the two runs with least CO2 and 0.5 to 0.7 times in the other two, inside the printed 95 % intervals with the pore volume of Table 3, beside four isotherms. A non-isothermal pymrm column supplies the helium stored in the bed.
     section: J
     status: published
@@ -9385,7 +9385,7 @@ models:
       year: 2019
       container: "Adsorption 25, 115-133"
       doi: 10.1007/s10450-018-00004-2
-    data: {tier: 4, method: digitised, status: complete, note: "Tables 1 and 2 as printed; Fig. 4a (three N2/He runs), Fig. 7 (four runs, sixteen simulated lines), the 95 % intervals of Fig. 6 and three times of Fig. 5a from the vector paths"}
+    data: {tier: 4, method: digitised, status: complete, note: "Tables 1 and 2 as printed; Fig. 4a (three N2/He runs), Fig. 7 (four runs, sixteen simulated lines), the 95 % intervals of Fig. 6 and three times of Fig. 5a from the vector paths; Table 2 of the electronic supplement as printed (static N2 loadings at 0 and 25 C)"}
     related: [J1.16, J1.21, J1.18, J1.5, J1.4, J1.26]
 
   - id: J1.21

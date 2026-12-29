@@ -23,7 +23,7 @@ reference:
   note: >
     Read from the page images (journal page = PDF page + 114): Eqs. 1 to 7 (p. 119), 9 to 15 (p. 120), 17 and 18 (p. 121),
     19 to 21 (p. 126), 26 (p. 128); Table 1 and the accuracies (p. 123), Table 2 (p. 131), Table 3 (p. 132); Figs. 4a, 5a,
-    6 and 7 from the vector paths. The text layer served only to search the paper for a statement. The electronic supplement was not at hand. The flow worth of the N2, the helium balance
+    6 and 7 from the vector paths. The text layer served only to search the paper for a statement. Of the electronic supplement (8 pages), Table 2 (static N2 loadings at 0 and 25 C, volumetric and gravimetric rows) was read from the 300 ppi page image and checked against the text layer; it is used as a second reference for the N2 loadings of Fig. 4a, and its Figs. 1 and 2 (the five desorption curves without helium) are not used, because the balance cannot read their start. The flow worth of the N2, the helium balance
     and its bracket are the page's own. No PDF and no page image is stored in the repository.
 
 origin_not_consulted:
@@ -41,13 +41,14 @@ datasets:
   - wilkins2019-fig5a-half.csv
   - wilkins2019-fig6-n2.csv
   - wilkins2019-fig7.csv
+  - wilkins2019-si-table2-n2.csv
   - check_values.csv
 
 validation:
   - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; its column rows come from an independent finite-volume column"
   - "the helium balance on beds of known loading with gas in the pores, simulated with the column"
   - "the helium balance on the paper's simulated lines, where the loading at the start is known"
-  - "the helium balance on three measured breakthrough curves of N2 alone, against the printed loadings"
+  - "the helium balance on three measured breakthrough curves of N2 alone, against the printed loadings and against the static N2 loadings of the supplement"
   - "a second route to the four loadings: the column fitted to the measured N2 curves"
   - "order in time on three levels, change with the grid, N2 balance of the column, Jacobian"
   - "each claim but the number of readings has a break row that moves it"
@@ -60,7 +61,7 @@ adds: >
 agreement: >
   Read as ranges, the N2 loadings of the four desorption runs with half helium are 1.1 to 1.8 times the printed ones in the two runs with
   least CO2 and 0.5 to 0.7 times in the other two, inside the printed 95 % intervals with the pore volume of Table 3. On three curves of N2 alone the balance
-  reads 11 to 23 % high. The column follows the drawn UES and EES lines closely if the simulated bed was filled at 1.0 bar; it does not redraw the
+  reads 11 to 23 % above Table 1 and 0.93 to 1.00 times the static volumetric N2 loadings of the supplement (0.79 to 0.96 times the gravimetric ones, N2 in the pores added). The column follows the drawn UES and EES lines closely if the simulated bed was filled at 1.0 bar; it does not redraw the
   breakthrough of the CO2/N2 mixtures. The values are printed on the page and checked by CI.
 
 caveats: >

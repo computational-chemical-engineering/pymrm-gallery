@@ -522,6 +522,15 @@ class Reading:
 NO_PORES = Reading("no helium in the pores", pores=0.0)
 
 
+def _static_at(static, T_C, method, p):
+    """Loading (mol/kg) of the printed static rows of one temperature and method at N2 pressure ``p`` (bar), linear between rows."""
+    r = static[(static.temperature_C == T_C) & (static.method == method)].sort_values("pressure_bar")
+    x, q = r.pressure_bar.to_numpy(float), r.loading_mol_kg.to_numpy(float)
+    if not x[0] <= p <= x[-1]:
+        raise ValueError(f"N2 pressure {p:.3f} bar outside the {method} rows at {T_C} C ({x[0]} to {x[-1]} bar)")
+    return float(np.interp(p, x, q))
+
+
 class Lab:
     """Data of the paper, columns solved so far, and the studies of the page.
 
@@ -529,9 +538,13 @@ class Lab:
     ----------
     table1, table2, fig4a, fig6, fig7, fig5a : DataFrame
         The page's CSV files.
+    static : DataFrame, optional
+        Static N2 loadings of the authors at 0 and 25 C (supplement, Table 2), columns ``temperature_C``,
+        ``method`` (volumetric, gravimetric or origin), ``pressure_bar``, ``loading_mol_kg``; needed by ``static_n2``.
     """
 
-    def __init__(self, table1, table2, fig4a, fig6, fig7, fig5a):
+    def __init__(self, table1, table2, fig4a, fig6, fig7, fig5a, static=None):  # codehealth: allow params -- the page's CSV files, one per source
+        self.static = static
         self.co2, self.n2 = isotherm_rows(table2)
         self.done, self.seconds = {}, 0.0
         ads = table1[(table1.type == "adsorption") & table1.y_CO2.notna() & table1.y_N2.notna()]
@@ -792,6 +805,34 @@ class Lab:
 
         return (np.array([root(lambda e, k=k: excess(e, k)) for k in range(3)]),
                 np.array([root(lambda e, i=i: over(e, i)) for i in (0, 1)]))
+
+    def static_n2(self, k, method="volumetric"):
+        """Static N2 loading (mol/kg, adsorbed phase only) of the authors' data at the conditions of N2/He run ``k``.
+
+        The N2 pressure of the run is p = P y. Volumetric rows: ln q is interpolated in p at 0 and at 25 C (linear
+        in p between printed rows) and then taken linear in 1/T between the two temperatures. Gravimetric rows exist
+        at 25 C only: their loading at p is multiplied by the ratio of the volumetric loading at the run temperature
+        to the volumetric loading at 25 C. No extrapolation: a pressure or a temperature outside the printed rows
+        raises ``ValueError``. The N2 in the pores of the particles, which the loading of this page also counts, is
+        not included; ``pore_n2`` gives it.
+        """
+        _, T, P, y, _ = self.single[k]
+        p = P * y
+        if not 0.0 <= T <= 25.0:
+            raise ValueError(f"temperature {T} C outside the printed isotherms, 0 to 25 C")
+        w = (1 / (T + 273.15) - 1 / 298.15) / (1 / 273.15 - 1 / 298.15)
+        v0, v25 = (_static_at(self.static, T_, "volumetric", p) for T_ in (0.0, 25.0))
+        warm = v25 * (v0 / v25) ** w
+        if method == "volumetric":
+            return warm
+        if method == "gravimetric":
+            return _static_at(self.static, 25.0, "gravimetric", p) * warm / v25
+        raise ValueError(f"method {method!r}: volumetric or gravimetric")
+
+    def pore_n2(self, k):
+        """N2 (mol/kg) in the pores of the particles of N2/He run ``k``, which the loading of this page counts."""
+        Q, T, P, y, _ = self.single[k]
+        return gas_unit(T, P) * PORE_RATIO * y
 
     def single_equilibrium(self, k, row="EES"):
         """N2 loading of an isotherm row without CO2 at the conditions of N2/He run ``k``."""
@@ -1118,6 +1159,16 @@ def study_lines(lab, cfg):
                 rms_pn_min=pn.min())
 
 
+def static_ratios(lab, o):
+    """Range over the three N2/He runs of the balance and of the plain flow assumption over the static loading plus the N2 in the pores."""
+    d = {}
+    for tag, m in (("v", "volumetric"), ("g", "gravimetric")):
+        ref = np.array([lab.static_n2(k, m) + lab.pore_n2(k) for k in range(3)])
+        for name, x in (("static", o["warm"]), ("static_flat", o["flat"])):
+            d[f"{name}_{tag}_min"], d[f"{name}_{tag}_max"] = (x / ref).min(), (x / ref).max()
+    return d
+
+
 def study_single(lab, cfg):
     """Helium balance on the three N2/He curves of Fig. 4a."""
     o, raw, line = (lab.single_gas(s, k, cfg) for s, k in (("experiment", True), ("experiment", False),
@@ -1128,6 +1179,8 @@ def study_single(lab, cfg):
                    ("single_raw", raw["warm"])):
         d[f"{tag}_min"], d[f"{tag}_max"] = (x / t).min(), (x / t).max()
     d["single_excess_min"], d["single_excess_max"] = d["single_min"] - 1, d["single_max"] - 1
+    if lab.static is not None:
+        d.update(static_ratios(lab, o))
     d["single_cold_excess_min"], d["single_cold_excess_max"] = d["single_cold_min"] - 1, d["single_cold_max"] - 1
     need = lab.signal_error(cfg)[0]
     d["signal_zero_min"], d["signal_zero_max"] = need.min(), need.max()
