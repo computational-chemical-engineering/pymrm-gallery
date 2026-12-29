@@ -4,7 +4,7 @@ id: B3.13
 slug: pet-alkaline-hydrolysis-rate-constants
 title: "Alkaline hydrolysis of PET: two rate constants a factor of 140 apart at 120 °C (Wan 2001; Kumar and Guria 2005)"
 section: B
-status: planned
+status: published
 tier: T1
 priority: P1
 structures: [S1, S12, S4]

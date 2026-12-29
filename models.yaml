@@ -4046,7 +4046,7 @@ models:
       container: "5th Symposium (International) on Combustion, 231–244"
       doi: 10.1016/s0082-0784(55)80033-1
     data: {tier: 6, method: analytical, status: complete}
-    related: [B3.2, B3.3, I1.8, B1.1, J3.31, B3.14, J1.22]
+    related: [B3.2, B3.3, I1.8, B1.1, J3.31, B3.14, J1.22, B3.13]
 
   # ---------------------------------------------------------------- section C
   - id: B3.3
@@ -4320,7 +4320,7 @@ models:
       container: "Energy & Fuels 21(4) 1843-1853"
       doi: 10.1021/ef070025k
     data: {tier: 2, method: table, status: complete}
-    related: [B3.1, B3.2, B3.4, B3.5, E2.1, I1.8, I1.17]
+    related: [B3.1, B3.2, B3.4, B3.5, E2.1, I1.8, I1.17, B3.13]
 
   - id: B3.12
     slug: ranzi-multistep-biomass-pyrolysis
@@ -4368,7 +4368,8 @@ models:
       in one and small in the other, and tests with a model of a settled heap of flakes in still liquid, its sizes and diffusivity CHOSEN by the page, whether slow
       diffusion of KOH could hide a first-order surface reaction: over the step compared, it makes extra KOH count for more.
     section: B
-    status: planned
+    status: published
+    page: pages/B3.13-pet-alkaline-hydrolysis-rate-constants/
     tier: T1
     priority: P1
     structures: [S1, S12, S4]
@@ -11439,7 +11440,7 @@ models:
     data: {tier: 4, method: digitised, status: complete}
     note: >
       Journal text and supporting information read; figures read on the bioRxiv preprint 10.1101/2022.03.30.486378.
-    related: [J4.6, J4.2, J1.1, B3.1]
+    related: [J4.6, J4.2, J1.1, B3.1, B3.13]
   - id: J5.1
     slug: ray-free-radical-moments
     title: "Method of moments (free radical)"

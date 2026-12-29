@@ -5,7 +5,7 @@ Two papers print a surface rate constant for dissolving PET bottle flakes in hot
 - **Structures:** `S1` (batch kinetics), `S12` (shrinking pieces), `S4` (transient diffusion of KOH)
 - **Reference:** B.-Z. Wan, C.-Y. Kao and W.-H. Cheng, Ind. Eng. Chem. Res. 40(2), 509-514 (2001), doi `10.1021/ie0005304`; compared with S. Kumar and C. Guria, J. Macromol. Sci. A 42(3), 237-251 (2005), doi `10.1081/MA-200050346`.
 - **Data:** Table 4 of Wan et al., transcribed (tier 2); Figs. 3, 5 and 6 of Kumar and Guria, DIGITISED (tier 4); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
