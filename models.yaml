@@ -4046,7 +4046,7 @@ models:
       container: "5th Symposium (International) on Combustion, 231–244"
       doi: 10.1016/s0082-0784(55)80033-1
     data: {tier: 6, method: analytical, status: complete}
-    related: [B3.2, B3.3, I1.8, B1.1, J3.31, B3.14, J1.22]
+    related: [B3.2, B3.3, I1.8, B1.1, J3.31, B3.14, J1.22, B3.13]
 
   # ---------------------------------------------------------------- section C
   - id: B3.3
@@ -4320,7 +4320,7 @@ models:
       container: "Energy & Fuels 21(4) 1843-1853"
       doi: 10.1021/ef070025k
     data: {tier: 2, method: table, status: complete}
-    related: [B3.1, B3.2, B3.4, B3.5, E2.1, I1.8, I1.17]
+    related: [B3.1, B3.2, B3.4, B3.5, E2.1, I1.8, I1.17, B3.13]
 
   - id: B3.12
     slug: ranzi-multistep-biomass-pyrolysis
@@ -4357,6 +4357,37 @@ models:
       Read from the page images. No value of the gas constant, the start temperature or a hold was found in the article. The added
       terms are not printed in Table 1 of 2017.
     related: [B3.9, B3.7, C1.5]
+
+  - id: B3.13
+    slug: pet-alkaline-hydrolysis-rate-constants
+    title: "Alkaline hydrolysis of PET: two rate constants a factor of 140 apart at 120 °C (Wan 2001; Kumar and Guria 2005)"
+    description: >
+      Two papers print a surface rate constant for dissolving PET bottle flakes in hot potassium hydroxide. The page puts both
+      on one count of moles, which removes nearly all of the factor of about 140 between them at 120 °C (Kumar and Guria's constant taken times their surface factor λ), and shows what the
+      area given to the pieces leaves open. It then compares what extra KOH and what a higher temperature bring in the two sets of runs, large
+      in one and small in the other, and tests with a model of a settled heap of flakes in still liquid, its sizes and diffusivity CHOSEN by the page, whether slow
+      diffusion of KOH could hide a first-order surface reaction: over the step compared, it makes extra KOH count for more.
+    section: B
+    status: published
+    page: pages/B3.13-pet-alkaline-hydrolysis-rate-constants/
+    tier: T1
+    priority: P1
+    structures: [S1, S12, S4]
+    phases: [liquid-solid]
+    reference:
+      authors: ["Wan, B.-Z.", "Kao, C.-Y.", "Cheng, W.-H."]
+      year: 2001
+      container: "Industrial & Engineering Chemistry Research 40(2), 509-514"
+      doi: 10.1021/ie0005304
+      note: >
+        Compared with Kumar, S. and Guria, C. (2005), Journal of Macromolecular Science, Part A 42(3), 237-251,
+        doi 10.1081/MA-200050346.
+    predicts: [conversion of PET flakes against time and KOH charge, surface rate constant per repeat unit, effect of KOH diffusion in a heap of flakes on conversion]
+    pymrm_api: [construct_grad, construct_div, NumJac, newton, checks.observed_orders]
+    data: {tier: 4, method: digitised, status: complete, note: "Table 4 of Wan et al. transcribed; Figs. 3, 5 and 6 of Kumar and Guria digitised"}
+    note: >
+      Read from the page images. Stirring inside the autoclave and the thickness of the pieces were not found in Kumar and Guria.
+    related: [B3.1, B3.10, J4.19]
 
   - id: B3.14
     slug: wood-chip-pyrolysis-pressure
@@ -11409,7 +11440,7 @@ models:
     data: {tier: 4, method: digitised, status: complete}
     note: >
       Journal text and supporting information read; figures read on the bioRxiv preprint 10.1101/2022.03.30.486378.
-    related: [J4.6, J4.2, J1.1, B3.1]
+    related: [J4.6, J4.2, J1.1, B3.1, B3.13]
   - id: J5.1
     slug: ray-free-radical-moments
     title: "Method of moments (free radical)"

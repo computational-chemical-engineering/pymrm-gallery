@@ -1,31 +1,39 @@
 id: B3.13
 section: B
-title: PET chemical depolymerisation (hydrolysis, glycolysis)
-catalog_reference: Wan et al., Industrial & Engineering Chemistry Research 40 (2001)
 priority: P1
-tier: T2
-structures: S1+S12
-status: needs-paper
+status: published
+title: "Alkaline hydrolysis of PET: two rate constants a factor of 140 apart at 120 °C (Wan 2001; Kumar and Guria 2005)"
+catalog_reference: "Wan, Kao and Cheng, Industrial & Engineering Chemistry Research 40(2) (2001) 509-514"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-29 FROM THE PAGE IMAGES (300 PPI). TWO SOURCES ON DISK, READ IN FULL: WAN 2001 (TABLES 4 AND 5
+  PRINTED) AND KUMAR AND GURIA 2005 (CONSTANTS PRINTED, CONVERSIONS IN FIGS. 3, 5, 6 ONLY, DIGITISED BY THE PLANNER). VIANA 2011 (GLYCOLYSIS) LEFT
+  OUT. NOT PRINTED: STIRRING INSIDE THE KUMAR AND GURIA AUTOCLAVE, THICKNESS OF THEIR PIECES, WHAT THEIR MOLAR DENSITY COUNTS (LEDGER X1 TO X6).'
+structures: [S1, S12, S4]
+tier: T1
 reference:
   authors:
   - Wan, B.-Z.
   - Kao, C.-Y.
   - Cheng, W.-H.
   year: 2001
-  title: Kinetics of Depolymerization of Poly(ethylene terephthalate) in a Potassium
-    Hydroxide Solution
-  container: Industrial & Engineering Chemistry Research 40 509-514
+  title: Kinetics of Depolymerization of Poly(ethylene terephthalate) in a Potassium Hydroxide Solution
+  container: Industrial & Engineering Chemistry Research 40(2) 509-514
   doi: 10.1021/ie0005304
+reference_second:
+  authors:
+  - Kumar, S.
+  - Guria, C.
+  year: 2005
+  title: 'Alkaline Hydrolysis of Waste Poly(Ethylene Terephthalate): A Modified Shrinking Core Model'
+  container: 'Journal of Macromolecular Science, Part A: Pure and Applied Chemistry 42(3) 237-251'
+  doi: 10.1081/MA-200050346
 paper:
-  on_disk: null
+  on_disk: /home/eajfpeters/Zotero/data/storage/H357NH7P/
+  second_on_disk: /home/eajfpeters/Zotero/data/storage/HW2A3YGA/
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-29'
+blocker: null
+notes: 'The case file said needs-paper; both PDFs are in the Zotero store (read only). Kumar and Guria: rho_A 52.3426 mol/m3 is a density of chains; k is then
+  per chain (factor 137.86 to repeat units); sizes called r0 are diameters; Fig. 6 legend 303 K is 393 K. Wan: area rule counts one face; 419 L/min/cm2 does not follow
+  from Table 5. Crossref looked up 2026-12-29: no correction or retraction
+  registered for either article.'
+updated: '2026-12-29'
