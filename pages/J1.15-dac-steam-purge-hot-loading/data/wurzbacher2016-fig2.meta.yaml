@@ -1,0 +1,45 @@
+dataset_id: wurzbacher2016-fig2
+title: Fig. 2 of Wurzbacher et al. (2016)
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Wurzbacher, J. A.
+  - Gebald, C.
+  - Brunner, S.
+  - Steinfeld, A.
+  year: 2016
+  title: Heat and mass transfer of temperature-vacuum swing desorption for CO2 capture from air
+  container: Chemical Engineering Journal 283, 1329-1338
+  doi: 10.1016/j.cej.2015.08.035
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 2, journal page 1334
+  tool: poppler pdfimages/pdftoppm, numpy, scipy.ndimage (the planner's scripts make_data.py and digitising code,
+    kept in the build notes, gallery-p-notes/j115_data/, not in the repository)
+  procedure: Native 300 ppi image (pdfimages). Axes from the frame and ticks (4.772 px/min, 6.94 px/K). Line centre
+    in the pixel column of each listed time; solid (measured) and dashed (simulated) lines told apart by continuity.
+    Where two lines touch (inert and its simulation; dry at 45 and 85 min) the value is read between the edges.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-29'
+  estimated_error: +-0.4 K, +-1 K where the line is steep (t < 25 min) or touches another
+  resolution: 300 ppi page image
+conditions: 'Measured temperatures of the reactor wall and the bed centre: inert (N2, desorbed sorbent), dry (loaded
+  from dry air), humid (loaded at 58.3 % RH). 62 mbar, jacket oil 95 C, 72 x 72 mm bed.'
+columns:
+- name: curve
+  unit: '-'
+  description: wall, inert, dry, humid (measured) or humid_simulated (dashed line of the source)
+- name: t_min
+  unit: min
+  description: time after the start of heating
+- name: T_C
+  unit: degC
+  description: temperature
+use: Heat balance and scores of the dry heating run; the humid curves are not used.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

@@ -9248,6 +9248,42 @@ models:
     data: {tier: 2, method: table}
     related: [J1.9, J1.11, J1.10, A2.4, J1.1, I1.10, J1.12, J1.26]
 
+  - id: J1.15
+    slug: dac-steam-purge-hot-loading
+    title: "Steam purge in direct air capture: what it brings depends on the hot isotherm"
+    description: >
+      Stampi-Bombelli et al. (2020) simulate temperature-vacuum swing capture of CO2 from air on an amine-cellulose. The page rebuilds their cycle in pymrm and runs it with two
+      printed isotherms of the same sorbent, both extrapolated to 95 degC, from 70 degC for dry and from 50 degC or less for humid sorbent. With one of them a small steam purge adds 3 to 6 % CO2 per hour, with the other 60 to 90 %, and
+      10 to 30 % in two variants of the page's own in which water still binds extra CO2 when hot. In the simulation a test with steam on the hot bed shows whether the gain is large or small.
+    section: J
+    status: planned
+    tier: T2
+    priority: P2
+    structures: [S4, S6, S7, S10]
+    phases: [gas-solid]
+    predicts:
+      - CO2 production and heat per kg of the four-step cycle against steam flow and vacuum, for two printed isotherms of the sorbent and two rivals for the role of water
+      - the CO2 that left a bed heated dry under vacuum, from the area between two thermocouple curves
+      - the extra CO2 that a little steam brings out of a bed already held hot, against the gain of the steam cycle
+    pymrm_api: [construct_convflux_upwind, construct_div, construct_grad, construct_coefficient_matrix, newton, checks.find_roots, checks.observed_orders, checks.check_jacobian]
+    reference:
+      authors: ["Stampi-Bombelli, V.", "van der Spek, M.", "Mazzotti, M."]
+      year: 2020
+      container: "Adsorption 26, 1183-1197"
+      doi: 10.1007/s10450-020-00249-w
+    reference_correction:
+      container: "Adsorption 28, 105 (2022)"
+      doi: 10.1007/s10450-021-00351-7
+      note: "Corrects three constants of Table 2; the page uses the corrected ones."
+    reference_secondary:
+      authors: ["Wurzbacher, J. A.", "Gebald, C.", "Brunner, S.", "Steinfeld, A."]
+      year: 2016
+      container: "Chemical Engineering Journal 283, 1329-1338"
+      doi: 10.1016/j.cej.2015.08.035
+      note: "Thermocouple runs, equilibrium model and, in the supporting information, the Toth constants of the developers. Closed cycles: Wurzbacher et al. (2012), 10.1021/es301953k. Isotherm data: Gebald et al. (2014), 10.1021/es404430g."
+    data: {tier: 4, method: digitised, status: planned, note: "Tables 1 to 5 of the origin and Table 1 of Gebald et al. as printed; peaks, isotherm markers and thermocouple curves digitised"}
+    related: [J1.16, J1.26, J1.12, J1.21, J1.11, J1.5]
+
   - id: J1.18
     slug: lopes-co-isotherm-row
     title: "CO on activated carbon for hydrogen purification: a printed isotherm row against its own measurements, and in a bed"

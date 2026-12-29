@@ -1,0 +1,101 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J1.15
+slug: dac-steam-purge-hot-loading
+title: "Steam purge in direct air capture: what it brings depends on the hot isotherm"
+section: J
+status: planned
+tier: T2
+priority: P2
+structures: [S4, S6, S7, S10]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Stampi-Bombelli, V.", "van der Spek, M.", "Mazzotti, M."]
+  year: 2020
+  title: "Analysis of direct capture of CO2 from ambient air via steam-assisted temperature-vacuum swing adsorption"
+  container: "Adsorption 26, 1183-1197"
+  doi: "10.1007/s10450-020-00249-w"
+  note: >
+    Read from the page images (journal page = PDF page + 1182): Eqs. 1-5 and Table 1 (pp. 1185-1186), Eqs. 6-14, Table 2 and
+    Fig. 1 (pp. 1187-1188), Table 3 (p. 1189), Eqs. 16-19 (p. 1190), the bed and the capacity (p. 1191), Figs. 5 and 6 (p. 1193),
+    the comparison with and without steam (pp. 1194-1196), Table 5 (p. 1195). No PDF and no page image is stored in the repository.
+reference_correction:
+  container: "Adsorption 28, 105 (2022)"
+  doi: "10.1007/s10450-021-00351-7"
+  note: "The authors corrected three constants of Table 2; the page uses the corrected ones."
+
+other_sources:
+  - authors: ["Wurzbacher, J. A.", "Gebald, C.", "Brunner, S.", "Steinfeld, A."]
+    year: 2016
+    container: "Chemical Engineering Journal 283, 1329-1338"
+    doi: "10.1016/j.cej.2015.08.035"
+    note: "Isotherm constants (supporting information, Table S2), start loading (Table S3), dry heating run (Fig. 2)."
+  - authors: ["Wurzbacher, J. A.", "Gebald, C.", "Piatkowski, N.", "Steinfeld, A."]
+    year: 2012
+    container: "Environmental Science & Technology 46, 9191-9198"
+    doi: "10.1021/es301953k"
+    note: "Closed cycles without steam."
+  - authors: ["Gebald, C.", "Wurzbacher, J. A.", "Borgschulte, A.", "Zimmermann, T.", "Steinfeld, A."]
+    year: 2014
+    container: "Environmental Science & Technology 48, 2497-2504"
+    doi: "10.1021/es404430g"
+    note: "Dry and humid loadings; desorption in nitrogen at 363 K (p. 2498)."
+  - authors: ["Gebald, C.", "et al."]
+    year: 2013
+    container: "Environmental Science & Technology 47, 10063"
+    note: "Named only: 100 cycles with another amine."
+  - authors: ["Stampi-Bombelli, V.", "Mazzotti, M."]
+    year: 2024
+    container: "Industrial & Engineering Chemistry Research 63, 19728-19743"
+    doi: "10.1021/acs.iecr.4c02303"
+    note: "The need for binary isotherms at high temperature when steam is modelled (p. 19740)."
+  - authors: ["Young, J.", "Garcia-Diez, E.", "Garcia, S.", "van der Spek, M."]
+    year: 2021
+    container: "Energy & Environmental Science 14, 5377-5394"
+    doi: "10.1039/d1ee01272j"
+    note: "The water form of the 2020 paper in a vacuum cycle, against three other descriptions (pp. 5387-5390); another amine sorbent, no steam."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 140
+datasets:
+  - gebald2014-table1.csv
+  - stampi2020-fig1a-dashed.csv
+  - stampi2020-fig1a-markers.csv
+  - stampi2020-fig5-fig6-peaks.csv
+  - wurzbacher2012-cycles.csv
+  - wurzbacher2016-fig2.csv
+  - wurzbacher2016-fig4.csv
+  - cycles.csv
+  - closed-cycles.csv
+  - steam-tests.csv
+  - dry-scan.csv
+  - orders.csv
+  - fixed-time.csv
+  - check_values.csv
+
+validation:
+  - "170 check values of a second code (numpy, scipy, adaptive time integration) agree within their rtol before the first result; the cycle rows share the first-order upwind scheme and guard the transcription"
+  - "the nine drawn tops of Figs. 5b and 6b against the rebuilt cycle, no fitted number except the steam flow behind the labels, and the heat counted by the one term of Eq. 18 that gives the drawn values"
+  - "grid orders and limits on 5 to 40 cells and a time-step study for the printed ratios; CO2 balance of the steady cycle"
+  - "the notebook recomputes the headline runs and compares them with the stored tables"
+  - "each claim has a break row that moves it, except the CO2 balance, which is an identity"
+
+adds: >
+  The cycle and its comparison are those of the paper; that the choice of the CO2-water isotherm changes the predicted cycle was shown by Young et al. in 2021
+  (another sorbent, no steam). The page adds the size of the effect for two printed isotherms of one sorbent, the size of the part of the water, and a test with steam on a hot bed. pymrm
+  supplies the operators, newton with an exact sparse Jacobian for many cases at once, and the checks.
+
+agreement: >
+  With the paper's isotherm the page returns the paper's result, with and without steam. With the isotherm of the sorbent's developers the same small steam flow
+  gives far more CO2 for less heat per kg. In two variants of the page's own, in which water still binds extra CO2 when hot, the gain is 10 to 30 %. Both isotherms are extrapolated to 95 degC, from 70 degC (dry) and 50 degC or less (humid). The values are printed on the page and checked by CI.
+
+caveats: >
+  All cycles are simulations without mixing along the bed, as in the paper; diffusion at 50 mbar should mix the gas, and one stirred cell gives smaller gains (1.6 in place of 1.8 times for the developers' isotherm). The hot uptake rate of the developers' isotherm and of the rivals, the bed-to-wall coefficient of the closed cycles and all
+  thresholds are CHOSEN. Rivals A and B are the page's own combinations. The dry heating run supports the developers' isotherm only with the
+  start loading of a sample (1 g, 23 degC), and says nothing about humid sorbent; the humid loadings up to 50 degC lie closer to the paper's isotherm, which was fitted to them, and the humid cycles do not decide. The dry loadings measured at 70 degC lie closer to the paper's isotherm
+  (0.03 against 0.13 mol/kg). The test with steam ranks beds and does not measure the gain: it depends on the chosen hour and on the adsorption step.

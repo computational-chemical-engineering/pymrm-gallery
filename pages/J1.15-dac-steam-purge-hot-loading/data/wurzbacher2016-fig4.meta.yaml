@@ -1,0 +1,51 @@
+dataset_id: wurzbacher2016-fig4
+title: 'Fig. 4 of Wurzbacher et al. (2016): start and end loadings of the bed centre'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Wurzbacher, J. A.
+  - Gebald, C.
+  - Brunner, S.
+  - Steinfeld, A.
+  year: 2016
+  title: Heat and mass transfer of temperature-vacuum swing desorption for CO2 capture from air
+  container: Chemical Engineering Journal 283, 1329-1338
+  doi: 10.1016/j.cej.2015.08.035
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 4a and 4b, journal page 1335
+  tool: poppler pdfimages/pdftoppm, numpy, scipy.ndimage (the planner's scripts make_data.py and digitising code,
+    kept in the build notes, gallery-p-notes/j115_data/, not in the repository)
+  procedure: 'Rows 1 and 2: read on the 300 ppi page image (62 px per mmol/g). Rows 3 and 4: line centre against
+    the ordinate ticks on a 600 ppi render (206.7 px per mmol/g), read by the builder.'
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-29'
+  estimated_error: +-0.02 mol/kg (rows 1 and 2), +-0.005 mol/kg (rows 3 and 4)
+  resolution: 300 ppi page image
+conditions: 'MODEL results of the source: CO2 loading of the bed centre at the start and at the end of the dry (a)
+  and the humid (b) run. Temperatures from Fig. 2 and Table 1, CO2 pressures from Table 1 and Fig. 3; at the end
+  of the humid run the water pressure is 36 mbar (Fig. 3b), for which the page computes the humidity.'
+columns:
+- name: point
+  unit: '-'
+  description: which end of which run
+- name: T_K
+  unit: K
+  description: temperature
+- name: p_CO2_Pa
+  unit: Pa
+  description: CO2 pressure
+- name: RH
+  unit: '-'
+  description: relative humidity; empty where the page computes it from 36 mbar of water
+- name: q_CO2_mol_kg
+  unit: mol/kg
+  description: CO2 loading as drawn
+use: Checks the constants of Table S2 of the same authors.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

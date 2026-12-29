@@ -1,0 +1,829 @@
+{
+  "page": "J1.15",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "live_gap": {
+      "kind": "bound",
+      "value": 9.886956412341608e-05,
+      "max": 0.002,
+      "basis": "tolerance",
+      "note": "runs of the notebook against the stored table"
+    },
+    "c1_rms_dashed": {
+      "kind": "bound",
+      "value": 0.004233210439830392,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "mol/kg, DIGITISED dashed curves of Fig. 1"
+    },
+    "c1_capacity": {
+      "kind": "bound",
+      "value": 2.010358549729968,
+      "min": 2.005,
+      "max": 2.035,
+      "basis": "chosen",
+      "note": "printed 2.02 mol/kg"
+    },
+    "c2_ratio": {
+      "kind": "value",
+      "value": 7.7343065499025085,
+      "rtol": 0.02
+    },
+    "c2_ratio_equal": {
+      "kind": "bound",
+      "value": 8.096731682350585,
+      "min": 7.0,
+      "max": 9.0,
+      "basis": "chosen",
+      "note": "equal amine content, 95 degC, 50 mbar, dry"
+    },
+    "c2_fig4_gap": {
+      "kind": "bound",
+      "value": 0.008123433831926263,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "mol/kg, four DIGITISED loadings of the developers' Fig. 4"
+    },
+    "c3_production_gap": {
+      "kind": "bound",
+      "value": 0.006566131498471073,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "nine DIGITISED tops of Figs. 5b, 6b"
+    },
+    "c3_heat_gap": {
+      "kind": "bound",
+      "value": 0.026276146788990817,
+      "max": 0.04,
+      "basis": "chosen",
+      "note": "the same, heat"
+    },
+    "c4_small_co2": {
+      "kind": "bound",
+      "value": 1.0564508122625786,
+      "min": 1.04,
+      "max": 1.07,
+      "basis": "chosen",
+      "note": "paper's isotherm, smallest flow over none"
+    },
+    "small_gain_pct": {
+      "kind": "value",
+      "value": 5.645081226257864,
+      "rtol": 0.05
+    },
+    "c4_small_heat": {
+      "kind": "bound",
+      "value": 1.481977351678367,
+      "min": 1.44,
+      "max": 1.52,
+      "basis": "chosen",
+      "note": "the same, heat per kg"
+    },
+    "c4_large_less": {
+      "kind": "bound",
+      "value": 9.183738435651922,
+      "min": 8.5,
+      "max": 9.5,
+      "basis": "chosen",
+      "note": "% less without steam; printed 9 %"
+    },
+    "c4_large_heat_less": {
+      "kind": "bound",
+      "value": 70.51972996207192,
+      "min": 69.0,
+      "max": 72.0,
+      "basis": "chosen",
+      "note": "% less heat without steam; printed 70 %"
+    },
+    "c5_paper_none": {
+      "kind": "bound",
+      "value": 0.018733333681682063,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "stirred cell low by, paper's isotherm, no steam"
+    },
+    "c5_developers_none": {
+      "kind": "value",
+      "value": 0.041486915907782085,
+      "rtol": 0.05,
+      "note": "planned limit 0.03: MISSED"
+    },
+    "c5_developers_steam": {
+      "kind": "bound",
+      "value": 0.16974076302130714,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "stirred cell low by, smallest flow"
+    },
+    "mixed_paper_pct": {
+      "kind": "value",
+      "value": 3.4532106574319377,
+      "rtol": 0.05
+    },
+    "mixed_dev_co2": {
+      "kind": "value",
+      "value": 1.5845444035340197,
+      "rtol": 0.02
+    },
+    "mixed_dev_heat": {
+      "kind": "value",
+      "value": 0.7942165349019584,
+      "rtol": 0.02
+    },
+    "mixed_dev_bare": {
+      "kind": "value",
+      "value": 0.9971194458868795,
+      "rtol": 0.02
+    },
+    "mixed_A_co2": {
+      "kind": "value",
+      "value": 1.175134921098869,
+      "rtol": 0.02
+    },
+    "mixed_B_co2": {
+      "kind": "value",
+      "value": 1.138163100927131,
+      "rtol": 0.02
+    },
+    "c6_cp": {
+      "kind": "bound",
+      "value": 2055.232297835091,
+      "min": 2028.6,
+      "max": 2111.4,
+      "basis": "chosen",
+      "note": "J/kg/K, against the authors' 2070"
+    },
+    "c7_low": {
+      "kind": "bound",
+      "value": 0.10772298683135492,
+      "min": 0.08,
+      "max": 0.22,
+      "basis": "chosen",
+      "note": "mol/kg, adsorbed CO2 88 J/mol/K"
+    },
+    "c7_mid": {
+      "kind": "bound",
+      "value": 0.15791836061140052,
+      "min": 0.08,
+      "max": 0.22,
+      "basis": "chosen",
+      "note": "mol/kg, 42.46 J/mol/K"
+    },
+    "c7_high": {
+      "kind": "bound",
+      "value": 0.20220445677944565,
+      "min": 0.08,
+      "max": 0.22,
+      "basis": "chosen",
+      "note": "mol/kg, 0 J/mol/K"
+    },
+    "c8_developers": {
+      "kind": "bound",
+      "value": 0.554158598230105,
+      "max": 0.6,
+      "basis": "chosen",
+      "note": "K, start 0.94 mol/kg, 2e-3 1/s, DIGITISED curve"
+    },
+    "c8_paper_best": {
+      "kind": "bound",
+      "value": 1.1007874150175876,
+      "min": 0.9,
+      "basis": "chosen",
+      "note": "K, start 0.94 mol/kg, best rate"
+    },
+    "c8_paper_free": {
+      "kind": "value",
+      "value": 0.1506248322707017,
+      "rtol": 0.05
+    },
+    "c8_developers_whole": {
+      "kind": "value",
+      "value": 1.0074095392600297,
+      "rtol": 0.03
+    },
+    "c8_paper_whole": {
+      "kind": "value",
+      "value": 2.01409859262955,
+      "rtol": 0.03
+    },
+    "c8_developers_k2e4": {
+      "kind": "value",
+      "value": 1.4871332335018181,
+      "rtol": 0.03
+    },
+    "c8_paper_k2e4": {
+      "kind": "value",
+      "value": 1.248134860753303,
+      "rtol": 0.03
+    },
+    "dry_rms_70_paper": {
+      "kind": "value",
+      "value": 0.031602505452610605,
+      "rtol": 0.02
+    },
+    "dry_rms_70_developers": {
+      "kind": "value",
+      "value": 0.13375871827280453,
+      "rtol": 0.02
+    },
+    "dry_rms_23_paper": {
+      "kind": "value",
+      "value": 0.11456794435214215,
+      "rtol": 0.02
+    },
+    "dry_rms_23_developers": {
+      "kind": "value",
+      "value": 0.06062306962629257,
+      "rtol": 0.02
+    },
+    "dry_low_air_paper": {
+      "kind": "value",
+      "value": 0.398058734696655,
+      "rtol": 0.02
+    },
+    "dry_low_air_developers": {
+      "kind": "value",
+      "value": 0.054940566080563524,
+      "rtol": 0.02
+    },
+    "humid_rms_paper": {
+      "kind": "value",
+      "value": 0.08971619116820667,
+      "rtol": 0.02
+    },
+    "humid_rms_developers": {
+      "kind": "value",
+      "value": 0.49883667733898557,
+      "rtol": 0.02
+    },
+    "humid_rms_rivalA": {
+      "kind": "value",
+      "value": 0.2573607918445317,
+      "rtol": 0.02
+    },
+    "humid_rms_rivalB": {
+      "kind": "value",
+      "value": 0.24830506588691667,
+      "rtol": 0.02
+    },
+    "c9_rms_paper": {
+      "kind": "value",
+      "value": 0.1524202377248328,
+      "rtol": 0.03
+    },
+    "c9_rms_developers": {
+      "kind": "value",
+      "value": 0.19912466430894263,
+      "rtol": 0.03
+    },
+    "c9_rms_rivalA": {
+      "kind": "value",
+      "value": 0.41149060196667697,
+      "rtol": 0.03
+    },
+    "c9_rms_rivalB": {
+      "kind": "value",
+      "value": 0.10701609885862967,
+      "rtol": 0.03
+    },
+    "c10_largest_gap": {
+      "kind": "bound",
+      "value": 0.0805103584457128,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "extra fraction minus gain, five cases"
+    },
+    "c10_wrong_reading": {
+      "kind": "value",
+      "value": 0.19614135564969523,
+      "rtol": 0.05
+    },
+    "c10_paper": {
+      "kind": "value",
+      "value": 0.03828368500746401,
+      "rtol": 0.05
+    },
+    "c10_developers": {
+      "kind": "value",
+      "value": 0.841306682134187,
+      "rtol": 0.05
+    },
+    "c10_still": {
+      "kind": "value",
+      "value": 0.15785767064223122,
+      "rtol": 0.05
+    },
+    "c10_short4000_extra": {
+      "kind": "value",
+      "value": 1.368595230614402,
+      "rtol": 0.05
+    },
+    "c10_short4000_gain": {
+      "kind": "value",
+      "value": 0.6131214,
+      "rtol": 0.05
+    },
+    "c10_dev_half_hour": {
+      "kind": "value",
+      "value": 0.5806147372009945,
+      "rtol": 0.05
+    },
+    "c10_dev_four_hours": {
+      "kind": "value",
+      "value": 1.302938704691634,
+      "rtol": 0.05
+    },
+    "leak_extra": {
+      "kind": "value",
+      "value": 0.2703677103289086,
+      "rtol": 0.05
+    },
+    "other_small_max": {
+      "kind": "value",
+      "value": 0.14669637528052334,
+      "rtol": 0.05
+    },
+    "other_large_min": {
+      "kind": "value",
+      "value": 0.7887068850005969,
+      "rtol": 0.05
+    },
+    "c11_co2": {
+      "kind": "bound",
+      "value": 1.829316044274777,
+      "min": 1.6,
+      "basis": "chosen",
+      "note": "developers' isotherm, smallest flow over none"
+    },
+    "c11_heat": {
+      "kind": "bound",
+      "value": 0.6967973096628971,
+      "max": 0.85,
+      "basis": "chosen",
+      "note": "the same, heat per kg"
+    },
+    "c11_one_change_co2": {
+      "kind": "bound",
+      "value": 1.9346891607486745,
+      "min": 1.6,
+      "basis": "chosen",
+      "note": "only the isotherm changed"
+    },
+    "c11_one_change_heat": {
+      "kind": "bound",
+      "value": 0.7300218500442291,
+      "max": 0.85,
+      "basis": "chosen",
+      "note": "only the isotherm changed"
+    },
+    "c12_A_co2": {
+      "kind": "bound",
+      "value": 1.2926524979238723,
+      "min": 1.05,
+      "max": 1.45,
+      "basis": "chosen",
+      "note": "rival A"
+    },
+    "c12_B_co2": {
+      "kind": "bound",
+      "value": 1.2237984395714474,
+      "min": 1.05,
+      "max": 1.45,
+      "basis": "chosen",
+      "note": "rival B"
+    },
+    "c12_A_heat": {
+      "kind": "bound",
+      "value": 0.9882785646361648,
+      "min": 0.95,
+      "basis": "chosen",
+      "note": "rival A"
+    },
+    "c12_B_heat": {
+      "kind": "bound",
+      "value": 1.0488332444104531,
+      "min": 0.95,
+      "basis": "chosen",
+      "note": "rival B"
+    },
+    "c12_A_heat_slow": {
+      "kind": "value",
+      "value": 1.2733570436944628,
+      "rtol": 0.02
+    },
+    "c12_B_heat_slow": {
+      "kind": "value",
+      "value": 1.245941775516211,
+      "rtol": 0.02
+    },
+    "c13_developers": {
+      "kind": "bound",
+      "value": 0.8693424514233096,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "heat without the wall"
+    },
+    "c13_A": {
+      "kind": "bound",
+      "value": 1.2054881047191366,
+      "min": 1.15,
+      "basis": "chosen",
+      "note": "the same, rival A"
+    },
+    "c13_paper": {
+      "kind": "value",
+      "value": 1.8430951446452395,
+      "rtol": 0.02
+    },
+    "c13_B": {
+      "kind": "bound",
+      "value": 1.2794036920661138,
+      "min": 1.15,
+      "basis": "chosen",
+      "note": "the same, rival B"
+    },
+    "c14_paper": {
+      "kind": "bound",
+      "value": 1.071604525419222,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "adsorption time chosen too"
+    },
+    "c14_developers": {
+      "kind": "bound",
+      "value": 1.689234673608878,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "the same"
+    },
+    "c14_A": {
+      "kind": "bound",
+      "value": 1.2169728423116828,
+      "min": 1.1,
+      "max": 1.4,
+      "basis": "chosen",
+      "note": "the same, rival A"
+    },
+    "c14_B": {
+      "kind": "value",
+      "value": 1.2057237715403655,
+      "rtol": 0.02
+    },
+    "vacuum_developers_min": {
+      "kind": "value",
+      "value": 1.7173998789019145,
+      "rtol": 0.02
+    },
+    "vacuum_paper_max": {
+      "kind": "value",
+      "value": 1.0955554126259728,
+      "rtol": 0.02
+    },
+    "c15_fraction": {
+      "kind": "bound",
+      "value": 0.5132477440400284,
+      "max": 0.6,
+      "basis": "chosen",
+      "note": "released in 60 min at 2e-4 1/s"
+    },
+    "c16_order": {
+      "kind": "bound",
+      "value": 0.8017056529196754,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "chosen",
+      "note": "the page's own window for first-order upwind; self-convergence on 10, 20, 40 cells"
+    },
+    "c16_limit_gap": {
+      "kind": "bound",
+      "value": 0.0017453202240763632,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "limits from 10/20 and 20/40 cells, six quantities"
+    },
+    "c16_time_gap": {
+      "kind": "bound",
+      "value": 0.0012597422750129095,
+      "max": 0.003,
+      "basis": "chosen",
+      "note": "production against four times the time steps"
+    },
+    "c16_balance": {
+      "kind": "bound",
+      "value": 6.15163475714553e-10,
+      "max": 1e-06,
+      "basis": "identity",
+      "structural": true,
+      "note": "CO2 in over out, steady cycle"
+    }
+  },
+  "quoted": {
+    "small_gain_pct": [
+      "6"
+    ],
+    "c4_small_heat": [
+      "1.5"
+    ],
+    "c2_ratio": [
+      "8"
+    ],
+    "c2_ratio_equal": [
+      "8"
+    ],
+    "mixed_paper_pct": [
+      "3"
+    ],
+    "mixed_dev_co2": [
+      "1.6"
+    ],
+    "mixed_dev_heat": [
+      "0.8"
+    ],
+    "mixed_B_co2": [
+      "1.1"
+    ],
+    "c11_one_change_co2": [
+      "1.9"
+    ],
+    "c11_heat": [
+      "0.7"
+    ],
+    "c11_one_change_heat": [
+      "0.7"
+    ],
+    "c12_A_co2": [
+      "1.3"
+    ],
+    "c12_A_heat": [
+      "1.0"
+    ],
+    "c12_B_heat": [
+      "1.0"
+    ]
+  },
+  "breaks": {
+    "live_gap": [
+      "stored rows of twice the steam flow"
+    ],
+    "c1_rms_dashed": [
+      "constants of the 2020 table for the effect of water"
+    ],
+    "c1_capacity": [
+      "constants of the 2020 table for the effect of water"
+    ],
+    "humid_rms_paper": [
+      "constants of the 2020 table for the effect of water",
+      "all isotherms 5 % higher"
+    ],
+    "c2_fig4_gap": [
+      "developers' isotherm with the sign of the exponent of b reversed"
+    ],
+    "c2_ratio": [
+      "developers' isotherm with the sign of the exponent of b reversed"
+    ],
+    "c2_ratio_equal": [
+      "developers' isotherm with the sign of the exponent of b reversed"
+    ],
+    "humid_rms_developers": [
+      "all isotherms 5 % higher"
+    ],
+    "humid_rms_rivalA": [
+      "all isotherms 5 % higher"
+    ],
+    "humid_rms_rivalB": [
+      "all isotherms 5 % higher"
+    ],
+    "dry_rms_70_paper": [
+      "all isotherms 5 % higher"
+    ],
+    "dry_rms_70_developers": [
+      "all isotherms 5 % higher"
+    ],
+    "dry_rms_23_paper": [
+      "all isotherms 5 % higher"
+    ],
+    "dry_rms_23_developers": [
+      "all isotherms 5 % higher"
+    ],
+    "dry_low_air_paper": [
+      "all isotherms 5 % higher"
+    ],
+    "dry_low_air_developers": [
+      "all isotherms 5 % higher"
+    ],
+    "c3_production_gap": [
+      "steam flow in proportion to the pressure (200 mbar)",
+      "radii of 0.08 and 0.082 m in Eqs. 4 and 5"
+    ],
+    "c3_heat_gap": [
+      "steam flow in proportion to the pressure (200 mbar)",
+      "radii of 0.08 and 0.082 m in Eqs. 4 and 5"
+    ],
+    "c4_small_co2": [
+      "steam flow read literally from the label"
+    ],
+    "small_gain_pct": [
+      "steam flow read literally from the label"
+    ],
+    "c4_small_heat": [
+      "steam flow read literally from the label"
+    ],
+    "c4_large_less": [
+      "steam flow read literally from the label"
+    ],
+    "c4_large_heat_less": [
+      "steam flow read literally from the label"
+    ],
+    "c5_developers_none": [
+      "20 cells in place of the stirred cell"
+    ],
+    "c5_developers_steam": [
+      "20 cells in place of the stirred cell"
+    ],
+    "mixed_paper_pct": [
+      "10 cells in place of the stirred cell, the gains"
+    ],
+    "mixed_dev_co2": [
+      "10 cells in place of the stirred cell, the gains"
+    ],
+    "mixed_dev_heat": [
+      "10 cells in place of the stirred cell, the gains"
+    ],
+    "mixed_dev_bare": [
+      "10 cells in place of the stirred cell, the gains"
+    ],
+    "mixed_A_co2": [
+      "10 cells in place of the stirred cell, the gains"
+    ],
+    "mixed_B_co2": [
+      "10 cells in place of the stirred cell, the gains"
+    ],
+    "c5_paper_none": [
+      "paper's and developers' isotherms exchanged"
+    ],
+    "c11_co2": [
+      "paper's and developers' isotherms exchanged"
+    ],
+    "c11_heat": [
+      "paper's and developers' isotherms exchanged"
+    ],
+    "c11_one_change_co2": [
+      "paper's and developers' isotherms exchanged"
+    ],
+    "c11_one_change_heat": [
+      "paper's and developers' isotherms exchanged"
+    ],
+    "c13_developers": [
+      "paper's and developers' isotherms exchanged"
+    ],
+    "c13_paper": [
+      "paper's and developers' isotherms exchanged"
+    ],
+    "c14_paper": [
+      "paper's and developers' isotherms exchanged"
+    ],
+    "c14_developers": [
+      "paper's and developers' isotherms exchanged"
+    ],
+    "vacuum_developers_min": [
+      "paper's and developers' isotherms exchanged"
+    ],
+    "vacuum_paper_max": [
+      "paper's and developers' isotherms exchanged"
+    ],
+    "other_small_max": [
+      "paper's and developers' isotherms exchanged"
+    ],
+    "other_large_min": [
+      "paper's and developers' isotherms exchanged"
+    ],
+    "leak_extra": [
+      "paper's and developers' isotherms exchanged"
+    ],
+    "c6_cp": [
+      "slab factor 1/8 for the square bed"
+    ],
+    "c7_low": [
+      "dry curve 1 K low from 25 min on"
+    ],
+    "c7_mid": [
+      "dry curve 1 K low from 25 min on"
+    ],
+    "c7_high": [
+      "dry curve 1 K low from 25 min on"
+    ],
+    "c8_developers": [
+      "dry run at the paper's hot rate, 2e-4 1/s"
+    ],
+    "c8_developers_whole": [
+      "dry run scored from 30 min on"
+    ],
+    "c8_paper_whole": [
+      "dry run scored from 30 min on"
+    ],
+    "c8_developers_k2e4": [
+      "dry run at the page's hot rates, in place of 2e-4 for both"
+    ],
+    "c8_paper_k2e4": [
+      "dry run at the page's hot rates, in place of 2e-4 for both"
+    ],
+    "c12_A_heat_slow": [
+      "hot rate 2e-3 in place of 2e-4 for the two rivals"
+    ],
+    "c12_B_heat_slow": [
+      "hot rate 2e-3 in place of 2e-4 for the two rivals"
+    ],
+    "c10_dev_half_hour": [
+      "steam for 1 h in place of 0.5 and 4 h (sensitivity: the hour is CHOSEN)"
+    ],
+    "c10_dev_four_hours": [
+      "steam for 1 h in place of 0.5 and 4 h (sensitivity: the hour is CHOSEN)"
+    ],
+    "c10_short4000_extra": [
+      "adsorption step of 13,772 s in place of 4000 s (sensitivity)"
+    ],
+    "c10_short4000_gain": [
+      "adsorption step of 13,772 s in place of 4000 s (sensitivity)"
+    ],
+    "c8_paper_best": [
+      "paper's isotherm with a free start, 0.34 mol/kg at 2e-2 1/s"
+    ],
+    "c8_paper_free": [
+      "paper's isotherm with a free start at a rate of 2e-3 1/s"
+    ],
+    "c9_rms_paper": [
+      "closed cycles with three times the heater coefficient"
+    ],
+    "c9_rms_developers": [
+      "closed cycles with three times the heater coefficient"
+    ],
+    "c9_rms_rivalA": [
+      "closed cycles with three times the heater coefficient"
+    ],
+    "c9_rms_rivalB": [
+      "closed cycles with three times the heater coefficient"
+    ],
+    "c10_largest_gap": [
+      "steam test started at the end of the heating step"
+    ],
+    "c10_wrong_reading": [
+      "steam test started at the end of the heating step"
+    ],
+    "c10_paper": [
+      "steam test started at the end of the heating step"
+    ],
+    "c10_developers": [
+      "steam test started at the end of the heating step"
+    ],
+    "c10_still": [
+      "steam test started at the end of the heating step"
+    ],
+    "c12_A_co2": [
+      "the developers' factor for water in place of the paper's form"
+    ],
+    "c12_B_co2": [
+      "the developers' factor for water in place of the paper's form"
+    ],
+    "c12_A_heat": [
+      "the developers' factor for water in place of the paper's form"
+    ],
+    "c12_B_heat": [
+      "the developers' factor for water in place of the paper's form"
+    ],
+    "c14_A": [
+      "the developers' factor for water in place of the paper's form"
+    ],
+    "c14_B": [
+      "the developers' factor for water in place of the paper's form"
+    ],
+    "c13_A": [
+      "wall metal kept in the heat"
+    ],
+    "c13_B": [
+      "wall metal kept in the heat"
+    ],
+    "c15_fraction": [
+      "60 min at 2e-3 1/s"
+    ],
+    "c16_order": [
+      "half of the carried value from the next cell"
+    ],
+    "c16_limit_gap": [
+      "no extrapolation: 10 cells against 40"
+    ],
+    "c16_time_gap": [
+      "half the number of time steps"
+    ]
+  },
+  "rows": {
+    "defined": 28,
+    "recorded": 28
+  }
+}

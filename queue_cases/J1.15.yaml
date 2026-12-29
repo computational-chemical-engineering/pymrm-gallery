@@ -1,36 +1,29 @@
 id: J1.15
 section: J
-title: CO2 direct air capture sorbent bed
 catalog_reference: Stampi-Bombelli et al., Adsorption 26 (2020)
-priority: P2
-tier: T3
-structures: S4
 status: needs-paper
+title: "Steam purge in direct air capture: what it brings depends on the hot isotherm"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-29 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, OPEN ACCESS (ADSORPTION 26, 1183-1197, PAGE = PDF + 1182).
+  EQUATIONS AND TABLES PRINTED IN FULL; PRODUCTION AND HEAT ONLY AS CURVES, DIGITISED. MEASUREMENTS ON THE SAME SORBENT FROM WURZBACHER 2012 AND 2016 AND
+  GEBALD 2014 (ZOTERO STORE), WITH THE SUPPORTING INFORMATION OF THE LAST TWO (TOTH CONSTANTS OF THE DEVELOPERS). CONSTANTS OF TABLE 2 FROM THE 2022 CORRECTION.'
+tier: T2
+priority: P2
+structures: [S4, S6, S7, S10]
 reference:
-  doi: null
-paper:
-  on_disk: null
-  open_access: null
-  checked: '2026-07-31'
-blocker:
-  kind: paper
-  question: ''
-  detail: Source named in the catalogue extension of 2026-12-13 (docs/catalog-extension-2026-12.yaml);
-    PDF requested from zotero.
-  artifacts: []
-notes: 'DOI corrected 2026-11-19: The previous DOI was the supporting-information
-  file of Zeeshan & Gurkan 2025, not a work the catalogue names. The catalogue gives
-  no year or title ("Modern (Sinha, Realff et al.)"), so no correct DOI exists yet
-  (unresolved.md); the maintainer must name the work.'
-updated: '2026-07-31'
-doi_source: crossref-auto
-also:
   authors:
   - Stampi-Bombelli, V.
   - van der Spek, M.
   - Mazzotti, M.
   year: 2020
-  title: Analysis of direct capture of CO2 from ambient air via steam-assisted temperature-vacuum
-    swing adsorption
-  container: Adsorption 26 1183-1197
+  title: Analysis of direct capture of CO2 from ambient air via steam-assisted temperature-vacuum swing adsorption
+  container: Adsorption 26, 1183-1197
   doi: 10.1007/s10450-020-00249-w
+paper:
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/StampiBombelli2020-analysis-direct-capture-hbox-co-Adsorption26-1183.pdf
+  open_access: true
+  checked: '2026-12-29'
+blocker: null
+notes: 'The case file named no authors or year in reference and asked for the paper; both are settled. Constants of Table 2 from the 2022 correction
+  (Adsorption 28, 105, 10.1007/s10450-021-00351-7). The drawn curves correspond to one steam flow of 8.9e-6 mol/s behind the label 25 cm3/s at every pressure. J1.23 keeps the kinetics
+  in humid air, J1.24 the humid desorption run.'
+updated: '2026-12-29'

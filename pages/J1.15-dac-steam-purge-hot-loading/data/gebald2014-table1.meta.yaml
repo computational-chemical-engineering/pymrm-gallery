@@ -1,0 +1,50 @@
+dataset_id: gebald2014-table1
+title: Table 1 of Gebald et al. (2014)
+status: complete
+provenance_tier:
+  tier: 2
+  note: Printed table.
+source:
+  authors:
+  - Gebald, C.
+  - Wurzbacher, J. A.
+  - Borgschulte, A.
+  - Zimmermann, T.
+  - Steinfeld, A.
+  year: 2014
+  title: Single-component and binary CO2 and H2O adsorption of amine-functionalized cellulose
+  container: Environmental Science & Technology 48, 2497-2504
+  doi: 10.1021/es404430g
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  figure: Table 1, journal page 2501
+  tool: poppler pdfimages/pdftoppm, numpy, scipy.ndimage (the planner's scripts make_data.py and digitising code,
+    kept in the build notes, gallery-p-notes/j115_data/, not in the repository)
+  procedure: Copied from the page image as strings.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-29'
+  estimated_error: as printed
+  resolution: as printed
+conditions: 'MEASURED. Dry: volumetric after 1 h at 363 K in vacuum. Humid (2.55 kPa H2O): CO2 released in 60 min
+  at 363 K in 1 l/min N2. Amine content 4.2 mmol N/g.'
+columns:
+- name: p_CO2_kPa
+  unit: kPa
+  description: CO2 partial pressure
+- name: q_dry_296K
+  unit: mol/kg
+  description: dry, 296 K
+- name: q_humid_296K
+  unit: mol/kg
+  description: humid, 296 K
+- name: q_dry_323K
+  unit: mol/kg
+  description: dry, 323 K
+- name: q_humid_323K
+  unit: mol/kg
+  description: humid, 323 K
+use: 'Humid and dry loadings: scores of the four laws, isotherm figure.'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

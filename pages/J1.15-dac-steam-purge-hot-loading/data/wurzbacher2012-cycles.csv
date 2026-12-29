@@ -1,0 +1,12 @@
+T_ads_C,RH_pct,dq_CO2_mol_kg,dq_H2O_mol_kg,source_CO2
+10,20,0.36,0.87,printed p. 9193
+10,40,0.42,1.67,printed p. 9194
+10,60,0.46,2.6,digitised Fig. 1
+10,80,0.63,4.2,printed p. 9193
+20,20,0.39,0.94,printed p. 9193
+20,40,0.44,1.69,printed p. 9194
+20,60,0.54,2.9,digitised Fig. 1
+20,80,0.65,4.76,printed p. 9193
+30,20,0.32,0.96,printed p. 9193
+30,40,0.38,1.74,printed p. 9194
+30,60,0.5,3.02,printed p. 9193
