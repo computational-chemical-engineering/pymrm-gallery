@@ -5,7 +5,7 @@ Direct air capture takes CO2 out of air with a solid sorbent and gets it back by
 - **Structures:** `S4`, `S6`, `S7`, `S10` (packed bed through a cycle, gas and sorbent coupled, with heat)
 - **Reference:** V. Stampi-Bombelli, M. van der Spek and M. Mazzotti, Adsorption 26, 1183-1197 (2020), doi `10.1007/s10450-020-00249-w` (journal page = PDF page + 1182). The authors corrected three constants of Table 2 in 2022 (Adsorption 28, 105, doi `10.1007/s10450-021-00351-7`); the page uses the corrected ones. The developers of the sorbent: J. A. Wurzbacher et al., Chem. Eng. J. 283, 1329-1338 (2016), doi `10.1016/j.cej.2015.08.035`, with its supporting information; Wurzbacher et al., Environ. Sci. Technol. 46, 9191-9198 (2012), doi `10.1021/es301953k`; C. Gebald et al., Environ. Sci. Technol. 48, 2497-2504 (2014), doi `10.1021/es404430g`. That the choice of the CO2-water isotherm changes the predicted cycle: J. Young et al., Energy Environ. Sci. 14, 5377-5394 (2021), doi `10.1039/d1ee01272j` (another sorbent, no steam). That steam needs accurate binary isotherms at high temperature is said by Stampi-Bombelli and Mazzotti, Ind. Eng. Chem. Res. 63, 19728-19743 (2024), p. 19740, doi `10.1021/acs.iecr.4c02303`.
 - **Data:** Table 1 of Gebald et al. and the closed cycles of 2012 (printed, tier 2); points read from figures (DIGITISED, tier 4); stored runs of the page's own model (COMPUTED) and independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
