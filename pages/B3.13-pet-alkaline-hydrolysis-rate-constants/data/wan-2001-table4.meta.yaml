@@ -1,0 +1,42 @@
+dataset_id: wan-2001-table4
+title: 'Table 4 of Wan, Kao and Cheng (2001): conversion of PET at 120 degC'
+status: complete
+provenance_tier:
+  tier: 2
+  note: Printed table, transcribed.
+source:
+  authors:
+  - Wan, B.-Z.
+  - Kao, C.-Y.
+  - Cheng, W.-H.
+  year: 2001
+  title: Kinetics of Depolymerization of Poly(ethylene terephthalate) in a Potassium Hydroxide Solution
+  container: Industrial & Engineering Chemistry Research 40(2), 509-514
+  doi: 10.1021/ie0005304
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: transcribed
+  resolution: three printed decimals
+  figure: Table 4, journal page 512
+  tool: read on the page image
+  procedure: Typed by the planner; compared with the page image by the plan checker and by the builder.
+  operator: planner (Claude Opus 5.6, assisted)
+  date: '2026-12-29'
+  estimated_error: +-0.0005 (half a unit of the last printed decimal)
+  completeness: all 15 entries
+conditions: 120 degC, 15 g PET flakes (0.39 mm) in 90 mL, stirred; time counts from the end of heating
+columns:
+- name: koh_per_unit
+  unit: mol/mol
+  description: charge ratio M, mol KOH per mol PET repeat unit
+- name: time_min
+  unit: min
+  description: reaction time after heating up
+- name: conversion
+  unit: '-'
+  description: conversion of PET, X_A
+notes: The first point of each run is the conversion reached during heating.
+use: Fits, time ratios and returned slopes.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

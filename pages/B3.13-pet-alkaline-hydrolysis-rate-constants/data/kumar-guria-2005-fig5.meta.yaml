@@ -1,0 +1,45 @@
+dataset_id: kumar-guria-2005-fig5
+title: 'Fig. 5 of Kumar and Guria (2005): conversion of PET against time'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Kumar, S.
+  - Guria, C.
+  year: 2005
+  title: 'Alkaline Hydrolysis of Waste Poly(Ethylene Terephthalate): A Modified Shrinking Core Model'
+  container: 'Journal of Macromolecular Science, Part A: Pure and Applied Chemistry 42(3), 237-251'
+  doi: 10.1081/MA-200050346
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 220 ppi raster embedded in the PDF
+  figure: Fig. 5, journal page 245
+  tool: poppler pdfimages + numpy and scipy.ndimage by the planner; the points are written by make_csv.py in the
+    build notes (gallery-p-notes/b313_data/), not in the repository
+  procedure: Centre of the bounding box of each connected dark marker; overlapping markers at 1 and 2 h split by
+    eye on a tenfold enlargement.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-29'
+  estimated_error: +-0.3 conversion points; +-0.5 where markers overlap (1 and 2 h). One run is drawn in Figs. 3,
+    5 and 6 and its three readings agree within 0.5 point.
+  completeness: 20 of 20 markers after time zero
+conditions: 403 K, 1.0 mm fraction, four charges; 1 g PET in 10 mL (recipe printed for 4 mol)
+columns:
+- name: koh_per_unit
+  unit: mol/mol
+  description: mol KOH charged per mol PET repeat unit
+- name: time_h
+  unit: h
+  description: nominal time in the bath
+- name: conversion_percent
+  unit: '%'
+  description: conversion of PET
+notes: 'The drawn point at 0 h (conversion 0) is in every run and is not listed. The plan checker read the 20 points
+  again independently: largest difference 0.13 point.'
+use: Fits, time ratios and returned constants.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
