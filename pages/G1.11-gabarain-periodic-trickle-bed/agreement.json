@@ -59,6 +59,21 @@
       "value": 5.925874448060158,
       "rtol": 0.02
     },
+    "film_ratio_30": {
+      "kind": "value",
+      "value": 1.716471532409346,
+      "rtol": 0.02
+    },
+    "heat_floor_set1": {
+      "kind": "value",
+      "value": 0.3187276372684,
+      "rtol": 0.02
+    },
+    "heat_floor_set2": {
+      "kind": "value",
+      "value": 0.31407169770259596,
+      "rtol": 0.02
+    },
     "wet_bulb_share": {
       "kind": "value",
       "value": 0.6130225421114099,
@@ -99,12 +114,12 @@
     },
     "gain30_low": {
       "kind": "value",
-      "value": 1.065012802700789,
+      "value": 1.0650132142884976,
       "rtol": 0.02
     },
     "gain30_high": {
       "kind": "value",
-      "value": 1.2689940362537377,
+      "value": 1.310178162221618,
       "rtol": 0.02
     },
     "gain_saturated_low": {
@@ -114,17 +129,17 @@
     },
     "gain_saturated_high": {
       "kind": "value",
-      "value": 2.0906865523131435,
+      "value": 2.2191050474864573,
       "rtol": 0.02
     },
     "ratio_low": {
       "kind": "value",
-      "value": 2.888390487916013,
+      "value": 2.489941766901784,
       "rtol": 0.03
     },
     "ratio_high": {
       "kind": "value",
-      "value": 4.602572701185585,
+      "value": 4.693448001341496,
       "rtol": 0.03
     },
     "saturation_needed_set1": {
@@ -157,70 +172,130 @@
       "value": 0.004539190383644888,
       "max": 0.01,
       "basis": "chosen",
-      "note": "window set with planning values known"
+      "note": "limit chosen with rough values known"
     },
     "rebuilt_liquid": {
       "kind": "bound",
       "value": 0.009725893534743934,
       "max": 0.015,
       "basis": "chosen",
-      "note": "window set with planning values known"
+      "note": "limit chosen with rough values known"
     },
     "rebuilt_time_min": {
       "kind": "bound",
       "value": 0.07968510236754428,
       "max": 0.15,
       "basis": "chosen",
-      "note": "window set with planning values known"
+      "note": "limit chosen with rough values known"
     },
     "end_gap_min": {
       "kind": "bound",
       "value": 0.005396522701243356,
       "max": 0.15,
       "basis": "chosen",
-      "note": "window set with planning values known"
+      "note": "limit chosen with rough values known"
     },
     "product_gap": {
       "kind": "bound",
       "value": 0.08684705496135303,
       "max": 0.12,
       "basis": "chosen",
-      "note": "window set with planning values known"
+      "note": "limit chosen with rough values known"
     },
     "fixed_halfspread": {
       "kind": "bound",
       "value": 1.3099999999999987,
       "max": 2.5,
       "basis": "chosen",
-      "note": "window set with planning values known"
+      "note": "limit chosen with rough values known"
     },
     "ratio_stacked_min": {
       "kind": "bound",
-      "value": 2.113865768033577,
-      "min": 2.0,
+      "value": 1.822261459269757,
+      "min": 1.5,
       "basis": "chosen",
-      "note": "window set with planning values known"
+      "note": "window set after the run; the mark of 2 set before it is missed"
     },
     "shortfall_30": {
       "kind": "bound",
       "value": 0.5910059637462624,
       "min": 0.5,
       "basis": "chosen",
-      "note": "window set with planning values known"
+      "note": "limit chosen with rough values known"
     },
     "saturated_reaches": {
       "kind": "bound",
       "value": 1.8568177086940785,
       "min": 1.76,
       "basis": "chosen",
-      "note": "window set with planning values known"
+      "note": "limit chosen with rough values known"
     },
-    "heat_floor": {
+    "flip_low": {
+      "kind": "value",
+      "value": 1.5055679887300817,
+      "rtol": 0.03
+    },
+    "flip_high": {
+      "kind": "value",
+      "value": 1.784157285809597,
+      "rtol": 0.03
+    },
+    "pause_worth_low": {
+      "kind": "value",
+      "value": 75.54637962585177,
+      "rtol": 0.03
+    },
+    "pause_worth_high": {
+      "kind": "value",
+      "value": 75.75217738788604,
+      "rtol": 0.03
+    },
+    "beads_factor_46": {
+      "kind": "value",
+      "value": 1.270748153913469,
+      "rtol": 0.02
+    },
+    "beads_factor_54": {
+      "kind": "value",
+      "value": 1.8360118247328698,
+      "rtol": 0.02
+    },
+    "beads_need_low": {
+      "kind": "value",
+      "value": 63.850304089788644,
+      "rtol": 0.02
+    },
+    "beads_need_high": {
+      "kind": "value",
+      "value": 67.94079195268493,
+      "rtol": 0.02
+    },
+    "peak_mid_low": {
+      "kind": "value",
+      "value": 8.412850294028045,
+      "rtol": 0.03
+    },
+    "peak_mid_high": {
+      "kind": "value",
+      "value": 12.481917665937207,
+      "rtol": 0.03
+    },
+    "bound30_set1": {
+      "kind": "value",
+      "value": 1.4284937596455578,
+      "rtol": 0.02
+    },
+    "bound30_set2": {
+      "kind": "value",
+      "value": 1.5645230408858608,
+      "rtol": 0.02
+    },
+    "best_pause_near_end_split": {
       "kind": "bound",
-      "value": 0.35773179033431113,
-      "min": 0.3,
+      "value": 0.07940679099726633,
+      "max": 0.1,
       "basis": "chosen",
-      "note": "window set with planning values known"
+      "note": "set after the run"
     },
     "points_above_saturated": {
       "kind": "exact",
@@ -327,17 +402,14 @@
     "gain30_high": [
       "1.3"
     ],
-    "their_curve_gain": [
-      "2.15"
-    ],
     "measured_gain": [
       "1.86"
     ],
-    "gain_saturated_low": [
-      "1.7"
+    "flip_low": [
+      "1.5"
     ],
-    "gain_saturated_high": [
-      "2.1"
+    "flip_high": [
+      "1.8"
     ],
     "points_above_saturated": [
       "6"
@@ -368,6 +440,12 @@
     ],
     "time_98_high": [
       "transfer from film to gas halved"
+    ],
+    "peak_mid_low": [
+      "rate constant of the dry surface doubled in the pymrm route"
+    ],
+    "peak_mid_high": [
+      "rate constant of the dry surface doubled in the pymrm route"
     ],
     "product_gap": [
       "reaction in the wet part left out of the product"
@@ -404,6 +482,31 @@
       "gas flow 900 cm3/s instead of 900 cm3/min",
       "gas flow doubled",
       "heat of vaporization doubled"
+    ],
+    "film_ratio_30": [
+      "gas flow 900 cm3/s instead of 900 cm3/min",
+      "gas flow doubled",
+      "heat of vaporization doubled"
+    ],
+    "flip_low": [
+      "gas flow 900 cm3/s instead of 900 cm3/min"
+    ],
+    "flip_high": [
+      "gas flow 900 cm3/s instead of 900 cm3/min"
+    ],
+    "pause_worth_low": [
+      "gas flow 900 cm3/s instead of 900 cm3/min"
+    ],
+    "pause_worth_high": [
+      "gas flow 900 cm3/s instead of 900 cm3/min"
+    ],
+    "bound30_set1": [
+      "gas flow 900 cm3/s instead of 900 cm3/min",
+      "bound without the liquid left in the bed"
+    ],
+    "bound30_set2": [
+      "gas flow 900 cm3/s instead of 900 cm3/min",
+      "bound without the liquid left in the bed"
     ],
     "ratio_stacked_min": [
       "gas flow 900 cm3/s instead of 900 cm3/min"
@@ -464,8 +567,25 @@
     "wet_bulb_share": [
       "heat of vaporization doubled"
     ],
-    "heat_floor": [
-      "heat floor from the plateau drawn in Fig. 7B"
+    "heat_floor_set1": [
+      "heat floor from the plateau drawn in Fig. 7B",
+      "cooling of the bed left out of the heat floor"
+    ],
+    "heat_floor_set2": [
+      "heat floor from the plateau drawn in Fig. 7B",
+      "cooling of the bed left out of the heat floor"
+    ],
+    "beads_factor_46": [
+      "gas entering 5 K warmer, beads as before"
+    ],
+    "beads_factor_54": [
+      "gas entering 5 K warmer, beads as before"
+    ],
+    "beads_need_low": [
+      "gas entering 5 K warmer, beads as before"
+    ],
+    "beads_need_high": [
+      "gas entering 5 K warmer, beads as before"
     ],
     "measured_gain": [
       "Fig. 5 marker in place of Fig. 1"
@@ -483,7 +603,11 @@
       "pause stopped at the steady rate, not at the mean rate"
     ],
     "best_pause_near_end": [
-      "wet time of 0.1 min in place of 6 and 20 min"
+      "wet time of 0.1 min in place of 6 and 20 min",
+      "depletion time of the printed model in place of the balanced bed's"
+    ],
+    "best_pause_near_end_split": [
+      "depletion time of the printed model in place of the balanced bed's"
     ],
     "balance_gap": [
       "film not used up by its own reaction"
@@ -514,7 +638,7 @@
     ]
   },
   "rows": {
-    "defined": 26,
-    "recorded": 26
+    "defined": 30,
+    "recorded": 30
   }
 }

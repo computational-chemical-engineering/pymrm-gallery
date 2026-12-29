@@ -26,7 +26,7 @@ from scipy.interpolate import CubicSpline
 from scipy.optimize import least_squares
 
 from pymrm import (NumJac, compute_boundary_values, construct_coefficient_matrix,
-                   construct_convflux_upwind, construct_div, construct_grad, newton)
+                   construct_convflux_upwind, construct_div, construct_grad, newton, NewtonBreakdown)
 from pymrm.checks import find_roots
 
 R_GAS = 8.314462618  # J/(mol K)
@@ -325,13 +325,16 @@ class BalancedBed:
         the break table).
     tol : float
         Step tolerance of ``newton``; the unknowns are of order one.
+    guard : bool
+        True (default) halves a step whose stage leaves the range of the model; False accepts any state that
+        converges (a defect for the break table).
     """
 
     T_SCALE = 20.0
 
     def __init__(self, bed, saturation, closure=1, n=40, central=False, film_used=1.0, frozen=False,
-                 balance=True, tol=1e-10):
-        self.balance, self.tol = balance, tol
+                 balance=True, tol=1e-10, guard=True):
+        self.balance, self.tol, self.guard = balance, tol, guard
         self.bed, self.phi, self.closure, self.n = bed, float(saturation), closure, n
         self.opt = dict(film_used=film_used, frozen=frozen)
         self.shape = (n, 4)
@@ -385,19 +388,32 @@ class BalancedBed:
         weights = construct_coefficient_matrix(scale.reshape(self.shape))
         return g, self.mass + self.conv - weights @ jac
 
+    def _physical(self, y):
+        """False if a stage left the range of the model: film, pore and gas shares and the pore share's pole."""
+        y = np.asarray(y).reshape(self.shape)
+        w, u, c = y[:, 0], y[:, 1], y[:, 3]
+        return bool(w.min() >= -1e-6 and u.min() >= -0.55 * self.bed.delta and c.min() >= -1e-6
+                    and w.max() <= 1.5 and u.max() <= 1 + 1e-6)
+
     def _step(self, y0, dt, level=0):
         """One SDIRK2 step of ``dt`` min: new state, product (min of steady rate) and vapour out (mol).
 
-        A step whose Newton iteration fails is replaced by two of half the length, up to 8 times.
+        A step is replaced by two of half the length, up to 8 times, when a stage does not converge, raises
+        ``NewtonBreakdown`` or leaves the range of the model (negative shares, a film above 1.5, a pore share
+        above 1). A step that still fails raises ``RuntimeError``.
         """
         gam, bed = 1 - 1 / np.sqrt(2), self.bed
         y, slope, product, vapour = y0, 0.0, 0.0, 0.0
         for ahead, weight in ((0.0, 1 - gam), (1 - gam, gam)):
-            sol = newton(self.equations, y, args=(y0 + dt * ahead * slope, dt * gam), tol=self.tol,
-                         bounds=(self.lower, np.inf), scale=np.ones(len(y0)))
-            if not sol.success:
+            try:
+                sol = newton(self.equations, y, args=(y0 + dt * ahead * slope, dt * gam), tol=self.tol,
+                             bounds=(self.lower, np.inf), scale=np.ones(len(y0)))
+                good, why = sol.success and (not self.guard or self._physical(sol.x)), "no convergence or a state outside the model"
+            except NewtonBreakdown as err:
+                good, why = False, str(err)
+            if not good:
                 if level == 8:
-                    raise RuntimeError(f"Newton fails at a step of {dt:.2e} min: {sol.message}")
+                    raise RuntimeError(f"a stage of {dt:.2e} min fails after 8 halvings: {why}")
                 y1, p1, v1 = self._step(y0, dt / 2, level + 1)
                 y2, p2, v2 = self._step(y1, dt / 2, level + 1)
                 return y2, p1 + p2, v1 + v2
@@ -553,10 +569,12 @@ def plateau_rate(bed, plateau=PLATEAU_DRAWN):
     return bed.U * (plateau + ZERO_C - bed.TG) / bed.dH
 
 
-def saturation_floor(bed, plateau):
+def saturation_floor(bed, plateau, drift=0.0):
     """Degree of saturation whose complete reaction keeps the bed at ``plateau`` (degC) when the gas
-    takes up all the heat."""
-    return bed.heat_flow * (plateau + ZERO_C - bed.TG) / (bed.dH * bed.supply)
+    takes up all the heat. ``drift`` is the rate of change of the bed temperature in K/min (negative
+    while the bed cools): the bed then gives off (or takes up) ``heat * drift`` and the reaction needs
+    to supply that much less (or more)."""
+    return (bed.heat_flow * (plateau + ZERO_C - bed.TG) + bed.heat * drift / 60) / (bed.dH * bed.supply)
 
 
 def wet_bulb(bed):
@@ -601,7 +619,7 @@ def _require(ok, text):
 
 
 def vapour_supply(flow, saturation_concentration, saturation):
-    """Reactant vapour that the gas brings, in mol/s.
+    """Reactant vapour that the gas brings, in mol/s (flow in cm3/s, concentration in mol/cm3).
 
     Parameters
     ----------
@@ -622,9 +640,10 @@ def gain_bound(split, period, store, supply, steady_rate):
     """Upper bound of the gain of a cycle from the reactant that is available in the pause.
 
     ``split + (store + supply * pause) / (steady_rate * period)``: everything that is left in the bed
-    and everything that the gas brings reacts. The wet part is taken at the steady rate, and
-    ``steady_rate`` belongs to steady feed at the same mean liquid flow as the cycle. Any consistent
-    units, for example min, mol and mol/min.
+    and everything that the gas brings reacts. The bound holds if the part with the liquid on runs at
+    the steady rate or slower, no liquid drips in during the pause, and the gas is saturated at most at
+    the temperature that ``supply`` was computed for. ``steady_rate`` belongs to steady feed at the same
+    mean liquid flow as the cycle. Any consistent units, for example min, mol and mol/min.
     """
     _require(0 <= split <= 1, "the split must lie between 0 and 1")
     _require(period > 0, "the period must be positive")
@@ -636,30 +655,40 @@ def gain_bound(split, period, store, supply, steady_rate):
 def pause_model(bed, saturation, pause, closure=1, n=40, m=200):
     """Solve a pause of ``pause`` min along the bed and return its :class:`Pause`.
 
-    ``m`` steps go to the first 20 min and ``m/4`` to the rest. The product read from the result has a
-    first-order grid error; solve at ``n`` and ``2 n`` and use :func:`richardson` where it matters.
+    Units: amounts in mol, flows in cm3/s, heat loss in W/K, heat capacity in J/K, rates in mol/s, times
+    in min and temperatures in K (``bed.TG`` of 200 K or more is required: a temperature in degC is
+    refused). ``m`` steps go to the first 20 min and ``m/4`` to the rest. The product read from the
+    result has a first-order grid error; solve at ``n`` and ``2 n`` and use :func:`richardson` where it
+    matters. A stage that does not converge or leaves the range of the model halves the step; one that
+    still fails after 8 halvings raises ``RuntimeError``.
     """
     _require(0 <= saturation <= 1, "the degree of saturation must lie between 0 and 1")
     _require(pause > 0, "the pause must be positive")
     _require(bed.flow > 0, "the gas flow must be positive")
+    _require(bed.TG >= 200.0, "the gas temperature is in K and must be 200 K or more")
     _require(min(bed.k, bed.U, bed.heat, bed.steady, bed.film) > 0 and bed.total > bed.film,
              "transfer, heat loss, heat capacity, steady rate and film must be positive, and the store "
              "must be larger than the film")
     return BalancedBed(bed, saturation, closure, n).march(time_axis(m, 20.0, pause))
 
 
-def best_pause(product, wet_time, lo, hi):
-    """Pause length in min with the largest mean rate of a cycle at a fixed ``wet_time``, and that rate.
+def best_pause(product, wet_time, lo, hi, wet_product=None):
+    """Pause length in min with the largest mean rate of a cycle, and that rate.
 
-    The mean rate is ``(wet_time + P(t)) / (wet_time + t)``; it peaks where the rate in the pause has
-    fallen to the mean rate of the cycle so far. ``product`` needs a derivative (a spline). Raises when
-    there is no such pause between ``lo`` and ``hi``: with much vapour in the gas the rate can stay
-    above the mean, and every longer pause then raises the mean.
+    The mean rate is ``(wet_product + P(t)) / (wet_time + t)``, with ``wet_time`` the minutes with the
+    liquid on and ``wet_product`` what that part makes, in min of steady rate (default: ``wet_time``, a
+    wet part at the steady rate). It peaks where the rate in the pause has passed its peak and fallen
+    to the mean rate of the cycle so far; a crossing on the way up (the rate rises above a mean that
+    the wet part has lowered) is a minimum and is skipped. ``product`` needs derivatives (a spline).
+    Raises when there is no single such pause between ``lo`` and ``hi``: with much vapour in the gas
+    the rate can stay above the mean, and every longer pause then raises the mean.
     """
-    _require(wet_time > 0, "the wet time must be positive")
-    dP = product.derivative()
-    found = find_roots(lambda t: float(dP(t) * (wet_time + t) - wet_time - product(t)), lo, hi, n_scan=300)
-    if len(found["roots"]) != 1:
-        raise RuntimeError(f"no single best pause between {lo} and {hi} min (sign changes: {len(found['roots'])})")
-    t = found["roots"][0]
-    return t, float((wet_time + product(t)) / (wet_time + t))
+    _require(wet_time >= 0, "the wet time must not be negative")
+    wet_product = wet_time if wet_product is None else wet_product
+    dP, d2P = product.derivative(), product.derivative(2)
+    found = find_roots(lambda t: float(dP(t) * (wet_time + t) - wet_product - product(t)), lo, hi, n_scan=300)
+    peaks = [t for t in found["roots"] if float(d2P(t)) < 0]
+    if len(peaks) != 1:
+        raise RuntimeError(f"no single best pause between {lo} and {hi} min (maxima of the mean rate: {len(peaks)})")
+    t = peaks[0]
+    return t, float((wet_product + product(t)) / (wet_time + t))

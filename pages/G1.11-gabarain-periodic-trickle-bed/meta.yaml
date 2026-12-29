@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: G1.11
 slug: gabarain-periodic-trickle-bed
-title: "Gabarain et al. (1997): a trickle bed with the liquid switched off, and more vapour than the gas brings"
+title: "Gabarain et al. (1997): a trickle bed with the liquid switched off, and a model that uses more vapour than the gas brings"
 section: G
 status: planned
 tier: T2
@@ -43,7 +43,7 @@ also_read:
     note: "P. 1443: the gas as a heat transfer medium (oxidation of sulfur dioxide)."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 150
+runtime_seconds: 170
 datasets:
   - gabarain-1997-fig1.csv
   - gabarain-1997-fig3.csv
@@ -63,17 +63,18 @@ validation:
 
 adds: >
   The headline is a balance on paper. pymrm supplies the whole pause along the bed with film, pores, temperature and gas
-  coupled in every cell (construct_convflux_upwind, construct_div, NumJac, newton): the bed dries behind a front that starts at the gas
-  inlet. This model does not describe the measured pause better than the printed one.
+  coupled in every cell (construct_convflux_upwind, construct_div, NumJac, newton): with gas at 30 % of saturation the bed dries behind a front
+  that starts at the gas inlet. This model does not describe the measured pause better than the printed one.
 
 agreement: >
   The printed model redraws the authors' own curves of Figs. 7A and 8 with four constants recovered from those same curves.
   With a balance on the gas, vapour at 30 % of saturation leaves the measured gain at split 0.1 and 60 min far out of reach, while
-  saturated gas comes close to it. At splits 0.5 and 0.7 the measured gains at long pauses lie above the model even with
-  saturated gas. The values are printed on the page and checked by CI.
+  gas saturated at 41 C comes close to it. This takes the steady rate of the split 0.1 runs, which had a lower mean liquid flow, to be that of
+  the other runs; a sufficiently lower steady rate there (the page gives the factor) would let 30 % reach the measured gain. At splits 0.5 and 0.7 the measured gains at
+  long pauses lie above the model even with gas saturated at 41 C. The values are printed on the page and checked by CI.
 
 caveats: >
   The paper does not print the steady rate, the transfer and heat loss coefficients, the heat capacity, the vapour pressure or the heat of
   vaporization. All results of the paper are read from figures. The steady rate is taken equal at the two mean
-  liquid flows. How dry patches get their vapour is not settled, so two closures are run. The model describes the
-  drying more slowly than measured.
+  liquid flows. How dry patches get their vapour is not settled, so two closures are run. The model reaches its
+  temperature peak later than measured. Beads warmed by the catalyst above the gas inlet temperature would bring more vapour; the page does not model them.

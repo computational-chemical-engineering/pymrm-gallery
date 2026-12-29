@@ -7756,7 +7756,7 @@ models:
 
   - id: G1.11
     slug: gabarain-periodic-trickle-bed
-    title: "Gabarain et al. (1997): a trickle bed with the liquid switched off, and more vapour than the gas brings"
+    title: "Gabarain et al. (1997): a trickle bed with the liquid switched off, and a model that uses more vapour than the gas brings"
     description: >
       On-off feeding of a trickle bed, for the hydrogenation of alpha-methylstyrene. The page rebuilds the authors' model of the pause
       (film evaporation, reaction on dry patches, depletion, vapour from the wet packing above), adds the balance on the gas that it

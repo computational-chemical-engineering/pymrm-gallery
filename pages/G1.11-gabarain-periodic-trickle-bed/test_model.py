@@ -3,7 +3,10 @@
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
+from dataclasses import replace
+from scipy.interpolate import CubicSpline
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -56,3 +59,29 @@ def test_wrong_inputs_are_refused(call):
 def test_stored_claim():
     """A stored claim: the dry bed with the balance, in steady rates."""
     assert abs(M.dry_rate(M.SET1, 0.3)[0] / load_claims(PAGE)["balanced_dry_rate"] - 1) < 1e-6
+
+
+def test_weak_heat_bed_against_second_route():
+    """A bed with a low heat capacity and heat loss gave a product of -2e5 min with the reactant balance
+    closed; a stage that leaves the range of the model now halves the step. Compare with the BDF route."""
+    bed = replace(M.SET1, U=0.0854, heat=2.287)
+    run = M.pause_model(bed, 0.3, 54.0, closure=1, n=20, m=100)
+    ref = M.pause_by_bdf(bed, 0.3, 1, 20, (54.0,), rtol=1e-8)[-1]
+    assert abs(run.product[-1] / ref - 1) < 1e-2
+
+
+def test_gas_temperature_in_celsius_is_refused():
+    with pytest.raises(ValueError):
+        M.pause_model(replace(M.SET1, TG=35.0), 0.3, 10.0)
+
+
+def test_best_pause_skips_the_minimum_on_the_way_up():
+    """A wet part at 1.5 steady rates and a rate in the pause that starts below the mean rate: the first
+    crossing of the mean is a minimum of the mean rate; the best pause is the later crossing."""
+    t = np.linspace(0, 60, 6001)
+    rate = 0.5 + 3.0 * (t / 5) * np.exp(1 - t / 5)
+    P = CubicSpline(t, np.concatenate([[0], np.cumsum(0.5 * (rate[1:] + rate[:-1]) * np.diff(t))]))
+    tb, g = M.best_pause(P, 6.0, 0.5, 50.0, wet_product=9.0)
+    grid = np.linspace(0.5, 50, 20000)
+    assert abs(tb - grid[np.argmax((9.0 + P(grid)) / (6.0 + grid))]) < 1e-2
+    assert tb > 5.0 and g == pytest.approx((9.0 + P(tb)) / (6.0 + tb))
