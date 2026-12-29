@@ -52,9 +52,21 @@ def test_reuse_functions_refuse_bad_input():
         M.steam_gain(lambda T, p, w: 1.4 - 0.004 * T + 0 * p, 1e-3)
     with pytest.raises(ValueError, match="falls"):
         M.check_law(lambda T, p, w: 1.0 / (1 + p))
+    with pytest.raises(ValueError, match="rises with temperature"):
+        M.check_law(lambda T, p, w: 1.0 * p / (1 + p) * T / 300.0)
     with pytest.raises(ValueError, match="less CO2"):
         M.steam_test_extra(1.0, 0.1, 0.2)
     assert M.steam_test_extra(2.0, 0.5, 0.1) == pytest.approx(0.2)
+
+
+def test_default_steam_follows_the_bed(monkeypatch):
+    """Without ``steam`` the flow is the paper's smallest one scaled with the mass of the bed."""
+    seen = []
+    monkeypatch.setattr(M, "best_time", lambda cases, n, **kw: seen.append([c.steam for c in cases]) or
+                        [dict(production=1.0, heat=1.0, heat_no_wall=1.0, t4=1.0)] * len(cases))
+    long = replace(M.Case(), L=0.02)
+    M.steam_gain(lambda T, p, w: 2.0 * p / (1 + p) * np.exp(-(T - 293.0) / 100.0), 1e-3, case=long)
+    assert seen[0][1] == pytest.approx(0.2 * M.STEAM_FULL * long.mass / M.Case().mass)
 
 
 def test_stored_claim():

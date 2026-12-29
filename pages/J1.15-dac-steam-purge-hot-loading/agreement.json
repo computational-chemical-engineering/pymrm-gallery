@@ -173,6 +173,56 @@
       "value": 0.1506248322707017,
       "rtol": 0.05
     },
+    "c8_developers_whole": {
+      "kind": "value",
+      "value": 1.0074095392600297,
+      "rtol": 0.03
+    },
+    "c8_paper_whole": {
+      "kind": "value",
+      "value": 2.01409859262955,
+      "rtol": 0.03
+    },
+    "c8_developers_k2e4": {
+      "kind": "value",
+      "value": 1.4871332335018181,
+      "rtol": 0.03
+    },
+    "c8_paper_k2e4": {
+      "kind": "value",
+      "value": 1.248134860753303,
+      "rtol": 0.03
+    },
+    "dry_rms_70_paper": {
+      "kind": "value",
+      "value": 0.031602505452610605,
+      "rtol": 0.02
+    },
+    "dry_rms_70_developers": {
+      "kind": "value",
+      "value": 0.13375871827280453,
+      "rtol": 0.02
+    },
+    "dry_rms_23_paper": {
+      "kind": "value",
+      "value": 0.11456794435214215,
+      "rtol": 0.02
+    },
+    "dry_rms_23_developers": {
+      "kind": "value",
+      "value": 0.06062306962629257,
+      "rtol": 0.02
+    },
+    "dry_low_air_paper": {
+      "kind": "value",
+      "value": 0.398058734696655,
+      "rtol": 0.02
+    },
+    "dry_low_air_developers": {
+      "kind": "value",
+      "value": 0.054940566080563524,
+      "rtol": 0.02
+    },
     "humid_rms_paper": {
       "kind": "value",
       "value": 0.08971619116820667,
@@ -238,6 +288,26 @@
     "c10_still": {
       "kind": "value",
       "value": 0.15785767064223122,
+      "rtol": 0.05
+    },
+    "c10_short4000_extra": {
+      "kind": "value",
+      "value": 1.368595230614402,
+      "rtol": 0.05
+    },
+    "c10_short4000_gain": {
+      "kind": "value",
+      "value": 0.6131214,
+      "rtol": 0.05
+    },
+    "c10_dev_half_hour": {
+      "kind": "value",
+      "value": 0.5806147372009945,
+      "rtol": 0.05
+    },
+    "c10_dev_four_hours": {
+      "kind": "value",
+      "value": 1.302938704691634,
       "rtol": 0.05
     },
     "leak_extra": {
@@ -312,6 +382,16 @@
       "min": 0.95,
       "basis": "chosen",
       "note": "rival B"
+    },
+    "c12_A_heat_slow": {
+      "kind": "value",
+      "value": 1.2733570436944628,
+      "rtol": 0.02
+    },
+    "c12_B_heat_slow": {
+      "kind": "value",
+      "value": 1.245941775516211,
+      "rtol": 0.02
     },
     "c13_developers": {
       "kind": "bound",
@@ -388,8 +468,8 @@
       "value": 0.8017056529196754,
       "min": 0.8,
       "max": 1.2,
-      "basis": "theory",
-      "note": "first-order upwind; self-convergence on 10, 20, 40 cells"
+      "basis": "chosen",
+      "note": "the page's own window for first-order upwind; self-convergence on 10, 20, 40 cells"
     },
     "c16_limit_gap": {
       "kind": "bound",
@@ -430,7 +510,13 @@
     "c11_co2": [
       "1.8"
     ],
+    "c11_one_change_co2": [
+      "1.9"
+    ],
     "c11_heat": [
+      "0.7"
+    ],
+    "c11_one_change_heat": [
       "0.7"
     ],
     "c12_A_co2": [
@@ -476,6 +562,24 @@
       "all isotherms 5 % higher"
     ],
     "humid_rms_rivalB": [
+      "all isotherms 5 % higher"
+    ],
+    "dry_rms_70_paper": [
+      "all isotherms 5 % higher"
+    ],
+    "dry_rms_70_developers": [
+      "all isotherms 5 % higher"
+    ],
+    "dry_rms_23_paper": [
+      "all isotherms 5 % higher"
+    ],
+    "dry_rms_23_developers": [
+      "all isotherms 5 % higher"
+    ],
+    "dry_low_air_paper": [
+      "all isotherms 5 % higher"
+    ],
+    "dry_low_air_developers": [
       "all isotherms 5 % higher"
     ],
     "c3_production_gap": [
@@ -564,6 +668,36 @@
     "c8_developers": [
       "dry run at the paper's hot rate, 2e-4 1/s"
     ],
+    "c8_developers_whole": [
+      "dry run scored from 30 min on"
+    ],
+    "c8_paper_whole": [
+      "dry run scored from 30 min on"
+    ],
+    "c8_developers_k2e4": [
+      "dry run at the page's hot rates, in place of 2e-4 for both"
+    ],
+    "c8_paper_k2e4": [
+      "dry run at the page's hot rates, in place of 2e-4 for both"
+    ],
+    "c12_A_heat_slow": [
+      "hot rate 2e-3 in place of 2e-4 for the two rivals"
+    ],
+    "c12_B_heat_slow": [
+      "hot rate 2e-3 in place of 2e-4 for the two rivals"
+    ],
+    "c10_dev_half_hour": [
+      "steam for 1 h in place of 0.5 and 4 h (sensitivity: the hour is CHOSEN)"
+    ],
+    "c10_dev_four_hours": [
+      "steam for 1 h in place of 0.5 and 4 h (sensitivity: the hour is CHOSEN)"
+    ],
+    "c10_short4000_extra": [
+      "adsorption step of 13,772 s in place of 4000 s (sensitivity)"
+    ],
+    "c10_short4000_gain": [
+      "adsorption step of 13,772 s in place of 4000 s (sensitivity)"
+    ],
     "c8_paper_best": [
       "paper's isotherm with a free start, 0.34 mol/kg at 2e-2 1/s"
     ],
@@ -635,7 +769,7 @@
     ]
   },
   "rows": {
-    "defined": 22,
-    "recorded": 22
+    "defined": 27,
+    "recorded": 27
   }
 }

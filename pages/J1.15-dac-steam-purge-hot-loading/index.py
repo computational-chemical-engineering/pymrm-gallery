@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Steam purge in direct air capture: the hot isotherm decides whether it pays"
-# description: "In a simulated cycle that captures CO2 from air, a little steam in the hot step adds 6 % CO2 per hour with one printed isotherm of the sorbent and about 80 % with another. Both are fitted up to 70 degC and used at 95 degC. A short test on the hot bed tells which case applies."
+# description: "In a simulated cycle that captures CO2 from air, a little steam in the hot step adds 6 % CO2 per hour with one printed isotherm of the sorbent and about 80 % with another, and about a quarter more if water still binds extra CO2 when hot. Both isotherms are extrapolated to 95 degC, from 70 degC for dry and from 50 degC or less for humid sorbent. In the simulation a test with steam on the hot bed shows whether the gain is large or small."
 # categories: [sec:J, struct:S4, struct:S6, struct:S7, struct:S10, tier:T2, data:tier4]
 # date: 2026-12-29
 # ---
@@ -26,16 +26,22 @@
 #
 # **Catalog ID:** `J1.15` · **Structures:** `S4`, `S6`, `S7`, `S10` · **Tier:** T2
 #
-# **Whether a steam purge pays in direct air capture depends on how much CO2 the hot, humid sorbent gives up when steam
-# dilutes the gas, and for this sorbent, an amine on cellulose, that loading is extrapolated, not measured.** In the
-# simulated cycle of Stampi-Bombelli et al. (2020), which regenerates the sorbent with heat (95 °C) and vacuum (50
-# mbar), the smallest steam flow adds 6 % CO2 per hour and takes half as much heat again per kg. The isotherm (the
-# equilibrium loading) printed by the developers of the sorbent, like theirs fitted to data up to 70 °C, leaves about
-# eight times as much CO2 on the dry sorbent at 95 °C and 50 mbar of CO2: in the same cycle the same steam then gives
-# 1.8 times the CO2 for 0.7 times the heat, or only 1.2 to 1.3 times for about the same heat if water still binds extra
-# CO2 when hot. A dry heating run, started from the measured loading, agrees with the developers' isotherm; the runs
-# with humid sorbent do not decide. So test the bed itself: hold the hot step until no more CO2 comes, then open a
-# little steam for an hour; the extra CO2, as a fraction of what came before, is close to the gain in hourly production.
+# **Whether a steam purge (a little steam led through the hot bed) pays in direct air capture depends on how much CO2 the hot,
+# humid sorbent gives up when the steam dilutes the gas; for the sorbent of this page, an amine on cellulose, both isotherms used
+# here are extrapolated to that state.** With the isotherm (the equilibrium loading) of Stampi-Bombelli et al. (2020), the smallest
+# steam flow in their simulated cycle, at 95 °C under vacuum, adds 6 % CO2 per hour and takes half as much heat again per kg. With the
+# isotherm printed by the developers of the sorbent the same steam gives 1.8 to 1.9 times the CO2 for 0.7 times the heat, the range
+# covering two uptake rates of the hot sorbent. If water still binds extra CO2 when hot, it gives only about a quarter more CO2, for
+# about the same heat or more. The measurements used here do not settle it: a dry heating run speaks for the developers' isotherm, the dry
+# loadings measured at 70 °C lie closer to the paper's, and the runs with humid sorbent do not decide. So test the bed itself: hold the
+# hot step until no more CO2 comes, then open a little steam for an hour. In the simulated test much extra CO2 goes with a large gain in
+# hourly production and little with a small one; the heat must be worked out separately.
+#
+# The headline is for 95 °C and 50 mbar. Both isotherms rest on dry data up to 70 °C and on humid data up to 50 °C (paper) and 23
+# °C (developers). At 95 °C and 50 mbar of CO2 the developers' isotherm leaves about eight times as much CO2 on the dry sorbent.
+# The paper's isotherm is run with the paper's uptake rate, 2e-4 1/s. The developers' isotherm and two combinations of the page's
+# own, in which water still binds extra CO2 when hot (rivals A and B), get 2e-3 1/s in the hot steps, because in a nitrogen run at
+# 90 °C (Gebald et al. 2014) CO2 left the same kind of sorbent faster than 2e-4 1/s allows.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -113,14 +119,16 @@ def rms(e):
 # less heat per kg (p. 1194). Setting electricity against heat, they conclude that "a steam purge might not be
 # convenient", and add that "Steam could therefore become a valuable option, when low vacuums are not industrially
 # feasible and when there is low-quality waste heat available" (p. 1195). Their conclusion for the
-# design is: low steam flows or none for a low production, and a high production "at deep vacuum levels or alternatively
-# by increasing the steam purge" (p. 1196).
+# design is: weak vacuum and low steam flows or none for a low production, and a high production "at deep vacuum levels or alternatively
+# by increasing the steam purge" (p. 1196). At the highest production rate of their Fig. 7 no point without steam exists, not even at 30 mbar (p. 1194).
 #
-# What the steam brings depends on what the hot sorbent still holds. That this matters is known. Stampi-Bombelli and Mazzotti
+# What the steam brings depends on what the hot sorbent still holds. That this matters is known. Young et al. (2021), one of them an author of the
+# 2020 paper, put four treatments of the CO2-water isotherm in a vacuum cycle without steam, for another amine sorbent (Lewatit VP OC 1065). One was the
+# form for water of the 2020 paper. The working capacity, the CO2 recovered per cycle, changed with the choice (p. 5388), and they "cautiously rejected"
+# the form of 2020 for "its failure to predict the capacity of the sorbent at higher temperatures" (p. 5390). Stampi-Bombelli and Mazzotti
 # (2024, p. 19740) write that "steam modeling necessitates accurate CO2-H2O binary isotherms, particularly at elevated
-# temperatures". Young et al. (2021, p. 5390) discuss, for another amine sorbent and a cycle without steam, that the slope of the isotherm at
-# the desorption temperature sets how deep the vacuum must be. This page asks how large the effect is in the cycle of
-# 2020, with the two isotherms that have been printed for the same sorbent, and how one could find out on a real bed.
+# temperatures". This page asks how large the effect is in the cycle of 2020, with two isotherms printed for the same sorbent,
+# and how one could find out on a real bed.
 
 # %% [markdown]
 # ## The published model
@@ -153,13 +161,19 @@ def rms(e):
 # |---|---|---|
 # | the paper's isotherm | Table 2 of the paper, Eqs. 7 to 14 | $n\to n/(1-\gamma q_w)$, $b\to b(1+\beta q_w)$ |
 # | the developers' isotherm | Wurzbacher et al. (2016), Table S2, Eqs. 5 to 10; the group that made the sorbent | loading times $1+x\,(0.6-0.47\,p/59\,\mathrm{mbar})$, $x$ the relative humidity |
-# | rival A | **the page's own combination, in no paper**: the developers' dry isotherm with the paper's form for water | $\gamma$ and $\beta$ fitted to humid loadings |
-# | rival B | **the page's own combination, in no paper**: as A, $\beta$ rising with temperature | the same |
+# | rival A | **the page's own combination, in none of the papers used here**: the developers' dry isotherm with the paper's form for water | $\gamma$ and $\beta$ fitted to humid loadings (the form that Young et al. found too high at 50 and 70 °C for another sorbent) |
+# | rival B | **the page's own combination, in none of the papers used here**: as A, $\beta$ rising with temperature | the same |
 #
 # The paper considered the developers' factor for water and set it aside: "Although the relation holds for some data
 # points, it fails to describe the behavior of others." (p. 1188). The rivals are there for this reason. **Both printed
-# isotherms are extrapolations at 95 °C:** the paper fitted data at 296, 323 and 343 K (p. 1188), and the developers write that theirs
-# "were only measured up to 70 °C" and were extrapolated to about 90 °C (supporting information, p. S3).
+# isotherms are extrapolations at 95 °C, and more so for humid sorbent.** The paper fitted dry data at 296, 323 and 343 K (p. 1188)
+# and humid data at 296 and 323 K (Fig. 1). The developers write that theirs "were only measured up to 70 °C" and were extrapolated to
+# approx. 90 °C (supporting information, p. S3). Their factor for water comes from four loadings at 23 °C (p. 1332, supporting information, Table S3),
+# and they call it "only a very rough approximation" (p. 1332).
+#
+# Gebald et al. (2014, supporting information, Table S3) print Toth constants for each of 296, 323 and 343 K, and Eqs. 2 and 3 there give the
+# form of the temperature dependence without constants for it. The page does not use the three sets: these constants would have to be fitted
+# before they can be carried to 95 °C.
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -184,6 +198,7 @@ def rms(e):
 #   All isotherms are taken as proportional to the amine content.
 # - Rival A has $\gamma$ = 0.00278 and $\beta$ = 60.14 kg/mol; rival B has 0.00578, 76.18 and an energy of -81.6 kJ/mol in $\beta$. They were fitted to
 #   the eight humid loadings of Gebald et al. (2014).
+# - The steam test (R6): steam for one hour, after two hours of waiting at the hot step.
 # - Decay time of the blowdown pressure 5 s; heat capacity of the gas 29.1 J/mol/K; the gas in the bed is replaced by air at the start of a cycle; steam costs 46.7 kJ/mol (heating
 #   water from 20 °C, evaporation, superheating to 95 °C).
 #
@@ -300,8 +315,8 @@ DRY_RUNS = [("developers", 2e-3, 0.94), ("developers", 2e-4, 0.94), ("paper", 1.
             ("paper", 2e-3, 0.94), ("paper", 2e-3, 0.33), ("paper", 2e-2, 0.34), ("paper", 8e-5, 0.94), ("paper", 1.5e-4, 0.94)]
 _t, _T, _q = M.DryBed([(PAPER_BATCH if n == "paper" else M.DEVELOPERS_BATCH, k, q) for n, k, q in DRY_RUNS],
                       KELVIN["wall"]).solve()
-DRY = {r: dict(T=_T[:, i], rms=M.score(_t, _T[:, i], *KELVIN["dry"]), released=_q[0, i] - _q[-1, i],
-               T60=_T[120, i] - 273.15) for i, r in enumerate(DRY_RUNS)}
+DRY = {r: dict(T=_T[:, i], rms=M.score(_t, _T[:, i], *KELVIN["dry"]), whole=M.score(_t, _T[:, i], *KELVIN["dry"], after=0.0),
+               released=_q[0, i] - _q[-1, i], T60=_T[120, i] - 273.15) for i, r in enumerate(DRY_RUNS)}
 _t, _T, _ = M.DryBed([(None, 0.0, 0.0)], KELVIN["wall"]).solve()
 INERT = dict(T=_T[:, 0], rms=M.score(_t, _T[:, 0], *KELVIN["inert"]), T60=_T[120, 0] - 273.15)
 TIMES["dry run"] = time.time() - _s
@@ -471,7 +486,7 @@ for r in NINE:
     print(f"{r[0]:4.0f} {r[1]:7.1f}   {r[2]:>4}   {r[3]:8.3f} {r[5]:9.3f}   {r[4]:12.1f} {r[6]:9.1f}   {r[7]:12.0f}")
 say("The corrected constants redraw the dashed curves of Fig. 1 of the paper to <<a:.4f>> mol/kg (rms over <<n:d>> points) and give <<b:.3f>> mol/kg for the capacity "
     "that the paper prints as 2.02 (p. 1191). The nine tops of its curves in Figs. 5b and 6b (one of them is drawn in both) come back within <<c:.1f>> % in the CO2 per hour and <<d:.1f>> % in the "
-    "heat per kg; no number was fitted for this except the steam flow behind the labels. The tops are DIGITISED model results of the paper, so this tests the rebuild and not the sorbent. "
+    "heat per kg; no number was fitted for this except the steam flow behind the labels, and the heat is counted by the one term of Eq. 18 that gives the drawn values. The tops are DIGITISED model results of the paper, so this tests the rebuild and not the sorbent. "
     "At a temperature the paper did not have data for, its isotherm falls very steeply: at 95 °C its exponent $t$ is <<t:.2f>>. Its isosteric heat, dry, is "
     "<<h0:.0f>>, <<h1:.0f>>, <<h2:.0f>> and <<h3:.0f>> kJ/mol at 296, 323, 343 and 365 K (loadings 0.9, 0.9, 0.7 and 0.5 mol/kg), while the heat balance uses 57 kJ/mol throughout.",
     a=B["c1_rms_dashed"], n=len(dashed), b=B["c1_capacity"], c=up(100 * B["c3_production_gap"], 1), d=up(100 * B["c3_heat_gap"], 1),
@@ -487,6 +502,34 @@ def fig4_gap(law):
 
 
 B["c2_fig4_gap"] = fig4_gap(M.DEVELOPERS_BATCH)
+_mk = lambda T: markers[markers.T_K == T]      # noqa: E731
+DRYPTS = {296.0: (np.r_[_mk(296.0).p_CO2_kPa, g14.p_CO2_kPa], np.r_[_mk(296.0).q_CO2_mol_kg, g14.q_dry_296K]),
+          323.0: (np.r_[_mk(323.0).p_CO2_kPa, g14.p_CO2_kPa], np.r_[_mk(323.0).q_CO2_mol_kg, g14.q_dry_323K]),
+          343.0: (_mk(343.0).p_CO2_kPa.to_numpy(float), _mk(343.0).q_CO2_mol_kg.to_numpy(float))}     # measured dry loadings, by temperature
+
+
+def dry_error(law, T):
+    """Law minus the measured dry loading (mol/kg) at the points of temperature ``T`` (K)."""
+    p, q = DRYPTS[T]
+    return law(T, 1e3 * p, 0.0) - q
+
+
+def dry_rms(law, T):
+    return rms(dry_error(law, T))
+
+
+def dry_low_in_air(law):
+    """Measured dry loading at 23 °C and 0.04 kPa (Table 1 of Gebald et al.) minus the law (mol/kg)."""
+    return float(g14.q_dry_296K[np.isclose(g14.p_CO2_kPa, 0.04)].iloc[0]) - float(law(296.0, 40.0, 0.0))
+
+
+for n in ("paper", "developers"):
+    g = {"paper": "paper", "developers": "developers"}[n]
+    B[f"dry_rms_70_{g}"], B[f"dry_rms_23_{g}"], B[f"dry_low_air_{g}"] = dry_rms(M.LAWS[n], 343.0), dry_rms(M.LAWS[n], 296.0), dry_low_in_air(M.LAWS[n])
+print("measured dry loadings: rms distance of each isotherm (mol/kg), and how far below the measured value at 0.04 kPa and 23 °C")
+print(" " * 26 + "".join(f"{T - 273.15:3.0f} °C ({len(DRYPTS[T][0])} points)  " for T in DRYPTS) + "low by in air")
+for n in ("paper", "developers"):
+    print(f"{LONG[n]:<26}" + "".join(f"{dry_rms(M.LAWS[n], T):14.3f}      " for T in DRYPTS) + f"{dry_low_in_air(M.LAWS[n]):10.3f}")
 p = np.geomspace(3e-2, 100, 200)                     # kPa
 fig, axs = plt.subplots(1, 3, figsize=(12.5, 4.1), sharey=True)
 for ax, T, name in zip(axs, (296.0, 343.0, HOT), ("23 °C", "70 °C", "95 °C")):
@@ -500,17 +543,23 @@ for ax, T, name in zip(axs, (296.0, 343.0, HOT), ("23 °C", "70 °C", "95 °C"))
     ax.axvline(5, color="0.4", ls=":")
     ax.set(xlabel="CO2 pressure (kPa)", title=f"{name}, dry")
 axs[2].set_facecolor("0.9")
-axs[2].text(0.035, 2.2, "above 70 °C:\nboth extrapolated,\nno measurement", fontsize=9, va="top")
+axs[2].text(0.035, 2.2, "above 70 °C:\nboth extrapolated,\nno measured points here", fontsize=9, va="top")
 axs[2].annotate(f"× {B['c2_ratio']:.1f}\nat 50 mbar", (5, M.DEVELOPERS(HOT, 5e3, 0.0)), (12, 1.35), fontsize=10)
 axs[0].set_ylabel("CO2 loading (mol/kg)")
 axs[0].legend(fontsize=8, loc="lower right")
-fig.suptitle("Two printed isotherms of one sorbent: the gap opens above the measured range")
+_r70 = M.DEVELOPERS(343.0, 5e3, 0.0) / M.PAPER(343.0, 5e3, 0.0)
+fig.suptitle(f"Two printed isotherms of one sorbent: {100 * (_r70 - 1):.0f} % apart at 70 °C, a factor of {B['c2_ratio']:.0f} at 95 °C (at 50 mbar)")
 fig.tight_layout()
 plt.show()
 say("**The second isotherm.** The constants that the developers printed return the four loadings drawn in their Fig. 4 within <<a:.3f>> mol/kg, so they are read as meant. "
     "At 95 °C and 50 mbar of CO2 the dry sorbent holds <<d:.3f>> mol/kg by their isotherm and <<p:.3f>> by the paper's, <<r:.1f>> times as much (<<e:.1f>> times when "
-    "both are scaled in proportion to the amine content instead of by the developers' factor): about eight times. Both numbers are extrapolations. In the figure the dotted line marks 50 mbar.",
-    a=up(B["c2_fig4_gap"], 3), d=M.DEVELOPERS(HOT, 5e3, 0.0), p=M.PAPER(HOT, 5e3, 0.0), r=B["c2_ratio"], e=B["c2_ratio_equal"])
+    "both are scaled in proportion to the amine content instead of by the developers' factor): about eight times. Both numbers are extrapolations. "
+    "Both isotherms were fitted to the dry isotherms of Gebald et al. (2014). At 70 °C, the highest measured temperature, the paper's isotherm follows the <<n70:d>> digitised points between <<p0:.0f>> and "
+    "<<p1:.0f>> kPa to <<a70:.2f>> mol/kg (rms), and the developers' lies above <<k70>> of them, by <<d70:.2f>> mol/kg (rms). At 23 °C the developers' isotherm is the closer one (<<d23:.2f>> against <<a23:.2f>> mol/kg), "
+    "and at the CO2 pressure of air it is low by <<ld:.2f>> mol/kg against <<lp:.2f>> for the paper's. In the figure the dotted line marks 50 mbar.",
+    a=up(B["c2_fig4_gap"], 3), d=M.DEVELOPERS(HOT, 5e3, 0.0), p=M.PAPER(HOT, 5e3, 0.0), r=B["c2_ratio"], e=B["c2_ratio_equal"],
+    n70=len(DRYPTS[343.0][0]), p0=DRYPTS[343.0][0].min(), p1=DRYPTS[343.0][0].max(), a70=B["dry_rms_70_paper"], d70=B["dry_rms_70_developers"],
+    k70="all" if (dry_error(M.DEVELOPERS, 343.0) > 0).all() else int((dry_error(M.DEVELOPERS, 343.0) > 0).sum()), d23=B["dry_rms_23_developers"], a23=B["dry_rms_23_paper"], ld=B["dry_low_air_developers"], lp=B["dry_low_air_paper"])
 
 # %% [markdown]
 # ### R2. The paper's comparison in its own terms
@@ -584,6 +633,7 @@ for s, n in CASES:
     a, b = ratio(s, n, LOW), ratio(s, n, FULL)
     print(f"{TEXT.get((s, n), LONG[n]):<48} {a['co2']:5.2f} {a['heat']:8.2f} {a['bare']:10.2f}      {b['co2']:12.2f} {b['heat']:8.2f} {b['bare']:10.2f}")
 R = {n: ratio("main", n) for n in NAMES}
+B["c12_A_heat_slow"], B["c12_B_heat_slow"] = (ratio("hot rate", n, cells=(10,), k_hot_1_s=2e-4)["heat"] for n in ("rival A", "rival B"))
 ONE = ratio("one change", "developers")
 B |= {"c11_co2": R["developers"]["co2"], "c11_heat": R["developers"]["heat"], "c11_one_change_co2": ONE["co2"], "c11_one_change_heat": ONE["heat"],
       "c13_developers": R["developers"]["bare"], "c13_paper": R["paper"]["bare"]}
@@ -596,10 +646,15 @@ say("**The headline.** With the developers' isotherm the smallest steam flow giv
     "The hot rate of the rivals matters for their heat: with 2e-4 1/s instead of 2e-3 the heat per kg with steam is <<q1:.2f>> and <<q2:.2f>> times that without (table below).",
     a=B["c11_co2"], b=B["c11_heat"], c=B["c11_one_change_co2"], d=B["c11_one_change_heat"], e=B["c12_A_co2"], f=B["c12_B_co2"], g=B["c12_A_heat"], h=B["c12_B_heat"],
     p0=1e5 * peak("main", "developers", 0.0)["co2"], p1=1e5 * peak("main", "rival B", 0.0)["co2"], p2=1e5 * peak("main", "paper", 0.0)["co2"], p3=1e5 * peak("main", "rival A", 0.0)["co2"],
-    **{q: ratio("hot rate", n, cells=(10,), k_hot_1_s=2e-4)["heat"] for q, n in (("q1", "rival A"), ("q2", "rival B"))})
+    q1=B["c12_A_heat_slow"], q2=B["c12_B_heat_slow"])
 say("**The metal of the wall.** The wall can store <<w:.1f>> J/K, the dry sorbent <<s:.1f>> J/K. Part of the heat per kg is therefore a fixed amount per cycle, and more CO2 per cycle dilutes it. Without the heat that the "
     "wall takes up the ratios of the heat are <<a:.2f>> for the developers' isotherm, <<b:.2f>> and <<c:.2f>> for the rivals and <<d:.2f>> for the paper's: a plant with little metal gains less in heat.",
     w=one.wall_capacity, s=one.C_s * one.mass, a=B["c13_developers"], b=B["c13_A"], c=B["c13_B"], d=B["c13_paper"])
+HADS = {n: (ratio("heat of adsorption", n, cells=(10,)), ratio("main", n, cells=(10,))) for n in ("developers", "paper")}
+say("**The heat of adsorption.** The heat balance uses the heats of the paper (-57 kJ/mol for CO2) for every isotherm. With -90 kJ/mol for the developers' isotherm the smallest flow gives <<a:.2f>> times the CO2 and "
+    "<<b:.2f>> times the heat per kg, instead of <<c:.2f>> and <<d:.2f>>. With -200 kJ/mol for the paper's isotherm it gives <<e:.2f>> and <<f:.2f>> instead of <<g:.2f>> and <<h:.2f>> (10 cells).",
+    a=HADS["developers"][0]["co2"], b=HADS["developers"][0]["heat"], c=HADS["developers"][1]["co2"], d=HADS["developers"][1]["heat"],
+    e=HADS["paper"][0]["co2"], f=HADS["paper"][0]["heat"], g=HADS["paper"][1]["co2"], h=HADS["paper"][1]["heat"])
 
 # %%
 # Do the ratios stand at other vacuum levels, times, heaters and hot rates? (10 cells, so slightly lower for the developers' isotherm)
@@ -630,11 +685,11 @@ say("The developers' isotherm gains most from steam in every column of this tabl
     e=T1["paper"], f=T1["developers"], g=T1["rival A"], h=T1["rival B"], i=_am["co2"])
 
 # %% [markdown]
-# ### R3. A dry heating run speaks for the developers' isotherm
+# ### R3. A dry heating run speaks for the developers' isotherm, the loadings at 70 °C for the paper's
 #
 # Wurzbacher et al. (2016) heated a square bed (72 x 72 mm) from its walls at 62 mbar and measured the temperature of the wall and
 # of the bed centre: once without CO2 (inert), once loaded from dry air. CO2 that leaves takes up heat, so the centre lags. The amount
-# that left was not measured. The authors modelled the run with their isotherm at equilibrium: the loading of the centre falls from about 0.95 to
+# that left was not measured. The authors modelled the run with their isotherm at equilibrium: the loading of the centre goes from about 0.95 through 1.3 to
 # 0.82 mol/kg (Fig. 4a), and they call the agreement of the temperatures "very good for M1 and M2" (p. 1335), M1 being the inert and M2 the dry
 # run. They also state that a variation of the capacity of ±20 % "has practically no influence on the modeled temperature evolution in the
 # reactor" (p. 1332). The page repeats the step with both isotherms and adds a balance that needs no isotherm.
@@ -654,7 +709,7 @@ def shifted(minutes=0.0, kelvin=0.0, cp=1.0):
 
 say("**Balance.** For a square bed heated from its walls the area between the wall and the centre curve gives the heat taken up per kg, whatever the rate, if the heat sink is uniform over the section (an estimate where it is not). "
     "The inert run gives a heat capacity of <<cp:.0f>> J/kg/K; the authors fitted 2070. The dry run then gives a net release of <<a:.2f>>, <<b:.2f>> or <<c:.2f>> mol/kg, for a heat capacity of the adsorbed CO2 of "
-    "88 (Wurzbacher et al.), 42.46 (the paper) or 0 J/mol/K. The sorbent of this batch held 0.94 mol/kg, measured at 23 °C and 0.4 mbar (supporting information, Table S3). So <<d:.1f>> to <<e:.1f>> mol/kg stay on it at 92 °C and about 60 mbar. "
+    "88 (Wurzbacher et al.), 42.46 (the paper) or 0 J/mol/K. The sorbent of this batch held 0.94 mol/kg, measured on a sample of 1 g at 23 °C and 0.4 mbar (supporting information, Table S3), not on the bed that was heated. So <<d:.1f>> to <<e:.1f>> mol/kg stay on it at 92 °C and about 60 mbar. "
     "Hidden errors are of the same size as the result: one minute of the clock is <<m:.2f>> mol/kg, 5 % of the heat capacity <<h:.2f>>, 1 K of the start temperature <<k:.2f>>.",
     cp=CP, a=REL[0], b=REL[1], c=REL[2], d=0.94 - REL[2], e=0.94 - REL[0], m=abs(shifted(1.0) - shifted()), h=abs(shifted(cp=1.05) - shifted()), k=abs(shifted(kelvin=1.0) - shifted()))
 
@@ -679,27 +734,39 @@ ax.plot(*CURVE["wall"], color="0.6", label="wall, measured")
 ax.plot(*CURVE["inert"], "s", ms=3, color="0.4", label="centre, inert, measured")
 ax.plot(*CURVE["dry"], "ko", ms=3, label="centre, dry, measured")
 ax.plot(tm, INERT["T"] - 273.15, color="0.4", lw=1)
-ax.plot(tm, DRY["developers", 2e-3, 0.94]["T"] - 273.15, color="C1", label="the developers' isotherm, start 0.94 mol/kg")
-ax.plot(tm, DRY["paper", 1.1e-4, 0.94]["T"] - 273.15, color="C0", label="the paper's isotherm, start 0.94, best rate")
+ax.plot(tm, DRY["developers", 2e-3, 0.94]["T"] - 273.15, color="C1", label="the developers' isotherm, start 0.94 mol/kg (sample)")
+ax.plot(tm, DRY["paper", 1.1e-4, 0.94]["T"] - 273.15, color="C0", label="the paper's isotherm, start 0.94 (sample), best rate")
 ax.set(xlabel="time (min)", ylabel="temperature (°C)", title="Dry heating run at 62 mbar")
 ax.legend(fontsize=8)
 ax = axs[1]
-s = CURVE["dry"][0][CURVE["dry"][0] >= 10]
-for r, c, ls, lab in ((("developers", 2e-3, 0.94), "C1", "-", "developers', start 0.94 (measured), 2e-3 1/s"),
-                      (("paper", 1.1e-4, 0.94), "C0", "-", "paper's, start 0.94 (measured), 1.1e-4 1/s"),
+s = CURVE["dry"][0]
+for r, c, ls, lab in ((("developers", 2e-3, 0.94), "C1", "-", "developers', start 0.94 (sample), 2e-3 1/s"),
+                      (("paper", 1.1e-4, 0.94), "C0", "-", "paper's, start 0.94 (sample), 1.1e-4 1/s"),
                       (("paper", 2e-2, 0.34), "C0", "--", "paper's, start 0.34 (free), 2e-2 1/s")):
     ax.plot(s, np.interp(s, tm, DRY[r]["T"] - 273.15) - np.interp(s, *CURVE["dry"]), c + ls, label=lab)
 ax.axhspan(-0.4, 0.4, color="0.85", zorder=0, label="reading error of the curve")
+ax.axvspan(0, 30, color="0.93", zorder=0, hatch="//", label="first 30 min: left out of the score")
 ax.set(xlabel="time (min)", ylabel="computed minus measured (K)", title="Difference at the bed centre", ylim=(-6, 6))
 ax.legend(fontsize=8)
 fig.tight_layout()
 plt.show()
-say("**Simulated run.** With the start held at the measured 0.94 mol/kg the developers' isotherm follows the dry curve to <<a:.2f>> K (rms after 30 min) at 2e-3 1/s and releases <<ra:.2f>> mol/kg. "
-    "The paper's isotherm reaches <<b:.2f>> K at its best rate (<<k:.1e>> 1/s, <<rb:.2f>> mol/kg at 1.1e-4), <<c:.2f>> K at its own 2e-4 1/s. The inert run alone, with nothing to choose, has <<i:.2f>> K. "
-    "**The measured start loading carries this conclusion.** With a free start and a rate a hundred times the paper's (start 0.34 mol/kg, 2e-2 1/s) the paper's isotherm fits better than the developers', to <<d:.2f>> K. "
+_m = np.arange(0.0, CURVE["dry"][0].max() + 1.0)
+_ahead = np.interp(_m, *CURVE["dry"]) - np.interp(_m, *CURVE["inert"])
+_mod = {k: (DRY[k]["T"] - INERT["T"]).max() for k in (("developers", 2e-3, 0.94), ("paper", 1.1e-4, 0.94))}
+B["c8_developers_whole"], B["c8_paper_whole"] = DRY["developers", 2e-3, 0.94]["whole"], DRY["paper", 1.1e-4, 0.94]["whole"]
+B["c8_developers_k2e4"], B["c8_paper_k2e4"] = DRY["developers", 2e-4, 0.94]["rms"], DRY["paper", 2e-4, 0.94]["rms"]
+say("**Simulated run.** The first 30 min are left out of this score: there the loaded centre warms faster than the inert one, by up to <<ah:.1f>> K at <<at:.0f>> min. The authors explain this by \"a combination of fast diffusion and re-adsorption\" "
+    "(pp. 1334 and 1335), and the model follows it only in part (up to <<md:.1f>> K ahead of the inert run with the developers' isotherm, <<mp:.1f>> K with the paper's). Over the whole run the two isotherms miss by <<w1:.1f>> K "
+    "(developers', 2e-3 1/s) and <<w2:.1f>> K (paper's, best rate). "
+    "With the start held at 0.94 mol/kg, as measured on a sample, the developers' isotherm follows the dry curve to <<a:.2f>> K (rms after 30 min) at 2e-3 1/s and releases <<ra:.2f>> mol/kg. "
+    "The paper's isotherm reaches <<b:.2f>> K at its best rate (<<k:.1e>> 1/s, <<rb:.2f>> mol/kg at 1.1e-4), <<c:.2f>> K at its own 2e-4 1/s. With the paper's rate of 2e-4 1/s for both, the order reverses: <<c2:.2f>> K for the developers' isotherm "
+    "against <<c:.2f>> K for the paper's. R7 shows that the hot rate is above 2e-4 1/s, so the comparison at 2e-3 1/s counts more; that is an argument, not a measurement of this run. The inert run alone, with nothing to choose, has <<i:.2f>> K. "
+    "**The start loading carries this conclusion.** With a free start and a rate a hundred times the paper's (start 0.34 mol/kg, 2e-2 1/s) the paper's isotherm fits better than the developers', to <<d:.2f>> K. "
     "In the stored scan over starts from 0.28 to 1.12 mol/kg and rates from 5e-5 to 2e-2 1/s the best values are <<e:.2f>> K for the paper's isotherm (start <<e1:.2f>>, <<e2:.0e>> 1/s) and <<f:.2f>> K for the developers' (start "
-    "<<f1:.2f>>, <<f2:.0e>> 1/s); at 2e-3 1/s they are <<g:.2f>> and <<h:.2f>> K. The authors describe one filling of the reactor (85.9 g) but do not say that all runs used it. The run is dry, so it says nothing about what water does.",
-    a=B["c8_developers"], ra=DRY["developers", 2e-3, 0.94]["released"], b=B["c8_paper_best"], k=_k_best, rb=DRY["paper", 1.1e-4, 0.94]["released"], c=DRY["paper", 2e-4, 0.94]["rms"], i=INERT["rms"], d=B["c8_paper_free"],
+    "<<f1:.2f>>, <<f2:.0e>> 1/s); at 2e-3 1/s they are <<g:.2f>> and <<h:.2f>> K. The authors describe one filling of the reactor (85.9 g) but do not say that all runs used it. "
+    "The dry run was loaded for 18 h, until the outlet CO2 was within 15 ppm of the inlet (p. 1331): this supports a held start loading, which was itself measured on a sample of 1 g at 23 °C. The run is dry, so it says nothing about what water does.",
+    ah=_ahead.max(), at=_m[_ahead.argmax()], md=_mod["developers", 2e-3, 0.94], mp=_mod["paper", 1.1e-4, 0.94], w1=B["c8_developers_whole"], w2=B["c8_paper_whole"], c2=B["c8_developers_k2e4"],
+    a=B["c8_developers"], ra=DRY["developers", 2e-3, 0.94]["released"], b=B["c8_paper_best"], k=_k_best, rb=DRY["paper", 1.1e-4, 0.94]["released"], c=B["c8_paper_k2e4"], i=INERT["rms"], d=B["c8_paper_free"],
     e=_free["paper"].rms_K, e1=_free["paper"].start_mol_kg, e2=_free["paper"].k_1_s, f=_free["developers"].rms_K, f1=_free["developers"].start_mol_kg, f2=_free["developers"].k_1_s,
     g=_same["paper"].rms_K, h=_same["developers"].rms_K)
 
@@ -717,17 +784,22 @@ for n in NAMES:
           + f"  {LAB_LIVE[n]:24.2f}")
 _g = lambda n, T: LAB[(LAB.law == n) & (LAB.h_L_W_m2_K == 6.1) & (LAB.cells == 8) & (LAB.T_ads_C == T)].released_mol_kg     # noqa: E731
 _w10 = w12[w12.T_ads_C == 10].dq_CO2_mol_kg
-say("**Closed cycles.** Wurzbacher et al. (2012) ran the cycle without steam on 10 g of sorbent at eleven combinations of temperature and humidity and measured the CO2 that came off. The bed-to-wall coefficient of that bed is not printed; the page CHOSE 6.1 W/m²/K. "
+say("**Closed cycles.** Wurzbacher et al. (2012) ran the cycle without steam on 10 g of sorbent at eleven combinations of temperature and humidity and measured the CO2 that came off. The bed-to-wall coefficient of that bed is not in the article (its supporting information was not seen); the page CHOSE 6.1 W/m²/K. "
     "With it rival B misses the eleven amounts by <<b:.3f>> mol/kg (rms), the paper's isotherm by <<p:.3f>>, the developers' by <<d:.3f>> and rival A by <<a:.3f>>; the measured amounts run from <<m0:.2f>> to <<m1:.2f>> mol/kg. "
     "The order of the printed two depends on the CHOSEN coefficient: at 3 W/m²/K the developers' isotherm is closer than the paper's (<<d3:.3f>> against <<p3:.3f>>), at 12 it is not (<<d12:.3f>> against <<p12:.3f>>). "
     "Twice the cells move these four numbers by at most <<gg:.3f>> mol/kg. At 10 °C the developers' isotherm gives <<c0:.2f>> to <<c1:.2f>> against a measured <<w0:.2f>> to <<w1:.2f>> mol/kg. All four are taken in proportion to the amine content.",
     gg=up(max(abs(lab_rms(n, cells=16) - lab_rms(n)) for n in NAMES), 3), b=B["c9_rms_rivalB"], p=B["c9_rms_paper"], d=B["c9_rms_developers"], a=B["c9_rms_rivalA"], m0=w12.dq_CO2_mol_kg.min(), m1=w12.dq_CO2_mol_kg.max(),
     d3=lab_rms("developers", 3), p3=lab_rms("paper", 3), d12=lab_rms("developers", 12), p12=lab_rms("paper", 12),
     c0=_g("developers", 10).min(), c1=_g("developers", 10).max(), w0=_w10.min(), w1=_w10.max())
+_w2012 = w12[(w12.T_ads_C == 20) & (w12.RH_pct == 40)].dq_CO2_mol_kg.iloc[0]
+say("**A purge, measured.** The same paper gives one comparison with dilution. At 20 °C and 40 % humidity the sorbent took up 0.94 mol/kg in 10 h after it had been desorbed with a nitrogen purge, against <<a:.2f>> mol/kg in 5 h in the closed cycle "
+    "(p. 9193, Fig. 1b). The authors write that \"desorption under TVS conditions ... is known to yield lower capacities than desorption under inert purge gas\". So that dilution can bring out more CO2 than vacuum and heat alone is known for this material. "
+    "How much a small steam flow brings does not follow: the adsorption times differ, and the conditions of the purge are not in the article.", a=_w2012)
 say("**Humid loadings.** On the eight loadings of Gebald et al. (2014) measured with water, at 296 and 323 K, the paper's isotherm is the closest (<<p:.3f>> mol/kg rms) and the developers' factor for water the farthest (<<d:.3f>>); "
     "the rivals have <<a:.3f>> and <<b:.3f>>. The paper's constants for water were fitted to these data, and so were those of the rivals. None of the loadings is above 50 °C.",
     p=B["humid_rms_paper"], d=B["humid_rms_developers"], a=B["humid_rms_rivalA"], b=B["humid_rms_rivalB"])
-say("**Other humid runs.** The humid heating run of Wurzbacher et al. (2016, run M3) also gives temperatures only; the page does not score it. The 0.9 mol/kg per cycle over 100 cycles of Gebald et al. (2013) belong to another amine and to a cycle without a purge. Neither decides.")
+say("**Other humid runs.** The humid heating run of Wurzbacher et al. (2016, run M3) also gives temperatures only, and the page does not score it. The developers write that with their isotherm \"towards the end of the process, the modeled temperature is "
+    "overestimated presumably due to the inaccuracy of the binary adsorption capacities and neglected kinetics\" (p. 1335). The 0.9 mol/kg per cycle over 100 cycles of Gebald et al. (2013) belong to another amine and to a cycle without a purge. Neither decides.")
 
 # %% [markdown]
 # ### R6. A test on the bed itself
@@ -755,7 +827,13 @@ def others(name):
     return e.to_numpy(), t.gain.to_numpy()
 
 
-OTHER = [b for b in TESTS.bed.unique() if not b.startswith(("page", "leak"))]
+OTHER = [b for b in TESTS.bed.unique() if not b.startswith(("page", "leak", "steam for", "adsorption"))]
+PERIODS = [("steam for 0.5 h", 0.5), ("page", 1.0), ("steam for 2 h", 2.0), ("steam for 4 h", 4.0)]
+SHORT = ("adsorption 4000 s", "adsorption 8000 s")
+print("variants of the test: extra fraction and gain of the cycle, for the five cases of the table above")
+for b in [p for p, _ in PERIODS if p != "page"] + list(SHORT):
+    e, g = others(b)
+    print(f"  {b:<20} extra fraction " + " ".join(f"{x:6.3f}" for x in e) + "   gain " + " ".join(f"{x:6.3f}" for x in g))
 fig, ax = plt.subplots(figsize=(6.6, 4.8))
 ax.plot([0, 1.35], [0, 1.35], color="0.6", ls=":")
 MARK = dict(zip(OTHER, "s^Dvph"))
@@ -767,6 +845,10 @@ for i, (n, k) in enumerate(TEST_RUNS):
 for b in OTHER:
     ax.plot([], [], MARK[b], color="0.4", ms=5, label=b)
 ax.set(xlabel="gain in CO2 per hour of the cycle with steam", ylabel="extra CO2 in the test / CO2 before", title="The steam test against the gain of the cycle")
+for b, mk in zip(SHORT, "*P"):
+    e, g = others(b)
+    for i, (n, k) in enumerate(TEST_RUNS):
+        ax.plot(g[i], e[i], mk, ms=11 if mk == "*" else 8, color=COLOUR[n], mec="k", mew=0.6, label=b if i == 0 else None)
 ax.legend(fontsize=7)
 fig.tight_layout()
 plt.show()
@@ -780,13 +862,30 @@ B["other_small_max"] = max(others(b)[0][:2].max() for b in OTHER)
 B["other_large_min"] = min(others(b)[0][4] for b in OTHER)
 _leak, _ = others("leak: a tenth of the smallest flow")
 B["leak_extra"] = _leak[4]
+_e4, _g4 = others(SHORT[0])
+_i4 = int(np.argmax(_e4 - _g4))
+B["c10_short4000_extra"], B["c10_short4000_gain"] = _e4[_i4], _g4[_i4]
+B["c10_dev_half_hour"], B["c10_dev_four_hours"] = others("steam for 0.5 h")[0][4], others("steam for 4 h")[0][4]
+_e8, _g8 = others(SHORT[1])
+_rng = lambda x: (min(x[2:4]), max(x[2:4]))      # noqa: E731  the two rivals
 say("**What the test shows.** For the five cases the extra CO2, as a fraction of all that came before, lies within <<a:.2f>> of the gain in CO2 per hour of the cycle with the same flow: <<e0:.2f>> against <<g0:.2f>> for the paper's isotherm, "
-    "<<e4:.2f>> against <<g4:.2f>> for the developers'. So the test separates a bed where steam pays from one where it does not. Away from the page's bed it separates them too (the extra fraction is at most <<s:.2f>> with the paper's isotherm at either rate and "
-    "at least <<l:.2f>> with the developers' in the <<no:d>> other sets of conditions of the figure), but the fraction and the gain then differ by up to <<om:.2f>>: read it as large or small, not as the gain itself. "
+    "<<e4:.2f>> against <<g4:.2f>> for the developers'. So the test separates a bed where steam brings much more CO2 from one where it brings little. In the <<no:d>> other sets of conditions of the figure the extra fraction is at most <<s:.2f>> with the paper's isotherm at either rate and "
+    "at least <<l:.2f>> with the developers', and differs from the gain by up to <<om:.2f>>. All these beds are nearly saturated in the adsorption step (13,772 s or longer). "
+    "With a shorter step the fraction lies far above the gain. The reason that fits the trend with the length of the step is that the bed takes up in one step only part of what the steam brought out; no other route tested it. "
+    "With 8000 s the fraction is <<d8e:.2f>> against <<d8g:.2f>> for the developers' isotherm and <<r8a:.2f>> to <<r8b:.2f>> against <<r8c:.2f>> to <<r8d:.2f>> for the rivals, "
+    "with 4000 s it is <<d4e:.2f>> against <<d4g:.2f>> and <<r4a:.2f>> to <<r4b:.2f>> against <<r4c:.2f>> to <<r4d:.2f>> (the figure shows 4000 s as stars and 8000 s as plus signs). Read it as large or small, not as the gain itself. It says nothing about the heat per kg. "
     "These numbers are for 10 cells; with 20 the extra fraction is <<f0:.2f>> and <<f4:.2f>> for the first and the last case and the largest distance from the gain <<fg:.2f>>.",
     f0=others("page, 20 cells")[0][0], f4=others("page, 20 cells")[0][4], fg=np.abs(np.subtract(*others("page, 20 cells"))).max(),
     no=len(OTHER), om=up(max(np.abs(np.subtract(*others(b))).max() for b in OTHER), 2),
-    a=up(B["c10_largest_gap"], 2), e0=EXTRA[0][0], g0=GAIN[0], e4=EXTRA[4][0], g4=GAIN[4], s=up(B["other_small_max"], 2), l=np.floor(100 * B["other_large_min"]) / 100)
+    a=up(B["c10_largest_gap"], 2), e0=EXTRA[0][0], g0=GAIN[0], e4=EXTRA[4][0], g4=GAIN[4], s=up(B["other_small_max"], 2), l=np.floor(100 * B["other_large_min"]) / 100,
+    d8e=_e8[4], d8g=_g8[4], r8a=_rng(_e8)[0], r8b=_rng(_e8)[1], r8c=_rng(_g8)[0], r8d=_rng(_g8)[1],
+    d4e=_e4[4], d4g=_g4[4], r4a=_rng(_e4)[0], r4b=_rng(_e4)[1], r4c=_rng(_g4)[0], r4d=_rng(_g4)[1])
+_per = {b: others(b)[0] for b, _ in PERIODS}
+say("**The hour is chosen.** With steam for 0.5, 1, 2 or 4 h the extra fraction of the developers' isotherm is <<d0:.2f>>, <<d1:.2f>>, <<d2:.2f>> and <<d3:.2f>> (the gain of its cycle is <<g:.2f>>), and that of the paper's isotherm lies between "
+    "<<p0:.2f>> and <<p1:.2f>>. So the test ranks beds and does not measure the gain. Test and gain come from the same model: uneven steam, condensation in cold parts, dead volume and a pump that cannot hold the vacuum are in neither. "
+    "The smallest flow is about <<m:.0f>> g of steam per hour and kg of sorbent.",
+    d0=_per["steam for 0.5 h"][4], d1=_per["page"][4], d2=_per["steam for 2 h"][4], d3=_per["steam for 4 h"][4], g=GAIN[4],
+    p0=min(v[:2].min() for v in _per.values()), p1=max(v[:2].max() for v in _per.values()), m=round(LOW * 18.015e-3 * 3600 / one.mass * 1e3, -1))
 say("**Wait, or subtract.** With the paper's slow rate two hours of waiting do not stop the CO2: another <<w:.0f>> % of what had come before would leave in the next hour without steam. Counting everything that comes with the steam then reads <<x:.2f>> instead of <<y:.2f>>. "
     "So wait until the CO2 has stopped, or measure what still comes and subtract it (`steam_test_extra`). Check the bed for leaks first: a flow ten times smaller than the smallest steam flow (1.8e-7 mol/s) already brings out a fraction of <<k:.2f>> in "
     "an hour with the developers' isotherm, and a leak of air dilutes the gas as steam does. What the fraction does not see: a sorbent that holds CO2 which neither the vacuum nor this steam flow removes in an hour. ",
@@ -806,7 +905,7 @@ say("Gebald et al. (2014, p. 2498) desorbed the same kind of sorbent for 60 min 
 # %% [markdown]
 # ## Validation
 #
-# The check values above compare every function with a second code. Here: the grid and the time steps for each printed quantity,
+# The check values above compare every function with a second code. Here: the grid and the time steps for the ratios of the two printed isotherms,
 # the balance of the cycle, and the rebuilt tops against the drawn ones (R1).
 
 # %%
@@ -851,8 +950,8 @@ say("**Grid.** Orders are self-convergence orders from three levels. The CO2 per
 # %% [markdown]
 # ### Claims and break table
 #
-# Every number that the page or the README states is a claim with its own check. The break table replaces one input by a defect or by a competing
-# reading and shows which claims then fail. The thresholds marked "chosen" were set before the runs of this page, with planning values known.
+# Every computed number of the README and those behind the verdicts of the page are claims with their own checks. The break table replaces one input by a defect or by a competing
+# reading and shows which claims then fail. The thresholds marked "chosen" were set before the runs of this page, with the results of a first study known.
 
 # %%
 VAL = lambda r=0.02: dict(rtol=r)   # noqa: E731
@@ -880,9 +979,12 @@ SPEC = [  # (name, kind, options)
     ("c8_developers", "bound", dict(max=0.6, basis=CH, note="K, start 0.94 mol/kg, 2e-3 1/s, DIGITISED curve")),
     ("c8_paper_best", "bound", dict(min=0.9, basis=CH, note="K, start 0.94 mol/kg, best rate")),
     ("c8_paper_free", "value", dict(rtol=0.05)),
+    *[(n, "value", dict(rtol=0.03)) for n in ("c8_developers_whole", "c8_paper_whole", "c8_developers_k2e4", "c8_paper_k2e4")],
+    *[(f"dry_rms_{T}_{n}", "value", VAL()) for T in (70, 23) for n in ("paper", "developers")], ("dry_low_air_paper", "value", VAL()), ("dry_low_air_developers", "value", VAL()),
     *[(f"humid_rms_{TAG[n]}", "value", VAL()) for n in NAMES], *[(f"c9_rms_{TAG[n]}", "value", dict(rtol=0.03)) for n in NAMES],
     ("c10_largest_gap", "bound", dict(max=0.10, basis=CH, note="extra fraction minus gain, five cases")),
     ("c10_wrong_reading", "value", dict(rtol=0.05)), ("c10_paper", "value", dict(rtol=0.05)), ("c10_developers", "value", dict(rtol=0.05)), ("c10_still", "value", dict(rtol=0.05)),
+    *[(n, "value", dict(rtol=0.05)) for n in ("c10_short4000_extra", "c10_short4000_gain", "c10_dev_half_hour", "c10_dev_four_hours")],
     ("leak_extra", "value", dict(rtol=0.05)), ("other_small_max", "value", dict(rtol=0.05)), ("other_large_min", "value", dict(rtol=0.05)),
     ("c11_co2", "bound", dict(min=1.6, basis=CH, note="developers' isotherm, smallest flow over none")),
     ("c11_heat", "bound", dict(max=0.85, basis=CH, note="the same, heat per kg")),
@@ -890,13 +992,14 @@ SPEC = [  # (name, kind, options)
     ("c11_one_change_heat", "bound", dict(max=0.85, basis=CH, note="only the isotherm changed")),
     ("c12_A_co2", "bound", dict(min=1.05, max=1.45, basis=CH, note="rival A")), ("c12_B_co2", "bound", dict(min=1.05, max=1.45, basis=CH, note="rival B")),
     ("c12_A_heat", "bound", dict(min=0.95, basis=CH, note="rival A")), ("c12_B_heat", "bound", dict(min=0.95, basis=CH, note="rival B")),
+    ("c12_A_heat_slow", "value", VAL()), ("c12_B_heat_slow", "value", VAL()),
     ("c13_developers", "bound", dict(max=1.0, basis=CH, note="heat without the wall")), ("c13_A", "bound", dict(min=1.15, basis=CH, note="the same, rival A")),
     ("c13_paper", "value", VAL()), ("c13_B", "bound", dict(min=1.15, basis=CH, note="the same, rival B")),
     ("c14_paper", "bound", dict(max=1.10, basis=CH, note="adsorption time chosen too")), ("c14_developers", "bound", dict(min=1.5, basis=CH, note="the same")),
     ("c14_A", "bound", dict(min=1.1, max=1.4, basis=CH, note="the same, rival A")), ("c14_B", "value", VAL()),
     ("vacuum_developers_min", "value", VAL()), ("vacuum_paper_max", "value", VAL()),
     ("c15_fraction", "bound", dict(max=0.6, basis=CH, note="released in 60 min at 2e-4 1/s")),
-    ("c16_order", "bound", dict(min=0.8, max=1.2, basis="theory", note="first-order upwind; self-convergence on 10, 20, 40 cells")),
+    ("c16_order", "bound", dict(min=0.8, max=1.2, basis=CH, note="the page's own window for first-order upwind; self-convergence on 10, 20, 40 cells")),
     ("c16_limit_gap", "bound", dict(max=0.01, basis=CH, note="limits from 10/20 and 20/40 cells, six quantities")),
     ("c16_time_gap", "bound", dict(max=3e-3, basis=CH, note="production against four times the time steps")),
     ("c16_balance", "bound", dict(max=1e-6, basis="identity", structural=True, note="CO2 in over out, steady cycle")),
@@ -934,7 +1037,9 @@ ROWS = {
     "stored rows of twice the steam flow": lambda: dict(live_gap=live_gap(0.4 * FULL)),
     "constants of the 2020 table for the effect of water": lambda: dict(c1_rms_dashed=dashed_rms(M.TABLE2_2020), c1_capacity=M.TABLE2_2020(293.15, 40.0, W_FEED), humid_rms_paper=humid_rms(M.TABLE2_2020)),
     "developers' isotherm with the sign of the exponent of b reversed": lambda: dict(c2_fig4_gap=fig4_gap(_rev), c2_ratio=1.18 * _rev(HOT, 5e3, 0.0) / M.PAPER(HOT, 5e3, 0.0), c2_ratio_equal=_rev(HOT, 5e3, 0.0) / PAPER_BATCH(HOT, 5e3, 0.0)),
-    "all isotherms 5 % higher": lambda: {f"humid_rms_{TAG[n]}": humid_rms(_scaled[n]) for n in NAMES},
+    "all isotherms 5 % higher": lambda: {f"humid_rms_{TAG[n]}": humid_rms(_scaled[n]) for n in NAMES} | {
+        f"dry_rms_{T}_{n}": dry_rms(_scaled[n], 273.0 + T if T == 70 else 296.0) for T in (70, 23) for n in ("paper", "developers")} | {
+        f"dry_low_air_{n}": dry_low_in_air(_scaled[n]) for n in ("paper", "developers")},
     "steam flow in proportion to the pressure (200 mbar)": lambda: nine("steam in proportion to p_L", _rows[0][0]),
     "radii of 0.08 and 0.082 m in Eqs. 4 and 5": lambda: nine("radii 0.08 and 0.082 m", _rows[1][0]),
     "steam flow read literally from the label": lambda: paper_ratios("steam read at p_L"),
@@ -946,6 +1051,11 @@ ROWS = {
     "slab factor 1/8 for the square bed": lambda: dict(c6_cp=M.heat_capacity(AREA["inert"], slab=True)),
     "dry curve 1 K low from 25 min on": lambda: dict(zip(("c7_low", "c7_mid", "c7_high"), (M.net_release(_warm, CP, c) for c in C_ADS.values()))),
     "dry run at the paper's hot rate, 2e-4 1/s": lambda: dict(c8_developers=DRY["developers", 2e-4, 0.94]["rms"]),
+    "dry run scored from 30 min on": lambda: dict(c8_developers_whole=DRY["developers", 2e-3, 0.94]["rms"], c8_paper_whole=DRY["paper", 1.1e-4, 0.94]["rms"]),
+    "dry run at the page's hot rates, in place of 2e-4 for both": lambda: dict(c8_developers_k2e4=DRY["developers", 2e-3, 0.94]["rms"], c8_paper_k2e4=DRY["paper", 1.1e-4, 0.94]["rms"]),
+    "hot rate 2e-3 in place of 2e-4 for the two rivals": lambda: dict(c12_A_heat_slow=R["rival A"]["heat"], c12_B_heat_slow=R["rival B"]["heat"]),
+    "steam for 1 h in place of 0.5 and 4 h (sensitivity: the hour is CHOSEN)": lambda: dict(c10_dev_half_hour=EXTRA[4][0], c10_dev_four_hours=EXTRA[4][0]),
+    "adsorption step of 13,772 s in place of 4000 s (sensitivity)": lambda: dict(c10_short4000_extra=EXTRA[4][0], c10_short4000_gain=GAIN[4]),
     "paper's isotherm with a free start, 0.34 mol/kg at 2e-2 1/s": lambda: dict(c8_paper_best=DRY["paper", 2e-2, 0.34]["rms"]),
     "paper's isotherm with a free start at a rate of 2e-3 1/s": lambda: dict(c8_paper_free=DRY["paper", 2e-3, 0.33]["rms"]),
     "closed cycles with three times the heater coefficient": lambda: {f"c9_rms_{TAG[n]}": lab_rms(n, 18.3) for n in NAMES},
@@ -974,13 +1084,14 @@ claims.says("1.5", "c4_small_heat")          # "half as much heat again"
 claims.says("8", "c2_ratio")                 # "about eight times", with the developers' factor
 claims.says("8", "c2_ratio_equal")           # and at equal amine content
 claims.says("1.8", "c11_co2")
+claims.says("1.9", "c11_one_change_co2")      # "1.8 to 1.9 times the CO2"
 claims.says("0.7", "c11_heat")
-claims.says("1.3", "c12_A_co2")
+claims.says("0.7", "c11_one_change_heat")
+claims.says("1.3", "c12_A_co2")              # "about a quarter more" lies between the two rivals
 claims.says("1.2", "c12_B_co2")
 claims.says("1.0", "c12_A_heat")             # "about the same heat"
 claims.says("1.0", "c12_B_heat")
 B["c5_stirred_ratio"] = ratio("stirred", "developers", cells=(1,))["co2"]
-assert round(B["c5_stirred_ratio"], 1) == 1.6 and round(B["c11_co2"], 1) == 1.8       # typed under "What pymrm adds"
 
 # %% [markdown]
 # **What the page does not claim.** That the paper made an error: with its own isotherm its result comes back. That either isotherm is right for hot sorbent, or for hot humid
@@ -989,25 +1100,26 @@ assert round(B["c5_stirred_ratio"], 1) == 1.6 and round(B["c11_co2"], 1) == 1.8 
 
 # %% [markdown]
 # ## What pymrm adds
-#
-# The cycle, its equations and its comparison with and without steam are those of the paper, and the premise that hot isotherms decide was stated by its authors in 2024. The
-# page adds the size of the effect in that cycle for two printed isotherms, the part that water plays, and the test with steam on a hot bed; other publications beyond the
-# sources named here were not searched for them. pymrm supplies the operators, `newton` with an exact sparse Jacobian for a hundred cases at once, and the checks. What
-# the resolved column adds is limited and worth knowing: the bed is so short that one stirred cell gives nearly the CO2 per hour without steam; with steam it shows 1.6 times where the bed
-# shows 1.8 (developers' isotherm).
+
+# %%
+say("The cycle, its equations and its comparison with and without steam are those of the paper. That the choice of the CO2-water isotherm changes the predicted cycle was shown by Young et al. (2021) for another sorbent and without steam; "
+    "that steam needs binary isotherms at high temperature was said by Stampi-Bombelli and Mazzotti (2024). The page adds the size of the effect in the cycle of 2020 for two printed isotherms, the part that water plays, and the test with steam on a hot bed. "
+    "Other publications beyond the sources named here were not searched for them. pymrm supplies the operators, `newton` with an exact sparse Jacobian for a hundred cases at once, and the checks. "
+    "What the resolved column adds is limited and worth knowing: the bed is so short that one stirred cell gives <<a:.0f>> to <<b:.0f>> % less CO2 per hour without steam; with steam it shows <<c:.1f>> times where the bed shows <<d:.1f>> (developers' isotherm).",
+    a=100 * min(B["c5_paper_none"], B["c5_developers_none"]), b=100 * max(B["c5_paper_none"], B["c5_developers_none"]), c=ratio("stirred", "developers", cells=(1,))["co2"], d=B["c11_co2"])
 
 # %% [markdown]
 # ## Reuse
 #
 # - **Your own isotherm:** `model.steam_gain(law, k_hot, steam, n, case)` returns the CO2 per hour and the heat per kg with steam over those without, each at its best
-#   desorption time. `law(T, p, w)` takes T in K, the CO2 **pressure in Pa** and the water loading in mol/kg, as arrays, and returns mol/kg; `k_hot` is in 1/s, `steam` in mol/s for the bed of `case`.
-#   It stops when the law gives a negative or non-finite loading, or one that falls with pressure, between the air and the jacket temperature. It cannot see a pressure
+#   desorption time (default `steam`: the smallest flow of this page, scaled with the mass of the bed). `law(T, p, w)` takes T in K, the CO2 **pressure in Pa** and the water loading in mol/kg, as arrays, and returns mol/kg; `k_hot` is in 1/s, `steam` in mol/s for the bed of `case`.
+#   It stops when the law gives a negative or non-finite loading, or one that falls with pressure or rises with temperature, between the air and the jacket temperature. It cannot see a pressure
 #   taken in kPa: look at the two loadings that it returns first.
 # - **Your own test:** `model.steam_test_extra(before, with_steam, without)` takes three amounts of CO2 in the same unit and returns the extra fraction.
 #   Scale the steam with the bed: the smallest flow of this page is 1.78e-6 mol/s for 2.8 g of sorbent.
 # - **Another bed or operation:** change the fields of `model.Case` (SI units in the source).
 #
-# An example with a made-up Langmuir isotherm that water does not touch:
+# An example with a made-up Langmuir isotherm that water does not touch; its number describes no sorbent:
 
 # %%
 def my_law(T, p, w):
@@ -1029,11 +1141,13 @@ except ValueError as e:
     print("a straight line in T:", e)
 print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f}" for k, v in TIMES.items()) + ")")
 
+# %%
+say("**Wrong uses.** The ratio of the heat holds for a bed with this much wall metal; use `heat_no_wall` for a plant with little. An isotherm fitted below 70 °C and used at 95 °C is an extrapolation: say so, or measure the loading under steam at the desorption temperature. "
+    "A bed that leaks, or that still gives CO2 by itself, passes for one that gains from steam (R6). The heat of adsorption in `Case` does not follow the isotherm; set `dH_c` when it matters. With -90 kJ/mol for the developers' isotherm the heat ratio of the smallest flow is "
+    "<<a:.2f>> instead of <<b:.2f>>, and with -200 kJ/mol for the paper's isotherm <<c:.2f>> instead of <<d:.2f>> (R5).",
+    a=HADS["developers"][0]["heat"], b=HADS["developers"][1]["heat"], c=HADS["paper"][0]["heat"], d=HADS["paper"][1]["heat"])
+
 # %% [markdown]
-# **Wrong uses.** The ratio of the heat holds for a bed with this much wall metal; use `heat_no_wall` for a plant with little. An isotherm fitted below 70 °C and used at 95 °C is an
-# extrapolation: say so, or measure the loading under steam at the desorption temperature. A bed that leaks, or that still gives CO2 by itself, passes for one that gains from steam (R6).
-# The heat of adsorption in `Case` does not follow the isotherm; set `dH_c` when it matters.
-#
 # **Related pages:** `J1.16` (vacuum swing for flue gas: pump and compressor efficiency), `J1.26` (heat of adsorption in a temperature swing), `J1.12` (the least hot purge when one isotherm
 # is known), `J1.21` (metal of a laboratory column), `J1.11` (pressure swing), `J1.5` (breakthrough with a linear driving force).
 

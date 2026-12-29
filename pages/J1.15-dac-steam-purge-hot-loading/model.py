@@ -534,11 +534,11 @@ def limit(coarse, fine):
 
 
 # ---------------------------------------------------------------- the steam test
-def steam_test(cases, n=10, wait=7200.0, hour=3600.0, steam=0.2 * STEAM_FULL):
+def steam_test(cases, n=10, wait=7200.0, hour=3600.0, steam=0.2 * STEAM_FULL, period=None):
     """Simulated steam test on a bed that is held hot.
 
     The cycle without steam (desorption ``hour``) is run to its steady state; the hot step then goes on for ``wait``
-    seconds without steam, and for another ``hour`` once with ``steam`` (mol/s) and once without.
+    seconds without steam, and for another ``period`` (default ``hour``) once with ``steam`` (mol/s) and once without.
 
     Returns
     -------
@@ -547,6 +547,7 @@ def steam_test(cases, n=10, wait=7200.0, hour=3600.0, steam=0.2 * STEAM_FULL):
         (mol/kg in the last hour), and ``cold``: the last two for a test started at the beginning of the hot step
         instead of on a hot bed, ``cold_before`` being the CO2 that had left by then.
     """
+    period = hour if period is None else period
     cases = [replace(c, steam=0.0, t4=hour) for c in cases]
     bed = Bed(cases, n)
     s, r = bed.steady(tol=1e-6)
@@ -559,9 +560,9 @@ def steam_test(cases, n=10, wait=7200.0, hour=3600.0, steam=0.2 * STEAM_FULL):
         return s1, tot["co2"] / mass
     s1, waited = hot(s, wait, 0.0)
     after_heating = r["out"]["states"][2]
-    out = dict(before=r["released"] + waited, with_steam=hot(s1, hour, steam)[1], without=hot(s1, hour, 0.0)[1])
+    out = dict(before=r["released"] + waited, with_steam=hot(s1, period, steam)[1], without=hot(s1, period, 0.0)[1])
     out["cold_before"] = r["released"] - r["swing"]
-    out["cold_with"], out["cold_without"] = hot(after_heating, hour, steam)[1], hot(after_heating, hour, 0.0)[1]
+    out["cold_with"], out["cold_without"] = hot(after_heating, period, steam)[1], hot(after_heating, period, 0.0)[1]
     return out
 
 
@@ -735,7 +736,7 @@ def score(t, centre, t_data, T_data, after=1800.0):
 
 # ---------------------------------------------------------------- for reuse
 def check_law(law, case=Case()):
-    """Raise when ``law(T, p, w)`` is negative, not finite or falls with pressure in the range of ``case``.
+    """Raise when ``law(T, p, w)`` is negative, not finite, falls with pressure or rises with temperature in the range of ``case``.
 
     T from the air to the jacket temperature (K), CO2 pressure from 0.01 Pa to ``p_L`` (Pa), water loading from 0 to
     that of the feed (mol/kg).
@@ -749,9 +750,12 @@ def check_law(law, case=Case()):
         raise ValueError("the law gives a negative or non-finite loading in the range of the cycle")
     if np.diff(q, axis=1).min() < -1e-9:
         raise ValueError("the law gives a loading that falls with the CO2 pressure")
+    if np.diff(q, axis=0).max() > 1e-9:
+        raise ValueError("the law gives a loading that rises with temperature at some pressure: "
+                         "the isotherm of an exothermic adsorption falls with temperature (check the sign of the heat)")
 
 
-def steam_gain(law, k_hot, steam=0.2 * STEAM_FULL, n=10, case=Case()):
+def steam_gain(law, k_hot, steam=None, n=10, case=Case()):
     """Production and heat of the cycle with steam over those without, each at its best desorption time.
 
     Parameters
@@ -761,8 +765,9 @@ def steam_gain(law, k_hot, steam=0.2 * STEAM_FULL, n=10, case=Case()):
         ``w`` (mol/kg), for arrays.
     k_hot : float
         CO2 uptake rate in the hot steps (1/s).
-    steam : float
-        Steam flow (mol/s) for the bed of ``case``.
+    steam : float, optional
+        Steam flow (mol/s) for the bed of ``case``. Default: the smallest flow of the paper, ``0.2 * STEAM_FULL``,
+        scaled with the mass of the bed (``case.mass`` over that of the default ``Case``).
     n : int
         Cells; the ratios are extrapolated from ``n`` and ``2 n``.
     case : Case
@@ -775,6 +780,8 @@ def steam_gain(law, k_hot, steam=0.2 * STEAM_FULL, n=10, case=Case()):
         ``loading_feed`` and ``loading_hot`` (mol/kg, at the feed and dry at ``T_H`` and ``p_L``): look at these two
         first, a pressure taken in the wrong unit shows there and nowhere else.
     """
+    if steam is None:
+        steam = 0.2 * STEAM_FULL * case.mass / Case().mass
     if not steam > 0 or not k_hot > 0:
         raise ValueError("steam (mol/s) and k_hot (1/s) must be positive")
     check_law(law, case)

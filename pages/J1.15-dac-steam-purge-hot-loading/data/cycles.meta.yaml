@@ -20,7 +20,7 @@ conditions: Bed and operation of Stampi-Bombelli et al. (2020) unless a column o
 columns:
 - name: study
   unit: '-'
-  description: what is varied; the last three are readings or defects for the break table
+  description: what is varied; the last three are readings or defects for the break table; 'heat of adsorption' has -90 kJ/mol (developers' isotherm) or -200 kJ/mol (paper's), 10 cells
 - name: law
   unit: '-'
   description: isotherm

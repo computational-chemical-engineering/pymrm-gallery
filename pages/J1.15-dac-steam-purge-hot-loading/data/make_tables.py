@@ -1,7 +1,9 @@
 """Writes the stored tables cycles.csv, closed-cycles.csv, steam-tests.csv, dry-scan.csv, orders.csv and
 fixed-time.csv with the page's model.
 
-COMPUTED values, not measurements. Run from anywhere: ``python make_tables.py [cycles closed tests dry orders fixed]``.
+COMPUTED values, not measurements. Run from anywhere:
+``python make_tables.py [cycles heat closed tests test_variants dry orders fixed]`` (``heat`` appends to cycles.csv,
+``test_variants`` to steam-tests.csv).
 About half an hour on one core. The notebook reads the tables and recomputes a part of them.
 """
 
@@ -96,10 +98,14 @@ def closed():
 TEST_RUNS = [("paper", 2e-4), ("paper", 2e-3), ("rival B", 2e-3), ("rival A", 2e-3), ("developers", 2e-3)]
 
 
+PERIOD = {"steam for 0.5 h": 1800.0, "steam for 2 h": 7200.0, "steam for 4 h": 14400.0}
+VARIANTS = {name: ({}, LOW) for name in PERIOD} | {f"adsorption {t1:.0f} s": (dict(t1=t1), LOW) for t1 in (4000.0, 8000.0)}
+
+
 def tests(which=("page", "page, 20 cells", "100 mbar", "30 mbar", "slow heater, h_L 1.5 W/m2/K", "10 g bed of 2012, air at 40 % humidity", "85 degC",
                  "largest steam flow", "leak: a tenth of the smallest flow")):
     """The steam test and the gain of the cycle, for the page's bed and for others."""
-    kinds = {"page": ({}, LOW), "page, 20 cells": ({}, LOW), "100 mbar": (dict(p_L=1e4), LOW), "30 mbar": (dict(p_L=3e3), LOW),
+    kinds = VARIANTS | {"page": ({}, LOW), "page, 20 cells": ({}, LOW), "100 mbar": (dict(p_L=1e4), LOW), "30 mbar": (dict(p_L=3e3), LOW),
              "slow heater, h_L 1.5 W/m2/K": (dict(h_L=1.5), LOW),
              "10 g bed of 2012, air at 40 % humidity": (None, LOW * 0.010 / M.Case().mass),
              "85 degC": (dict(T_H=358.15), LOW), "largest steam flow": ({}, FULL),
@@ -110,7 +116,7 @@ def tests(which=("page", "page, 20 cells", "100 mbar", "30 mbar", "slow heater, 
         kw, flow = kinds[name]
         cs = [M.lab_case(M.LAWS[law], k, 20.0, 40.0) if kw is None else case(law, 0.0, k, **kw) for law, k in TEST_RUNS]
         n = 20 if name.endswith("20 cells") else 10
-        t = M.steam_test(cs, n, steam=flow)
+        t = M.steam_test(cs, n, steam=flow, period=PERIOD.get(name))
         a = M.best_time(cs + [replace(c, steam=flow) for c in cs], n, scan=(1500.0, 60000.0, 9))
         rows = [dict(bed=name, law=law, k_hot_1_s=k, steam_mol_s=flow, before_mol_kg=t["before"][i],
                      with_steam_mol_kg=t["with_steam"][i], without_mol_kg=t["without"][i],
@@ -120,6 +126,24 @@ def tests(which=("page", "page, 20 cells", "100 mbar", "30 mbar", "slow heater, 
         old = pd.concat([old[old.bed != name] if len(old) else old, pd.DataFrame(rows)])
         print(name, flush=True)
         old.to_csv(path, index=False, float_format="%.7g")
+
+
+def test_variants():
+    """Steam for 0.5, 2 and 4 h instead of 1 h, and adsorption steps of 4000 and 8000 s (the gain is that of the same cycle)."""
+    tests(tuple(VARIANTS))
+
+
+def heat():
+    """Cycles with a heat of CO2 adsorption of -90 kJ/mol (developers' isotherm) and -200 kJ/mol (paper's), 10 cells; appended to cycles.csv."""
+    path = HERE / "cycles.csv"
+    old = pd.read_csv(path)
+    old = old[old.study != "heat of adsorption"]
+    jobs = [(law, case(law, f, dH_c=dh)) for law, dh in (("developers", -90e3), ("paper", -200e3)) for f in (0.0, 0.2)]
+    res = M.best_time([c for _, c in jobs], 10, scan=(1500.0, 45000.0, 9))
+    rows = [dict(study="heat of adsorption", law=law, k_hot_1_s=c.k_hot, steam_mol_s=c.steam, p_L_mbar=c.p_L / 100, t1_s=c.t1,
+                 h_L_W_m2_K=c.h_L, cells=10, t4_s=r["t4"], production_kg_h=r["production"], heat_J_kg=r["heat"],
+                 heat_no_wall_J_kg=r["heat_no_wall"], swing_mol_kg=r["swing"]) for (law, c), r in zip(jobs, res)]
+    pd.concat([old, pd.DataFrame(rows)]).to_csv(path, index=False, float_format="%.7g")
 
 
 def more_tests():
@@ -171,5 +195,5 @@ def fixed():
 
 
 if __name__ == "__main__":
-    for name in sys.argv[1:] or ("cycles", "closed", "tests", "dry", "orders", "fixed"):
+    for name in sys.argv[1:] or ("cycles", "heat", "closed", "tests", "test_variants", "dry", "orders", "fixed"):
         globals()[name]()

@@ -16,7 +16,7 @@ acquisition:
   operator: builder (Claude Opus 5.6, assisted)
   date: '2026-12-29'
   estimated_error: compare the rows "page" and "page, 20 cells"
-conditions: 10 cells unless the bed column says 20; the test is described on the page.
+conditions: 10 cells unless the bed column says 20; steam for 1 h and an adsorption step of 13,772 s unless the bed column says otherwise (steam for 0.5, 2, 4 h; adsorption 4000, 8000 s); the test is described on the page.
 columns:
 - name: bed
   unit: '-'
