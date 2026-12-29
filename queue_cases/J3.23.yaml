@@ -5,7 +5,7 @@ title: "Burdyny and Smith (2019): why the CO2 at a gas-fed cathode falls with th
 priority: P1
 tier: T2
 structures: S3
-status: planned
+status: published
 source_decision: >
   Article (CC BY 3.0) and ESI read on page images. The ESI prints the equations (S1 to S12), the layer thicknesses, the porosity and the Faradaic efficiency; it prints no diffusion coefficient, rate or equilibrium constant,
   solubility or salting coefficient, and no condition at the gas side. Results are printed as curves only (Figs. 3, S1), digitised. The current is prescribed: no Tafel kinetics. Constants from Weng et al. 2018 (Table 1) and

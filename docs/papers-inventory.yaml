@@ -4892,7 +4892,7 @@
     not assessed beyond the identity check; verify numerics against the page image
   supports:
     - {case: J3.11, role: "origin", status: unclaimed}
-    - {case: J3.23, role: "transport and rate constants (Table 1)", status: planned}
+    - {case: J3.23, role: "transport and rate constants (Table 1)", status: published}
   notes: >-
     Arrived in the 2026-11-01 drop; Zotero key weng2018modeling, item M5NBUINC.
 
@@ -5654,7 +5654,7 @@
     born-digital; not assessed beyond the identity check, verify numerics against the page image
   supports:
     - {case: J3.22, role: "origin", status: published}
-    - {case: J3.23, role: "equilibrium equations and constants the supplement points to", status: planned}
+    - {case: J3.23, role: "equilibrium equations and constants the supplement points to", status: published}
   notes: >-
     Arrived 2026-12-13 via zotero; Zotero key gupta2006calculation, item DDNJGU6D.
 
@@ -7199,7 +7199,7 @@
     not relied on for numbers; every number read on page images
   supports:
     - {case: F3.9, role: "rates, sensitivity tables and constants of the same module", status: published}
-    - {case: J3.23, role: "activity of a dissolved gas; trial salting-out coefficients (p. 204)", status: planned}
+    - {case: J3.23, role: "activity of a dissolved gas; trial salting-out coefficients (p. 204)", status: published}
   notes: >-
     Printed page = PDF page - 14.
 
@@ -7216,7 +7216,7 @@
   text_layer: >-
     born-digital; statements used on the page read on page images
   supports:
-    - {case: J3.23, role: "origin", status: planned}
+    - {case: J3.23, role: "origin", status: published}
   notes: >-
     A cover page first: journal page = PDF page + 1440. CC BY licence.
 
@@ -7233,7 +7233,7 @@
   text_layer: >-
     born-digital; statements used on the page read on page images
   supports:
-    - {case: J3.23, role: "model equations and Fig. S1", status: planned}
+    - {case: J3.23, role: "model equations and Fig. S1", status: published}
   notes: >-
     The supplement prints no diffusion, rate or salting-out constants.
 
@@ -7250,6 +7250,6 @@
   text_layer: >-
     not relied on for numbers; Table 1 read on the page image
   supports:
-    - {case: J3.23, role: "salting-out coefficients (Table 1, p. 299)", status: planned}
+    - {case: J3.23, role: "salting-out coefficients (Table 1, p. 299)", status: published}
   notes: >-
     Arrived 2026-12-29.
