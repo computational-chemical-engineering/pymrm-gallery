@@ -157,7 +157,7 @@ def up(x, digits=1):
 # | $K_1 = k_{1f}/k_{1r}$, $K_2 = k_{2f}/k_{2r}$ | 4.44 × 10⁷, 4.66 × 10³ L/mol | Gupta et al. (2006), Eqs. 3b and 4 |
 # | $k_{2f}$ (HCO3⁻ + OH⁻) | 10⁸ L/(mol s) | Gupta et al. (2006), Table 1, "(assumed)" |
 # | CO2 in pure water, 25 °C, 101.3 kPa | 34.2 mM | Gupta et al. (2006), Table 4 |
-# | salting-out coefficients $h_i$ of K⁺, Cl⁻, HCO3⁻, CO3²⁻, OH⁻, CO2 | 0.0922, 0.0318, 0.0967, 0.1423, 0.0839, −0.0172 L/mol | attributed to Weisenberger and Schumpe (1996), **to be read in the paper before publication** |
+# | salting-out coefficients $h_i$ of K⁺, Cl⁻, HCO3⁻, CO3²⁻, OH⁻, CO2 | 0.0922, 0.0318, 0.0967, 0.1423, 0.0839, −0.0172 L/mol | Weisenberger and Schumpe (1996), Table 1 (p. 299), at 25 °C |
 #
 # **CHOSEN by the page:**
 #
@@ -181,7 +181,7 @@ def up(x, digits=1):
 P0, C0 = M.Case(migration=False), M.Case()     # the paper's equations; the version with migration
 print(f"test condition: {C0.conc / 1e3:g} M {C0.salt}, liquid layer {C0.delta * 1e6:g} um, catalyst layer {C0.layer * 1e9:g} nm, 200 mA/cm2")
 print(f"factor on D in the layer (variation): {M.EPS ** 1.5:.3f}")
-print("salting-out coefficients, L/mol (to be read in the paper before publication):", M.SALTING)
+print("salting-out coefficients, L/mol (Weisenberger and Schumpe 1996, Table 1):", M.SALTING)
 for name in M.ELECTROLYTES:
     b = M.bulk_state(M.electrolyte(name))
     print(f"bulk {name:11s}: CO2 {b['c'][0]:7.3f} mM, HCO3- {b['c'][1]:8.3f}, CO3-- {b['c'][2]:7.4f}, pH {11 + np.log10(b['c'][3]):.2f}")
@@ -667,7 +667,8 @@ say("- **Check the activity before you call a falling CO2 curve a shortage.** Di
     "- **`layer_loss`** estimates the loss inside a thin layer without a solver, usually on the high side in KHCO3 and KCl because it takes the largest amount of carbonate that the current can make (between <<l1:.2f>> and <<l2:.1f>> times the solver in KHCO3 and KCl, 50 to 200 µm and 50 to 200 mA/cm², the largest in <<lw0:s>> at <<lw1:d>> µm and <<lw2:.0f>> mA/cm²); in KOH it asks for the CO2 uptake.\n"
     "- **What the fall costs depends on the kinetics, which this page does not have.** If the reaction is first order in CO2 and 118 mV per decade (CHOSEN), the fall at the test condition costs <<c:.0f>> mV when the rate follows the concentration (<<d:.0f>> with migration) and "
     "<<e:.0f>> mV when it follows the activity; this page does not decide between them. Burdyny and Smith expect that an increased CO2 concentration \"helps to kinetically ensure that CO2 rather than protons are able to populate the reaction surface\" (p. 1448).\n"
-    "- **Not known here:** the kinetics, a real pore structure, gas in the pores, precipitation of salt, the range of salt contents over which the salting-out coefficients hold, and the diffusion coefficients at <<k1:.1f>> to <<k2:.1f>> M K⁺ (those used hold in water; Gupta et al., p. 164, corrected them for the viscosity of the salt solution, 1.145 mPa s at 1 M KHCO3 and 1.319 at 2 M against 1.009 at 0.05 M, which would shorten the depth further). The coefficients are in one dictionary, `SALTING` in `model.py`.\n"
+    "- **Not known here:** the kinetics, a real pore structure, gas in the pores, precipitation of salt, and the diffusion coefficients at <<k1:.1f>> to <<k2:.1f>> M K⁺ (those used hold in water; Gupta et al., p. 164, corrected them for the viscosity of the salt solution, 1.145 mPa s at 1 M KHCO3 and 1.319 at 2 M against 1.009 at 0.05 M, which would shorten the depth further).\n"
+    "- **Range of the salting-out law.** Weisenberger and Schumpe (1996, p. 298) write that Sechenov's relation usually holds well up to about 2 mol/L of salt, sometimes to more than 5, and that above this the solubility tends to be underestimated, so that the fall computed here would be too large. At 200 mA/cm² behind 200 µm of liquid the K⁺ content here is <<k1:.1f>> to <<k2:.1f>> M. Their coefficient of HCO3⁻ rests on two entries of their data set, that of CO3²⁻ on eleven (Table 1). The coefficients are in one dictionary, `SALTING` in `model.py`.\n"
     "- **Related pages:** `J3.22` (the same reactions in an H-cell), `J3.11` (a gas-diffusion electrode with kinetics and a constant solubility), `F3.5` (gas absorption with reaction), `B1.1` (diffusion and reaction in a pellet).",
     a=up(B["rule_khco3_m"]), b=up(B["rule_kcl_m"]), z=B["reuse_far"], kl=B["rule_kcl_signed_m"][0], kh=B["rule_kcl_signed_m"][1], d50=B["depths"]["m", "0.1 M KHCO3", 50, 1.0][0], d200=B["depth_m"],
     k1=B["k_low"] / 1e3, k2=B["k_high"] / 1e3, c=B["mv_conc_p"], d=B["mv_conc_m"], e=B["mv_act_p"],

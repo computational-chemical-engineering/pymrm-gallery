@@ -40,12 +40,11 @@ constants_read_from:
     year: 2003
     container: "thesis, NTNU"
     note: "pp. 64 and 65 (activity coefficient of a dissolved gas), p. 204 (HCO3-, CO3--, CO2 of a trial set of salting-out coefficients; its K+, OH- and Cl- values were not read)."
-
-origin_not_consulted:
   - authors: ["Weisenberger, S.", "Schumpe, A."]
     year: 1996
     container: "AIChE Journal 42, 298-300"
-    note: "Salting-out coefficients; to be read in the paper before publication."
+    doi: 10.1002/aic.690420130
+    note: "Table 1, p. 299 (salting-out coefficients); p. 298 (range of the relation)."
 
 pymrm_min_version: "3.4.1"
 runtime_seconds: 142
@@ -71,6 +70,6 @@ agreement: >
   closely and that of 1 M KHCO3 poorly; this depends on keeping K+ at its bulk value in the solubility (with K+ from the charge balance 0.1 M KHCO3 ends at 9.6 <!-- claim: co2_klocal --> and not 17.7 <!-- claim: co2_p --> mM); with Fig. S1e in place of Fig. 3c, also labelled 200 um, the scores are worse; in mM it is up to 3 mM rms off, because the start of the curves is missed; the drawn pH is not reproduced. The scores are printed on the page and checked by CI.
 
 caveats: >
-  Model against model: the figures are the authors' model curves and no measured CO2 is compared. The salting-out coefficients are to be read in
-  their source before publication, and the range over which they hold is not known here. The reaction is spread evenly over the
+  Model against model: the figures are the authors' model curves and no measured CO2 is compared. The salting-out law usually
+  holds up to about 2 mol/L of salt (Weisenberger and Schumpe, p. 298), and the highest contents here are above that. The reaction is spread evenly over the
   catalyst layer; the liquid that touches the gas is assumed to be in equilibrium with CO2 at 1 atm, and the statement on the activity rests on that; there are no electrode kinetics, no gas in the pores and no precipitation.

@@ -10353,7 +10353,7 @@ models:
       doi: 10.1039/C8EE03134G
     data: {tier: 4, method: digitised, status: complete, note: "Figs. 3 and S1 are the authors' model curves, digitised for this page"}
     note: >
-      Article and supplement read from the page images (300 ppi). The paper prints no transport, rate or solubility constants for this model; they are from Weng et al. (2018) and Gupta et al. (2006); the salting-out coefficients in use are attributed to Weisenberger and Schumpe (1996), not read yet.
+      Article and supplement read from the page images (300 ppi). The paper prints no transport, rate or solubility constants for this model; they are from Weng et al. (2018) and Gupta et al. (2006); the salting-out coefficients are from Weisenberger and Schumpe (1996).
     related: [J3.22, J3.11, F3.5, B1.1]
 
   - id: J3.19

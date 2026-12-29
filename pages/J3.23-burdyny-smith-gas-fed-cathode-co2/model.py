@@ -32,8 +32,7 @@ K2F = 1e5                # HCO3- + OH-, m3/(mol s): Gupta et al. (2006), Table 1
 K1, K2 = 4.44e4, 4.66    # equilibrium constants, m3/mol: Gupta et al. (2006), Eqs. 3b and 4
 C_GAS = 34.2             # CO2 in pure water at 101.3 kPa and 25 C, mol/m3: Gupta et al. (2006), Table 4
 EPS = 0.6                # porosity of the catalyst layer: ESI p. 3
-# Salting-out coefficients in L/mol, base 10, attributed to Weisenberger and Schumpe (1996).
-# TO BE READ IN THAT PAPER BEFORE PUBLICATION: the values below were typed from memory.
+# Salting-out coefficients in L/mol, base 10, at 25 C: Weisenberger and Schumpe (1996), Table 1, p. 299.
 SALTING = {"K": 0.0922, "Cl": 0.0318, "HCO3": 0.0967, "CO3": 0.1423, "OH": 0.0839, "CO2": -0.0172}
 # A trial set in the van Krevelen form, log10(H/H0) = h I, L/mol: HCO3-, CO3(2-) and CO2 are printed in
 # Hoff (2003), p. 204, after Browning and Weiland (1994); K+, Cl- and OH- are typed from memory (Danckwerts) and

@@ -7236,3 +7236,20 @@
     - {case: J3.23, role: "model equations and Fig. S1", status: planned}
   notes: >-
     The supplement prints no diffusion, rate or salting-out constants.
+
+- file: Weisenberger1996-gas-solubilities-salt-solutions-AIChEJ42-298.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Weisenberger & Schumpe, AIChE J. 42, 298-300 (1996)
+  doi: "10.1002/aic.690420130"
+  verified_by: >-
+    page images read, 2026-12-29
+  native_ppi: null
+  pages: 3
+  text_layer: >-
+    not relied on for numbers; Table 1 read on the page image
+  supports:
+    - {case: J3.23, role: "salting-out coefficients (Table 1, p. 299)", status: planned}
+  notes: >-
+    Arrived 2026-12-29.
