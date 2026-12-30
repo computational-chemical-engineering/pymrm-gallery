@@ -18,6 +18,7 @@ PAGE = HERE.name
 TAB3 = load_data("valdez2014-table3-rate-constants.csv", page=PAGE)
 K = {T: TAB3[f"k_{T}"].to_numpy(dtype=float) for T in M.TEMPERATURES}
 CV = load_data("check_values.csv", page=PAGE).set_index("name")
+ARR = {r.constant: (r.log10_A_per_min, r.Ea_kJ_per_mol) for r in load_data("sheehan2017-table2.csv", page=PAGE).itertuples()}
 
 
 def test_batch_against_check_values():
@@ -65,3 +66,20 @@ def test_batch_yields_refuses_and_warns():
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         assert M.batch_yields(K, 0.5, 0.2, 0.3, 250, 20, start)["biocrude"] > 0
+
+
+def test_arrhenius_constants_and_batch():
+    """One constant by hand, the stored carbohydrate rate, the sum of the lumps, and the refusals of the 2017 function."""
+    k = M.arrhenius_constants(ARR, 250.0)
+    k3 = 10**3.41 * np.exp(-65.6 / (8.314e-3 * 523.15))
+    assert abs(k[M.ARRHENIUS_ORDER.index("k3")] / k3 - 1) < 1e-12
+    assert abs((k[4] + k[5]) / load_claims(PAGE)["refit_carb_250"] - 1) < 1e-9
+    start = (86, 0.88, 2.9)
+    y = M.batch_yields_arrhenius(ARR, 0.12, 0.57, 0.31, 325, 20, start)
+    assert abs(sum(y.values()) - sum(start)) < 1e-9
+    for args in ((0.12, 0.57, 0.31, 450, 20, start), (0.12, 0.57, 0.31, 200, 20, start), (0.5, 0.2, 0.2, 325, 20, start),
+                 (0.12, 0.57, 0.31, 325, 20, (0.86, 0.0088, 0.029))):
+        with pytest.raises(ValueError):
+            M.batch_yields_arrhenius(ARR, *args)
+    with pytest.warns(UserWarning):
+        M.batch_yields_arrhenius(ARR, 0.12, 0.57, 0.31, 325, 5, start)

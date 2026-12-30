@@ -30,6 +30,13 @@ reference_secondary:
   container: "Algal Research 2, 416-425"
   doi: "10.1016/j.algal.2013.08.002"
   note: "Fig. 7 (p. 421) gives the start values of Nannochloropsis; p. 417 the heat-up; p. 423 the exchange between products."
+reference_tertiary:
+  authors: ["Sheehan, J. D.", "Savage, P. E."]
+  year: 2017
+  title: "Modeling the effects of microalga biochemical content on the kinetics and biocrude yields from hydrothermal liquefaction"
+  container: "Bioresource Technology 239, 144-150"
+  doi: "10.1016/j.biortech.2017.05.013"
+  note: "Table 2 (p. 146) gives the Arrhenius constants, Table 4 (p. 148) the comparison with the constants of 2014, p. 149 the conclusion on lipid-rich algae. Main text read; the supplement was not."
 
 pymrm_min_version: "3.4.1"
 runtime_seconds: 23
@@ -40,11 +47,13 @@ datasets:
   - valdez2014-fig2-curves.csv
   - valdez2014-fig3-parity.csv
   - valdez2013-fig7-nannochloropsis.csv
+  - sheehan2017-table2.csv
   - check_values.csv
 
 validation:
   - "every row of the check table (closed form of the batch, not the page's code) agrees within its rtol before the first result"
   - "the page's calculated yields against all yields that the paper calculates at 250 and 300 C (Fig. 3) and all curves of Fig. 2"
+  - "the markers of Fig. 3 for Nannochloropsis against Fig. 7 of the 2013 paper"
   - "the tube in pymrm against its closed form on four grids, at Peclet numbers 100, 10 and 1"
   - "each check except the identity has a break row that makes it fail"
 
@@ -55,9 +64,9 @@ adds: >
 
 agreement: >
   With the first six rows of Table 3 read by component, the model gives the yields that the paper calculates at 250 and 300 C; with the
-  printed row labels it does not. The values are printed on the page and checked by CI.
+  printed row labels it does not, and the two readings give different biocrude for the lipid-rich alga at 250 C. The values are printed on the page and checked by CI.
 
 caveats: >
-  The yields that the paper calculates and all yields of Nannochloropsis are read from vector figures (DIGITISED); the supplement of the 2013 paper was not read. The feeds
+  The yields that the paper calculates and all yields of Nannochloropsis are read from vector figures (DIGITISED); the supplements of the 2013 and 2017 papers were not read. The feeds
   of pure protein, lipid and carbohydrate, the tube and every threshold are the page's own (CHOSEN). At 350 and 400 C those
   yields do not tell the order of the rows.

@@ -367,6 +367,56 @@
       "kind": "value",
       "value": 3.796678858570864,
       "rtol": 0.02
+    },
+    "order_cp_250_component": {
+      "kind": "value",
+      "value": 26.17401178390938,
+      "rtol": 0.02
+    },
+    "order_cp_250_printed": {
+      "kind": "value",
+      "value": 18.863395148583606,
+      "rtol": 0.02
+    },
+    "order_shift_250": {
+      "kind": "value",
+      "value": 7.310616635325772,
+      "rtol": 0.02
+    },
+    "refit_carb_250": {
+      "kind": "value",
+      "value": 0.025893681822788523,
+      "rtol": 0.02
+    },
+    "refit_carb_300": {
+      "kind": "value",
+      "value": 0.0868525926035299,
+      "rtol": 0.02
+    },
+    "refit_cs_mean": {
+      "kind": "value",
+      "value": -1.4855800577288605,
+      "rtol": 0.02
+    },
+    "refit_cn_mean": {
+      "kind": "value",
+      "value": 2.344106784989523,
+      "rtol": 0.02
+    },
+    "refit_rms_250": {
+      "kind": "value",
+      "value": 5.882891779456449,
+      "rtol": 0.02
+    },
+    "refit_rms_400": {
+      "kind": "value",
+      "value": 7.824049264704239,
+      "rtol": 0.02
+    },
+    "refit_spread_350": {
+      "kind": "value",
+      "value": 33.04844847776775,
+      "rtol": 0.02
     }
   },
   "quoted": {
@@ -399,6 +449,12 @@
     ],
     "slow_rate": [
       "0.031"
+    ],
+    "order_cp_250_component": [
+      "26"
+    ],
+    "order_cp_250_printed": [
+      "19"
     ]
   },
   "breaks": {
@@ -465,6 +521,15 @@
       "the two row orders exchanged"
     ],
     "squares_printed": [
+      "the two row orders exchanged"
+    ],
+    "order_cp_250_component": [
+      "the two row orders exchanged"
+    ],
+    "order_cp_250_printed": [
+      "the two row orders exchanged"
+    ],
+    "order_shift_250": [
       "the two row orders exchanged"
     ],
     "k5_max": [
@@ -568,6 +633,34 @@
     "eq5_miss_400": [
       "Eq. 5 with the carbohydrate constant on the dissolved products in place of the printed form"
     ],
+    "refit_carb_250": [
+      "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol",
+      "natural logarithm in place of the decimal logarithm of A in the 2017 constants"
+    ],
+    "refit_carb_300": [
+      "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol",
+      "natural logarithm in place of the decimal logarithm of A in the 2017 constants"
+    ],
+    "refit_cs_mean": [
+      "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol",
+      "natural logarithm in place of the decimal logarithm of A in the 2017 constants"
+    ],
+    "refit_cn_mean": [
+      "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol",
+      "natural logarithm in place of the decimal logarithm of A in the 2017 constants"
+    ],
+    "refit_rms_250": [
+      "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol",
+      "natural logarithm in place of the decimal logarithm of A in the 2017 constants"
+    ],
+    "refit_rms_400": [
+      "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol",
+      "natural logarithm in place of the decimal logarithm of A in the 2017 constants"
+    ],
+    "refit_spread_350": [
+      "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol",
+      "natural logarithm in place of the decimal logarithm of A in the 2017 constants"
+    ],
     "bound_250_round": [
       "rounding of the constants five times larger (sensitivity)"
     ],
@@ -576,7 +669,7 @@
     ]
   },
   "rows": {
-    "defined": 16,
-    "recorded": 16
+    "defined": 18,
+    "recorded": 18
   }
 }

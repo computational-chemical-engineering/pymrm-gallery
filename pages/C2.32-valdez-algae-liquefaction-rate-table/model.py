@@ -11,7 +11,7 @@ Two names are used throughout. ``printed`` takes the rows of Table 3 with their 
 
 import itertools
 import warnings
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 from scipy.linalg import expm
@@ -28,6 +28,9 @@ TEMPERATURES = (250, 300, 350, 400)
 TIMES = {250: (20, 30, 60, 90), 300: (10, 20, 40, 60), 350: (10, 20, 40, 60), 400: (10, 20, 30, 40)}
 BC = 2                     # index of biocrude among PRODUCTS
 SIGMA = 3.1                # wt%, the standard deviation the paper uses where none was measured (p. 127)
+R_GAS = 8.314e-3           # kJ/(mol K)
+# Constants of Table 2 of Sheehan and Savage (2017), in the positions that ``network`` reads in the component order
+ARRHENIUS_ORDER = ("k1p", "k2p", "k1l", "k2l", "k1c", "k2c", "k3", "k4", "k5", "k6")
 
 # Position, in the printed column, of (k1p, k1l, k1c, k2p, k2l, k2c)
 ORDERS = {"printed": (0, 1, 2, 3, 4, 5),
@@ -53,6 +56,9 @@ class Data:
         ``(T, alga)`` to an array (4 times, 4 products), wt% dry; solids without ash.
     curves : dict
         ``(alga, product)`` to (time, yield) of the curves of Fig. 2 (300 C).
+    arrhenius : dict
+        Constant name (``ARRHENIUS_ORDER``) to (log10 of A in 1/min, Ea in kJ/mol), Table 2 of Sheehan and
+        Savage (2017).
     """
 
     k: dict
@@ -63,6 +69,7 @@ class Data:
     sd: dict
     drawn: dict
     curves: dict = field(default_factory=dict)
+    arrhenius: dict = field(default_factory=dict)
 
 
 def fractions(comp):
@@ -106,6 +113,29 @@ def network(column, order, eq5="printed", exchange=1.0):
     return m
 
 
+def arrhenius_constants(arrhenius, T, ea_factor=1.0, log_base=10.0):
+    """The ten constants k = A exp(-Ea / (R T)) of Sheehan and Savage (2017) at ``T`` C, 1/min.
+
+    Parameters
+    ----------
+    arrhenius : dict
+        Constant name to (log10 of A in 1/min, Ea in kJ/mol); see ``Data.arrhenius``.
+    T : float
+        Temperature, C.
+    ea_factor, log_base : float
+        Factor on Ea and base of the logarithm of A. They stand for the printed units (kJ/mol, decimal
+        logarithm); other values exist for break rows.
+
+    Returns
+    -------
+    numpy.ndarray
+        The constants in the positions that ``network(..., "component")`` reads, so a column for a
+        Study or for ``batch_yields``: k1p, k2p, k1l, k2l, k1c, k2c, k3, k4, k5, k6.
+    """
+    return np.array([log_base ** arrhenius[n][0] * np.exp(-ea_factor * arrhenius[n][1] / (R_GAS * (T + 273.15)))
+                     for n in ARRHENIUS_ORDER])
+
+
 def batch(m, x0, times):
     """Yields (solids, aqueous, biocrude, gas) of an isothermal batch at ``times``.
 
@@ -135,7 +165,8 @@ class Config:
     """Choices of the page; each break row changes one of them.
 
     ``component`` and ``printed`` name the row order used in each role. ``runs`` selects the runs scored
-    on measured biocrude, ``pair`` the algae of the two differences, ``basis`` the mass they refer to.
+    on measured biocrude, ``pair`` the algae of the two differences, ``basis`` the mass they refer to;
+    ``ea_factor`` and ``log_base`` act on the Arrhenius constants (``arrhenius_constants``).
     """
 
     component: str = "component"
@@ -154,6 +185,8 @@ class Config:
     inlet_dispersion: bool = True
     k11_eq5: str = "aqueous"
     round_scale: float = 1.0
+    ea_factor: float = 1.0
+    log_base: float = 10.0
 
 
 class Study:
@@ -167,6 +200,19 @@ class Study:
         """Matrix at temperature ``T`` in the row order that plays ``role``."""
         order = getattr(self.cfg, role)
         return network(self.d.k[T], order, eq5 or self.cfg.eq5, self.cfg.exchange)
+
+    def refit(self):
+        """The same study with the Arrhenius constants of Sheehan and Savage (2017) in place of Table 3."""
+        k = {T: arrhenius_constants(self.d.arrhenius, T, self.cfg.ea_factor, self.cfg.log_base) for T in TEMPERATURES}
+        return Study(replace(self.d, k=k), replace(self.cfg, component="component"))
+
+    def leave_rate(self, T, i, role="component"):
+        """Rate at which protein (i = 0), lipid (1) or carbohydrate (2) leaves the solids, k1 + k2, 1/min."""
+        return float(-self.m(T, role)[i, i])
+
+    def carb_rate(self, T, role="component"):
+        """Rate at which carbohydrate leaves the solids (k1c + k2c), 1/min."""
+        return self.leave_rate(T, 2, role)
 
     def x0(self, alga, T, comp=None):
         """Start state: measured start, split by the fractions of Table 1 (or ``comp``)."""
@@ -473,6 +519,16 @@ class Study:
             "k11_all": lambda: max(self.eq5_miss(T, self.cfg.k11_eq5) for T in TEMPERATURES),
             "k11_printed_form": lambda: max(self.eq5_miss(T, self.cfg.eq5) for T in (350, 400)),
             "eq5_miss_400": lambda: self.eq5_miss(400, self.cfg.eq5),
+            "order_cp_250_component": lambda: float(self.calc(250)[1, 0, BC]),
+            "order_cp_250_printed": lambda: float(self.calc(250, "printed")[1, 0, BC]),
+            "order_shift_250": lambda: float(self.calc(250)[1, 0, BC] - self.calc(250, "printed")[1, 0, BC]),
+            "refit_carb_250": lambda: self.refit().carb_rate(250),
+            "refit_carb_300": lambda: self.refit().carb_rate(300),
+            "refit_cs_mean": lambda: float(self.refit().pair11(CPR, SCE, "calculated", "ash-free").mean()),
+            "refit_cn_mean": lambda: float(self.refit().pair11(CPR, NAN, "calculated", "ash-free").mean()),
+            "refit_rms_250": lambda: self.refit().rms_measured(250),
+            "refit_rms_400": lambda: self.refit().rms_measured(400),
+            "refit_spread_350": lambda: float(spread(self.refit().m(350), 12.0)),
         }
         return {n: f[n]() for n in (names or f)}
 
@@ -545,6 +601,20 @@ class CompositionFades(UserWarning):
     """The calculated biocrude hardly depends on the composition any more."""
 
 
+def _checked_inputs(protein, lipid, carbohydrate, t, start):
+    """Fractions and start as arrays; raises on input that cannot be right (shared by the two reuse functions)."""
+    f, s = np.array([protein, lipid, carbohydrate], dtype=float), np.array(start, dtype=float)
+    if not np.all(np.isfinite(f)) or np.any(f < 0) or abs(f.sum() - 1) > 0.005:
+        raise ValueError(f"fractions {f.tolist()} must be non-negative and add to 1 (ash-free)")
+    if s.shape != (3,) or not np.all(np.isfinite(s)) or np.any(s < 0) or not 0 < s.sum() <= 100.5:
+        raise ValueError("start must be (solids without ash, aqueous, biocrude), non-negative, at most 100 wt%")
+    if s.sum() <= 1.5:
+        raise ValueError("start is in wt%, for example (86, 0.88, 2.9), not in fractions")
+    if not (np.isfinite(t) and t >= 0):
+        raise ValueError(f"t = {t} min must not be negative")
+    return f, s
+
+
 def batch_yields(k, protein, lipid, carbohydrate, T, t, start):
     """Yields of an alga in a batch, component order, with the rate constants of Table 3.
 
@@ -571,23 +641,51 @@ def batch_yields(k, protein, lipid, carbohydrate, T, t, start):
         ``solids``, ``aqueous``, ``biocrude``, ``gas`` in wt%, and ``pure_spread``: the difference in
         biocrude between the pure classes after ``t``, wt% of their ash-free mass.
     """
-    f, s = np.array([protein, lipid, carbohydrate], dtype=float), np.array(start, dtype=float)
     if T not in TEMPERATURES:
         raise ValueError(f"T = {T} C: Table 3 has columns at {TEMPERATURES} C only, and no law between them")
-    if not np.all(np.isfinite(f)) or np.any(f < 0) or abs(f.sum() - 1) > 0.005:
-        raise ValueError(f"fractions {f.tolist()} must be non-negative and add to 1 (ash-free)")
-    if s.shape != (3,) or not np.all(np.isfinite(s)) or np.any(s < 0) or not 0 < s.sum() <= 100.5:
-        raise ValueError("start must be (solids without ash, aqueous, biocrude), non-negative, at most 100 wt%")
-    if s.sum() <= 1.5:
-        raise ValueError("start is in wt%, for example (86, 0.88, 2.9), not in fractions")
-    if not (np.isfinite(t) and t >= 0):
-        raise ValueError(f"t = {t} min must not be negative")
+    f, s = _checked_inputs(protein, lipid, carbohydrate, t, start)
     if not TIMES[T][0] <= t <= TIMES[T][-1]:
         warnings.warn(f"no run of the paper at {T} C lies at {t} min: {TIMES[T][0]} to {TIMES[T][-1]} min", stacklevel=2)
     m = network(k[T], "component")
     y = batch(m, np.r_[s[0] * f, s[1:], 0.0], [t])[0]
     width = spread(m, t)
     if (T >= 350 or (T == 300 and t >= 20) or width < SIGMA) and t >= 1:
-        warnings.warn(f"at {T} C and {t} min: do not use the model to rank algae "
+        warnings.warn(f"at {T} C and {t} min: do not use the constants of Table 3 to rank algae "
                       f"(pure protein, lipid and carbohydrate differ by {width:.1f} wt% in biocrude)", CompositionFades, stacklevel=2)
     return {**dict(zip(PRODUCTS, y.tolist())), "pure_spread": width}
+
+
+def batch_yields_arrhenius(arrhenius, protein, lipid, carbohydrate, T, t, start):
+    """Yields of an alga in a batch with the Arrhenius constants of Sheehan and Savage (2017), Table 2.
+
+    The paper gives these constants as a rule for any temperature of 250 to 400 C. Section 4 of the page
+    prints how far its biocrude lies from the measured biocrude of the three algae of Valdez et al. (2014), and
+    that it does not give the measured ranking of these algae either; the composition of the feed matters for
+    longer than with the constants of Table 3.
+
+    Parameters
+    ----------
+    arrhenius : dict
+        Constant name to (log10 of A in 1/min, Ea in kJ/mol); see ``Data.arrhenius``.
+    protein, lipid, carbohydrate : float
+        Fractions of the ash-free alga; they must add to 1 within 0.005.
+    T : float
+        250 to 400 C; outside that range it raises.
+    t : float
+        Batch time in min, heat-up included. The data of the fit lie between 10 and 90 min; outside that
+        range the function warns.
+    start : tuple of float
+        Ash-free solids, aqueous products and biocrude at time zero, wt% (as for :func:`batch_yields`).
+
+    Returns
+    -------
+    dict
+        ``solids``, ``aqueous``, ``biocrude``, ``gas`` in wt%, on the basis of the start.
+    """
+    f, s = _checked_inputs(protein, lipid, carbohydrate, t, start)
+    if not (np.isfinite(T) and TEMPERATURES[0] <= T <= TEMPERATURES[-1]):
+        raise ValueError(f"T = {T} C: the constants were fitted at {TEMPERATURES[0]} to {TEMPERATURES[-1]} C")
+    if not 10 <= t <= 90:
+        warnings.warn(f"the data of the fit lie at 10 to 90 min, not at {t} min", stacklevel=2)
+    m = network(arrhenius_constants(arrhenius, T), "component")
+    return dict(zip(PRODUCTS, batch(m, np.r_[s[0] * f, s[1:], 0.0], [t])[0].tolist()))

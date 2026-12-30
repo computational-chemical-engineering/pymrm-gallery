@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Hydrothermal liquefaction of microalgae (Valdez, Tocco and Savage 2014): read the rate table by component"
-# description: "A lumped kinetic model that turns the protein, lipid and carbohydrate content of an alga into yields of biocrude, dissolved products, gas and solids: in which order the rows of its rate table give the yields that the paper calculates, and until when the calculated biocrude still depends on the alga."
+# description: "A lumped kinetic model that turns the protein, lipid and carbohydrate content of an alga into yields of biocrude, dissolved products, gas and solids: in which order the rows of its rate table give the yields that the paper calculates, how much that order changes the calculated biocrude, and until when the calculated biocrude still depends on the alga."
 # categories: [sec:C, struct:S1, struct:S3, tier:T2, data:tier2]
 # date: 2026-12-30
 # ---
@@ -27,18 +27,19 @@
 # **Catalog ID:** `C2.32` · **Structures:** `S1`, `S3` · **Tier:** T2
 #
 # You know the protein, lipid and carbohydrate content of an alga and want its biocrude yield from liquefaction in hot
-# water, with the rate constants of Valdez, Tocco and Savage (2014). **At 250 and 300 °C, read the first six rows of their
-# Table 3 in the order protein, lipid, carbohydrate, each first to dissolved products and then to biocrude; and do not use
-# the model to rank algae at 300 °C from 20 min on, or at 350 and 400 °C.** With the row labels as printed at most 3 % of
-# the solids can be left after 20 min at 250 °C, while the paper calculates 18 %; in the order above the table gives every
-# yield that the paper calculates at these two temperatures to within 2 wt%. The measured yields do not settle the order,
-# and for the biocrude itself it matters less: the rms distance to the measured yields at 250 °C is 3.9 instead of 4.8 wt%.
-# From 20 min on at 300 °C, and in all runs at 350 and 400 °C, the model gives the three algae of the paper the same
+# water, with the rate constants of Valdez, Tocco and Savage (2014). **At 250 and 300 °C, take the first six numbers in a
+# column of their Table 3, from top to bottom, as protein to dissolved products, protein to biocrude, lipid to dissolved
+# products, lipid to biocrude, carbohydrate to dissolved products, carbohydrate to biocrude; and do not use the model to
+# rank algae at 300 °C from 20 min on, or at 350 and 400 °C.** With the row labels as printed at most 3 % of the solids can
+# be left after 20 min at 250 °C, while the paper calculates 18 %; in the order above the table gives every yield that the
+# paper calculates at these two temperatures to within 2 wt%. The measured yields do not settle the order (the rms distance
+# to the measured biocrude at 250 °C is 3.9 instead of 4.8 wt%), but it changes the result: for the lipid-rich alga of the
+# paper the calculated biocrude after 20 min at 250 °C is 26 instead of 19 wt% of the dry alga. From 20 min on at 300 °C, and in all runs at 350 and 400 °C, the model gives the three algae of the paper the same
 # biocrude per ash-free mass to within 3 wt%, while the measured yield of the lipid-rich alga is on average about 7 wt%
 # higher than that of each of the two protein-rich ones.
 #
-# You also need what water and a solvent take out of the alga at room temperature (the start of the calculation); the
-# paper gives no rule for an alga without it.
+# The calculation starts from what water and dichloromethane take out of your alga at room temperature; the paper gives no
+# rule without it.
 #
 # *Biocrude* is the oily product, the part that an organic solvent takes up. *Dissolved* or *aqueous-phase products*
 # are what stays in the water. *Ash-free* means without the mineral part of the alga. *Calculated by the paper* (or *drawn*)
@@ -118,8 +119,15 @@ def table(header, rows):
 # to being the best models"; the best lumped kinetic model for microalgae is there that of Hietala and Savage (2021)
 # (Guirguis, Seshasayee, Motavaf and Savage 2024, RSC Sustainability 2, 736-756, doi 10.1039/d3su00458a, p. 749). This
 # concerns the size of the biocrude yield over many studies, not the ranking of algae at 300 °C and above, and the article
-# does not state which reading of Table 3 it used (its supplement was not read). Among the systems whose biocrude yields were predicted
-# poorly it lists "isolated carbohydrates alone, isolated proteins alone" (p. 749): the pure feeds below are extremes of the model, not predictions of real feeds.
+# does not state which reading of Table 3 it used (its supplement was not read). The systems whose biocrude yields were predicted
+# poorly, with more than 100 % relative error, are there "HTL of isolated carbohydrates alone, isolated proteins alone, biomass with high
+# carbohydrate and low protein content, and biomass with high protein and low carbohydrate content" (p. 749). So the pure feeds below
+# are extremes of the model, not predictions of real feeds.
+#
+# **A later paper of the group** (Sheehan and Savage 2017, Bioresource Technology 239, 144-150, doi 10.1016/j.biortech.2017.05.013) refits
+# the same network to the data of 2014 and to those of Vo et al. (2016), with Arrhenius constants (p. 145). It does not mention the row
+# labels of the 2014 table and does not say how it read them (main text read; the supplement was not). On 133 published biocrude yields
+# it reports R² = 0.45 for its constants and 0.19 for those of 2014 (Table 4, p. 148).
 
 # %% [markdown]
 # ## The published model
@@ -146,12 +154,14 @@ def table(header, rows):
 #   them by two names. **The printed labels** take the rows as labelled: protein, lipid and carbohydrate to aqueous-phase
 #   products (AP), then protein, lipid and carbohydrate to biocrude. **The component order** takes the same six numbers as
 #   protein to AP, protein to biocrude, lipid to AP, lipid to biocrude, carbohydrate to AP, carbohydrate to biocrude.
-#   The authors kept every constant between 0 and 0.35 1/min (p. 126); the entries at that limit are counted under The data.
+#   The entries at the limit of 0.35 1/min that the authors set (p. 126) are counted under The data.
 # - **Composition**: Table 1 (p. 125), carbohydrate by difference. Fractions refer to the ash-free alga (p. 126).
 # - **Start**: the extraction at ambient conditions (first row of Table 2), in which some of the alga already counts as biocrude or
 #   dissolved. The curves of Fig. 2 start there. For *Nannochloropsis* the start is read from Fig. 7 of the 2013 paper; it differs per temperature (printed under The data).
 # - **Time**: the time of the batch, heat-up included. In the 2013 paper of the group the heat-up took less than 3 min (p. 417), so the
-#   "12 min" of this page contain a few minutes below the set temperature; the model is isothermal from time 0.
+#   12 min used in sections 3 and 5 and in Reuse contain a few minutes below the set temperature; the model is isothermal from time 0.
+# - **Runs**: batch mini-reactors with 15 wt% alga in water; biocrude is the part soluble in dichloromethane (p. 124). The start of the
+#   calculation needs the same solvent.
 # - **CHOSEN by the page**: gas marked "not measurable" counts as 0; feeds of pure protein, lipid and
 #   carbohydrate, all of it solids at the start; the tube with axial mixing; every threshold in the checks. The thresholds
 #   were chosen with the results already known, so passing them is no blind test.
@@ -168,6 +178,7 @@ tab3 = load_data("valdez2014-table3-rate-constants.csv", page=PAGE, dtype=str)
 fig2 = load_data("valdez2014-fig2-curves.csv", page=PAGE)
 fig3 = load_data("valdez2014-fig3-parity.csv", page=PAGE)
 fig7 = load_data("valdez2013-fig7-nannochloropsis.csv", page=PAGE)
+tab17 = load_data("sheehan2017-table2.csv", page=PAGE)
 
 
 def half_unit(text):
@@ -196,10 +207,11 @@ for T, a in itertools.product(M.TEMPERATURES, M.ALGAE):
         s = tab2[tab2.T_C.isna() & (tab2.alga == a)].set_index("product").yield_wt_pct
         start[a, T] = (s["solids"] - comp[a][3], s["aqueous"], s["biocrude"])
 curves = {k: (g.t_min.to_numpy(), g.yield_wt_pct.to_numpy()) for k, g in fig2.groupby(["alga", "product"])}
-DATA = M.Data(K, HALF, comp, start, measured, sd, drawn, curves)
+DATA = M.Data(K, HALF, comp, start, measured, sd, drawn, curves, {r.constant: (r.log10_A_per_min, r.Ea_kJ_per_mol) for r in tab17.itertuples()})
 STUDY = M.Study(DATA)
+REFIT = STUDY.refit()      # the Arrhenius constants of Sheehan and Savage (2017) in place of Table 3
 
-for name in ("valdez2014-table3-rate-constants.csv", "valdez2014-fig3-parity.csv", "valdez2013-fig7-nannochloropsis.csv"):
+for name in ("valdez2014-table3-rate-constants.csv", "valdez2014-fig3-parity.csv", "valdez2013-fig7-nannochloropsis.csv", "sheehan2017-table2.csv"):
     print(cite_data(load_meta(name, page=PAGE)))
 n_cut = int((fig3.colour.isna()).sum())
 print(f"Fig. 3: {len(fig3)} rows, {len(fig3) - n_cut} markers read, {n_cut} solids cut off at the origin and set to 0")
@@ -216,13 +228,13 @@ display(Markdown(
     f"The start of *Nannochloropsis* differs per temperature: ash-free solids {min(nan_solids):.0f} to {max(nan_solids):.0f} wt%."))
 
 # %% [markdown]
-# Tables 1 to 3 are transcribed as printed. **Figs. 2 and 3 of the 2014 paper and Fig. 7 of the 2013 paper are DIGITISED**
+# Tables 1 to 3 of the 2014 paper and Table 2 of the 2017 paper are transcribed as printed. **Figs. 2 and 3 of the 2014 paper and Fig. 7 of the 2013 paper are DIGITISED**
 # from the vector drawings in the PDFs, to about 0.05 wt%. Fig. 3 plots the measured yield of each run (ordinate) against the
 # calculated one (abscissa), without saying which marker is which run. The order in which the markers are drawn tells it
-# (temperature, then alga, then time), and the measured values of Table 2 check it below. The caption gives one colour per
+# (temperature, then alga, then time); the measured values of Table 2, and for *Nannochloropsis* those of Fig. 7 of the 2013 paper, check it below. The caption gives one colour per
 # alga, but the drawing does not follow it: red are all runs at 250 °C and *Nannochloropsis* at 300 °C, blue are *Scenedesmus* at
 # 350 °C and all runs at 400 °C, green the rest (checked above against the colour of each marker). So the alga is taken from the
-# sequence and not from the colour, and the colours do not show a bias toward one alga, the point of the sentence quoted in Background.
+# sequence and not from the colour, and the colours alone cannot show whether there is a bias toward one alga.
 #
 # Table 3 as printed, with the component order in the last column:
 
@@ -235,6 +247,10 @@ display(Markdown("Rate constants in 1/min; AP = aqueous-phase products."))
 gap = max(np.abs(fig3[(fig3.T_C == T) & (fig3.alga == a)].measured_wt_pct.to_numpy()
                  - measured[T, a].ravel()).max() for T in M.TEMPERATURES for a in (M.CPR, M.SCE))
 print(f"measured yields of Fig. 3 against Table 2 (two algae, 128 rows): largest difference {gap:.2f} wt%")
+fig7_sum = fig7.assign(product=fig7["product"].replace({"light biocrude": "biocrude", "heavy biocrude": "biocrude"})).groupby(["T_C", "t_min", "product"]).yield_wt_pct.sum()
+nan3 = fig3[fig3.alga == M.NAN]
+gap7 = max(abs(r.measured_wt_pct - fig7_sum[r.T_C, r.t_min, r.product]) for r in nan3.itertuples())
+print(f"measured yields of Fig. 3 against Fig. 7 of the 2013 paper (Nannochloropsis, {len(nan3)} rows): largest difference {gap7:.2f} wt%")
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -325,9 +341,9 @@ for ax, T in zip(axes, (250, 300)):
         if T == 300:
             tc, yc = curves[a, "solids"]
             ax.semilogy(tc[yc > 0], 100 * yc[yc > 0] / s0, "k--", lw=1.0, label="calculated by the paper, curves of Fig. 2" if i == 0 else None)
-        ax.semilogy(M.TIMES[T], 100 * drawn[T, a][:, 0] / s0, MARK[a], color="k", mfc="white", ms=7, label=f"calculated by the paper (Fig. 3), {a}")
+        ax.semilogy(M.TIMES[T], 100 * drawn[T, a][:, 0] / s0, MARK[a], color="k", mfc="none", ms=8, mew=1.1, label=f"calculated by the paper (Fig. 3), {a}")
         pos = meas_left[i] > 0
-        ax.semilogy(np.array(M.TIMES[T])[pos], 100 * meas_left[i][pos], MARK[a], color="0.6", ms=4, label=f"measured, {a}")
+        ax.semilogy(np.array(M.TIMES[T])[pos], 100 * meas_left[i][pos], MARK[a], color="0.55", ms=4.5, zorder=5, label=f"measured, {a}")
     ax.semilogy(tt, [100 * STUDY.bound(T, t) for t in tt], color=ORANGE, lw=3, alpha=0.45, label="most that the printed labels can leave")
     ax.set(title=f"{T} °C", xlabel="time, min", ylim=(0.02, 130), xlim=(0, tt[-1] * 1.02))
 axes[0].set_ylabel("solids left, % of the start")
@@ -353,7 +369,19 @@ display(Markdown(
 # "Carb to AP". A later paper of the same group agrees with a slow carbohydrate: Hietala, Faeth and Savage (2016, p. 107) write that "carbohydrate
 # conversion has been demonstrated to be slower than the conversion of proteins and lipids (Biller and Ross, 2011; Teri
 # et al., 2014)" (those two papers were not read for this page).
-#
+
+# %%
+LEAVE = {T: [(REFIT.leave_rate(T, i), STUDY.leave_rate(T, i), STUDY.leave_rate(T, i, "printed")) for i in range(3)] for T in M.TEMPERATURES}
+prot = [LEAVE[T][0][0] / v for T in (250, 300, 350) for v in LEAVE[T][0][1:]]
+assert all(LEAVE[T][1][0] < min(LEAVE[T][1][1:]) for T in (250, 300)) and LEAVE[350][1][0] > max(LEAVE[350][1][1:]), "lipid of the refit is not below both orders at 250 and 300 °C and above at 350 °C"
+assert f"{LEAVE[400][2][1]:.2f}" == f"{LEAVE[400][2][2]:.2f}"
+display(Markdown(
+    f"In the refit of 2017 carbohydrate leaves the solids at {LEAVE[250][2][0]:.3f}, {LEAVE[300][2][0]:.3f} and {LEAVE[350][2][0]:.2f} 1/min at 250, 300 and 350 °C (computed from its Table 2), against "
+    f"{LEAVE[250][2][1]:.3f}, {LEAVE[300][2][1]:.2f} and {LEAVE[350][2][1]:.2f} in the component order and {LEAVE[250][2][2]:.2f}, {LEAVE[300][2][2]:.2f} and {LEAVE[350][2][2]:.2f} with the printed labels. "
+    f"Here the refit is close to the component order, but that is no independent proof: part of the data is the same and one author is common. Its protein constants are {min(prot):.0f} to {max(prot):.0f} times larger "
+    f"than in either order, and lipid does not decide (below both orders at 250 and 300 °C, above at 350 °C). At 400 °C ({LEAVE[400][2][0]:.2f} against {LEAVE[400][2][1]:.2f} in both orders) nothing can be told."))
+
+# %% [markdown]
 # **The rest of the order.** Six rows can be ordered in 720 ways. Each one is scored on the 96 yields that Fig. 3 draws at
 # 250 and 300 °C, with the composition of Table 1 and nothing fitted.
 
@@ -450,7 +478,7 @@ display(Markdown(
     f"\"Other Eq. 5\" has the carbohydrate constant of path 2 on the aqueous-phase products. From 12 to 90 min at 350 and 400 °C the spread is at most {D['spread_12']:.2f} wt%, over both orders and both forms of Eq. 5. "
     f"This half of the message does not depend on the order. The time at 300 °C does. At 250 °C the spread is still {M.spread(STUDY.m(250), 90.0):.0f} wt% after 90 min "
     f"({M.spread(STUDY.m(250, 'printed'), 90.0):.0f} with the printed labels). The line of 3.1 wt% is CHOSEN; 5.3 wt% is the mean printed deviation of biocrude at 350 °C, and with a stricter 2 wt% the time at 350 °C becomes "
-    f"{STUDY.fade(350, level=2.0):.1f} min, or {STUDY.fade(350, eq5='aqueous', level=2.0):.1f} with the other Eq. 5: just past the 12 min of the message.\n\n"
+    f"{STUDY.fade(350, level=2.0):.1f} min, or {STUDY.fade(350, eq5='aqueous', level=2.0):.1f} with the other Eq. 5: just past the 12 min used in Reuse.\n\n"
     f"The printed constants are rounded. With each of the first eight moved by plus or minus half a unit of its last digit, in the worst of the 256 combinations, the spread at 12 min is at most {D['round_spread_12']:.1f} wt% "
     f"and the last time above 3.1 wt% is {D['round_fade']:.1f} min."))
 
@@ -488,6 +516,7 @@ fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=3, fon
 fig.suptitle("On average over its four runs the lipid-rich alga gave more biocrude than the paper's model gives it (four times per alga, left to right)", fontsize=10)
 fig.tight_layout(rect=(0, 0.07, 1, 1))
 plt.show()
+display(Markdown("Error bars stand at 350 °C only, because Table 2 prints deviations only there (and none for *Nannochloropsis*, whose yields are read from a figure)."))
 
 rows = []
 for a, b in ((M.CPR, M.SCE), (M.CPR, M.NAN), (M.NAN, M.SCE)):
@@ -523,15 +552,19 @@ for T, n in ((250, 4), (300, 1)):
     for b in (M.SCE, M.NAN):
         m_, c_ = (STUDY.pair(M.CPR, b, w, (T,), "ash-free")[:n] for w in ("measured", "calculated"))
         agree, n_cmp = agree + int((np.sign(m_) == np.sign(c_)).sum()), n_cmp + n
+agree3 = n3 = 0
+for T, n in ((250, 4), (300, 1)):
+    m_, c_ = (STUDY.pair(M.NAN, M.SCE, w, (T,), "ash-free")[:n] for w in ("measured", "calculated"))
+    agree3, n3 = agree3 + int((np.sign(m_) == np.sign(c_)).sum()), n3 + n
 assert all(RES[T][1] < 0 < min(RES[T][0], RES[T][2]) for T in (350, 400))
 display(Markdown(
     f"Yields of *Nannochloropsis* and all yields that the paper calculates are DIGITISED. *C. protothecoides*, rich in lipid, gave on average {D['k8_measured_1']:.1f} and {D['k8_measured_2']:.1f} wt% more per ash-free mass "
     f"than *Scenedesmus* and *Nannochloropsis* over {n11} runs (300 °C from 20 min, 350 and 400 °C), more in {D['k8_positive_1']:.0f} and {D['k8_positive_2']:.0f} of them, "
     f"while these two, of nearly the same composition, differ by {abs(STUDY.pair11(M.NAN, M.SCE).mean()):.1f} wt% on average. The calculated yields show no such difference: {D['k8_drawn_1']:+.1f} and {D['k8_drawn_2']:+.1f} wt% "
     f"for those that the paper calculates, and at most {D['k8_calc_max']:.1f} wt% in any run, for any two of the three algae, for those calculated here. "
-    f"At 250 °C, and at 300 °C after 10 min, the measurement and the calculation agree in sign: {agree} of {n_cmp} comparisons. "
+    f"At 250 °C, and at 300 °C after 10 min, the measurement and the calculation agree in sign in {agree} of {n_cmp} comparisons of *C. protothecoides* with the two others, and in {agree3} of {n3} comparisons of *Nannochloropsis* with *Scenedesmus*. "
     f"At 350 °C, where the paper prints standard deviations of three runs, the mean difference with *Scenedesmus* is {D['pair_350_af']:.1f} wt% per ash-free mass with a standard error of {D['pair_350_se_af']:.1f} "
-    f"({D['pair_350']:.1f} and {D['pair_350_se']:.1f} per dry mass). The {n11} differences of a pair come from one batch of each alga, and both pairs share *C. protothecoides*: they are not independent tests.\n\n"
+    f"({D['pair_350']:.1f} and {D['pair_350_se']:.1f} per dry mass). The {n11} differences of a pair compare one feedstock per alga, and both pairs share *C. protothecoides*: they are not independent tests.\n\n"
     f"The calculated yields come out alike because biocrude and dissolved products exchange (k3 and k4) and bring every start to the same split. For example, after 12 min at 350 °C pure protein and pure lipid give "
     f"{pw[0]:.1f} and {pw[1]:.1f} wt% biocrude with the exchange and {po[0]:.1f} and {po[1]:.1f} without it (k3 = k4 = 0). From 12 min on, 100 wt% of protein, lipid, carbohydrate, dissolved products or biocrude "
     f"at the start all give the same biocrude to within {D['five_starts']:.1f} wt%. What is left between two algae is mainly the sum of their start: {tot[M.CPR]:.1f} wt% of the ash-free mass for *C. protothecoides* and "
@@ -540,6 +573,22 @@ display(Markdown(
     f"{no_ex_meas[0]:+.1f} and {no_ex_meas[1]:+.1f} wt% at 350 and 400 °C from the measured starts, and {no_ex_solid[0]:+.1f} and {no_ex_solid[1]:+.1f} with all of the ash-free alga as solids at the start.\n\n"
     f"Beside the sentence on systematic bias quoted in Background: at 350 and 400 °C the yields that the paper calculates lie below the measured biocrude of the lipid-rich alga and above that of the two others on average. "
     f"Three algae do not show that lipid is the cause of the measured difference; the page gives none."))
+
+# %%
+table(["T, °C", "rms to measured biocrude, wt%: constants of 2014 (component order)", "constants of 2017", "spread of the pure feeds after 12 min, wt%: 2014", "2017"],
+      [(T, f"{STUDY.rms_measured(T):.1f}", f"{REFIT.rms_measured(T):.1f}", f"{M.spread(STUDY.m(T), 12.0):.0f}", f"{M.spread(REFIT.m(T), 12.0):.0f}") for T in M.TEMPERATURES])
+table(["mean of the 11 runs, biocrude per ash-free mass, wt%", "measured", "calculated, constants of 2014 (component order)", "calculated, constants of 2017"],
+      [(f"{a} minus {b}", *(f"{v.pair11(a, b, w).mean():+.1f}" for v, w in ((STUDY, "measured"), (STUDY, "calculated"), (REFIT, "calculated"))))
+       for a, b in ((M.CPR, M.SCE), (M.CPR, M.NAN), (M.NAN, M.SCE))])
+assert D["refit_cs_mean"] < 0 < D["refit_cn_mean"]
+display(Markdown(
+    f"With the constants of the 2017 paper, from the same measured starts, *C. protothecoides* comes out on average {-D['refit_cs_mean']:.1f} wt% below *Scenedesmus* and {D['refit_cn_mean']:.1f} wt% above *Nannochloropsis* over the {n11} runs, ash-free "
+    f"(measured: about {D['k8_measured_1']:.0f} above both), and the composition matters for longer: the spread of the pure feeds after 12 min at 350 °C is {D['refit_spread_350']:.0f} wt% instead of {M.spread(STUDY.m(350), 12.0):.0f} "
+    f"(its k3 and k4 at 350 °C are {REFIT.m(350)[3, 4]:.3f} and {REFIT.m(350)[4, 3]:.3f} 1/min, against {STUDY.m(350)[3, 4]:.2f} and {STUDY.m(350)[4, 3]:.2f}). "
+    "The 2017 paper does not print the start it used (main text searched), so this is no judgement of its fit; for the data of 2014 it reports a sum of squares "
+    "\"similar to the performance with the parameters in Valdez et al. (2014)\" (p. 146). "
+    "Its conclusion on lipid-rich algae, \"HTL of microalgae D gives the highest biocrude yields\" (50 wt%, p. 149), is a calculated statement on four hypothetical compositions; "
+    "the paper adds that their composition \"had just a modest effect on the maximum biocrude yields obtainable from HTL\"."))
 
 # %% [markdown]
 # ### 5. Does this also hold in a continuous unit?
@@ -653,16 +702,20 @@ claims.bound("k11_printed_form", D["k11_printed_form"], min=2.0, unit="wt%", **B
 claims.bound("sum_of_lumps", ident, max=1e-9, basis="identity", structural=True, note="Eqs. 1 to 6 conserve the sum by construction")
 VALUES = ("bound_250", "bound_300", "left_250", "left_300", "slow_rate", "slow_share", "miss_printed_250", "miss_printed_300", "rms_250_component", "rms_250_printed",
           "rms_300_component", "rms_300_printed", "squares_component", "squares_printed", "fade_earliest", "spread_12", "pair_350", "pair_350_se", "nan_400_1min",
-          "bound_300_round", "round_spread_12", "round_fade", "five_starts", "pe_limit_350", "pe_limit_400", "pair_350_af", "pair_350_se_af", "k11_all", "eq5_miss_400")
+          "bound_300_round", "round_spread_12", "round_fade", "five_starts", "pe_limit_350", "pe_limit_400", "pair_350_af", "pair_350_se_af", "k11_all", "eq5_miss_400",
+          "order_cp_250_component", "order_cp_250_printed", "order_shift_250", "refit_carb_250", "refit_carb_300", "refit_cs_mean", "refit_cn_mean", "refit_rms_250", "refit_rms_400",
+          "refit_spread_350")
 for name in VALUES:
     claims.value(name, D[name], rtol=0.005 if name == "bound_250" else 0.02)
 
 # %%
 BASE = M.Config()
+REFIT_CLAIMS = ["refit_carb_250", "refit_carb_300", "refit_cs_mean", "refit_cn_mean", "refit_rms_250", "refit_rms_400", "refit_spread_350"]
 ROWS = {
     "the two row orders exchanged": (replace(BASE, component="printed", printed="component"),
         ["k1_ratio_250", "k1_ratio_300", "k2_miss_250", "k2_miss_300", "k2_miss_fig2", "k3_rank", "k3_next", "k4_component", "k4_printed", "k7_fade_300", "bound_250",
-         "bound_300", "miss_printed_250", "miss_printed_300", "rms_250_component", "rms_250_printed", "rms_300_component", "rms_300_printed", "squares_component", "squares_printed"]),
+         "bound_300", "miss_printed_250", "miss_printed_300", "rms_250_component", "rms_250_printed", "rms_300_component", "rms_300_printed", "squares_component", "squares_printed",
+         "order_cp_250_component", "order_cp_250_printed", "order_shift_250"]),
     "k2p and k2l exchanged in the component order": (replace(BASE, component="component, k2p and k2l exchanged"), ["k2_miss_250", "k2_miss_300", "k3_rank"]),
     "orders ranked at 400 °C only": (replace(BASE, rank_T=(400,)), ["k3_rank", "k3_next"]),
     "measured biocrude of one run only (C. protothecoides, first time)": (replace(BASE, runs="C. protothecoides, first time"), ["k5_max"]),
@@ -678,6 +731,8 @@ ROWS = {
     "Pe 100 in place of Pe 1": (replace(BASE, mixed_Pe=100.0), ["k10_mixed"]),
     "Eq. 5 as printed in the check of the other form": (replace(BASE, k11_eq5="printed"), ["k11_aqueous", "k11_all"]),
     "Eq. 5 with the carbohydrate constant on the dissolved products in place of the printed form": (replace(BASE, eq5="aqueous"), ["k11_printed_form", "eq5_miss_400"]),
+    "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol": (replace(BASE, ea_factor=4.184), REFIT_CLAIMS),
+    "natural logarithm in place of the decimal logarithm of A in the 2017 constants": (replace(BASE, log_base=np.e), REFIT_CLAIMS),
     "rounding of the constants five times larger (sensitivity)": (replace(BASE, round_scale=5.0), ["bound_250_round", "bound_300_round", "round_spread_12", "round_fade"]),
 }
 claims.define_rows(ROWS)
@@ -691,7 +746,8 @@ table(["defect", "claim", "page", "with the defect", "its check"], out)
 # %%
 # The numbers typed in the opening and in the text
 for text, name in (("at most 3 %", "bound_250_round"), ("18 %", "left_250"), ("at most 2", "k2_miss_250"), ("at most 2", "k2_miss_300"), ("at most 3", "k8_calc_max"),
-                   ("7", "k8_measured_1"), ("7", "k8_measured_2"), ("3.9", "rms_250_component"), ("4.8", "rms_250_printed"), ("0.031", "slow_rate")):
+                   ("7", "k8_measured_1"), ("7", "k8_measured_2"), ("3.9", "rms_250_component"), ("4.8", "rms_250_printed"), ("0.031", "slow_rate"),
+                   ("26", "order_cp_250_component"), ("19", "order_cp_250_printed")):
     claims.says(text, name)
 
 # %% [markdown]
@@ -711,15 +767,16 @@ for text, name in (("at most 3 %", "bound_250_round"), ("18 %", "left_250"), ("a
 # that do not add to 1 and for a start in fractions. It warns outside the times of the runs and where the model should not
 # rank algae: at 300 °C from 20 min and at 350 and 400 °C at any time. A start that still holds the ash cannot
 # be seen: take the ash from the solids first (93 - 7 = 86 for *C. protothecoides*); the yields otherwise come out too high,
-# as the second line below shows.
+# as the second line below shows. The start must come from the same solvent as the runs (dichloromethane, p. 124). The yields come
+# back on the basis of the start: wt% of the dry alga when it is given so, as in Table 2, with the ash out of the solids but not of the basis.
 
 # %%
-def show(*args):
-    """One call of batch_yields with its warnings as plain text."""
+def show(*args, fn=None):
+    """One call of batch_yields (or of ``fn``) with its warnings as plain text."""
     with warnings.catch_warnings(record=True) as w:
         warnings.simplefilter("always")
         try:
-            y = M.batch_yields(K, *args)
+            y = fn(*args) if fn else M.batch_yields(K, *args)
             print(args, {k: round(v, 1) for k, v in y.items()}, *("\n   warning: " + str(q.message) for q in w))
         except ValueError as e:
             print(args, "\n   raises:", e)
@@ -732,6 +789,7 @@ show(0.12, 0.57, 0.31, 300, 20, (86, 0.88, 2.9))      # 300 °C from 20 min: do 
 show(0.50, 0.20, 0.30, 350, 20, (80, 5, 5))           # an invented alga: do not rank with this number
 show(0.50, 0.20, 0.30, 325, 20, (80, 5, 5))           # no column at 325 °C
 show(0.50, 0.20, 0.20, 300, 20, (80, 5, 5))           # fractions add to 0.9
+show(0.12, 0.57, 0.31, 325, 20, (86, 0.88, 2.9), fn=lambda *a: M.batch_yields_arrhenius(DATA.arrhenius, *a))   # constants of 2017: any temperature
 
 # %%
 with warnings.catch_warnings():
@@ -739,23 +797,29 @@ with warnings.catch_warnings():
     ex = {T: M.batch_yields(K, 0.12, 0.57, 0.31, T, 20, (86, 0.88, 2.9))["biocrude"] for T in (300, 350, 400)}
     four = [M.batch_yields(K, 0.40, 0.25, 0.35, 250, 20, s)["biocrude"]
             for s in (*(start[a, 250] for a in M.ALGAE), (sum(start[M.CPR, 250]), 0.0, 0.0))]
+    y325 = M.batch_yields_arrhenius(DATA.arrhenius, 0.12, 0.57, 0.31, 325, 20, (86, 0.88, 2.9))["biocrude"]
 cmp = {(T, w): [STUDY.pair(M.CPR, b, w, (T,), "ash-free") for b in (M.SCE, M.NAN)] for T in (250, 300) for w in ("measured", "calculated")}
 assert all((v < 0).all() for w in ("measured", "calculated") for v in cmp[250, w]), "250 °C: the lipid-rich alga is not below the others"
 meas3, calc3 = [v[1:] for v in cmp[300, "measured"]], [v[1:] for v in cmp[300, "calculated"]]
+ns = {w: STUDY.pair(M.NAN, M.SCE, w, (250,), "ash-free") for w in ("measured", "calculated")}
+agree_ns = int((np.sign(ns["measured"]) == np.sign(ns["calculated"])).sum())
+rms17 = [REFIT.rms_measured(T) for T in M.TEMPERATURES]
 share = {T: np.mean(M.pure_biocrude(STUDY.m(T), 12.0)) / 100 for T in (350, 400)}
 display(Markdown(
     f"- **At 250 °C** (runs from 20 min) use the component order, the composition of your alga and its own extraction at room temperature; the paper gives no rule for an alga without one. "
-    f"The start matters: for one alga (0.40, 0.25, 0.35; 20 min) four starts (the three algae of the paper, and all of it solids) gave {min(four):.0f} to {max(four):.0f} wt% biocrude. "
-    f"The model puts the lipid-rich alga below the two others at all four times, as measured.\n"
-    f"- **At 300 °C** the same holds at 10 min only. From 20 min on the measured order is reversed in {sum((v > 0).sum() for v in meas3)} of {sum(len(v) for v in meas3)} comparisons "
-    f"(*C. protothecoides* gave on average {meas3[0].mean():.1f} and {meas3[1].mean():.1f} wt% more per ash-free mass than *Scenedesmus* and *Nannochloropsis*) "
-    f"and the calculated one in {sum((v > 0).sum() for v in calc3)} of them (the model gives it {-calc3[0].mean():.1f} and {-calc3[1].mean():.1f} wt% less).\n"
-    f"- **At 350 and 400 °C from 12 min on**, the model gives every alga nearly the same biocrude per ash-free mass: the composition leaves at most about {D['spread_12']:.0f} wt%. "
+    f"The start matters: for one alga (0.40, 0.25, 0.35; 20 min) four starts (the three algae of the paper, and {sum(start[M.CPR, 250]):.1f} wt% solids with nothing extracted) gave {min(four):.0f} to {max(four):.0f} wt% biocrude. "
+    f"The model puts the lipid-rich alga below the two others at all four times, as measured. It does not rank the two protein-rich algae: the sign agrees in {agree_ns} of {len(ns['measured'])} runs.\n"
+    f"- **At 300 °C** the same holds at 10 min only. From 20 min on *C. protothecoides* gave more biocrude per ash-free mass than each of the two others in {sum((v > 0).sum() for v in meas3)} of {sum(len(v) for v in meas3)} comparisons "
+    f"(on average {meas3[0].mean():.1f} wt% more than *Scenedesmus* and {meas3[1].mean():.1f} more than *Nannochloropsis*), while the model gives it less in {sum((v < 0).sum() for v in calc3)} of them "
+    f"({-calc3[0].mean():.1f} and {-calc3[1].mean():.1f} wt% less on average).\n"
+    f"- **At 350 and 400 °C from 12 min on**, the model with the constants of 2014 gives every alga nearly the same biocrude per ash-free mass: the composition leaves at most about {D['spread_12']:.0f} wt%. "
     f"A difference in the sum of the start (solids without ash, dissolved products and biocrude) stays, times about {share[350]:.2f} at 350 °C and {share[400]:.2f} at 400 °C. To rank algae there, measure.\n"
     f"- **In a continuous unit** the same holds near plug flow: at a mean time of 12 min the spread stays below 3.1 wt% for Pe above about {D['pe_limit_350']:.0f} at 350 °C and {D['pe_limit_400']:.0f} at 400 °C. "
     f"For strong mixing use `tube_exact` or `Tube` with your own mean time and Peclet number.\n"
-    f"- **Between two temperatures** compute both neighbouring columns and report both: the paper gives no rule between them, and the yield does not rise steadily "
-    f"({ex[300]:.0f}, {ex[350]:.0f} and {ex[400]:.0f} wt% at 300, 350 and 400 °C for the example alga at 20 min).\n"
+    f"- **Between two temperatures** compute both neighbouring columns and report both: the paper of 2014 gives no rule between them, and the yield does not rise steadily "
+    f"({ex[300]:.0f}, {ex[350]:.0f} and {ex[400]:.0f} wt% at 300, 350 and 400 °C for the example alga at 20 min). The paper of 2017 gives a rule, with other constants: `arrhenius_constants` returns them at any "
+    f"temperature from 250 to 400 °C and `batch_yields_arrhenius` uses them ({y325:.0f} wt% biocrude for the example alga at 325 °C and 20 min). Their biocrude lies {min(rms17):.1f} to {max(rms17):.1f} wt% (rms) "
+    f"from the measured biocrude of the three algae (section 4), and they do not give the measured ranking of these algae either.\n"
     "- **Do not use it** below 10 min (20 min at 250 °C), or as evidence that lipid gives more or less biocrude."))
 
 # %% [markdown]
