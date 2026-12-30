@@ -1,0 +1,137 @@
+alga,T_C,t_min,product,yield_wt_pct,sd_wt_pct,printed
+C. protothecoides,,0,solids,93,,value
+C. protothecoides,,0,aqueous,0.88,,value
+C. protothecoides,,0,biocrude,2.9,,value
+C. protothecoides,,0,gas,,,not measurable
+Scenedesmus,,0,solids,89,,value
+Scenedesmus,,0,aqueous,2.78,,value
+Scenedesmus,,0,biocrude,8.2,,value
+Scenedesmus,,0,gas,,,not measurable
+C. protothecoides,250,20,solids,8.6,,value
+C. protothecoides,250,20,aqueous,64,,value
+C. protothecoides,250,20,biocrude,27,,value
+C. protothecoides,250,20,gas,,,not measurable
+Scenedesmus,250,20,solids,13,,value
+Scenedesmus,250,20,aqueous,57,,value
+Scenedesmus,250,20,biocrude,29,,value
+Scenedesmus,250,20,gas,0.58,,value
+C. protothecoides,250,30,solids,18,,value
+C. protothecoides,250,30,aqueous,54,,value
+C. protothecoides,250,30,biocrude,28,,value
+C. protothecoides,250,30,gas,,,not measurable
+Scenedesmus,250,30,solids,16,,value
+Scenedesmus,250,30,aqueous,43,,value
+Scenedesmus,250,30,biocrude,40,,value
+Scenedesmus,250,30,gas,0.78,,value
+C. protothecoides,250,60,solids,13,,value
+C. protothecoides,250,60,aqueous,64,,value
+C. protothecoides,250,60,biocrude,23,,value
+C. protothecoides,250,60,gas,,,not measurable
+Scenedesmus,250,60,solids,16,,value
+Scenedesmus,250,60,aqueous,49,,value
+Scenedesmus,250,60,biocrude,31,,value
+Scenedesmus,250,60,gas,3.3,,value
+C. protothecoides,250,90,solids,24,,value
+C. protothecoides,250,90,aqueous,49,,value
+C. protothecoides,250,90,biocrude,27,,value
+C. protothecoides,250,90,gas,,,not measurable
+Scenedesmus,250,90,solids,11,,value
+Scenedesmus,250,90,aqueous,51,,value
+Scenedesmus,250,90,biocrude,38,,value
+Scenedesmus,250,90,gas,0.47,,value
+C. protothecoides,300,10,solids,16,,value
+C. protothecoides,300,10,aqueous,49,,value
+C. protothecoides,300,10,biocrude,30,,value
+C. protothecoides,300,10,gas,4.3,,value
+Scenedesmus,300,10,solids,14,,value
+Scenedesmus,300,10,aqueous,48,,value
+Scenedesmus,300,10,biocrude,39,,value
+Scenedesmus,300,10,gas,0.0063,,value
+C. protothecoides,300,20,solids,13,,value
+C. protothecoides,300,20,aqueous,43,,value
+C. protothecoides,300,20,biocrude,43,,value
+C. protothecoides,300,20,gas,1.5,,value
+Scenedesmus,300,20,solids,15,,value
+Scenedesmus,300,20,aqueous,47,,value
+Scenedesmus,300,20,biocrude,38,,value
+Scenedesmus,300,20,gas,,,not measurable
+C. protothecoides,300,40,solids,7.4,,value
+C. protothecoides,300,40,aqueous,47,,value
+C. protothecoides,300,40,biocrude,46,,value
+C. protothecoides,300,40,gas,,,not measurable
+Scenedesmus,300,40,solids,13,,value
+Scenedesmus,300,40,aqueous,47,,value
+Scenedesmus,300,40,biocrude,41,,value
+Scenedesmus,300,40,gas,,,not measurable
+C. protothecoides,300,60,solids,8.4,,value
+C. protothecoides,300,60,aqueous,46,,value
+C. protothecoides,300,60,biocrude,46,,value
+C. protothecoides,300,60,gas,,,not measurable
+Scenedesmus,300,60,solids,9.5,,value
+Scenedesmus,300,60,aqueous,49,,value
+Scenedesmus,300,60,biocrude,34,,value
+Scenedesmus,300,60,gas,7.7,,value
+C. protothecoides,350,10,solids,5.6,0.6,value
+C. protothecoides,350,10,aqueous,47,8,value
+C. protothecoides,350,10,biocrude,44,7,value
+C. protothecoides,350,10,gas,4.1,2.4,value
+Scenedesmus,350,10,solids,9.6,2.8,value
+Scenedesmus,350,10,aqueous,48,2,value
+Scenedesmus,350,10,biocrude,41,4,value
+Scenedesmus,350,10,gas,1.9,1.7,value
+C. protothecoides,350,20,solids,5.0,0.9,value
+C. protothecoides,350,20,aqueous,44,2,value
+C. protothecoides,350,20,biocrude,48,1,value
+C. protothecoides,350,20,gas,3.4,0.1,value
+Scenedesmus,350,20,solids,10,2,value
+Scenedesmus,350,20,aqueous,51,5,value
+Scenedesmus,350,20,biocrude,35,7,value
+Scenedesmus,350,20,gas,3.3,0.5,value
+C. protothecoides,350,40,solids,5.0,0.8,value
+C. protothecoides,350,40,aqueous,45,4,value
+C. protothecoides,350,40,biocrude,46,3,value
+C. protothecoides,350,40,gas,4.0,3.1,value
+Scenedesmus,350,40,solids,8.4,1.7,value
+Scenedesmus,350,40,aqueous,53,3,value
+Scenedesmus,350,40,biocrude,37,6,value
+Scenedesmus,350,40,gas,1.9,1.7,value
+C. protothecoides,350,60,solids,3.9,0.1,value
+C. protothecoides,350,60,aqueous,41,10,value
+C. protothecoides,350,60,biocrude,45,4,value
+C. protothecoides,350,60,gas,10,9,value
+Scenedesmus,350,60,solids,11,4,value
+Scenedesmus,350,60,aqueous,44,13,value
+Scenedesmus,350,60,biocrude,42,10,value
+Scenedesmus,350,60,gas,3.7,1.0,value
+C. protothecoides,400,10,solids,4.1,,value
+C. protothecoides,400,10,aqueous,49,,value
+C. protothecoides,400,10,biocrude,44,,value
+C. protothecoides,400,10,gas,3.1,,value
+Scenedesmus,400,10,solids,6.1,,value
+Scenedesmus,400,10,aqueous,52,,value
+Scenedesmus,400,10,biocrude,34,,value
+Scenedesmus,400,10,gas,8.4,,value
+C. protothecoides,400,20,solids,3.3,,value
+C. protothecoides,400,20,aqueous,48,,value
+C. protothecoides,400,20,biocrude,43,,value
+C. protothecoides,400,20,gas,5.0,,value
+Scenedesmus,400,20,solids,11,,value
+Scenedesmus,400,20,aqueous,49,,value
+Scenedesmus,400,20,biocrude,31,,value
+Scenedesmus,400,20,gas,9.7,,value
+C. protothecoides,400,30,solids,4.1,,value
+C. protothecoides,400,30,aqueous,56,,value
+C. protothecoides,400,30,biocrude,35,,value
+C. protothecoides,400,30,gas,5.0,,value
+Scenedesmus,400,30,solids,6.3,,value
+Scenedesmus,400,30,aqueous,62,,value
+Scenedesmus,400,30,biocrude,30,,value
+Scenedesmus,400,30,gas,0.92,,value
+C. protothecoides,400,40,solids,3.1,,value
+C. protothecoides,400,40,aqueous,51,,value
+C. protothecoides,400,40,biocrude,40,,value
+C. protothecoides,400,40,gas,6.1,,value
+Scenedesmus,400,40,solids,8.1,,value
+Scenedesmus,400,40,aqueous,62,,value
+Scenedesmus,400,40,biocrude,29,,value
+Scenedesmus,400,40,gas,0.18,,value

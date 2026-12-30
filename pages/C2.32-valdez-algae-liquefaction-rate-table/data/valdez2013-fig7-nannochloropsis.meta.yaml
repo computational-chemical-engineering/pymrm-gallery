@@ -1,0 +1,39 @@
+dataset_id: valdez2013-fig7-nannochloropsis
+title: 'Fig. 7 of Valdez and Savage (2013): measured yields of Nannochloropsis'
+status: complete
+source:
+  authors:
+  - Valdez, P. J.
+  - Savage, P. E.
+  year: 2013
+  title: A reaction network for the hydrothermal liquefaction of Nannochloropsis sp.
+  container: Algal Research 2, 416-425
+  doi: 10.1016/j.algal.2013.08.002
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 7a-d, journal page 421
+  tool: poppler pdftocairo -svg and the script extract_vectors.py (Python standard library, kept outside this repository)
+  procedure: 'The figure is a vector drawing in the PDF, so no pixel is measured: marker centres and curve nodes are path
+    coordinates and the axes are the drawn frame. Triangles are read at the centroid.'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+  resolution: vector coordinates of the PDF, no pixels
+  estimated_error: +-0.05 wt%
+  completeness: all 110 markers, with t = 0 and 90 min; the calculated curves are not stored
+conditions: 250, 300, 350, 400 C; 15 wt% slurry; solids without the 3 wt% ash. The points at t = 0 are the start values
+  of the model.
+columns:
+- name: T_C
+  unit: degC
+  description: temperature
+- name: t_min
+  unit: min
+  description: holding time
+- name: product
+  unit: '-'
+  description: solids, aqueous, light biocrude, heavy biocrude or gas
+- name: yield_wt_pct
+  unit: wt%
+  description: yield on dry alga

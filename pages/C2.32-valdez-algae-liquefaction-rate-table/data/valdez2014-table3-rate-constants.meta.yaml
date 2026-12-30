@@ -1,0 +1,27 @@
+dataset_id: valdez2014-table3-rate-constants
+title: "Table 3 of Valdez, Tocco and Savage (2014): rate constants, rows and labels as printed"
+status: complete
+source:
+  authors: ["Valdez, P. J.", "Tocco, V. J.", "Savage, P. E."]
+  year: 2014
+  title: "A general kinetic model for the hydrothermal liquefaction of microalgae"
+  container: "Bioresource Technology 163, 123-127"
+  doi: 10.1016/j.biortech.2014.04.013
+  access: >
+    Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no table image is reproduced)"
+acquisition:
+  method: transcribed
+  figure: "Table 3, journal page 127"
+  resolution: "as printed"
+  operator: "Claude Opus 5.6 (assisted), read from the page image"
+  date: 2026-12-30
+  estimated_error: "half a unit of the last printed digit"
+conditions: "first-order constants fitted within 0 to 0.35 1/min (p. 126); AP = aqueous-phase products"
+columns:
+  - {name: path, unit: "-", description: "row label as printed"}
+  - {name: reaction, unit: "-", description: "reaction as printed"}
+  - {name: k_250, unit: "1/min", description: "rate constant at 250 C, digits as printed"}
+  - {name: k_300, unit: "1/min", description: "rate constant at 300 C, digits as printed"}
+  - {name: k_350, unit: "1/min", description: "rate constant at 350 C, digits as printed"}
+  - {name: k_400, unit: "1/min", description: "rate constant at 400 C, digits as printed"}

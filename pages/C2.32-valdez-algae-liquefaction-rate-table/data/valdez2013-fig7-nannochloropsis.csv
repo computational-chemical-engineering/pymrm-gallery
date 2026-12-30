@@ -1,0 +1,111 @@
+T_C,t_min,product,yield_wt_pct
+250,0,aqueous,20.139
+250,0,gas,0.001
+250,0,heavy biocrude,0.893
+250,0,light biocrude,6.079
+250,0,solids,69.885
+250,20,aqueous,46.119
+250,20,gas,0.001
+250,20,heavy biocrude,17.247
+250,20,light biocrude,16.226
+250,20,solids,17.415
+250,30,aqueous,53.081
+250,30,gas,0.762
+250,30,heavy biocrude,18.004
+250,30,light biocrude,16.424
+250,30,solids,8.741
+250,60,aqueous,50.063
+250,60,gas,0.393
+250,60,heavy biocrude,23.694
+250,60,light biocrude,18.136
+250,60,solids,4.794
+250,90,aqueous,60.128
+250,90,gas,0.579
+250,90,heavy biocrude,20.566
+250,90,light biocrude,12.709
+250,90,solids,3.074
+300,0,aqueous,22.866
+300,0,gas,0.001
+300,0,heavy biocrude,2.497
+300,0,light biocrude,6.469
+300,0,solids,65.502
+300,10,aqueous,50.421
+300,10,gas,1.174
+300,10,heavy biocrude,24.745
+300,10,light biocrude,17.409
+300,10,solids,3.332
+300,20,aqueous,51.409
+300,20,gas,1.022
+300,20,heavy biocrude,22.533
+300,20,light biocrude,17.245
+300,20,solids,4.794
+300,40,aqueous,50.681
+300,40,gas,7.154
+300,40,heavy biocrude,21.096
+300,40,light biocrude,18.005
+300,40,solids,0.067
+300,60,aqueous,54.393
+300,60,gas,1.674
+300,60,heavy biocrude,20.566
+300,60,light biocrude,20.201
+300,60,solids,0.186
+300,90,aqueous,54.813
+300,90,gas,3.387
+300,90,heavy biocrude,18.624
+300,90,light biocrude,20.403
+300,90,solids,-0.015
+350,0,aqueous,24.700
+350,0,gas,0.000
+350,0,heavy biocrude,4.602
+350,0,light biocrude,8.899
+350,0,solids,58.808
+350,10,aqueous,48.526
+350,10,gas,2.843
+350,10,heavy biocrude,24.744
+350,10,light biocrude,17.538
+350,10,solids,3.332
+350,20,aqueous,52.570
+350,20,gas,2.551
+350,20,heavy biocrude,20.468
+350,20,light biocrude,19.410
+350,20,solids,2.019
+350,40,aqueous,50.240
+350,40,gas,4.265
+350,40,heavy biocrude,19.643
+350,40,light biocrude,22.725
+350,40,solids,0.174
+350,60,aqueous,51.402
+350,60,gas,5.940
+350,60,heavy biocrude,16.854
+350,60,light biocrude,23.680
+350,60,solids,-0.021
+350,90,aqueous,53.225
+350,90,gas,1.964
+350,90,heavy biocrude,17.896
+350,90,light biocrude,24.634
+350,90,solids,-0.021
+400,0,aqueous,24.700
+400,0,gas,0.000
+400,0,heavy biocrude,2.789
+400,0,light biocrude,4.661
+400,0,solids,64.854
+400,10,aqueous,46.047
+400,10,gas,11.493
+400,10,heavy biocrude,15.411
+400,10,light biocrude,22.562
+400,10,solids,1.487
+400,20,aqueous,48.777
+400,20,gas,10.104
+400,20,heavy biocrude,12.350
+400,20,light biocrude,25.618
+400,20,solids,0.174
+400,30,aqueous,55.575
+400,30,gas,9.224
+400,30,heavy biocrude,11.721
+400,30,light biocrude,21.906
+400,30,solids,-0.021
+400,40,aqueous,52.981
+400,40,gas,12.872
+400,40,heavy biocrude,10.817
+400,40,light biocrude,21.673
+400,40,solids,-0.021

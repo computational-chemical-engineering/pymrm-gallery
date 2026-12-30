@@ -1,0 +1,52 @@
+dataset_id: valdez2014-fig3-parity
+title: 'Fig. 3 of Valdez, Tocco and Savage (2014): calculated and measured yields, 185 markers read'
+status: complete
+source:
+  authors:
+  - Valdez, P. J.
+  - Tocco, V. J.
+  - Savage, P. E.
+  year: 2014
+  title: A general kinetic model for the hydrothermal liquefaction of microalgae
+  container: Bioresource Technology 163, 123-127
+  doi: 10.1016/j.biortech.2014.04.013
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 3, journal page 127
+  tool: poppler pdftocairo -svg and the script extract_vectors.py (Python standard library, kept outside this repository)
+  procedure: 'The figure is a vector drawing in the PDF, so no pixel is measured: marker centres and curve nodes are path
+    coordinates and the axes are the drawn frame. Temperature, alga and time are not marked in the figure: they follow from
+    the drawing order (250, 300, 350, 400 C; in each Nannochloropsis, C. protothecoides, Scenedesmus; in each the four times),
+    checked for the two new algae against Table 2 (all 128 ordinates within 0.55 wt%) and for Nannochloropsis against Fig.
+    7 of the 2013 paper. Gas triangles are read at the centroid.'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+  resolution: vector coordinates of the PDF, no pixels
+  estimated_error: +-0.05 wt%; a solids marker cut off at the origin is stored as 0.00 with an empty colour
+  completeness: 192 rows (48 per product); 185 markers read, seven solids markers cut off at the origin set to 0; error bars
+    not stored
+conditions: 250 to 400 C, 10 to 90 min, 15 wt% slurry. Solids without ash (negative set to 0 by the authors).
+columns:
+- name: T_C
+  unit: degC
+  description: temperature
+- name: alga
+  unit: '-'
+  description: species
+- name: t_min
+  unit: min
+  description: holding time
+- name: product
+  unit: '-'
+  description: solids, aqueous, biocrude or gas
+- name: model_wt_pct
+  unit: wt%
+  description: 'abscissa: yield calculated by the authors'
+- name: measured_wt_pct
+  unit: wt%
+  description: 'ordinate: measured yield'
+- name: colour
+  unit: '-'
+  description: colour of the marker in the PDF
