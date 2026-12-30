@@ -36,7 +36,7 @@ also_read:
   - authors: ["Hoff, K. A."]
     year: 2003
     container: "Dr.ing. thesis, Norwegian University of Science and Technology, https://hdl.handle.net/11250/248056"
-    note: "Points of Lee et al., Jou et al. and Shen and Li (Figs. 4.5, 4.7, 4.13); the Lee et al. of his reference list is J. Appl. Chem. Biotechnol. 26, 541-549 (1976), not the article cited by Gabrielsen et al. (ref. 22, Can. J. Chem. Eng. 54, 214); published bicarbonate constant (Eqs. A1.13 and A1.14, p. 203); two-reaction scheme (pp. 57-62); loading and range of his model (pp. 68, 72)."
+    note: "Points of Lee et al., Jou et al. and Shen and Li (Figs. 4.5, 4.7, 4.13); the Lee et al. of his reference list is J. Appl. Chem. Biotechnol. 26, 541-549 (1976), not the article cited by Gabrielsen et al. (ref. 22, Can. J. Chem. Eng. 54, 214); published bicarbonate constant (Eqs. A1.13 and A1.14, p. 203); scheme with bicarbonate and carbonate (pp. 57-62); loading and range of his model (pp. 68, 72)."
   - authors: ["Notz, R.", "Mangalapally, H. P.", "Hasse, H."]
     year: 2012
     container: "International Journal of Greenhouse Gas Control 6, 84-112"
@@ -81,5 +81,5 @@ caveats: >
   Four of the five sets of measurements are digitised. At 60 C three of the four sets agree closely and the loadings of Jou are
   higher; the largest excess is against Jou, which the authors took as the newest source. The added constant is an apparent one,
   one equilibrium constant fitted as a function of temperature (two numbers) with the printed constants kept. The advice to use one
-  form for the whole column was tested on the same sets that it was set on, at 40, 60 and 80 C only, and can ask for too little solvent: up to 5 <!-- claim: rule_short_30 --> % at 30 wt% and 9 <!-- claim: rule_short_15 --> % at 15 wt% (40 and 60 C), 5 <!-- claim: adv80_short_min --> to 13 <!-- claim: adv80_short_max --> % at 80 C and 3 to 5 kPa. The functions accept 25 to 120 C; that is the range in which they compute, not one in which the advice was tested. The absorber has one
+  form for the whole column was tested on the same sets that it was set on, at 40, 60 and 80 C and for one set at 100 C, and can ask for too little solvent. With a lean loading of 0.2: up to 5 <!-- claim: rule_short_30 --> % at 30 wt% and 9 <!-- claim: rule_short_15 --> % at 15 wt% (40 and 60 C), 5 <!-- claim: adv80_short_min --> to 13 <!-- claim: adv80_short_max --> % at 80 C and 3 to 5 kPa; a higher lean loading makes these errors larger. The functions accept 25 to 120 C; that is the range in which they compute, not one in which the advice was tested. The absorber has one
   temperature and one coefficient. At 60 C and 3 to 4 kPa the difference with two sets is within the error of a loading.

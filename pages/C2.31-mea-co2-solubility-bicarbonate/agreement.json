@@ -243,6 +243,16 @@
       "value": 0.7621001339018529,
       "rtol": 0.001
     },
+    "fig2_hot_min": {
+      "kind": "value",
+      "value": 0.5849341779283739,
+      "rtol": 0.005
+    },
+    "fig2_hot_max": {
+      "kind": "value",
+      "value": 1.0600968459663973,
+      "rtol": 0.005
+    },
     "adv100_sets": {
       "kind": "exact",
       "value": 1,
@@ -615,37 +625,49 @@
     },
     "refit_wide": {
       "kind": "bound",
-      "value": 0.018566458655986724,
+      "value": 0.018566458656217255,
       "min": 0.01,
       "basis": "chosen",
       "note": "A, B, C refitted to 38 points, scored on the window"
     },
     "refit_window": {
       "kind": "bound",
-      "value": 0.011560630703158714,
+      "value": 0.011560630703121315,
       "min": 0.01,
       "basis": "chosen",
       "note": "A, B, C refitted to the window itself"
     },
     "refit_wide_bicarbonate": {
       "kind": "value",
-      "value": 0.006552028588378622,
+      "value": 0.006552028752444215,
       "rtol": 0.02
     },
     "refit_window_bicarbonate": {
       "kind": "value",
-      "value": 0.0041305708526021,
+      "value": 0.0041305708526021044,
       "rtol": 0.02
     },
-    "refit_window_heat": {
+    "refit_window_kept": {
       "kind": "value",
-      "value": -170.79706050926546,
+      "value": 0.013187483466057064,
       "rtol": 0.02
     },
     "refit_window_rest": {
       "kind": "value",
-      "value": 0.2812864522988111,
+      "value": 0.281286452300057,
       "rtol": 0.02
+    },
+    "refit_window_kept_rest": {
+      "kind": "value",
+      "value": 0.2268744311584526,
+      "rtol": 0.02
+    },
+    "fall_slope": {
+      "kind": "bound",
+      "value": -4.127634585349831,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "smallest d ln p / d loading of the two window refits at 30 wt%"
     },
     "dissolved_rms": {
       "kind": "value",
@@ -906,12 +928,6 @@
     "meas_max_60": [
       "0.509"
     ],
-    "dilute_min_pct": [
-      "-3"
-    ],
-    "dilute_max_pct": [
-      "11"
-    ],
     "rule_short_30": [
       "5"
     ],
@@ -1171,6 +1187,16 @@
       "lean loading 0.25 instead of 0.20",
       "80 \u00b0C taken for 100 \u00b0C"
     ],
+    "fig2_hot_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20"
+    ],
+    "fig2_hot_max": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20"
+    ],
     "adv100_sets": [
       "80 \u00b0C taken for 100 \u00b0C"
     ],
@@ -1399,10 +1425,16 @@
       "three times K_h",
       "a tenth of K_h"
     ],
-    "refit_window_heat": [
+    "refit_window_kept": [
       "refit with bicarbonate in the refitted form"
     ],
     "refit_window_rest": [
+      "refit with bicarbonate in the refitted form"
+    ],
+    "refit_window_kept_rest": [
+      "refit with bicarbonate in the refitted form"
+    ],
+    "fall_slope": [
       "refit with bicarbonate in the refitted form"
     ],
     "dissolved_rms": [
@@ -1708,6 +1740,12 @@
     ],
     "shen_60_3": [
       "80 \u00b0C taken for 60 \u00b0C"
+    ],
+    "fig2_hot_min": [
+      "80 \u00b0C taken for 100 \u00b0C"
+    ],
+    "fig2_hot_max": [
+      "80 \u00b0C taken for 100 \u00b0C"
     ],
     "ld_order_min": [
       "averaged face values on the 4 cases above round-off",

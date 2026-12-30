@@ -243,15 +243,28 @@ def fit_reversion(points, cfg=CONFIG, sets=FIT_SETS):
     return float(s.x[0] + 10 * s.x[1]), float(3331.5 * s.x[1])
 
 
-def refit_printed(points, cfg=CONFIG, law="printed"):
-    """Refit A, B and C by least squares in the loading; ``law`` as in :func:`constant_for`."""
-    def conf(x):
-        return replace(cfg, A=x[0] - 1000 * x[1] / 333.15, B=1000 * x[1], C=10 * x[2])
+def refit_printed(points, cfg=CONFIG, law="printed", keep_heat=False):
+    """Refit A, B and C by least squares in the loading; ``law`` as in :func:`constant_for`.
 
-    x0 = [cfg.A + cfg.B / 333.15, cfg.B / 1000, cfg.C / 10]
+    ``keep_heat`` leaves B, and with it the heat of absorption, at its value in ``cfg``."""
+    def conf(x):
+        b = cfg.B / 1000 if keep_heat else x[2]
+        return replace(cfg, A=x[0] - 1000 * b / 333.15, B=1000 * b, C=10 * x[1])
+
+    x0 = [cfg.A + cfg.B / 333.15, cfg.C / 10, cfg.B / 1000][:2 if keep_heat else 3]
     s = least_squares(lambda x: loading_error(points, law, conf(x)), x0, jac="3-point",
-                      x_scale=[1, 1, 1], xtol=1e-12, ftol=1e-12, gtol=1e-12)
+                      xtol=1e-12, ftol=1e-12, gtol=1e-12)
     return conf(s.x)
+
+
+def falling_range(cfg, w=0.30):
+    """Smallest slope of ln p of the printed form, and the loadings between which it is negative (nan if nowhere).
+
+    ``d ln p / d theta = 2/theta + 4/(1 - 2 theta) + C a0`` for Eqs. 11 and 14, for loadings of 0.02 to 0.48."""
+    t = np.linspace(0.02, 0.48, 461)
+    slope = 2 / t + 4 / (1 - 2 * t) + cfg.C * amine_fraction(w)
+    down = t[slope < 0]
+    return (float(slope.min()), *((float(down[0]), float(down[-1])) if down.size else (np.nan, np.nan)))
 
 
 def dissolved_error(points, cfg=CONFIG):
@@ -686,7 +699,11 @@ def study_rivals(cfg, D):
         rms(loading_error(window, "bicarbonate", refit_printed(q, cfg, "bicarbonate"))) for q in (low, window))
     R["refit_window_rest"] = rms(loading_error(rest, "printed", c2))
     R["rest_printed"] = rms(loading_error(rest, "printed", cfg))
-    R["refit_window_heat"] = c2.B * 8.314462618e-3
+    kept = refit_printed(window, cfg, law, keep_heat=True)
+    R["refit_window_kept"] = rms(loading_error(window, law, kept))
+    R["refit_window_kept_rest"] = rms(loading_error(rest, "printed", kept))
+    (free, *R["_fall"]), (held, *R["_fall_kept"]) = falling_range(c2), falling_range(kept)
+    R["fall_slope"] = max(free, held)   # the less negative of the two refits
     R["printed_heat"] = cfg.B * 8.314462618e-3
     err, extra = dissolved_error(P75, cfg)
     R["dissolved_rms"] = rms(err)
@@ -882,13 +899,15 @@ def rule_at_points(cfg, D, T, p_range):
     to that with the measured loading), sorted by set and pressure."""
     P = D["points"]
     z = P[np.isclose(P["T"], T, atol=0.5) & (P.p >= p_range[0]) & (P.p <= p_range[1])].sort_values(["lab", "p"])
-    out = []
-    for x in z.itertuples():
-        a0 = amine_fraction(0.15 if x.lab == "Lee" else 0.30)
-        a, b = (float(solve_loading(x.p, x.T, a0, k, cfg)) for k in (0.0, float(reversion_constant(x.T, cfg))))
-        form, t = ("printed", a) if max(a, b) <= RULE_LIMIT else ("bicarbonate", b)
-        out.append((x.lab, float(x.p), float(x.theta), form, (x.theta - cfg.lean) / (t - cfg.lean)))
-    return out
+    return [(x.lab, float(x.p), float(x.theta), *rule_ratio(x.p, x.T, 0.15 if x.lab == "Lee" else 0.30, x.theta, cfg))
+            for x in z.itertuples()]
+
+
+def rule_ratio(p, T, w, measured, cfg=CONFIG):
+    """Form that the rule takes, and its least solvent rate over that with the measured loading."""
+    a, b = (float(solve_loading(p, T, amine_fraction(w), k, cfg)) for k in (0.0, float(reversion_constant(T, cfg))))
+    form, t = ("printed", a) if max(a, b) <= RULE_LIMIT else ("bicarbonate", b)
+    return form, float((measured - cfg.lean) / (t - cfg.lean))
 
 
 def _nan_extreme(o, f):
@@ -926,6 +945,10 @@ def study_advice(cfg, D):
     R["adv80_n"] = len(near)
     R["adv100_min"], R["adv100_max"] = _range([x[4] for x in R["_adv100"]])
     R["adv100_sets"] = len({x[0] for x in R["_adv100"]})
+    q = D["own"]
+    q = q[(q.figure == 2) & np.isclose(q.T_K, cfg.T_hot) & q.p_CO2_kPa.between(*ADV_TABLE_P)]
+    R["_fig2_hot"] = [(x.p_CO2_kPa, x.loading, *rule_ratio(x.p_CO2_kPa, x.T_K, 0.15, x.loading, cfg)) for x in q.itertuples()]
+    R["fig2_hot_min"], R["fig2_hot_max"] = _range([x[3] for x in R["_fig2_hot"]])
     # dilute gas at the second temperature of the design, 3 and 4 kPa
     d = f[np.isclose(f["T"], cfg.T_design[1]) & f.p.isin((3.0, 4.0)) & (f.w > 0.2)]
     R["dilute_min"], R["dilute_max"] = _range(d.rP)
