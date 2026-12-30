@@ -68,8 +68,8 @@ validation:
 
 adds: >
   To the formula, nothing. pymrm solves the countercurrent column with both inlets given in one Newton solve; at one
-  temperature a quadrature gives the same. The page itself adds the size of the deviation in loading and in solvent rate, and one
-  equilibrium constant for the return of carbamate to bicarbonate, fitted as a function of temperature (two numbers).
+  temperature a quadrature gives the same. Beyond the sources read here the page calculates the size of the deviation in loading and in solvent rate, and fits one
+  equilibrium constant for the return of carbamate to bicarbonate, as a function of temperature (two numbers). Whether others have done so before is not claimed.
 
 agreement: >
   The printed formula returns the drawn curves of the paper within the reading error. At 60 C and 12 kPa it returns a loading inside
@@ -81,5 +81,5 @@ caveats: >
   Four of the five sets of measurements are digitised. At 60 C three of the four sets agree closely and the loadings of Jou are
   higher; the largest excess is against Jou, which the authors took as the newest source. The added constant is an apparent one,
   one equilibrium constant fitted as a function of temperature (two numbers) with the printed constants kept. The advice to use one
-  form for the whole column was tested on the same sets that it was set on, at 40, 60 and 80 C and for one set at 100 C, and can ask for too little solvent. With a lean loading of 0.2: up to 5 <!-- claim: rule_short_30 --> % at 30 wt% and 9 <!-- claim: rule_short_15 --> % at 15 wt% (40 and 60 C), 5 <!-- claim: adv80_short_min --> to 13 <!-- claim: adv80_short_max --> % at 80 C and 3 to 5 kPa; a higher lean loading makes these errors larger. The functions accept 25 to 120 C; that is the range in which they compute, not one in which the advice was tested. The absorber has one
+  form for the whole column was tested on the same sets that it was set on, at 40, 60 and 80 C and, at 100 C, for one set and four markers of the paper's Fig. 2, and can ask for too little solvent. With a lean loading of 0.2: up to 5 <!-- claim: rule_short_30 --> % at 30 wt% and 9 <!-- claim: rule_short_15 --> % at 15 wt% (40 and 60 C), 5 <!-- claim: adv80_short_min --> to 13 <!-- claim: adv80_short_max --> % at 80 C and 3 to 5 kPa; a higher lean loading makes these errors larger. The functions accept 25 to 120 C; that is the range in which they compute, not one in which the advice was tested. The absorber has one
   temperature and one coefficient. At 60 C and 3 to 4 kPa the difference with two sets is within the error of a loading.

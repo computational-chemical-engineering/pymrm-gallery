@@ -770,8 +770,8 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # temperature and with a constant coefficient a quadrature gives the same numbers, as shown. The solver becomes useful once the
 # temperature or the flows vary along the column.
 #
-# The page itself adds the size of the deviation in loading and in solvent rate, and one temperature-dependent equilibrium constant
-# (two fitted numbers) tried on five sets of measurements. The explanation, the reaction and a scheme that holds it are in the sources named above.
+# Beyond the sources read here the page calculates the size of the deviation in loading and in solvent rate, and fits one
+# temperature-dependent equilibrium constant (two numbers), tried on five sets of measurements. Whether others have done so before is not claimed. The explanation, the reaction and a scheme that holds it are in the sources named above.
 
 # %% [markdown]
 # ## Reuse
@@ -781,7 +781,7 @@ _jou = [x for x in B["_adv80"] if x[0] == "Jou"]
 _jou_near = min(_jou, key=lambda x: max(M.ADV_NEAR_P[0] - x[1], x[1] - M.ADV_NEAR_P[1], 0))
 _mid = [x[4] for x in B["_adv80"] if x[0] in ("Shen and Li", "Lee") and 8 <= x[1] <= 15]
 _jou_near = (f"Jou's nearest point, {_jou_near[1]:.1f} kPa, gives {_jou_near[4]:.3f}, and at 8 to 15 kPa the {len(_mid)} points of Shen and Li and Lee "
-             f"lie within {100 * max(abs(x - 1) for x in _mid):.1f} %.")
+             f"lie within {100 * max(abs(x - 1) for x in _mid):.1f} %; Jou's point at {max(_jou, key=lambda x: x[1])[1]:.0f} kPa gives {max(_jou, key=lambda x: x[1])[4]:.3f}.")
 _hot_low = min(B["_adv100"], key=lambda x: x[4])
 display(Markdown(
     f"- **Functions.** `pressure(theta, T, w)` and `loading(p, T, w)` in `model.py`, with kPa, K and the weight fraction of MEA; `bicarbonate=False` gives the "

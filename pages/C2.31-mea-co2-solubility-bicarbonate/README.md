@@ -14,12 +14,12 @@ The authors write that their largest deviations "can be explained by carbamate r
 
 **What to use.** One form for the whole column. Calculate the loading in equilibrium with the entering gas in both forms: if neither is above about `0.45`, take the formula as printed, otherwise the version with bicarbonate. With solvent entering at `0.2`, at `40 and 60 °C` and `3 to 16 kPa`, this asks for up to 5 <!-- claim: rule_short_30 --> % too little solvent at `30 wt%`, 9 <!-- claim: rule_short_15 --> % too little at `15 wt%`, and against Jou up to 17 <!-- claim: rule_over_30 --> % too much; at `80 °C` and `3 to 5 kPa` for 5 <!-- claim: adv80_short_min --> to 13 <!-- claim: adv80_short_max --> % too little against three sets. A higher entering loading makes these errors larger. Add a margin.
 
-- **Colder.** At `40 °C` and `12 kPa` the printed formula asks for 9 <!-- claim: excess_min_40 --> to 29 <!-- claim: excess_max_40 --> % more solvent than with three sets.
+- **Colder.** At `40 °C` and `12 kPa` the printed formula returns 0.486 <!-- claim: theta_printed_40 -->, outside the authors' range, and asks for 9 <!-- claim: excess_min_40 --> to 29 <!-- claim: excess_max_40 --> % more solvent than with three sets.
 - **How sure.** At `60 °C` three sets agree within 0.003 <!-- claim: spread_60 -->; Jou's loadings are 0.022 <!-- claim: jou_above_60 --> higher.
 
 ## Notes
 
-- **Limits.** Isothermal column, constant coefficient. The functions accept `15 to 30 wt%` MEA and `25 to 120 °C`; the advice was tested at `40 to 80 °C`, and at `100 °C` against one set (ratio 0.762 <!-- claim: adv100_min -->: too little solvent).
+- **Limits.** Isothermal column, constant coefficient. The functions accept `15 to 30 wt%` MEA and `25 to 120 °C`; the advice was tested at `40 to 80 °C`, and at `100 °C` against one set (ratio 0.762 <!-- claim: adv100_min --> at `5.3 kPa`: too little solvent) and four markers of the paper's Fig. 2 (`15 wt%`, ratio 0.58 <!-- claim: fig2_hot_min --> to 1.06 <!-- claim: fig2_hot_max -->).
 
 ## Files
 

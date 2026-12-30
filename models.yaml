@@ -5594,7 +5594,7 @@ models:
     description: >
       The explicit formula of Gabrielsen, Michelsen, Stenby and Kontogeorgis (2005) for the CO2 pressure over
       monoethanolamine counts carbamate only, so its loading stays below 0.5 mol CO2 per mol amine. The page compares the
-      loading at a given pressure with five sets of measurements (at 12 kPa and 60 C an absorber calculated with the formula
+      loading at a given pressure with five sets of measurements (at 12 kPa and 60 C over 30 wt% MEA, with solvent entering at a loading of 0.2, an absorber calculated with the formula
       seems to need 8 <!-- claim: excess_min_60 --> to 9 <!-- claim: excess_inhouse_60 --> % more solvent than with three of the sets and 17
       <!-- claim: excess_max_60 --> % more than with that of Jou et al.), adds the return of carbamate to bicarbonate with one more
       equilibrium constant fitted as a function of temperature (two numbers), and shows in an isothermal countercurrent absorber what the difference does to the
