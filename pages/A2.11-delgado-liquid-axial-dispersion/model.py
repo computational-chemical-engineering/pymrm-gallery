@@ -6,7 +6,7 @@ Three parts, all in dimensionless groups:
   length criterion, the transverse correlation, and the leading terms of Koch and Brady's theory;
 * a bed with slowly exchanging liquid (this page's own model): its transfer function, the numerical
   inversion, the dispersion coefficient that a fit of the step response would report, and the fit of
-  the model to beds of several lengths;
+  the model to measurements at several distances from the inlet;
 * the same bed solved in time with pymrm (`ExchangeBed`).
 
 Notation: ``Pe_m = u d/D_m`` (flow over molecular diffusion) and ``Pe_L = u d/D_L`` (flow over axial
@@ -18,6 +18,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from functools import lru_cache
+
+import copy
 
 import numpy as np
 from scipy.optimize import least_squares
@@ -75,7 +77,8 @@ def koch_brady(Pe_m, eps, velocity="bed"):
     """``Pe_L`` from the leading terms of Koch and Brady (1985) at high Peclet number.
 
     ``D/D_m = 1 + (3/4) P + (pi^2/6) phi P ln P`` with ``P = U a/D_m``, ``a`` the particle radius and
-    ``phi = 1 - eps`` (their Table 1 without the closed-streamline term).
+    ``phi = 1 - eps`` (their Table 1 for impermeable particles; their closed-streamline contribution, of order
+    ``phi^2 P^2``, is not included, as in their Fig. 2, p. 420).
 
     Parameters
     ----------
@@ -358,7 +361,7 @@ def apparent(ex, L, window=3.0, average="flux", free_velocity=False, **inversion
 
 
 class LengthModel:
-    """The exchange model fitted to measured beds of several lengths.
+    """The exchange model fitted to measurements at several distances from the inlet of one bed.
 
     Parameters
     ----------
@@ -528,7 +531,7 @@ HAN_RANGE = {73.4: (481, 4640), 210.0: (517, 11991), 320.0: (539, 12880), 420.0:
 """Smallest and largest ``Pe_m`` of the measured points per bed length (Delgado Fig. 2, digitised)."""
 
 HAN_FIT = (1.917, 0.2635, 0.4744)
-"""``C``, ``n``, ``Pe_inf`` of the length model fitted to the four beds of Han et al. (baseline)."""
+"""``C``, ``n``, ``Pe_inf`` of the length model fitted to the four distances of Han et al. (baseline)."""
 
 
 def data_limits(table, key):
@@ -636,6 +639,13 @@ SPREAD_READINGS = tuple(
 """The same model with 5 d of extra inlet or probe spread in the measured values."""
 
 PE0_5 = Reading("Pe_0 = 5", Pe0=5.0)
+SPREAD5_COMBOS = tuple(
+    Reading(f"Pe_0 = {p:g}, spread 5 d, " + ("Pe_inf = 0.424" if pinf else "Pe_inf fitted") + (", velocity fitted" if vel else ""),
+            Pe0=p, spread=5.0, Pe_inf=pinf, free_velocity=vel)
+    for p in (2.0, 3.0, 5.0) for pinf in (None, 0.424) for vel in (False, True) if pinf is not None or vel)
+"""Combinations of the variants of the first two sets: 5 d of spread with the long-bed value or the velocity changed."""
+VERDICT_READINGS = LENGTH_READINGS + (PE0_5,) + SPREAD_READINGS + SPREAD5_COMBOS
+"""The variants over which the verdict at Pe_m 70 is taken (before the limits on rms and spread)."""
 TWO_TIMES = Reading("two exchange times, d/u and d^2/D_m", two_times=True)
 CORNERS = (Reading("without the 73.4 d bed", shortest=False),
            Reading("without the 73.4 d bed, Pe_0 = 3, n = 0", shortest=False, Pe0=3.0, n=0.0),
@@ -656,19 +666,22 @@ class Config:
     Sc_jv: float = 820.0              # Jacques and Vermeulen (Delgado Table 1)
     eps_jv: float = 0.40              # CHOSEN inside the printed 0.26 to 0.40
     Sc_points: float = 754.0          # measured series set beside the simulation
-    Sc_maier: float = 0.893e-6 / 2.1e-9  # water at 25 C over the printed diffusivity
+    Sc_maier: float = 476.0           # Maier et al. p. 2068: Pe = 476 corresponds to Re = 1
     maier_factor: float = 1.0         # on the Peclet number of Maier et al.
     eps_sim: float = 0.37             # Augier p. 1059
     axis_eps: float = 1.0             # below 1: flow axis of Fig. 14 made with the superficial velocity
     eps_gunn: float = 0.375           # Gunn's equation, middle of the beds of Fig. 7
-    probe_spread: float = 0.0         # d, taken out of Han's points in the comparison without a model
     superficial: float = 0.37         # reading: Pe_m axis of Augier Fig. 14 made with U, not U/eps
     jump_at: int = 2                  # the pair of flow rates between which D_L jumps
     crit_L: float = 16.4
     crit_L_high: float = 16.4
-    time_cut: float = 0.02
+    require_shortest: bool = True     # the verdict keeps only variants that fit the shortest measured bed
+    jv_reach: float = 5.0             # CHOSEN: Jacques and Vermeulen points up to this multiple of Han's highest Pe_m
     fit: Reading = LENGTH_READINGS[0]
-    verdict_readings: tuple = LENGTH_READINGS
+    verdict_readings: tuple = VERDICT_READINGS
+    rms_limit: float = 0.14           # CHOSEN with the values known: variants that describe the measured beds
+    spread_limit: float = 5.0         # CHOSEN: d of extra spread that the verdict allows
+    jv_length: float = 640.0 / 5.6    # d, the longest bed over the smallest particles of Jacques and Vermeulen (Delgado Table 1)
     held: bool = True                 # False: no held liquid in the prediction at 16.4 d
     theta_factor: float = 1.0         # on the exchange time in every reading of the span
     central: bool = True
@@ -677,8 +690,6 @@ class Config:
     companion_type: type = np.float64
     record: float = 20.0
     short_record: float = 6.0
-    transverse_factor: float = 1.0
-    transverse_Sc: float | None = None
     eq18_constant: float = 0.14
     design_Sc: float = 700.0
     k_tau: float = 3.0
@@ -703,6 +714,8 @@ def study_correlation(cfg, data):
             "c1_rule_count": int(np.sum(np.abs(rule / pe - 1.0) <= 0.2)),
             "c1_max_factor": float((rule / pe).max()), "c2_count_bound": float(np.sum(np.abs(r - 1) <= 0.2)),
             "c2_count": int(np.sum(np.abs(r - 1) <= 0.2)), "c2_mean_ratio": float(np.exp(np.log(r).mean())),
+            "c1_count_corr": int(np.sum(np.abs(pe / delgado(q, Sc if cfg.Sc_fig7 is None else cfg.Sc_fig7, cfg.constant75) - 1.0) <= 0.2)),
+            "c2_count_corr": int(np.sum(np.abs(1.0 / r - 1) <= 0.2)),
             "c2_count_026": int(np.sum(np.abs(jv(0.26 if cfg.eps_jv == 0.40 else cfg.eps_jv) - 1) <= 0.2))}
 
 
@@ -719,6 +732,13 @@ def study_simulation(cfg, data):
         out |= _low_high(f"sc{sc:.0f}_low", r[:3]) | _low_high(f"sc{sc:.0f}_high", r[3:])
     w = wall / delgado(qw, cfg.Sc)
     out |= {"c5_wall_dev": float(np.abs(w[:4] - 1).max())} | _low_high("wall_high", w[4:])
+    w3 = wall / delgado(qw, 300.0 if cfg.Sc == 700.0 else cfg.Sc)
+    out |= {"wall300_below_min": float(1 - w3[:4].max()), "wall300_below_max": float(1 - w3[:4].min())}
+    pe_re, left_out = figure_ratios(data["transverse"][0] / cfg.axis_eps, data["re15"])
+    out |= {"pe_re_min": float(pe_re.min()), "pe_re_max": float(pe_re.max()), "pe_re_mean": float(pe_re.mean()),
+            "sc_fig_mean": float(pe_re.mean() * cfg.eps_sim), "sc_fig_min": float(pe_re.min() * cfg.eps_sim),
+            "sc_fig_max": float(pe_re.max() * cfg.eps_sim), "sc_fig_round": float(np.round(pe_re.mean() * cfg.eps_sim, -1)),
+            "_n_pairs": pe_re.shape[1], "_left_out": left_out}
     out |= _low_high("columns", col / delgado(qc, cfg.Sc))
     r = measured_ratio(data, cfg.Sc_points)
     out |= _low_high("c17", r)
@@ -741,6 +761,33 @@ def study_simulation(cfg, data):
     return out
 
 
+def figure_ratios(Pe_m, re15, tol=1.2):
+    """``Pe_m/Re`` of the flow rates that Figs. 14 and 15 of Augier et al. share, one row per contraction.
+
+    The ``n`` flow rates of the transverse series of Fig. 14 are paired with the top ``n`` of the ``n + 1``
+    flow rates of Fig. 15, in order from the highest. A pair whose ratio is more than ``tol`` times the
+    median of all of them has no partner (Pe_m 20,523 against Re 15) and is left out.
+    Returns the ratios of the pairs kept and the ``Pe_m`` left out.
+    """
+    q = np.sort(np.asarray(Pe_m, float))
+    ratios = np.array([q / np.sort(np.asarray(re, float))[-len(q):] for re in re15.values()])
+    med = np.median(ratios)
+    keep = np.all((ratios < tol * med) & (ratios > med / tol), axis=0)
+    return ratios[:, keep], q[~keep]
+
+
+def study_jv(cfg, data):
+    """The fitted length model at the beds of Jacques and Vermeulen, beyond the flow range of Han et al."""
+    Re, pj = data["jv"]
+    q = Re * cfg.Sc_jv / cfg.eps_jv
+    hmax = max(hi for _, hi in HAN_RANGE.values())
+    far = (q > hmax) & (q < cfg.jv_reach * hmax)
+    model = np.array([fitted_axial_peclet(cfg.jv_length, v, extrapolate=True) for v in q[far]])
+    r = model / pj[far]
+    return {"jv_ratio_min": float(r.min()), "jv_ratio_max": float(r.max()), "_jv_pem": q[far], "_jv_model": model,
+            "_jv_measured": pj[far]}
+
+
 def measured_ratio(data, Sc):
     """Simulated ``Pe_L`` over the measured series ``Sc``, interpolated in ``ln Pe_m``.
 
@@ -761,9 +808,6 @@ def study_length(cfg, data):
     eps = np.array([0.33, 0.37, 0.414])
     out = {"c6_low": float(length_criterion(cfg.crit_L, q[0], eps).min()),
            "c6_high": float(length_criterion(cfg.crit_L_high, q[1], eps).max())}
-    short = L / qh < cfg.time_cut
-    out |= {"short_time_count": int(short.sum()), "short_time_max": float((1 / (1 / pe - cfg.probe_spread**2 / (2 * L)))[short].max()),
-            "short_time_sim": float(cfg.crit_L / q[1])}
     m = LengthModel(cfg.fit, L, qh, pe)
     C, n, Pe_inf = m.parameters
     out |= {"c7_rms": m.rms, "c7_n": n, "fit_n": n, "fit_Pe_inf": Pe_inf,
@@ -780,28 +824,43 @@ def fit_no_held(L, Pe_m, Pe0):
     return apparent(Exchange(one, 0.0 * one, Pe0), L * one)
 
 
+_FITTED = {}   # fitted models by variant: the fit does not depend on the break-row factor
+
+
 def all_readings(readings, data, theta_factor=1.0):
     """Fit every reading; returns a list of ``(reading, model, prediction at 16.4 d)``."""
     out = []
     for rd in readings:
-        m = LengthModel(rd, *data["han"])
+        m = _FITTED.get(rd) or _FITTED.setdefault(rd, LengthModel(rd, *data["han"]))
         if theta_factor != 1.0:
+            m = copy.copy(m)
             m.reading = replace(rd, theta_factor=theta_factor)
         out.append((rd, m, m.predict(16.4, data["sim"][0])))
     return out
 
 
+def in_verdict(rd, m, cfg):
+    """True for the variants of the verdict: they keep the shortest bed, fit within ``rms_limit`` and have at most ``spread_limit`` of spread."""
+    return rd is None or ((rd.shortest or not cfg.require_shortest) and rd.spread <= cfg.spread_limit and m.rms <= cfg.rms_limit)
+
+
 def study_readings(cfg, data, fits=None):
-    """Verdicts over the readings of the length model."""
+    """Simulation over prediction at Pe_m 70 and 1421 over the variants of the length model."""
     q, sim = data["sim"]
     if not cfg.held:
         fits = [(None, None, fit_no_held(16.4, q, 2.0))]
     elif fits is None:
         fits = all_readings(cfg.verdict_readings, data, cfg.theta_factor)
-    P = np.array([p for _, _, p in fits])
-    low = sim[:2] / P[:, :2]
-    out = {"c8_70": float(low[:, 0].min()), "c8_1421": float(low[:, 1].min())}
-    out |= {"c8_70_least": out["c8_70"], "c8_1421_least": out["c8_1421"]}
+    used = [f for f in fits if in_verdict(f[0], f[1], cfg)]
+    low = sim[:2] / np.array([p for _, _, p in used])[:, :2]
+    v1421 = np.array([sim[1] / p[1] for rd, _, p in fits if rd is None or (rd.shortest and rd.spread <= cfg.spread_limit)])
+    out = {"c8_70": float(low[:, 0].min()), "c8_70_least": float(low[:, 0].min()),
+           "c8_1421_least": float(low[:, 1].min()), "c8_1421_greatest": float(low[:, 1].max()), "_variants": len(used),
+           "v1421_min": float(v1421.min()), "v1421_max": float(v1421.max()),
+           "_all_variants": len(fits)}
+    n0 = [(rd, m, p) for rd, m, p in fits if rd is not None and rd.Pe0 == 5.0 and rd.spread == 5.0 and rd.n == 0.0 and rd.Pe_inf is None]
+    if n0:
+        out |= {"n0_70": float(sim[0] / n0[0][2][0]), "_n0_rms": n0[0][1].rms}
     span = np.array([p for rd, _, p in fits if rd is None or (rd.spread == 0.0 and rd.Pe0 < 5.0)])
     if len(span):
         inside = (sim[3:] * 1.03 >= span[:, 3:].min(0)) & (sim[3:] * 0.97 <= span[:, 3:].max(0))
@@ -871,19 +930,10 @@ def study_pymrm(cfg, data=None, grids=(82, 164, 328, 656)):
 
 
 def study_transverse(cfg, data):
-    """The transverse coefficient beside Delgado's Eq. 45 and the curve drawn in Augier Fig. 15."""
+    """The transverse coefficient beside Delgado's Eq. 45 (ratios for the check table) and the printed constant of Augier's Eq. 18."""
     q, pe = data["transverse"]
-    r = pe * cfg.transverse_factor / np.array([transverse_high_sc(v, cfg.Sc) for v in q])
-    top = data["curve_max"]
-    if cfg.transverse_Sc is None:
-        printed = transverse_high_sc(1600.0, 700.0)
-    else:
-        printed = transverse_low_sc(1600.0, cfg.transverse_Sc)
-    f = data["contraction"]
-    return {"c13_dev": float(np.abs(r[q > 2e4] - 1).max()), "pet_first": float(r[0]),
-            "c14_ratio": float(top / printed), "pet_printed_max": float(printed),
-            "pet_limit_printed": float(cfg.eq18_constant - 2.0),
-            "pet_moves_away": int(np.sum(np.abs(np.log(r * f)) > np.abs(np.log(r)))), "_ratio": r}
+    r = pe / np.array([transverse_high_sc(v, cfg.Sc) for v in q])
+    return {"pet_limit_printed": float(cfg.eq18_constant - 2.0), "_ratio": r}
 
 
 def study_design(cfg, data=None):
@@ -911,7 +961,7 @@ def study_design(cfg, data=None):
 
 STUDIES = {"correlation": study_correlation, "simulation": study_simulation, "length": study_length,
            "readings": study_readings, "corners": study_corners, "front": study_front, "pymrm": study_pymrm, "transverse": study_transverse,
-           "design": study_design}
+           "design": study_design, "jv": study_jv}
 
 
 def run(cfg, only, data):

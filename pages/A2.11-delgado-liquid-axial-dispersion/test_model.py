@@ -41,7 +41,7 @@ def test_reuse_functions():
     for table, f in ((M.FIG7_RANGE, lambda k, q: M.axial_peclet(q, k)), (M.HAN_RANGE, M.fitted_axial_peclet)):
         for key, ends in table.items():
             assert all(0.3 < f(key, q) < 2.0 for q in ends)
-    for bad in ((6e4, 57.0), (0.0, 700.0), (500.0, 1.0), (np.nan, 700.0)):
+    for bad in ((6e4, 57.0), (0.0, 700.0), (500.0, 1.0), (500.0, 3000.0), (np.nan, 700.0)):
         with pytest.raises(ValueError):
             M.axial_peclet(*bad)
     for bad in ((16.4, 1421.0), (73.4, 1e4), (-1.0, 1000.0)):

@@ -1763,9 +1763,9 @@ models:
       Liquids spread along a packed column more than a simple rule says, and Delgado's correlation carries the difference
       through the Schmidt number. The page scores the correlation on digitised data for Schmidt numbers of 57 to 1930 and puts the
       resolved simulation of Augier, Idoux and Delenne beside it. Without a column wall the simulated coefficient agrees with the
-      simple rule, as an earlier simulation does at high flow, and is well below the correlation; with the wall it is close to the correlation at
-      low flow. A bed with slowly exchanging liquid, fitted to measured beds of four lengths and solved with pymrm, tests how much of
-      the gap the short simulated bed can account for.
+      simple rule, as its authors report, and gives less spreading than the correlation, as does another simulation without a wall; with the wall it
+      is close to the correlation at low flow. A bed with slowly exchanging liquid, fitted to measurements at four distances from the inlet of one bed
+      and solved with pymrm, tests how much of the gap the short simulated bed can account for.
     section: A
     status: planned
     tier: T2

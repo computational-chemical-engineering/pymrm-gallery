@@ -34,8 +34,8 @@ acquisition:
   completeness: longitudinal circles from Pe 24 upwards (10 Peclet numbers); the four lower Peclet numbers are left
     out
 conditions: 'SIMULATION, not a measurement: random packs of equal spheres, periodic boundaries, 10 d x 10 d x 20
-  d, porosity 0.44, d = 3 mm, D_m = 2.1e-9 m2/s; "a typical ion in water" (p. 2073). No Schmidt number and no viscosity
-  is printed for these runs.'
+  d, porosity 0.44, d = 3 mm, D_m = 2.1e-9 m2/s; "a typical ion in water" (p. 2073). Pe = 476 corresponds to Re = 1 (p. 2068),
+  that is Sc 476.'
 columns:
 - name: Pe_printed
   unit: '-'

@@ -56,14 +56,14 @@ origin_not_consulted:
     year: 1985
     container: "AIChE Journal 31, 277-288"
     doi: "10.1002/aic.690310215"
-    note: "Beds of four lengths, plotted by Delgado in Fig. 2."
+    note: "One bed measured at four distances from the inlet, plotted by Delgado in Fig. 2."
   - authors: ["Jacques, G. L.", "Vermeulen, T."]
     year: 1958
     container: "University of California Radiation Laboratory Report 8029"
     note: "Plotted by Delgado in Fig. 8."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 46
+runtime_seconds: 44
 datasets:
   - delgado-fig2-bed-length.csv
   - delgado-fig7-schmidt.csv
@@ -92,6 +92,6 @@ agreement: >
 
 caveats: >
   Every measured or simulated point was read from a figure. The cause of the gap is not established. The model of held
-  liquid is the page's own choice; its verdict at low flow rests on the shortest measured bed and on the assumption
-  that the measured values contain little extra spread from the inlet or the probes. How the simulated and the
-  measured coefficients were fitted is not printed. The thresholds were set with planning values known.
+  liquid is the page's own choice; its answer at low flow holds for the variants that describe the measured beds and rests on
+  the shortest measured bed and on little extra spread from the inlet or the probes. How the simulated and the
+  measured coefficients were fitted is not printed. The limits on the fit and on the extra spread were set with the values known.

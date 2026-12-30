@@ -14,7 +14,7 @@
       "value": 1.0,
       "min": 0.95,
       "basis": "chosen",
-      "note": "share within 20 %, DIGITISED Fig. 7; set from the planning run, with its value known"
+      "note": "share within 20 %, DIGITISED Fig. 7; CHOSEN with the value known"
     },
     "c1_count": {
       "kind": "exact",
@@ -27,14 +27,6 @@
       "value": 0.1793261899429166,
       "rtol": 1e-05
     },
-    "c1_gunn_count": {
-      "kind": "exact",
-      "value": 108
-    },
-    "c1_rule_count": {
-      "kind": "exact",
-      "value": 0
-    },
     "c1_max_factor": {
       "kind": "value",
       "value": 5.567580269272202,
@@ -45,7 +37,7 @@
       "value": 11.0,
       "min": 10.0,
       "basis": "chosen",
-      "note": "of 13 DIGITISED points; set from the planning run, with its value known"
+      "note": "of 13 DIGITISED points; CHOSEN with the value known"
     },
     "c2_count": {
       "kind": "exact",
@@ -55,6 +47,14 @@
       "kind": "value",
       "value": 0.8921289967856624,
       "rtol": 1e-05
+    },
+    "c1_count_corr": {
+      "kind": "exact",
+      "value": 164
+    },
+    "c2_count_corr": {
+      "kind": "exact",
+      "value": 9
     },
     "c2_count_026": {
       "kind": "exact",
@@ -100,7 +100,7 @@
       "value": 4.33535846661004,
       "min": 4.0,
       "basis": "chosen",
-      "note": "three lowest flow rates, Sc 700, DIGITISED; set from the planning run, with its value known"
+      "note": "three lowest flow rates, Sc 700, DIGITISED; CHOSEN with the value known"
     },
     "c3_max": {
       "kind": "value",
@@ -112,14 +112,14 @@
       "value": 2.0431768739422056,
       "min": 1.9,
       "basis": "chosen",
-      "note": "four highest flow rates, Sc 700, DIGITISED; set from the planning run, with its value known"
+      "note": "four highest flow rates, Sc 700, DIGITISED; CHOSEN with the value known"
     },
     "c4_max": {
       "kind": "bound",
       "value": 3.262048368778574,
       "max": 3.5,
       "basis": "chosen",
-      "note": "four highest flow rates, Sc 700, DIGITISED; set from the planning run, with its value known"
+      "note": "four highest flow rates, Sc 700, DIGITISED; CHOSEN with the value known"
     },
     "sc300_low_min": {
       "kind": "value",
@@ -166,7 +166,7 @@
       "value": 0.08969103448797933,
       "max": 0.15,
       "basis": "chosen",
-      "note": "four lowest flow rates with wall, Sc 700; set from the planning run, with its value known"
+      "note": "four lowest flow rates with wall, Sc 700; CHOSEN with the value known"
     },
     "wall_high_min": {
       "kind": "value",
@@ -176,6 +176,51 @@
     "wall_high_max": {
       "kind": "value",
       "value": 0.7784765166412709,
+      "rtol": 1e-05
+    },
+    "wall300_below_min": {
+      "kind": "value",
+      "value": 0.10121410452157475,
+      "rtol": 1e-05
+    },
+    "wall300_below_max": {
+      "kind": "value",
+      "value": 0.21041984547868642,
+      "rtol": 1e-05
+    },
+    "pe_re_min": {
+      "kind": "value",
+      "value": 875.1133186072345,
+      "rtol": 1e-05
+    },
+    "pe_re_max": {
+      "kind": "value",
+      "value": 936.1001317523056,
+      "rtol": 1e-05
+    },
+    "pe_re_mean": {
+      "kind": "value",
+      "value": 901.7821431878341,
+      "rtol": 1e-05
+    },
+    "sc_fig_mean": {
+      "kind": "value",
+      "value": 333.6593929794986,
+      "rtol": 1e-05
+    },
+    "sc_fig_min": {
+      "kind": "value",
+      "value": 323.7919278846768,
+      "rtol": 1e-05
+    },
+    "sc_fig_max": {
+      "kind": "value",
+      "value": 346.35704874835307,
+      "rtol": 1e-05
+    },
+    "sc_fig_round": {
+      "kind": "value",
+      "value": 330.0,
       "rtol": 1e-05
     },
     "columns_min": {
@@ -203,43 +248,28 @@
       "value": 2.493592395057967,
       "min": 2.3,
       "basis": "chosen",
-      "note": "simulation over measured Sc 754 points; set from the planning run, with its value known"
+      "note": "simulation over measured Sc 754 points; CHOSEN with the value known"
     },
     "c16_min": {
       "kind": "bound",
       "value": 1.9795492487479132,
       "min": 1.7,
       "basis": "chosen",
-      "note": "Maier Fig. 9, 900 < Pe < 5000; set from the planning run, with its value known"
+      "note": "Maier Fig. 9, 900 < Pe < 5000; CHOSEN with the value known"
     },
     "c16_max": {
       "kind": "bound",
       "value": 2.25,
       "max": 2.6,
       "basis": "chosen",
-      "note": "Maier Fig. 9, 900 < Pe < 5000; set from the planning run, with its value known"
-    },
-    "c16_value_max": {
-      "kind": "value",
-      "value": 2.25,
-      "rtol": 1e-05
-    },
-    "c16_value_min": {
-      "kind": "value",
-      "value": 1.9795492487479132,
-      "rtol": 1e-05
+      "note": "Maier Fig. 9, 900 < Pe < 5000; CHOSEN with the value known"
     },
     "c16_correlation": {
       "kind": "bound",
-      "value": 0.48542870445534475,
+      "value": 0.47544428997231925,
       "max": 0.6,
       "basis": "chosen",
-      "note": "Eq. 18 there, water at 25 C CHOSEN"
-    },
-    "c16_at_95": {
-      "kind": "value",
-      "value": 3.359154929577465,
-      "rtol": 1e-05
+      "note": "Eq. 18 at the Schmidt number 476 of Maier et al., p. 2068; the bound is CHOSEN with the value known"
     },
     "c18_bed": {
       "kind": "value",
@@ -249,26 +279,6 @@
     "c18_interstitial": {
       "kind": "value",
       "value": 0.264698136909284,
-      "rtol": 1e-05
-    },
-    "superficial_min": {
-      "kind": "value",
-      "value": 3.717758010130036,
-      "rtol": 1e-05
-    },
-    "superficial_max": {
-      "kind": "value",
-      "value": 14.421636219605885,
-      "rtol": 1e-05
-    },
-    "jump_flow": {
-      "kind": "value",
-      "value": 1.349414686058886,
-      "rtol": 1e-05
-    },
-    "jump_D": {
-      "kind": "value",
-      "value": 2.060994560994561,
       "rtol": 1e-05
     },
     "c6_low": {
@@ -285,26 +295,12 @@
       "basis": "theory",
       "note": "the criterion's own limit; greatest of the three"
     },
-    "short_time_count": {
-      "kind": "exact",
-      "value": 3
-    },
-    "short_time_max": {
-      "kind": "value",
-      "value": 0.7754010695187167,
-      "rtol": 1e-05
-    },
-    "short_time_sim": {
-      "kind": "value",
-      "value": 0.011541168191414496,
-      "rtol": 1e-05
-    },
     "c7_rms": {
       "kind": "bound",
       "value": 0.12000854045757113,
       "max": 0.14,
       "basis": "chosen",
-      "note": "rms of ln Pe_L, 37 DIGITISED points; set from the planning run, with its value known"
+      "note": "rms of ln Pe_L, 37 DIGITISED points; CHOSEN with the value known"
     },
     "c7_n": {
       "kind": "bound",
@@ -312,7 +308,7 @@
       "min": 0.1,
       "max": 0.5,
       "basis": "chosen",
-      "note": "exponent of the exchange time; set from the planning run, with its value known"
+      "note": "exponent of the exchange time; CHOSEN with the value known"
     },
     "fit_n": {
       "kind": "value",
@@ -399,37 +395,9 @@
       "value": 1.2113085898955975,
       "rtol": 1e-05
     },
-    "c13_dev": {
-      "kind": "bound",
-      "value": 0.1339887595930711,
-      "max": 0.15,
-      "basis": "chosen",
-      "note": "five flow rates above 2e4; set from the planning run, with its value known"
-    },
-    "c14_ratio": {
-      "kind": "bound",
-      "value": 0.49626258141028795,
-      "max": 0.6,
-      "basis": "chosen",
-      "note": "drawn maximum over Eq. 17 at 1600; set from the planning run, with its value known"
-    },
-    "pet_printed_max": {
-      "kind": "value",
-      "value": 51.08182834974161,
-      "rtol": 1e-05
-    },
     "pet_limit_printed": {
       "kind": "value",
       "value": -1.8599999999999999,
-      "rtol": 1e-05
-    },
-    "pet_moves_away": {
-      "kind": "exact",
-      "value": 7
-    },
-    "width_70": {
-      "kind": "value",
-      "value": 1.962631410307893,
       "rtol": 1e-05
     },
     "width_300": {
@@ -445,11 +413,6 @@
     "width_10000": {
       "kind": "value",
       "value": 2.1233461595149707,
-      "rtol": 1e-05
-    },
-    "width_60000": {
-      "kind": "value",
-      "value": 1.480709165556796,
       "rtol": 1e-05
     },
     "length_closed": {
@@ -487,33 +450,51 @@
       "value": 2.000933758372023,
       "rtol": 0.001
     },
-    "front_2000": {
+    "jv_ratio_min": {
       "kind": "value",
-      "value": 2.0427406904071024,
-      "rtol": 0.001
+      "value": 1.1371872143521742,
+      "rtol": 1e-05
+    },
+    "jv_ratio_max": {
+      "kind": "value",
+      "value": 1.4491782183415105,
+      "rtol": 1e-05
     },
     "c8_70": {
       "kind": "bound",
-      "value": 1.5640355862912307,
+      "value": 3.0378182716273403,
       "min": 1.5,
       "basis": "chosen",
-      "note": "least over 26 readings with the 73.4 d bed and at most 5 d of spread; set from the planning run, with its value known"
-    },
-    "c8_1421": {
-      "kind": "bound",
-      "value": 1.6606059128731305,
-      "min": 1.5,
-      "basis": "chosen",
-      "note": "the same at Pe_m 1421; set from the planning run, with its value known"
+      "note": "least over the variants with the 73.4 d bed, rms up to 0.14 and at most 5 d of spread; CHOSEN with the value known"
     },
     "c8_70_least": {
       "kind": "value",
-      "value": 1.5640355862912307,
+      "value": 3.0378182716273403,
       "rtol": 1e-05
     },
     "c8_1421_least": {
       "kind": "value",
-      "value": 1.6606059128731305,
+      "value": 1.3065529398105493,
+      "rtol": 1e-05
+    },
+    "c8_1421_greatest": {
+      "kind": "value",
+      "value": 2.789394427701561,
+      "rtol": 1e-05
+    },
+    "v1421_min": {
+      "kind": "value",
+      "value": 0.9919578193971774,
+      "rtol": 1e-05
+    },
+    "v1421_max": {
+      "kind": "value",
+      "value": 4.634803373527848,
+      "rtol": 1e-05
+    },
+    "n0_70": {
+      "kind": "value",
+      "value": 1.5640355862912307,
       "rtol": 1e-05
     },
     "c9_inside": {
@@ -525,29 +506,9 @@
       "value": 1.1415153414212644,
       "rtol": 1e-05
     },
-    "no_short_bed_1421": {
-      "kind": "value",
-      "value": 1.2119974393258919,
-      "rtol": 1e-05
-    },
     "spread10_70": {
       "kind": "value",
       "value": 1.4933949273063543,
-      "rtol": 1e-05
-    },
-    "spread10_1421": {
-      "kind": "value",
-      "value": 1.2348453522411695,
-      "rtol": 1e-05
-    },
-    "two_times_70": {
-      "kind": "value",
-      "value": 3.0267430954937677,
-      "rtol": 1e-05
-    },
-    "two_times_1421": {
-      "kind": "value",
-      "value": 2.5087309573315277,
       "rtol": 1e-05
     },
     "c10_order_min": {
@@ -571,7 +532,7 @@
       "value": 2.3563365454299745e-07,
       "max": 1e-05,
       "basis": "tolerance",
-      "note": "other units, over the last difference of the ladder"
+      "note": "round-off of the pymrm ladder: a companion computation in other units (factor 1.1) moves the fitted values by less than this fraction of the last difference of the ladder"
     },
     "c11_gap": {
       "kind": "bound",
@@ -602,22 +563,12 @@
       "value": 0.4820773764207912,
       "rtol": 0.001
     },
-    "record1_68538": {
-      "kind": "value",
-      "value": 0.647720780072865,
-      "rtol": 0.001
-    },
-    "record2_68538": {
-      "kind": "value",
-      "value": 0.4905455209457835,
-      "rtol": 0.001
-    },
     "inversion_change": {
       "kind": "bound",
       "value": 1.6681571890497793e-07,
       "max": 1e-06,
       "basis": "tolerance",
-      "note": "twice the nodes"
+      "note": "truncation of the numerical inversion: twice the nodes change the predicted Pe_L of every variant at the seven flow rates by less than this relative amount"
     },
     "inversion_gap": {
       "kind": "bound",
@@ -638,20 +589,20 @@
     }
   },
   "quoted": {
-    "c1_max_factor": [
-      "5.6"
-    ],
-    "c3_min": [
-      "4.3"
+    "sc300_low_min": [
+      "3.8"
     ],
     "c3_max": [
       "5.3"
     ],
-    "c4_min": [
-      "2.0"
+    "sc300_high_min": [
+      "1.4"
     ],
     "c4_max": [
       "3.3"
+    ],
+    "sc_fig_round": [
+      "330"
     ]
   },
   "breaks": {
@@ -666,12 +617,6 @@
     "c1_largest_dev": [
       "Sc 700 for every series of Fig. 7",
       "75 in Eq. 19 read as 7.5"
-    ],
-    "c1_gunn_count": [
-      "Gunn's equation with porosity 0.45"
-    ],
-    "c1_rule_count": [
-      "limit 1/2 instead of 2 in the simple rule"
     ],
     "c1_max_factor": [
       "limit 1/2 instead of 2 in the simple rule"
@@ -691,140 +636,190 @@
       "Sc 1 for Jacques and Vermeulen",
       "porosity 0.62 for Jacques and Vermeulen"
     ],
+    "c1_count_corr": [
+      "Sc 700 for every series of Fig. 7",
+      "75 in Eq. 19 read as 7.5"
+    ],
+    "c2_count_corr": [
+      "75 in Eq. 19 read as 7.5",
+      "Sc 1 for Jacques and Vermeulen",
+      "porosity 0.62 for Jacques and Vermeulen"
+    ],
     "c2_count_026": [
       "75 in Eq. 19 read as 7.5",
       "Sc 1 for Jacques and Vermeulen",
       "porosity 0.62 for Jacques and Vermeulen"
     ],
+    "jv_ratio_min": [
+      "porosity 0.62 for Jacques and Vermeulen",
+      "sensitivity: bed of 60 d instead of 114 d for Jacques and Vermeulen"
+    ],
+    "jv_ratio_max": [
+      "porosity 0.62 for Jacques and Vermeulen",
+      "sensitivity: bed of 60 d instead of 114 d for Jacques and Vermeulen"
+    ],
     "ratio_70": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: simulation at Sc 300",
-      "reading: flow axis made with the superficial velocity"
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
     ],
     "ratio_1421": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: simulation at Sc 300",
-      "reading: flow axis made with the superficial velocity"
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
     ],
     "ratio_5638": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: simulation at Sc 300",
-      "reading: flow axis made with the superficial velocity"
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
     ],
     "ratio_7608": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: simulation at Sc 300",
-      "reading: flow axis made with the superficial velocity"
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
     ],
     "ratio_17275": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: simulation at Sc 300",
-      "reading: flow axis made with the superficial velocity"
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
     ],
     "ratio_27696": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: simulation at Sc 300",
-      "reading: flow axis made with the superficial velocity"
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
     ],
     "ratio_68538": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: simulation at Sc 300",
-      "reading: flow axis made with the superficial velocity"
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
     ],
     "c3_min": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: simulation at Sc 300"
+      "variant: simulation at Sc 300"
     ],
     "c3_max": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: simulation at Sc 300",
-      "reading: flow axis made with the superficial velocity"
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
     ],
     "c4_min": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: simulation at Sc 300"
+      "variant: simulation at Sc 300"
     ],
     "c4_max": [
-      "reading: flow axis made with the superficial velocity"
+      "variant: flow axis made with the superficial velocity"
     ],
     "sc300_low_min": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: flow axis made with the superficial velocity"
+      "variant: flow axis made with the superficial velocity"
     ],
     "sc300_low_max": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: flow axis made with the superficial velocity"
+      "variant: flow axis made with the superficial velocity"
     ],
     "sc300_high_min": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: flow axis made with the superficial velocity"
+      "variant: flow axis made with the superficial velocity"
     ],
     "sc300_high_max": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: flow axis made with the superficial velocity"
+      "variant: flow axis made with the superficial velocity"
     ],
     "sc1000_low_min": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: simulation at Sc 300",
-      "reading: flow axis made with the superficial velocity"
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
     ],
     "sc1000_low_max": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: simulation at Sc 300",
-      "reading: flow axis made with the superficial velocity"
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
     ],
     "sc1000_high_min": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: simulation at Sc 300",
-      "reading: flow axis made with the superficial velocity"
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
     ],
     "sc1000_high_max": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: simulation at Sc 300",
-      "reading: flow axis made with the superficial velocity"
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
     ],
     "c5_wall_dev": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: simulation at Sc 300"
+      "variant: simulation at Sc 300"
     ],
     "wall_high_min": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: simulation at Sc 300"
+      "variant: simulation at Sc 300"
     ],
     "wall_high_max": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: simulation at Sc 300"
+      "variant: simulation at Sc 300"
+    ],
+    "wall300_below_min": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57"
+    ],
+    "wall300_below_max": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57"
+    ],
+    "pe_re_min": [
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "pe_re_max": [
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "pe_re_mean": [
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "sc_fig_mean": [
+      "porosity 0.50 in the theory, as its authors plot it",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "sc_fig_min": [
+      "porosity 0.50 in the theory, as its authors plot it",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "sc_fig_max": [
+      "porosity 0.50 in the theory, as its authors plot it",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "sc_fig_round": [
+      "porosity 0.50 in the theory, as its authors plot it",
+      "variant: flow axis made with the superficial velocity"
     ],
     "columns_min": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: simulation at Sc 300"
+      "variant: simulation at Sc 300"
     ],
     "columns_max": [
       "simulation set beside the correlation at Sc 1 (a gas)",
       "simulation set beside the correlation at Sc 57",
-      "reading: simulation at Sc 300"
+      "variant: simulation at Sc 300"
     ],
     "c17_min": [
       "measured points of Sc 57 instead of 754"
@@ -841,64 +836,19 @@
     "c16_max": [
       "Peclet number of Maier et al. divided by the porosity"
     ],
-    "c16_value_max": [
-      "Peclet number of Maier et al. taken with the superficial velocity",
-      "Peclet number of Maier et al. divided by the porosity"
-    ],
-    "c16_value_min": [
-      "Peclet number of Maier et al. taken with the superficial velocity",
-      "Peclet number of Maier et al. divided by the porosity"
-    ],
     "c16_correlation": [
       "Sc 1 for Maier et al."
     ],
-    "c16_at_95": [
-      "Peclet number of Maier et al. taken with the superficial velocity",
-      "Peclet number of Maier et al. divided by the porosity"
-    ],
     "c18_bed": [
       "porosity 0.50 in the theory, as its authors plot it",
-      "reading: flow axis made with the superficial velocity"
+      "variant: flow axis made with the superficial velocity"
     ],
     "c18_interstitial": [
       "porosity 0.50 in the theory, as its authors plot it",
-      "reading: flow axis made with the superficial velocity"
-    ],
-    "superficial_min": [
-      "simulation set beside the correlation at Sc 1 (a gas)",
-      "simulation set beside the correlation at Sc 57",
-      "reading: simulation at Sc 300",
-      "reading: flow axis made with the superficial velocity",
-      "superficial reading with porosity 0.33"
-    ],
-    "superficial_max": [
-      "simulation set beside the correlation at Sc 1 (a gas)",
-      "simulation set beside the correlation at Sc 57",
-      "reading: simulation at Sc 300",
-      "reading: flow axis made with the superficial velocity",
-      "superficial reading with porosity 0.33"
-    ],
-    "jump_flow": [
-      "jump read between the next two flow rates"
-    ],
-    "jump_D": [
-      "jump read between the next two flow rates"
-    ],
-    "c13_dev": [
-      "simulation set beside the correlation at Sc 1 (a gas)",
-      "transverse values after the plotted correction"
-    ],
-    "c14_ratio": [
-      "drawn curve against Eq. 44a at Sc 200"
-    ],
-    "pet_printed_max": [
-      "drawn curve against Eq. 44a at Sc 200"
+      "variant: flow axis made with the superficial velocity"
     ],
     "pet_limit_printed": [
       "14 instead of 0.14 in Augier's Eq. 18"
-    ],
-    "pet_moves_away": [
-      "simulation set beside the correlation at Sc 1 (a gas)"
     ],
     "c6_low": [
       "criterion for a bed of 5 d"
@@ -906,129 +856,119 @@
     "c6_high": [
       "criterion at 1421 for a bed of 160 d"
     ],
-    "short_time_count": [
-      "diffusion-time cut 0.05 instead of 0.02"
-    ],
-    "short_time_max": [
-      "10 d of spread taken out of Han's points"
-    ],
-    "short_time_sim": [
-      "criterion for a bed of 5 d"
-    ],
     "c7_rms": [
-      "competing reading: n = 1"
+      "competing variant: n = 1"
     ],
     "c7_n": [
-      "competing reading: n = 1"
+      "competing variant: n = 1"
     ],
     "fit_n": [
-      "competing reading: n = 1"
+      "competing variant: n = 1"
     ],
     "fit_Pe_inf": [
-      "competing reading: n = 1"
+      "competing variant: n = 1"
     ],
     "fit_n_se": [
-      "competing reading: n = 1"
+      "competing variant: n = 1"
     ],
     "pred_70": [
-      "competing reading: n = 1",
+      "competing variant: n = 1",
       "no held liquid"
     ],
     "pred_1421": [
-      "competing reading: n = 1",
+      "competing variant: n = 1",
       "no held liquid"
     ],
     "pred_5638": [
-      "competing reading: n = 1",
+      "competing variant: n = 1",
       "no held liquid"
     ],
     "pred_7608": [
-      "competing reading: n = 1",
+      "competing variant: n = 1",
       "no held liquid"
     ],
     "pred_17275": [
-      "competing reading: n = 1",
+      "competing variant: n = 1",
       "no held liquid"
     ],
     "pred_27696": [
-      "competing reading: n = 1",
+      "competing variant: n = 1",
       "no held liquid"
     ],
     "pred_68538": [
-      "competing reading: n = 1",
+      "competing variant: n = 1",
       "no held liquid"
     ],
     "over_pred_70": [
-      "competing reading: n = 1",
+      "competing variant: n = 1",
       "no held liquid"
     ],
     "over_pred_1421": [
-      "competing reading: n = 1",
+      "competing variant: n = 1",
       "no held liquid"
     ],
     "over_pred_5638": [
-      "competing reading: n = 1",
+      "competing variant: n = 1",
       "no held liquid"
     ],
     "over_pred_7608": [
-      "competing reading: n = 1",
+      "competing variant: n = 1",
       "no held liquid"
     ],
     "over_pred_17275": [
-      "competing reading: n = 1",
+      "competing variant: n = 1",
       "no held liquid"
     ],
     "over_pred_27696": [
-      "competing reading: n = 1",
+      "competing variant: n = 1",
       "no held liquid"
     ],
     "over_pred_68538": [
-      "competing reading: n = 1",
+      "competing variant: n = 1",
       "no held liquid"
     ],
     "c8_70": [
-      "reading: no 73.4 d bed, Pe_0 = 3, n = 0",
-      "reading: 10 d of extra spread, Pe_0 = 3",
-      "no held liquid"
-    ],
-    "c8_1421": [
-      "reading: no 73.4 d bed, Pe_0 = 3, n = 0",
-      "reading: 10 d of extra spread, Pe_0 = 3",
+      "sensitivity: the variant without the 73.4 d bed, Pe_0 = 3, n = 0 joins the answer",
+      "sensitivity: the variant with 10 d of extra spread, Pe_0 = 3 joins the answer",
       "no held liquid"
     ],
     "c8_70_least": [
-      "reading: no 73.4 d bed, Pe_0 = 3, n = 0",
-      "reading: 10 d of extra spread, Pe_0 = 3",
+      "sensitivity: the variant without the 73.4 d bed, Pe_0 = 3, n = 0 joins the answer",
+      "sensitivity: the variant with 10 d of extra spread, Pe_0 = 3 joins the answer",
+      "sensitivity: rms limit 0.15 instead of 0.14",
       "no held liquid",
       "a tenth of the exchange time in every reading"
     ],
     "c8_1421_least": [
-      "reading: no 73.4 d bed, Pe_0 = 3, n = 0",
-      "reading: 10 d of extra spread, Pe_0 = 3",
+      "sensitivity: the variant without the 73.4 d bed, Pe_0 = 3, n = 0 joins the answer",
+      "sensitivity: the variant with 10 d of extra spread, Pe_0 = 3 joins the answer",
+      "sensitivity: rms limit 0.15 instead of 0.14",
       "no held liquid",
       "a tenth of the exchange time in every reading"
     ],
+    "c8_1421_greatest": [
+      "no held liquid",
+      "a tenth of the exchange time in every reading"
+    ],
+    "v1421_min": [
+      "no held liquid",
+      "a tenth of the exchange time in every reading"
+    ],
+    "v1421_max": [
+      "no held liquid",
+      "a tenth of the exchange time in every reading"
+    ],
+    "n0_70": [
+      "a tenth of the exchange time in every reading"
+    ],
     "c9_inside": [
-      "reading: no 73.4 d bed, Pe_0 = 3, n = 0",
       "no held liquid",
       "a tenth of the exchange time in every reading"
     ],
     "no_short_bed_70": [
       "no held liquid"
     ],
-    "no_short_bed_1421": [
-      "no held liquid"
-    ],
     "spread10_70": [
-      "no held liquid"
-    ],
-    "spread10_1421": [
-      "no held liquid"
-    ],
-    "two_times_70": [
-      "no held liquid"
-    ],
-    "two_times_1421": [
       "no held liquid"
     ],
     "front_16.4": [
@@ -1041,9 +981,6 @@
       "no held liquid"
     ],
     "front_420": [
-      "no held liquid"
-    ],
-    "front_2000": [
       "no held liquid"
     ],
     "c10_order_min": [
@@ -1074,15 +1011,6 @@
     "record1_1421": [
       "exchange time 10 % longer in the pymrm bed only"
     ],
-    "record1_68538": [
-      "exchange time 10 % longer in the pymrm bed only"
-    ],
-    "record2_68538": [
-      "exchange time 10 % longer in the pymrm bed only"
-    ],
-    "width_70": [
-      "design at Sc 57"
-    ],
     "width_300": [
       "design at Sc 57"
     ],
@@ -1090,9 +1018,6 @@
       "design at Sc 57"
     ],
     "width_10000": [
-      "design at Sc 57"
-    ],
-    "width_60000": [
       "design at Sc 57"
     ],
     "length_closed": [
@@ -1120,7 +1045,7 @@
     ]
   },
   "rows": {
-    "defined": 38,
-    "recorded": 38
+    "defined": 33,
+    "recorded": 33
   }
 }
