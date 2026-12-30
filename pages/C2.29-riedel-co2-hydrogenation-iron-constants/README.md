@@ -5,7 +5,7 @@ Riedel, Schaub, Jun and Lee measured how CO2 and hydrogen react to CO and hydroc
 - **Structures:** `S2` (plug flow marched along the bed), `S3` (the bed with axial dispersion)
 - **Reference:** T. Riedel, G. Schaub, K.-W. Jun and K.-W. Lee, Ind. Eng. Chem. Res. 40(5), 1355-1363 (2001), doi `10.1021/ie000084k` (journal page = PDF page + 1354). Second source: M. Iglesias González, dissertation, Karlsruhe 2015, doi `10.5445/IR/1000051662`, Table K.18 (p. 252).
 - **Data:** Figs. 2, 3, 4 and 7, DIGITISED (tier 4); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

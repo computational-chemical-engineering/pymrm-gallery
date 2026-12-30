@@ -3,7 +3,7 @@
 - **Structures:** `S7` (two streams in opposite directions, solved together)
 - **Reference:** J. Gabrielsen, M. L. Michelsen, E. H. Stenby and G. M. Kontogeorgis, Ind. Eng. Chem. Res. 44, 3348-3354 (2005), doi `10.1021/ie048857i`. Also read: Hoff's thesis (NTNU, 2003), Tobiesen, Svendsen and Juliussen, AIChE J. 53, 846-865 (2007), Notz et al., Int. J. Greenhouse Gas Control 6, 84-112 (2012). Jou et al. (1995), Lee et al. (1976, J. Appl. Chem. Biotechnol. 26, 541, the article in Hoff's reference list; Gabrielsen et al. cite another, Can. J. Chem. Eng. 54, 214), Shen and Li (1992) and the article of Dugas and Rochelle (2011) were not consulted.
 - **Data:** five sets of measured equilibria, four DIGITISED from figures and one from the NIST ThermoML archive; the curves and points of Figs. 1 to 3 of the paper (DIGITISED); 20 pilot runs as printed; check values from a second script with the same equations. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
