@@ -1,0 +1,35 @@
+dataset_id: tobiesen-2007-fig3-in-house-points
+title: 'Fig. 3 of Tobiesen et al. (2007): in-house CO2 pressures over 30 wt% MEA (series mea_s)'
+status: complete
+source:
+  authors:
+  - Tobiesen, F. A.
+  - Svendsen, H. F.
+  - Juliussen, O.
+  year: 2007
+  title: Experimental Validation of a Rigorous Absorber Model for CO2 Postcombustion Capture
+  container: AIChE Journal 53 846-865
+  doi: 10.1002/aic.11133
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 3, journal page 850 (521 x 385 px image)
+  tool: pdfimages and hand reading on an eightfold enlargement (tob_points.py, kept in the private notes)
+  procedure: Calibrated on 12 markers of Jou et al. in the same figure, whose values are known from Hoff (2003), Fig. 4.7.
+  resolution: 1 px = 0.0023 in the loading at 0.5, 4 % in the pressure
+  estimated_error: 0.002 in the loading, 3 % in the pressure (residuals of the calibration)
+  completeness: 'Series 40, 60, 80 and 100 C. Not read: the series at 120 C (mea_s120, Sho120), which merge with a drawn curve.'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+conditions: 30 wt% MEA
+columns:
+- name: T_C
+  unit: C
+  description: temperature
+- name: loading
+  unit: mol CO2/mol MEA
+  description: loading
+- name: p_CO2_kPa
+  unit: kPa
+  description: equilibrium CO2 partial pressure

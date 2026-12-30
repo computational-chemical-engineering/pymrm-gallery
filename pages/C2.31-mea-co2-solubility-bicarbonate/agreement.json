@@ -1,0 +1,1771 @@
+{
+  "page": "C2.31",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "curve_max": {
+      "kind": "bound",
+      "value": 0.00828658662674453,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "abs ln, 44 DIGITISED readings with 1 % error"
+    },
+    "fig3_high_above": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 0.061276308946493455,
+      "min_margin": 0.015,
+      "note": "of 9; margin in ln p against 1.5 % reading error"
+    },
+    "fig3_low_below": {
+      "kind": "exact",
+      "value": 19,
+      "margin": 0.01159913584335203,
+      "min_margin": 0.01,
+      "note": "of 22; the nearest cross is within the reading error"
+    },
+    "theta_printed_40": {
+      "kind": "value",
+      "value": 0.4860502899030821,
+      "rtol": 1e-05
+    },
+    "theta_printed_60": {
+      "kind": "value",
+      "value": 0.4630082008900184,
+      "rtol": 1e-05
+    },
+    "theta_bicarbonate_40": {
+      "kind": "value",
+      "value": 0.5186139980692441,
+      "rtol": 1e-05
+    },
+    "theta_bicarbonate_60": {
+      "kind": "value",
+      "value": 0.4838383252235967,
+      "rtol": 1e-05
+    },
+    "excess_min_60": {
+      "kind": "value",
+      "value": 7.870189317653642,
+      "rtol": 0.001
+    },
+    "excess_max_60": {
+      "kind": "value",
+      "value": 17.316059898196514,
+      "rtol": 0.001
+    },
+    "excess_min_40": {
+      "kind": "value",
+      "value": 8.651349241877583,
+      "rtol": 0.001
+    },
+    "excess_max_40": {
+      "kind": "value",
+      "value": 29.480785356855588,
+      "rtol": 0.001
+    },
+    "ratio_min_60": {
+      "kind": "bound",
+      "value": 1.0787018931765364,
+      "min": 1.03,
+      "basis": "chosen",
+      "note": "smallest of four sets; 0.01 in a loading is 0.038"
+    },
+    "ratio_min_40": {
+      "kind": "bound",
+      "value": 1.0865134924187758,
+      "min": 1.03,
+      "basis": "chosen",
+      "note": "smallest of three sets; 0.01 in a loading is 0.035"
+    },
+    "ratio_min_60_shifted": {
+      "kind": "bound",
+      "value": 1.0406802650822031,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "the same with each measured loading 0.01 lower"
+    },
+    "ratio_shen_80": {
+      "kind": "value",
+      "value": 0.9903278367385401,
+      "rtol": 0.0001
+    },
+    "ratio_jou_80": {
+      "kind": "value",
+      "value": 1.1149109027278252,
+      "rtol": 0.0001
+    },
+    "ratio_bicarbonate_40": {
+      "kind": "value",
+      "value": 1.1138391021284932,
+      "rtol": 0.0001
+    },
+    "ratio_per_001_40": {
+      "kind": "value",
+      "value": 0.03495888783538078,
+      "rtol": 0.001
+    },
+    "ratio_per_001_60": {
+      "kind": "value",
+      "value": 0.03802162809433338,
+      "rtol": 0.001
+    },
+    "flue_pairs_above": {
+      "kind": "exact",
+      "value": 32,
+      "margin": 0.0013492811100827007,
+      "min_margin": 0.001,
+      "note": "of the 36 pairs of set, temperature and pressure; the nearest are ties within the reading error"
+    },
+    "high_n": {
+      "kind": "exact",
+      "value": 23,
+      "structural": true,
+      "note": "points of four sets between 0.40 and 0.48; the data"
+    },
+    "flue_pairs_n": {
+      "kind": "exact",
+      "value": 36,
+      "structural": true,
+      "note": "pairs of set, temperature and pressure that a measured set brackets; no row moves the data"
+    },
+    "flue_pairs_side_changes": {
+      "kind": "exact",
+      "value": 0,
+      "structural": true,
+      "note": "pairs whose ratio changes side with the lean loading; none, because the sign of (m - lean)/(t1 - lean) does not depend on lean while both loadings exceed it"
+    },
+    "split_low_n": {
+      "kind": "exact",
+      "value": 12,
+      "structural": true,
+      "note": "comparisons with a measured loading up to 0.48; the data"
+    },
+    "split_high_n": {
+      "kind": "exact",
+      "value": 24,
+      "structural": true,
+      "note": "comparisons with a measured loading above 0.48; the data"
+    },
+    "split_low_above": {
+      "kind": "exact",
+      "value": 8,
+      "note": "of 12 comparisons at a measured loading up to 0.48"
+    },
+    "split_high_above": {
+      "kind": "exact",
+      "value": 24,
+      "note": "of 24 comparisons at a measured loading above 0.48"
+    },
+    "split_low_min": {
+      "kind": "value",
+      "value": 0.973222661558598,
+      "rtol": 0.001
+    },
+    "split_low_max": {
+      "kind": "value",
+      "value": 1.1076330171988296,
+      "rtol": 0.001
+    },
+    "split_high_min": {
+      "kind": "value",
+      "value": 1.0276591485917068,
+      "rtol": 0.001
+    },
+    "split_high_max": {
+      "kind": "value",
+      "value": 1.3211740904920428,
+      "rtol": 0.001
+    },
+    "meas_min_60": {
+      "kind": "value",
+      "value": 0.48370744422101764,
+      "rtol": 0.001
+    },
+    "meas_max_60": {
+      "kind": "value",
+      "value": 0.508550858493303,
+      "rtol": 0.001
+    },
+    "dilute_min_pct": {
+      "kind": "value",
+      "value": -2.6777338441401954,
+      "rtol": 0.005
+    },
+    "dilute_max_pct": {
+      "kind": "value",
+      "value": 10.763301719882957,
+      "rtol": 0.005
+    },
+    "rule_short_30": {
+      "kind": "value",
+      "value": 5.448838239975551,
+      "rtol": 0.005
+    },
+    "rule_short_15": {
+      "kind": "value",
+      "value": 8.71439349798553,
+      "rtol": 0.005
+    },
+    "rule_over_30": {
+      "kind": "value",
+      "value": 16.95673840153331,
+      "rtol": 0.005
+    },
+    "adv80_min": {
+      "kind": "value",
+      "value": 0.8667296722183992,
+      "rtol": 0.001
+    },
+    "adv80_max": {
+      "kind": "value",
+      "value": 0.9503959931775972,
+      "rtol": 0.001
+    },
+    "adv80_short_min": {
+      "kind": "value",
+      "value": 4.960400682240285,
+      "rtol": 0.005
+    },
+    "adv80_short_max": {
+      "kind": "value",
+      "value": 13.327032778160074,
+      "rtol": 0.005
+    },
+    "adv100_min": {
+      "kind": "value",
+      "value": 0.7621001339018529,
+      "rtol": 0.001
+    },
+    "fig2_hot_min": {
+      "kind": "value",
+      "value": 0.5849341779283739,
+      "rtol": 0.005
+    },
+    "fig2_hot_max": {
+      "kind": "value",
+      "value": 1.0600968459663973,
+      "rtol": 0.005
+    },
+    "adv100_sets": {
+      "kind": "exact",
+      "value": 1,
+      "note": "of the sets with measured points between 2.5 and 20 kPa at 100 C"
+    },
+    "excess_inhouse_60": {
+      "kind": "value",
+      "value": 8.931989715529154,
+      "rtol": 0.001
+    },
+    "sets_high": {
+      "kind": "exact",
+      "value": 4,
+      "note": "of 5 sets; mean error of the version with bicarbonate between 0.40 and 0.48 above zero"
+    },
+    "high_count": {
+      "kind": "exact",
+      "value": 23,
+      "note": "of 23 points of four sets between 0.40 and 0.48"
+    },
+    "mean_bic_30": {
+      "kind": "value",
+      "value": 0.014303912251282766,
+      "rtol": 0.01
+    },
+    "mean_bic_15": {
+      "kind": "value",
+      "value": 0.022768055396430332,
+      "rtol": 0.01
+    },
+    "spread_60": {
+      "kind": "value",
+      "value": 0.0027926221234954585,
+      "rtol": 0.01
+    },
+    "spread_40": {
+      "kind": "value",
+      "value": 0.00839875729939732,
+      "rtol": 0.01
+    },
+    "jou_above_60": {
+      "kind": "value",
+      "value": 0.022050792148789855,
+      "rtol": 0.01
+    },
+    "jou_above_40": {
+      "kind": "value",
+      "value": 0.051183905092674564,
+      "rtol": 0.01
+    },
+    "ratio_min_60_4pc": {
+      "kind": "bound",
+      "value": 1.0051365149740081,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "with each measured loading 4 % lower"
+    },
+    "ratio_min_40_4pc": {
+      "kind": "bound",
+      "value": 1.0150858424537201,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "with each measured loading 4 % lower"
+    },
+    "lee_ratio_40": {
+      "kind": "value",
+      "value": 1.2186057268673824,
+      "rtol": 0.001
+    },
+    "lee_ratio_60": {
+      "kind": "value",
+      "value": 1.1230028289415206,
+      "rtol": 0.001
+    },
+    "quick_60_3": {
+      "kind": "value",
+      "value": 1.0458422051834562,
+      "rtol": 0.001
+    },
+    "shen_60_3": {
+      "kind": "value",
+      "value": 0.973222661558598,
+      "rtol": 0.001
+    },
+    "dugas_60_3": {
+      "kind": "value",
+      "value": 0.9784554680622535,
+      "rtol": 0.001
+    },
+    "fig3_jou_matched": {
+      "kind": "exact",
+      "value": 17,
+      "margin": 0.0048517053641974894,
+      "min_margin": 0.004,
+      "note": "of 18 points up to 0.48; within 5 % of a cross of Fig. 3"
+    },
+    "fig3_lee_matched": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.007540230848343474,
+      "min_margin": 0.004,
+      "note": "of 15 points up to 0.48; within 5 % of a cross of Fig. 3"
+    },
+    "interp_dist_min": {
+      "kind": "value",
+      "value": 8.181116272157718,
+      "rtol": 0.001
+    },
+    "interp_dist_max": {
+      "kind": "value",
+      "value": 17.433108116738726,
+      "rtol": 0.001
+    },
+    "interp_lin_min": {
+      "kind": "value",
+      "value": 4.593395791120836,
+      "rtol": 0.001
+    },
+    "interp_lin_max": {
+      "kind": "value",
+      "value": 16.54173582980796,
+      "rtol": 0.001
+    },
+    "first_above_min": {
+      "kind": "value",
+      "value": 10.509750476945134,
+      "rtol": 0.001
+    },
+    "first_above_max": {
+      "kind": "value",
+      "value": 31.33893891810029,
+      "rtol": 0.001
+    },
+    "pilot_above_less": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.2662264982011471,
+      "min_margin": 0.05,
+      "note": "of 20 runs, every measured loading 0.01 lower"
+    },
+    "pilot_above_more": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.00954523226487658,
+      "min_margin": 0.005,
+      "note": "of 20 runs, every measured loading 0.01 higher"
+    },
+    "pilot_above_dry": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.2025813245287178,
+      "min_margin": 0.05,
+      "note": "of 20 runs, entering gas taken as dry"
+    },
+    "pilot_max_more": {
+      "kind": "value",
+      "value": 1.8057441206520233,
+      "rtol": 0.001
+    },
+    "pilot_force_diff_n": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.024523780050054303,
+      "min_margin": 0.02,
+      "note": "of 20 runs, driving force of the two forms differing by more than 10 %"
+    },
+    "pilot_force_flip_n": {
+      "kind": "exact",
+      "value": 1,
+      "note": "of 20 runs, driving force of the other sign"
+    },
+    "pilot_force_ratio_min": {
+      "kind": "value",
+      "value": 0.46083599297075206,
+      "rtol": 0.001
+    },
+    "ld_roundoff_cases": {
+      "kind": "exact",
+      "value": 3,
+      "note": "of 7 cases at the equilibrium limit: distance to the limit below 1e-11, round-off"
+    },
+    "ld_cases": {
+      "kind": "exact",
+      "value": 4,
+      "note": "of 7 cases at the equilibrium limit: distance to the limit above round-off"
+    },
+    "ld_order_min": {
+      "kind": "bound",
+      "value": 0.8200156104686733,
+      "min": 0.75,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "order of the logarithm of the distance to the limit, 100 to 800 cells"
+    },
+    "ld_order_max": {
+      "kind": "bound",
+      "value": 0.9656737209507231,
+      "min": 0.75,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "the same, largest"
+    },
+    "ld_finest_min": {
+      "kind": "value",
+      "value": 1.339127768919564,
+      "rtol": 0.02
+    },
+    "ld_finest_max": {
+      "kind": "value",
+      "value": 2.180556680716407,
+      "rtol": 0.02
+    },
+    "published_window": {
+      "kind": "value",
+      "value": 0.017182562279967624,
+      "rtol": 0.001
+    },
+    "flue_lab_min": {
+      "kind": "value",
+      "value": 0.9657979745614349,
+      "rtol": 0.001
+    },
+    "flue_ratio_min": {
+      "kind": "value",
+      "value": 1.0376656280571117,
+      "rtol": 0.001
+    },
+    "flue_ratio_max": {
+      "kind": "value",
+      "value": 1.1568721688306312,
+      "rtol": 0.001
+    },
+    "rms_fit_printed": {
+      "kind": "value",
+      "value": 0.03793783825581798,
+      "rtol": 0.001
+    },
+    "rms_fit": {
+      "kind": "bound",
+      "value": 0.012334421400376843,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "35 fitted points, twice the 0.01 error of a loading"
+    },
+    "rms_fit_value": {
+      "kind": "value",
+      "value": 0.012334421400376843,
+      "rtol": 0.001
+    },
+    "rms_above_printed_all": {
+      "kind": "value",
+      "value": 0.0870960363757597,
+      "rtol": 0.001
+    },
+    "rms_above_bicarbonate_all": {
+      "kind": "value",
+      "value": 0.02776340059387208,
+      "rtol": 0.001
+    },
+    "rms_in_printed_all": {
+      "kind": "value",
+      "value": 0.01460043381753323,
+      "rtol": 0.001
+    },
+    "rms_in_bicarbonate_all": {
+      "kind": "value",
+      "value": 0.01760475120066757,
+      "rtol": 0.001
+    },
+    "tests_better_above": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.5362094340758816,
+      "min_margin": 0.1,
+      "note": "of three sets not used in the fit"
+    },
+    "tests_worse_in": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.34536526677929413,
+      "min_margin": 0.1,
+      "note": "Dugas and Lee, not Jou"
+    },
+    "better_above_least": {
+      "kind": "exact",
+      "value": 5,
+      "note": "sets of 5, least over five borders and shifts of 0.01"
+    },
+    "groups_better": {
+      "kind": "exact",
+      "value": 9,
+      "note": "of 9 groups of strength and temperature"
+    },
+    "n_above_half": {
+      "kind": "exact",
+      "value": 36,
+      "note": "of 75 points above 0.40"
+    },
+    "rms_lee": {
+      "kind": "bound",
+      "value": 0.021196721472614075,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "15 wt%, all points above 0.40"
+    },
+    "hot_rms_printed": {
+      "kind": "value",
+      "value": 0.03695988490200592,
+      "rtol": 0.001
+    },
+    "hot_rms_bicarbonate": {
+      "kind": "bound",
+      "value": 0.006116541642056337,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "6 points at 100 and 120 C"
+    },
+    "kh_40": {
+      "kind": "value",
+      "value": 0.00043976081500326266,
+      "rtol": 0.0001
+    },
+    "kh_60": {
+      "kind": "value",
+      "value": 0.0007624262834067027,
+      "rtol": 0.0001
+    },
+    "kh_jou_over_fit": {
+      "kind": "value",
+      "value": 2.0902584248592544,
+      "rtol": 0.001
+    },
+    "kh_stored_gap": {
+      "kind": "bound",
+      "value": 3.1573659242667418e-09,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "constants stored for reuse against the refit"
+    },
+    "cutoff_move": {
+      "kind": "bound",
+      "value": 0.0015654828727298398,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "loading at 12 kPa, 40 C; a fifth of 0.01"
+    },
+    "reading_move": {
+      "kind": "bound",
+      "value": 0.00028454497897101305,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "loading at 12 kPa, 40 C; a tenth of 0.01"
+    },
+    "window_printed": {
+      "kind": "value",
+      "value": 0.019298267353282352,
+      "rtol": 0.001
+    },
+    "window_bicarbonate": {
+      "kind": "value",
+      "value": 0.008485295998355784,
+      "rtol": 0.001
+    },
+    "window_ratio": {
+      "kind": "bound",
+      "value": 0.4396921155158812,
+      "max": 0.6,
+      "basis": "chosen",
+      "note": "12 points, 3 to 16 kPa, 40 and 60 C"
+    },
+    "refit_wide": {
+      "kind": "bound",
+      "value": 0.018566458656217255,
+      "min": 0.01,
+      "basis": "chosen",
+      "note": "A, B, C refitted to 38 points, scored on the window"
+    },
+    "refit_window": {
+      "kind": "bound",
+      "value": 0.011560630703121315,
+      "min": 0.01,
+      "basis": "chosen",
+      "note": "A, B, C refitted to the window itself"
+    },
+    "refit_wide_bicarbonate": {
+      "kind": "value",
+      "value": 0.006552028752444215,
+      "rtol": 0.02
+    },
+    "refit_window_bicarbonate": {
+      "kind": "value",
+      "value": 0.0041305708526021044,
+      "rtol": 0.02
+    },
+    "refit_window_kept": {
+      "kind": "value",
+      "value": 0.013187483466057064,
+      "rtol": 0.02
+    },
+    "refit_window_rest": {
+      "kind": "value",
+      "value": 0.281286452300057,
+      "rtol": 0.02
+    },
+    "refit_window_kept_rest": {
+      "kind": "value",
+      "value": 0.2268744311584526,
+      "rtol": 0.02
+    },
+    "fall_slope": {
+      "kind": "bound",
+      "value": -4.127634585349831,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "smallest d ln p / d loading of the two window refits at 30 wt%"
+    },
+    "dissolved_rms": {
+      "kind": "value",
+      "value": 0.06754148702556363,
+      "rtol": 0.001
+    },
+    "published_rms": {
+      "kind": "bound",
+      "value": 0.022624882107267923,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "75 points, published constant"
+    },
+    "measured_rms": {
+      "kind": "value",
+      "value": 0.06496263977416623,
+      "rtol": 0.001
+    },
+    "measured_over_fit": {
+      "kind": "value",
+      "value": 3.1915304708649175,
+      "rtol": 0.001
+    },
+    "joint_theta_40": {
+      "kind": "value",
+      "value": 0.5189048531971141,
+      "rtol": 0.001
+    },
+    "joint_low": {
+      "kind": "value",
+      "value": 0.008915005584163464,
+      "rtol": 0.01
+    },
+    "kept_low": {
+      "kind": "value",
+      "value": 0.019497233730704076,
+      "rtol": 0.001
+    },
+    "drop_30_40": {
+      "kind": "value",
+      "value": 0.2668696508718994,
+      "rtol": 0.001
+    },
+    "drop_30_60": {
+      "kind": "value",
+      "value": 0.37825651001248095,
+      "rtol": 0.001
+    },
+    "drop_30_80": {
+      "kind": "value",
+      "value": 0.4875439136753814,
+      "rtol": 0.001
+    },
+    "cost_low_30": {
+      "kind": "value",
+      "value": 0.006978295347499448,
+      "rtol": 0.001
+    },
+    "cost_low_15": {
+      "kind": "value",
+      "value": 0.010717683462849344,
+      "rtol": 0.001
+    },
+    "adv30_printed_min": {
+      "kind": "value",
+      "value": 0.973222661558598,
+      "rtol": 0.001
+    },
+    "adv30_printed_max": {
+      "kind": "value",
+      "value": 1.3211740904920428,
+      "rtol": 0.001
+    },
+    "adv30_bic_min": {
+      "kind": "value",
+      "value": 0.9305635752076772,
+      "rtol": 0.001
+    },
+    "adv30_bic_max": {
+      "kind": "value",
+      "value": 1.1695673840153331,
+      "rtol": 0.001
+    },
+    "adv30_rule_min": {
+      "kind": "value",
+      "value": 0.9455116176002445,
+      "rtol": 0.001
+    },
+    "adv30_rule_max": {
+      "kind": "value",
+      "value": 1.1695673840153331,
+      "rtol": 0.001
+    },
+    "adv15_printed_min": {
+      "kind": "value",
+      "value": 0.9820219795197078,
+      "rtol": 0.001
+    },
+    "adv15_printed_max": {
+      "kind": "value",
+      "value": 1.2602041437907119,
+      "rtol": 0.001
+    },
+    "adv15_bic_min": {
+      "kind": "value",
+      "value": 0.8981501613096403,
+      "rtol": 0.001
+    },
+    "adv15_bic_max": {
+      "kind": "value",
+      "value": 1.01140954908564,
+      "rtol": 0.001
+    },
+    "adv15_rule_min": {
+      "kind": "value",
+      "value": 0.9128560650201447,
+      "rtol": 0.001
+    },
+    "adv15_rule_max": {
+      "kind": "value",
+      "value": 1.01140954908564,
+      "rtol": 0.001
+    },
+    "adv30nj_rule_min": {
+      "kind": "value",
+      "value": 0.9455116176002445,
+      "rtol": 0.001
+    },
+    "adv30nj_rule_max": {
+      "kind": "value",
+      "value": 1.0159737021003485,
+      "rtol": 0.001
+    },
+    "capture_printed_3": {
+      "kind": "value",
+      "value": 0.8581508697092461,
+      "rtol": 0.0001
+    },
+    "capture_bicarbonate_3": {
+      "kind": "value",
+      "value": 0.9360085863155567,
+      "rtol": 0.0001
+    },
+    "rate90_printed": {
+      "kind": "value",
+      "value": 3.1462999051842697,
+      "rtol": 0.0001
+    },
+    "rate90_bicarbonate": {
+      "kind": "value",
+      "value": 2.8248492465162864,
+      "rtol": 0.0001
+    },
+    "height_max": {
+      "kind": "bound",
+      "value": 1.0457119338237095,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "135 cases, 5 % above the least rate of the printed formula"
+    },
+    "pilot_above": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.10369009353925662,
+      "min_margin": 0.05,
+      "note": "of 20 runs"
+    },
+    "pilot_max": {
+      "kind": "value",
+      "value": 1.1036900935392566,
+      "rtol": 0.001
+    },
+    "pilot_max_shifted": {
+      "kind": "value",
+      "value": 0.7337735017988529,
+      "rtol": 0.001
+    },
+    "pilot_max_bicarbonate": {
+      "kind": "value",
+      "value": 0.633090682549868,
+      "rtol": 0.001
+    },
+    "ode_gap": {
+      "kind": "bound",
+      "value": 5.3228532692628505e-12,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "solve_ivp at 1e-11 against the quadrature"
+    },
+    "grid_cases_in_window": {
+      "kind": "exact",
+      "value": 5,
+      "note": "of 12; the window 0.93 to 1.10 is missed in the others"
+    },
+    "order_min": {
+      "kind": "bound",
+      "value": 0.990028822976511,
+      "min": 0.93,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "successive differences, the 5 cases not at the equilibrium limit"
+    },
+    "order_max": {
+      "kind": "bound",
+      "value": 1.0767976944461752,
+      "min": 0.93,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "the same, largest"
+    },
+    "error_800_fast": {
+      "kind": "bound",
+      "value": 3.1501436095204838e-06,
+      "max": 5e-06,
+      "basis": "chosen",
+      "note": "capture on 800 cells, the 7 cases at the equilibrium limit"
+    },
+    "limit_gap": {
+      "kind": "bound",
+      "value": 7.989332791780157e-06,
+      "max": 2e-05,
+      "basis": "chosen",
+      "note": "extrapolated capture against the quadrature, 12 cases"
+    },
+    "balance": {
+      "kind": "bound",
+      "value": 2.7755575615628914e-15,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "CO2 lost by the gas minus gained by the liquid"
+    }
+  },
+  "quoted": {
+    "excess_min_60": [
+      "8"
+    ],
+    "excess_max_60": [
+      "17"
+    ],
+    "excess_min_40": [
+      "9"
+    ],
+    "excess_max_40": [
+      "29"
+    ],
+    "rms_above_printed_all": [
+      "0.09"
+    ],
+    "rms_above_bicarbonate_all": [
+      "0.03"
+    ],
+    "theta_printed_60": [
+      "0.463"
+    ],
+    "meas_min_60": [
+      "0.484"
+    ],
+    "meas_max_60": [
+      "0.509"
+    ],
+    "rule_short_30": [
+      "5"
+    ],
+    "rule_short_15": [
+      "9"
+    ],
+    "rule_over_30": [
+      "17"
+    ],
+    "adv80_short_min": [
+      "5"
+    ],
+    "adv80_short_max": [
+      "13"
+    ],
+    "excess_inhouse_60": [
+      "9"
+    ]
+  },
+  "breaks": {
+    "curve_max": [
+      "defect of the transcription: CO2 counted in the total moles",
+      "sign of C reversed"
+    ],
+    "fig3_high_above": [
+      "axes of Fig. 3 exchanged"
+    ],
+    "fig3_low_below": [
+      "axes of Fig. 3 exchanged"
+    ],
+    "fig3_jou_matched": [
+      "defect of the transcription: CO2 counted in the total moles",
+      "axes of Fig. 3 exchanged",
+      "sign of C reversed"
+    ],
+    "fig3_lee_matched": [
+      "axes of Fig. 3 exchanged"
+    ],
+    "hot_rms_printed": [
+      "defect of the transcription: CO2 counted in the total moles",
+      "sign of C reversed"
+    ],
+    "hot_rms_bicarbonate": [
+      "sign of C reversed",
+      "three times K_h",
+      "K_h without its temperature term"
+    ],
+    "theta_printed_40": [
+      "sign of C reversed",
+      "60 \u00b0C taken for 40 \u00b0C",
+      "gas at 1 kPa instead of 12",
+      "gas at 10 kPa instead of 12"
+    ],
+    "theta_printed_60": [
+      "sign of C reversed",
+      "80 \u00b0C taken for 60 \u00b0C",
+      "gas at 1 kPa instead of 12",
+      "gas at 10 kPa instead of 12"
+    ],
+    "theta_bicarbonate_40": [
+      "sign of C reversed",
+      "60 \u00b0C taken for 40 \u00b0C",
+      "gas at 1 kPa instead of 12",
+      "gas at 10 kPa instead of 12",
+      "three times K_h"
+    ],
+    "theta_bicarbonate_60": [
+      "sign of C reversed",
+      "80 \u00b0C taken for 60 \u00b0C",
+      "gas at 1 kPa instead of 12",
+      "gas at 10 kPa instead of 12",
+      "three times K_h"
+    ],
+    "excess_min_60": [
+      "sign of C reversed",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C",
+      "gas at 1 kPa instead of 12",
+      "gas at 10 kPa instead of 12"
+    ],
+    "excess_max_60": [
+      "sign of C reversed",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C",
+      "gas at 1 kPa instead of 12",
+      "gas at 10 kPa instead of 12"
+    ],
+    "excess_min_40": [
+      "sign of C reversed",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 40 \u00b0C",
+      "gas at 1 kPa instead of 12",
+      "gas at 10 kPa instead of 12"
+    ],
+    "excess_max_40": [
+      "sign of C reversed",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 40 \u00b0C",
+      "gas at 1 kPa instead of 12",
+      "gas at 10 kPa instead of 12"
+    ],
+    "ratio_min_60": [
+      "80 \u00b0C taken for 60 \u00b0C",
+      "gas at 1 kPa instead of 12"
+    ],
+    "ratio_min_40": [
+      "gas at 1 kPa instead of 12"
+    ],
+    "ratio_min_60_shifted": [
+      "80 \u00b0C taken for 60 \u00b0C",
+      "gas at 1 kPa instead of 12"
+    ],
+    "ratio_shen_80": [
+      "sign of C reversed",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 80 \u00b0C",
+      "gas at 10 kPa instead of 12"
+    ],
+    "ratio_jou_80": [
+      "sign of C reversed",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 80 \u00b0C",
+      "gas at 1 kPa instead of 12",
+      "gas at 10 kPa instead of 12"
+    ],
+    "ratio_bicarbonate_40": [
+      "sign of C reversed",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 40 \u00b0C",
+      "gas at 1 kPa instead of 12",
+      "gas at 10 kPa instead of 12",
+      "three times K_h"
+    ],
+    "ratio_per_001_40": [
+      "sign of C reversed",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 40 \u00b0C",
+      "gas at 1 kPa instead of 12",
+      "gas at 10 kPa instead of 12"
+    ],
+    "ratio_per_001_60": [
+      "sign of C reversed",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C",
+      "gas at 1 kPa instead of 12",
+      "gas at 10 kPa instead of 12"
+    ],
+    "flue_pairs_above": [
+      "sign of C reversed",
+      "B 2 % smaller in size"
+    ],
+    "high_n": [],
+    "flue_pairs_n": [],
+    "flue_pairs_side_changes": [],
+    "split_low_n": [
+      "end of the stated range read as 0.50"
+    ],
+    "split_high_n": [
+      "end of the stated range read as 0.50"
+    ],
+    "split_low_above": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "end of the stated range read as 0.50"
+    ],
+    "split_high_above": [
+      "end of the stated range read as 0.50"
+    ],
+    "split_low_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size"
+    ],
+    "split_low_max": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "end of the stated range read as 0.50"
+    ],
+    "split_high_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "end of the stated range read as 0.50"
+    ],
+    "split_high_max": [
+      "sign of C reversed",
+      "B 2 % smaller in size"
+    ],
+    "meas_min_60": [
+      "80 \u00b0C taken for 60 \u00b0C",
+      "gas at 1 kPa instead of 12",
+      "gas at 10 kPa instead of 12"
+    ],
+    "meas_max_60": [
+      "80 \u00b0C taken for 60 \u00b0C",
+      "gas at 1 kPa instead of 12",
+      "gas at 10 kPa instead of 12"
+    ],
+    "dilute_min_pct": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C"
+    ],
+    "dilute_max_pct": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C"
+    ],
+    "rule_short_30": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C",
+      "three times K_h"
+    ],
+    "rule_short_15": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C",
+      "three times K_h"
+    ],
+    "rule_over_30": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 40 \u00b0C",
+      "three times K_h"
+    ],
+    "adv80_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 80 \u00b0C"
+    ],
+    "adv80_max": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 80 \u00b0C"
+    ],
+    "adv80_short_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 80 \u00b0C"
+    ],
+    "adv80_short_max": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 80 \u00b0C"
+    ],
+    "adv100_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 100 \u00b0C"
+    ],
+    "fig2_hot_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20"
+    ],
+    "fig2_hot_max": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20"
+    ],
+    "adv100_sets": [
+      "80 \u00b0C taken for 100 \u00b0C"
+    ],
+    "excess_inhouse_60": [
+      "sign of C reversed",
+      "lean loading 0.25 instead of 0.20",
+      "gas at 1 kPa instead of 12",
+      "gas at 10 kPa instead of 12"
+    ],
+    "sets_high": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "three times K_h"
+    ],
+    "high_count": [
+      "sign of C reversed",
+      "B 2 % smaller in size"
+    ],
+    "mean_bic_30": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "three times K_h"
+    ],
+    "mean_bic_15": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "three times K_h"
+    ],
+    "spread_60": [
+      "gas at 1 kPa instead of 12",
+      "gas at 10 kPa instead of 12"
+    ],
+    "spread_40": [
+      "60 \u00b0C taken for 40 \u00b0C",
+      "gas at 1 kPa instead of 12",
+      "gas at 10 kPa instead of 12"
+    ],
+    "jou_above_60": [
+      "80 \u00b0C taken for 60 \u00b0C",
+      "gas at 1 kPa instead of 12",
+      "gas at 10 kPa instead of 12"
+    ],
+    "jou_above_40": [
+      "60 \u00b0C taken for 40 \u00b0C",
+      "gas at 1 kPa instead of 12",
+      "gas at 10 kPa instead of 12"
+    ],
+    "ratio_min_60_4pc": [
+      "80 \u00b0C taken for 60 \u00b0C",
+      "gas at 1 kPa instead of 12",
+      "gas at 10 kPa instead of 12"
+    ],
+    "ratio_min_40_4pc": [
+      "gas at 1 kPa instead of 12"
+    ],
+    "lee_ratio_40": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 40 \u00b0C"
+    ],
+    "lee_ratio_60": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C"
+    ],
+    "quick_60_3": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "three times K_h"
+    ],
+    "shen_60_3": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20"
+    ],
+    "dugas_60_3": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C"
+    ],
+    "interp_dist_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C",
+      "gas at 10 kPa instead of 12",
+      "three times K_h"
+    ],
+    "interp_dist_max": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C",
+      "gas at 10 kPa instead of 12"
+    ],
+    "interp_lin_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C",
+      "gas at 10 kPa instead of 12"
+    ],
+    "interp_lin_max": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C",
+      "gas at 10 kPa instead of 12"
+    ],
+    "first_above_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C"
+    ],
+    "first_above_max": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C",
+      "gas at 10 kPa instead of 12"
+    ],
+    "published_window": [
+      "sign of C reversed",
+      "published constant without its activity coefficient"
+    ],
+    "flue_lab_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size"
+    ],
+    "flue_ratio_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "three times K_h"
+    ],
+    "flue_ratio_max": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "three times K_h"
+    ],
+    "rms_fit_printed": [
+      "sign of C reversed"
+    ],
+    "rms_fit": [
+      "sign of C reversed",
+      "three times K_h",
+      "a tenth of K_h",
+      "K_h without its temperature term"
+    ],
+    "rms_fit_value": [
+      "sign of C reversed",
+      "three times K_h",
+      "a tenth of K_h",
+      "K_h without its temperature term"
+    ],
+    "rms_above_printed_all": [
+      "sign of C reversed"
+    ],
+    "rms_above_bicarbonate_all": [
+      "sign of C reversed",
+      "three times K_h",
+      "a tenth of K_h",
+      "K_h without its temperature term",
+      "K_h per mole of MEA instead of mole fraction"
+    ],
+    "rms_in_printed_all": [
+      "sign of C reversed"
+    ],
+    "rms_in_bicarbonate_all": [
+      "sign of C reversed",
+      "three times K_h",
+      "a tenth of K_h",
+      "K_h without its temperature term",
+      "K_h per mole of MEA instead of mole fraction"
+    ],
+    "tests_better_above": [
+      "three times K_h"
+    ],
+    "tests_worse_in": [
+      "sign of C reversed",
+      "a tenth of K_h",
+      "K_h per mole of MEA instead of mole fraction"
+    ],
+    "better_above_least": [
+      "three times K_h"
+    ],
+    "groups_better": [
+      "three times K_h"
+    ],
+    "n_above_half": [
+      "limit of the printed form taken as 0.48"
+    ],
+    "rms_lee": [
+      "sign of C reversed",
+      "three times K_h",
+      "a tenth of K_h",
+      "K_h per mole of MEA instead of mole fraction"
+    ],
+    "window_printed": [
+      "sign of C reversed"
+    ],
+    "window_bicarbonate": [
+      "sign of C reversed",
+      "three times K_h",
+      "a tenth of K_h"
+    ],
+    "window_ratio": [
+      "three times K_h",
+      "a tenth of K_h"
+    ],
+    "refit_wide": [
+      "refit with bicarbonate in the refitted form"
+    ],
+    "refit_window": [
+      "refit with bicarbonate in the refitted form"
+    ],
+    "refit_wide_bicarbonate": [
+      "three times K_h",
+      "a tenth of K_h"
+    ],
+    "refit_window_bicarbonate": [
+      "three times K_h",
+      "a tenth of K_h"
+    ],
+    "refit_window_kept": [
+      "refit with bicarbonate in the refitted form"
+    ],
+    "refit_window_rest": [
+      "refit with bicarbonate in the refitted form"
+    ],
+    "refit_window_kept_rest": [
+      "refit with bicarbonate in the refitted form"
+    ],
+    "fall_slope": [
+      "refit with bicarbonate in the refitted form"
+    ],
+    "dissolved_rms": [
+      "sign of C reversed"
+    ],
+    "published_rms": [
+      "published constant without its activity coefficient"
+    ],
+    "measured_rms": [
+      "sign of C reversed",
+      "published constant without its activity coefficient"
+    ],
+    "measured_over_fit": [
+      "three times K_h",
+      "a tenth of K_h",
+      "published constant without its activity coefficient"
+    ],
+    "joint_theta_40": [
+      "points of Jou added to the refit of five constants"
+    ],
+    "joint_low": [
+      "points of Jou added to the refit of five constants"
+    ],
+    "kept_low": [
+      "sign of C reversed",
+      "three times K_h",
+      "points of Jou added to the refit of five constants"
+    ],
+    "cost_low_30": [
+      "sign of C reversed",
+      "three times K_h",
+      "a tenth of K_h",
+      "K_h without its temperature term"
+    ],
+    "cost_low_15": [
+      "sign of C reversed",
+      "three times K_h",
+      "a tenth of K_h",
+      "K_h without its temperature term",
+      "K_h per mole of MEA instead of mole fraction"
+    ],
+    "adv30_printed_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C"
+    ],
+    "adv30_printed_max": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 40 \u00b0C"
+    ],
+    "adv30_bic_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C",
+      "three times K_h"
+    ],
+    "adv30_bic_max": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 40 \u00b0C",
+      "three times K_h"
+    ],
+    "adv30_rule_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C",
+      "three times K_h"
+    ],
+    "adv30_rule_max": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 40 \u00b0C",
+      "three times K_h"
+    ],
+    "adv15_printed_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C"
+    ],
+    "adv15_printed_max": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 40 \u00b0C"
+    ],
+    "adv15_bic_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C",
+      "three times K_h"
+    ],
+    "adv15_bic_max": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 40 \u00b0C",
+      "three times K_h"
+    ],
+    "adv15_rule_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C",
+      "three times K_h"
+    ],
+    "adv15_rule_max": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C",
+      "60 \u00b0C taken for 40 \u00b0C",
+      "three times K_h"
+    ],
+    "adv30nj_rule_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C",
+      "three times K_h"
+    ],
+    "adv30nj_rule_max": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C",
+      "three times K_h"
+    ],
+    "capture_printed_3": [
+      "sign of C reversed",
+      "lean loading 0.25 instead of 0.20"
+    ],
+    "capture_bicarbonate_3": [
+      "sign of C reversed",
+      "lean loading 0.25 instead of 0.20",
+      "three times K_h"
+    ],
+    "rate90_printed": [
+      "sign of C reversed",
+      "lean loading 0.25 instead of 0.20"
+    ],
+    "rate90_bicarbonate": [
+      "sign of C reversed",
+      "lean loading 0.25 instead of 0.20",
+      "three times K_h"
+    ],
+    "height_max": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "three times K_h",
+      "heights at 2 % above the least rate"
+    ],
+    "ode_gap": [
+      "lean loading 0.205 in the solve_ivp route only"
+    ],
+    "pilot_above_less": [
+      "B 2 % smaller in size"
+    ],
+    "pilot_above_more": [
+      "B 2 % smaller in size",
+      "entering gas taken as dry"
+    ],
+    "pilot_above_dry": [
+      "B 2 % smaller in size"
+    ],
+    "pilot_max_more": [
+      "B 2 % smaller in size",
+      "entering gas taken as dry"
+    ],
+    "pilot_force_diff_n": [
+      "B 2 % smaller in size",
+      "entering gas taken as dry",
+      "three times K_h"
+    ],
+    "pilot_force_flip_n": [
+      "B 2 % smaller in size",
+      "entering gas taken as dry"
+    ],
+    "pilot_force_ratio_min": [
+      "B 2 % smaller in size",
+      "entering gas taken as dry",
+      "three times K_h"
+    ],
+    "pilot_above": [
+      "B 2 % smaller in size",
+      "entering gas taken as dry"
+    ],
+    "pilot_max": [
+      "B 2 % smaller in size",
+      "entering gas taken as dry"
+    ],
+    "pilot_max_shifted": [
+      "B 2 % smaller in size",
+      "entering gas taken as dry"
+    ],
+    "pilot_max_bicarbonate": [
+      "B 2 % smaller in size",
+      "entering gas taken as dry",
+      "three times K_h"
+    ],
+    "kh_40": [
+      "fit of K_h above 0.48 instead of 0.40",
+      "fit of K_h above 0.52"
+    ],
+    "kh_60": [
+      "fit of K_h above 0.48 instead of 0.40",
+      "fit of K_h above 0.52"
+    ],
+    "kh_jou_over_fit": [
+      "three times K_h",
+      "fit of K_h above 0.48 instead of 0.40",
+      "fit of K_h above 0.52"
+    ],
+    "kh_stored_gap": [
+      "three times K_h",
+      "fit of K_h above 0.48 instead of 0.40",
+      "fit of K_h above 0.52"
+    ],
+    "cutoff_move": [
+      "three times K_h",
+      "fit of K_h above 0.52"
+    ],
+    "reading_move": [
+      "three times K_h"
+    ],
+    "drop_30_40": [
+      "three times K_h"
+    ],
+    "drop_30_60": [
+      "three times K_h",
+      "K_h without its temperature term"
+    ],
+    "drop_30_80": [
+      "three times K_h",
+      "K_h without its temperature term"
+    ],
+    "ld_roundoff_cases": [
+      "averaged instead of upwind face values (5 cases)",
+      "averaged face values on the 4 cases above round-off"
+    ],
+    "ld_cases": [
+      "averaged instead of upwind face values (5 cases)"
+    ],
+    "ld_order_min": [
+      "lean loading 0.205 in the pymrm route only",
+      "liquid takes up 1 % more than the gas loses"
+    ],
+    "ld_order_max": [
+      "lean loading 0.205 in the pymrm route only",
+      "liquid takes up 1 % more than the gas loses"
+    ],
+    "ld_finest_min": [
+      "lean loading 0.205 in the pymrm route only",
+      "averaged face values on the 4 cases above round-off",
+      "liquid takes up 1 % more than the gas loses"
+    ],
+    "ld_finest_max": [
+      "lean loading 0.205 in the pymrm route only",
+      "averaged face values on the 4 cases above round-off",
+      "liquid takes up 1 % more than the gas loses"
+    ],
+    "grid_cases_in_window": [
+      "lean loading 0.205 in the pymrm route only",
+      "averaged instead of upwind face values (5 cases)",
+      "averaged face values on the 4 cases above round-off",
+      "liquid takes up 1 % more than the gas loses"
+    ],
+    "order_min": [
+      "averaged instead of upwind face values (5 cases)"
+    ],
+    "order_max": [
+      "lean loading 0.205 in the pymrm route only",
+      "averaged instead of upwind face values (5 cases)",
+      "liquid takes up 1 % more than the gas loses"
+    ],
+    "error_800_fast": [
+      "lean loading 0.205 in the pymrm route only",
+      "liquid takes up 1 % more than the gas loses"
+    ],
+    "limit_gap": [
+      "lean loading 0.205 in the pymrm route only",
+      "liquid takes up 1 % more than the gas loses"
+    ],
+    "balance": [
+      "liquid takes up 1 % more than the gas loses"
+    ]
+  },
+  "rows": {
+    "defined": 29,
+    "recorded": 29
+  },
+  "rows_nan": {
+    "quick_60_3": [
+      "80 \u00b0C taken for 60 \u00b0C"
+    ],
+    "shen_60_3": [
+      "80 \u00b0C taken for 60 \u00b0C"
+    ],
+    "fig2_hot_min": [
+      "80 \u00b0C taken for 100 \u00b0C"
+    ],
+    "fig2_hot_max": [
+      "80 \u00b0C taken for 100 \u00b0C"
+    ],
+    "ld_order_min": [
+      "averaged face values on the 4 cases above round-off",
+      "averaged instead of upwind face values (5 cases)"
+    ],
+    "ld_order_max": [
+      "averaged face values on the 4 cases above round-off",
+      "averaged instead of upwind face values (5 cases)"
+    ],
+    "ld_finest_min": [
+      "averaged instead of upwind face values (5 cases)"
+    ],
+    "ld_finest_max": [
+      "averaged instead of upwind face values (5 cases)"
+    ],
+    "order_min": [
+      "averaged face values on the 4 cases above round-off"
+    ],
+    "order_max": [
+      "averaged face values on the 4 cases above round-off"
+    ]
+  }
+}

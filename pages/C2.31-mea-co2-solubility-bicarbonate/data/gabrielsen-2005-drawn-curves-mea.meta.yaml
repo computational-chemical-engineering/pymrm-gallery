@@ -1,0 +1,42 @@
+dataset_id: gabrielsen-2005-drawn-curves-mea
+title: 'Figs. 1 and 2 of Gabrielsen et al. (2005): the drawn model curves for MEA'
+status: complete
+source:
+  authors:
+  - Gabrielsen, J.
+  - Michelsen, M. L.
+  - Stenby, E. H.
+  - Kontogeorgis, G. M.
+  year: 2005
+  title: A Model for Estimating CO2 Solubility in Aqueous Alkanolamines
+  container: Industrial & Engineering Chemistry Research 44 3348-3354
+  doi: 10.1021/ie048857i
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Figs. 1 and 2, journal pages 3350 and 3351
+  tool: pdfimages (embedded 600 ppi bitmaps), numpy and scipy template matching (dig_gab.py, curves.py, kept in the private notes)
+  procedure: Centre of the ink of the curve in the pixel column of each loading; loadings where a marker covers the curve are left out.
+  resolution: 1 px = 1.3 % in the pressure
+  estimated_error: 1 % in the pressure
+  completeness: 44 readings on 6 curves, loadings 0.05 to 0.45
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+conditions: 30 wt% (Fig. 1) and 15 wt% (Fig. 2) MEA
+columns:
+- name: figure
+  unit: '-'
+  description: figure number
+- name: MEA_wt_percent
+  unit: wt%
+  description: MEA in the CO2-free solution
+- name: T_K
+  unit: K
+  description: temperature
+- name: loading
+  unit: mol CO2/mol MEA
+  description: loading
+- name: p_CO2_kPa
+  unit: kPa
+  description: drawn model pressure
