@@ -1031,7 +1031,7 @@ models:
       - describe_bc
       - interp_cntr_to_stagg_tvd
     data: {tier: 6, method: analytical, status: complete}
-    related: [A2.2, A2.3, A2.4, A2.5, A2.6, A2.7, D1.2]
+    related: [A2.2, A2.3, A2.4, A2.5, A2.6, A2.7, D1.2, A2.11]
     note: >
       Covers A2.2. Wehner & Wilhelm's eq. (20) for the reaction section is
       algebraically identical to Danckwerts' eq. (33) and they say so on p. 91,
@@ -1338,6 +1338,7 @@ models:
     - A2.2
     - D1.2
     - C2.29
+    - A2.11
     note: >
       Experimentally validated, but read the caveat: gamma and beta were fitted by
       the authors to the same Figure 9 markers this page digitises, so the 11.75 %
@@ -1423,6 +1424,7 @@ models:
       - A2.3
       - A2.7
       - A3.4
+      - A2.11
     note: >
       The headline is about Gunn's correlations and comes from printed constants only:
       eq. (3) gives p_inf = 0.17 + 0.33 = 0.50, so Pe -> 2 for spheres, while eqs (4)
@@ -1754,7 +1756,7 @@ models:
     note: >
       Strong "pymrm improves the original" candidate: solve the real 2D problem
       and show where the 1D effective coefficient breaks down at short times.
-    related: [A2.1, A2.5, J6.9, J6.7, A2.7]
+    related: [A2.1, A2.5, J6.9, J6.7, A2.7, A2.11]
 
   - id: A2.11
     slug: delgado-liquid-axial-dispersion
@@ -1767,7 +1769,8 @@ models:
       wall the simulation is close to the correlation at low flow. A bed with slowly exchanging liquid, fitted to the measurements of Han, Bhakta and Carbonell at four
       distances from the inlet of one bed and solved with pymrm, shows that at molecular Peclet numbers of 1421 to 7608 the short bed may account for a part of the gap or all of it; the measurements do not say how much.
     section: A
-    status: planned
+    status: published
+    page: pages/A2.11-delgado-liquid-axial-dispersion/
     tier: T2
     priority: P2
     structures: [S4]
@@ -5905,7 +5908,7 @@ models:
       container: "Chemical Engineering Science 38(10), 1691-1699"
       doi: 10.1016/0009-2509(83)85026-X
     data: {tier: 4, method: digitised}
-    related: [A1.1, A3.14, D1.1, D1.5]
+    related: [A1.1, A3.14, D1.1, D1.5, A2.11]
 
   - id: D2.1
     slug: barkelew-runaway-diagram
@@ -9229,7 +9232,7 @@ models:
         printed curve labels on Fig. 8 are read as text and used only to say which of Table 3's
         printed endpoints came from which route. The paper prints FOUR tables.
       status: complete
-    related: [J1.5, J1.6, J1.8, A2.3, A2.4, A2.6]
+    related: [J1.5, J1.6, J1.8, A2.3, A2.4, A2.6, A2.11]
 
   - id: J1.11
     slug: skarstrom-psa-cycle

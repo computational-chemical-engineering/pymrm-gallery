@@ -5,7 +5,7 @@ Delgado's correlation for the axial dispersion of liquids, scored on the measure
 - **Structures:** `S4` (transient convection and dispersion in one dimension, with a second concentration field)
 - **Reference:** J. M. P. Q. Delgado, Heat Mass Transfer 42, 279-310 (2006), doi `10.1007/s00231-005-0019-0`; F. Augier, F. Idoux and J. Y. Delenne, Chem. Eng. Sci. 65, 1055-1064 (2010), doi `10.1016/j.ces.2009.09.059`; R. S. Maier et al., Phys. Fluids 12, 2065-2079 (2000), doi `10.1063/1.870452`; D. L. Koch and J. F. Brady, J. Fluid Mech. 154, 399-427 (1985), doi `10.1017/s0022112085001598`; N. W. Han, J. Bhakta and R. G. Carbonell, AIChE J. 31, 277-288 (1985), doi `10.1002/aic.690310215`; F. Augier, C. Laroche and E. Brehon, Sep. Purif. Technol. 63, 466-474 (2008). The other measurements that Delgado plots are cited to their origin in the sidecars and were not consulted.
 - **Data:** points read from Han Fig. 9, Delgado Figs. 2, 7 and 8, Augier Figs. 14 and 15 and Maier Fig. 9, DIGITISED (tier 4); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
