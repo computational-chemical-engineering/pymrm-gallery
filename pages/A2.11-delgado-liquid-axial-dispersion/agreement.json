@@ -61,12 +61,7 @@
     },
     "span_1421_min": {
       "kind": "value",
-      "value": 1.4510597382393002,
-      "rtol": 1e-05
-    },
-    "span_1421_max": {
-      "kind": "value",
-      "value": 3.8892782437455846,
+      "value": 1.4224802932770906,
       "rtol": 1e-05
     },
     "span_5638_min": {
@@ -74,24 +69,19 @@
       "value": 1.3729626591274753,
       "rtol": 1e-05
     },
-    "span_5638_max": {
-      "kind": "value",
-      "value": 2.6108529782052847,
-      "rtol": 1e-05
-    },
     "span_7608_min": {
       "kind": "value",
       "value": 1.3479747921358003,
       "rtol": 1e-05
     },
-    "span_7608_max": {
+    "pe0_50_1421": {
       "kind": "value",
-      "value": 2.5266110796680237,
+      "value": 12.452813502935657,
       "rtol": 1e-05
     },
     "known_1421_min": {
       "kind": "value",
-      "value": 1.2121425441344256,
+      "value": 1.210196461204822,
       "rtol": 1e-05
     },
     "known_1421_max": {
@@ -111,24 +101,55 @@
     },
     "inside": {
       "kind": "bound",
-      "value": 1.191971544146932,
+      "value": 1.0639062126810086,
       "min": 1.0,
       "basis": "theory",
-      "note": "simulated Pe_L at Pe_m 1421 and 5638 inside the span of the variants with rms below 0.16: least of span end / value and value / span end; 1 is the edge of the span"
+      "note": "the simulated Pe_L at Pe_m 1421, 5638 and 7608 over the lower end of the variants with rms below 0.16, least of the three; 1 is the lower end itself"
+    },
+    "known_gap": {
+      "kind": "bound",
+      "value": 1.2637466590138349,
+      "min": 1.0,
+      "basis": "theory",
+      "note": "simulated Pe_L at Pe_m 1421 over the greatest value of the variants with rms below 0.16 and the velocity taken as known; above 1 a part of the gap remains"
     },
     "rms_n1": {
       "kind": "value",
-      "value": 0.19241865826850788,
+      "value": 0.19148772792422802,
       "rtol": 1e-05
     },
     "n1_1421": {
       "kind": "value",
-      "value": 0.6255567070155401,
+      "value": 1.4413351856377612,
       "rtol": 1e-05
     },
     "n1_5638": {
       "kind": "value",
-      "value": 0.6255567070155401,
+      "value": 1.7608218030260456,
+      "rtol": 1e-05
+    },
+    "n1_7608": {
+      "kind": "value",
+      "value": 1.8146674862745311,
+      "rtol": 1e-05
+    },
+    "dev_73_mean": {
+      "kind": "value",
+      "value": 0.09651731118907217,
+      "rtol": 1e-05
+    },
+    "dev_73_above": {
+      "kind": "exact",
+      "value": 5
+    },
+    "model_ratio_min": {
+      "kind": "value",
+      "value": 0.7410834670087176,
+      "rtol": 1e-05
+    },
+    "model_ratio_max": {
+      "kind": "value",
+      "value": 0.7730503209450091,
       "rtol": 1e-05
     },
     "c1_share": {
@@ -432,14 +453,14 @@
       "value": 1.2939490012660748,
       "rtol": 1e-05
     },
-    "han_low_ratio_min": {
+    "han422_low_ratio_min": {
       "kind": "value",
-      "value": 2.043865754965813,
+      "value": 1.6896473450699883,
       "rtol": 1e-05
     },
-    "han_low_ratio_max": {
+    "han422_low_ratio_max": {
       "kind": "value",
-      "value": 2.7376253136814066,
+      "value": 2.539933817974266,
       "rtol": 1e-05
     },
     "near_far_min": {
@@ -480,21 +501,6 @@
     "drawing_high": {
       "kind": "value",
       "value": 0.13775425213885195,
-      "rtol": 1e-05
-    },
-    "all_rms": {
-      "kind": "value",
-      "value": 0.16163683489901895,
-      "rtol": 1e-05
-    },
-    "all_1421": {
-      "kind": "value",
-      "value": 1.4579126330267225,
-      "rtol": 1e-05
-    },
-    "all_5638": {
-      "kind": "value",
-      "value": 0.9024074770670539,
       "rtol": 1e-05
     },
     "pet_limit_printed": {
@@ -611,7 +617,7 @@
     },
     "inversion_change": {
       "kind": "bound",
-      "value": 8.925059025166604e-09,
+      "value": 5.44855494055696e-10,
       "max": 1e-06,
       "basis": "tolerance",
       "note": "truncation of the numerical inversion: twice the nodes change the predicted Pe_L of every variant at the seven flow rates by less than this relative amount"
@@ -906,149 +912,139 @@
       "criterion at 1421 for a bed of 160 d"
     ],
     "fit_rms": [
-      "competing variant: only n = 1",
-      "sensitivity: fit to all 50 points of Han et al.",
-      "sensitivity: velocity taken as known in the fits",
-      "Peclet number of Han et al. taken without (1 - eps)/eps"
-    ],
-    "fit_n": [
-      "competing variant: only n = 1",
-      "sensitivity: fit to all 50 points of Han et al.",
-      "sensitivity: velocity taken as known in the fits",
-      "Peclet number of Han et al. taken without (1 - eps)/eps"
-    ],
-    "fit_Pe_inf": [
-      "competing variant: only n = 1",
-      "sensitivity: fit to all 50 points of Han et al.",
-      "sensitivity: velocity taken as known in the fits",
-      "Peclet number of Han et al. taken without (1 - eps)/eps"
-    ],
-    "pred_1421": [
-      "competing variant: only n = 1",
-      "sensitivity: fit to all 50 points of Han et al.",
+      "competing variant: only n = 1 with a constant held fraction",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
+    ],
+    "fit_n": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
+    ],
+    "fit_Pe_inf": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
+    ],
+    "pred_1421": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
       "no held liquid"
     ],
     "pred_5638": [
-      "competing variant: only n = 1",
-      "sensitivity: fit to all 50 points of Han et al.",
+      "competing variant: only n = 1 with a constant held fraction",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
       "no held liquid"
     ],
     "pred_7608": [
-      "competing variant: only n = 1",
-      "sensitivity: fit to all 50 points of Han et al.",
+      "competing variant: only n = 1 with a constant held fraction",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
       "no held liquid"
     ],
     "pred_17275": [
-      "competing variant: only n = 1",
-      "sensitivity: fit to all 50 points of Han et al.",
+      "competing variant: only n = 1 with a constant held fraction",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
       "no held liquid"
     ],
     "pred_27696": [
-      "competing variant: only n = 1",
-      "sensitivity: fit to all 50 points of Han et al.",
+      "competing variant: only n = 1 with a constant held fraction",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
       "no held liquid"
     ],
     "pred_68538": [
-      "competing variant: only n = 1",
-      "sensitivity: fit to all 50 points of Han et al.",
+      "competing variant: only n = 1 with a constant held fraction",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
       "no held liquid"
     ],
     "span_1421_min": [
-      "competing variant: only n = 1",
-      "sensitivity: rms limit 0.145, which leaves the baseline",
-      "sensitivity: fit to all 50 points of Han et al.",
+      "competing variant: only n = 1 with a constant held fraction",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
-      "no held liquid"
-    ],
-    "span_1421_max": [
-      "competing variant: only n = 1",
-      "sensitivity: rms limit 0.145, which leaves the baseline",
-      "sensitivity: fit to all 50 points of Han et al.",
-      "sensitivity: velocity taken as known in the fits",
-      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
       "no held liquid"
     ],
     "span_5638_min": [
-      "competing variant: only n = 1",
-      "sensitivity: fit to all 50 points of Han et al.",
+      "competing variant: only n = 1 with a constant held fraction",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
-      "no held liquid"
-    ],
-    "span_5638_max": [
-      "competing variant: only n = 1",
-      "sensitivity: rms limit 0.145, which leaves the baseline",
-      "sensitivity: fit to all 50 points of Han et al.",
-      "sensitivity: velocity taken as known in the fits",
-      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
       "no held liquid"
     ],
     "span_7608_min": [
-      "competing variant: only n = 1",
-      "sensitivity: fit to all 50 points of Han et al.",
+      "competing variant: only n = 1 with a constant held fraction",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
-      "no held liquid"
-    ],
-    "span_7608_max": [
-      "competing variant: only n = 1",
-      "sensitivity: rms limit 0.145, which leaves the baseline",
-      "sensitivity: fit to all 50 points of Han et al.",
-      "sensitivity: velocity taken as known in the fits",
-      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
       "no held liquid"
     ],
     "known_1421_min": [
-      "competing variant: only n = 1",
-      "sensitivity: rms limit 0.145, which leaves the baseline",
-      "sensitivity: fit to all 50 points of Han et al.",
+      "competing variant: only n = 1 with a constant held fraction",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
       "no held liquid"
     ],
     "known_1421_max": [
-      "competing variant: only n = 1",
+      "competing variant: only n = 1 with a constant held fraction",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: rms limit 0.145, which leaves the baseline",
-      "sensitivity: fit to all 50 points of Han et al.",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
       "no held liquid"
     ],
     "known_5638_min": [
-      "competing variant: only n = 1",
-      "sensitivity: fit to all 50 points of Han et al.",
+      "competing variant: only n = 1 with a constant held fraction",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
       "no held liquid"
     ],
     "known_5638_max": [
-      "competing variant: only n = 1",
+      "competing variant: only n = 1 with a constant held fraction",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: rms limit 0.145, which leaves the baseline",
-      "sensitivity: fit to all 50 points of Han et al.",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
       "no held liquid"
     ],
     "inside": [
-      "competing variant: only n = 1",
-      "sensitivity: rms limit 0.145, which leaves the baseline",
-      "sensitivity: fit to all 50 points of Han et al.",
-      "sensitivity: velocity taken as known in the fits",
-      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "competing variant: only n = 1 with a constant held fraction",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
       "no held liquid"
+    ],
+    "known_gap": [
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
     ],
     "rms_n1": [
       "sensitivity: velocity taken as known in the fits"
@@ -1059,9 +1055,40 @@
     "n1_5638": [
       "sensitivity: velocity taken as known in the fits"
     ],
-    "fit_n_se": [
-      "sensitivity: fit to all 50 points of Han et al.",
+    "n1_7608": [
+      "sensitivity: velocity taken as known in the fits"
+    ],
+    "dev_73_mean": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
+    ],
+    "dev_73_above": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900"
+    ],
+    "model_ratio_min": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
+    ],
+    "model_ratio_max": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
+    ],
+    "fit_n_se": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
+    ],
+    "pe0_50_1421": [
       "Peclet number of Han et al. taken without (1 - eps)/eps"
     ],
     "han_low_min": [
@@ -1070,11 +1097,13 @@
     "han_low_max": [
       "Peclet number of Han et al. taken without (1 - eps)/eps"
     ],
-    "han_low_ratio_min": [
-      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    "han422_low_ratio_min": [
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "distances of Han et al. compared with the wrong probes"
     ],
-    "han_low_ratio_max": [
-      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    "han422_low_ratio_max": [
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "distances of Han et al. compared with the wrong probes"
     ],
     "near_far_min": [
       "distances of Han et al. compared with the wrong probes"
@@ -1101,15 +1130,6 @@
     "drawing_high": [
       "Peclet number of Han et al. taken without (1 - eps)/eps",
       "distances of Han et al. compared with the wrong probes"
-    ],
-    "all_rms": [
-      "Peclet number of Han et al. taken without (1 - eps)/eps"
-    ],
-    "all_1421": [
-      "Peclet number of Han et al. taken without (1 - eps)/eps"
-    ],
-    "all_5638": [
-      "Peclet number of Han et al. taken without (1 - eps)/eps"
     ],
     "front_73": [
       "no held liquid"
@@ -1182,7 +1202,7 @@
     ]
   },
   "rows": {
-    "defined": 34,
-    "recorded": 34
+    "defined": 35,
+    "recorded": 35
   }
 }

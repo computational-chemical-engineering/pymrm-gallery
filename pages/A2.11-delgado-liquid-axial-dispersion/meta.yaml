@@ -70,7 +70,7 @@ origin_not_consulted:
     note: "Plotted by Delgado in Fig. 8."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 27
+runtime_seconds: 28
 datasets:
   - han1985-fig9.csv
   - delgado-fig2-bed-length.csv
@@ -96,10 +96,10 @@ adds: >
 agreement: >
   All points read from Delgado's Fig. 7 lie within the 20 % that he states; they are the data to which the correlation
   was fitted. The axial coefficients that Augier et al. simulate without a wall are well below the correlation at
-  their Schmidt number and agree with the simple rule, as they report. The values are printed on the page and checked by CI.
+  their Schmidt number; their authors report good agreement with the simple rule. The values are printed on the page and checked by CI.
 
 caveats: >
   Every measured or simulated point was read from a figure. The cause of the gap is not established. The model of held
   liquid is the page's own choice; it is carried from 73.4 to 16.4 particle diameters, and its result depends on the
-  Peclet number of the moving liquid, which the measurements do not fix. How the simulated coefficients were fitted is
+  Peclet number of the moving liquid, which the measurements do not fix: they give a lower end for the value at 16.4 particle diameters and no upper end. How the simulated coefficients were fitted is
   not printed. The limit on the deviation of a fit was set with the values known.

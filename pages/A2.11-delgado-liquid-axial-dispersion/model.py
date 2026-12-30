@@ -276,7 +276,8 @@ class Reading:
     ``n`` : exponent of the exchange time; ``None`` means fitted. ``Pe_m_min`` : leave out points below it.
     ``free_velocity`` : the fit of each step response has the velocity as a second unknown, as in Han et al.
     ``window`` : length of the fitted record in residence times. ``spread`` : standard deviation, in d,
-    of a fixed extra inlet or probe spread in the measured values.
+    of a fixed extra inlet or probe spread in the measured values. ``beta_const`` : the held fraction is one
+    fitted constant (between 0 and 1) and ``Pe_inf`` follows the flow rate, instead of the other way round.
     """
 
     label: str = "baseline"
@@ -286,26 +287,33 @@ class Reading:
     free_velocity: bool = True
     window: float = 3.0
     spread: float = 0.0
+    beta_const: bool = False
 
 
 # codehealth: allow params -- the three fitted constants and Pe_0
-def closure(Pe_m, C, n, Pe_inf, Pe0=2.0):
+def closure(Pe_m, C, n, Pe_inf, Pe0=2.0, beta=None):
     """Exchange time ``theta = C Pe_m^n`` and held fraction ``beta = (1/Pe_inf - 1/Pe0)/theta``.
 
     ``beta`` cannot pass 1: where it would, ``theta`` is raised to the value that gives 1.
+    With ``beta`` given (``Pe_inf`` is then not used) the held fraction is that constant at every flow rate.
     """
+    if beta is not None:
+        theta = C * np.asarray(Pe_m, float) ** n
+        return theta, np.full_like(theta, beta)
     extra = max(1.0 / Pe_inf - 1.0 / Pe0, 0.0)
     theta = np.maximum(C * np.asarray(Pe_m, float) ** n, extra)
     return theta, extra / theta
 
 
 def _constants(x, rd):
-    # C, n and Pe_inf from the fitted vector
-    return float(np.exp(x[0])), float(x[1]) if rd.n is None else rd.n, float(np.exp(x[-1]))
+    # C, n and Pe_inf (with beta_const: the held fraction, through a logistic transform) from the fitted vector
+    last = 1.0 / (1.0 + np.exp(-x[-1])) if rd.beta_const else np.exp(x[-1])
+    return float(np.exp(x[0])), float(x[1]) if rd.n is None else rd.n, float(last)
 
 
 def _exchange(x, rd, Pe_m):
-    return Exchange(*closure(Pe_m, *_constants(x, rd), rd.Pe0), rd.Pe0)
+    C, n, last = _constants(x, rd)
+    return Exchange(*closure(Pe_m, C, n, last, rd.Pe0, beta=last if rd.beta_const else None), rd.Pe0)
 
 
 def apparent(ex, L, window=3.0, free_velocity=True, **inversion):
@@ -337,6 +345,8 @@ class LengthModel:
         keep = Pe_m > rd.Pe_m_min
         self.L, self.Pe_m, self.Pe_L = L[keep], Pe_m[keep], Pe_L[keep]
         start = [0.7, 0.27, -0.74] if rd.n is None else [2.5 - 7.0 * rd.n, -0.74]
+        if rd.beta_const:
+            start = [*start[:-1], 0.0]
         best = least_squares(lambda x: np.log(self._measured(x) / self.Pe_L), start,
                              diff_step=1e-5, xtol=1e-10, ftol=1e-12, gtol=1e-12)
         if not best.success:
@@ -566,10 +576,11 @@ FLOWS = ("70", "1421", "5638", "7608", "17275", "27696", "68538")
 """Names of the seven flow rates of the simulation without wall (rounded ``Pe_m``)."""
 
 BASE = Reading("$Pe_0$ = 2 (baseline)")
-N_ONE = Reading("$n$ = 1, exchange by diffusion alone", n=1.0)
-VARIANTS = (BASE, Reading("$Pe_0$ = 3", Pe0=3.0), Reading("$Pe_0$ = 5", Pe0=5.0), Reading("$Pe_0$ = 10", Pe0=10.0),
+N_ONE = Reading("the same with $n$ = 1, exchange by diffusion", n=1.0, beta_const=True)
+VARIANTS = (BASE, Reading("$Pe_0$ = 5", Pe0=5.0), Reading("$Pe_0$ = 10", Pe0=10.0), Reading("$Pe_0$ = 50", Pe0=50.0),
             Reading("$n$ = 0, exchange time constant in $d/u$", n=0.0),
-            Reading("$Pe_0$ = 5 and 5 d of extra spread in the data", Pe0=5.0, spread=5.0), N_ONE)
+            Reading("held fraction the same at all flow rates ($Pe_0$ = 2, $n$ fitted)", beta_const=True), N_ONE,
+            Reading("$Pe_0$ = 5 and 5 d of extra spread in the data", Pe0=5.0, spread=5.0))
 """The variants of the length model in the table of the page."""
 
 _LEGACY = dict(Pe_m_min=0.0, free_velocity=False)
@@ -603,6 +614,7 @@ class Config:
     variants: tuple = VARIANTS
     rms_limit: float = 0.16           # CHOSEN with the values known: variants that describe the measurements
     jv_length: float = 640.0 / 5.6    # d, the longest bed over the smallest particles of Jacques and Vermeulen (Delgado Table 1)
+    known_velocity: bool = True       # False: the "known velocity" set is the fits with the velocity free
     held: bool = True                 # False: no held liquid in the prediction at 16.4 d
     central: bool = True
     theta_pymrm: float = 1.0          # factor on the exchange time in the pymrm bed only
@@ -725,8 +737,11 @@ def study_han(cfg, data):
     L, q, pe = han_points(cfg, data)
     k = ((1.0 - cfg.eps_han) / cfg.eps_han) ** 2
     low = q < 500.0
-    out = _low_high("han_low", pe[low]) | _low_high("han_low_ratio", pe[low] / delgado(q[low], 560.0))
     ref = np.isclose(L, HAN_D[cfg.han_reference])
+    out = _low_high("han_low", pe[low])
+    # the bed at the greatest distance below Pe_m 900, over the correlation at its Schmidt number
+    far = ref & (q < 900.0)
+    out |= _low_high("han422_low_ratio", pe[far] / delgado(q[far], 560.0))
     # D_L at the shortest distance over D_L at 422 d, at the same flow, as in their Fig. 10
     near = np.isclose(L, HAN_D[2]) & (q > 900.0)
     mid = np.isclose(L, HAN_D[cfg.han_middle])
@@ -771,24 +786,29 @@ def study_length(cfg, data):
     out |= {f"pred_{k}": float(v) for k, v in zip(FLOWS[1:], pred[1:])}
     good = np.array([p for _, m, p in fits if m.rms < cfg.rms_limit] if cfg.held else [pred])[:, 1:4]
     for i, k in enumerate(FLOWS[1:4]):
-        out |= _low_high(f"span_{k}", good[:, i])
+        out[f"span_{k}_min"] = float(good[:, i].min())
+    wide = [p for rd, _, p in fits if rd.Pe0 == 50.0 and rd.n is None and not rd.beta_const]
+    if wide and cfg.held:
+        out["pe0_50_1421"] = float(wide[0][1])
     # the same beds read with the velocity known, since the paper does not print how the simulation was fitted
     known = np.array([apparent(m.exchange(q[1:3]), np.full(2, 16.4), free_velocity=False)
-                      for _, m, _ in fits if m.rms < cfg.rms_limit]) if cfg.held else good[:, :2]
+                      for _, m, _ in fits if m.rms < cfg.rms_limit]) if cfg.held and cfg.known_velocity else good[:, :2]
     out |= _low_high("known_1421", known[:, 0]) | _low_high("known_5638", known[:, 1])
-    s = sim[1:3]
-    out["inside"] = float(np.minimum(good[:, :2].max(0) / s, s / good[:, :2].min(0)).min())
-    n1 = [(m, p) for rd, m, p in fits if rd.n == 1.0]
+    out["inside"] = float((sim[1:4] / good.min(0)).min())      # simulated value over the lower end, at the three flow rates
+    out["known_gap"] = float(sim[1] / known[:, 0].max())       # above 1: a part of the gap remains with the velocity known
+    n1 = [(m, p) for rd, m, p in fits if rd.n == 1.0 and rd.beta_const]
     if n1:
-        out |= {"rms_n1": n1[0][0].rms, "n1_1421": float(n1[0][1][1]), "n1_5638": float(n1[0][1][2])}
+        out |= {"rms_n1": n1[0][0].rms, **{f"n1_{k}": float(v) for k, v in zip(FLOWS[1:4], n1[0][1][1:4])}}
+    # the baseline at the nearest distance of Han et al., against the measurements there and between there and 211 d
+    m = first
+    near = np.isclose(m.L, HAN_D[2])
+    model_at = m._measured(m.x)[near]
+    out["dev_73_mean"] = float(np.mean(model_at / m.Pe_L[near] - 1.0))
+    out["dev_73_above"] = int(np.sum(model_at > m.Pe_L[near]))
+    out["_dev_73_n"] = int(near.sum())
+    ratio = m.predict(HAN_D[3], m.Pe_m[near]) / m.predict(HAN_D[2], m.Pe_m[near])
+    out |= {"model_ratio_min": float(ratio.min()), "model_ratio_max": float(ratio.max())}
     return out
-
-
-def study_all_points(cfg, data):
-    """The baseline fitted to every point of Han et al., also those below ``Pe_m`` 900."""
-    m = LengthModel(replace(BASE, Pe_m_min=0.0), *han_points(cfg, data))
-    p = m.predict(16.4, data["sim"][0][1:3])
-    return {"all_rms": m.rms, "all_1421": float(p[0]), "all_5638": float(p[1])}
 
 
 def fit_no_held(L, Pe_m, Pe0):
@@ -887,7 +907,7 @@ def study_design(cfg, data=None):
 
 
 STUDIES = {"correlation": study_correlation, "simulation": study_simulation, "length": study_length,
-           "criterion": study_criterion, "han": study_han, "all_points": study_all_points, "front": study_front, "pymrm": study_pymrm, "transverse": study_transverse,
+           "criterion": study_criterion, "han": study_han, "front": study_front, "pymrm": study_pymrm, "transverse": study_transverse,
            "design": study_design, "jv": study_jv}
 
 
