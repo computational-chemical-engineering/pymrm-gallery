@@ -1008,3 +1008,7 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 981 | 2026-12-30 | `C2.32` | Markers and curves of one figure can start at different values: say which of the two was read. |
 | 982 | 2026-12-30 | `C2.32` | "Independent support" is checked on the author lists: here the second paper came from the same group. |
 | 983 | 2026-12-30 | `C2.32` | A measured, a calculated and a drawn yield get their names in the first lines of the page, and a sentence never says "the figure shows" without one of them. |
+| 984 | 2026-12-30 | `C2.31` | A set of data that arrives after publication is worth more kept apart from every fit: it tests the page's advice as well as its formula, and here it turned a one-sided warning ("too little solvent" at 80 °C) into one with either sign. |
+| 985 | 2026-12-30 | `C2.31` | When a new result changes a warning in the opening, the same warning in Reuse, the caveats of meta.yaml and the README are changed in the same edit; here Reuse lagged behind. |
+| 986 | 2026-12-30 | `C2.32` | A phrase quoted in support is read with the sentence around it: "is not dependent on the lipid portion only" is about lipid against the other components, not about composition as a whole. |
+| 987 | 2026-12-30 | `C2.32` | A quotation keeps the reservation of its authors: "This observation may indicate that" belongs to it. |

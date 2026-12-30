@@ -588,7 +588,8 @@ display(Markdown(
     f"{no_ex_meas[0]:+.1f} and {no_ex_meas[1]:+.1f} wt% at 350 and 400 °C from the measured starts, and {no_ex_solid[0]:+.1f} and {no_ex_solid[1]:+.1f} with all of the ash-free alga as solids at the start.\n\n"
     f"Beside the sentence on systematic bias quoted in Background: at 350 and 400 °C the yields that the paper calculates lie below the measured biocrude of the lipid-rich alga and above that of the two others on average. "
     f"Three algae do not show that lipid is the cause of the measured difference; the page gives none. "
-    f"That composition alone may not decide the yield is also written in the two papers: Valdez et al. (2014, p. 125) find that the biocrude yield \"is not dependent on the lipid portion only\", and Sheehan and Savage (2017, p. 147) that \"proximate analysis of the crude biochemical compositions of HTL feedstocks alone may not always provide enough information for accurate predictions\"."))
+    f"The 2014 paper writes that \"the biocrude yield is not dependent on the lipid portion only\" (p. 125). Of two lipid-rich algae in their fit, one of them *C. protothecoides*, that gave less biocrude than a third alga of similar lipid content, "
+    f"Sheehan and Savage (2017, p. 147) write: \"This observation may indicate that proximate analysis of the crude biochemical compositions of HTL feedstocks alone may not always provide enough information for accurate predictions.\""))
 
 # %%
 table(["T, °C", "rms to measured biocrude, wt%: constants of 2014 (component order)", "constants of 2017", "spread of the pure feeds after 12 min, wt%: 2014", "2017"],
@@ -847,8 +848,9 @@ display(Markdown(
     f"(*C. protothecoides* at 20 min gives {ex[300]:.0f}, {ex[350]:.0f} and {ex[400]:.0f} wt% at 300, 350 and 400 °C; the two neighbours are no bounds). The paper of 2017 gives a rule, with other constants: `arrhenius_constants` returns them at any "
     f"temperature from 250 to 400 °C and `batch_yields_arrhenius` uses them ({y325:.0f} wt% biocrude for *C. protothecoides* at 325 °C and 20 min). From the measured starts their biocrude lies {min(rms17):.1f} to {max(rms17):.1f} wt% (rms) "
     f"from the measured biocrude of the three algae (section 4), and *C. protothecoides* comes out on average above *Nannochloropsis* but below *Scenedesmus*. The ranking depends on the start: with all of the ash-free alga "
-    f"as solids at the start it comes out above both in {D['refit_solid_positive']:.0f} of {n11} runs, by {D['refit_solid_cs_mean']:.1f} and {D['refit_solid_cn_mean']:.1f} wt% (measured {D['k8_measured_1']:.1f} and {D['k8_measured_2']:.1f}). "
-    f"The 2017 paper does not print its start. On 133 published yields of other algae it reports R² = 0.45 for these constants and 0.19 for those of 2014, as the paper reports (p. 148).\n"
+    f"as solids at the start it comes out above both in {D['refit_solid_positive']:.0f} of {n11} runs (300 °C from 20 min, 350 and 400 °C), by {D['refit_solid_cs_mean']:.1f} and {D['refit_solid_cn_mean']:.1f} wt% (measured {D['k8_measured_1']:.1f} and {D['k8_measured_2']:.1f}). "
+    f"The 2017 paper does not print its start. On 133 published biocrude yields that were not in the fit (algae, cyanobacteria and mixtures of model compounds) it reports R² = 0.45 for these constants and 0.19 for those of 2014 (p. 148); "
+    f"it does not say in which order it read the rows of the 2014 table (main text read).\n"
     "- **Do not use it** below 10 min (20 min at 250 °C), or as evidence that lipid gives more or less biocrude."))
 
 # %% [markdown]

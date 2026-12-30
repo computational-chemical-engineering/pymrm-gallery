@@ -535,6 +535,10 @@ display(Markdown(
 #
 # Aronu et al. (2011, 2012) measured 69 partial pressures at 40, 60 and 80 °C over 15 and 30 wt% MEA. No constant was fitted to them here and the rule was not set on them. They may not
 # be independent of the in-house set, which is in the fit of $K_h$: the authors of both papers are at the same two institutes in Trondheim, and H. F. Svendsen is an author of both.
+#
+# They compare other sets with their own model (p. 6400): the partial pressures of Shen and Li "are in general somewhat high", those of Lee et al. and Jou et al. "are somewhat low", and their own data lie
+# between. They add that Hessen (2010, not read here) "discussed whether the data of Jou et al. (1995) at absorber conditions indicated too low partial pressures". A low pressure at a given loading is a
+# high loading at a given pressure, the direction in which Jou's points differ from the other sets above.
 
 # %%
 _part = {"low": "0.02 to below 0.40", "in": "0.40 to 0.48", "above": "above 0.48"}
@@ -543,8 +547,8 @@ _hot6 = {w: [f"{x[5]:.3f} at {x[2]:.1f} kPa" for x in _r6 if x[1] == 80 and abs(
 display(Markdown(
     "Calculated minus measured loading, root mean square (mean)\n\n| measured loading | points | printed formula | version with bicarbonate |\n|---|---|---|---|\n"
     + "\n".join(f"| {_part[k]} | {n} | {a:.4f} ({am:+.4f}) | {b:.4f} ({bm:+.4f}) |" for k, (n, a, am, b, bm) in B["_sixth"].items())
-    + f"\n\nAbove 0.48 the version with bicarbonate is closer, as for the five sets. Between 0.40 and 0.48 it is again too high, at {B['sixth_high']} of {B['sixth_high_n']} points; "
-    f"most of these errors are smaller than 0.01, the error of a loading assumed above. Below 0.40 both forms return too high a loading on average, and the bicarbonate does not help.\n\n"
+    + f"\n\nAbove 0.48 the version with bicarbonate is closer, as for the five sets. Between 0.40 and 0.48 it is again too high, at {B['sixth_high']} of {B['sixth_high_n']} points, but closer than the printed formula; "
+    f"most of these errors are smaller than 0.01, the error of a loading assumed above. Below 0.40 both forms return too high a loading, by {B['_sixth']['low'][2]:.3f} (printed) and {B['_sixth']['low'][4]:.3f} on average, more than twice that error, and the bicarbonate does not help.\n\n"
     f"**The rule on this set** (lean loading 0.2, measured points from 3 to 16 kPa): at 40 and 60 °C it asks for {B['sixth_rule_min']:.3f} to {B['sixth_rule_max']:.3f} of the least solvent rate with the measured loading "
     f"({sum(x[1] < 80 for x in _r6)} points). At 80 °C it takes the printed formula: {' and '.join(_hot6[0.15])} at 15 wt%, too much solvent, where Lee's points from 3 to 5 kPa gave too little; "
     f"{', '.join(_hot6[0.30])} at 30 wt%, too little. At 80 °C the error can thus have either sign."))
@@ -808,6 +812,7 @@ _jou_near = min(_jou, key=lambda x: max(M.ADV_NEAR_P[0] - x[1], x[1] - M.ADV_NEA
 _mid = [x[4] for x in B["_adv80"] if x[0] in ("Shen and Li", "Lee") and 8 <= x[1] <= 15]
 _jou_near = (f"Jou's nearest point, {_jou_near[1]:.1f} kPa, gives {_jou_near[4]:.3f}, and at 8 to 15 kPa the {len(_mid)} points of Shen and Li and Lee "
              f"lie within {100 * max(abs(x - 1) for x in _mid):.1f} %; Jou's point at {max(_jou, key=lambda x: x[1])[1]:.0f} kPa gives {max(_jou, key=lambda x: x[1])[4]:.3f}.")
+_six80 = " and ".join(f"{x[5]:.3f} at {x[2]:.1f} kPa and {100 * x[0]:.0f} wt% ({'too much' if x[5] > 1 else 'too little'} solvent)" for x in B["_sixth_rule"] if x[1] == 80 and x[2] <= M.ADV_NEAR_P[1])
 _hot_low = min(B["_adv100"], key=lambda x: x[4])
 display(Markdown(
     f"- **Functions.** `pressure(theta, T, w)` and `loading(p, T, w)` in `model.py`, with kPa, K and the weight fraction of MEA; `bicarbonate=False` gives the "
@@ -819,6 +824,7 @@ display(Markdown(
     f"up to {D0['rule_short_30']:.1f} % too little solvent at 30 wt% and {D0['rule_short_15']:.1f} % at 15 wt%, and against Jou up to {D0['rule_over_30']:.0f} % too much. "
     f"At {M.celsius(M.CONFIG.T_design[2])} °C the rule takes the printed formula at the measured points between {M.ADV_NEAR_P[0]:.0f} and {M.ADV_NEAR_P[1]:.0f} kPa and asks for "
     f"{D0['adv80_short_min']:.0f} to {D0['adv80_short_max']:.0f} % too little (ratio {B['adv80_min']:.3f} to {B['adv80_max']:.3f}; Shen and Li, Dugas, Lee). {_jou_near} "
+    f"The sixth set, kept apart, gives there {_six80}. "
     f"At {M.celsius(M.CONFIG.T_hot)} °C only {B['adv100_sets']} of the five sets ({_hot_low[0]}) has points between {M.ADV_TABLE_P[0]} and {M.ADV_TABLE_P[1]:.0f} kPa, with the ratio {B['adv100_min']:.3f} at {_hot_low[1]:.1f} kPa; "
     f"the {len(B['_fig2_hot'])} markers of Fig. 2 of the paper there (15 wt%) give {B['fig2_hot_min']:.2f} to {B['fig2_hot_max']:.2f}, the lowest at a measured loading of {min(B['_fig2_hot'], key=lambda x: x[3])[1]:.2f}, close to the lean one. "
     f"A higher lean loading makes all these errors larger. Calculate both forms at the rich end, and allow a margin for the strength, the temperature and the lean loading at hand.\n"
