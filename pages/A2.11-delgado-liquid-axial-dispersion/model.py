@@ -278,6 +278,7 @@ class Reading:
     ``window`` : length of the fitted record in residence times. ``spread`` : standard deviation, in d,
     of a fixed extra inlet or probe spread in the measured values. ``beta_const`` : the held fraction is one
     fitted constant (between 0 and 1) and ``Pe_inf`` follows the flow rate, instead of the other way round.
+    ``Pe_inf`` : a value of ``Pe_inf`` held fixed instead of fitted (``None``: fitted).
     """
 
     label: str = "baseline"
@@ -288,6 +289,7 @@ class Reading:
     window: float = 3.0
     spread: float = 0.0
     beta_const: bool = False
+    Pe_inf: float | None = None
 
 
 # codehealth: allow params -- the three fitted constants and Pe_0
@@ -307,6 +309,8 @@ def closure(Pe_m, C, n, Pe_inf, Pe0=2.0, beta=None):
 
 def _constants(x, rd):
     # C, n and Pe_inf (with beta_const: the held fraction, through a logistic transform) from the fitted vector
+    if rd.Pe_inf is not None:
+        return float(np.exp(x[0])), float(x[1]) if rd.n is None else rd.n, rd.Pe_inf
     last = 1.0 / (1.0 + np.exp(-x[-1])) if rd.beta_const else np.exp(x[-1])
     return float(np.exp(x[0])), float(x[1]) if rd.n is None else rd.n, float(last)
 
@@ -347,6 +351,8 @@ class LengthModel:
         start = [0.7, 0.27, -0.74] if rd.n is None else [2.5 - 7.0 * rd.n, -0.74]
         if rd.beta_const:
             start = [*start[:-1], 0.0]
+        if rd.Pe_inf is not None:
+            start = start[:-1]
         best = least_squares(lambda x: np.log(self._measured(x) / self.Pe_L), start,
                              diff_step=1e-5, xtol=1e-10, ftol=1e-12, gtol=1e-12)
         if not best.success:
@@ -529,7 +535,7 @@ def axial_peclet(Pe_m, Sc, extrapolate=False):
 
     Notes
     -----
-    For random, well-packed beds of spheres (Delgado, p. 289) and beds much longer than the length
+    For random, well-packed beds of spheres (Delgado, p. 289) and beds at least as long as the length
     criterion :func:`length_criterion` asks. The allowed range is that of the measured points of Fig. 7
     read for this page, interpolated between the Schmidt numbers, not a rectangle around them.
 
@@ -577,7 +583,14 @@ FLOWS = ("70", "1421", "5638", "7608", "17275", "27696", "68538")
 
 BASE = Reading("$Pe_0$ = 2 (baseline)")
 N_ONE = Reading("the same with $n$ = 1, exchange by diffusion", n=1.0, beta_const=True)
-VARIANTS = (BASE, Reading("$Pe_0$ = 5", Pe0=5.0), Reading("$Pe_0$ = 10", Pe0=10.0), Reading("$Pe_0$ = 50", Pe0=50.0),
+PE0_1 = Reading("$Pe_0$ = 1", Pe0=1.0)
+PE0_5 = Reading("$Pe_0$ = 5", Pe0=5.0)
+PE0_10 = Reading("$Pe_0$ = 10", Pe0=10.0)
+PE0_50 = Reading("$Pe_0$ = 50", Pe0=50.0)
+PE_INF_CORR = 0.46   # CHOSEN: Delgado's correlation at Sc 560 gives 0.46 for Pe_m 1421 to 7608
+PE0_1_HELD, PE0_08_HELD, PE0_07_HELD = LOW_HELD = tuple(
+    Reading(f"$Pe_0$ = {x:g} and $Pe_\\infty$ = {PE_INF_CORR}", Pe0=x, Pe_inf=PE_INF_CORR) for x in (1.0, 0.8, 0.7))
+VARIANTS = (BASE, PE0_1, PE0_5, PE0_10, PE0_50, *LOW_HELD,
             Reading("$n$ = 0, exchange time constant in $d/u$", n=0.0),
             Reading("held fraction the same at all flow rates ($Pe_0$ = 2, $n$ fitted)", beta_const=True), N_ONE,
             Reading("$Pe_0$ = 5 and 5 d of extra spread in the data", Pe0=5.0, spread=5.0))
@@ -764,7 +777,8 @@ def study_criterion(cfg, data):
     q, eps = data["sim"][0], np.array([0.33, 0.37, 0.414])
     return {"c6_low": float(length_criterion(cfg.crit_L, q[0], eps).min()),
             "c6_high": float(length_criterion(cfg.crit_L_high, q[1], eps).max()),
-            "crit_sim": float(length_criterion(cfg.crit_L_high, q[1], cfg.eps_sim))}
+            "crit_sim": float(length_criterion(cfg.crit_L_high, q[1], cfg.eps_sim)),
+            "crit_coef": float(0.3 / length_criterion(1.0, 1.0, cfg.eps_sim))}   # L/d over Pe_m at which the criterion is met
 
 
 _FITS = {}   # fits by variants and porosity: the break rows that change neither use them again
@@ -794,11 +808,19 @@ def study_length(cfg, data):
     known = np.array([apparent(m.exchange(q[1:3]), np.full(2, 16.4), free_velocity=False)
                       for _, m, _ in fits if m.rms < cfg.rms_limit]) if cfg.held and cfg.known_velocity else good[:, :2]
     out |= _low_high("known_1421", known[:, 0]) | _low_high("known_5638", known[:, 1])
+    corr = delgado(q[1:3], cfg.Sc)
+    out["above_corr_min"] = float(min((good[:, :2] / corr).min(), (known / corr).min()))   # every value at 16.4 d over the correlation's
     out["inside"] = float((sim[1:4] / good.min(0)).min())      # simulated value over the lower end, at the three flow rates
     out["known_gap"] = float(sim[1] / known[:, 0].max())       # above 1: a part of the gap remains with the velocity known
     n1 = [(m, p) for rd, m, p in fits if rd.n == 1.0 and rd.beta_const]
     if n1:
         out |= {"rms_n1": n1[0][0].rms, **{f"n1_{k}": float(v) for k, v in zip(FLOWS[1:4], n1[0][1][1:4])}}
+    for name, like in (("pe0_1", PE0_1), ("held", PE0_1_HELD), ("held08", PE0_08_HELD), ("held07", PE0_07_HELD)):   # low Pe_0, with Pe_inf fitted or held
+        one = [(m, p) for rd, m, p in fits if rd.n is None and not rd.beta_const and (rd.Pe0, rd.Pe_inf) == (like.Pe0, like.Pe_inf)]
+        if one:
+            out |= {f"{name}_rms": one[0][0].rms, **{f"{name}_{k}": float(v) for k, v in zip(FLOWS[1:4], one[0][1][1:4])}}
+            if like.Pe_inf is None:
+                out["pe0_1_Pe_inf"] = float(one[0][0].parameters[2])
     # the baseline at the nearest distance of Han et al., against the measurements there and between there and 211 d
     m = first
     near = np.isclose(m.L, HAN_D[2])

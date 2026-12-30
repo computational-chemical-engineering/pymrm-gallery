@@ -61,17 +61,17 @@
     },
     "span_1421_min": {
       "kind": "value",
-      "value": 1.4224802932770906,
+      "value": 0.7861234416140359,
       "rtol": 1e-05
     },
     "span_5638_min": {
       "kind": "value",
-      "value": 1.3729626591274753,
+      "value": 0.7739792867243578,
       "rtol": 1e-05
     },
     "span_7608_min": {
       "kind": "value",
-      "value": 1.3479747921358003,
+      "value": 0.7702817031828961,
       "rtol": 1e-05
     },
     "pe0_50_1421": {
@@ -81,7 +81,7 @@
     },
     "known_1421_min": {
       "kind": "value",
-      "value": 1.210196461204822,
+      "value": 0.7674814821747823,
       "rtol": 1e-05
     },
     "known_1421_max": {
@@ -91,7 +91,7 @@
     },
     "known_5638_min": {
       "kind": "value",
-      "value": 1.1440175215436026,
+      "value": 0.7494911792950685,
       "rtol": 1e-05
     },
     "known_5638_max": {
@@ -99,12 +99,19 @@
       "value": 1.5928660333739137,
       "rtol": 1e-05
     },
-    "inside": {
+    "above_corr_min": {
       "kind": "bound",
-      "value": 1.0639062126810086,
+      "value": 1.7073262400589486,
       "min": 1.0,
       "basis": "theory",
-      "note": "the simulated Pe_L at Pe_m 1421, 5638 and 7608 over the lower end of the variants with rms below 0.16, least of the three; 1 is the lower end itself"
+      "note": "Pe_L at 16.4 d of every variant with rms below 0.16, at Pe_m 1421 and 5638, also with the velocity taken as known, over the correlation's at Sc 700, least of these; 1 is the correlation itself"
+    },
+    "inside": {
+      "kind": "bound",
+      "value": 1.8618107504887094,
+      "min": 1.0,
+      "basis": "theory",
+      "note": "the simulated Pe_L at Pe_m 1421, 5638 and 7608 over the least value of the variants with rms below 0.16, least of the three; 1 is that value itself"
     },
     "known_gap": {
       "kind": "bound",
@@ -131,6 +138,91 @@
     "n1_7608": {
       "kind": "value",
       "value": 1.8146674862745311,
+      "rtol": 1e-05
+    },
+    "pe0_1_rms": {
+      "kind": "value",
+      "value": 0.10272848315421643,
+      "rtol": 1e-05
+    },
+    "pe0_1_1421": {
+      "kind": "value",
+      "value": 0.9754444538580288,
+      "rtol": 1e-05
+    },
+    "pe0_1_5638": {
+      "kind": "value",
+      "value": 0.9716014753790593,
+      "rtol": 1e-05
+    },
+    "pe0_1_7608": {
+      "kind": "value",
+      "value": 0.970689709907454,
+      "rtol": 1e-05
+    },
+    "pe0_1_Pe_inf": {
+      "kind": "value",
+      "value": 0.03871992900483594,
+      "rtol": 1e-05
+    },
+    "held_rms": {
+      "kind": "value",
+      "value": 0.12492011076657657,
+      "rtol": 1e-05
+    },
+    "held_1421": {
+      "kind": "value",
+      "value": 0.9494826902233396,
+      "rtol": 1e-05
+    },
+    "held_5638": {
+      "kind": "value",
+      "value": 0.9291373841350883,
+      "rtol": 1e-05
+    },
+    "held_7608": {
+      "kind": "value",
+      "value": 0.9238469938631486,
+      "rtol": 1e-05
+    },
+    "held08_rms": {
+      "kind": "value",
+      "value": 0.14194212141985663,
+      "rtol": 1e-05
+    },
+    "held08_1421": {
+      "kind": "value",
+      "value": 0.7861234416140359,
+      "rtol": 1e-05
+    },
+    "held08_5638": {
+      "kind": "value",
+      "value": 0.7739792867243578,
+      "rtol": 1e-05
+    },
+    "held08_7608": {
+      "kind": "value",
+      "value": 0.7702817031828961,
+      "rtol": 1e-05
+    },
+    "held07_rms": {
+      "kind": "value",
+      "value": 0.16455552748244315,
+      "rtol": 1e-05
+    },
+    "held07_1421": {
+      "kind": "value",
+      "value": 0.6973541176800805,
+      "rtol": 1e-05
+    },
+    "held07_5638": {
+      "kind": "value",
+      "value": 0.6913319371660408,
+      "rtol": 1e-05
+    },
+    "held07_7608": {
+      "kind": "value",
+      "value": 0.6888730408270025,
       "rtol": 1e-05
     },
     "dev_73_mean": {
@@ -443,6 +535,11 @@
       "value": 0.033460114354802145,
       "rtol": 1e-05
     },
+    "crit_coef": {
+      "kind": "value",
+      "value": 0.10347694633408919,
+      "rtol": 1e-05
+    },
     "han_low_min": {
       "kind": "value",
       "value": 0.9555874382273236,
@@ -652,6 +749,9 @@
     ],
     "c4_max": [
       "3.3"
+    ],
+    "crit_coef": [
+      "0.10"
     ],
     "sc_fig_round": [
       "330"
@@ -909,10 +1009,15 @@
       "criterion at 1421 for a bed of 160 d"
     ],
     "crit_sim": [
+      "porosity 0.50 in the theory, as its authors plot it",
       "criterion at 1421 for a bed of 160 d"
+    ],
+    "crit_coef": [
+      "porosity 0.50 in the theory, as its authors plot it"
     ],
     "fit_rms": [
       "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
       "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
@@ -920,6 +1025,7 @@
     ],
     "fit_n": [
       "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
       "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
@@ -927,6 +1033,7 @@
     ],
     "fit_Pe_inf": [
       "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
       "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
@@ -934,6 +1041,7 @@
     ],
     "pred_1421": [
       "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
       "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
@@ -942,6 +1050,7 @@
     ],
     "pred_5638": [
       "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
       "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
@@ -950,6 +1059,7 @@
     ],
     "pred_7608": [
       "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
       "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
@@ -958,6 +1068,7 @@
     ],
     "pred_17275": [
       "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
       "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
@@ -966,6 +1077,7 @@
     ],
     "pred_27696": [
       "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
       "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
@@ -974,6 +1086,7 @@
     ],
     "pred_68538": [
       "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
       "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
@@ -982,6 +1095,7 @@
     ],
     "span_1421_min": [
       "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
       "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
@@ -990,6 +1104,7 @@
     ],
     "span_5638_min": [
       "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
       "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
@@ -998,6 +1113,7 @@
     ],
     "span_7608_min": [
       "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
       "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
@@ -1006,6 +1122,7 @@
     ],
     "known_1421_min": [
       "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
       "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
@@ -1014,8 +1131,9 @@
     ],
     "known_1421_max": [
       "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
       "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
-      "sensitivity: rms limit 0.145, which leaves the baseline",
+      "sensitivity: rms limit 0.145, which keeps the baseline and the variants that fit better",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
       "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
@@ -1023,6 +1141,7 @@
     ],
     "known_5638_min": [
       "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
       "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
@@ -1031,12 +1150,16 @@
     ],
     "known_5638_max": [
       "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
       "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
-      "sensitivity: rms limit 0.145, which leaves the baseline",
+      "sensitivity: rms limit 0.145, which keeps the baseline and the variants that fit better",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
       "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
       "no held liquid"
+    ],
+    "above_corr_min": [
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value"
     ],
     "inside": [
       "competing variant: only n = 1 with a constant held fraction",
@@ -1060,16 +1183,19 @@
     ],
     "dev_73_mean": [
       "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
       "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
       "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
     ],
     "dev_73_above": [
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
       "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900"
     ],
     "model_ratio_min": [
       "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
       "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
@@ -1077,6 +1203,7 @@
     ],
     "model_ratio_max": [
       "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
       "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
@@ -1087,6 +1214,91 @@
       "sensitivity: velocity taken as known in the fits",
       "Peclet number of Han et al. taken without (1 - eps)/eps",
       "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
+    ],
+    "pe0_1_rms": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "pe0_1_1421": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "pe0_1_5638": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "pe0_1_7608": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "pe0_1_Pe_inf": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held_rms": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held_1421": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held_5638": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held_7608": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held08_rms": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held08_1421": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held08_5638": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held08_7608": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held07_rms": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held07_1421": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held07_5638": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held07_7608": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
     ],
     "pe0_50_1421": [
       "Peclet number of Han et al. taken without (1 - eps)/eps"
@@ -1202,7 +1414,7 @@
     ]
   },
   "rows": {
-    "defined": 35,
-    "recorded": 35
+    "defined": 36,
+    "recorded": 36
   }
 }
