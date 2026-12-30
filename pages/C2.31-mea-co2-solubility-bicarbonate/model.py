@@ -49,6 +49,7 @@ class Config:
     units: float = 3.0
     p_gas: float = 12.0           # kPa
     T_design: tuple = (313.15, 333.15, 353.15)
+    T_hot: float = 373.15         # K, the temperature of the one set measured above 80 C that the rule meets
     refit_sets: tuple = ("Shen and Li", "in-house", "Dugas")  # sets for the refit of five constants
     refit_law: str = "printed"    # form whose A, B and C are refitted among the rivals
     over_least: float = 1.05      # solvent rate over the formula's least rate, for the heights
@@ -727,14 +728,17 @@ def study_switch(cfg, D):
     return R
 
 
+FLUE_T, FLUE_P, FLUE_LEAN = (313.15, 323.15, 333.15), (3.0, 4.0, 8.0, 12.0, 16.0), (0.15, 0.20, 0.25)  # K, kPa, mol/mol
+
+
 def study_flue(cfg, D):
     """Flue-gas pressures, temperatures and lean loadings, varied together."""
     ratio, labs, height, where = [], [], [], None
-    for T in (313.15, 323.15, 333.15):
-        for p in (3.0, 4.0, 8.0, 12.0, 16.0):
+    for T in FLUE_T:
+        for p in FLUE_P:
             t1, t2 = Case(T, p, "printed", cfg).rich(), Case(T, p, "bicarbonate", cfg).rich()
             m = [interpolated_loading(D["points"], a, T, p) for a in LABS[:4]]
-            for lean in (0.15, 0.20, 0.25):
+            for lean in FLUE_LEAN:
                 c = replace(cfg, lean=lean)
                 ratio.append((t2 - lean) / (t1 - lean))
                 labs += [((v - lean) / (t1 - lean), a, T, p, lean) for v, a in zip(m, LABS) if np.isfinite(v)]
@@ -805,10 +809,11 @@ def study_grid(cfg, D):
             lim = capture_limit(Case(k[0] + 273.15, 12.0, k[1], cfg), k[2])
             LD[k] = (lim - g["exact"], lim - g["captures"], g["self_orders"])
     seen = [v for v in LD.values() if v[0] > 1e-11]
-    lo = [_orders(np.log(v[1] / v[0])) for v in seen]
+    with np.errstate(invalid="ignore", divide="ignore"):   # a defect row can leave a negative gap: its orders are nan
+        lo = [_orders(np.log(v[1] / v[0])) for v in seen]
     return {"ld_roundoff_cases": len(LD) - len(seen), "ld_cases": len(seen), "_ld": LD,
-            "ld_order_min": min((float(np.nanmin(o)) for o in lo), default=np.nan),
-            "ld_order_max": max((float(np.nanmax(o)) for o in lo), default=np.nan),
+            "ld_order_min": min((_nan_extreme(o, np.min) for o in lo), default=np.nan),
+            "ld_order_max": max((_nan_extreme(o, np.max) for o in lo), default=np.nan),
             "ld_finest_min": min((float(v[2][-1]) for v in seen), default=np.nan),
             "ld_finest_max": max((float(v[2][-1]) for v in seen), default=np.nan),
             "grid_cases_n": len(G), "grid_cases_in_window": int(sum(window)), "grid_cases_slow": len(slow),
@@ -848,6 +853,8 @@ def study_pilot(cfg, D):
 
 ADVICE_P = (3.0, 4.0, 6.0, 8.0, 12.0, 16.0)   # kPa
 RULE_LIMIT = 0.45                            # loading above which the rule takes the version with bicarbonate
+ADV_TABLE_P = (2.5, 20.0)                    # kPa, measured points at 80 and 100 C that the rule is tried on
+ADV_NEAR_P = (3.0, 5.0)                      # kPa, the points of that table that carry the claims
 
 
 def advice_rows(cfg, D):
@@ -866,6 +873,29 @@ def advice_rows(cfg, D):
     f = pd.DataFrame(out)
     f["rR"] = np.where(np.maximum(f.a, f.b) <= RULE_LIMIT, f.rP, f.rB)
     return f
+
+
+def rule_at_points(cfg, D, T, p_range):
+    """The rule at the measured points of one temperature, without interpolation.
+
+    Returns (set, kPa, measured loading, form the rule takes, ratio of the least solvent rate of the rule
+    to that with the measured loading), sorted by set and pressure."""
+    P = D["points"]
+    z = P[np.isclose(P["T"], T, atol=0.5) & (P.p >= p_range[0]) & (P.p <= p_range[1])].sort_values(["lab", "p"])
+    out = []
+    for x in z.itertuples():
+        a0 = amine_fraction(0.15 if x.lab == "Lee" else 0.30)
+        a, b = (float(solve_loading(x.p, x.T, a0, k, cfg)) for k in (0.0, float(reversion_constant(x.T, cfg))))
+        form, t = ("printed", a) if max(a, b) <= RULE_LIMIT else ("bicarbonate", b)
+        out.append((x.lab, float(x.p), float(x.theta), form, (x.theta - cfg.lean) / (t - cfg.lean)))
+    return out
+
+
+def _nan_extreme(o, f):
+    """Minimum or maximum of the numbers in an array, nan when it holds none."""
+    o = np.asarray(o, float)
+    o = o[~np.isnan(o)]
+    return float(f(o)) if o.size else np.nan
 
 
 def _range(x):
@@ -890,6 +920,12 @@ def study_advice(cfg, D):
             move = max(move, abs(R["_border"][lim, tag][0] - R[f"adv{tag}_rule_min"]),
                        abs(R["_border"][lim, tag][1] - R[f"adv{tag}_rule_max"]))
     R["rule_border_move"] = move
+    R["_adv80"], R["_adv100"] = (rule_at_points(cfg, D, T, ADV_TABLE_P) for T in (cfg.T_design[2], cfg.T_hot))
+    near = [x[4] for x in R["_adv80"] if ADV_NEAR_P[0] <= x[1] <= ADV_NEAR_P[1]]
+    R["adv80_min"], R["adv80_max"] = _range(near)
+    R["adv80_n"] = len(near)
+    R["adv100_min"], R["adv100_max"] = _range([x[4] for x in R["_adv100"]])
+    R["adv100_sets"] = len({x[0] for x in R["_adv100"]})
     # dilute gas at the second temperature of the design, 3 and 4 kPa
     d = f[np.isclose(f["T"], cfg.T_design[1]) & f.p.isin((3.0, 4.0)) & (f.w > 0.2)]
     R["dilute_min"], R["dilute_max"] = _range(d.rP)

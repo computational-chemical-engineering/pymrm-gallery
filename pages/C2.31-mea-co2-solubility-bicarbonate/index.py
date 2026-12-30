@@ -26,20 +26,22 @@
 #
 # **Catalog ID:** `C2.31` · **Structures:** `S7` · **Tier:** T1
 #
-# The formula of Gabrielsen et al. (2005) gives the CO2 pressure over a solution of MEA (monoethanolamine) in one step;
-# it counts all CO2 as carbamate, so the loading it returns (mol CO2 per mol MEA) stays below 0.5.
-# **For 12 kPa CO2 over 30 wt% MEA at 60 °C it returns a loading of 0.463, inside the authors' range of 0.02 to 0.48,
-# while four sets of measurements give 0.484 to 0.509, at or just beyond the end of that range; an absorber calculated
-# with the formula then seems to need 8 to 17 % more solvent than with those sets (one temperature in the column, solvent
-# entering at a loading of 0.2 and leaving in equilibrium with the entering gas).**
-# At 3 to 4 kPa and the same temperature the difference is -3 to +11 %.
-# The authors name the reason for their largest deviations, carbamate that turns back into bicarbonate; adding that
-# reaction, with an equilibrium constant fitted here as a function of temperature (two numbers), brings the error of the
-# loading above 0.48 from 0.09 down to 0.03 (root mean square), but between 0.40 and 0.48 the loading is then too high
-# against four of five sets.
-# Use one form for the whole column: as printed if neither form gives a loading above about 0.45 at the rich end,
-# otherwise the version with bicarbonate, which can ask for up to 5 % too little solvent (30 wt%, 3 to 16 kPa, 40 and
-# 60 °C).
+# The formula of Gabrielsen et al. (2005) links the CO2 pressure over a solution of MEA (monoethanolamine) to its
+# loading (mol CO2 per mol MEA). It counts all CO2 as carbamate, so the loading stays below 0.5. **For 12 kPa CO2 over
+# 30 wt% MEA at 60 °C it returns 0.463, inside the authors' range of 0.02 to 0.48, while four sets of measurements give
+# 0.484 to 0.509, at or just above its end. An absorber calculated with the formula seems to need 8 to 9 % more solvent
+# than with three of the sets and 17 % more than with the fourth, that of Jou et al., which the authors used in their
+# fit (one temperature, solvent entering at a loading of 0.2 and leaving in equilibrium with the entering gas).**
+#
+# The authors write that their largest deviations "can be explained by carbamate reversion to bicarbonate". Adding that
+# reaction, with one equilibrium constant fitted here (two numbers), lowers the error of the loading above 0.48 from 0.09
+# to 0.03 (root mean square). Between 0.40 and 0.48 the loading is then too high against four of five sets (at 23 of 23
+# points of four sets), which means too little solvent.
+#
+# **What to use.** One form for the whole column. Calculate the loading in equilibrium with the entering gas in both
+# forms: if neither is above about 0.45, take the formula as printed, otherwise the version with bicarbonate. At 40 and
+# 60 °C and 3 to 16 kPa this asks for up to 5 % too little solvent at 30 wt%, 9 % too little at 15 wt%, and against Jou
+# up to 17 % too much. At 80 °C and 3 to 5 kPa it asks for 5 to 13 % too little against three sets. Add a margin.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -114,10 +116,12 @@ T_START = time.time()
 # $$p = K_{CO_2} X_{CO_2} \frac{a_0\theta}{\left(a_0(1-2\theta)\right)^2}, \qquad
 # \ln K_{CO_2} = A + \frac{B}{T} + C a_0\theta .$$
 #
-# $X_{CO_2}$ is described as "mole fraction of chemically bound CO2 in the solution" (p. 3353). Read as $a_0\theta$ it
-# returns the drawn curves of Figs. 1 and 2; read with the CO2 counted in the total moles it does not (scored below). The paper gives its ground for leaving bicarbonate
+# $X_{CO_2}$ is the "mole fraction of chemically bound CO2 in the solution" (p. 3353). In Eq. 11 it stands where Eq. 10 has the
+# carbamate mole fraction, which the paper sets equal to $a_0\theta$ (p. 3349). With this the formula returns the drawn curves of
+# Figs. 1 and 2; with the CO2 counted in the total moles it does not (scored below). The paper gives its ground for leaving bicarbonate
 # out: "The concentration of these ions will be very small in the region of loading, which is of interest to CO2 capture
-# from power plants fired with fossil fuels using a primary or secondary alkanolamine" (p. 3349). Above 0.48 this page tests that ground.
+# from power plants fired with fossil fuels using a primary or secondary alkanolamine" (p. 3349; "these ions" are bicarbonate, hydroxide and carbonate). This page looks at what happens when the pressure of a flue gas puts
+# the measured loading above 0.48.
 #
 # **The version with bicarbonate** (added here). The paper lists the return of carbamate to bicarbonate as its Eq. 5 and
 # leaves it out. With $b$ the bicarbonate per mole of MEA, a mole and charge balance gives carbamate $\theta-b$,
@@ -129,8 +133,8 @@ T_START = time.time()
 # The first is a quadratic in $b$, so the pressure still follows in one step from the loading. $K_h=0$ returns the printed
 # formula, and the loading can now approach 1. $A$, $B$ and $C$ stay as printed.
 # Neither step is new: Hoff (2003, pp. 59-62) writes a two-reaction scheme without iteration after Astarita et al.
-# (1983), and the paper describes the model of Kent and Eisenberg (1976), with activity coefficients of one and two fitted amine
-# equilibria, which is of the same kind (p. 3348).
+# (1983), and the paper describes the model of Kent and Eisenberg (1976), with all activity coefficients equal to one and two fitted equilibrium constants of the
+# amine, which is of the same kind (p. 3348).
 #
 # In both forms the way back, **from pressure to loading, needs a root**; `loading` finds it by bisection.
 #
@@ -158,8 +162,8 @@ T_START = time.time()
 # ## Parameters and assumptions
 #
 # - From the paper: $A=30.96$, $B=-10584$ K, $C=-7.187$ (Table 1, p. 3350, which prints $C=-7.187\pm4.27$: the uncertainty of $C$ is that wide; pressures in kPa, p. 3353), range 0.02 to 0.48.
-# - **Not printed, so chosen here:** the molar masses (61.08 and 18.015 g/mol) and the reading of $X_{CO_2}$. That $a_0$ leaves
-#   out the CO2 is the paper's own definition (p. 3353). The paper prints no measured or calculated pressure as a number (all seven pages searched, captions included).
+# - **Not printed, so chosen here:** the molar masses (61.08 and 18.015 g/mol). That $a_0$ leaves
+#   out the CO2 is the paper's own definition (p. 3353), and $X_{CO_2}=a_0\theta$ follows from its equations (p. 3349). The paper prints no measured or calculated pressure as a number (all seven pages searched, captions included).
 # - $K_h$ takes the water activity as 1. It is an apparent constant that belongs to the $A$, $B$ and $C$ of Table 1, not a
 #   thermodynamic one.
 # - Fit of $K_h=\exp(a-b_h/T)$, two numbers: least squares in the loading at the measured pressure, loadings above 0.40, two
@@ -252,15 +256,15 @@ _lee_gap = _d[_d >= B["fig3_cross_tol"]].min()
 display(Markdown(
     f"At {B['curve_n']} readings of the six MEA curves of Figs. 1 and 2 (DIGITISED, 1 % in the pressure) the printed formula differs by at most "
     f"{100 * B['curve_max']:.2f} %. "
-    f"On the direction of the misfit, the text says that the model \"underestimates the pressure at high partial pressures and "
+    f"On the direction of the misfit, the text says: \"A general trend is that the model underestimates the pressure at high partial pressures and "
     f"overestimates the pressure at low partial pressures\" (p. 3351). In Fig. 3, whose vertical axis is the calculated "
-    f"pressure, {B['fig3_high_above']} of {B['fig3_high_n']} crosses above 100 kPa lie on the side where the calculated pressure is the larger, and "
-    f"{B['fig3_low_below']} of {B['fig3_low_n']} below 0.1 kPa on the side where it is the smaller "
+    f"pressure, {B['fig3_high_above']} of {B['fig3_high_n']} crosses above 100 kPa measured pressure lie on the side where the calculated pressure is the larger, and "
+    f"{B['fig3_low_below']} of {B['fig3_low_n']} below 0.1 kPa measured pressure on the side where it is the smaller "
     f"(DIGITISED; the nearest of these lies within the reading error of the diagonal). The sentence and the figure point in opposite "
     f"directions; this page follows the figure. Of the {B['fig12_high_n']} markers of Figs. 1 and 2 above 100 kPa, {B['fig12_high_above']} lie on the side of the larger calculated pressure, "
     f"and {B['fig12_low_below']} of {B['fig12_low_n']} below 0.1 kPa on the side of the smaller (DIGITISED).\n\n"
     f"**Which points were in the fit.** The caption of Fig. 3 says that it shows \"all experimental data for the partial pressure of CO2 used in the parameter regression for aqueous MEA solutions\". "
-    f"Of the {B['fig3_jou_n']} points of Jou up to 0.48 that Hoff draws, {B['fig3_jou_matched']} lie on a cross of Fig. 3 (the pressure of the printed formula at the measured loading against the measured pressure, "
+    f"Of the {B['fig3_jou_n']} points of Jou from 0.02 to 0.48 that Hoff draws, {B['fig3_jou_matched']} lie on a cross of Fig. 3 (the pressure of the printed formula at the measured loading against the measured pressure, "
     f"within {100 * B['fig3_cross_tol']:.0f} % in each); of the {B['fig3_lee_n']} points of Lee, {B['fig3_lee_matched']} do, and each of the others is {100 * _lee_gap:.1f} % or more from the nearest cross. "
     f"The points of Lee et al. in Hoff come from J. Appl. Chem. Biotechnol. 26, 541 (1976), the article in his reference list; Gabrielsen et al. cite another article of the same authors and year, "
     f"Can. J. Chem. Eng. 54, 214 (ref. 22, p. 3353). This page cannot say how many of the points of Lee that it uses were in their fit."))
@@ -286,7 +290,7 @@ for ax, T in zip(axes, (333.15, 313.15)):
     ax.axvspan(0.48, 0.5, color="0.6", alpha=0.3, lw=0)
     ax.axvline(0.5, color="0.35", ls=":", lw=1.2)
     ax.text(0.505, 0.06, "loading 0.5", fontsize=8, color="0.25", rotation=90, va="bottom")
-    ax.text(0.476, 0.06, "stated range ends at 0.48", fontsize=8, color="0.25", rotation=90, va="bottom", ha="right")
+    ax.text(0.476, 0.06, "range ends at 0.48", fontsize=7, color="0.25", rotation=90, va="bottom", ha="right")
     ax.set(xlim=(0.24, 0.66), ylim=(0.05, 300), yscale="log", xlabel="loading, mol CO2 per mol MEA",
            title=f"{M.celsius(T)} °C, 30 wt% MEA")
 axes[0].set_ylabel("CO2 pressure, kPa")
@@ -326,7 +330,7 @@ low = [x for x in B["_lab_below"] if abs(x[4] - M.CONFIG.lean) < 1e-9]   # the l
 n60 = sum(f"ratio_{M.TAG[a]}_60" in B for a in M.LABS[:4])
 display(Markdown(
     f"The range of the authors, 0.02 to 0.48, is one of the loading of the solution. At 60 °C the returned loading, {B['theta_printed_60']:.3f}, lies inside it, while the "
-    f"{n60} measured ones, {B['meas_min_60']:.3f} to {B['meas_max_60']:.3f}, lie just above it: whoever starts from the pressure gets no warning that the solution has left the range."))
+    f"{n60} measured ones, {B['meas_min_60']:.3f} to {B['meas_max_60']:.3f}, lie just above it: the returned loading does not show that the measured one lies above the range. The remark of the authors on \"loadings close to 0.5\" (p. 3351) applies here."))
 display(Markdown(
     f"At 60 °C the formula asks for {B['excess_min_60']:.1f} to {B['excess_max_60']:.1f} % more solvent than the {n60} sets, at 40 °C for "
     f"{B['excess_min_40']:.1f} to {B['excess_max_40']:.1f} % more than three. At 15 wt% the same holds for Lee's points at 12 kPa: the ratio is {B['lee_ratio_40']:.2f} at 40 °C and {B['lee_ratio_60']:.2f} at 60 °C. "
@@ -334,13 +338,13 @@ display(Markdown(
     f"{B['ratio_per_001_40']:.3f} to {B['ratio_per_001_60']:.3f}, so the smallest excess is about twice that error: with every measured "
     f"loading 0.01 lower the smallest ratios are {B['ratio_min_40_shifted']:.3f} (40 °C) and {B['ratio_min_60_shifted']:.3f} (60 °C), "
     f"and with each set moved by its own reading error (for Dugas 10 % in the pressure, about its 95 % uncertainty) {B['ratio_min_40_reading']:.3f} and {B['ratio_min_60_reading']:.3f}. "
-    f"Hoff (2003, pp. 70 to 71) attributes the deviation above a loading of about 0.45 largely to the error of the measured loadings, 2 to 3 % according to Jou et al. "
+    f"Hoff (2003, pp. 70 to 71) attributes the deviation of his own model above a loading of about 0.45 \"to a large extent\" to the uncertainty of the measured loadings, 2 to 3 % according to Jou et al. "
     f"With every measured loading 4 % lower the smallest ratios are {B['ratio_min_40_4pc']:.3f} (40 °C) and {B['ratio_min_60_4pc']:.3f} (60 °C): the sign of the excess stands, its size does not. "
     f"At 80 °C the difference with Shen and Li is inside that error. "
     f"The sets differ among themselves: at 60 °C three of the four agree within {B['spread_60']:.3f}, and the loadings of Jou are {B['jou_above_60']:.3f} higher; "
     f"at 40 °C they are {B['jou_above_40']:.3f} higher than the next set, and the other two agree within {B['spread_40']:.3f}. "
     f"Hoff (2003, p. 71) plots his model, tuned to the data of Jou et al., together with the data of Shen and Li and writes: \"The poor agreement illustrates the problem of large deviations "
-    f"between different sources for experimental VLE-data.\" Gabrielsen et al. chose Jou as \"the newest available source\" (p. 3350), so the largest excess is against a set that they used for loadings "
+    f"between different sources for experimental VLE-data.\" Gabrielsen et al. chose Jou et al. because it is \"the newest available source\" and its authors \"point out in a clear way why the new data are better as compared to the old\" (p. 3350), so the largest excess is against a set that they used for loadings "
     f"up to 0.48. This page does not say which set is right."))
 _nb = B["_neighbours"]
 display(Markdown(
@@ -351,13 +355,14 @@ display(Markdown(
     f"At the first measured point above {M.CONFIG.p_gas:.0f} kPa the excess is {B['first_above_min']:.0f} to {B['first_above_max']:.0f} %."))
 display(Markdown(
     f"**Where the excess ends.** Pressures of 3 to 16 kPa at 40 and 60 °C give {B['flue_pairs_n']} comparisons of a set with the formula; the ratio is above 1 in {B['flue_pairs_above']}. "
-    f"The lean loading (0.15 to 0.25) changes the size of a ratio, {B['flue_lab_min']:.3f} to {B['flue_lab_max']:.3f}, not its side ({B['flue_pairs_side_changes']} of the {B['flue_pairs_n']} change side). "
+    f"The lean loading (0.15 to 0.25) changes the size of a ratio, {B['flue_lab_min']:.3f} to {B['flue_lab_max']:.3f}, not its side. "
     f"At a lean loading of 0.2, split by the measured loading: up to 0.48 the ratio runs from {B['split_low_min']:.3f} to {B['split_low_max']:.3f} and is above 1 in {B['split_low_above']} of {B['split_low_n']}; "
     f"above 0.48 it runs from {B['split_high_min']:.3f} to {B['split_high_max']:.3f} and is above 1 in {B['split_high_above']} of {B['split_high_n']}. "
     f"The {len(low)} comparisons at or below 1 are all at {', '.join(sorted({str(M.celsius(x[2])) for x in low}))} °C and {' and '.join(sorted({f'{x[3]:.0f}' for x in low}))} kPa, with "
     f"{' and '.join(sorted({x[1] for x in low}))}; there the formula returns loadings of {M.Case(333.15, 3.0).rich():.3f} and {M.Case(333.15, 4.0).rich():.3f} and the differences are within an error of 0.01 in the loading. "
     f"At 60 °C and 3 to 4 kPa the ratio runs from {B['dilute_min']:.3f} to {B['dilute_max']:.3f}. "
-    f"Against the version with bicarbonate the ratio is {B['flue_ratio_min']:.3f} to {B['flue_ratio_max']:.3f} over the same {B['flue_n']} conditions."))
+    f"Against the version with bicarbonate the ratio is {B['flue_ratio_min']:.3f} to {B['flue_ratio_max']:.3f} over {B['flue_n']} conditions: "
+    f"pressures of {', '.join(f'{p:.0f}' for p in M.FLUE_P)} kPa, temperatures of {', '.join(str(M.celsius(T)) for T in M.FLUE_T)} °C and lean loadings of {', '.join(f'{x:.2f}' for x in M.FLUE_LEAN)} (all combinations)."))
 
 # %% [markdown]
 # ### Adding the bicarbonate
@@ -427,10 +432,10 @@ display(Markdown(
     f"| twice that constant, the measured size | the same {B['n_points']} | {B['measured_rms']:.4f} | {B['measured_over_fit']:.1f} times the fitted $K_h$ |\n\n"
     f"The window is 3 to 16 kPa at 40 and 60 °C (Shen and Li, in-house, Dugas). Refitted to the window alone, the printed form comes close there, but with a heat of absorption of about "
     f"{round(B['refit_window_heat'], -1):.0f} kJ/mol ({B['printed_heat']:.0f} as printed). Hoff (p. 203) writes that Austgen et al. made the published constant \"by tuning in their equilibrium model\", "
-    f"and that it is \"lower by a factor of 2\" than the value measured at 40 °C by Sartori and Savage (1983), so it is not an independent measurement of this reaction. "
+    f"and that it is \"lower by a factor of 2\" than the value measured at 40 °C by Sartori and Savage (1983), so it is not an independent measurement of this reaction. Hoff uses the doubled value in his own model: \"this factor is introduced in the model\" (p. 203). "
     f"The published constant, not fitted here, does as well over all {B['n_points']} points ({B['published_rms']:.4f} against {B['rms_all_bicarbonate']:.4f} for the fitted constant) "
     f"but worse in the flue-gas window ({B['published_window']:.4f} against {B['window_bicarbonate']:.4f}). "
-    f"The fitted $K_h$ is about a third of the measured size. The gain is consistent with the reason the authors give; the page does not show that bicarbonate is what this model lacks."))
+    f"The fitted $K_h$ is about a third of the measured size. The gain is consistent with the explanation the authors give; the page does not show that bicarbonate is what this model lacks."))
 
 # %% [markdown]
 # ### What it does to a column
@@ -457,7 +462,7 @@ ax.legend(fontsize=8, loc="lower right")
 fig.tight_layout()
 plt.show()
 display(Markdown(
-    f"At 3 mol MEA per mol CO2 fed the same column captures {100 * B['capture_printed_3']:.1f} % with the printed formula and "
+    f"At 40 °C, 12 kPa and 3 mol MEA per mol CO2 fed the same column captures {100 * B['capture_printed_3']:.1f} % with the printed formula and "
     f"{100 * B['capture_bicarbonate_3']:.1f} % with the version with bicarbonate; 90 % is reached at {B['rate90_printed']:.3f} and {B['rate90_bicarbonate']:.3f}, "
     f"practically the least rates of the two curves ({B['least_printed']:.3f} and {B['least_bicarbonate']:.3f}). "
     f"At 5 % above the least rate of the printed formula the heights for one capture differ by less than 5 % (largest ratio {B['height_max']:.4f} "
@@ -510,6 +515,14 @@ display(Markdown(
     f"With the border of the rule at 0.44 or 0.46 instead of 0.45 the ranges {'do not change' if B['rule_border_move'] < 5e-4 else 'change'}: "
     + "; ".join(f"at {lim} {_lo30:.3f} to {_hi30:.3f} (30 wt%), {_lo15:.3f} to {_hi15:.3f} (15 wt%)"
                 for lim in (0.44, 0.46) for (_lo30, _hi30), (_lo15, _hi15) in [(B['_border'][lim, '30'], B['_border'][lim, '15'])]) + "."))
+
+# %%
+_rows80 = [f"| {lab} | {M.celsius(M.CONFIG.T_design[2])} | {p_:.2f} | {th:.3f} | {form} | {r_:.3f} |" for lab, p_, th, form, r_ in B["_adv80"]]
+_rows100 = [f"| {lab} | {M.celsius(M.CONFIG.T_hot)} | {p_:.2f} | {th:.3f} | {form} | {r_:.3f} |" for lab, p_, th, form, r_ in B["_adv100"]]
+display(Markdown(
+    f"**The rule above 60 °C.** The rule at the measured points between {M.ADV_TABLE_P[0]} and {M.ADV_TABLE_P[1]:.0f} kPa at {M.celsius(M.CONFIG.T_design[2])} and {M.celsius(M.CONFIG.T_hot)} °C, "
+    "without interpolation: the form it takes and the least solvent rate of the rule over that with the measured loading (lean loading 0.2).\n\n"
+    "| set | °C | kPa | measured loading | form | ratio |\n|---|---|---|---|---|---|\n" + "\n".join(_rows80 + _rows100)))
 
 # %% [markdown]
 # ## Validation
@@ -573,7 +586,11 @@ SPEC = [
     ("split_high_min", "value", V(1e-3)), ("split_high_max", "value", V(1e-3)),
     ("meas_min_60", "value", V(1e-3)), ("meas_max_60", "value", V(1e-3)),
     ("dilute_min_pct", "value", V(5e-3)), ("dilute_max_pct", "value", V(5e-3)),
-    ("rule_short_30", "value", V(5e-3)),
+    ("rule_short_30", "value", V(5e-3)), ("rule_short_15", "value", V(5e-3)), ("rule_over_30", "value", V(5e-3)),
+    ("adv80_min", "value", V(1e-3)), ("adv80_max", "value", V(1e-3)),
+    ("adv80_short_min", "value", V(5e-3)), ("adv80_short_max", "value", V(5e-3)),
+    ("adv100_min", "value", V(1e-3)), ("adv100_sets", "exact", dict(note="of the sets with measured points between 2.5 and 20 kPa at 100 C")),
+    ("excess_inhouse_60", "value", V(1e-3)),
     ("sets_high", "exact", dict(note="of 5 sets; mean error of the version with bicarbonate between 0.40 and 0.48 above zero")),
     ("high_count", "exact", dict(note="of 23 points of four sets between 0.40 and 0.48")),
     ("mean_bic_30", "value", V(1e-2)), ("mean_bic_15", "value", V(1e-2)),
@@ -658,6 +675,11 @@ def derive(R):
         D["rms_lee"] = float(np.sqrt((n * e**2).sum() / n.sum()))
     if "adv30_rule_min" in R:
         D["rule_short_30"] = 100 * (1 - R["adv30_rule_min"])
+        D["rule_short_15"] = 100 * (1 - R["adv15_rule_min"])
+        D["rule_over_30"] = 100 * (R["adv30_rule_max"] - 1)
+        D["adv80_short_min"], D["adv80_short_max"] = 100 * (1 - R["adv80_max"]), 100 * (1 - R["adv80_min"])
+    if "ratio_inhouse_60" in R:
+        D["excess_inhouse_60"] = 100 * (R["ratio_inhouse_60"] - 1)
     if "dilute_min" in R:
         D["dilute_min_pct"], D["dilute_max_pct"] = 100 * (R["dilute_min"] - 1), 100 * (R["dilute_max"] - 1)
     return D
@@ -674,7 +696,8 @@ for name, kind, opt in SPEC:
 for text, name in (("8", "excess_min_60"), ("17", "excess_max_60"), ("9", "excess_min_40"), ("29", "excess_max_40"),
                    ("0.09", "rms_above_printed_all"), ("0.03", "rms_above_bicarbonate_all"), ("0.463", "theta_printed_60"),
                    ("0.484", "meas_min_60"), ("0.509", "meas_max_60"), ("-3", "dilute_min_pct"), ("11", "dilute_max_pct"),
-                   ("5", "rule_short_30")):
+                   ("5", "rule_short_30"), ("9", "rule_short_15"), ("17", "rule_over_30"), ("5", "adv80_short_min"), ("13", "adv80_short_max"),
+                   ("9", "excess_inhouse_60")):
     claims.says(text, name)
 
 # %%
@@ -682,13 +705,14 @@ C0 = M.CONFIG
 OPEN = tuple(c for c in M.CASES if c[2] == 3.5) + ((313.15, "bicarbonate", 3.0),)   # the cases with an order near 1
 ABOVE = ((313.15, "bicarbonate", 2.5), (333.15, "printed", 3.0), (333.15, "bicarbonate", 2.5), (333.15, "bicarbonate", 3.0))  # the cases at the limit with a distance above round-off
 ROWS = [  # (label, configuration, studies rerun)
-    ("CO2 counted in the total moles", replace(C0, bound_in_total=True), ("paper",)),
+    ("defect of the transcription: CO2 counted in the total moles", replace(C0, bound_in_total=True), ("paper",)),
     ("axes of Fig. 3 exchanged", replace(C0, swap_parity=True), ("paper",)),
     ("sign of C reversed", replace(C0, C=7.187), ("paper", "ratios", "scores", "rivals", "joint", "column", "flue", "advice")),
     ("B 2 % smaller in size", replace(C0, B=-10584 * 0.98), ("pilot", "flue", "advice")),
     ("lean loading 0.25 instead of 0.20", replace(C0, lean=0.25), ("ratios", "column", "advice")),
     ("80 °C taken for 60 °C", replace(C0, T_design=(313.15, 353.15, 353.15)), ("ratios", "advice")),
-    ("60 °C taken for 80 °C", replace(C0, T_design=(313.15, 333.15, 333.15)), ("ratios",)),
+    ("60 °C taken for 80 °C", replace(C0, T_design=(313.15, 333.15, 333.15)), ("ratios", "advice")),
+    ("80 °C taken for 100 °C", replace(C0, T_hot=353.15), ("advice",)),
     ("60 °C taken for 40 °C", replace(C0, T_design=(333.15, 333.15, 353.15)), ("ratios", "advice")),
     ("gas at 1 kPa instead of 12", replace(C0, p_gas=1.0), ("ratios",)),
     ("gas at 10 kPa instead of 12", replace(C0, p_gas=10.0), ("ratios", "advice")),
@@ -730,8 +754,8 @@ print(f"\n{len(ROWS)} rows; {len(_caught)} of {len(claims.metrics)} claims are f
 print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f}" for k, v in TIMES.items()) + ")")
 
 # %% [markdown]
-# **What the page does not claim.** That the paper is wrong or its fit poor: it states its range and names the
-# reason for the largest deviations. That one of the laboratories is right, or why they differ. That $K_h$ is a thermodynamic
+# **What the page does not claim.** That the paper is wrong or its fit poor: it states its range and gives an
+# explanation for the largest deviations. That one of the laboratories is right, or why they differ. That $K_h$ is a thermodynamic
 # constant. Anything outside 25 to 120 °C and 15 to 30 wt%, near a loading of 1, or about DEA, MDEA, a stripper or energy use. That
 # in a real column, with its temperature maximum, the curves touch at the gas inlet.
 
@@ -743,21 +767,31 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # temperature or the flows vary along the column.
 #
 # The page itself adds the size of the deviation in loading and in solvent rate, and one temperature-dependent equilibrium constant
-# (two fitted numbers) tried on five sets of measurements. The reason, the reaction and the two-reaction scheme are in the sources named above.
+# (two fitted numbers) tried on five sets of measurements. The explanation, the reaction and the two-reaction scheme are in the sources named above.
 
 # %% [markdown]
 # ## Reuse
 
 # %%
+_jou = [x for x in B["_adv80"] if x[0] == "Jou"]
+_jou_near = min(_jou, key=lambda x: max(M.ADV_NEAR_P[0] - x[1], x[1] - M.ADV_NEAR_P[1], 0))
+_mid = [x[4] for x in B["_adv80"] if x[0] in ("Shen and Li", "Lee") and 8 <= x[1] <= 15]
+_jou_near = (f"Jou's nearest point, {_jou_near[1]:.1f} kPa, gives {_jou_near[4]:.3f}, and at 8 to 15 kPa the {len(_mid)} points of Shen and Li and Lee "
+             f"lie within {100 * max(abs(x - 1) for x in _mid):.1f} %.")
+_hot_low = min(B["_adv100"], key=lambda x: x[4])
 display(Markdown(
     f"- **Functions.** `pressure(theta, T, w)` and `loading(p, T, w)` in `model.py`, with kPa, K and the weight fraction of MEA; `bicarbonate=False` gives the "
-    f"printed formula. They stop outside 25 to 120 °C, 15 to 30 wt% and impossible loadings or pressures, and warn outside 0.02 to 0.48 (printed formula) or outside 0.02 to "
+    f"printed formula. They stop outside 25 to 120 °C, 15 to 30 wt% and impossible loadings or pressures (the range they accept, not one in which the rule was tested), and warn outside 0.02 to 0.48 (printed formula) or outside 0.02 to "
     f"{M.FIT_MAX:.3f}, the largest loading in the fit of the constant (version with bicarbonate). A pressure in bar or mbar raises nothing: give kPa.\n"
     f"- **One formula for the whole column.** As printed if neither form gives a loading above about 0.45 at the rich end, otherwise the version with bicarbonate everywhere; "
-    f"do not switch inside the column. Tested above against the measured sets, the least solvent rate of this rule is {B['adv30_rule_min']:.3f} to {B['adv30_rule_max']:.3f} of that with the "
+    f"do not switch inside the column. Tested above against the measured sets at 40 and 60 °C and 3 to 16 kPa, the least solvent rate of this rule is {B['adv30_rule_min']:.3f} to {B['adv30_rule_max']:.3f} of that with the "
     f"measured loading at 30 wt% ({B['adv30nj_rule_min']:.3f} to {B['adv30nj_rule_max']:.3f} without Jou) and {B['adv15_rule_min']:.3f} to {B['adv15_rule_max']:.3f} at 15 wt%: "
-    f"up to {100 * (1 - B['adv30_rule_min']):.0f} % too little solvent and, against Jou, up to {100 * (B['adv30_rule_max'] - 1):.0f} % too much. "
-    f"Calculate both forms at the rich end, and allow a margin of that size.\n"
+    f"up to {D0['rule_short_30']:.1f} % too little solvent at 30 wt% and {D0['rule_short_15']:.1f} % at 15 wt%, and against Jou up to {D0['rule_over_30']:.0f} % too much. "
+    f"At {M.celsius(M.CONFIG.T_design[2])} °C the rule takes the printed formula at the measured points between {M.ADV_NEAR_P[0]:.0f} and {M.ADV_NEAR_P[1]:.0f} kPa and asks for "
+    f"{D0['adv80_short_min']:.0f} to {D0['adv80_short_max']:.0f} % too little (ratio {B['adv80_min']:.3f} to {B['adv80_max']:.3f}; Shen and Li, Dugas, Lee). {_jou_near} "
+    f"At {M.celsius(M.CONFIG.T_hot)} °C the measured points between {M.ADV_TABLE_P[0]} and {M.ADV_TABLE_P[1]:.0f} kPa are those of {B['adv100_sets']} set ({_hot_low[0]}), with the ratio {B['adv100_min']:.3f} at {_hot_low[1]:.1f} kPa: "
+    f"above {M.celsius(M.CONFIG.T_design[2])} °C the rule is tested on that one set only. "
+    f"Calculate both forms at the rich end, and allow a margin for the strength and temperature at hand.\n"
     f"- **A published model with carbonate.** Hoff (2003, pp. 57 to 62) also holds carbonate and solves a fourth order polynomial; the model is limited to the range where it "
     f"was fitted, MEA 15 to 30 wt%, 25 to 80 or 100 °C and CO2 pressures up to 100 kPa (p. 72), and for MEA he asks of it loadings from 0 to 0.5 (p. 68).\n"
     f"- **Which condition counts.** Take the pressure and the temperature at the place where the column comes closest to equilibrium. At one temperature that "

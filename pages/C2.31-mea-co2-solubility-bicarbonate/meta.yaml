@@ -49,7 +49,7 @@ origin_not_consulted:
   - {authors: ["Dugas, R. E.", "Rochelle, G. T."], year: 2011, note: "Points from the NIST ThermoML record of doi 10.1021/je101234t; the article was not read."}
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 25
+runtime_seconds: 26
 datasets:
   - hoff-2003-mea-solubility-points.csv
   - tobiesen-2007-fig3-in-house-points.csv
@@ -73,7 +73,7 @@ adds: >
 
 agreement: >
   The printed formula returns the drawn curves of the paper within the reading error. At 60 C and 12 kPa it returns a loading inside
-  its stated range of 0.02 to 0.48 while four sets of measurements lie just above it. With bicarbonate added the loadings above 0.48
+  its stated range of 0.02 to 0.48 while four sets of measurements lie just above it, so that an absorber calculated with it seems to need 8 <!-- claim: excess_min_60 --> to 9 <!-- claim: excess_inhouse_60 --> % more solvent than with three of the sets and 17 <!-- claim: excess_max_60 --> % more than with that of Jou et al. With bicarbonate added the loadings above 0.48
   come much closer, and those between 0.40 and 0.48 come out too high against four of the five sets. The values are printed on the
   page and checked by CI.
 
@@ -81,5 +81,5 @@ caveats: >
   Four of the five sets of measurements are digitised. At 60 C three of the four sets agree closely and the loadings of Jou are
   higher; the largest excess is against Jou, which the authors took as the newest source. The added constant is an apparent one,
   one equilibrium constant fitted as a function of temperature (two numbers) with the printed constants kept. The advice to use one
-  form for the whole column was tested on the same sets that it was set on, and can ask for too little solvent. The absorber has one
+  form for the whole column was tested on the same sets that it was set on, at 40, 60 and 80 C only, and can ask for too little solvent: up to 5 <!-- claim: rule_short_30 --> % at 30 wt% and 9 <!-- claim: rule_short_15 --> % at 15 wt% (40 and 60 C), 5 <!-- claim: adv80_short_min --> to 13 <!-- claim: adv80_short_max --> % at 80 C and 3 to 5 kPa. The functions accept 25 to 120 C; that is the range in which they compute, not one in which the advice was tested. The absorber has one
   temperature and one coefficient. At 60 C and 3 to 4 kPa the difference with two sets is within the error of a loading.

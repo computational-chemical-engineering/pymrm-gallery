@@ -208,6 +208,51 @@
       "value": 5.448838239975551,
       "rtol": 0.005
     },
+    "rule_short_15": {
+      "kind": "value",
+      "value": 8.71439349798553,
+      "rtol": 0.005
+    },
+    "rule_over_30": {
+      "kind": "value",
+      "value": 16.95673840153331,
+      "rtol": 0.005
+    },
+    "adv80_min": {
+      "kind": "value",
+      "value": 0.8667296722183992,
+      "rtol": 0.001
+    },
+    "adv80_max": {
+      "kind": "value",
+      "value": 0.9503959931775972,
+      "rtol": 0.001
+    },
+    "adv80_short_min": {
+      "kind": "value",
+      "value": 4.960400682240285,
+      "rtol": 0.005
+    },
+    "adv80_short_max": {
+      "kind": "value",
+      "value": 13.327032778160074,
+      "rtol": 0.005
+    },
+    "adv100_min": {
+      "kind": "value",
+      "value": 0.7621001339018529,
+      "rtol": 0.001
+    },
+    "adv100_sets": {
+      "kind": "exact",
+      "value": 1,
+      "note": "of the sets with measured points between 2.5 and 20 kPa at 100 C"
+    },
+    "excess_inhouse_60": {
+      "kind": "value",
+      "value": 8.931989715529154,
+      "rtol": 0.001
+    },
     "sets_high": {
       "kind": "exact",
       "value": 4,
@@ -869,11 +914,26 @@
     ],
     "rule_short_30": [
       "5"
+    ],
+    "rule_short_15": [
+      "9"
+    ],
+    "rule_over_30": [
+      "17"
+    ],
+    "adv80_short_min": [
+      "5"
+    ],
+    "adv80_short_max": [
+      "13"
+    ],
+    "excess_inhouse_60": [
+      "9"
     ]
   },
   "breaks": {
     "curve_max": [
-      "CO2 counted in the total moles",
+      "defect of the transcription: CO2 counted in the total moles",
       "sign of C reversed"
     ],
     "fig3_high_above": [
@@ -883,7 +943,7 @@
       "axes of Fig. 3 exchanged"
     ],
     "fig3_jou_matched": [
-      "CO2 counted in the total moles",
+      "defect of the transcription: CO2 counted in the total moles",
       "axes of Fig. 3 exchanged",
       "sign of C reversed"
     ],
@@ -891,7 +951,7 @@
       "axes of Fig. 3 exchanged"
     ],
     "hot_rms_printed": [
-      "CO2 counted in the total moles",
+      "defect of the transcription: CO2 counted in the total moles",
       "sign of C reversed"
     ],
     "hot_rms_bicarbonate": [
@@ -1066,6 +1126,59 @@
       "lean loading 0.25 instead of 0.20",
       "80 \u00b0C taken for 60 \u00b0C",
       "three times K_h"
+    ],
+    "rule_short_15": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 60 \u00b0C",
+      "three times K_h"
+    ],
+    "rule_over_30": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 40 \u00b0C",
+      "three times K_h"
+    ],
+    "adv80_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 80 \u00b0C"
+    ],
+    "adv80_max": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 80 \u00b0C"
+    ],
+    "adv80_short_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 80 \u00b0C"
+    ],
+    "adv80_short_max": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "60 \u00b0C taken for 80 \u00b0C"
+    ],
+    "adv100_min": [
+      "sign of C reversed",
+      "B 2 % smaller in size",
+      "lean loading 0.25 instead of 0.20",
+      "80 \u00b0C taken for 100 \u00b0C"
+    ],
+    "adv100_sets": [
+      "80 \u00b0C taken for 100 \u00b0C"
+    ],
+    "excess_inhouse_60": [
+      "sign of C reversed",
+      "lean loading 0.25 instead of 0.20",
+      "gas at 1 kPa instead of 12",
+      "gas at 10 kPa instead of 12"
     ],
     "sets_high": [
       "sign of C reversed",
@@ -1586,8 +1699,8 @@
     ]
   },
   "rows": {
-    "defined": 28,
-    "recorded": 28
+    "defined": 29,
+    "recorded": 29
   },
   "rows_nan": {
     "quick_60_3": [
