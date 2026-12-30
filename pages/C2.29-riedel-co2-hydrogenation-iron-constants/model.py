@@ -655,7 +655,8 @@ def study_k18(k18_unit=1e3):
     r = np.array([np.array(replace(DISSERTATION, k18_unit=k18_unit).k(T)) / np.array(MICROMOL.k(T))
                   for T in (T300, T330, T360)])
     return {"ratios": r, "k18_shift_min": r[:, 0].min(), "k18_shift_max": r[:, 0].max(),
-            "k18_ft_min": r[:, 1].min(), "k18_ft_max": r[:, 1].max()}
+            "k18_ft_min": r[:, 1].min(), "k18_ft_max": r[:, 1].max(),
+            "k18_direct_min": r[:, 2].min(), "k18_direct_max": r[:, 2].max()}
 
 
 def study_bed(factor3=FACTOR3, dissertation=DISSERTATION, X=45.0):
@@ -664,25 +665,122 @@ def study_bed(factor3=FACTOR3, dissertation=DISSERTATION, X=45.0):
     return {"tau": t, "bed_ratio_factor3": t[0] / t[1], "bed_ratio_dissertation": t[0] / t[2]}
 
 
-def study_direct(factors=(2.73, 3.0, 3.43), dissertation=DISSERTATION, k_direct=1.0, X=3.35):
-    """R4: hydrocarbon selectivity at X without the direct reaction, and its limit at zero conversion."""
+# codehealth: allow params -- the cases, and one argument per defect of the break table
+def study_direct(factors=(2.73, 3.0, 3.43), dissertation=DISSERTATION, k_direct=1.0, X=3.35, micromol=MICROMOL):
+    """R5: hydrocarbon selectivity at X without the direct reaction, and its limit at zero conversion."""
     rs = [MICROMOL.times(k=(1, m, 0)) for m in factors] + [dissertation.times(k=NO_DIRECT)]
     s = [float(along_conversion(r, X)["S_HC"][0]) for r in rs]
     return {"values": s, "direct_min": min(s), "direct_max": max(s),
+            "S_no_direct_micromol": float(along_conversion(micromol.times(k=NO_DIRECT), X)["S_HC"][0]),
             "S_initial": initial_selectivity(FACTOR3.times(k=(1, 1, k_direct)))}
 
 
 def study_drawn360(low=MICROMOL, high=FACTOR3, drawn=(56.8981, 59.1861), taus=(15.0, TAU_LONG)):
-    """R5: distance of two readings to the two highest calculated conversions drawn at 360 degC."""
+    """R4: distance of two readings to the two highest calculated conversions drawn at 360 degC."""
     a, b = (plug_flow(r, taus, T360)[:, 0] - np.array(drawn) for r in (low, high))
     return {"gap_low": a, "gap_high": b, "drawn360_micromol": float(np.abs(a).max()),
             "drawn360_factor3": float(b.min())}
 
 
 def study_multiplier(targets, direct=1.0, base=MICROMOL):
-    """R5: multiplier of k_FT that returns the target conversion of the longest bed, per temperature."""
+    """R4: multiplier of k_FT that returns the target conversion of the longest bed, per temperature."""
     return {f"ft_mult_{t}": ft_multiplier_for(X, {300: T300, 330: T330, 360: T360}[t], direct=direct,
                                               base=base) for t, X in targets.items()}
+
+
+NOMINAL_RATIO = FEED[3] / FEED[0]      # H2/CO2 of the printed feed
+TABLE3_KFT = (64.8, 36.0, 288.0, 136.8, 0.396, 1432.8)    # k_FT of other authors, Table 3 (p. 1357), mol/(s g MPa)
+PAIR_A_FT, PAIR_B_SHIFT = 0.258, 2.44  # the pair of constants other than k_FT that also passes the six curves
+
+
+def feed_with_ratio(ratio, ar=FEED[5]):
+    """Feed mole fractions (CO2, CO, HC, H2, H2O, Ar) with H2/CO2 = ratio and the printed share of Ar."""
+    s = 1.0 - ar
+    return (s / (1.0 + ratio), 0.0, 0.0, s * ratio / (1.0 + ratio), 0.0, ar)
+
+
+def study_inlet_roots(drawn, base=FACTOR3, tau=TAU_LONG):
+    """R4: H2/CO2 at the printed flow, and flow (times the printed) at the printed H2/CO2, that return
+    the drawn conversion of the longest bed at 330 and 360 degC."""
+    out = {}
+    for t, T in ((330, T330), (360, T360)):
+        def by_ratio(r, T=T, t=t):
+            return plug_flow(replace(base, feed=feed_with_ratio(r)), tau, T)[0, 0] - drawn[t]
+
+        def by_flow(f, T=T, t=t):
+            return plug_flow(base, tau / f, T)[0, 0] - drawn[t]
+        out[f"inlet_ratio_{t}"] = single_root(by_ratio, 1.0, 8.0, 16)
+        out[f"inlet_flow_{t}"] = single_root(by_flow, 0.1, 20.0, 16, log=True)
+    return out
+
+
+def study_feed_spread(targets, spread=0.05, direct=1.0, base=MICROMOL):
+    """R4: multiplier of k_FT that returns each target conversion of the longest bed when H2/CO2 is lower
+    or higher than the printed one by the fraction ``spread``."""
+    out = {}
+    for tag, f in (("low", 1.0 - spread), ("high", 1.0 + spread)):
+        b = replace(base, feed=feed_with_ratio(NOMINAL_RATIO * f))
+        for t, X in targets.items():
+            out[f"ft_mult_feed_{tag}_{t}"] = ft_multiplier_for(X, TEMPERATURES[t], direct=direct, base=b)
+    return out
+
+
+def scaled_curves(curves, s):
+    """The drawn curves with every residence time multiplied by s (selectivities are against conversion)."""
+    return {n: (c[0] * s if n in CURVES[:4] else c[0], c[1]) for n, c in curves.items()}
+
+
+def study_inlet_refit(curves, base=MICROMOL):
+    """R4: best fit of the six curves with the inlet H2/CO2 free, and with the residence time scale free as well."""
+    def f(x):
+        r = replace(base, feed=feed_with_ratio(math.exp(x[0])))
+        try:
+            return score(r, scaled_curves(curves, math.exp(x[1])))["all"]
+        except RuntimeError:          # a conversion of the selectivity curves that the feed cannot reach
+            return 1e3
+    lr = np.linspace(math.log(1.5), math.log(8.0), 9)
+    ls = np.linspace(math.log(0.2), math.log(8.0), 9)
+    one = [f([x, 0.0]) for x in lr]
+    i = int(np.argmin(one))
+    r1 = minimize_scalar(lambda x: f([x, 0.0]), bounds=(lr[max(i - 1, 0)], lr[min(i + 1, len(lr) - 1)]),
+                         method="bounded", options={"xatol": 1e-5})
+    grid = [(f([x, y]), x, y) for x in lr for y in ls]
+    start = np.array(min(grid)[1:])
+    r2 = minimize(f, start, method="Nelder-Mead",
+                  options={"xatol": 1e-5, "fatol": 1e-9, "initial_simplex": start + np.array([[0, 0], [0.2, 0], [0, 0.2]])})
+
+    def scores(x, y):
+        return score(replace(base, feed=feed_with_ratio(math.exp(x))), scaled_curves(curves, math.exp(y)))
+    s1, s2 = scores(float(r1.x), 0.0), scores(*map(float, r2.x))
+    return {"inlet_ratio": math.exp(float(r1.x)), "inlet_ratio_all": s1["all"], "inlet_ratio_worst": s1["worst"],
+            "inlet_flow_ratio": math.exp(float(r2.x[0])), "inlet_flow_scale": math.exp(float(r2.x[1])),
+            "inlet_flow_all": s2["all"], "inlet_flow_worst": s2["worst"]}
+
+
+# codehealth: allow params -- reading, temperature, drawn values, assigned times, and whether the longest bed counts
+def assignment_misfit(reading, T, drawn, path, last=True):
+    """Root mean square distance (points) of the conversions at the assigned times from the drawn ones;
+    ``last=False`` leaves out the longest bed."""
+    d = plug_flow(reading, np.asarray(path), T)[:, 0] - np.sort(np.asarray(drawn))
+    return _rms(d if last else d[:-1])
+
+
+def study_gap330(drawn, high=FACTOR3, low=MICROMOL, tau=TAU_LONG):
+    """R4: at 330 degC, how far the paper's value of the longest bed lies below the reading ``high`` and
+    above the reading ``low``."""
+    return {"gap_330_factor3": plug_flow(high, tau, T330)[0, 0] - drawn,
+            "gap_330_micromol": drawn - plug_flow(low, tau, T330)[0, 0]}
+
+
+def study_excess(measured, reading=FACTOR3, tau=TAU_LONG):
+    """R4: conversion of the longest bed with ``reading`` above the measured one, at 330 and 360 degC."""
+    return {f"excess_factor3_{t}": plug_flow(reading, tau, T)[0, 0] - measured[t] for t, T in ((330, T330), (360, T360))}
+
+
+def study_pair(curves, a_ft=PAIR_A_FT, b_shift=PAIR_B_SHIFT):
+    """R2: the pair of constants (a of Fischer-Tropsch, b of the shift) that also passes the six curves."""
+    s = score(MICROMOL.times(a=(1, a_ft, 1), b=(b_shift, 1, 1)), curves)
+    return {"pair_worst": s["worst"], "pair_all": s["all"]}
 
 
 # codehealth: allow params -- the cases, and one argument per defect of the break table
@@ -779,7 +877,8 @@ def rates(p_CO2, p_CO, p_H2, p_H2O, T_C, ft_multiplier, *, total_pressure, inlet
     T_C : float
         Temperature, degC, 300 to 360 (raises outside).
     ft_multiplier : float
-        Required, there is no safe default. 3 gives the paper's calculated curves at 300 degC. It does
+        Required, there is no safe default. It multiplies the Fischer-Tropsch and the direct constant
+        alike. 3 gives the paper's calculated curves at 300 degC. It does
         not hold at 330 and 360 degC: the paper's calculated conversion of the longest bed asks for
         about 2.2 and 0.9 there. Check a value against the measured longest bed (21.4 g s/cm3;
         51.8 % at 330 and 55.9 % at 360 degC, Fig. 2) before use.

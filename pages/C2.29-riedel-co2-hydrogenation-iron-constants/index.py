@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "CO2 to hydrocarbons on iron (Riedel et al., 2001): how to read the printed rate constants"
-# description: "Widely used rate laws for turning CO2 and hydrogen into hydrocarbons on an iron catalyst: what must be done with the printed constants to get the paper's own curves at 300 °C, and why the same recipe should not be carried to 360 °C."
+# description: "Widely used rate laws for turning CO2 and hydrogen into hydrocarbons on an iron catalyst: what must be done with the printed constants to get the paper's own curves at 300 °C, and that the same recipe fails at 330 and 360 °C."
 # categories: [sec:C, struct:S2, struct:S3, tier:T2, data:tier4]
 # date: 2026-12-30
 # ---
@@ -26,13 +26,13 @@
 #
 # **Catalog ID:** `C2.29` · **Structures:** `S2`, `S3` · **Tier:** T2
 #
-# **Riedel and co-workers (2001) fitted rate constants for making hydrocarbons from CO2 and hydrogen on a potassium-promoted
-# iron catalyst, and drew the conversions that these constants give in a plug-flow bed. To get their curves for 300 °C, read
-# the constants in micromol instead of mol, and multiply the two constants that form hydrocarbons by 3. With both changes the
-# model converts 49 % of the CO2 at the longest residence time, close to the end of the paper's own curve; with the micromol
-# alone it converts 39 %. Constants from the first author's dissertation, reprinted in a later thesis, contain both changes.
-# Do not carry them to 360 °C: there the longest bed would convert 71 %, but about 55 % was measured, and the paper's own
-# calculated values are close to those without the factor 3.**
+# **The rate constants that Riedel and co-workers (2001) printed for making hydrocarbons from CO2 and hydrogen on a potassium-promoted
+# iron catalyst do not, as printed, return the conversion curves of the same paper. At 300 °C they do once they are read in micromol
+# instead of mol and the two constants that form hydrocarbons are multiplied by 3: the longest plug-flow bed then converts 49 % of the
+# CO2, close to the paper's own curve, against 39 % with the micromol alone. Do not use the factor 3 at 330 or 360 °C: there the longest
+# bed would convert 9 and 15 points more than was measured. Constants credited to the first author's dissertation, reprinted in a later
+# thesis, are close to the changed ones at all three temperatures and overshoot in the same way. The cause of the difference is not
+# established.**
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -112,7 +112,8 @@ def table(rows, columns, digits=2):
 #   reaction" (p. 1359), so hydrocarbons form by way of CO;
 # - a third reaction, hydrocarbons directly from CO2, "plays only a very minor role" (p. 1361);
 # - calculated and measured conversions differ by "less than ±10%", "Except for the lowest residence time applied", and the
-#   selectivities agree "within an error range of ±15%" (p. 1361);
+#   selectivities agree "within an error range of ±15%" (p. 1361); the abstract and the conclusions give one limit for all of them,
+#   "less than 15%" (pp. 1355, 1362);
 # - "The resulting kinetics should be regarded as a formal description for the catalytic system investigated in this study."
 #   (p. 1362)
 #
@@ -148,10 +149,12 @@ def table(rows, columns, digits=2):
 # | micromol with the factor 3 | the same, with $k_\mathrm{FT}$ and $k_\mathrm{direct}$ times 3 |
 # | dissertation constants | Table K.18 in the thesis of Iglesias González (2015, p. 252), headed "(Riedel 2002)", the dissertation of the first author |
 #
-# The factor 3 is one that the paper itself offers. Its Eq. 9 (p. 1358) defines a rate per formula unit of the reaction, and
-# Fig. 5 (p. 1359) writes the reactions per molecule C$_n$H$_{2n}$ from $n$ CO or CO2. For three carbon atoms, the number in the paper's model
-# product propane, a rate counted that way uses three carbon atoms, while Eqs. 13 and 14 count one. Both definitions apply to
-# both reactions that form hydrocarbons, so this reading multiplies both constants.
+# Where could a factor 3 come from? Eq. 9 (p. 1358) defines a rate per formula unit of the reaction, so its value depends on how the
+# reaction is written. Written per carbon atom, as in Eqs. 2 and 3 (pp. 1355 and 1356), Eqs. 8 and 9 give Eqs. 12 to 14 as printed, the
+# 1/3 for C3H8 included, and the paper is consistent. Fig. 5 (p. 1359) writes the reactions per molecule C$_n$H$_{2n}$. For the three
+# carbon atoms of propane, the paper's model product, a rate counted that way would use three carbon atoms, and both constants that
+# form hydrocarbons would have to be multiplied by 3. The paper does not say that its constants were counted that way. Its calculations
+# were made with the plug-flow model RPLUG of ASPEN PLUS (p. 1358); how the reactions were entered there is not printed.
 
 # %%
 a4, b4 = M.TABLE4["a"], M.TABLE4["b"]
@@ -177,12 +180,13 @@ table([[n] + [M.TABLE_K18["k"][t][j] * 1e9 for t in (300, 330, 360)] + [M.TABLE_
 # - The value 19.7e-9 for the direct reaction at 330 °C in Table K.18 is read as 1.97e-9, because it is 12 times its neighbour at
 #   300 °C and 8 times that at 360 °C. The effect is printed under R4.
 # - A reading "gives the curves" when its root mean square distance to each of six drawn curves is below 2.5 percentage points. The
-#   threshold was set with the results of the planning runs known, as were all other verdict limits on this page. How far the
+#   limit was set after the first runs on these curves were known, as were the other limits on this page. How far the
 #   paper's own curves differ among themselves is printed under R2.
 #
 # **Not printed in the paper:** the residence time of each run (300 °C can be read from Fig. 3; at 330 and 360 °C only the range of
 # Fig. 6 and the longest bed are known), the measured values as numbers except a few, confidence intervals, the balances of H2 and
-# H2O, the bed length of each run, the porosity and the bulk density.
+# H2O, the bed length of each run, the porosity, the bulk density of the diluted bed (the catalyst alone has 1.15 g/cm³, p. 1357) and the
+# inlet flows after the fit (p. 1358, R4).
 
 # %% [markdown]
 # ## The data
@@ -192,8 +196,7 @@ table([[n] + [M.TABLE_K18["k"][t][j] * 1e9 for t in (300, 330, 360)] + [M.TABLE_
 # measurements. Fig. 7 plots calculated against measured conversion at three temperatures. One of the 9 points at 330 °C lies under
 # another symbol and is missing. Fig. 6 (chain lengths) is outside this model, and 400 °C was left out of the fit by the paper itself.
 #
-# The curves of the paper come in six series at 300 °C. One group is left out of the scores: the 4 points of Fig. 7 between 0.1 and
-# 0.6 g s/cm³, where the reading error of the time alone moves the conversion by more than a point.
+# The curves of the paper come in six series at 300 °C. What the scores leave out is printed under the first table below.
 #
 # The check values come from a separate script with its own transcription of the equations, not from this page's code.
 
@@ -227,7 +230,36 @@ print(f"the run near 1.04 g s/cm3 is drawn at {_a:.1f} % in Fig. 3, {FIG['fig4']
       f"and {FIG['fig7'].query('T_C == 300').X_measured_percent.iloc[6]:.1f} % in Fig. 7")
 print("Fig. 7, calculated within 10 % of measured, lowest residence time left out as in the paper's statement: "
       f"{within()[0]} of {within()[1]} points; the largest deviation is "
-      f"{max(100 * float((g.X_calculated_percent / g.X_measured_percent - 1).abs().iloc[1:].max()) for _, g in FIG['fig7'].groupby('T_C')):.0f} %")
+      f"{max(100 * float((g.X_calculated_percent / g.X_measured_percent - 1).abs().iloc[1:].max()) for _, g in FIG['fig7'].groupby('T_C')):.0f} %; "
+      f"{within(15.0)[0]} of {within(15.0)[1]} are within the 15 % that the abstract states")
+
+ERR = {300: 0.15, 330: 0.5, 360: 0.5}        # reading error of Fig. 7, points (sidecar)
+
+
+def beyond(percent=10.0, err=ERR):
+    """Runs of Fig. 7 (lowest residence time left out) beyond the given per cent of the measured conversion: temperature,
+    deviation, and deviation when both values are moved towards each other by the reading error."""
+    out = []
+    for T, g in FIG["fig7"].groupby("T_C"):
+        c, m = g.X_calculated_percent.to_numpy()[1:], g.X_measured_percent.to_numpy()[1:]
+        sg = np.sign(c - m)
+        d = 100 * np.abs(c / m - 1)
+        d2 = 100 * np.maximum(sg * ((c - sg * err[T]) / (m + sg * err[T]) - 1), 0)
+        out += [(int(T), float(a), float(b)) for a, b in zip(d, d2) if a >= percent]
+    return out
+
+
+BEY = beyond()
+BEY_LEAST = min(r[2] for r in BEY)
+_only = sum(r[2] < 10.0 for r in BEY)
+_mc, _sc = FIG["fig3"].query("kind == 'model curve'"), FIG["fig4"].query("kind == 'model curve'")
+display(Text(
+    f"**Not scored:** the {len(FIG['fig7'].query('T_C == 300')) - len(CURVES['Fig. 7 X'][0])} points of Fig. 7 between 0.1 and 0.6 g s/cm³, where the reading error of the time alone "
+    "moves the conversion by more than a point, and the steep first parts of the drawn curves, which were not digitised: conversion below "
+    f"{_mc[_mc.quantity == 'X_CO2'].tau_g_s_per_cm3.min():g} g s/cm³ and yields below {_mc[_mc.quantity != 'X_CO2'].tau_g_s_per_cm3.min():g} g s/cm³ in Fig. 3, "
+    f"selectivities below {_sc.X_CO2_percent.min():g} % conversion in Fig. 4.\n\n"
+    f"Of the {len(BEY)} points beyond 10 %, {_only} {'lies' if _only == 1 else 'lie'} there only within the reading error. Move the calculated and the measured value towards each "
+    "other by it, and the deviations change as follows: " + "; ".join(f"{a:.1f} to {b:.1f} % at {T} °C" for T, a, b in BEY) + "."))
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -261,6 +293,7 @@ print(f"{len(CHECK)} of {len(_tab)} check values reproduced, each within its rto
 
 # %%
 B = {}                                      # every named result of the page
+B["beyond_10_least_moved"] = BEY_LEAST
 B.update(M.study_unit())
 u = M.unit_check()
 display(Text(
@@ -268,7 +301,8 @@ display(Text(
     f"constant of the shift gives a rate of {u['inlet']:.3g} mol/(s g) at the inlet composition, **about {round(u['ratio'], -3):,.0f} times the CO2 "
     f"that arrives**. The mean rate that was measured (3.35 % conversion, p. 1359) is {u['measured'] / u['inlet']:.2g} times the printed one. "
     f"With the unit as printed the model converts {B['X_printed_unit_short']:.0f} % of the CO2 in this shortest bed. The unit mol/(s·g·MPa) stands in "
-    "Table 4, twice in the text of p. 1361 and twice in the Nomenclature (p. 1362)."))
+    "Table 4, twice in the text of p. 1361 and twice in the Nomenclature (p. 1362). It also heads Table 3 (p. 1357), over constants of other authors "
+    f"({min(M.TABLE3_KFT):g} to {max(M.TABLE3_KFT):g}), which this page did not check."))
 
 # %% [markdown]
 # ### R2. Which reading gives the paper's curves at 300 °C?
@@ -319,7 +353,14 @@ for tag, n in (("micromol", "micromol only"), ("factor3", "micromol with the fac
 B.update(M.study_single(M.MICROMOL, CURVES))
 B.update(M.study_free(CURVES))
 B.update(M.study_bed())
+B.update(M.study_inlet_refit(CURVES))
+display(Text(
+    "**Could other inlet flows replace the factor?** The paper's fit varied them (R4). Two families were refitted to the six curves without the factor. "
+    f"The ratio H2/CO2 alone ({B['inlet_ratio']:.2f}, against {M.NOMINAL_RATIO:.2f} printed) leaves {B['inlet_ratio_all']:.1f} points over all six curves. "
+    f"The ratio with the residence time scale ({B['inlet_flow_ratio']:.2f} and {B['inlet_flow_scale']:.1f} times the printed one) leaves {B['inlet_flow_all']:.1f}. "
+    f"The factor 3 with the printed feed leaves {B['all_factor3']:.2f}. Other inlet flows do not replace the factor at 300 °C."))
 _end = f3[(f3.kind == "model curve") & (f3.quantity == "X_CO2")].iloc[-1]
+B["ft_mult_fig3_300"] = M.ft_multiplier_for(_end.percent, M.T300, tau=_end.tau_g_s_per_cm3)
 _x3 = f3[(f3.kind == "model curve") & (f3.quantity == "X_CO2")]
 _t7, _c7 = CURVES["Fig. 7 X"]
 _long = _t7 >= 4
@@ -347,12 +388,14 @@ display(Text(
     f"({f3.percent.iloc[9]:.1f} and {f3.percent.iloc[10]:.1f} %). For 45 % conversion the micromol alone asks for "
     f"{B['bed_ratio_factor3']:.1f} times as much catalyst as the reading with the factor 3."))
 _three = [SCORES[n]["all"] for n in VARIANTS if n != "micromol only"]
+FEEDUP = M.plug_flow(replace(M.FACTOR3, feed=M.feed_with_ratio(1.05 * M.NOMINAL_RATIO)), M.TAU_LONG)[0, 0] - B["X_factor3_300"]
 _y21 = CURVES["Fig. 3 Y_HC"][1][-1]
 _m21 = M.plug_flow(M.FACTOR3, CURVES["Fig. 3 Y_HC"][0][-1])[0, 2]
 _dm = {n: to_measurements(READINGS[n]) for n in READINGS}
 display(Text(
     f"How sharp can such a score be? From 4 g s/cm³ on the calculated points of Fig. 7 lie {SELF.min():.1f} to {SELF.max():.1f} points above the "
-    f"curve of Fig. 3, though both show the same calculation. The variants that contain the factor 3 score {min(_three):.2f} to {max(_three):.2f} points over all six "
+    f"curve of Fig. 3, and the paper does not say why. Its fit \"varied\" more than the constants (p. 1358; R4), so a calculated point of Fig. 7 may belong to a feed slightly different from the nominal one. "
+    f"5 % more H2 per CO2 would raise the longest bed by {FEEDUP:.1f} points. The variants that contain the factor 3 score {min(_three):.2f} to {max(_three):.2f} points over all six "
     "curves. Differences that small do not choose between them: not between a factor on both constants and on the Fischer-Tropsch constant alone, "
     "nor between C3H6 and propane, nor between reference states of the gas volume. The agreement is not perfect: the hydrocarbon yield ends at "
     f"{_m21:.1f} C % at 21 g s/cm³, where the curve of Fig. 3 is at {_y21:.1f}."))
@@ -366,19 +409,20 @@ display(Text(
 # %%
 table([[n, m, s["worst"], s["all"]] for n, (m, s) in sorted(B["table"].items(), key=lambda kv: kv[1][1]["worst"])],
       ["constant refitted alone (0.01 to 100)", "best multiplier", "worst of six, points", "all six, points"])
-pair = M.MICROMOL.times(a=(1, 0.258, 1), b=(2.44, 1, 1))          # from the scan of pairs made before this page
+pair = M.MICROMOL.times(a=(1, M.PAIR_A_FT, 1), b=(M.PAIR_B_SHIFT, 1, 1))          # from a scan of pairs
 PAIR = M.score(pair, CURVES)
+B.update(M.study_pair(CURVES))
 PAIR_X = M.plug_flow(pair, (M.TAU_SHORT, M.TAU_LONG))[:, 0]
 display(Text(
-    f"At 300 °C only a multiplier on the Fischer-Tropsch constant brings all six curves within 2.5 points, and it comes out at "
-    f"{B['single_ft']:.2f}; the next best single change leaves {B['single_next']:.1f} points on one curve. If the unit and the factor (on both constants "
+    f"Of the 11 constants refitted alone, only the Fischer-Tropsch constant brings all six curves within 2.5 points, at "
+    f"{B['single_ft']:.2f} times its value; the next best leaves {B['single_next']:.1f} points on one curve. If the unit and the factor (on both constants "
     f"that form hydrocarbons) are both left free, the curves return {B['free_unit']:.3f}e-6 and {B['free_factor']:.2f}; with one curve left out in "
     f"turn, {B['free_unit_min']:.2f} to {B['free_unit_max']:.2f}e-6 and {B['free_factor_min']:.2f} to {B['free_factor_max']:.2f}. A scan of all pairs of constants, made when "
-    "this page was planned and not repeated here, found three pairs without the Fischer-Tropsch constant that also pass. Two are the "
+    "this page was planned and not repeated here, found three pairs without the Fischer-Tropsch constant that also pass (worst of six below 2.5 points). Two are the "
     "same change written differently (all constants up and the shift down; $a$ and $b$ of Fischer-Tropsch down). The third takes "
-    f"$a$ of Fischer-Tropsch times 0.258 and $b$ of the shift times 2.44: worst {PAIR['worst']:.2f} points, all six {PAIR['all']:.2f} against "
-    f"{B['all_factor3']:.2f}. It gives {PAIR_X[0]:.1f} % at the shortest time, where Fig. 7 has {CURVES['Fig. 7 X'][1][0]:.1f} %, and the second printing (R3) has neither change. "
-    "So the curves alone do not prove the factor; it is the simplest change that works, and the next result supports it."))
+    f"$a$ of Fischer-Tropsch times {M.PAIR_A_FT} and $b$ of the shift times {M.PAIR_B_SHIFT}: worst {PAIR['worst']:.2f} points, all six {PAIR['all']:.2f} against "
+    f"{B['all_factor3']:.2f}. It gives {PAIR_X[0]:.1f} % at the shortest time, where Fig. 7 has {CURVES['Fig. 7 X'][1][0]:.1f} %, and the constants credited to the dissertation (R3) have neither change. "
+    "So the curves alone do not prove the factor; it is the simplest single change that works, and the next result supports it."))
 
 # %%
 ROUND = {}
@@ -388,13 +432,13 @@ for e in (-500.0, 500.0):                     # half a unit of the printed 55 kJ
 _lo, _hi = ROUND[-500.0], ROUND[500.0]
 WINDOW = M.find_roots(lambda m: M.score(M.MICROMOL.times(k=(1, m, m)), CURVES)["worst"] - M.THRESHOLD, 1.5, 6.0, n_scan=24)["roots"]
 display(Text(
-    f"**Where the verdict turns.** The factor may lie between {WINDOW[0]:.2f} and {WINDOW[1]:.2f} before one curve passes 2.5 points, so the figures do "
+    f"**Where the result turns.** The factor may lie between {WINDOW[0]:.2f} and {WINDOW[1]:.2f} before one curve passes 2.5 points, so the figures do "
     f"not show that it is exactly 3. Rounding matters too: 55 kJ/mol stands for 54.5 to 55.5, which moves the shift constant by "
     f"{_lo[0]:.2f} to {_hi[0]:.2f}. The factor 3 then scores {_lo[1]:.2f} and {_hi[1]:.2f} on its worst curve, the last just over the limit; the micromol "
     f"alone stays at {min(_lo[2], _hi[2]):.1f} or more."))
 
 # %% [markdown]
-# ### R3. A second printing by the same author
+# ### R3. A second set of constants, credited to the first author
 #
 # The thesis of Iglesias González (Karlsruhe, 2015) reprints constants for the same three rate laws at 300, 330 and 360 °C. The
 # caption credits "Riedel 2002", the first author's dissertation; the text on p. 251 credits Riedel et al. (2001).
@@ -405,21 +449,26 @@ _r = B["ratios"]
 table([[n] + list(_r[:, j]) for j, n in enumerate(("CO2 shift", "Fischer-Tropsch", "direct"))],
       ["dissertation constant / Table 4 in micromol", "300 °C", "330 °C", "360 °C"], 3)
 display(Text(
-    f"**The dissertation constants contain both changes.** The shift constants are {B['k18_shift_min']:.2f} to {B['k18_shift_max']:.2f} times those of Table 4 read in "
-    f"micromol, so their size is that of micromol. The Fischer-Tropsch constants are {B['k18_ft_min']:.2f} to {B['k18_ft_max']:.2f} times larger. At 300 °C "
+    f"**The dissertation constants are close to the changed ones.** The shift constants are {B['k18_shift_min']:.2f} to {B['k18_shift_max']:.2f} times those of Table 4 read in "
+    f"micromol, so their size is that of micromol. The Fischer-Tropsch constants are {B['k18_ft_min']:.2f} to {B['k18_ft_max']:.2f} times larger, the direct ones "
+    f"{B['k18_direct_min']:.2f} to {B['k18_direct_max']:.2f} times. At 300 °C "
     f"these constants, with no factor added, give the paper's six curves with a worst rms of {B['worst_dissertation']:.2f} points. This is not independent evidence: it is "
-    "another fit, presumably of the same runs, by the same author. It also differs in detail: $a$ of the direct reaction is 60 "
+    "another fit, presumably of the same runs, credited to the same first author. It also differs in detail: $a$ of the direct reaction is 60 "
     "instead of 90, $b$ of the shift 7.5 instead of 7.4, and one value is printed 19.7e-9. In the thesis, no line that names Riedel remarks on "
     "the difference from the 2001 table."))
 
 # %% [markdown]
 # ### R4. The same constants at 330 and 360 °C
 #
-# At these temperatures the paper prints no residence time for the single runs. Two are known: the longest bed is at
-# 21.4 g s/cm³ (captions of Figs. 2 and 7), and the caption of Fig. 6 gives 15 to 21.4 g s/cm³ for runs with 46 to 52 % conversion, which
-# covers the run at 360 °C with 52.0 % measured (DIGITISED).
+# At these temperatures the paper prints no residence time for the single runs. What can be inferred is printed first.
 
 # %%
+_hi = FIG["fig7"].query("T_C == 360").X_measured_percent
+_in6 = sorted(float(x) for x in _hi if 46 - ERR[360] <= x <= 52 + ERR[360])
+display(Text(
+    f"Two residence times can be inferred. The run with the highest conversion is taken to be the longest bed, {M.TAU_LONG:g} g s/cm³ (captions of Figs. 2 and 7). "
+    f"Fig. 2 gives nearly the same measured value at that time ({MEASURED[360]:.1f} % at 360 °C, {MEASURED7[360]:.1f} % in Fig. 7). The caption of Fig. 6 gives 15 to 21.4 g s/cm³ "
+    f"for runs with 46 to 52 % conversion. At 360 °C {len(_in6)} runs fall in that range ({' and '.join(f'{x:.1f}' for x in _in6)} % measured, DIGITISED); the higher one is used here."))
 fig, ax = plt.subplots(figsize=(8, 4.6), constrained_layout=True)
 Ts = (300, 330, 360)
 for n, tag in zip(READINGS, ("micromol", "factor3", "dissertation")):
@@ -436,27 +485,38 @@ plt.show()
 
 # %%
 B.update(M.study_drawn360())
+B.update(M.study_gap330(DRAWN[330]))
+B.update(M.study_excess(MEASURED))
+B.update(M.study_inlet_roots(DRAWN))
 for t in (330, 360):
     B[f"over_{t}"] = min(B[f"X_factor3_{t}"], B[f"X_dissertation_{t}"]) - MEASURED[t]
 B["X_measured_360"], B["X_measured7_360"], B["X_drawn_360"] = MEASURED[360], MEASURED7[360], DRAWN[360]
 _o = FIG["fig7"]
 display(Text(
     f"At 360 °C the reading with the factor 3 converts {B['X_factor3_360']:.1f} % in the longest bed and the dissertation constants {B['X_dissertation_360']:.1f} %. "
-    f"Measured are {MEASURED[360]:.1f} % (Fig. 2) and {MEASURED7[360]:.1f} % (Fig. 7, the same run), and **the paper's own calculated value is {DRAWN[360]:.1f} %, close to the "
+    f"Measured are {MEASURED[360]:.1f} % (Fig. 2) and {MEASURED7[360]:.1f} % (Fig. 7, taken to be the same run), and **the paper's own calculated value for the longest bed is {DRAWN[360]:.1f} %, close to the "
     f"{B['X_micromol_360']:.1f} % without the factor 3**. The second highest run at 360 °C was at 15 to 21.4 g s/cm³: calculated {float(_o[_o.T_C == 360].X_calculated_percent.iloc[5]):.1f} %, without the "
-    f"factor {M.plug_flow(M.MICROMOL, 15, M.T360)[0, 0]:.1f} to {B['X_micromol_360']:.1f} %, with it {M.plug_flow(M.FACTOR3, 15, M.T360)[0, 0]:.1f} to {B['X_factor3_360']:.1f} %. One argument needs no digitising: "
-    f"Fig. 7 is the plot \"for all experimental and calculated CO2 conversion values\", its axes end at 60 %, and a value of {B['X_factor3_360']:.0f} % would not fit in it. "
-    f"At 330 °C the paper's value, {DRAWN[330]:.1f} %, lies between the readings ({B['X_micromol_330']:.1f} and {B['X_factor3_330']:.1f} %), and {MEASURED[330]:.1f} % was measured. "
+    f"factor {M.plug_flow(M.MICROMOL, 15, M.T360)[0, 0]:.1f} to {B['X_micromol_360']:.1f} %, with it {M.plug_flow(M.FACTOR3, 15, M.T360)[0, 0]:.1f} to {B['X_factor3_360']:.1f} %. "
+    "That statement rests on these two runs. One argument needs no digitising. "
+    f"Fig. 7 is the plot \"for all experimental and calculated CO2 conversion values\", its axes end at 60 %, and a value of {B['X_factor3_360']:.0f} % would not fit in it "
+    f"(the {B['X_micromol_360']:.1f} % without the factor would miss it by {B['X_micromol_360'] - 60:.1f} points). "
+    f"At 330 °C the paper's value, {DRAWN[330]:.1f} %, is {B['gap_330_factor3']:.1f} points below the reading with the factor 3 and {B['gap_330_micromol']:.1f} points above the one without it "
+    f"({B['X_factor3_330']:.1f} and {B['X_micromol_330']:.1f} %), so there neither reading gives it; {MEASURED[330]:.1f} % was measured. "
     f"**None of the three readings holds at all three temperatures.** (The rate laws contain no equilibrium for the hydrocarbon step; the paper's curve B in Fig. 2 puts it at about "
     f"{FIG['fig2'].query("series == 'curve B' and T_C == 350").X_CO2_percent.iloc[0]:.0f} % conversion near 360 °C, only just above the value with the factor 3.)"))
+display(Text(
+    "One thing about the paper's calculation is not printed. Its fit varied the constants and also the inlet flows: \"molar flows at the reactor inlet were varied within a specified "
+    "range of values\" (p. 1358). The fitted flows and the range are not printed. "
+    f"This page uses the printed feed, H2/CO2 = {M.NOMINAL_RATIO:.2f}. With the factor 3 the paper's value at 330 °C would follow from H2/CO2 = {B['inlet_ratio_330']:.2f}, "
+    f"or from {B['inlet_flow_330']:.1f} times the printed flow. At 360 °C it would take {B['inlet_ratio_360']:.2f}, or {B['inlet_flow_360']:.1f} times the printed flow."))
 
 # %%
-ERR = {300: 0.15, 330: 0.5, 360: 0.5}        # reading error of Fig. 7, points (sidecar)
 MULT = {k: M.study_multiplier(DRAWN, direct=k) for k in (1.0, 3.0)}
 LOWM = {k: M.study_multiplier({t: DRAWN[t] - ERR[t] for t in Ts}, direct=k) for k in (1.0, 3.0)}
 HIGHM = {k: M.study_multiplier({t: DRAWN[t] + ERR[t] for t in Ts}, direct=k) for k in (1.0, 3.0)}
 MEASM = M.study_multiplier(MEASURED, direct=1.0)
 B.update(MULT[1.0])
+B.update(M.study_feed_spread(DRAWN))
 table([[t, DRAWN[t], MULT[1.0][f"ft_mult_{t}"],
         f"{min(LOWM[k][f'ft_mult_{t}'] for k in LOWM):.2f} to {max(HIGHM[k][f'ft_mult_{t}'] for k in HIGHM):.2f}",
         MEASM[f"ft_mult_{t}"]] for t in Ts],
@@ -464,20 +524,32 @@ table([[t, DRAWN[t], MULT[1.0][f"ft_mult_{t}"],
        "range: reading error, direct x 1 or x 3", "multiplier that returns the measured value"])
 _runs = f3[(f3.kind == "measured") & (f3.quantity == "X_CO2")].tau_g_s_per_cm3.to_numpy()
 SETTINGS = np.unique(np.concatenate([[M.TAU_SHORT], _runs[1:13], [M.TAU_LONG]]))
-ASSIGN = {(t, n): M.best_assignment(r, T, np.sort(_o[_o.T_C == t].X_calculated_percent.to_numpy()), SETTINGS)[0]
-          for t, T in ((330, M.T330), (360, M.T360)) for n, r in READINGS.items()}
+ASSIGN, ASSIGN_WO, NPOINTS = {}, {}, {}
+for t, T in ((330, M.T330), (360, M.T360)):
+    _d = np.sort(_o[_o.T_C == t].X_calculated_percent.to_numpy())
+    NPOINTS[t] = len(_d)
+    for n, r in READINGS.items():
+        ASSIGN[t, n], _path = M.best_assignment(r, T, _d, SETTINGS)
+        ASSIGN_WO[t, n] = M.assignment_misfit(r, T, _d, _path, last=False)
 B["assign_360_micromol"], B["assign_360_factor3"] = ASSIGN[360, "micromol only"], ASSIGN[360, "micromol with the factor 3"]
+B["assign_360_micromol_wo"], B["assign_360_factor3_wo"] = ASSIGN_WO[360, "micromol only"], ASSIGN_WO[360, "micromol with the factor 3"]
+_fl = {t: [(min(B[f"ft_mult_feed_{k}_{t}"] for k in ("low", "high")), max(B[f"ft_mult_feed_{k}_{t}"] for k in ("low", "high")))] for t in Ts}
 display(Text(
     f"The multiplier that returns the paper's own value falls from {B['ft_mult_300']:.1f} at 300 °C over {B['ft_mult_330']:.1f} at 330 °C to {B['ft_mult_360']:.2f} at 360 °C. "
     "**A different unit, or a rate counted per molecule instead of per carbon atom, would be the same factor at every temperature.** So "
     "neither is the whole explanation. 3 is also the number of carbon atoms of propane, the paper's model product; if the rates counted "
     "molecules, the factor would be 3 at every temperature, and at 360 °C it is not. The dissertation constants, with their factor at all three "
-    "temperatures, do not repair this. Cause not established."))
+    "temperatures, do not repair this. These values take the printed feed. Were H2/CO2 behind Fig. 7 5 % lower or higher (this page's choice, no range is printed), "
+    f"they would run from {_fl[300][0][0]:.1f} to {_fl[300][0][1]:.1f} at 300 °C, {_fl[330][0][0]:.1f} to {_fl[330][0][1]:.1f} at 330 °C and {_fl[360][0][0]:.1f} to {_fl[360][0][1]:.1f} at 360 °C. "
+    f"The value at 360 °C stays far below 3; at 330 °C the upper end comes within {3 - _fl[330][0][1]:.1f} of it. Cause not established."))
 display(Text(
-    f"The other runs point the same way, by inference. If the runs at 330 and 360 °C used the same time settings as those at 300 °C (not printed), the best "
-    f"increasing assignment for each reading leaves, over the 7 points at 360 °C, {B['assign_360_micromol']:.1f} points (rms) without the factor, {B['assign_360_factor3']:.1f} with it and "
-    f"{ASSIGN[360, 'dissertation constants']:.1f} with the dissertation constants; over the 8 points read at 330 °C, "
-    f"{ASSIGN[330, 'micromol only']:.1f}, {ASSIGN[330, 'micromol with the factor 3']:.1f} and {ASSIGN[330, 'dissertation constants']:.1f}."))
+    "The other runs do not decide it. Suppose the runs at 330 and 360 °C used the time settings of those at 300 °C (not printed, assumed here), with the first at "
+    f"{M.TAU_SHORT:g} and the last at {M.TAU_LONG:g} g s/cm³. The best increasing assignment then leaves, over all {NPOINTS[360]} points at 360 °C, "
+    f"{ASSIGN[360, 'micromol only']:.1f} points (rms) without the factor, {ASSIGN[360, 'micromol with the factor 3']:.1f} with it and {ASSIGN[360, 'dissertation constants']:.1f} with the dissertation constants. "
+    f"Without the longest bed it is {ASSIGN_WO[360, 'micromol only']:.1f}, {ASSIGN_WO[360, 'micromol with the factor 3']:.1f} and {ASSIGN_WO[360, 'dissertation constants']:.1f}: "
+    f"the longest bed carries most of the difference between the readings. At 330 °C it is {ASSIGN[330, 'micromol only']:.1f}, {ASSIGN[330, 'micromol with the factor 3']:.1f} and "
+    f"{ASSIGN[330, 'dissertation constants']:.1f} over {NPOINTS[330]} points, and {ASSIGN_WO[330, 'micromol only']:.1f}, {ASSIGN_WO[330, 'micromol with the factor 3']:.1f} and "
+    f"{ASSIGN_WO[330, 'dissertation constants']:.1f} without the longest bed."))
 
 # %%
 E20 = replace(M.FACTOR3, E_FT=20e3)
@@ -529,8 +601,8 @@ display(Text(
     f"Without the direct reaction the consecutive scheme with the factor 3 gives {B['S_no_direct']:.1f} C % at 3.35 % conversion, next to the 5.9 that was measured: some CO "
     f"has already reacted on. With the dissertation constants it is {B['values'][3]:.1f}, and with factors of 2.73 to 3.43 {B['values'][0]:.1f} to {B['values'][2]:.1f}, all inside the error "
     f"bar drawn in Fig. 4 ({B['bar_low']:.1f} to {B['bar_high']:.1f}, DIGITISED). So within these rate laws this point does not ask for a direct reaction. With the micromol only the "
-    f"model gives {B['S_micromol']:.1f}, below the bar. Without the direct reaction the model lies above the measured selectivity at {int((NODH > 0).sum())} of "
-    f"the {len(NODH)} points ({NODH.min():+.1f} to {NODH.max():+.1f} points), so the others do not ask for it either. (The model has no carbon loss; the paper measured {f4[f4.quantity == 'S_dC'].selectivity_C_percent.min():.1f} to {f4[f4.quantity == 'S_dC'].selectivity_C_percent.max():.1f} C %.) The fitted model itself starts at only {B['S_initial']:.2f} C % at zero conversion. "
+    f"model gives {B['S_micromol']:.1f}, below the bar; without the direct reaction and without the factor it gives {B['S_no_direct_micromol']:.1f}. Without the direct reaction the model lies above the measured selectivity at {int((NODH > 0).sum())} of "
+    f"the {len(NODH)} points ({NODH.min():+.1f} to {NODH.max():+.1f} points), so the others do not ask for it either. (The model has no carbon loss. Fig. 4 gives {f4[f4.quantity == 'S_dC'].selectivity_C_percent.min():.1f} to {f4[f4.quantity == 'S_dC'].selectivity_C_percent.max():.1f} C % as read here; the text says that the carbon balance closed within -2 and +5 C %, except at 400 °C (p. 1357).) The fitted model itself starts at only {B['S_initial']:.2f} C % at zero conversion. "
     "This agrees with the paper's \"very minor role\" (p. 1361). It rests on this form of the rate laws and on their shift constant, and does not show that no direct reaction exists."))
 
 # %% [markdown]
@@ -541,8 +613,6 @@ display(Text(
 # Edwards and Richardson (1968, as on page `A2.5`) and the H2-CO2 diffusivity of Fuller et al. (1966, as on page `A4.5`), used for all
 # species. CHOSEN: porosity 0.4, particles of 325 µm (middle of the printed 250 to 400).
 #
-# The bed length follows from the masses: 2.5 g of catalyst with ten times its mass of silica is 27.5 g. At a bulk density of 1.3 to 1.6 g/cm³
-# (assumed) that fills 33 to 27 cm of the 32 cm tube. The 8 to 15 cm printed on p. 1357 would then hold only smaller charges.
 
 # %%
 B.update(M.study_dispersion())
@@ -551,12 +621,15 @@ _name = {8.0: "8 cm (printed range)", 15.0: "15 cm (printed range)", 27.0: "27 c
 table([[_name[k], v["Bo"], v["outlet"][0], v["loss"], v["orders"][1, 0]] for k, v in B["table"].items()],
       ["bed", "Bo", "conversion at 21.4 g s/cm³, %", "loss against plug flow, points", "observed order"])
 B["loss_33"], B["loss_27"] = B["table"][33.0]["loss"], B["table"][27.0]["loss"]
+WARM1 = M.plug_flow(M.FACTOR3, 21.4, M.T300 + 1)[0, 0] - B["X_factor3_300"]
 WARM = M.plug_flow(M.FACTOR3, 21.4, M.T300 + 3)[0, 0] - B["X_factor3_300"]
 display(Text(
+    "The bed length follows from the masses: 2.5 g of catalyst with ten times its mass of silica is 27.5 g. At a bulk density of 1.3 to 1.6 g/cm³ (assumed) that takes "
+    f"{M.bed_length(2.5, 1.6):.0f} to {M.bed_length(2.5, 1.3):.0f} cm, about the whole tube of 32 cm. The 8 to 15 cm printed on p. 1357 would then hold only smaller charges. "
     f"The 27.5 g would need {M.bed_length(2.5, 1.0) / 15:.1f} g/cm³ to fit in 15 cm, more than solid quartz (2.65). At this flow the gas moves at {_d['u']:.3f} cm/s and molecular diffusion makes nearly all of $D_L$ = {_d['D_L']:.3f} cm²/s ($u d_p/D_L$ = {_d['pe']:.3f}; the paper gives about 2). For a bed "
     f"of 27 to 33 cm the estimated Bodenstein number is about {B['table'][30.0]['Bo']:.0f} and the conversion {B['loss_33']:.1f} to {B['loss_27']:.1f} points lower than in plug flow, at 300 °C "
-    f"with the factor 3. At the highest flow, 140 cm³/min, it is at most {B['Bo_high_flow']:.0f} (whole tube). With Bo = 800 the loss would be {B['table']['Bo 800']['loss']:.2f} points. Three degrees more, the printed "
-    f"spread, move the conversion by {WARM:.1f} points, so temperature matters about as much. This is an estimate from correlations, not a measurement, and it does not explain the distance between model and data."))
+    f"with the factor 3. At the highest flow, 140 cm³/min, it is at most {B['Bo_high_flow']:.0f} (whole tube). With Bo = 800 the loss would be {B['table']['Bo 800']['loss']:.2f} points. One degree more moves the conversion by {WARM1:.1f} points and three degrees by {WARM:.1f}; "
+    "the paper prints a spread of ±1 to ±3 °C along the bed, with the 3 at 400 °C (pp. 1357 and 1358). This is an estimate from correlations, not a measurement, and it does not explain the distance between model and data."))
 
 # %% [markdown]
 # ## Validation
@@ -641,8 +714,25 @@ SPEC = [  # (name, kind, options)
     ("carbon_gap", "bound", dict(max=1e-9, basis="identity", note="points, conversion minus yields")),
     ("shift_eq_300", "value", V),
     ("within_10_percent", "exact", dict(margin=within()[2], min_margin=0.02, note=f"of {within()[1]} {DIG} points of Fig. 7")),
+    ("within_15_percent", "exact", dict(margin=within(15.0)[2], min_margin=0.02, note=f"of {within(15.0)[1]} {DIG} points of Fig. 7")),
+    ("beyond_10_least_moved", "bound", dict(max=10.0, basis=CH, note=f"%, deviation of the point beyond 10 % that moves most when both values move by the {DIG} reading error")),
+    ("excess_factor3_330", "value", V), ("excess_factor3_360", "value", V),
+    ("gap_330_factor3", "value", V), ("gap_330_micromol", "value", V),
+    *[(f"inlet_{k}_{t}", "value", dict(rtol=1e-4)) for k in ("ratio", "flow") for t in (330, 360)],
+    *[(f"ft_mult_feed_{k}_{t}", "value", dict(rtol=1e-4)) for k in ("low", "high") for t in Ts],
+    ("feed_gain_300", "value", dict(rtol=1e-4)),
+    ("inlet_ratio_all", "value", dict(rtol=1e-3)), ("inlet_flow_all", "value", dict(rtol=1e-3)),
+    ("inlet_ratio_worst", "bound", dict(min=M.THRESHOLD, basis=CH, note=f"points rms, worst of six {DIG} curves, ratio H2/CO2 refitted without the factor")),
+    ("inlet_flow_worst", "bound", dict(min=M.THRESHOLD, basis=CH, note=f"points rms, worst of six {DIG} curves, ratio and residence time scale refitted without the factor")),
+    ("assign_360_micromol_wo", "value", V), ("assign_360_factor3_wo", "value", V),
+    ("pair_worst", "bound", dict(max=M.THRESHOLD, basis=CH, note=f"points rms, worst of six {DIG} curves, pair of constants other than k_FT")),
+    ("pair_all", "value", V), ("S_no_direct_micromol", "value", V), ("ft_mult_fig3_300", "value", V),
+    ("k18_direct_min", "bound", dict(min=2.5, basis=CH, note="direct constant, Table K.18 over Table 4 in micromol, smallest of three temperatures")),
+    ("k18_direct_max", "bound", dict(max=3.1, basis=CH, note="the same, largest")),
 ]
 B["within_10_percent"] = within()[0]
+B["within_15_percent"] = within(15.0)[0]
+B["feed_gain_300"] = FEEDUP
 for name, kind, opt in SPEC:
     if kind == "exact":
         claims.exact(name, int(B[name]), **opt)
@@ -650,7 +740,7 @@ for name, kind, opt in SPEC:
         getattr(claims, kind)(name, float(B[name]), **opt)
 
 # numbers typed in the opening
-for lit, name in (("49", "X_factor3_300"), ("39", "X_micromol_300"), ("71", "X_factor3_360"), ("55", "X_measured7_360")):
+for lit, name in (("49", "X_factor3_300"), ("39", "X_micromol_300"), ("9", "excess_factor3_330"), ("15", "excess_factor3_360")):
     claims.says(lit, name)
 
 # %%
@@ -665,9 +755,13 @@ def over(a, b):
 
 
 def assigned(a, b):
-    """Assignment scores at 360 °C for the readings a (micromol only) and b (factor 3)."""
+    """Assignment scores at 360 °C, with and without the longest bed, for the readings a (micromol only) and b (factor 3)."""
     d = np.sort(_o[_o.T_C == 360].X_calculated_percent.to_numpy())
-    return {f"assign_360_{t}": M.best_assignment(r, M.T360, d, SETTINGS)[0] for t, r in (("micromol", a), ("factor3", b))}
+    out = {}
+    for t, r in (("micromol", a), ("factor3", b)):
+        out[f"assign_360_{t}"], path = M.best_assignment(r, M.T360, d, SETTINGS)
+        out[f"assign_360_{t}_wo"] = M.assignment_misfit(r, M.T360, d, path, last=False)
+    return out
 
 
 def long_as(r, names):
@@ -683,7 +777,8 @@ def with_loss(d):
 ROWS = [  # (label, function that reruns the study with the defect)
     ("printed numbers taken as micromol", lambda: M.study_unit(1e-6)),
     ("equilibrium constant inverted (factor 3)", lambda: {**M.study_reading(inv, CURVES, "factor3"), **M.study_longest(inv, "factor3")}),
-    ("factor 3 put into 'micromol only'", lambda: {**M.study_reading(F3, CURVES, "micromol"), **M.study_longest(F3, "micromol")}),
+    ("factor 3 put into 'micromol only'", lambda: {**M.study_reading(F3, CURVES, "micromol"), **M.study_longest(F3, "micromol"),
+                                                  **M.study_gap330(DRAWN[330], low=F3)}),
     ("dissertation hydrocarbon constants divided by 3", lambda: {**M.study_reading(DI.times(k=(1, 1 / 3, 1 / 3)), CURVES, "dissertation"),
                                                                  **M.study_longest(DI.times(k=(1, 1 / 3, 1 / 3)), "dissertation"),
                                                                  **M.study_bed(dissertation=DI.times(k=(1, 1 / 3, 1 / 3)))}),
@@ -715,6 +810,17 @@ ROWS = [  # (label, function that reruns the study with the defect)
     ("7/3 H2 per C in the second route only", lambda: M.study_routes(h2_other=7 / 3)),
     ("hydrocarbon counted with 2 carbon atoms", lambda: M.study_carbon(2.0)),
     ("H2/CO2 = 2 in the shift equilibrium", lambda: {"shift_eq_300": M.shift_equilibrium(M.T300, 2.0)}),
+    ("inlet roots with the micromol only instead of the factor 3", lambda: M.study_inlet_roots(DRAWN, base=MI)),
+    ("sensitivity: H2/CO2 spread of 10 % instead of 5 %", lambda: {**M.study_feed_spread(DRAWN, spread=0.10),
+                                                                  "feed_gain_300": M.plug_flow(replace(F3, feed=M.feed_with_ratio(1.10 * M.NOMINAL_RATIO)), 21.4)[0, 0] - B["X_factor3_300"]}),
+    ("inlet refit with the factor 3 already in", lambda: M.study_inlet_refit(CURVES, F3)),
+    ("the two readings exchanged at 330 °C", lambda: M.study_gap330(DRAWN[330], high=MI, low=F3)),
+    ("excess over the measured value computed with the micromol only", lambda: M.study_excess(MEASURED, reading=MI)),
+    ("pair of constants with both multipliers left at 1", lambda: M.study_pair(CURVES, 1.0, 1.0)),
+    ("factor 3 put into the reading without the factor, test without the direct reaction", lambda: M.study_direct(micromol=F3)),
+    ("reading error of Fig. 7 taken as zero", lambda: {"beyond_10_least_moved": min(r[2] for r in beyond(err={300: 0.0, 330: 0.0, 360: 0.0}))}),
+    ("agreement counted within 12 % instead of 15 %", lambda: {"within_15_percent": within(12.0)[0]}),
+    ("multiplier for the end of Fig. 3 taken to return the measured value", lambda: {"ft_mult_fig3_300": M.ft_multiplier_for(MEASURED[300], M.T300, tau=_end.tau_g_s_per_cm3)}),
 ]
 claims.define_rows([r for r, _ in ROWS])
 BREAK = []
@@ -743,8 +849,8 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 # lines that name Riedel); and the article and supporting information of Brübach et al. (2022). The last two write that the model "can
 # reproduce the data satisfactorily but strongly suffers from statistically ill behaved parameters" (p. 1651). That is about a refit of the
 # form of the model, without the direct reaction, to their own data (p. S-9; in Table S5 every $k$, $a$ and $b$ has a confidence interval
-# above 100 %), not about Table 4 of 2001; they do not remark on the printed unit, a factor or 360 °C. Riedel's dissertation (2002) and Willauer et al.
-# (2013) could not be read. Crossref lists no correction to the paper (30 December 2026).
+# above 100 %), not about Table 4 of 2001; they do not remark on the printed unit, a factor or 360 °C. Riedel's dissertation (2002), Willauer et al.
+# (2013) and Panzone et al., who according to Brübach et al. (p. 1645) adapted or adopted the model, could not be read. Crossref lists no correction to the paper (30 December 2026).
 
 # %% [markdown]
 # ## What pymrm adds
@@ -765,10 +871,14 @@ display(Text(
     f"- **At 300 °C, 1 MPa and H2/CO2 = 3** use $k_0$ = {_k0[0]:.1f}, {_k0[1]:.0f} and {_k0[2]:.3g} mol/(s g MPa) for the shift, Fischer-Tropsch and direct reactions, per carbon atom, "
     f"with the printed activation energies, $a$ and $b$. At 300 °C they are {_k[0]:.3g}, {_k[1]:.3g} and {_k[2]:.3g}. **Test your code:** the feed of this page must give {B['X_factor3_300']:.2f} % "
     "conversion at 21.4 g s/cm³ (2 H2 per carbon atom in Fischer-Tropsch).\n"
-    f"- **At 330 and 360 °C do not use the factor 3.** Check any multiplier against the longest bed that was measured ({MEASURED[330]:.1f} and {MEASURED[360]:.1f} %, DIGITISED) before use. The factor 3 fails that check "
-    f"by {B['X_factor3_330'] - MEASURED[330]:.0f} and {B['X_factor3_360'] - MEASURED[360]:.0f} points; no factor at all is {abs(B['X_micromol_330'] - MEASURED[330]):.0f} points low and {B['X_micromol_360'] - MEASURED[360]:.0f} points high. One "
-    "bed is one check: it does not see the split between CO and hydrocarbons.\n"
-    "- **`rates` in `model.py`** returns the three rates in mol/(s g) per carbon atom. The multiplier is a required argument. The function raises outside 300 to 360 °C, on negative pressures and "
+    f"- **At 330 and 360 °C do not use the factor 3:** the longest bed would convert {B['excess_factor3_330']:.0f} and {B['excess_factor3_360']:.0f} points more than was measured. "
+    f"First choose what you want to return. The paper's own calculated value for the longest bed needs a multiplier of {B['ft_mult_330']:.1f} at 330 °C and {B['ft_mult_360']:.2f} at 360 °C "
+    f"on the Fischer-Tropsch constant; the measured value ({MEASURED[330]:.1f} and {MEASURED[360]:.1f} %, DIGITISED) needs {MEASM['ft_mult_330']:.2f} and {MEASM['ft_mult_360']:.2f}. "
+    f"At 300 °C the same two multipliers are {B['ft_mult_300']:.1f} and {MEASM['ft_mult_300']:.1f}. Each is fitted to one bed: use it at that temperature only, not in between, "
+    "and check the split between CO and hydrocarbons yourself. "
+    f"The measured longest bed does not test {MEASM['ft_mult_330']:.2f} and {MEASM['ft_mult_360']:.2f}, because they return it by construction. "
+    "Measure at your own conditions before you design with any of these.\n"
+    "- **`rates` in `model.py`** returns the three rates in mol/(s g) per carbon atom. The multiplier is a required argument and scales the Fischer-Tropsch and the direct constant alike. The function raises outside 300 to 360 °C, on negative pressures and "
     "on partial pressures above the total (bar instead of MPa, for example), and warns away from 1 MPa or H2/CO2 = 3.\n"
     "- **Another catalyst** needs its own fit; the paper calls its kinetics a formal description of this one.\n"
     "- **Test a unit before you simulate.** Compare the rate at the inlet composition with the mean rate measured in the shortest bed. In micromol the measured rate is "

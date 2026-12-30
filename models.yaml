@@ -5558,7 +5558,8 @@ models:
       Reverse water gas shift, Fischer-Tropsch synthesis and direct hydrogenation of CO2 on a potassium-promoted
       iron catalyst in an isothermal plug-flow bed. The page finds how the printed rate constants must be read (micromol
       instead of mol, and the two constants that form hydrocarbons times 3) to give the curves the paper draws at 300 C, compares them
-      with a second printed set, shows that the factor does not hold at 360 C, and estimates what axial dispersion does in the laboratory bed.
+      with a second set of constants, credited to the first author, shows that the same recipe fails at 330 and 360 C, and estimates what axial
+      dispersion does in the laboratory bed.
     section: C
     status: planned
     tier: T2
@@ -5580,8 +5581,9 @@ models:
     data: {tier: 4, method: digitised, status: partial, note: "Figs. 2, 3, 4 and 7 digitised by the planner; Table 4 and Table K.18 of the thesis as printed"}
     note: >
       Read in full from the page images (300 ppi). The residence times of the points at 330 and 360 C and the H2 and H2O
-      balances are not printed. The factor 3 is the one that Eq. 9 with Fig. 5 gives for three carbon atoms, while Eqs. 13 and 14
-      count one; at 360 C the values the paper draws are close to those without it. Cause not established.
+      balances and the inlet flows after the fit are not printed. The factor 3 is what Eq. 9 gives when the reactions are written for three carbon
+      atoms (Fig. 5); written per carbon atom (Eqs. 2, 3) it agrees with the printed balances. At 360 C the paper's calculated values for the longest
+      bed and the run before it are close to those without the factor. Cause not established.
     related: [C2.5, C2.21, C2.7, C2.30, D3.7, A2.5]
 
   - id: D1.1
