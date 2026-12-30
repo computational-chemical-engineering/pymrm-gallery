@@ -4357,7 +4357,7 @@ models:
     note: >
       Read from the page images. No value of the gas constant, the start temperature or a hold was found in the article. The added
       terms are not printed in Table 1 of 2017.
-    related: [B3.9, B3.7, C1.5]
+    related: [B3.9, B3.7, C1.5, C2.32]
 
   - id: B3.13
     slug: pet-alkaline-hydrolysis-rate-constants
@@ -5111,7 +5111,7 @@ models:
       rule out the ethane value, and support 7.0 x 10^12 for the 7.0 x 10^13 printed in
       part II Table 6 row 12.
     page: pages/C2.8-sundaram-froment-thermal-cracking/
-    related: [C2.1, C2.10, C2.13]
+    related: [C2.1, C2.10, C2.13, C2.32]
 
   - id: C2.11
     slug: borman-westerterp-eo-selectivity
@@ -5443,7 +5443,7 @@ models:
         note: >
           Not on disk, not read. Origin of the glucose constants; the page takes its glucose kinetic parameters from Table 2 of the 2007 paper as printed.
     data: {tier: 2, method: table, status: complete}
-    related: [B3.9, C1.5, C2.11, C2.7, C2.8, C2.13]
+    related: [B3.9, C1.5, C2.11, C2.7, C2.8, C2.13, C2.32]
 
   - id: C2.27
     slug: westerhout-polyethene-pyrolysis-tank
@@ -5483,7 +5483,7 @@ models:
       - citation: "Simha and Wall (1952)"
         note: "Origin of the closed form as credited by Harmon et al. (2021); the page writes it as two exponentials."
     data: {tier: 2, method: table, status: complete, note: "Tables 1 to 5 as printed; points of Figs. 1, 9 and 11 digitised as evidence"}
-    related: [A2.8, C1.5, B3.9, C2.19, C2.28, J5.7]
+    related: [A2.8, C1.5, B3.9, C2.19, C2.28, J5.7, C2.32]
 
   - id: C2.28
     slug: noureddini-zhu-transesterification
@@ -5618,11 +5618,45 @@ models:
       doi: 10.1002/aic.11133
     predicts: [CO2 loading of an MEA solution at a given CO2 pressure, least solvent rate of a CO2 absorber, CO2 capture against solvent rate]
     pymrm_api: [construct_div, construct_convflux_upwind, construct_coefficient_matrix, newton, checks.check_jacobian, checks.find_roots]
-    data: {tier: 4, method: digitised, status: complete, note: "Points of five data sets, four read from figures (Hoff 2003; Tobiesen et al. 2007) and one from the NIST ThermoML archive; Tables E1 and E2 of Tobiesen et al. as printed"}
+    data: {tier: 4, method: digitised, status: complete, note: "Points of five data sets, four read from figures (Hoff 2003; Tobiesen et al. 2007) and one from the NIST ThermoML archive; a sixth kept apart, as printed (Aronu et al. 2011, corrigendum 2012); Tables E1 and E2 of Tobiesen et al. as printed"}
     note: >
       Read from the page images. The paper prints its parameters but no measured pressure as a number. Its sentence on the
       direction of the misfit (p. 3351) and its Fig. 3 point in opposite directions; the page follows the figure.
     related: [C2.24, C2.25, F3.5, F3.9]
+
+  - id: C2.32
+    slug: valdez-algae-liquefaction-rate-table
+    title: "Hydrothermal liquefaction of microalgae (Valdez, Tocco and Savage 2014): read the rate table by component"
+    description: >
+      The lumped kinetic model of Valdez, Tocco and Savage for microalgae in hot compressed water, which starts from the
+      protein, lipid and carbohydrate content of the alga. The page shows in which order the rows of the printed
+      rate table give the yields that the paper calculates, how much that order changes the calculated biocrude, for how long the calculated biocrude yield still depends on the alga at
+      250 to 400 C, and compares this with the measured yields. A steady tube with axial dispersion shows whether the
+      composition still matters in a continuous unit.
+    section: C
+    status: published
+    page: pages/C2.32-valdez-algae-liquefaction-rate-table/
+    tier: T2
+    priority: P1
+    structures: [S1, S3]
+    phases: [liquid-solid]
+    reference:
+      authors: ["Valdez, P. J.", "Tocco, V. J.", "Savage, P. E."]
+      year: 2014
+      container: "Bioresource Technology 163, 123-127"
+      doi: 10.1016/j.biortech.2014.04.013
+    reference_secondary:
+      authors: ["Valdez, P. J.", "Savage, P. E."]
+      year: 2013
+      container: "Algal Research 2, 416-425"
+      doi: 10.1016/j.algal.2013.08.002
+    predicts: [biocrude yield of an alga against time and temperature, loss of the composition effect, effect of axial mixing on the composition dependence]
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, construct_coefficient_matrix, checks.observed_orders]
+    data: {tier: 2, method: table, status: complete, note: "Tables 1 to 3 as printed and Table 2 of the 2017 paper; Figs. 2 and 3 of the 2014 paper and Fig. 7 of the 2013 paper read from their vector drawings"}
+    note: >
+      Read in full from the page images (300 ppi). The Nannochloropsis yields are read from figures; the supplements of the 2013 and 2017 papers were not read. The
+      tube and the feeds of pure protein, lipid and carbohydrate are the page's own choice.
+    related: [C2.8, C2.26, C2.27, B3.12]
 
   - id: D1.1
     slug: froment-fixed-bed-ladder

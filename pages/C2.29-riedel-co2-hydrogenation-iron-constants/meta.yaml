@@ -40,16 +40,16 @@ also_read:
     note: >
       Article and supporting information. Refits the form of the 2001 model, without the direct reaction, to its own
       data (article p. 1651; supporting information p. S-9 and Table S5). It does not mention Table 4 of 2001.
+  - authors: ["Willauer, H. D.", "et al."]
+    year: 2013
+    container: "Journal of CO2 Utilization 3-4, 56-64"
+    note: "Pages 59 to 62 and Table 2 read; other catalyst, own fit of the Fischer-Tropsch prefactor. Named under Other texts, no number of the page rests on it."
 
 origin_not_consulted:
   - authors: ["Riedel, T."]
     year: 2002
     container: "Dissertation, Karlsruhe, as cited by Iglesias González (2015)"
     note: "Not available; its constants are read second hand from Table K.18."
-  - authors: ["Willauer, H. D."]
-    year: 2013
-    container: "Journal of CO2 Utilization 3-4, 56"
-    note: "Not available; cites the 2001 model."
   - authors: ["Edwards, M. F.", "Richardson, J. F."]
     year: 1968
     container: "Chemical Engineering Science 23, 109-123"

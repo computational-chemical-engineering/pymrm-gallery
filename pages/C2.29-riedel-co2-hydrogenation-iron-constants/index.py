@@ -861,12 +861,19 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 # is exactly 3. Which reading is right at 360 °C, or which of the two printed sources is wrong. That no direct reaction exists. That
 # dispersion explains the distance to the data. That the constants hold for another catalyst, pressure or H2/CO2 ratio.
 #
-# **Other texts.** Read for this page were the paper; the thesis of Iglesias González (2015, all lines that name Riedel); and the article and supporting information of Brübach et al. (2022). The article writes that the model "can
+# **Other texts.** Read for this page were the paper; the thesis of Iglesias González (2015, all lines that name Riedel); the article and supporting information of Brübach et al. (2022); and the modelling part of Willauer et al. (2013, pp. 59 to 62). The article of Brübach et al. writes that the model "can
 # reproduce the data satisfactorily but strongly suffers from statistically ill behaved parameters" (p. 1651). That is about a refit of the
 # form of the model, without the direct reaction, to their own data (p. S-9; in Table S5 every $k$, $a$ and $b$ has a confidence interval
 # above 100 %), not about Table 4 of 2001. Brübach et al. write that Willauer et al. "omitted the kinetic expression for the DH reaction and adapted the model
-# and most of the parameters to simulate their experimental data" and that Panzone et al. "adopted the Riedel model" (p. 1645). Riedel's dissertation (2002), Willauer et al.
-# (2013) and Panzone et al. could not be read, so this page does not say which constants they used or in which unit. Crossref lists no correction to the paper (30 December 2026).
+# and most of the parameters to simulate their experimental data" and that Panzone et al. "adopted the Riedel model" (p. 1645).
+#
+# Willauer et al. (2013, Table 2, p. 61) take the activation energies, $a$, $b$ and the $k_0$ of the shift from the paper; they print the latter as $1.51\times10^7$, the number of
+# Table 4, in mol/s. With the $k_0$ of the paper for the Fischer-Tropsch reaction their model gave too much hydrocarbon, so they fitted it to their own measurements at 300 °C on a K/Mn/Fe
+# catalyst: $1.29\times10^3$, "five orders of magnitude smaller than that reported by Riedel et al.", which they call "somewhat surprising", because the
+# CO2 conversion and the selectivities and yields of CO and C2 to C5+ that they measured are higher than those of Riedel et al. at similar space velocity, temperature and pressure. They name differences between the catalysts as a possible reason. This is no test of the readings on this page: the catalyst is another
+# one, the shift constant was not changed, and the printed unit differs.
+#
+# Riedel's dissertation (2002) and Panzone et al. could not be read, so this page does not say which constants they used or in which unit. Crossref lists no correction to the paper (30 December 2026).
 
 # %% [markdown]
 # ## What pymrm adds

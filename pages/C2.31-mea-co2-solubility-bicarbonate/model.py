@@ -210,6 +210,12 @@ def collect_points(hoff, inhouse, dugas):
     return out
 
 
+def sixth_points(aronu):
+    """The points of Aronu et al. (2011, 2012) in the columns of :func:`collect_points`; in no fit of this page."""
+    return pd.DataFrame({"lab": "Aronu", "w": aronu.MEA_wt_percent / 100, "T": aronu.T_C + 273.15, "theta": aronu.loading,
+                         "p": aronu.p_CO2_kPa, "a0": amine_fraction(aronu.MEA_wt_percent / 100)})
+
+
 def constant_for(points, law, cfg=CONFIG):
     """K for each point: ``law`` is 'printed', 'bicarbonate' or 'published'."""
     if law == "printed":
@@ -999,6 +1005,24 @@ def study_advice(cfg, D):
         lo_, hi_ = _range(v)
         R[f"{name}_min"], R[f"{name}_max"] = 100 * (lo_ - 1), 100 * (hi_ - 1)
     R["_neighbours"] = nb
+    return R
+
+
+def study_sixth(cfg, D):
+    """Both forms and the rule on the set of Aronu et al., constants as they are; the rule from 3 to 16 kPa at the measured points."""
+    P, R = D["sixth"], {}
+    e = {law: loading_error(P, law, cfg) for law in ("printed", "bicarbonate")}
+    th = P.theta.to_numpy()
+    R["_sixth"] = {}
+    for tag, sel in (("low", (th >= 0.02) & (th < 0.40)), ("in", (th >= 0.40) & (th <= 0.48)), ("above", th > 0.48)):
+        R["_sixth"][tag] = (int(sel.sum()), *(f(e[law][sel]) for law in e for f in (rms, np.mean)))
+        if tag == "in":
+            R["sixth_high_n"], R["sixth_high"] = int(sel.sum()), int((e["bicarbonate"][sel] > 0).sum())
+            R["sixth_margin"] = float(np.abs(e["bicarbonate"][sel]).min())
+    R["sixth_rms_printed"], R["sixth_rms_bicarbonate"] = R["_sixth"]["above"][1], R["_sixth"]["above"][3]
+    z = P[(P.p >= 3) & (P.p.round(1) <= 16)]
+    R["_sixth_rule"] = [(x.w, celsius(x.T), x.p, x.theta, *rule_ratio(x.p, x.T, x.w, x.theta, cfg)) for x in z.itertuples()]
+    R["sixth_rule_min"], R["sixth_rule_max"] = _range([x[5] for x in R["_sixth_rule"] if x[1] < 80])
     return R
 
 

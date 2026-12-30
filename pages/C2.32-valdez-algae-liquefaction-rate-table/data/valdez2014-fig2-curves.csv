@@ -1,0 +1,465 @@
+alga,product,t_min,yield_wt_pct
+Nannochloropsis,solids,0.000,65.503
+Nannochloropsis,solids,1.209,41.398
+Nannochloropsis,solids,2.447,27.992
+Nannochloropsis,solids,3.654,20.220
+Nannochloropsis,solids,4.892,15.459
+Nannochloropsis,solids,6.101,12.358
+Nannochloropsis,solids,7.339,10.176
+Nannochloropsis,solids,8.546,8.514
+Nannochloropsis,solids,9.784,7.249
+Nannochloropsis,solids,10.991,6.245
+Nannochloropsis,solids,12.231,5.371
+Nannochloropsis,solids,13.469,4.673
+Nannochloropsis,solids,14.675,4.060
+Nannochloropsis,solids,15.913,3.493
+Nannochloropsis,solids,17.122,3.058
+Nannochloropsis,solids,18.360,2.664
+Nannochloropsis,solids,19.567,2.313
+Nannochloropsis,solids,20.805,2.009
+Nannochloropsis,solids,22.012,1.747
+Nannochloropsis,solids,24.490,1.311
+Nannochloropsis,solids,25.697,1.136
+Nannochloropsis,solids,26.935,1.005
+Nannochloropsis,solids,28.142,0.873
+Nannochloropsis,solids,29.382,0.742
+Nannochloropsis,solids,30.589,0.654
+Nannochloropsis,solids,31.827,0.570
+Nannochloropsis,solids,33.034,0.523
+Nannochloropsis,solids,34.272,0.438
+Nannochloropsis,solids,35.481,0.394
+Nannochloropsis,solids,37.957,0.307
+Nannochloropsis,solids,39.164,0.263
+Nannochloropsis,solids,40.402,0.219
+Nannochloropsis,solids,41.611,0.219
+Nannochloropsis,solids,42.849,0.175
+Nannochloropsis,solids,44.055,0.175
+Nannochloropsis,solids,45.293,0.131
+Nannochloropsis,solids,47.740,0.131
+Nannochloropsis,solids,48.978,0.088
+Nannochloropsis,solids,53.870,0.088
+Nannochloropsis,solids,55.077,0.044
+Nannochloropsis,solids,60.000,0.044
+Nannochloropsis,aqueous,0.000,22.884
+Nannochloropsis,aqueous,1.209,33.276
+Nannochloropsis,aqueous,2.447,39.564
+Nannochloropsis,aqueous,3.654,43.493
+Nannochloropsis,aqueous,4.892,46.028
+Nannochloropsis,aqueous,6.101,47.731
+Nannochloropsis,aqueous,7.339,48.908
+Nannochloropsis,aqueous,8.546,49.737
+Nannochloropsis,aqueous,9.784,50.350
+Nannochloropsis,aqueous,10.991,50.786
+Nannochloropsis,aqueous,12.231,51.136
+Nannochloropsis,aqueous,13.469,51.399
+Nannochloropsis,aqueous,14.675,51.571
+Nannochloropsis,aqueous,15.913,51.747
+Nannochloropsis,aqueous,17.122,51.834
+Nannochloropsis,aqueous,18.360,51.922
+Nannochloropsis,aqueous,19.567,52.009
+Nannochloropsis,aqueous,22.012,52.097
+Nannochloropsis,aqueous,24.490,52.185
+Nannochloropsis,aqueous,28.142,52.185
+Nannochloropsis,aqueous,29.382,52.229
+Nannochloropsis,aqueous,33.034,52.229
+Nannochloropsis,aqueous,34.272,52.185
+Nannochloropsis,aqueous,39.164,52.185
+Nannochloropsis,aqueous,40.402,52.141
+Nannochloropsis,aqueous,44.055,52.141
+Nannochloropsis,aqueous,45.293,52.097
+Nannochloropsis,aqueous,48.978,52.097
+Nannochloropsis,aqueous,50.185,52.053
+Nannochloropsis,aqueous,52.632,52.053
+Nannochloropsis,aqueous,53.870,52.009
+Nannochloropsis,aqueous,56.315,52.009
+Nannochloropsis,aqueous,57.524,51.966
+Nannochloropsis,aqueous,60.000,51.966
+Nannochloropsis,biocrude,0.000,8.996
+Nannochloropsis,biocrude,1.209,22.709
+Nannochloropsis,biocrude,2.447,29.827
+Nannochloropsis,biocrude,3.654,33.623
+Nannochloropsis,biocrude,4.892,35.808
+Nannochloropsis,biocrude,6.101,37.204
+Nannochloropsis,biocrude,7.339,38.168
+Nannochloropsis,biocrude,8.546,38.954
+Nannochloropsis,biocrude,9.784,39.564
+Nannochloropsis,biocrude,10.991,40.131
+Nannochloropsis,biocrude,13.469,41.092
+Nannochloropsis,biocrude,14.675,41.486
+Nannochloropsis,biocrude,15.913,41.834
+Nannochloropsis,biocrude,17.122,42.140
+Nannochloropsis,biocrude,18.360,42.403
+Nannochloropsis,biocrude,19.567,42.663
+Nannochloropsis,biocrude,20.805,42.882
+Nannochloropsis,biocrude,22.012,43.057
+Nannochloropsis,biocrude,23.252,43.233
+Nannochloropsis,biocrude,24.490,43.364
+Nannochloropsis,biocrude,25.697,43.493
+Nannochloropsis,biocrude,26.935,43.624
+Nannochloropsis,biocrude,28.142,43.712
+Nannochloropsis,biocrude,29.382,43.799
+Nannochloropsis,biocrude,30.589,43.843
+Nannochloropsis,biocrude,31.827,43.887
+Nannochloropsis,biocrude,33.034,43.975
+Nannochloropsis,biocrude,34.272,43.975
+Nannochloropsis,biocrude,36.719,44.062
+Nannochloropsis,biocrude,37.957,44.062
+Nannochloropsis,biocrude,39.164,44.106
+Nannochloropsis,biocrude,42.849,44.106
+Nannochloropsis,biocrude,44.055,44.150
+Nannochloropsis,biocrude,47.740,44.150
+Nannochloropsis,biocrude,48.978,44.106
+Nannochloropsis,biocrude,56.315,44.106
+Nannochloropsis,biocrude,57.524,44.062
+Nannochloropsis,biocrude,60.000,44.062
+Nannochloropsis,gas,0.000,0.000
+Nannochloropsis,gas,1.209,0.044
+Nannochloropsis,gas,2.447,0.044
+Nannochloropsis,gas,3.654,0.088
+Nannochloropsis,gas,4.892,0.131
+Nannochloropsis,gas,6.101,0.131
+Nannochloropsis,gas,9.784,0.263
+Nannochloropsis,gas,10.991,0.263
+Nannochloropsis,gas,15.913,0.438
+Nannochloropsis,gas,17.122,0.438
+Nannochloropsis,gas,18.360,0.479
+Nannochloropsis,gas,20.805,0.570
+Nannochloropsis,gas,22.012,0.610
+Nannochloropsis,gas,23.252,0.610
+Nannochloropsis,gas,24.490,0.654
+Nannochloropsis,gas,25.697,0.698
+Nannochloropsis,gas,26.935,0.742
+Nannochloropsis,gas,28.142,0.786
+Nannochloropsis,gas,29.382,0.786
+Nannochloropsis,gas,30.589,0.829
+Nannochloropsis,gas,31.827,0.873
+Nannochloropsis,gas,34.272,0.961
+Nannochloropsis,gas,35.481,0.961
+Nannochloropsis,gas,37.957,1.049
+Nannochloropsis,gas,39.164,1.092
+Nannochloropsis,gas,40.402,1.136
+Nannochloropsis,gas,41.611,1.136
+Nannochloropsis,gas,42.849,1.180
+Nannochloropsis,gas,44.055,1.224
+Nannochloropsis,gas,45.293,1.268
+Nannochloropsis,gas,46.502,1.311
+Nannochloropsis,gas,47.740,1.311
+Nannochloropsis,gas,52.632,1.484
+Nannochloropsis,gas,53.870,1.484
+Nannochloropsis,gas,55.077,1.528
+Nannochloropsis,gas,56.315,1.571
+Nannochloropsis,gas,57.524,1.615
+Nannochloropsis,gas,58.762,1.659
+Nannochloropsis,gas,60.000,1.659
+C. protothecoides,solids,0.000,87.511
+C. protothecoides,solids,1.210,57.205
+C. protothecoides,solids,2.448,39.345
+C. protothecoides,solids,3.656,28.515
+C. protothecoides,solids,4.894,21.616
+C. protothecoides,solids,6.104,17.075
+C. protothecoides,solids,7.342,13.888
+C. protothecoides,solids,8.550,11.528
+C. protothecoides,solids,9.788,9.738
+C. protothecoides,solids,10.998,8.298
+C. protothecoides,solids,12.237,7.118
+C. protothecoides,solids,13.444,6.157
+C. protothecoides,solids,14.683,5.327
+C. protothecoides,solids,15.890,4.586
+C. protothecoides,solids,17.131,3.975
+C. protothecoides,solids,18.338,3.449
+C. protothecoides,solids,19.577,3.014
+C. protothecoides,solids,20.815,2.620
+C. protothecoides,solids,22.025,2.272
+C. protothecoides,solids,23.263,1.966
+C. protothecoides,solids,24.471,1.703
+C. protothecoides,solids,25.710,1.484
+C. protothecoides,solids,26.919,1.311
+C. protothecoides,solids,28.158,1.136
+C. protothecoides,solids,29.365,1.005
+C. protothecoides,solids,30.604,0.873
+C. protothecoides,solids,31.813,0.742
+C. protothecoides,solids,33.052,0.654
+C. protothecoides,solids,34.259,0.570
+C. protothecoides,solids,35.498,0.526
+C. protothecoides,solids,36.705,0.438
+C. protothecoides,solids,42.840,0.219
+C. protothecoides,solids,44.079,0.219
+C. protothecoides,solids,45.286,0.175
+C. protothecoides,solids,46.525,0.175
+C. protothecoides,solids,47.732,0.131
+C. protothecoides,solids,50.181,0.131
+C. protothecoides,solids,51.419,0.088
+C. protothecoides,solids,56.313,0.088
+C. protothecoides,solids,57.521,0.044
+C. protothecoides,solids,60.000,0.044
+C. protothecoides,aqueous,0.000,0.917
+C. protothecoides,aqueous,1.210,21.792
+C. protothecoides,aqueous,2.448,33.407
+C. protothecoides,aqueous,3.656,39.871
+C. protothecoides,aqueous,4.894,43.452
+C. protothecoides,aqueous,6.104,45.502
+C. protothecoides,aqueous,7.342,46.682
+C. protothecoides,aqueous,8.550,47.380
+C. protothecoides,aqueous,9.788,47.774
+C. protothecoides,aqueous,10.998,48.078
+C. protothecoides,aqueous,12.237,48.253
+C. protothecoides,aqueous,13.444,48.385
+C. protothecoides,aqueous,14.683,48.472
+C. protothecoides,aqueous,15.890,48.560
+C. protothecoides,aqueous,17.131,48.648
+C. protothecoides,aqueous,22.025,48.820
+C. protothecoides,aqueous,23.263,48.820
+C. protothecoides,aqueous,24.471,48.867
+C. protothecoides,aqueous,25.710,48.867
+C. protothecoides,aqueous,26.919,48.908
+C. protothecoides,aqueous,39.154,48.908
+C. protothecoides,aqueous,40.392,48.867
+C. protothecoides,aqueous,45.286,48.867
+C. protothecoides,aqueous,46.525,48.820
+C. protothecoides,aqueous,48.973,48.820
+C. protothecoides,aqueous,50.181,48.779
+C. protothecoides,aqueous,53.867,48.779
+C. protothecoides,aqueous,55.075,48.735
+C. protothecoides,aqueous,57.521,48.735
+C. protothecoides,aqueous,58.761,48.692
+C. protothecoides,aqueous,60.000,48.692
+C. protothecoides,biocrude,0.000,2.883
+C. protothecoides,biocrude,1.210,12.270
+C. protothecoides,biocrude,2.448,18.515
+C. protothecoides,biocrude,3.656,22.884
+C. protothecoides,biocrude,4.894,26.114
+C. protothecoides,biocrude,6.104,28.647
+C. protothecoides,biocrude,7.342,30.612
+C. protothecoides,biocrude,8.550,32.271
+C. protothecoides,biocrude,9.788,33.623
+C. protothecoides,biocrude,10.998,34.760
+C. protothecoides,biocrude,12.237,35.721
+C. protothecoides,biocrude,13.444,36.506
+C. protothecoides,biocrude,14.683,37.204
+C. protothecoides,biocrude,15.890,37.818
+C. protothecoides,biocrude,17.131,38.340
+C. protothecoides,biocrude,18.338,38.779
+C. protothecoides,biocrude,19.577,39.170
+C. protothecoides,biocrude,20.815,39.477
+C. protothecoides,biocrude,22.025,39.783
+C. protothecoides,biocrude,23.263,40.002
+C. protothecoides,biocrude,24.471,40.218
+C. protothecoides,biocrude,25.710,40.394
+C. protothecoides,biocrude,26.919,40.569
+C. protothecoides,biocrude,28.158,40.700
+C. protothecoides,biocrude,29.365,40.788
+C. protothecoides,biocrude,30.604,40.873
+C. protothecoides,biocrude,31.813,40.960
+C. protothecoides,biocrude,33.052,41.048
+C. protothecoides,biocrude,34.259,41.092
+C. protothecoides,biocrude,35.498,41.136
+C. protothecoides,biocrude,36.705,41.179
+C. protothecoides,biocrude,37.946,41.223
+C. protothecoides,biocrude,39.154,41.267
+C. protothecoides,biocrude,40.392,41.267
+C. protothecoides,biocrude,41.631,41.311
+C. protothecoides,biocrude,45.286,41.311
+C. protothecoides,biocrude,46.525,41.355
+C. protothecoides,biocrude,52.629,41.355
+C. protothecoides,biocrude,53.867,41.311
+C. protothecoides,biocrude,60.000,41.311
+C. protothecoides,gas,0.000,0.000
+C. protothecoides,gas,1.210,0.044
+C. protothecoides,gas,2.448,0.044
+C. protothecoides,gas,3.656,0.088
+C. protothecoides,gas,4.894,0.088
+C. protothecoides,gas,7.342,0.175
+C. protothecoides,gas,8.550,0.175
+C. protothecoides,gas,10.998,0.263
+C. protothecoides,gas,12.237,0.263
+C. protothecoides,gas,13.444,0.307
+C. protothecoides,gas,14.683,0.350
+C. protothecoides,gas,15.890,0.394
+C. protothecoides,gas,17.131,0.394
+C. protothecoides,gas,18.338,0.438
+C. protothecoides,gas,19.577,0.479
+C. protothecoides,gas,20.815,0.479
+C. protothecoides,gas,22.025,0.526
+C. protothecoides,gas,24.471,0.610
+C. protothecoides,gas,25.710,0.610
+C. protothecoides,gas,26.919,0.654
+C. protothecoides,gas,28.158,0.698
+C. protothecoides,gas,29.365,0.742
+C. protothecoides,gas,30.604,0.742
+C. protothecoides,gas,34.259,0.873
+C. protothecoides,gas,35.498,0.873
+C. protothecoides,gas,37.946,0.961
+C. protothecoides,gas,39.154,1.005
+C. protothecoides,gas,40.392,1.005
+C. protothecoides,gas,41.631,1.049
+C. protothecoides,gas,42.840,1.092
+C. protothecoides,gas,44.079,1.136
+C. protothecoides,gas,45.286,1.136
+C. protothecoides,gas,46.525,1.180
+C. protothecoides,gas,47.732,1.224
+C. protothecoides,gas,48.973,1.268
+C. protothecoides,gas,50.181,1.268
+C. protothecoides,gas,51.419,1.311
+C. protothecoides,gas,52.629,1.355
+C. protothecoides,gas,53.867,1.396
+C. protothecoides,gas,55.075,1.396
+C. protothecoides,gas,58.761,1.528
+C. protothecoides,gas,60.000,1.528
+Scenedesmus,solids,0.000,76.508
+Scenedesmus,solids,1.208,48.559
+Scenedesmus,solids,2.446,32.967
+Scenedesmus,solids,3.656,23.886
+Scenedesmus,solids,4.895,18.296
+Scenedesmus,solids,6.102,14.627
+Scenedesmus,solids,7.341,12.095
+Scenedesmus,solids,8.550,10.173
+Scenedesmus,solids,9.789,8.646
+Scenedesmus,solids,10.997,7.422
+Scenedesmus,solids,12.235,6.417
+Scenedesmus,solids,13.445,5.547
+Scenedesmus,solids,14.684,4.802
+Scenedesmus,solids,15.891,4.191
+Scenedesmus,solids,17.130,3.622
+Scenedesmus,solids,18.337,3.143
+Scenedesmus,solids,19.578,2.749
+Scenedesmus,solids,20.817,2.401
+Scenedesmus,solids,22.024,2.050
+Scenedesmus,solids,23.263,1.788
+Scenedesmus,solids,24.473,1.571
+Scenedesmus,solids,25.711,1.352
+Scenedesmus,solids,26.919,1.177
+Scenedesmus,solids,28.158,1.049
+Scenedesmus,solids,29.365,0.917
+Scenedesmus,solids,30.604,0.786
+Scenedesmus,solids,31.811,0.698
+Scenedesmus,solids,33.052,0.610
+Scenedesmus,solids,34.260,0.523
+Scenedesmus,solids,35.498,0.479
+Scenedesmus,solids,36.706,0.391
+Scenedesmus,solids,37.947,0.348
+Scenedesmus,solids,39.154,0.304
+Scenedesmus,solids,41.634,0.216
+Scenedesmus,solids,42.841,0.216
+Scenedesmus,solids,44.080,0.172
+Scenedesmus,solids,45.287,0.172
+Scenedesmus,solids,46.526,0.131
+Scenedesmus,solids,48.972,0.131
+Scenedesmus,solids,50.182,0.085
+Scenedesmus,solids,55.076,0.085
+Scenedesmus,solids,56.315,0.044
+Scenedesmus,solids,60.000,0.044
+Scenedesmus,aqueous,0.000,2.795
+Scenedesmus,aqueous,1.208,17.466
+Scenedesmus,aqueous,2.446,26.725
+Scenedesmus,aqueous,3.656,32.707
+Scenedesmus,aqueous,4.895,36.726
+Scenedesmus,aqueous,6.102,39.475
+Scenedesmus,aqueous,7.341,41.397
+Scenedesmus,aqueous,8.550,42.796
+Scenedesmus,aqueous,9.789,43.798
+Scenedesmus,aqueous,10.997,44.542
+Scenedesmus,aqueous,12.235,45.109
+Scenedesmus,aqueous,13.445,45.503
+Scenedesmus,aqueous,14.684,45.851
+Scenedesmus,aqueous,15.891,46.070
+Scenedesmus,aqueous,17.130,46.289
+Scenedesmus,aqueous,18.337,46.421
+Scenedesmus,aqueous,19.578,46.549
+Scenedesmus,aqueous,20.817,46.637
+Scenedesmus,aqueous,22.024,46.680
+Scenedesmus,aqueous,26.919,46.856
+Scenedesmus,aqueous,29.365,46.856
+Scenedesmus,aqueous,30.604,46.900
+Scenedesmus,aqueous,36.706,46.900
+Scenedesmus,aqueous,37.947,46.856
+Scenedesmus,aqueous,42.841,46.856
+Scenedesmus,aqueous,44.080,46.812
+Scenedesmus,aqueous,47.736,46.812
+Scenedesmus,aqueous,48.972,46.768
+Scenedesmus,aqueous,52.628,46.768
+Scenedesmus,aqueous,53.869,46.724
+Scenedesmus,aqueous,56.315,46.724
+Scenedesmus,aqueous,57.523,46.680
+Scenedesmus,aqueous,60.000,46.680
+Scenedesmus,biocrude,0.000,8.207
+Scenedesmus,biocrude,1.208,21.439
+Scenedesmus,biocrude,2.446,27.771
+Scenedesmus,biocrude,3.656,30.873
+Scenedesmus,biocrude,4.895,32.401
+Scenedesmus,biocrude,6.102,33.318
+Scenedesmus,biocrude,7.341,33.931
+Scenedesmus,biocrude,8.550,34.410
+Scenedesmus,biocrude,9.789,34.889
+Scenedesmus,biocrude,10.997,35.371
+Scenedesmus,biocrude,12.235,35.762
+Scenedesmus,biocrude,13.445,36.201
+Scenedesmus,biocrude,14.684,36.595
+Scenedesmus,biocrude,15.891,36.942
+Scenedesmus,biocrude,17.130,37.293
+Scenedesmus,biocrude,18.337,37.597
+Scenedesmus,biocrude,20.817,38.123
+Scenedesmus,biocrude,22.024,38.342
+Scenedesmus,biocrude,23.263,38.514
+Scenedesmus,biocrude,24.473,38.689
+Scenedesmus,biocrude,25.711,38.821
+Scenedesmus,biocrude,26.919,38.952
+Scenedesmus,biocrude,28.158,39.083
+Scenedesmus,biocrude,29.365,39.171
+Scenedesmus,biocrude,30.604,39.259
+Scenedesmus,biocrude,31.811,39.300
+Scenedesmus,biocrude,33.052,39.387
+Scenedesmus,biocrude,36.706,39.519
+Scenedesmus,biocrude,37.947,39.519
+Scenedesmus,biocrude,39.154,39.562
+Scenedesmus,biocrude,40.393,39.562
+Scenedesmus,biocrude,41.634,39.606
+Scenedesmus,biocrude,46.526,39.606
+Scenedesmus,biocrude,47.736,39.650
+Scenedesmus,biocrude,50.182,39.650
+Scenedesmus,biocrude,51.421,39.606
+Scenedesmus,biocrude,58.761,39.606
+Scenedesmus,biocrude,60.000,39.562
+Scenedesmus,gas,0.000,0.000
+Scenedesmus,gas,1.208,0.044
+Scenedesmus,gas,2.446,0.044
+Scenedesmus,gas,3.656,0.085
+Scenedesmus,gas,4.895,0.085
+Scenedesmus,gas,6.102,0.131
+Scenedesmus,gas,7.341,0.131
+Scenedesmus,gas,8.550,0.172
+Scenedesmus,gas,9.789,0.216
+Scenedesmus,gas,10.997,0.216
+Scenedesmus,gas,13.445,0.304
+Scenedesmus,gas,14.684,0.304
+Scenedesmus,gas,15.891,0.348
+Scenedesmus,gas,17.130,0.391
+Scenedesmus,gas,18.337,0.391
+Scenedesmus,gas,22.024,0.523
+Scenedesmus,gas,23.263,0.523
+Scenedesmus,gas,24.473,0.567
+Scenedesmus,gas,25.711,0.610
+Scenedesmus,gas,26.919,0.610
+Scenedesmus,gas,28.158,0.654
+Scenedesmus,gas,29.365,0.698
+Scenedesmus,gas,30.604,0.742
+Scenedesmus,gas,31.811,0.742
+Scenedesmus,gas,33.052,0.786
+Scenedesmus,gas,34.260,0.830
+Scenedesmus,gas,35.498,0.830
+Scenedesmus,gas,36.706,0.873
+Scenedesmus,gas,37.947,0.917
+Scenedesmus,gas,39.154,0.961
+Scenedesmus,gas,40.393,0.961
+Scenedesmus,gas,41.634,1.002
+Scenedesmus,gas,42.841,1.049
+Scenedesmus,gas,44.080,1.049
+Scenedesmus,gas,47.736,1.177
+Scenedesmus,gas,48.972,1.177
+Scenedesmus,gas,50.182,1.221
+Scenedesmus,gas,51.421,1.265
+Scenedesmus,gas,52.628,1.309
+Scenedesmus,gas,53.869,1.309
+Scenedesmus,gas,55.076,1.352
+Scenedesmus,gas,56.315,1.396
+Scenedesmus,gas,57.523,1.396
+Scenedesmus,gas,60.000,1.484

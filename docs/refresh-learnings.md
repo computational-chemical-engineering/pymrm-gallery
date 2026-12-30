@@ -1000,3 +1000,18 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 973 | 2026-12-30 | `C2.31` | The margin of an advice belongs to every input it was tested at: here also to the lean loading, which a check of the numbers alone does not show. |
 | 974 | 2026-12-30 | `C2.31` | "Which the authors used in their fit" beside a misfit is read as a miss of fitted data: say whether the points behind the number were in the fit. |
 | 975 | 2026-12-30 | `C2.31` | A refitted parameter is quoted as a weakness of a rival only after a refit with that parameter held (heat -170 free, but the error is nearly the same at -88). |
+| 976 | 2026-12-30 | `C2.32` | When two readings of a printed table compete, look first for a bound that no choice of start, composition or other constant can move (a mixture cannot disappear more slowly than its slowest part); it says more than the best fit among 720 orders. |
+| 977 | 2026-12-30 | `C2.32` | "It matters less" is judged with how far the calculated result moves, not with its distance to the measurement: 3.9 against 4.8 wt% (rms) hid a change of 7 wt%. |
+| 978 | 2026-12-30 | `C2.32` | "For any two of the three" needs all three pairs in the count; the third pair, left out in silence, agreed in 2 of 5. |
+| 979 | 2026-12-30 | `C2.32` | A model that starts from a printed state is tested with the other start that a user would take: a verdict on later constants held for one start and turned round for the other. |
+| 980 | 2026-12-30 | `C2.32` | A run that the text leaves out must be left out of every mean on the page, tables included. |
+| 981 | 2026-12-30 | `C2.32` | Markers and curves of one figure can start at different values: say which of the two was read. |
+| 982 | 2026-12-30 | `C2.32` | "Independent support" is checked on the author lists: here the second paper came from the same group. |
+| 983 | 2026-12-30 | `C2.32` | A measured, a calculated and a drawn yield get their names in the first lines of the page, and a sentence never says "the figure shows" without one of them. |
+| 984 | 2026-12-30 | `C2.31` | A set of data that arrives after publication is worth more kept apart from every fit: it tests the page's advice as well as its formula, and here it turned a one-sided warning ("too little solvent" at 80 °C) into one with either sign. |
+| 985 | 2026-12-30 | `C2.31` | When a new result changes a warning in the opening, the same warning in Reuse, the caveats of meta.yaml and the README are changed in the same edit; here Reuse lagged behind. |
+| 986 | 2026-12-30 | `C2.32` | A phrase quoted in support is read with the sentence around it: "is not dependent on the lipid portion only" is about lipid against the other components, not about composition as a whole. |
+| 987 | 2026-12-30 | `C2.32` | A quotation keeps the reservation of its authors: "This observation may indicate that" belongs to it. |
+| 988 | 2026-12-30 | `C2.32` | Two functions of one model that return different layouts (four lumped yields, six states) share no index: a constant for biocrude used on the wrong one gave a plausible number (0.49 for 0.36 wt%) under a bound that still held. Address the result by name, or test the claim against the printed sentence that computes the same quantity. |
+| 989 | 2026-12-30 | `C2.32` | "The paper does not print X" is checked on its figures too: the contours of a results figure, recomputed at a dozen points, told which start its authors used. |
+| 990 | 2026-12-30 | `C2.32` | Repairs made by the session after the last read are read once more by somebody else before the merge: here that read found two wrong statements, one of them older than the repair. |

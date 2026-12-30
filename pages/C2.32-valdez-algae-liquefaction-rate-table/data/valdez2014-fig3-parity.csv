@@ -1,0 +1,193 @@
+T_C,alga,t_min,product,model_wt_pct,measured_wt_pct,colour
+250,Nannochloropsis,20,solids,12.728,17.423,red
+250,Nannochloropsis,20,aqueous,50.652,46.128,red
+250,Nannochloropsis,20,biocrude,33.489,33.504,red
+250,Nannochloropsis,20,gas,0.095,0.012,red
+250,Nannochloropsis,30,solids,9.142,8.775,red
+250,Nannochloropsis,30,aqueous,53.962,53.097,red
+250,Nannochloropsis,30,biocrude,33.778,34.420,red
+250,Nannochloropsis,30,gas,0.160,0.777,red
+250,Nannochloropsis,60,solids,3.565,4.813,red
+250,Nannochloropsis,60,aqueous,58.783,50.071,red
+250,Nannochloropsis,60,biocrude,34.453,41.818,red
+250,Nannochloropsis,60,gas,0.353,0.409,red
+250,Nannochloropsis,90,solids,1.413,3.052,red
+250,Nannochloropsis,90,aqueous,60.101,60.158,red
+250,Nannochloropsis,90,biocrude,35.225,33.259,red
+250,Nannochloropsis,90,gas,0.578,0.593,red
+250,C. protothecoides,20,solids,15.343,1.644,red
+250,C. protothecoides,20,aqueous,50.073,64.377,red
+250,C. protothecoides,20,biocrude,25.711,27.023,red
+250,C. protothecoides,20,gas,0.063,0.012,red
+250,C. protothecoides,30,solids,11.177,11.283,red
+250,C. protothecoides,30,aqueous,53.737,53.769,red
+250,C. protothecoides,30,biocrude,26.193,28.032,red
+250,C. protothecoides,30,gas,0.128,0.012,red
+250,C. protothecoides,60,solids,4.397,5.825,red
+250,C. protothecoides,60,aqueous,58.848,63.918,red
+250,C. protothecoides,60,biocrude,27.800,23.294,red
+250,C. protothecoides,60,gas,0.321,0.012,red
+250,C. protothecoides,90,solids,1.736,16.807,red
+250,C. protothecoides,90,aqueous,59.876,49.092,red
+250,C. protothecoides,90,biocrude,29.439,27.176,red
+250,C. protothecoides,90,gas,0.481,0.012,red
+250,Scenedesmus,20,solids,14.209,1.996,red
+250,Scenedesmus,20,aqueous,37.379,57.070,red
+250,Scenedesmus,20,biocrude,35.739,29.408,red
+250,Scenedesmus,20,gas,0.063,0.593,red
+250,Scenedesmus,30,solids,10.183,5.385,red
+250,Scenedesmus,30,aqueous,41.557,43.254,red
+250,Scenedesmus,30,biocrude,35.547,39.617,red
+250,Scenedesmus,30,gas,0.128,0.806,red
+250,Scenedesmus,60,solids,3.981,5.319,red
+250,Scenedesmus,60,aqueous,48.209,48.940,red
+250,Scenedesmus,60,biocrude,34.999,31.486,red
+250,Scenedesmus,60,gas,0.321,3.344,red
+250,Scenedesmus,90,solids,1.575,0.301,red
+250,Scenedesmus,90,aqueous,50.684,50.621,red
+250,Scenedesmus,90,biocrude,34.871,37.630,red
+250,Scenedesmus,90,gas,0.513,0.501,red
+300,Nannochloropsis,10,solids,7.035,3.317,red
+300,Nannochloropsis,10,aqueous,50.395,50.437,red
+300,Nannochloropsis,10,biocrude,39.628,42.184,red
+300,Nannochloropsis,10,gas,0.225,1.174,red
+300,Nannochloropsis,20,solids,2.153,4.836,red
+300,Nannochloropsis,20,aqueous,52.001,51.415,red
+300,Nannochloropsis,20,biocrude,42.714,39.800,red
+300,Nannochloropsis,20,gas,0.481,1.052,red
+300,Nannochloropsis,40,solids,0.185,0.104,red
+300,Nannochloropsis,40,aqueous,52.130,50.683,red
+300,Nannochloropsis,40,biocrude,44.063,39.159,red
+300,Nannochloropsis,40,gas,1.061,7.165,red
+300,Nannochloropsis,60,solids,0.001,0.191,red
+300,Nannochloropsis,60,aqueous,51.906,54.411,red
+300,Nannochloropsis,60,biocrude,44.032,40.809,red
+300,Nannochloropsis,60,gas,1.639,1.662,red
+300,C. protothecoides,10,solids,9.419,9.479,green
+300,C. protothecoides,10,aqueous,47.791,49.398,green
+300,C. protothecoides,10,biocrude,33.778,29.836,green
+300,C. protothecoides,10,gas,0.193,4.383,green
+300,C. protothecoides,20,solids,2.823,5.539,green
+300,C. protothecoides,20,aqueous,48.724,43.254,green
+300,C. protothecoides,20,biocrude,39.243,42.796,green
+300,C. protothecoides,20,gas,0.449,1.479,green
+300,C. protothecoides,40,solids,0.255,0.433,green
+300,C. protothecoides,40,aqueous,48.852,46.862,green
+300,C. protothecoides,40,biocrude,41.235,45.761,green
+300,C. protothecoides,40,gas,0.963,0.012,green
+300,C. protothecoides,60,solids,0.001,1.380,green
+300,C. protothecoides,60,aqueous,48.659,45.822,green
+300,C. protothecoides,60,biocrude,41.268,45.853,green
+300,C. protothecoides,60,gas,1.510,0.012,green
+300,Scenedesmus,10,solids,8.401,2.789,green
+300,Scenedesmus,10,aqueous,43.902,47.534,green
+300,Scenedesmus,10,biocrude,34.936,38.700,green
+300,Scenedesmus,10,gas,0.160,0.042,green
+300,Scenedesmus,20,solids,2.569,4.462,green
+300,Scenedesmus,20,aqueous,46.538,46.648,green
+300,Scenedesmus,20,biocrude,37.924,37.936,green
+300,Scenedesmus,20,gas,0.417,0.012,green
+300,Scenedesmus,40,solids,0.255,1.622,green
+300,Scenedesmus,40,aqueous,46.828,46.709,green
+300,Scenedesmus,40,biocrude,39.532,40.717,green
+300,Scenedesmus,40,gas,0.931,0.012,green
+300,Scenedesmus,60,solids,0.001,0.015,green
+300,Scenedesmus,60,aqueous,46.635,49.154,green
+300,Scenedesmus,60,biocrude,39.532,33.687,green
+300,Scenedesmus,60,gas,1.446,7.744,green
+350,Nannochloropsis,10,solids,0.741,3.339,green
+350,Nannochloropsis,10,aqueous,51.166,48.543,green
+350,Nannochloropsis,10,biocrude,44.417,42.337,green
+350,Nannochloropsis,10,gas,0.963,2.855,green
+350,Nannochloropsis,20,solids,0.001,2.018,green
+350,Nannochloropsis,20,aqueous,50.877,52.577,green
+350,Nannochloropsis,20,biocrude,44.866,39.923,green
+350,Nannochloropsis,20,gas,2.088,2.549,green
+350,Nannochloropsis,40,solids,0.001,0.191,green
+350,Nannochloropsis,40,aqueous,50.202,50.256,green
+350,Nannochloropsis,40,biocrude,44.320,42.369,green
+350,Nannochloropsis,40,gas,4.306,4.291,green
+350,Nannochloropsis,60,solids,0.001,0.015,green
+350,Nannochloropsis,60,aqueous,49.559,51.415,green
+350,Nannochloropsis,60,biocrude,43.774,40.565,green
+350,Nannochloropsis,60,gas,6.492,5.941,green
+350,C. protothecoides,10,solids,1.134,0.015,green
+350,C. protothecoides,10,aqueous,48.176,46.769,green
+350,C. protothecoides,10,biocrude,41.364,43.621,green
+350,C. protothecoides,10,gas,0.835,4.078,green
+350,C. protothecoides,20,solids,0.023,0.015,green
+350,C. protothecoides,20,aqueous,47.856,43.988,green
+350,C. protothecoides,20,biocrude,42.199,47.625,green
+350,C. protothecoides,20,gas,1.895,3.466,green
+350,C. protothecoides,40,solids,0.001,0.015,green
+350,C. protothecoides,40,aqueous,47.213,44.537,green
+350,C. protothecoides,40,biocrude,41.685,46.526,green
+350,C. protothecoides,40,gas,3.985,4.016,green
+350,C. protothecoides,60,solids,0.00,0.00,
+350,C. protothecoides,60,aqueous,46.635,41.053,green
+350,C. protothecoides,60,biocrude,41.170,44.905,green
+350,C. protothecoides,60,gas,6.042,10.160,green
+350,Scenedesmus,10,solids,0.995,0.015,blue
+350,Scenedesmus,10,aqueous,46.088,47.747,blue
+350,Scenedesmus,10,biocrude,39.757,40.778,blue
+350,Scenedesmus,10,gas,0.835,1.938,blue
+350,Scenedesmus,20,solids,0.023,0.015,blue
+350,Scenedesmus,20,aqueous,45.863,51.203,blue
+350,Scenedesmus,20,biocrude,40.432,35.368,blue
+350,Scenedesmus,20,gas,1.831,3.282,blue
+350,Scenedesmus,40,solids,0.001,0.015,blue
+350,Scenedesmus,40,aqueous,45.252,52.791,blue
+350,Scenedesmus,40,biocrude,39.949,36.958,blue
+350,Scenedesmus,40,gas,3.823,1.938,blue
+350,Scenedesmus,60,solids,0.00,0.00,
+350,Scenedesmus,60,aqueous,44.674,43.621,blue
+350,Scenedesmus,60,biocrude,39.467,42.123,blue
+350,Scenedesmus,60,gas,5.784,3.771,blue
+400,Nannochloropsis,10,solids,0.672,1.512,blue
+400,Nannochloropsis,10,aqueous,54.894,46.037,blue
+400,Nannochloropsis,10,biocrude,40.271,38.058,blue
+400,Nannochloropsis,10,gas,2.507,11.474,blue
+400,Nannochloropsis,20,solids,0.001,0.191,blue
+400,Nannochloropsis,20,aqueous,54.284,48.787,blue
+400,Nannochloropsis,20,biocrude,40.335,37.966,blue
+400,Nannochloropsis,20,gas,5.464,10.129,blue
+400,Nannochloropsis,30,solids,0.001,0.015,blue
+400,Nannochloropsis,30,aqueous,53.641,55.573,blue
+400,Nannochloropsis,30,biocrude,39.853,33.626,blue
+400,Nannochloropsis,30,gas,8.356,9.243,blue
+400,Nannochloropsis,40,solids,0.00,0.00,
+400,Nannochloropsis,40,aqueous,52.966,53.006,blue
+400,Nannochloropsis,40,biocrude,39.371,32.464,blue
+400,Nannochloropsis,40,gas,11.248,12.880,blue
+400,C. protothecoides,10,solids,0.903,0.015,blue
+400,C. protothecoides,10,aqueous,51.551,48.818,blue
+400,C. protothecoides,10,biocrude,37.603,44.080,blue
+400,C. protothecoides,10,gas,2.249,3.100,blue
+400,C. protothecoides,20,solids,0.001,0.015,blue
+400,C. protothecoides,20,aqueous,51.038,48.267,blue
+400,C. protothecoides,20,biocrude,37.924,43.468,blue
+400,C. protothecoides,20,gas,4.981,5.025,blue
+400,C. protothecoides,30,solids,0.00,0.00,
+400,C. protothecoides,30,aqueous,50.395,56.154,blue
+400,C. protothecoides,30,biocrude,37.474,34.696,blue
+400,C. protothecoides,30,gas,7.713,5.055,blue
+400,C. protothecoides,40,solids,0.00,0.00,
+400,C. protothecoides,40,aqueous,49.784,50.530,blue
+400,C. protothecoides,40,biocrude,36.993,40.319,blue
+400,C. protothecoides,40,gas,10.412,6.156,blue
+400,Scenedesmus,10,solids,0.834,0.015,blue
+400,Scenedesmus,10,aqueous,49.366,51.570,blue
+400,Scenedesmus,10,biocrude,36.092,33.962,blue
+400,Scenedesmus,10,gas,2.218,8.448,blue
+400,Scenedesmus,20,solids,0.001,0.015,blue
+400,Scenedesmus,20,aqueous,48.884,48.940,blue
+400,Scenedesmus,20,biocrude,36.317,30.814,blue
+400,Scenedesmus,20,gas,4.852,9.671,blue
+400,Scenedesmus,30,solids,0.00,0.00,
+400,Scenedesmus,30,aqueous,48.273,62.512,blue
+400,Scenedesmus,30,biocrude,35.899,30.324,blue
+400,Scenedesmus,30,gas,7.455,0.959,blue
+400,Scenedesmus,40,solids,0.00,0.00,
+400,Scenedesmus,40,aqueous,47.696,62.450,blue
+400,Scenedesmus,40,biocrude,35.449,29.347,blue
+400,Scenedesmus,40,gas,10.059,0.196,blue
