@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Axial dispersion of a liquid in a packed bed: Delgado's review and a resolved simulation"
-# description: "Liquids spread along a packed column more than a simple rule says, and Delgado's correlation carries the difference through the Schmidt number. A simulation of a bed 16 particle diameters long without a column wall gives less spreading; the page compares it with the correlation, with measurements and with a model of a short bed, in which the short bed accounts for a part of the difference or all of it."
+# description: "Liquids spread along a packed column more than a simple rule says, and Delgado's correlation carries the difference through the Schmidt number. A simulation of a bed 16 particle diameters long without a column wall gives less spreading; the page compares it with the correlation, with measurements and with a model of a short bed, in which the short bed accounts for a part of the difference or all of it at molecular Peclet numbers of 1421 to 7608."
 # categories: [sec:A, struct:S4, tier:T2, data:tier4]
 # date: 2026-12-30
 # ---
@@ -259,7 +259,7 @@ CHECK = M.check_rows(DATA, B)
 assert_check_values(CHECK, page=PAGE)
 assert np.allclose(M.delgado(DATA["sim"][0][1:4], 560.0), M.PE_INF_CORR, atol=0.005), "the held long-bed value is not the correlation's at Sc 560"
 assert np.allclose(M.HAN_FIT, MODEL.parameters, rtol=2e-4), "the constants of the reuse function are not the fit"
-say("""**Two differences between the sources.** Augier's Eq. 13 prints the length criterion with the Peclet number "based on the longitudinal or transverse dispersion" (p. 1058), Han's (their Eq. 38) and Delgado's Eq. 11, which the page uses, with that of molecular diffusion.
+say("""**Two differences between the sources.** Augier's Eq. 13 prints the length criterion with the Peclet number "based on the longitudinal or transverse dispersion" (p. 1058), Han's (their Eqs. 4 and 38) and Delgado's Eq. 11, which the page uses, with that of molecular diffusion.
 For the transverse coefficient, Augier's Eq. 18 prints the constant 0.14 where Delgado's Eq. 44b has 14 (both read on the page images). With 0.14 the limit
 at high flow is $Pe_T$ = <<pet_limit_printed:.2f>>, which is negative.
 
@@ -365,7 +365,7 @@ are below the range 1 < Re < 100 that the paper prints. The page does not know w
 # dispersion coefficient is well predicted. This confirms and quantifies the strong impact of the wall on global hydrodynamics inside small columns filled with
 # particles, even when ∅/d > 20" (p. 1062). They call the agreement with the measured columns "reasonable", although those "are not strictly comparable" in diameter and length.
 # Delgado's review reports that "the effect of D/d is not significant in the measured longitudinal dispersion coefficient when the ratio is greater than 12" (Hiby, p. 283).
-# Augier et al. (2008, pp. 469 and 470) fitted $Pe_L$ = 0.25 to their 1 cm column, eight times the spreading of the rule's limit of 2, and reproduced it with a model of a faster flow near the wall. This concerns narrow columns.
+# Augier et al. (2008, pp. 469 and 470) fitted $Pe_L$ = 0.25 to their 1 cm column, eight times the spreading of the rule's limit of 2, and reproduced the measured curve with a model of a faster flow near the wall. This concerns narrow columns.
 
 # %%
 say("""At Sc 700 those runs lie within <<c5_wall_dev:.0%>> of the correlation at their four lowest flow rates; at Sc 300 their $Pe_L$ is <<wall300_below_min:.0%>> to <<wall300_below_max:.0%>> below it. Above $Pe_m$ 7,500 they leave it on the other side at Sc 700: their $Pe_L$ is
@@ -382,7 +382,7 @@ They write that their results support NMR findings, made with a tracer spread ev
 (flux per area of bed) and <<c18_interstitial:.2f>> if the velocity is read as the interstitial one; the simulation has <<s:.2f>> and the correlation <<corr:.2f>>. The volume-fraction dependence of their terms in dense beds "cannot, however, be determined from the dilute-bed analysis"
 (p. 419), and Maier et al. suggest "a much lower contribution from boundary-layer dispersion than predicted by theory" (p. 2074).
 
-**Cause not established.** One simulation without a wall is low although its authors saw a plateau after about 3 d (R3), so the length need not be the only reason. A theory without a wall, for long times, gives more spreading than the simulation, so the missing wall need not be the reason either.""", sc=CFG.Sc_maier, s=sim[1], corr=M.delgado(qs[1], 700.0))
+**Cause not established.** One simulation without a wall is low although its authors saw a plateau after about 3 d (R3), so the length need not be the only reason. A theory for a dilute bed without a wall, for long times, gives more spreading than the simulation, so the missing wall need not be the reason either.""", sc=CFG.Sc_maier, s=sim[1], corr=M.delgado(qs[1], 700.0))
 
 # %% [markdown]
 # ### R3. Is the short bed the reason?
@@ -435,11 +435,11 @@ The baseline has $Pe_\\infty$ = <<fit_Pe_inf:.2f>> and $n$ = <<fit_n:.2f>> ± <<
 
 **The measurements give a lower end and no upper end.** The value at 16.4 d follows the assumed $Pe_0$. With $Pe_0$ = 1 the model gives <<pe0_1_1421:.2f>> at $Pe_m$ 1421, <<pe0_1_5638:.2f>> at 5638 and <<pe0_1_7608:.2f>> at 7608; with 2 it gives <<pred_1421:.2f>>, <<pred_5638:.2f>> and <<pred_7608:.2f>>; with 50 it gives <<pe0_50_1421:.1f>> at 1421 and fits as well as 10.
 $Pe_0$ = 1 fits better than the baseline (rms <<pe0_1_rms:.3f>> against <<fit_rms:.3f>>), but its value for a very long bed, <<pe0_1_Pe_inf:.2f>>, is far below the correlation's <<pe_inf_corr:.2f>> at Sc 560. With that value held at <<pe_inf_corr:.2f>> the rms is <<held_rms:.3f>> and the value at 1421 is <<held_1421:.2f>>.
-Below 1, with the same value held, the fit gets worse again: $Pe_0$ = 0.8 has an rms of <<held08_rms:.3f>> and gives <<held08_1421:.2f>>, and 0.7 has <<held07_rms:.3f>>, above the chosen limit of <<rms:.2f>>. So the lower end is between 0.7 and 0.8.
+Below 1, with the same value held, the fit gets worse again: $Pe_0$ = 0.8 has an rms of <<held08_rms:.3f>> and gives <<held08_1421:.2f>>, and 0.7 has <<held07_rms:.3f>>, above the chosen limit of <<rms:.2f>>. So, with this value held, the lower end is between 0.7 and 0.8.
 The simulated values (<<s1:.2f>>, <<s2:.2f>> and <<s3:.2f>>) are above it, which is no success of the model: any larger value would be too.
 Augier et al. obtained $D_L$ "by the method of Han (1985)" (p. 1058), who fitted the velocity as well; whether they did so too we did not find. With its velocity taken as known the model gives <<known_1421_min:.2f>> to <<known_1421_max:.2f>> at 1421, below the simulated value, and <<known_5638_min:.2f>> to <<known_5638_max:.2f>> at 5638.
 All values with an rms below <<rms:.2f>> are above the correlation's (<<corr_1421:.2f>> at Sc 700). So in this model the short bed accounts for a part of the gap, or all of it.
-The variant with $n$ = 1 (exchange by diffusion) fits clearly worse (rms <<rms_n1:.2f>>). More extra spread than 5 d is unlikely: the manifold held the liquid of <<manifold_d:.0f>> d of bed (p. 283; our inference).
+The variant with $n$ = 1 (exchange by diffusion) fits clearly worse (rms <<rms_n1:.2f>>). More extra spread than 5 d is unlikely: only 3 mm of water was left in the inlet manifold before it was filled with the salt solution (p. 283), as much liquid as in <<manifold_d:.0f>> d of bed (our inference).
 The three highest flow rates are above the measured ones and are not judged. Above $Pe_p$ 5000 ($Pe_m$ <<pm5k:,.0f>>) Han et al. write that "it is possible that we have not achieved the final value of $D^*_{xx}$ even at the last probe location" (p. 284); 7608 is just above that.
 
 **At $Pe_m$ 70** the criterion is met (at least <<c6_low:.2f>>), and Han et al. write that "for $Pe_p < 10^3$ the values of $D^*_{xx}$ are nearly identical for all values of $x = L$" (p. 284; with their Eq. 5 that is $Pe_m$ below <<pm3:,.0f>>, and Delgado writes $Pe_m$ < 700, p. 283). So the length is not expected to matter there.
@@ -447,7 +447,7 @@ The measurements disagree among themselves there (R2; Jacques and Vermeulen <<jl
 
 **What speaks against the length as the only reason.** Maier et al. saw without a wall that $D_L$ "reaches an asymptote" after about 3 particle diameters of travel "for all values of Pe" (p. 2075), with the tracer spread through all the liquid at the start.
 Delgado's Table 1 has remarks on the bed length for <<n_all>> studies besides Han et al.: <<n_no>> state no effect, <<n_yes>> state one. Among these, Hiby found a lower $D_L$ in beds shorter than 10 column diameters, and Otake and Kunugita, with rings and saddles, a $Pe_L$ that grows with the length (more spreading in a shorter bed).
-Han et al. write that in "several of these previous studies" (those of their Table 1) their length criterion "is either marginally satisfied, or not satisfied at all" (p. 279).
+Han et al. write that in "several of these previous studies" (those of their Table 1) their first, stricter criterion (Eq. 4, "much greater than" instead of the 0.3 of p. 284) "is either marginally satisfied, or not satisfied at all" (p. 279).
 
 Koch and Brady write that the growth of $D_L$ with time that Han et al. observed can be explained by the time that the diffusive layer on the particles and the solute held in closed streamlines need to reach their long-time behaviour (p. 421).""",
     rms=CFG.rms_limit, N=len(Lh), pm3=1000 * (1 - CFG.eps_han) / CFG.eps_han, pm5k=5000 * (1 - CFG.eps_han) / CFG.eps_han, s70=sim[0], s1=sim[1], s2=sim[2], s3=sim[3], pe_inf_corr=M.PE_INF_CORR, corr_1421=M.delgado(1421.0, CFG.Sc),
@@ -644,7 +644,7 @@ say("""- **For a long column of liquid use `axial_peclet(Pe_m, Sc)`** (Delgado's
   It is for random, well-packed spheres in columns much wider than the particles: the measured columns of 1 and 2 cm in R2 (about <<w1:.0f>> and <<w2:.0f>> particle diameters) have <<columns_min:.2f>> to <<columns_max:.2f>> of its $Pe_L$. It raises an error outside the points measured at nearby Schmidt numbers; above Sc 1930 no points were measured and it refuses.
 - **A bed is long** when $(L/d)(1/Pe_m)((1-\\varepsilon)/\\varepsilon)^2 \\ge 0.3$, that is, at porosity 0.37, for $L/d$ of at least about <<crit_coef:.2f>> $Pe_m$. For a shorter bed **`fitted_axial_peclet(L_over_d, Pe_m)`** gives what a fit of plain dispersion would report,
   by the baseline model of R3. It holds for beds like that of Han et al. (Sc near 560, 73 to 422 particle diameters, $Pe_m$ 1,400 to about 12,000) and has no Schmidt number in it.
-  At 73.4 d the range ends at $Pe_m$ <<r73:,.0f>>, and there the model is on average <<dev_73_mean:.0%>> above the measured $Pe_L$. For a bed shorter than 73 d the page has no value to offer: at 16.4 d and $Pe_m$ 1421 the variants of R3 run from <<span_1421_min:.1f>> to <<pe0_50_1421:.1f>>.
+  At 73.4 d the range ends at $Pe_m$ <<r73:,.0f>>, and over the <<_dev_73_n>> flow rates measured there the model is <<dev_73_min:.0%>> to <<dev_73_max:.0%>> above the measured $Pe_L$, most at the highest. For a bed shorter than 73 d the page has no value to offer: at 16.4 d and $Pe_m$ 1421 the variants of R3 that fit run from <<span_1421_min:.1f>> to <<pe0_50_1421:.1f>>.
   Below $Pe_m$ 1,400, where the fitted points begin, it refuses: use the correlation, and expect the scatter shown in R2 at low flow: below $Pe_m$ 900 the bed of Han et al. (Sc 560) has <<han422_low_ratio_min:.1f>> to <<han422_low_ratio_max:.1f>> times the correlation's $Pe_L$ at 422 d. Between 422 d and the criterion the page has no tested value: a bed of 600 d at $Pe_m$ 8,000 and porosity 0.40 gives
   <<example:.2f>> against 0.3, and if its dispersion grows with length as Han et al. found, the correlation overstates its spreading.
 - **Do not carry a coefficient from a short simulated bed without wall into a column model.** Compare it with the correlation first.

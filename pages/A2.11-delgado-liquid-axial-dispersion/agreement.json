@@ -230,6 +230,16 @@
       "value": 0.09651731118907217,
       "rtol": 1e-05
     },
+    "dev_73_min": {
+      "kind": "value",
+      "value": 0.051134014390241234,
+      "rtol": 1e-05
+    },
+    "dev_73_max": {
+      "kind": "value",
+      "value": 0.195842752171419,
+      "rtol": 1e-05
+    },
     "dev_73_above": {
       "kind": "exact",
       "value": 5
@@ -1182,6 +1192,22 @@
       "sensitivity: velocity taken as known in the fits"
     ],
     "dev_73_mean": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
+    ],
+    "dev_73_min": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
+    ],
+    "dev_73_max": [
       "competing variant: only n = 1 with a constant held fraction",
       "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
       "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",

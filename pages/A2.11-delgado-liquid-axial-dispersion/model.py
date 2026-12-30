@@ -825,7 +825,8 @@ def study_length(cfg, data):
     m = first
     near = np.isclose(m.L, HAN_D[2])
     model_at = m._measured(m.x)[near]
-    out["dev_73_mean"] = float(np.mean(model_at / m.Pe_L[near] - 1.0))
+    dev = model_at / m.Pe_L[near] - 1.0
+    out |= {"dev_73_mean": float(dev.mean()), "dev_73_min": float(dev.min()), "dev_73_max": float(dev.max())}
     out["dev_73_above"] = int(np.sum(model_at > m.Pe_L[near]))
     out["_dev_73_n"] = int(near.sum())
     ratio = m.predict(HAN_D[3], m.Pe_m[near]) / m.predict(HAN_D[2], m.Pe_m[near])
