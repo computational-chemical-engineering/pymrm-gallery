@@ -13,7 +13,7 @@ import warnings
 
 import numpy as np
 from scipy.integrate import ODEintWarning, odeint, solve_bvp, solve_ivp
-from scipy.optimize import brentq, minimize, minimize_scalar
+from scipy.optimize import brentq, minimize, minimize_scalar, root
 
 from pymrm import (NumJac, construct_convflux_upwind, construct_div, construct_grad, newton)
 from pymrm.checks import find_roots, observed_orders
@@ -371,7 +371,7 @@ def score(reading, curves, shift=0.0, tau_shift=0.0):
     return out
 
 
-MULTIPLIERS = {                       # the eleven constants, each as keywords of Reading.times
+MULTIPLIERS = {                       # the ten constants, and the three k together, each as keywords of Reading.times
     "all three k": lambda m: dict(k=(m, m, m)),
     "k shift": lambda m: dict(k=(m, 1, 1)), "k FT": lambda m: dict(k=(1, m, 1)),
     "k direct": lambda m: dict(k=(1, 1, m)),
@@ -659,6 +659,13 @@ def study_k18(k18_unit=1e3):
             "k18_direct_min": r[:, 2].min(), "k18_direct_max": r[:, 2].max()}
 
 
+def study_table_differences(k18=TABLE_K18, table4=TABLE4):
+    """R3: the two values of the direct reaction in which Table K.18 differs from Table 4: its water
+    constant a, and its rate constant at 330 degC (mol/(s kg Pa), as read here)."""
+    return {"a_direct_thesis": k18["a"][2], "a_direct_paper": table4["a"][2],
+            "k_direct_330_read": k18["k"][330][2]}
+
+
 def study_bed(factor3=FACTOR3, dissertation=DISSERTATION, X=45.0):
     """R2: catalyst needed for the conversion X with micromol only, over that of the other readings."""
     t = [float(along_conversion(r, X)["tau"][0]) for r in (MICROMOL, factor3, dissertation)]
@@ -773,8 +780,28 @@ def study_gap330(drawn, high=FACTOR3, low=MICROMOL, tau=TAU_LONG):
 
 
 def study_excess(measured, reading=FACTOR3, tau=TAU_LONG):
-    """R4: conversion of the longest bed with ``reading`` above the measured one, at 330 and 360 degC."""
-    return {f"excess_factor3_{t}": plug_flow(reading, tau, T)[0, 0] - measured[t] for t, T in ((330, T330), (360, T360))}
+    """R4: conversion of the longest bed with ``reading`` above the measured one, at 300, 330 and 360 degC."""
+    return {f"excess_factor3_{t}": plug_flow(reading, tau, T)[0, 0] - measured[t]
+            for t, T in ((300, T300), (330, T330), (360, T360))}
+
+
+def study_inlet_pairs(nodes, base=MICROMOL):
+    """Per run: the pair (H2/CO2, residence time factor) with which ``base`` returns the drawn conversion
+    and hydrocarbon yield at each node of the curves of Fig. 3.
+
+    ``nodes`` maps a residence time (g s/cm3) to (conversion, yield of hydrocarbons) in %. Returns
+    ``inlet_pair_ratio_<tau>`` and ``inlet_pair_scale_<tau>``; raises unless two starts agree.
+    """
+    out = {}
+    for tau, (x, y) in nodes.items():
+        def miss(v, tau=tau, x=x, y=y):
+            r = plug_flow(replace(base, feed=feed_with_ratio(math.exp(v[0]))), tau * math.exp(v[1]))[0]
+            return [r[0] - x, r[2] - y]
+        sols = [root(miss, v0, tol=1e-10) for v0 in ((math.log(3.0), 0.0), (math.log(3.5), math.log(1.5)))]
+        if not all(s.success and np.abs(s.fun).max() < 1e-6 for s in sols) or np.abs(sols[0].x - sols[1].x).max() > 1e-5:
+            raise RuntimeError(f"no unique pair at {tau} g s/cm3")
+        out[f"inlet_pair_ratio_{tau:g}"], out[f"inlet_pair_scale_{tau:g}"] = (math.exp(float(u)) for u in sols[0].x)
+    return out
 
 
 def study_pair(curves, a_ft=PAIR_A_FT, b_shift=PAIR_B_SHIFT):
@@ -859,6 +886,9 @@ def _check_range(T_C, ft_multiplier, total_pressure, inlet_h2_co2):
         raise ValueError("total_pressure and inlet_h2_co2 must be positive")
     if abs(total_pressure - 1) > 0.05 or abs(inlet_h2_co2 - 3) > 0.15:
         warnings.warn("the constants were fitted at 1 MPa and H2/CO2 = 3 only", stacklevel=3)
+    if ft_multiplier >= 2.5 and T_C > 310:
+        warnings.warn("a multiplier of 3 returns the paper's curves at 300 degC only; at 330 and 360 degC "
+                      "the longest bed would convert more than was measured", stacklevel=3)
 
 
 # codehealth: allow params -- the full input of the rate laws and the two conditions that limit their use
@@ -881,7 +911,7 @@ def rates(p_CO2, p_CO, p_H2, p_H2O, T_C, ft_multiplier, *, total_pressure, inlet
         alike. 3 gives the paper's calculated curves at 300 degC. It does
         not hold at 330 and 360 degC: the paper's calculated conversion of the longest bed asks for
         about 2.2 and 0.9 there. Check a value against the measured longest bed (21.4 g s/cm3;
-        51.8 % at 330 and 55.9 % at 360 degC, Fig. 2) before use.
+        51.8 % at 330 and 55.9 % at 360 degC, Fig. 2) before use. A value of 2.5 or more above 310 degC warns.
     total_pressure : float
         MPa. A value other than 1 gives a warning; partial pressures that add up to more raise.
     inlet_h2_co2 : float

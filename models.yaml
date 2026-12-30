@@ -5558,7 +5558,7 @@ models:
       Reverse water gas shift, Fischer-Tropsch synthesis and direct hydrogenation of CO2 on a potassium-promoted
       iron catalyst in an isothermal plug-flow bed. The page finds how the printed rate constants must be read (micromol
       instead of mol, and the two constants that form hydrocarbons times 3) to give the curves the paper draws at 300 C, compares them
-      with a second set of constants, credited to the first author, shows that the same recipe fails at 330 and 360 C, and estimates what axial
+      with a second set of constants, credited to the first author, shows that the same recipe overshoots at 330 and 360 C, and estimates what axial
       dispersion does in the laboratory bed.
     section: C
     status: planned

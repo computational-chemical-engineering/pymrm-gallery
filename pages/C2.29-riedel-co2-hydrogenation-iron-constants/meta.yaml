@@ -39,7 +39,7 @@ also_read:
     container: "Industrial & Engineering Chemistry Research 61, 1644"
     note: >
       Article and supporting information. Refits the form of the 2001 model, without the direct reaction, to its own
-      data (article p. 1651; supporting information p. S-9 and Table S5). No remark on Table 4 of 2001.
+      data (article p. 1651; supporting information p. S-9 and Table S5). It does not mention Table 4 of 2001.
 
 origin_not_consulted:
   - authors: ["Riedel, T."]
@@ -82,7 +82,7 @@ adds: >
 
 agreement: >
   At 300 C the constants of Table 4 give the paper's own calculated curves (DIGITISED) when they are read in micromol and
-  the two that form hydrocarbons are multiplied by 3. The same recipe fails at 330 and 360 C, and none of the three readings holds at
+  the two that form hydrocarbons are multiplied by 3. The same recipe overshoots at 330 and 360 C, and none of the three readings holds at
   300, 330 and 360 C together. The values are printed on the page and checked by CI.
 
 caveats: >

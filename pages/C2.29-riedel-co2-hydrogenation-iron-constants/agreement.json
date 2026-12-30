@@ -66,7 +66,7 @@
       "value": 1,
       "margin": 0.3579481184320211,
       "min_margin": 0.05,
-      "note": "of 11 constants refitted alone, 300 C"
+      "note": "of ten constants refitted alone, and the three k together, 300 C"
     },
     "single_ft": {
       "kind": "value",
@@ -512,6 +512,21 @@
       "value": 1.56617268999306,
       "rtol": 0.0001
     },
+    "a_direct_thesis": {
+      "kind": "value",
+      "value": 60.0,
+      "rtol": 1e-05
+    },
+    "a_direct_paper": {
+      "kind": "value",
+      "value": 90.0,
+      "rtol": 1e-05
+    },
+    "k_direct_330_read": {
+      "kind": "value",
+      "value": 1.97e-09,
+      "rtol": 1e-05
+    },
     "inlet_ratio_all": {
       "kind": "value",
       "value": 8.901396833243696,
@@ -521,6 +536,31 @@
       "kind": "value",
       "value": 5.133847092096415,
       "rtol": 0.001
+    },
+    "inlet_pair_ratio_5": {
+      "kind": "value",
+      "value": 2.9197522603082704,
+      "rtol": 0.0001
+    },
+    "inlet_pair_ratio_20": {
+      "kind": "value",
+      "value": 4.16987780782821,
+      "rtol": 0.0001
+    },
+    "inlet_pair_scale_5": {
+      "kind": "value",
+      "value": 2.870188835132866,
+      "rtol": 0.0001
+    },
+    "inlet_pair_scale_20": {
+      "kind": "value",
+      "value": 1.018645706951717,
+      "rtol": 0.0001
+    },
+    "excess_factor3_300": {
+      "kind": "value",
+      "value": 3.0475411063227895,
+      "rtol": 1e-05
     },
     "inlet_ratio_worst": {
       "kind": "bound",
@@ -595,6 +635,9 @@
     ],
     "excess_factor3_360": [
       "15"
+    ],
+    "excess_factor3_300": [
+      "3"
     ]
   },
   "breaks": {
@@ -878,10 +921,34 @@
     "inlet_flow_worst": [
       "inlet refit with the factor 3 already in"
     ],
+    "a_direct_thesis": [
+      "Table K.18 taken as printed: a of the direct reaction 90 and its constant at 330 \u00b0C 19.7e-9"
+    ],
+    "a_direct_paper": [
+      "Table 4 with the water constant a of the direct reaction as in Table K.18"
+    ],
+    "k_direct_330_read": [
+      "Table K.18 taken as printed: a of the direct reaction 90 and its constant at 330 \u00b0C 19.7e-9"
+    ],
+    "inlet_pair_ratio_5": [
+      "inlet pairs per run with the factor 3 already in"
+    ],
+    "inlet_pair_ratio_20": [
+      "inlet pairs per run with the factor 3 already in"
+    ],
+    "inlet_pair_scale_5": [
+      "inlet pairs per run with the factor 3 already in"
+    ],
+    "inlet_pair_scale_20": [
+      "inlet pairs per run with the factor 3 already in"
+    ],
     "excess_factor3_330": [
       "excess over the measured value computed with the micromol only"
     ],
     "excess_factor3_360": [
+      "excess over the measured value computed with the micromol only"
+    ],
+    "excess_factor3_300": [
       "excess over the measured value computed with the micromol only"
     ],
     "pair_worst": [
@@ -901,7 +968,7 @@
     ]
   },
   "rows": {
-    "defined": 42,
-    "recorded": 42
+    "defined": 45,
+    "recorded": 45
   }
 }

@@ -57,7 +57,9 @@ def test_reuse_rates():
             p = F / F.sum()
             return VN * nu @ np.array(M.rates(p[0], max(p[1], 0), p[3], max(p[4], 0), T_C, m,
                                               total_pressure=1.0, inlet_h2_co2=2.978))
-        s = solve_ivp(f, (0, 21.4), feed, method="Radau", rtol=1e-9, atol=1e-12)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")      # the multiplier 3 at 360 degC warns, by design
+            s = solve_ivp(f, (0, 21.4), feed, method="Radau", rtol=1e-9, atol=1e-12)
         return 100 * (1 - s.y[0, s.t.size - 1] / feed[0])
     assert abs(bed(300, 3) - 48.966) < 1e-2
     assert abs(bed(360, 3) - 70.549) < 1e-2
@@ -70,9 +72,13 @@ def test_reuse_rates():
         M.rates(0.2, 0.0, 0.7, 0.0, 300, **ok)              # the multiplier has no default
     with pytest.warns(UserWarning):
         M.rates(0.4, 0.0, 1.2, 0.0, 300, 3, total_pressure=2.0, inlet_h2_co2=3.0)
+    for T_C in (330, 360):
+        with pytest.warns(UserWarning, match="300 degC only"):
+            M.rates(0.24, 0.0, 0.72, 0.0, T_C, 3, **ok)
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         M.rates(0.24, 0.0, 0.72, 0.0, 300, 3, **ok)
+        M.rates(0.24, 0.0, 0.72, 0.0, 360, 0.86, **ok)
 
 
 def test_stored_claim():
