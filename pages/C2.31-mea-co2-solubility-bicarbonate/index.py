@@ -536,9 +536,10 @@ display(Markdown(
 # Aronu et al. (2011, 2012) measured 69 partial pressures at 40, 60 and 80 °C over 15 and 30 wt% MEA. No constant was fitted to them here and the rule was not set on them. They may not
 # be independent of the in-house set, which is in the fit of $K_h$: the authors of both papers are at the same two institutes in Trondheim, and H. F. Svendsen is an author of both.
 #
-# They compare other sets with their own model (p. 6400): the partial pressures of Shen and Li "are in general somewhat high", those of Lee et al. and Jou et al. "are somewhat low", and their own data lie
-# between. They add that Hessen (2010, not read here) "discussed whether the data of Jou et al. (1995) at absorber conditions indicated too low partial pressures". A low pressure at a given loading is a
-# high loading at a given pressure, the direction in which Jou's points differ from the other sets above.
+# At 30 wt% MEA they compare other sets with their own model (p. 6400): the partial pressures of Shen and Li "are in general somewhat high", those of Lee et al. and Jou et al. "are somewhat low", and
+# their own data lie between. The points of Lee et al. on this page are at 15 wt%; there the pressures of Lee et al. are the higher ones at most loadings. Aronu et al. add that Hessen (2010, not read
+# here) "discussed whether the data of Jou et al. (1995) at absorber conditions indicated too low partial pressures", because a model based on these data gave too low pressures compared with pilot plant
+# data. A low pressure at a given loading is a high loading at a given pressure, the direction in which Jou's points differ from the other sets above.
 
 # %%
 _part = {"low": "0.02 to below 0.40", "in": "0.40 to 0.48", "above": "above 0.48"}

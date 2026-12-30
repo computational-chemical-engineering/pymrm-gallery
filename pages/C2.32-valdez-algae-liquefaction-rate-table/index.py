@@ -600,11 +600,23 @@ table(["mean of the 11 runs, biocrude per ash-free mass, wt%", "measured", "calc
                                                                               (STUDY.solid_start(), "calculated"), (REFIT.solid_start(), "calculated"))))
        for a, b in ((M.CPR, M.SCE), (M.CPR, M.NAN), (M.NAN, M.SCE))])
 assert D["refit_cs_mean"] < 0 < D["refit_cn_mean"]
+_runs11 = [(T, t) for T in (300, 350, 400) for t in M.TIMES[T]][1:]
+
+
+def nan21(scale):
+    """C. protothecoides minus Nannochloropsis with 21 wt% carbohydrate for the latter, constants of 2017, solids at the start; scaled to the ash-free mass or not."""
+    solid = [np.r_[np.array([11.0, 53.0, 29.0]) / 0.93, 0, 0, 0], np.r_[np.array([56.0, 9.0, 21.0]) / (0.86 if scale else af[M.NAN]), 0, 0, 0]]
+    return np.array([np.subtract(*(M.batch(REFIT.m(T), x, [t])[0, M.BC] for x in solid)) for T, t in _runs11])
+
+
 display(Markdown(
     f"With the constants of the 2017 paper, from the same measured starts, *C. protothecoides* comes out on average {-D['refit_cs_mean']:.1f} wt% below *Scenedesmus* and {D['refit_cn_mean']:.1f} wt% above *Nannochloropsis* over the {n11} runs, ash-free "
     f"(measured: about {D['k8_measured_1']:.0f} above both); with all of the ash-free alga as solids at the start it lies above both in {D['refit_solid_positive']:.0f} of {n11} runs, by {D['refit_solid_cs_mean']:.1f} and {D['refit_solid_cn_mean']:.1f} wt%. The composition also matters for longer: the spread of the pure feeds after 12 min at 350 °C is {D['refit_spread_350']:.0f} wt% instead of {M.spread(STUDY.m(350), 12.0):.0f} "
     f"(its k3 and k4 at 350 °C are {REFIT.m(350)[3, 4]:.3f} and {REFIT.m(350)[4, 3]:.3f} 1/min, against {STUDY.m(350)[3, 4]:.2f} and {STUDY.m(350)[4, 3]:.2f}). "
-    "The 2017 paper does not print the start it used (main text searched), so this is no judgement of its fit; for the data of 2014 it reports a sum of squares "
+    f"The 2017 paper lists 21 wt% carbohydrate for *Nannochloropsis* (Table 1, p. 145), where the 2014 paper prints 32, used here. With 21 the three classes and the ash add to 89 wt%, and with solids at the start *C. protothecoides* minus *Nannochloropsis* is {nan21(False).mean():+.1f} wt% "
+    f"with the classes as listed (in place of {D['refit_solid_cn_mean']:+.1f}) and {nan21(True).mean():+.1f} (above zero in {(nan21(True) > 0).sum()} of {n11} runs) with the classes scaled to the ash-free mass. "
+    "The main text of the 2017 paper does not print the start of its fit (the supplement was not read), so this is no judgement of that fit. The contours of its Fig. 4 (p. 148), for four hypothetical algae, agree with a start as solids only "
+    "(12 points at 60 min, compared by eye). For the data of 2014 the paper reports a sum of squares "
     "\"similar to the performance with the parameters in Valdez et al. (2014)\" (p. 146). "
     "Its conclusion on lipid-rich algae, \"HTL of microalgae D gives the highest biocrude yields\" (50 wt%, p. 149), is a calculated statement on four hypothetical compositions; "
     "the paper adds that their composition \"had just a modest effect on the maximum biocrude yields obtainable from HTL\"."))
@@ -627,6 +639,7 @@ table(["biocrude spread, wt%", "350 °C, closed form", "350 °C, pymrm", "400 °
 pl = max(abs(np.diff([M.tube_exact(STUDY.m(T), 12.0, 1.0, x)[4] for x in M.PURE[:2]])[0]) for T in (350, 400))
 FEEDS3 = [np.r_[100 * M.fractions(comp[a]), 0, 0, 0] for a in M.ALGAE]
 tube3 = max(np.ptp([M.tube_exact(STUDY.m(T), 12.0, 1.0, x)[4] for x in FEEDS3]) for T in (350, 400))
+tube3_m = [np.ptp([M.tube_exact(STUDY.m(T), 12.0, 1.0, STUDY.x0(a, T) / af[a])[4] for a in M.ALGAE]) for T in (350, 400)]
 HOT = [(T, r, e) for T in (350, 400) for r in ("component", "printed") for e in ("printed", "aqueous")]
 plug_forms = max(STUDY.tube_spread(T, np.inf, role=r, eq5=e) for T, r, e in HOT)
 mixed_forms = min(STUDY.tube_spread(T, 1.0, role=r, eq5=e) for T, r, e in HOT)
@@ -635,7 +648,7 @@ display(Markdown(
     f"In plug flow the composition moves the calculated biocrude by at most {D['k10_plug']:.1f} wt% after 12 min; with strong mixing (Pe 1) by {D['k10_mixed']:.1f} to {mixed_max:.1f}. "
     f"With the other form of Eq. 5, or with the printed labels, the plug-flow spread stays below {np.ceil(10 * plug_forms) / 10:.1f} wt% and the spread at Pe 1 above {np.floor(10 * mixed_forms) / 10:.1f}. "
     f"Most of the spread is carbohydrate that has not reacted yet: at Pe 1 protein and lipid differ by at most {pl:.1f} wt%. "
-    f"Two algae that start as solids differ by less than the pure classes: the three algae of the paper by at most {tube3:.1f} wt% at Pe 1. "
+    f"Two algae that start as solids differ by less than the pure classes: the three algae of the paper by at most {tube3:.1f} wt% at Pe 1. From their measured starts they differ by {tube3_m[0]:.1f} (350 °C) and {tube3_m[1]:.1f} wt% (400 °C) of the ash-free mass. "
     f"At Pe 1 and 350 °C about {M.SIGMA / STUDY.tube_spread(350, 1.0):.2f} of the ash-free mass must change from carbohydrate to protein to move the biocrude by 3.1 wt%. "
     f"By the same linear kinetics no mixing can make two feeds differ more than they do at their worst moment in the batch."))
 
@@ -848,8 +861,8 @@ display(Markdown(
     f"(*C. protothecoides* at 20 min gives {ex[300]:.0f}, {ex[350]:.0f} and {ex[400]:.0f} wt% at 300, 350 and 400 °C; the two neighbours are no bounds). The paper of 2017 gives a rule, with other constants: `arrhenius_constants` returns them at any "
     f"temperature from 250 to 400 °C and `batch_yields_arrhenius` uses them ({y325:.0f} wt% biocrude for *C. protothecoides* at 325 °C and 20 min). From the measured starts their biocrude lies {min(rms17):.1f} to {max(rms17):.1f} wt% (rms) "
     f"from the measured biocrude of the three algae (section 4), and *C. protothecoides* comes out on average above *Nannochloropsis* but below *Scenedesmus*. The ranking depends on the start: with all of the ash-free alga "
-    f"as solids at the start it comes out above both in {D['refit_solid_positive']:.0f} of {n11} runs (300 °C from 20 min, 350 and 400 °C), by {D['refit_solid_cs_mean']:.1f} and {D['refit_solid_cn_mean']:.1f} wt% (measured {D['k8_measured_1']:.1f} and {D['k8_measured_2']:.1f}). "
-    f"The 2017 paper does not print its start. On 133 published biocrude yields that were not in the fit (algae, cyanobacteria and mixtures of model compounds) it reports R² = 0.45 for these constants and 0.19 for those of 2014 (p. 148); "
+    f"as solids at the start and the compositions of the 2014 paper it comes out above both in {D['refit_solid_positive']:.0f} of {n11} runs (300 °C from 20 min, 350 and 400 °C), by {D['refit_solid_cs_mean']:.1f} and {D['refit_solid_cn_mean']:.1f} wt% (measured {D['k8_measured_1']:.1f} and {D['k8_measured_2']:.1f}). "
+    f"The main text of the 2017 paper does not print the start of its fit; the contours of its Fig. 4 agree with a start as solids only. On 133 published biocrude yields that were not in the fit (algae, cyanobacteria and mixtures of model compounds) it reports R² = 0.45 for these constants and 0.19 for those of 2014 (p. 148); "
     f"it does not say in which order it read the rows of the 2014 table (main text read).\n"
     "- **Do not use it** below 10 min (20 min at 250 °C), or as evidence that lipid gives more or less biocrude."))
 

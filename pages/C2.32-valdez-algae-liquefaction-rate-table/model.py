@@ -497,7 +497,7 @@ class Study:
             "k2_miss_fig2": curves,
             "k10_mixed_max": lambda: max(self.tube_spread(T, self.cfg.mixed_Pe) for T in (350, 400)),
             "tube3_max": lambda: max(float(np.ptp([tube_exact(self.m(T), self.cfg.tube_time, self.cfg.mixed_Pe,
-                                                              np.r_[100 * fractions(self.d.composition[a]), 0, 0, 0])[BC] for a in ALGAE]))
+                                                              np.r_[100 * fractions(self.d.composition[a]), 0, 0, 0])[4] for a in ALGAE]))
                                      for T in (350, 400)),
             "order_diff_hot": lambda: max(float(np.abs(batch(self.m(T, "component"), PURE, [t])[:, 0, BC]
                                                        - batch(self.m(T, "printed"), PURE, [t])[:, 0, BC]).max())

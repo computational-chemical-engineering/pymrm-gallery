@@ -870,7 +870,7 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 # Willauer et al. (2013, Table 2, p. 61) take the activation energies, $a$, $b$ and the $k_0$ of the shift from the paper; they print the latter as $1.51\times10^7$, the number of
 # Table 4, in mol/s. With the $k_0$ of the paper for the Fischer-Tropsch reaction their model gave too much hydrocarbon, so they fitted it to their own measurements at 300 °C on a K/Mn/Fe
 # catalyst: $1.29\times10^3$, "five orders of magnitude smaller than that reported by Riedel et al.", which they call "somewhat surprising", because the
-# conversion, selectivities and yields that they measured are higher than those of Riedel et al. They name differences between the catalysts as a possible reason. This is no test of the readings on this page: the catalyst is another
+# CO2 conversion and the selectivities and yields of CO and C2 to C5+ that they measured are higher than those of Riedel et al. at similar space velocity, temperature and pressure. They name differences between the catalysts as a possible reason. This is no test of the readings on this page: the catalyst is another
 # one, the shift constant was not changed, and the printed unit differs.
 #
 # Riedel's dissertation (2002) and Panzone et al. could not be read, so this page does not say which constants they used or in which unit. Crossref lists no correction to the paper (30 December 2026).
