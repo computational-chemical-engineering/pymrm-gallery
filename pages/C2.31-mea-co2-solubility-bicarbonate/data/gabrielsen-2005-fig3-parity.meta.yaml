@@ -1,0 +1,33 @@
+dataset_id: gabrielsen-2005-fig3-parity
+title: 'Fig. 3 of Gabrielsen et al. (2005): calculated against experimental CO2 pressure for MEA'
+status: complete
+source:
+  authors:
+  - Gabrielsen, J.
+  - Michelsen, M. L.
+  - Stenby, E. H.
+  - Kontogeorgis, G. M.
+  year: 2005
+  title: A Model for Estimating CO2 Solubility in Aqueous Alkanolamines
+  container: Industrial & Engineering Chemistry Research 44 3348-3354
+  doi: 10.1021/ie048857i
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 3, journal page 3351 (calculated pressure on the vertical axis)
+  tool: pdfimages (embedded 600 ppi bitmaps), numpy and scipy template matching (dig_gab.py, dig_run.py, kept in the private notes)
+  procedure: As for Figs. 1 and 2, with an isolated cross as template.
+  resolution: 1 px = 1.2 % in both pressures
+  estimated_error: 1.5 %
+  completeness: 85 crosses found of the 90 points stated on p. 3350; overlapping crosses are counted once
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+conditions: all MEA data of the regression
+columns:
+- name: p_exp_kPa
+  unit: kPa
+  description: experimental CO2 pressure (horizontal axis)
+- name: p_calc_kPa
+  unit: kPa
+  description: calculated CO2 pressure (vertical axis)

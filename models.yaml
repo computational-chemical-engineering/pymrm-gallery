@@ -5552,6 +5552,40 @@ models:
       printed, and the three supplier points cannot be tested.
     related: [C2.3, C2.19, C2.26, J4.6]
 
+  - id: C2.31
+    slug: mea-co2-solubility-bicarbonate
+    title: "CO2 solubility in MEA at high loading: the formula of Gabrielsen et al. (2005) with bicarbonate added"
+    description: >
+      The explicit formula of Gabrielsen, Michelsen, Stenby and Kontogeorgis (2005) for the CO2 pressure over
+      monoethanolamine counts carbamate only, so its loading stays below 0.5 mol CO2 per mol amine. The page compares the
+      loading at a given pressure with five sets of measurements, adds the return of carbamate to bicarbonate with one more
+      equilibrium constant, and shows in an isothermal countercurrent absorber what the difference does to the
+      least solvent rate and to the height.
+    section: C
+    status: planned
+    page: pages/C2.31-mea-co2-solubility-bicarbonate/
+    tier: T1
+    priority: P1
+    structures: [S7]
+    phases: [gas-liquid]
+    reference:
+      authors: ["Gabrielsen, J.", "Michelsen, M. L.", "Stenby, E. H.", "Kontogeorgis, G. M."]
+      year: 2005
+      container: "Industrial & Engineering Chemistry Research 44, 3348-3354"
+      doi: 10.1021/ie048857i
+    reference_secondary:
+      authors: ["Tobiesen, F. A.", "Svendsen, H. F.", "Juliussen, O."]
+      year: 2007
+      container: "AIChE Journal 53, 846-865"
+      doi: 10.1002/aic.11133
+    predicts: [CO2 loading of an MEA solution at a given CO2 pressure, least solvent rate of a CO2 absorber, CO2 capture against solvent rate]
+    pymrm_api: [construct_div, construct_convflux_upwind, construct_coefficient_matrix, newton, checks.check_jacobian, checks.find_roots]
+    data: {tier: 4, method: digitised, status: complete, note: "Points of five data sets, four read from figures (Hoff 2003; Tobiesen et al. 2007) and one from the NIST ThermoML archive; Tables E1 and E2 of Tobiesen et al. as printed"}
+    note: >
+      Read from the page images. The paper prints its parameters but no measured value as a number. Its sentence on the
+      direction of the misfit (p. 3351) and its Fig. 3 point in opposite directions; the page follows the figure.
+    related: [C2.24, C2.25, F3.5, F3.9]
+
   - id: D1.1
     slug: froment-fixed-bed-ladder
     title: "Five fixed-bed models on one reactor: how much each transport step shifts the feed limit"
