@@ -1,0 +1,26 @@
+dataset_id: valdez2014-table1-composition
+title: "Table 1 of Valdez, Tocco and Savage (2014): protein, carbohydrate, lipid and ash of three algae"
+status: complete
+source:
+  authors: ["Valdez, P. J.", "Tocco, V. J.", "Savage, P. E."]
+  year: 2014
+  title: "A general kinetic model for the hydrothermal liquefaction of microalgae"
+  container: "Bioresource Technology 163, 123-127"
+  doi: 10.1016/j.biortech.2014.04.013
+  access: >
+    Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no table image is reproduced)"
+acquisition:
+  method: transcribed
+  figure: "Table 1, journal page 125"
+  resolution: "as printed"
+  operator: "Claude Opus 5.6 (assisted), read from the page image"
+  date: 2026-12-30
+  estimated_error: "none beyond the printed digits (whole wt%)"
+conditions: "wt% of the dry alga; carbohydrate by difference (p. 124)"
+columns:
+  - {name: alga, unit: "-", description: "species"}
+  - {name: protein_wt_pct, unit: "wt%", description: "protein"}
+  - {name: carbohydrate_wt_pct, unit: "wt%", description: "carbohydrate, by difference"}
+  - {name: lipid_wt_pct, unit: "wt%", description: "lipid"}
+  - {name: ash_wt_pct, unit: "wt%", description: "ash"}

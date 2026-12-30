@@ -1,0 +1,11 @@
+path,reaction,k_250,k_300,k_350,k_400
+"1,p",Protein to AP,0.095,0.20,0.28,0.33
+"1,l",Lipid to AP,0.15,0.35,0.35,0.35
+"1,c",Carb to AP,0.25,0.35,0.35,0.35
+"2,p",Protein to Biocrude,0.13,0.13,0.28,0.32
+"2,l",Lipid to Biocrude,0.031,0.11,0.33,0.35
+"2,c",Carb to Biocrude,0.00010,0.00010,0.0010,0.0032
+3,Biocrude to AP,0.0044,0.14,0.30,0.35
+4,AP to Biocrude,0.003,0.12,0.26,0.26
+5,AP to Gas,0.00010,0.00040,0.0014,0.0014
+6,Biocrude to Gas,0.00010,0.00020,0.00090,0.0053

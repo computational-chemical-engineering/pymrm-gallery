@@ -1,0 +1,30 @@
+dataset_id: valdez2014-table2-yields
+title: "Table 2 of Valdez, Tocco and Savage (2014): measured yields of two algae"
+status: complete
+source:
+  authors: ["Valdez, P. J.", "Tocco, V. J.", "Savage, P. E."]
+  year: 2014
+  title: "A general kinetic model for the hydrothermal liquefaction of microalgae"
+  container: "Bioresource Technology 163, 123-127"
+  doi: 10.1016/j.biortech.2014.04.013
+  access: >
+    Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no table image is reproduced)"
+acquisition:
+  method: transcribed
+  figure: "Table 2, journal page 125"
+  resolution: "as printed"
+  operator: "Claude Opus 5.6 (assisted), read from the page image"
+  date: 2026-12-30
+  estimated_error: "none beyond the printed digits"
+conditions: >
+  Batch, 15 wt% slurry, 250 to 400 C, 10 to 90 min. Yields in wt% of the dry alga; solids include the ash; aqueous-phase
+  products by difference (p. 124). The row without a temperature is the extraction at ambient conditions, time 0.
+columns:
+  - {name: alga, unit: "-", description: "species"}
+  - {name: T_C, unit: "degC", description: "temperature; empty for the ambient row"}
+  - {name: t_min, unit: "min", description: "time"}
+  - {name: product, unit: "-", description: "solids (with ash), aqueous, biocrude or gas"}
+  - {name: yield_wt_pct, unit: "wt%", description: "printed yield; empty where the paper prints a dash"}
+  - {name: sd_wt_pct, unit: "wt%", description: "printed standard deviation of three runs (350 C only)"}
+  - {name: printed, unit: "-", description: "value, or not measurable (the dash of the table)"}

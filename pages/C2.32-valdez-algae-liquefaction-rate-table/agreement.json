@@ -1,0 +1,754 @@
+{
+  "page": "C2.32",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "k1_ratio_250": {
+      "kind": "bound",
+      "value": 6.661282594113596,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k1_ratio_300": {
+      "kind": "bound",
+      "value": 2.9119326861291004,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k2_miss_250": {
+      "kind": "bound",
+      "value": 1.702695552229649,
+      "max": 2.0,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k2_miss_300": {
+      "kind": "bound",
+      "value": 1.2455247311154523,
+      "max": 2.0,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k2_miss_fig2": {
+      "kind": "bound",
+      "value": 1.701403414437408,
+      "max": 2.0,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k3_rank": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.7198046971950207,
+      "min_margin": 0.5,
+      "note": "margin: rms of the next order over the first, minus 1"
+    },
+    "k3_next": {
+      "kind": "bound",
+      "value": 1.7198046971950207,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k4_component": {
+      "kind": "bound",
+      "value": 0.4630117839093799,
+      "max": 1.0,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k4_printed": {
+      "kind": "bound",
+      "value": 6.847604851416392,
+      "min": 5.0,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k5_max": {
+      "kind": "bound",
+      "value": 0.8829504785689508,
+      "max": 3.1,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k6_latest": {
+      "kind": "bound",
+      "value": 10.838052222739906,
+      "max": 12.0,
+      "basis": "chosen",
+      "unit": "min",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k7_fade_300": {
+      "kind": "bound",
+      "value": 29.297654338795002,
+      "min": 25.0,
+      "max": 35.0,
+      "basis": "chosen",
+      "unit": "min",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k8_measured_1": {
+      "kind": "bound",
+      "value": 6.879963095983398,
+      "min": 6.2,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k8_measured_2": {
+      "kind": "bound",
+      "value": 6.894954197780939,
+      "min": 6.2,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k8_drawn_1": {
+      "kind": "bound",
+      "value": -0.10597603435587773,
+      "min": -1.55,
+      "max": 1.55,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k8_drawn_2": {
+      "kind": "bound",
+      "value": -1.0320988400802145,
+      "min": -1.55,
+      "max": 1.55,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k8_positive_1": {
+      "kind": "bound",
+      "value": 11.0,
+      "min": 11.0,
+      "basis": "chosen",
+      "unit": "runs of 11",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k8_positive_2": {
+      "kind": "bound",
+      "value": 11.0,
+      "min": 11.0,
+      "basis": "chosen",
+      "unit": "runs of 11",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "refit_solid_positive": {
+      "kind": "bound",
+      "value": 11.0,
+      "min": 11.0,
+      "basis": "chosen",
+      "unit": "runs of 11",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "order_diff_hot": {
+      "kind": "bound",
+      "value": 0.4569206392213019,
+      "max": 0.5,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "tube3_max": {
+      "kind": "bound",
+      "value": 0.48826429730563525,
+      "max": 0.5,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "rival_rank": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 1.7349887521931429,
+      "min_margin": 0.5,
+      "note": "margin: rms of the next order over the first, minus 1, with one carbohydrate fraction for all algae"
+    },
+    "k8_calc_max": {
+      "kind": "bound",
+      "value": 2.421561681060794,
+      "max": 3.0,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "bound_250_round": {
+      "kind": "bound",
+      "value": 0.02989691443692632,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k9_order": {
+      "kind": "bound",
+      "value": 1.0006671620361378,
+      "min": 0.99,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "first-order upwind; the order farthest from 1.02"
+    },
+    "k9_gap": {
+      "kind": "bound",
+      "value": 1.1668940686604401e-05,
+      "max": 0.001,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k10_plug": {
+      "kind": "bound",
+      "value": 2.025467766994545,
+      "max": 3.1,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k10_mixed": {
+      "kind": "bound",
+      "value": 7.738507365948159,
+      "min": 6.2,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k11_aqueous": {
+      "kind": "bound",
+      "value": 1.1748987667292283,
+      "max": 1.5,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k11_printed_form": {
+      "kind": "bound",
+      "value": 3.796678858570864,
+      "min": 2.0,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "sum_of_lumps": {
+      "kind": "bound",
+      "value": 1.9895196601282805e-13,
+      "max": 1e-09,
+      "basis": "identity",
+      "structural": true,
+      "note": "Eqs. 1 to 6 conserve the sum by construction"
+    },
+    "bound_250": {
+      "kind": "value",
+      "value": 0.026782676492638175,
+      "rtol": 0.005
+    },
+    "bound_300": {
+      "kind": "value",
+      "value": 0.036883167401239994,
+      "rtol": 0.02
+    },
+    "left_250": {
+      "kind": "value",
+      "value": 0.1809004749219787,
+      "rtol": 0.02
+    },
+    "left_300": {
+      "kind": "value",
+      "value": 0.10820989491424123,
+      "rtol": 0.02
+    },
+    "slow_rate": {
+      "kind": "value",
+      "value": 0.030911839954055192,
+      "rtol": 0.02
+    },
+    "slow_share": {
+      "kind": "value",
+      "value": 0.3262655563696856,
+      "rtol": 0.02
+    },
+    "miss_printed_250": {
+      "kind": "value",
+      "value": 19.099662028716217,
+      "rtol": 0.02
+    },
+    "miss_printed_300": {
+      "kind": "value",
+      "value": 7.742174803116031,
+      "rtol": 0.02
+    },
+    "rms_250_component": {
+      "kind": "value",
+      "value": 3.921753778591616,
+      "rtol": 0.02
+    },
+    "rms_250_printed": {
+      "kind": "value",
+      "value": 4.804704257160567,
+      "rtol": 0.02
+    },
+    "rms_300_component": {
+      "kind": "value",
+      "value": 4.002263882777373,
+      "rtol": 0.02
+    },
+    "rms_300_printed": {
+      "kind": "value",
+      "value": 4.238811408478578,
+      "rtol": 0.02
+    },
+    "squares_component": {
+      "kind": "value",
+      "value": 1471.14783158606,
+      "rtol": 0.02
+    },
+    "squares_printed": {
+      "kind": "value",
+      "value": 1319.0791776895517,
+      "rtol": 0.02
+    },
+    "fade_earliest": {
+      "kind": "value",
+      "value": 9.448492326777789,
+      "rtol": 0.02
+    },
+    "spread_12": {
+      "kind": "value",
+      "value": 2.156080833187609,
+      "rtol": 0.02
+    },
+    "pair_350": {
+      "kind": "value",
+      "value": 7.0,
+      "rtol": 0.02
+    },
+    "pair_350_se": {
+      "kind": "value",
+      "value": 2.3979157616563596,
+      "rtol": 0.02
+    },
+    "nan_400_1min": {
+      "kind": "value",
+      "value": 21.408775319830102,
+      "rtol": 0.02
+    },
+    "bound_300_round": {
+      "kind": "value",
+      "value": 0.04076220397836621,
+      "rtol": 0.02
+    },
+    "round_spread_12": {
+      "kind": "value",
+      "value": 2.297870413813252,
+      "rtol": 0.02
+    },
+    "round_fade": {
+      "kind": "value",
+      "value": 11.02710584339665,
+      "rtol": 0.02
+    },
+    "five_starts": {
+      "kind": "value",
+      "value": 2.0254677669945433,
+      "rtol": 0.02
+    },
+    "pe_limit_350": {
+      "kind": "value",
+      "value": 25.85460987257157,
+      "rtol": 0.02
+    },
+    "pe_limit_400": {
+      "kind": "value",
+      "value": 10.180240890467879,
+      "rtol": 0.02
+    },
+    "pair_350_af": {
+      "kind": "value",
+      "value": 5.654222544400151,
+      "rtol": 0.02
+    },
+    "pair_350_se_af": {
+      "kind": "value",
+      "value": 2.663296305423365,
+      "rtol": 0.02
+    },
+    "k11_all": {
+      "kind": "value",
+      "value": 1.6504628532832655,
+      "rtol": 0.02
+    },
+    "eq5_miss_400": {
+      "kind": "value",
+      "value": 3.796678858570864,
+      "rtol": 0.02
+    },
+    "order_cp_250_component": {
+      "kind": "value",
+      "value": 26.17401178390938,
+      "rtol": 0.02
+    },
+    "order_cp_250_printed": {
+      "kind": "value",
+      "value": 18.863395148583606,
+      "rtol": 0.02
+    },
+    "order_shift_250": {
+      "kind": "value",
+      "value": 7.310616635325772,
+      "rtol": 0.02
+    },
+    "refit_carb_250": {
+      "kind": "value",
+      "value": 0.025893681822788523,
+      "rtol": 0.02
+    },
+    "refit_carb_300": {
+      "kind": "value",
+      "value": 0.0868525926035299,
+      "rtol": 0.02
+    },
+    "refit_cs_mean": {
+      "kind": "value",
+      "value": -1.4855800577288605,
+      "rtol": 0.02
+    },
+    "refit_cn_mean": {
+      "kind": "value",
+      "value": 2.344106784989523,
+      "rtol": 0.02
+    },
+    "refit_rms_250": {
+      "kind": "value",
+      "value": 5.882891779456449,
+      "rtol": 0.02
+    },
+    "refit_rms_400": {
+      "kind": "value",
+      "value": 7.824049264704239,
+      "rtol": 0.02
+    },
+    "refit_spread_350": {
+      "kind": "value",
+      "value": 33.04844847776775,
+      "rtol": 0.02
+    },
+    "refit_solid_cs_mean": {
+      "kind": "value",
+      "value": 1.659881609340259,
+      "rtol": 0.02
+    },
+    "refit_solid_cn_mean": {
+      "kind": "value",
+      "value": 1.2812433017522984,
+      "rtol": 0.02
+    },
+    "rival_miss": {
+      "kind": "value",
+      "value": 0.5487521541570999,
+      "rtol": 0.02
+    },
+    "k10_mixed_max": {
+      "kind": "value",
+      "value": 9.374948354791101,
+      "rtol": 0.02
+    }
+  },
+  "quoted": {
+    "bound_250_round": [
+      "at most 3 %"
+    ],
+    "left_250": [
+      "18 %"
+    ],
+    "k2_miss_250": [
+      "at most 2"
+    ],
+    "k2_miss_300": [
+      "at most 2"
+    ],
+    "k8_calc_max": [
+      "at most 3"
+    ],
+    "k8_measured_1": [
+      "7"
+    ],
+    "k8_measured_2": [
+      "7"
+    ],
+    "rms_250_component": [
+      "3.9"
+    ],
+    "rms_250_printed": [
+      "4.8"
+    ],
+    "slow_rate": [
+      "0.031"
+    ],
+    "order_cp_250_component": [
+      "26"
+    ],
+    "order_cp_250_printed": [
+      "19"
+    ]
+  },
+  "breaks": {
+    "k1_ratio_250": [
+      "the two row orders exchanged"
+    ],
+    "k1_ratio_300": [
+      "the two row orders exchanged"
+    ],
+    "k2_miss_250": [
+      "the two row orders exchanged",
+      "k2p and k2l exchanged in the component order"
+    ],
+    "k2_miss_300": [
+      "the two row orders exchanged",
+      "k2p and k2l exchanged in the component order"
+    ],
+    "k2_miss_fig2": [
+      "the two row orders exchanged"
+    ],
+    "k3_rank": [
+      "the two row orders exchanged",
+      "k2p and k2l exchanged in the component order",
+      "orders ranked at 400 \u00b0C only"
+    ],
+    "k3_next": [
+      "the two row orders exchanged",
+      "orders ranked at 400 \u00b0C only"
+    ],
+    "k4_component": [
+      "the two row orders exchanged"
+    ],
+    "k4_printed": [
+      "the two row orders exchanged"
+    ],
+    "k7_fade_300": [
+      "the two row orders exchanged"
+    ],
+    "bound_250": [
+      "the two row orders exchanged"
+    ],
+    "bound_300": [
+      "the two row orders exchanged"
+    ],
+    "miss_printed_250": [
+      "the two row orders exchanged"
+    ],
+    "miss_printed_300": [
+      "the two row orders exchanged"
+    ],
+    "rms_250_component": [
+      "the two row orders exchanged"
+    ],
+    "rms_250_printed": [
+      "the two row orders exchanged"
+    ],
+    "rms_300_component": [
+      "the two row orders exchanged"
+    ],
+    "rms_300_printed": [
+      "the two row orders exchanged"
+    ],
+    "squares_component": [
+      "the two row orders exchanged"
+    ],
+    "squares_printed": [
+      "the two row orders exchanged"
+    ],
+    "order_cp_250_component": [
+      "the two row orders exchanged"
+    ],
+    "order_cp_250_printed": [
+      "the two row orders exchanged"
+    ],
+    "order_shift_250": [
+      "the two row orders exchanged"
+    ],
+    "rival_miss": [
+      "the two row orders exchanged",
+      "Table 1 fractions in place of one carbohydrate fraction for all algae (sensitivity)"
+    ],
+    "rival_rank": [
+      "the two row orders exchanged"
+    ],
+    "k5_max": [
+      "measured biocrude of one run only (C. protothecoides, first time)"
+    ],
+    "k6_latest": [
+      "k3 and k4 ten times smaller"
+    ],
+    "fade_earliest": [
+      "k3 and k4 ten times smaller"
+    ],
+    "spread_12": [
+      "k3 and k4 ten times smaller"
+    ],
+    "nan_400_1min": [
+      "k3 and k4 ten times smaller"
+    ],
+    "k8_calc_max": [
+      "k3 and k4 ten times smaller"
+    ],
+    "round_spread_12": [
+      "k3 and k4 ten times smaller",
+      "rounding of the constants five times larger (sensitivity)"
+    ],
+    "round_fade": [
+      "k3 and k4 ten times smaller",
+      "rounding of the constants five times larger (sensitivity)"
+    ],
+    "five_starts": [
+      "k3 and k4 ten times smaller"
+    ],
+    "order_diff_hot": [
+      "k3 and k4 ten times smaller"
+    ],
+    "k8_measured_1": [
+      "Nannochloropsis minus Scenedesmus in place of the lipid-rich alga"
+    ],
+    "k8_measured_2": [
+      "Nannochloropsis minus Scenedesmus in place of the lipid-rich alga"
+    ],
+    "k8_positive_1": [
+      "Nannochloropsis minus Scenedesmus in place of the lipid-rich alga"
+    ],
+    "k8_positive_2": [
+      "Nannochloropsis minus Scenedesmus in place of the lipid-rich alga"
+    ],
+    "pair_350": [
+      "Nannochloropsis minus Scenedesmus in place of the lipid-rich alga"
+    ],
+    "pair_350_af": [
+      "Nannochloropsis minus Scenedesmus in place of the lipid-rich alga"
+    ],
+    "k8_drawn_1": [
+      "differences per dry mass"
+    ],
+    "k8_drawn_2": [
+      "differences per dry mass"
+    ],
+    "pair_350_se": [
+      "printed deviations taken as those of a mean"
+    ],
+    "pair_350_se_af": [
+      "printed deviations taken as those of a mean"
+    ],
+    "left_250": [
+      "start taken with the ash"
+    ],
+    "left_300": [
+      "start taken with the ash"
+    ],
+    "slow_rate": [
+      "slow part read from 20 to 30 min"
+    ],
+    "slow_share": [
+      "slow part read from 20 to 30 min"
+    ],
+    "k9_order": [
+      "inlet without the dispersion flux, pymrm route only"
+    ],
+    "k9_gap": [
+      "inlet without the dispersion flux, pymrm route only"
+    ],
+    "k10_plug": [
+      "mean time 6 min"
+    ],
+    "pe_limit_350": [
+      "mean time 6 min"
+    ],
+    "pe_limit_400": [
+      "mean time 6 min"
+    ],
+    "tube3_max": [
+      "mean time 6 min"
+    ],
+    "k10_mixed": [
+      "Pe 100 in place of Pe 1"
+    ],
+    "k10_mixed_max": [
+      "Pe 100 in place of Pe 1"
+    ],
+    "k11_aqueous": [
+      "Eq. 5 as printed in the check of the other form"
+    ],
+    "k11_all": [
+      "Eq. 5 as printed in the check of the other form"
+    ],
+    "k11_printed_form": [
+      "Eq. 5 with the carbohydrate constant on the dissolved products in place of the printed form"
+    ],
+    "eq5_miss_400": [
+      "Eq. 5 with the carbohydrate constant on the dissolved products in place of the printed form"
+    ],
+    "refit_carb_250": [
+      "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol",
+      "natural logarithm in place of the decimal logarithm of A in the 2017 constants"
+    ],
+    "refit_carb_300": [
+      "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol",
+      "natural logarithm in place of the decimal logarithm of A in the 2017 constants"
+    ],
+    "refit_cs_mean": [
+      "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol",
+      "natural logarithm in place of the decimal logarithm of A in the 2017 constants"
+    ],
+    "refit_cn_mean": [
+      "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol",
+      "natural logarithm in place of the decimal logarithm of A in the 2017 constants"
+    ],
+    "refit_rms_250": [
+      "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol",
+      "natural logarithm in place of the decimal logarithm of A in the 2017 constants"
+    ],
+    "refit_rms_400": [
+      "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol",
+      "natural logarithm in place of the decimal logarithm of A in the 2017 constants"
+    ],
+    "refit_spread_350": [
+      "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol",
+      "natural logarithm in place of the decimal logarithm of A in the 2017 constants"
+    ],
+    "refit_solid_cs_mean": [
+      "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol",
+      "natural logarithm in place of the decimal logarithm of A in the 2017 constants"
+    ],
+    "refit_solid_cn_mean": [
+      "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol",
+      "natural logarithm in place of the decimal logarithm of A in the 2017 constants"
+    ],
+    "refit_solid_positive": [
+      "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol",
+      "natural logarithm in place of the decimal logarithm of A in the 2017 constants"
+    ],
+    "bound_250_round": [
+      "rounding of the constants five times larger (sensitivity)"
+    ],
+    "bound_300_round": [
+      "rounding of the constants five times larger (sensitivity)"
+    ]
+  },
+  "rows": {
+    "defined": 19,
+    "recorded": 19
+  }
+}

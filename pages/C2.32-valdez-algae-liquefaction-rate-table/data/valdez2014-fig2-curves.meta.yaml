@@ -1,0 +1,39 @@
+dataset_id: valdez2014-fig2-curves
+title: 'Fig. 2 of Valdez, Tocco and Savage (2014): calculated yields at 300 C, three algae'
+status: complete
+source:
+  authors:
+  - Valdez, P. J.
+  - Tocco, V. J.
+  - Savage, P. E.
+  year: 2014
+  title: A general kinetic model for the hydrothermal liquefaction of microalgae
+  container: Bioresource Technology 163, 123-127
+  doi: 10.1016/j.biortech.2014.04.013
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 2a-c, journal page 126
+  tool: poppler pdftocairo -svg and the script extract_vectors.py (Python standard library, kept outside this repository)
+  procedure: 'The figure is a vector drawing in the PDF, so no pixel is measured: marker centres and curve nodes are path
+    coordinates and the axes are the drawn frame.'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+  resolution: vector coordinates of the PDF, no pixels
+  estimated_error: +-0.05 wt% (one step of the stored path coordinates is 0.04 wt%)
+  completeness: all twelve curves, every node
+conditions: CALCULATED curves of the paper, not measurements. 300 C, 0 to 60 min; solids without ash.
+columns:
+- name: alga
+  unit: '-'
+  description: species
+- name: product
+  unit: '-'
+  description: solids (without ash), aqueous, biocrude or gas
+- name: t_min
+  unit: min
+  description: holding time
+- name: yield_wt_pct
+  unit: wt%
+  description: yield on dry alga

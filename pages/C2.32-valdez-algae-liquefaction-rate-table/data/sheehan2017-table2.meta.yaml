@@ -1,0 +1,28 @@
+dataset_id: sheehan2017-table2
+title: "Table 2 of Sheehan and Savage (2017): Arrhenius parameters of the network, rows as printed"
+status: complete
+source:
+  authors: ["Sheehan, J. D.", "Savage, P. E."]
+  year: 2017
+  title: "Modeling the effects of microalga biochemical content on the kinetics and biocrude yields from hydrothermal liquefaction"
+  container: "Bioresource Technology 239, 144-150"
+  doi: "10.1016/j.biortech.2017.05.013"
+  access: >
+    Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+    The online supplement was not read.
+  licence: "all rights reserved (facts extracted; no table image is reproduced)"
+acquisition:
+  method: transcribed
+  figure: "Table 2, journal page 146"
+  resolution: "as printed"
+  operator: "Claude Sonnet 5.5 (assisted), read from the page image (300 ppi)"
+  date: 2026-12-30
+  estimated_error: "none beyond the printed digits"
+conditions: "k_i = A_i exp(-E_i / (R T)); log10 of A in 1/min, E in kJ/mol, T in kelvin; AP = aqueous-phase products, BC = biocrude; the rows k1p, k1c, k1l, k2p, k2c, k2l are in the order printed (protein, carbohydrate, lipid)"
+columns:
+  - {name: constant, unit: "-", description: "rate constant as printed"}
+  - {name: pathway, unit: "-", description: "pathway as printed (arrows written as 'to')"}
+  - {name: log10_A_per_min, unit: "log10 of 1/min", description: "decimal logarithm of the pre-exponential factor, digits as printed"}
+  - {name: log10_A_error, unit: "log10 of 1/min", description: "the error printed after the plus-minus sign"}
+  - {name: Ea_kJ_per_mol, unit: "kJ/mol", description: "apparent activation energy, digits as printed"}
+  - {name: Ea_error, unit: "kJ/mol", description: "the error printed after the plus-minus sign"}
