@@ -43,7 +43,7 @@
 # forms: if neither is above about 0.45, take the formula as printed, otherwise the version with bicarbonate. With
 # solvent entering at 0.2, at 40 and 60 °C and 3 to 16 kPa, this asks for up to 5 % too little solvent at 30 wt%, 9 % too
 # little at 15 wt%, and against Jou up to 17 % too much; at 80 °C and 3 to 5 kPa for 5 to 13 % too little against three
-# sets. A higher entering loading makes these errors larger. Add a margin.
+# of the sets (a sixth, kept apart, lies on both sides). A higher entering loading makes these errors larger. Add a margin.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -193,6 +193,9 @@ T_START = time.time()
 # determinations", and Hoff (p. 71) quotes 2 to 3 % from Jou et al. The page therefore tests its conclusions at an error of 0.01 and, since
 # 2 to 3 % of a loading near 0.49 is 0.010 to 0.015, with every measured loading 4 % lower.
 #
+# A sixth set, 15 and 30 wt% as printed, is kept apart and used only at the end of the Results: Aronu et al. (2011, Table 4, p. 6397; the 15 wt%
+# table from the corrigendum of 2012, p. 246). CO2 in the liquid was found by the barium chloride method and the amine by total alkalinity (p. 6394); no error of the loading is given.
+#
 # Also used: curves and markers of Figs. 1 and 2 and crosses of Fig. 3 of the paper (DIGITISED), and the 20 pilot runs of
 # Tobiesen et al. (Tables E1 and E2, as printed).
 
@@ -200,11 +203,11 @@ T_START = time.time()
 FILES = {"hoff": "hoff-2003-mea-solubility-points.csv", "inhouse": "tobiesen-2007-fig3-in-house-points.csv",
          "dugas": "dugas-rochelle-2011-7m-mea.csv", "curves": "gabrielsen-2005-drawn-curves-mea.csv",
          "own": "gabrielsen-2005-fig1-fig2-points.csv", "parity": "gabrielsen-2005-fig3-parity.csv",
-         "pilot": "tobiesen-2007-pilot-runs.csv"}
+         "pilot": "tobiesen-2007-pilot-runs.csv", "sixth": "aronu-2011-2012-mea-partial-pressures.csv"}
 raw = {k: load_data(f, page=PAGE) for k, f in FILES.items()}
 for f in FILES.values():
     print(cite_data(load_meta(f, page=PAGE)))
-DATA = {**raw, "points": M.collect_points(raw["hoff"], raw["inhouse"], raw["dugas"])}
+DATA = {**raw, "points": M.collect_points(raw["hoff"], raw["inhouse"], raw["dugas"]), "sixth": M.sixth_points(raw["sixth"])}
 print()
 print(DATA["points"].groupby("lab").agg(points=("p", "size"), loading_max=("theta", "max"), p_max_kPa=("p", "max")))
 
@@ -528,6 +531,25 @@ display(Markdown(
     "| set | °C | kPa | measured loading | form | ratio |\n|---|---|---|---|---|---|\n" + "\n".join(_rows80 + _rows100)))
 
 # %% [markdown]
+# ### A sixth set, not used above
+#
+# Aronu et al. (2011, 2012) measured 69 partial pressures at 40, 60 and 80 °C over 15 and 30 wt% MEA. No constant was fitted to them here and the rule was not set on them. They may not
+# be independent of the in-house set, which is in the fit of $K_h$: the authors of both papers are at the same two institutes in Trondheim, and H. F. Svendsen is an author of both.
+
+# %%
+_part = {"low": "0.02 to below 0.40", "in": "0.40 to 0.48", "above": "above 0.48"}
+_r6 = B["_sixth_rule"]
+_hot6 = {w: [f"{x[5]:.3f} at {x[2]:.1f} kPa" for x in _r6 if x[1] == 80 and abs(x[0] - w) < 1e-9] for w in (0.15, 0.30)}
+display(Markdown(
+    "Calculated minus measured loading, root mean square (mean)\n\n| measured loading | points | printed formula | version with bicarbonate |\n|---|---|---|---|\n"
+    + "\n".join(f"| {_part[k]} | {n} | {a:.4f} ({am:+.4f}) | {b:.4f} ({bm:+.4f}) |" for k, (n, a, am, b, bm) in B["_sixth"].items())
+    + f"\n\nAbove 0.48 the version with bicarbonate is closer, as for the five sets. Between 0.40 and 0.48 it is again too high, at {B['sixth_high']} of {B['sixth_high_n']} points; "
+    f"most of these errors are smaller than 0.01, the error of a loading assumed above. Below 0.40 both forms return too high a loading on average, and the bicarbonate does not help.\n\n"
+    f"**The rule on this set** (lean loading 0.2, measured points from 3 to 16 kPa): at 40 and 60 °C it asks for {B['sixth_rule_min']:.3f} to {B['sixth_rule_max']:.3f} of the least solvent rate with the measured loading "
+    f"({sum(x[1] < 80 for x in _r6)} points). At 80 °C it takes the printed formula: {' and '.join(_hot6[0.15])} at 15 wt%, too much solvent, where Lee's points from 3 to 5 kPa gave too little; "
+    f"{', '.join(_hot6[0.30])} at 30 wt%, too little. At 80 °C the error can thus have either sign."))
+
+# %% [markdown]
 # ## Validation
 #
 # - **Second transcription.** The check values above come from a separate script, but from the same equations: it guards the transcription. The
@@ -594,6 +616,9 @@ SPEC = [
     ("adv80_short_min", "value", V(5e-3)), ("adv80_short_max", "value", V(5e-3)),
     ("adv100_min", "value", V(1e-3)), ("fig2_hot_min", "value", V(5e-3)), ("fig2_hot_max", "value", V(5e-3)), ("adv100_sets", "exact", dict(note="of the sets with measured points between 2.5 and 20 kPa at 100 C")),
     ("excess_inhouse_60", "value", V(1e-3)),
+    ("sixth_rms_printed", "value", V(1e-3)), ("sixth_rms_bicarbonate", "value", V(1e-3)),
+    ("sixth_high", "exact", dict(margin=B["sixth_margin"], min_margin=5e-4, note="of 15 points of Aronu et al. from 0.40 to 0.48; margin in the loading against the last printed digit, not against the error of a measurement")),
+    ("sixth_rule_min", "value", V(1e-3)), ("sixth_rule_max", "value", V(1e-3)),
     ("sets_high", "exact", dict(note="of 5 sets; mean error of the version with bicarbonate between 0.40 and 0.48 above zero")),
     ("high_count", "exact", dict(note="of 23 points of four sets between 0.40 and 0.48")),
     ("mean_bic_30", "value", V(1e-2)), ("mean_bic_15", "value", V(1e-2)),
@@ -711,7 +736,7 @@ ABOVE = ((313.15, "bicarbonate", 2.5), (333.15, "printed", 3.0), (333.15, "bicar
 ROWS = [  # (label, configuration, studies rerun)
     ("defect of the transcription: CO2 counted in the total moles", replace(C0, bound_in_total=True), ("paper",)),
     ("axes of Fig. 3 exchanged", replace(C0, swap_parity=True), ("paper",)),
-    ("sign of C reversed", replace(C0, C=7.187), ("paper", "ratios", "scores", "rivals", "joint", "column", "flue", "advice")),
+    ("sign of C reversed", replace(C0, C=7.187), ("paper", "ratios", "scores", "rivals", "joint", "column", "flue", "advice", "sixth")),
     ("B 2 % smaller in size", replace(C0, B=-10584 * 0.98), ("pilot", "flue", "advice")),
     ("lean loading 0.25 instead of 0.20", replace(C0, lean=0.25), ("ratios", "column", "advice")),
     ("80 °C taken for 60 °C", replace(C0, T_design=(313.15, 353.15, 353.15)), ("ratios", "advice")),
@@ -722,6 +747,7 @@ ROWS = [  # (label, configuration, studies rerun)
     ("gas at 10 kPa instead of 12", replace(C0, p_gas=10.0), ("ratios", "advice")),
     ("end of the stated range read as 0.50", replace(C0, border=0.50), ("flue",)),
     ("entering gas taken as dry", replace(C0, wet_gas=False), ("pilot",)),
+    ("K_h = 0 on the sixth set", replace(C0, kh_factor=0.0), ("sixth",)),
     ("three times K_h", replace(C0, kh_factor=3.0), ("paper", "ratios", "scores", "rivals", "switch", "flue", "column", "pilot", "fit", "joint", "advice")),
     ("a tenth of K_h", replace(C0, kh_factor=0.1), ("scores", "rivals")),
     ("K_h without its temperature term", replace(C0, kh_isothermal=True), ("paper", "scores", "switch")),
@@ -771,7 +797,7 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # temperature or the flows vary along the column.
 #
 # Beyond the sources read here the page calculates the size of the deviation in loading and in solvent rate, and fits one
-# temperature-dependent equilibrium constant (two numbers), tried on five sets of measurements. Whether others have done so before is not claimed. The explanation, the reaction and a scheme that holds it are in the sources named above.
+# temperature-dependent equilibrium constant (two numbers), tried on five sets of measurements and on a sixth kept apart. Whether others have done so before is not claimed. The explanation, the reaction and a scheme that holds it are in the sources named above.
 
 # %% [markdown]
 # ## Reuse

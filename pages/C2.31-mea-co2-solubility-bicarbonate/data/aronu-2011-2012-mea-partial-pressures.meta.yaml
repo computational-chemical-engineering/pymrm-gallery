@@ -1,0 +1,48 @@
+dataset_id: aronu-2011-2012-mea-partial-pressures
+title: 'Measured CO2 partial pressures over 15 and 30 wt% MEA at 40, 60 and 80 C: Aronu et al. (2011), Table 4, and corrigendum (2012), Table 3'
+status: complete
+source:
+  authors:
+  - Aronu, U. E.
+  - Gondal, S.
+  - Hessen, E. T.
+  - Haug-Warberg, T.
+  - Hartono, A.
+  - Hoff, K. A.
+  - Svendsen, H. F.
+  year: 2011
+  title: Solubility of CO2 in 15, 30, 45 and 60 mass% MEA from 40 to 120 °C and model representation using the extended UNIQUAC framework
+  container: Chemical Engineering Science 66 6393-6406; corrigendum Chemical Engineering Science 78 246-247 (2012), doi 10.1016/j.ces.2012.03.015
+  doi: 10.1016/j.ces.2011.08.042
+  access: Publisher PDFs held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (138 numerical values, facts; no table or page image is reproduced)
+acquisition:
+  method: table
+  figure: 30 wt% from Table 4 of the article (p. 6397); 15 wt% only from Table 3 of the corrigendum (p. 246), which says that some lines in Table 3 of the article were misplaced
+  tool: page images at 300 ppi, read by eye
+  procedure: Typed from the page images and compared with a second transcription made from the text layer; all 69 pairs equal.
+  resolution: as printed (0.001 in the loading)
+  estimated_error: >
+    The paper gives no error of the loading and none of the partial pressure (sections 2.1 and 2.2, pp. 6394-6395, and a search of the whole text for uncertainty, accuracy, error and deviation).
+    It gives those of the instruments (p. 6394): temperature 0.1 C; CO2 analysers with ranges from 0-200 ppm (2 ppm) to 0-5 % (0.01 %) and 0-20 % (0.1 %).
+  completeness: >
+    All 69 pairs of the columns p_CO2 at 40, 60 and 80 C. Left out: total pressures (P_tot), the columns "p_CO2 model", which the authors calculated, 100 and 120 C, 45 and 60 wt%.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+conditions: >
+  15 and 30 mass% MEA. Atmospheric apparatus with gas circulation. The CO2 content of the cooled gas is measured with infrared analysers and converted
+  to the partial pressure with Eq. 3, in which the vapour pressures of water and MEA come from the authors' model (p. 6395). The liquid is analysed for CO2 by the barium chloride
+  method and for total alkalinity (p. 6394). Authors at the Norwegian University of Science and Technology and SINTEF Materials and Chemistry, Trondheim, as for the in-house points of Tobiesen et al. (2007); H. F. Svendsen is an author of both.
+columns:
+- name: MEA_wt_percent
+  unit: '%'
+  description: mass percent of MEA in the CO2-free solution
+- name: T_C
+  unit: C
+  description: temperature
+- name: loading
+  unit: mol CO2/mol MEA
+  description: loading
+- name: p_CO2_kPa
+  unit: kPa
+  description: CO2 partial pressure

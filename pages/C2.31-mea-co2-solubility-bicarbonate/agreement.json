@@ -263,6 +263,33 @@
       "value": 8.931989715529154,
       "rtol": 0.001
     },
+    "sixth_rms_printed": {
+      "kind": "value",
+      "value": 0.0413887207842788,
+      "rtol": 0.001
+    },
+    "sixth_rms_bicarbonate": {
+      "kind": "value",
+      "value": 0.004592922706873275,
+      "rtol": 0.001
+    },
+    "sixth_high": {
+      "kind": "exact",
+      "value": 13,
+      "margin": 0.0012565174241043198,
+      "min_margin": 0.0005,
+      "note": "of 15 points of Aronu et al. from 0.40 to 0.48; margin in the loading against the last printed digit, not against the error of a measurement"
+    },
+    "sixth_rule_min": {
+      "kind": "value",
+      "value": 0.9902342413270567,
+      "rtol": 0.001
+    },
+    "sixth_rule_max": {
+      "kind": "value",
+      "value": 1.0399116951969503,
+      "rtol": 0.001
+    },
     "sets_high": {
       "kind": "exact",
       "value": 4,
@@ -1206,6 +1233,25 @@
       "gas at 1 kPa instead of 12",
       "gas at 10 kPa instead of 12"
     ],
+    "sixth_rms_printed": [
+      "sign of C reversed"
+    ],
+    "sixth_rms_bicarbonate": [
+      "sign of C reversed",
+      "K_h = 0 on the sixth set"
+    ],
+    "sixth_high": [
+      "sign of C reversed",
+      "K_h = 0 on the sixth set"
+    ],
+    "sixth_rule_min": [
+      "sign of C reversed",
+      "K_h = 0 on the sixth set"
+    ],
+    "sixth_rule_max": [
+      "sign of C reversed",
+      "K_h = 0 on the sixth set"
+    ],
     "sets_high": [
       "sign of C reversed",
       "B 2 % smaller in size",
@@ -1731,8 +1777,8 @@
     ]
   },
   "rows": {
-    "defined": 29,
-    "recorded": 29
+    "defined": 30,
+    "recorded": 30
   },
   "rows_nan": {
     "quick_60_3": [
