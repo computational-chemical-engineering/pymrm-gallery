@@ -1,0 +1,50 @@
+dataset_id: wurzbacher2012-cycles
+title: text of pp. 9193-9194 (CO2 and H2O desorbed); Fig. 1 for 10 and 20 C at 60 % RH of Wurzbacher et al. (2012)
+status: complete
+provenance_tier:
+  tier: 2
+  note: Printed numbers; two of the eleven rows DIGITISED.
+source:
+  authors:
+  - Wurzbacher, J. A.
+  - Gebald, C.
+  - Piatkowski, N.
+  - Steinfeld, A.
+  year: 2012
+  title: Concurrent separation of CO2 and H2O from air by a temperature-vacuum swing adsorption/desorption cycle
+  container: Environmental Science & Technology 46, 9191-9198
+  doi: 10.1021/es301953k
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  figure: text of pp. 9193-9194 (CO2 and H2O desorbed); Fig. 1 for 10 and 20 C at 60 % RH
+  tool: poppler pdfimages/pdftoppm, numpy, scipy.ndimage (the planner's scripts make_data.py and digitising code,
+    kept in the build notes, gallery-p-notes/j115_data/, not in the repository)
+  procedure: Printed numbers copied from the page image. The two rows at 60 % RH are digitised from Fig. 1a and
+    1b (300 ppi, 67 px per mmol/g).
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-29'
+  estimated_error: printed to 0.01; digitised +-0.01 (CO2), +-0.03 (H2O)
+  resolution: as printed
+conditions: 'MEASURED closed cycles: 10 g sorbent (3.86 mmol N/g), 5 h of air (4 l_N/min, 400-510 ppm CO2), 1 h
+  at 95 C and 50 mbar without purge. Averages of two cycles.'
+columns:
+- name: T_ads_C
+  unit: degC
+  description: adsorption temperature
+- name: RH_pct
+  unit: '%'
+  description: relative humidity of the air
+- name: dq_CO2_mol_kg
+  unit: mol/kg
+  description: CO2 desorbed per cycle
+- name: dq_H2O_mol_kg
+  unit: mol/kg
+  description: H2O desorbed per cycle
+- name: source_CO2
+  unit: '-'
+  description: where the CO2 number stands
+use: Scores the four laws on closed cycles.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

@@ -1,0 +1,5 @@
+point,T_K,p_CO2_Pa,RH,q_CO2_mol_kg
+start of the dry run,293.15,40,0,0.945
+end of the dry run,365.6,6040,0,0.82
+start of the humid run,293.15,40,0.583,1.284
+end of the humid run,365.6,2600,,0.694

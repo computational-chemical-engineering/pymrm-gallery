@@ -1,0 +1,38 @@
+dataset_id: closed-cycles
+title: Closed cycles of Wurzbacher et al. (2012), computed
+status: complete
+source:
+  authors:
+  - PyMRM Gallery contributors
+  year: 2026
+  title: Stored runs of the model of this page
+  container: computed for this page, not data from a paper
+  access: open
+  licence: computed values
+acquisition:
+  method: computed offline with model.py of this page; COMPUTED, not measured
+  resolution: 7 significant digits
+  tool: data/make_tables.py in this folder
+  operator: builder (Claude Opus 5.6, assisted)
+  date: '2026-12-29'
+  estimated_error: see the rows with 16 cells
+conditions: 10 g, 5 h of air, 1 h at 95 degC and 50 mbar without purge.
+columns:
+- name: law
+  unit: '-'
+  description: isotherm
+- name: h_L_W_m2_K
+  unit: W/m2/K
+  description: bed to wall (6.1 is the page value, CHOSEN)
+- name: cells
+  unit: '-'
+  description: cells
+- name: T_ads_C
+  unit: degC
+  description: adsorption temperature
+- name: RH_pct
+  unit: '%'
+  description: relative humidity
+- name: released_mol_kg
+  unit: mol/kg
+  description: CO2 leaving in blowdown, heating and desorption

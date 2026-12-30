@@ -8911,7 +8911,7 @@ models:
       year: 1955
       container: "Transactions of the Faraday Society 51 1540–1551"
       doi: 10.1039/tf9555101540
-    related: [J1.7, J1.10, J1.1, B1.1, D1.4, J1.26, J1.16, J1.18, J1.8, I1.22, J1.21, J1.22, J1.20]
+    related: [J1.7, J1.10, J1.1, B1.1, D1.4, J1.26, J1.16, J1.18, J1.8, I1.22, J1.21, J1.22, J1.20, J1.15]
 
   - id: J1.7
     slug: rosen-solid-diffusion-breakthrough
@@ -9159,7 +9159,7 @@ models:
         Printed numbers from Ruthven's Table 11.5, the Fig. 11.21 caption and the Fig. 11.22 legend, and the patent's
         worked examples. Digitised Fig. 11.20(a) points supply the overlay and its deviation comparisons. Two points of
         Fig. 11.22 were read by eye. The patent prints no isotherm, so none of its figures is rebuilt; the page tests its purge rule.
-    related: [J1.9, J1.10, J1.5, J1.12, J1.26, J1.16, J1.18]
+    related: [J1.9, J1.10, J1.5, J1.12, J1.26, J1.16, J1.18, J1.15]
 
   - id: J1.12
     slug: thermal-swing-purge-ratio
@@ -9201,7 +9201,7 @@ models:
     note: >
       The breakthrough concentration, the rate expression behind the drawn curves and the grids are not printed. The floor needs
       none of them; the scaling with b(Td)/b(Ta) holds for the printed linear rate and fails under film control.
-    related: [J1.11, J1.9, J1.5, J1.1, I1.7, J1.16, J1.18]
+    related: [J1.11, J1.9, J1.5, J1.1, I1.7, J1.16, J1.18, J1.15]
 
   - id: J1.13
     slug: smb-triangle-theory
@@ -9247,6 +9247,43 @@ models:
         note: "Not on disk; the paper takes the six SMB pilot-plant runs of Table 3 from it. Table 3 is used as the 1993 paper prints it."
     data: {tier: 2, method: table}
     related: [J1.9, J1.11, J1.10, A2.4, J1.1, I1.10, J1.12, J1.26]
+
+  - id: J1.15
+    slug: dac-steam-purge-hot-loading
+    title: "Steam purge in direct air capture: what it brings depends on the hot isotherm"
+    description: >
+      Stampi-Bombelli et al. (2020) simulate temperature-vacuum swing capture of CO2 from air on an amine-cellulose. The page rebuilds their cycle in pymrm and runs it with two
+      printed isotherms of the same sorbent, both extrapolated to 95 degC, from 70 degC for dry and from 50 degC or less for humid sorbent. With one of them a small steam purge adds 3 to 6 % CO2 per hour, with the other 60 to 90 %, and
+      10 to 30 % in two variants of the page's own in which water still binds extra CO2 when hot. In the simulation a test with steam on the hot bed shows whether the gain is large or small.
+    section: J
+    status: published
+    page: pages/J1.15-dac-steam-purge-hot-loading/
+    tier: T2
+    priority: P2
+    structures: [S4, S6, S7, S10]
+    phases: [gas-solid]
+    predicts:
+      - CO2 production and heat per kg of the four-step cycle against steam flow and vacuum, for two printed isotherms of the sorbent and two rivals for the role of water
+      - the CO2 that left a bed heated dry under vacuum, from the area between two thermocouple curves
+      - the extra CO2 that a little steam brings out of a bed already held hot, against the gain of the steam cycle
+    pymrm_api: [construct_convflux_upwind, construct_div, construct_grad, construct_coefficient_matrix, newton, checks.find_roots, checks.observed_orders, checks.check_jacobian]
+    reference:
+      authors: ["Stampi-Bombelli, V.", "van der Spek, M.", "Mazzotti, M."]
+      year: 2020
+      container: "Adsorption 26, 1183-1197"
+      doi: 10.1007/s10450-020-00249-w
+    reference_correction:
+      container: "Adsorption 28, 105 (2022)"
+      doi: 10.1007/s10450-021-00351-7
+      note: "Corrects three constants of Table 2; the page uses the corrected ones."
+    reference_secondary:
+      authors: ["Wurzbacher, J. A.", "Gebald, C.", "Brunner, S.", "Steinfeld, A."]
+      year: 2016
+      container: "Chemical Engineering Journal 283, 1329-1338"
+      doi: 10.1016/j.cej.2015.08.035
+      note: "Thermocouple runs, equilibrium model and, in the supporting information, the Toth constants of the developers. Closed cycles: Wurzbacher et al. (2012), 10.1021/es301953k. Isotherm data: Gebald et al. (2014), 10.1021/es404430g."
+    data: {tier: 4, method: digitised, status: complete, note: "Tables 1 to 5 of the origin and Table 1 of Gebald et al. as printed; peaks, isotherm markers and thermocouple curves digitised"}
+    related: [J1.16, J1.26, J1.12, J1.21, J1.11, J1.5]
 
   - id: J1.18
     slug: lopes-co-isotherm-row
@@ -9311,7 +9348,7 @@ models:
       container: "Industrial & Engineering Chemistry Research 52(11), 4249-4265"
       doi: 10.1021/ie302658y
     data: {tier: 2, method: table, note: "Tables 2 to 4 and 6 of the 2013 paper; Table 2 of the pilot plant paper (Krishnamurthy et al., AIChE Journal 60(5), 1830-1842, 2014, 10.1002/aic.14435); digitised points for comparison only"}
-    related: [J1.11, J1.26, J1.12, J1.5, I1.30, D3.10, J1.21, I1.17, J1.20]
+    related: [J1.11, J1.26, J1.12, J1.5, I1.30, D3.10, J1.21, I1.17, J1.20, J1.15]
 
   - id: J1.19
     slug: sma-ion-exchange-displacement
@@ -9366,7 +9403,7 @@ models:
       Wilkins and Rajendran (2019) could not get the N2 loading of zeolite 13X from CO2/N2 breakthrough, traced this to accumulated errors of flow and composition and desorbed the bed into helium instead. The page
       puts numbers on it: until the CO2 has filled the bed, the N2 held is one part in the selectivity of the N2 fed, with the printed loadings less than the accuracy of one flow
       controller in all nine mixed runs. It then reads the four published desorption curves with half helium in the feed by a helium balance, which replaces the outlet flow meter but needs the gas volume of the bed
-      with its pores, tests that balance on the paper's simulated curves and on its three measured N2/He curves, where it reads 11 to 23 % high, and gives the loadings as ranges, 1.1 to 1.8 times the
+      with its pores, tests that balance on the paper's simulated curves and on its three measured N2/He curves, where it reads 11 to 23 % above Table 1 and level with or below the static N2 loadings that the authors print in their supplement, and gives the loadings as ranges, 1.1 to 1.8 times the
       printed ones in the two runs with least CO2 and 0.5 to 0.7 times in the other two, inside the printed 95 % intervals with the pore volume of Table 3, beside four isotherms. A non-isothermal pymrm column supplies the helium stored in the bed.
     section: J
     status: published
@@ -9385,7 +9422,7 @@ models:
       year: 2019
       container: "Adsorption 25, 115-133"
       doi: 10.1007/s10450-018-00004-2
-    data: {tier: 4, method: digitised, status: complete, note: "Tables 1 and 2 as printed; Fig. 4a (three N2/He runs), Fig. 7 (four runs, sixteen simulated lines), the 95 % intervals of Fig. 6 and three times of Fig. 5a from the vector paths"}
+    data: {tier: 4, method: digitised, status: complete, note: "Tables 1 and 2 as printed; Fig. 4a (three N2/He runs), Fig. 7 (four runs, sixteen simulated lines), the 95 % intervals of Fig. 6 and three times of Fig. 5a from the vector paths; Table 2 of the electronic supplement as printed (static N2 loadings at 0 and 25 C)"}
     related: [J1.16, J1.21, J1.18, J1.5, J1.4, J1.26]
 
   - id: J1.21
@@ -9421,7 +9458,7 @@ models:
       doi: 10.1016/j.seppur.2012.11.018
       note: "Uses the same model with an adiabatic bed (p. 186). The isotherms and the binary points are from Schell et al. (2012), Adsorption 18, 49-65, doi 10.1007/s10450-011-9382-y."
     data: {tier: 4, method: digitised, status: planned, note: "thermocouples of 21 runs from the vector figures; Tables 2 to 5"}
-    related: [J1.4, J1.5, J1.9, J1.16, J1.18, J1.26, I1.30, J1.20]
+    related: [J1.4, J1.5, J1.9, J1.16, J1.18, J1.26, I1.30, J1.20, J1.15]
 
   - id: J1.26
     slug: tsa-step-isotherm-shortcut
@@ -9460,7 +9497,7 @@ models:
       doi: 10.1039/c6fd00040a
       note: "Supplies every isotherm and column number; both papers were read from the page images."
     data: {tier: 2, method: table, note: "Tables 1 to 5 of Hefti et al.; the Fig. 6 contours and Fig. 8 points are digitised and used for comparison only"}
-    related: [J1.5, J1.9, J1.11, J1.13, J1.16, J1.18, J1.21, J1.20]
+    related: [J1.5, J1.9, J1.11, J1.13, J1.16, J1.18, J1.21, J1.20, J1.15]
   - id: J1.22
     slug: protein-a-dbc-shortcut
     title: "Perez-Almodovar and Carta (2009): what the protein A capacity shortcut leaves out"
