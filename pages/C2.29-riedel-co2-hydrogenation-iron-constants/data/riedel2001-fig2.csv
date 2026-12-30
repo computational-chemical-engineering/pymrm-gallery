@@ -1,0 +1,27 @@
+series,T_C,X_CO2_percent
+measured,300.09,45.9184
+measured,330.162,51.7857
+measured,360.233,55.8673
+measured,400.404,58.2908
+curve A,210,11.4016
+curve A,225,13.0986
+curve A,250,16.1475
+curve A,275,19.4339
+curve A,300,22.8329
+curve A,325,26.3146
+curve A,350,29.8387
+curve A,375,33.3687
+curve A,400,36.8546
+curve A,425,40.2625
+curve A,440,42.254
+curve B,210,74.8946
+curve B,225,74.8146
+curve B,250,74.7447
+curve B,275,74.5002
+curve B,300,74.2687
+curve B,325,73.9334
+curve B,350,73.4649
+curve B,375,72.8473
+curve B,400,72.1321
+curve B,425,71.2552
+curve B,440,70.6556

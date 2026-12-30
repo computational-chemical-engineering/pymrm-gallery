@@ -1,0 +1,70 @@
+kind,quantity,X_CO2_percent,selectivity_C_percent
+measured,S_HC,3.39701,6.04043
+measured,S_HC,10.4783,14.9941
+measured,S_HC,13.5132,22.5508
+measured,S_HC,16.9302,33.473
+measured,S_HC,20.3022,38.8071
+measured,S_HC,22.865,46.1098
+measured,S_HC,25.8324,63.1917
+measured,S_HC,29.6091,69.6688
+measured,S_HC,34.5997,83.6391
+measured,S_HC,34.6896,83.7661
+measured,S_HC,36.9826,87.3222
+measured,S_HC,40.2647,86.5602
+measured,S_HC,43.8166,90.8783
+measured,S_HC,45.66,93.0373
+measured,S_dC,3.39701,0.325303
+measured,S_dC,10.4558,2.29385
+measured,S_dC,13.4682,4.6434
+measured,S_dC,16.8852,2.54785
+measured,S_dC,20.2572,4.45289
+measured,S_dC,22.775,4.7704
+measured,S_dC,25.7424,4.26239
+measured,S_dC,29.5191,6.67544
+measured,S_dC,34.2625,5.59592
+measured,S_dC,36.8252,3.75438
+measured,S_dC,40.1298,5.78642
+measured,S_dC,43.6817,2.86536
+measured,S_dC,45.5026,1.72233
+measured,S_CO,3.55437,93.9264
+measured,S_CO,10.5907,82.6231
+measured,S_CO,13.6256,72.8439
+measured,S_CO,17.0201,63.9537
+measured,S_CO,20.4371,56.8415
+measured,S_CO,22.7975,49.2214
+measured,S_CO,25.8324,32.457
+measured,S_CO,29.5416,21.2808
+measured,S_CO,34.3299,11.2475
+measured,S_CO,36.8027,9.08849
+measured,S_CO,40.1074,7.56446
+measured,S_CO,43.6817,6.04043
+measured,S_CO,45.5251,5.15141
+model curve,S_HC,4.5,8.40263
+model curve,S_HC,5,9.00249
+model curve,S_HC,6,10.2749
+model curve,S_HC,7,11.682
+model curve,S_HC,8,13.2785
+model curve,S_HC,9,15.0321
+model curve,S_HC,12,21.3482
+model curve,S_HC,15,29.2945
+model curve,S_HC,18.5,40.2684
+model curve,S_HC,21.8,51.5976
+model curve,S_HC,24,59.1172
+model curve,S_HC,27.5,69.9692
+model curve,S_HC,41.8,92.664
+model curve,S_HC,44.8,93.584
+model curve,S_HC,46.5,93.4858
+model curve,S_CO,4.5,91.4524
+model curve,S_CO,5,90.7874
+model curve,S_CO,6,89.3723
+model curve,S_CO,7,87.8036
+model curve,S_CO,8,86.0743
+model curve,S_CO,9,84.1978
+model curve,S_CO,12,77.8382
+model curve,S_CO,21.8,52.5538
+model curve,S_CO,27.5,27.4705
+model curve,S_CO,32,17.5703
+model curve,S_CO,38.5,9.56871
+model curve,S_CO,41.8,7.06637
+error bar top,S_HC,3.35,7.7338
+error bar bottom,S_HC,3.35,4.00838
