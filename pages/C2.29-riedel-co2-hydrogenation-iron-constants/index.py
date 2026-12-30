@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "CO2 to hydrocarbons on iron (Riedel et al., 2001): how to read the printed rate constants"
-# description: "Widely used rate laws for turning CO2 and hydrogen into hydrocarbons on an iron catalyst: what must be done with the printed constants to get the paper's own curves at 300 °C, and that the same recipe overshoots at 330 and 360 °C."
+# description: "Widely used rate laws for turning CO2 and hydrogen into hydrocarbons on an iron catalyst: one change of the printed constants that returns the paper's own curves at 300 °C, and by how much the same change overshoots at 330 and 360 °C."
 # categories: [sec:C, struct:S2, struct:S3, tier:T2, data:tier4]
 # date: 2026-12-30
 # ---
@@ -27,12 +27,12 @@
 # **Catalog ID:** `C2.29` · **Structures:** `S2`, `S3` · **Tier:** T2
 #
 # **The rate constants that Riedel and co-workers (2001) printed for making hydrocarbons from CO2 and hydrogen on a potassium-promoted
-# iron catalyst do not, as printed, return the conversion curves of the same paper. At 300 °C they do once they are read in micromol
-# instead of mol and the two constants that form hydrocarbons are multiplied by 3: the longest plug-flow bed then converts 49 % of the
-# CO2, close to the paper's own curve, against 39 % with the micromol alone. Do not use the factor 3 at 330 or 360 °C: there the longest
-# bed would convert 9 and 15 points more than was measured, against 3 points at 300 °C. Constants credited to the first author's dissertation, reprinted in a later
-# thesis, are close to the changed ones at all three temperatures and overshoot in the same way. The cause of the difference is not
-# established.**
+# iron catalyst do not, as printed, return the conversion curves of the same paper. At 300 °C they do, in the paper's own balances (its
+# Eqs. 12 to 14), once they are read in micromol instead of mol and the two constants that form hydrocarbons are multiplied by 3: the
+# longest plug-flow bed (21.4 g s/cm³) then converts 49 % of the CO2, close to the paper's own curve, against 39 % with the micromol
+# alone. Do not use the factor 3 at 330 or 360 °C: there the longest bed would convert 9 and 15 points more than was measured, against 3
+# points at 300 °C. Constants credited to the first author's dissertation, reprinted in a later thesis, are close to the changed ones at
+# all three temperatures and overshoot in the same way. The cause of the difference is not established.**
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -117,8 +117,7 @@ def table(rows, columns, digits=2):
 # - "The resulting kinetics should be regarded as a formal description for the catalytic system investigated in this study."
 #   (p. 1362)
 #
-# This page asks what must be done with the printed constants to get the curves that the paper draws from them, and how far the
-# constants then carry.
+# This page asks with which change the printed constants return the curves of the paper, and how far the constants then carry.
 
 # %% [markdown]
 # ## The published model
@@ -862,13 +861,12 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 # is exactly 3. Which reading is right at 360 °C, or which of the two printed sources is wrong. That no direct reaction exists. That
 # dispersion explains the distance to the data. That the constants hold for another catalyst, pressure or H2/CO2 ratio.
 #
-# **Other texts.** The texts read for this page do not mention the printed unit, a factor or 360 °C. Read were the paper; the thesis of Iglesias González (2015, all
-# lines that name Riedel); and the article and supporting information of Brübach et al. (2022). The article writes that the model "can
+# **Other texts.** Read for this page were the paper; the thesis of Iglesias González (2015, all lines that name Riedel); and the article and supporting information of Brübach et al. (2022). The article writes that the model "can
 # reproduce the data satisfactorily but strongly suffers from statistically ill behaved parameters" (p. 1651). That is about a refit of the
 # form of the model, without the direct reaction, to their own data (p. S-9; in Table S5 every $k$, $a$ and $b$ has a confidence interval
 # above 100 %), not about Table 4 of 2001. Brübach et al. write that Willauer et al. "omitted the kinetic expression for the DH reaction and adapted the model
 # and most of the parameters to simulate their experimental data" and that Panzone et al. "adopted the Riedel model" (p. 1645). Riedel's dissertation (2002), Willauer et al.
-# (2013) and Panzone et al. could not be read, so it is not known which constants they used or in which unit. Crossref lists no correction to the paper (30 December 2026).
+# (2013) and Panzone et al. could not be read, so this page does not say which constants they used or in which unit. Crossref lists no correction to the paper (30 December 2026).
 
 # %% [markdown]
 # ## What pymrm adds
@@ -888,7 +886,8 @@ display(Text(
     "## Reuse\n\n"
     f"- **At 300 °C, 1 MPa and H2/CO2 = 3** use $k_0$ = {_k0[0]:.1f}, {_k0[1]:.0f} and {_k0[2]:.3g} mol/(s g MPa) for the shift, Fischer-Tropsch and direct reactions, per carbon atom, "
     f"with the printed activation energies, $a$ and $b$. At 300 °C they are {_k[0]:.3g}, {_k[1]:.3g} and {_k[2]:.3g}. **Test your code:** the feed of this page must give {B['X_factor3_300']:.2f} % "
-    "conversion at 21.4 g s/cm³ (2 H2 per carbon atom in Fischer-Tropsch).\n"
+    "conversion at 21.4 g s/cm³ (2 H2 per carbon atom in Fischer-Tropsch). "
+    "If your simulator writes the reactions per molecule C3H6 (3 CO + 6 H2), leave the factor 3 out at 300 °C, because the simulator then multiplies by the three carbon atoms itself.\n"
     f"- **At 330 and 360 °C do not use the factor 3:** the longest bed would convert {B['excess_factor3_330']:.0f} and {B['excess_factor3_360']:.0f} points more than was measured. "
     f"At 330 °C the factor is nearer to the paper's own calculated value ({B['gap_330_factor3']:.1f} points above it, against {B['gap_330_micromol']:.1f} below it without the factor), "
     "and still above what was measured. "
