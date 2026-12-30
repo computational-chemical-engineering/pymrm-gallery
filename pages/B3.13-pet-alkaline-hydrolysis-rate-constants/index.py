@@ -135,7 +135,7 @@ def md(text):
 # curves are the same either way. The paper calls it "the molar density of PET particles" (p. 240); we found no statement of which moles it counts.
 # The question returns in a later paper. López-Fonseca et al. (2009, doi `10.1016/j.cej.2008.09.039`) write their rate in moles of repeat units
 # (Eq. 4, p. 290) and calculate their constants with a molar density of PET of `76.4 mol/m³` (p. 292). At the `1385.4 kg/m³` of Kumar and Guria that corresponds to about
-# `18 kg/mol`, the size of a chain; a repeat unit has `0.192 kg/mol`. So look at the count there too before you compare constants.
+# `18 kg/mol`, the size of a chain; a repeat unit has `0.192 kg/mol`. We found no statement there of which moles the density counts. So look at the count there too before you compare constants.
 #
 # **A settled heap (this page's own addition; neither paper contains it).** We found no stirring inside the autoclave
 # mentioned by Kumar and Guria; the oil bath around it has an agitator (p. 241). They do not say that the pieces lay in a heap. The
@@ -487,7 +487,7 @@ The size does need the grid. For D from `1e-10` to `1e-7 m²/s` in both vessels 
 gives {min(q[3] for t in OTHER.values() for q, _ in t.values()):.2f} to {max(q[3] for t in OTHER.values() for q, _ in t.values()):.2f}, and the step from 1 to 2 mol gives {LOW[CASES[0]][0][3]:.2f} and {LOW[CASES[3]][0][3]:.2f} where a mixed vessel gives {MIXED[1.0, 2.0]:.2f}.
 
 **Refit.** With a first-order surface in a heap, one free constant for the 20 points of Fig. 5 leaves an rms of {100*min(r for _, r in REFIT.values()):.1f} to {100*max(r for _, r in REFIT.values()):.1f} points for D of `1e-7`, `1e-8` and `1e-9 m²/s` in the `25 mm` vessel and `1e-8 m²/s` in the `15 mm` vessel; the power law in a mixed vessel
-leaves {b['rms_kumar_power_flat']:.1f} to {b['rms_kumar_power_sphere']:.1f}. So poor mixing by diffusion does not give the small KOH effect if the surface reaction is first order. Beyond Kumar and Guria's own reading, an equilibrium at the surface that these runs do not test, the cause of the small effect is not established. Nason et al. (2025, doi `10.1021/acs.macromol.4c02602`, p. 4675) followed single PET fibers in 1 to 15 M NaOH at 80 °C and found a rate nearly proportional to the NaOH concentration (slope 1.0009 in a log-log plot). Density-driven flow in the liquid is not in this model.
+leaves {b['rms_kumar_power_flat']:.1f} to {b['rms_kumar_power_sphere']:.1f}. So poor mixing by diffusion does not give the small KOH effect if the surface reaction is first order. Beyond Kumar and Guria's own reading, an equilibrium at the surface that these runs do not test, the cause of the small effect is not established. Nason et al. (2025, doi `10.1021/acs.macromol.4c02602`, pp. 4675 and 4677) followed single PET fibers in 1, 5, 10 and 15 M NaOH at 80 °C and write that the slope of 1.0009 in a log-log plot "suggests that the reaction is approximately first-order to NaOH concentration"; the line has an R² of 0.91, the standard deviation between fibers was over 20 % of the mean, and from 1 to 5 M the rate rises about 2.3 times (read by eye from their Fig. 5b). Density-driven flow in the liquid is not in this model.
 
 Around one separate piece no grid is needed: the KOH concentration at its surface is at most {100*2*HEAP.kA/3600*HEAP.a0/HEAP.D:.1f} % below the bulk (2 k_A a₀/D at `1e-8 m²/s`), below 1 %, and {100*2*HEAP.kA/3600*HEAP.a0/3e-9:.1f} % at `3e-9 m²/s`.""")
 

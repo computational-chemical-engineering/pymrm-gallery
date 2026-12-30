@@ -447,7 +447,7 @@ The measurements disagree among themselves there (R2; Jacques and Vermeulen <<jl
 
 **What speaks against the length as the only reason.** Maier et al. saw without a wall that $D_L$ "reaches an asymptote" after about 3 particle diameters of travel "for all values of Pe" (p. 2075), with the tracer spread through all the liquid at the start.
 Delgado's Table 1 has remarks on the bed length for <<n_all>> studies besides Han et al.: <<n_no>> state no effect, <<n_yes>> state one. Among these, Hiby found a lower $D_L$ in beds shorter than 10 column diameters, and Otake and Kunugita, with rings and saddles, a $Pe_L$ that grows with the length (more spreading in a shorter bed).
-Han et al. write that in "several of these previous studies" (those of their Table 1) their first, stricter criterion (Eq. 4, "much greater than" instead of the 0.3 of p. 284) "is either marginally satisfied, or not satisfied at all" (p. 279).
+Han et al. write that in "several of these previous studies" (those of their Table 1) their first, stricter criterion (Eq. 4, with the sign ≫ and no number, instead of the 0.3 of p. 284) "is either marginally satisfied, or not satisfied at all" (p. 279).
 
 Koch and Brady write that the growth of $D_L$ with time that Han et al. observed can be explained by the time that the diffusive layer on the particles and the solute held in closed streamlines need to reach their long-time behaviour (p. 421).""",
     rms=CFG.rms_limit, N=len(Lh), pm3=1000 * (1 - CFG.eps_han) / CFG.eps_han, pm5k=5000 * (1 - CFG.eps_han) / CFG.eps_han, s70=sim[0], s1=sim[1], s2=sim[2], s3=sim[3], pe_inf_corr=M.PE_INF_CORR, corr_1421=M.delgado(1421.0, CFG.Sc),
