@@ -1,0 +1,58 @@
+dataset_id: maier2000-fig9
+title: 'Fig. 9 of Maier et al. (2000): asymptotic longitudinal dispersion in simulated random packs of spheres'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Maier, R. S.
+  - Kroll, D. M.
+  - Bernard, R. S.
+  - Howington, S. E.
+  - Peters, J. F.
+  - Davis, H. T.
+  year: 2000
+  title: Pore-scale simulation of dispersion
+  container: Physics of Fluids 12, 2065-2079
+  doi: 10.1063/1.870452
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 dpi bitmap; 194.5 px (Pe) and 155.5 px (D/D_m) per decade, so 1 px is 1.2 % and 1.5 %
+  figure: Fig. 9, p. 2074
+  tool: poppler pdfimages, numpy, scipy (digitise_maier_fig9.py in the build notes, gallery-p-notes/a211_data/tools),
+    not in the repository
+  procedure: 'Native bitmap; axes from the frame lines; a symbol is a connected component. Tall symbols are circles
+    of several packs on top of each other: the lowest and highest circle are read from the ends of the component
+    and the value is the middle.'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+  estimated_error: 3 % in D_L/D_m (2 px), 1 % in Pe; the Peclet numbers read agree with the curve labels of Fig.
+    13 (p. 2075) within 2.1 %
+  completeness: longitudinal circles from Pe 24 upwards (10 Peclet numbers); the four lower Peclet numbers are left
+    out
+conditions: 'SIMULATION, not a measurement: random packs of equal spheres, periodic boundaries, 10 d x 10 d x 20
+  d, porosity 0.44, d = 3 mm, D_m = 2.1e-9 m2/s; "a typical ion in water" (p. 2073). Pe = 476 corresponds to Re = 1 (p. 2068),
+  that is Sc 476.'
+columns:
+- name: Pe_printed
+  unit: '-'
+  description: curve label of the same run in Fig. 13
+- name: Pe
+  unit: '-'
+  description: <v> d/D_m read from Fig. 9, <v> the interstitial velocity (p. 2066)
+- name: DL_over_Dm
+  unit: '-'
+  description: longitudinal dispersion over molecular diffusion coefficient, middle of the symbol
+- name: DL_low
+  unit: '-'
+  description: lowest circle of the symbol
+- name: DL_high
+  unit: '-'
+  description: highest circle of the symbol
+use: Second simulation without a wall in the main figure and table; a verdict on the five values with Pe between
+  900 and 5000.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

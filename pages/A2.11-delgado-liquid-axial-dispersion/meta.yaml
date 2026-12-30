@@ -1,0 +1,105 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: A2.11
+slug: delgado-liquid-axial-dispersion
+title: "Axial dispersion of a liquid in a packed bed: Delgado's review and a resolved simulation"
+section: A
+status: planned
+tier: T2
+priority: P2
+structures: [S4]
+phases: [liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Delgado, J. M. P. Q."]
+  year: 2006
+  title: "A critical review of dispersion in packed beds"
+  container: "Heat and Mass Transfer 42, 279-310"
+  doi: "10.1007/s00231-005-0019-0"
+  note: >
+    Read from the page images (journal page = PDF page + 278): Eq. 11 and Fig. 2 (p. 283), Eq. 12 (p. 285), p. 286,
+    Eqs. 13 and 14 (p. 288), Eqs. 18 and 19 (p. 289), Eq. 44 (p. 300), Eq. 45 (p. 301).
+
+reference_secondary:
+  authors: ["Augier, F.", "Idoux, F.", "Delenne, J. Y."]
+  year: 2010
+  title: "Numerical simulations of transfer and transport properties inside packed beds of spherical particles"
+  container: "Chemical Engineering Science 65, 1055-1064"
+  doi: "10.1016/j.ces.2009.09.059"
+  note: "Read from the page images (journal page = PDF page + 1054), pp. 1058 to 1063."
+
+reference_related:
+  - authors: ["Maier, R. S.", "Kroll, D. M.", "Bernard, R. S.", "Howington, S. E.", "Peters, J. F.", "Davis, H. T."]
+    year: 2000
+    title: "Pore-scale simulation of dispersion"
+    container: "Physics of Fluids 12, 2065-2079"
+    doi: "10.1063/1.870452"
+    note: "Read from the page images, pp. 2065, 2066 and 2071 to 2078; a second simulation without a wall."
+  - authors: ["Koch, D. L.", "Brady, J. F."]
+    year: 1985
+    title: "Dispersion in fixed beds"
+    container: "Journal of Fluid Mechanics 154, 399-427"
+    doi: "10.1017/s0022112085001598"
+    note: "Read from the page images, p. 399 and pp. 417 to 421; the definition of the velocity (p. 403) from the text layer."
+  - authors: ["Han, N. W.", "Bhakta, J.", "Carbonell, R. G."]
+    year: 1985
+    title: "Longitudinal and lateral dispersion in packed beds: Effect of column length and particle size distribution"
+    container: "AIChE Journal 31, 277-288"
+    doi: "10.1002/aic.690310215"
+    note: "Read from the page images, p. 279 and pp. 282 to 284: Eq. 5, the procedure and Fig. 9; one bed measured at four distances from the inlet."
+  - authors: ["Augier, F.", "Laroche, C.", "Brehon, E."]
+    year: 2008
+    title: "Application of computational fluid dynamics to fixed bed adsorption calculations: Effect of hydrodynamics at laboratory and industrial scale"
+    container: "Separation and Purification Technology 63, 466-474"
+    doi: "10.1016/j.seppur.2008.06.007"
+    note: "Read from the page images, pp. 469 and 470: the tracer tests in columns of 1 and 2 cm."
+
+origin_not_consulted:
+  - authors: ["Guedes de Carvalho, J. R. F.", "Delgado, J. M. P. Q."]
+    year: 2003
+    container: "AIChE Journal 49, 1980-1985"
+    doi: "10.1002/aic.690490808"
+    note: "Measurements plotted by Delgado in Fig. 7 and, for the check table, in Fig. 2."
+  - authors: ["Jacques, G. L.", "Vermeulen, T."]
+    year: 1958
+    container: "University of California Radiation Laboratory Report 8029"
+    note: "Plotted by Delgado in Fig. 8."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 41
+datasets:
+  - han1985-fig9.csv
+  - delgado-fig2-bed-length.csv
+  - delgado-fig7-schmidt.csv
+  - delgado-fig8-jacques-vermeulen.csv
+  - augier-fig14.csv
+  - augier-fig15.csv
+  - maier2000-fig9.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy, scipy and mpmath, not the page's code) agrees within its rtol before the first result; the rows for the length model invert the same transform and guard the transcription only"
+  - "grid and time-step study of the pymrm bed: second order, and its limit against the inverted transform"
+  - "variance of the pymrm outlet curve against the closed long-bed relation"
+  - "two numerical inversions of the transform against each other"
+  - "each claim has a break row that moves it"
+
+adds: >
+  To the comparison of the simulation with the correlation nothing: closed formulas. For the length of the bed,
+  pymrm solves a bed with slowly exchanging liquid in time, which checks the inverted transform and gives the tail
+  of the outlet curve; checks.observed_orders and checks.find_roots do the grid study and the design lengths.
+
+agreement: >
+  All points read from Delgado's Fig. 7 lie within the 20 % that he states; they are the data to which the correlation
+  was fitted. The axial coefficients that Augier et al. simulate without a wall are well below the correlation at
+  their Schmidt number; their authors report good agreement with the simple rule. The values are printed on the page and checked by CI.
+
+caveats: >
+  Every measured or simulated point was read from a figure. The cause of the gap is not established. The model of held
+  liquid is the page's own choice; it is carried from 73.4 to 16.4 particle diameters, and its result depends on the
+  Peclet number of the moving liquid, which the measurements limit from below only: the value at 16.4 particle diameters runs from about 0.7 to more than 10 with it. The simulated coefficients were obtained by the method of
+  Han et al. (p. 1058); whether the velocity was fitted too was not found in the paper. The limit on the deviation of a fit was set with the values known.

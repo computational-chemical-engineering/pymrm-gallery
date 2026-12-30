@@ -1,0 +1,45 @@
+dataset_id: augier-fig15
+title: 'Fig. 15 of Augier et al. (2010): transverse Peclet number before and after the correction'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Augier, F.
+  - Idoux, F.
+  - Delenne, J. Y.
+  year: 2010
+  title: Numerical simulations of transfer and transport properties inside packed beds of spherical particles
+  container: Chemical Engineering Science 65, 1055-1064
+  doi: 10.1016/j.ces.2009.09.059
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: vector paths (no pixel limit)
+  figure: Fig. 15, p. 1063
+  tool: poppler pdfimages, PyMuPDF, numpy, scipy with the planner's scripts in the build notes (gallery-p-notes/a211_data/tools),
+    not in the repository
+  procedure: Marker centres and the outline of the drawn curve from the vector paths.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+  estimated_error: 0.15 in Pe_T, 1 % in Re
+  completeness: all markers; 27 points on the drawn curve
+conditions: Sc 700; contraction of the particle diameter 2, 3, 4 % (0.98R, 0.97R, 0.96R)
+columns:
+- name: series
+  unit: '-'
+  description: contraction, or drawn_curve ("Equations 17 & 18")
+- name: Re
+  unit: '-'
+  description: axis of the figure; its definition does not match the notation
+- name: Pe_T_raw
+  unit: '-'
+  description: before the correction, or the value of the drawn curve
+- name: Pe_T_corrected
+  unit: '-'
+  description: after the correction; empty for the curve
+use: Height of the drawn curve and the plotted correction factors.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

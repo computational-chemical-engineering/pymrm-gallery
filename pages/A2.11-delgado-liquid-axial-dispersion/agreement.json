@@ -1,0 +1,1446 @@
+{
+  "page": "A2.11",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "fit_rms": {
+      "kind": "value",
+      "value": 0.1442318353672342,
+      "rtol": 1e-05
+    },
+    "fit_n": {
+      "kind": "value",
+      "value": -0.09681913800162721,
+      "rtol": 1e-05
+    },
+    "fit_Pe_inf": {
+      "kind": "value",
+      "value": 0.5615646347707758,
+      "rtol": 1e-05
+    },
+    "fit_n_se": {
+      "kind": "value",
+      "value": 0.12454700566529116,
+      "rtol": 0.001
+    },
+    "pred_1421": {
+      "kind": "value",
+      "value": 1.4809030966744485,
+      "rtol": 1e-05
+    },
+    "pred_5638": {
+      "kind": "value",
+      "value": 1.3729626591274753,
+      "rtol": 1e-05
+    },
+    "pred_7608": {
+      "kind": "value",
+      "value": 1.3479747921358003,
+      "rtol": 1e-05
+    },
+    "pred_17275": {
+      "kind": "value",
+      "value": 1.2773919720221132,
+      "rtol": 1e-05
+    },
+    "pred_27696": {
+      "kind": "value",
+      "value": 1.2356286113668262,
+      "rtol": 1e-05
+    },
+    "pred_68538": {
+      "kind": "value",
+      "value": 1.1542538384675165,
+      "rtol": 1e-05
+    },
+    "span_1421_min": {
+      "kind": "value",
+      "value": 0.7861234416140359,
+      "rtol": 1e-05
+    },
+    "span_5638_min": {
+      "kind": "value",
+      "value": 0.7739792867243578,
+      "rtol": 1e-05
+    },
+    "span_7608_min": {
+      "kind": "value",
+      "value": 0.7702817031828961,
+      "rtol": 1e-05
+    },
+    "pe0_50_1421": {
+      "kind": "value",
+      "value": 12.452813502935657,
+      "rtol": 1e-05
+    },
+    "known_1421_min": {
+      "kind": "value",
+      "value": 0.7674814821747823,
+      "rtol": 1e-05
+    },
+    "known_1421_max": {
+      "kind": "value",
+      "value": 1.8548898529493971,
+      "rtol": 1e-05
+    },
+    "known_5638_min": {
+      "kind": "value",
+      "value": 0.7494911792950685,
+      "rtol": 1e-05
+    },
+    "known_5638_max": {
+      "kind": "value",
+      "value": 1.5928660333739137,
+      "rtol": 1e-05
+    },
+    "above_corr_min": {
+      "kind": "bound",
+      "value": 1.7073262400589486,
+      "min": 1.0,
+      "basis": "theory",
+      "note": "Pe_L at 16.4 d of every variant with rms below 0.16, at Pe_m 1421 and 5638, also with the velocity taken as known, over the correlation's at Sc 700, least of these; 1 is the correlation itself"
+    },
+    "inside": {
+      "kind": "bound",
+      "value": 1.8618107504887094,
+      "min": 1.0,
+      "basis": "theory",
+      "note": "the simulated Pe_L at Pe_m 1421, 5638 and 7608 over the least value of the variants with rms below 0.16, least of the three; 1 is that value itself"
+    },
+    "known_gap": {
+      "kind": "bound",
+      "value": 1.2637466590138349,
+      "min": 1.0,
+      "basis": "theory",
+      "note": "simulated Pe_L at Pe_m 1421 over the greatest value of the variants with rms below 0.16 and the velocity taken as known; above 1 a part of the gap remains"
+    },
+    "rms_n1": {
+      "kind": "value",
+      "value": 0.19148772792422802,
+      "rtol": 1e-05
+    },
+    "n1_1421": {
+      "kind": "value",
+      "value": 1.4413351856377612,
+      "rtol": 1e-05
+    },
+    "n1_5638": {
+      "kind": "value",
+      "value": 1.7608218030260456,
+      "rtol": 1e-05
+    },
+    "n1_7608": {
+      "kind": "value",
+      "value": 1.8146674862745311,
+      "rtol": 1e-05
+    },
+    "pe0_1_rms": {
+      "kind": "value",
+      "value": 0.10272848315421643,
+      "rtol": 1e-05
+    },
+    "pe0_1_1421": {
+      "kind": "value",
+      "value": 0.9754444538580288,
+      "rtol": 1e-05
+    },
+    "pe0_1_5638": {
+      "kind": "value",
+      "value": 0.9716014753790593,
+      "rtol": 1e-05
+    },
+    "pe0_1_7608": {
+      "kind": "value",
+      "value": 0.970689709907454,
+      "rtol": 1e-05
+    },
+    "pe0_1_Pe_inf": {
+      "kind": "value",
+      "value": 0.03871992900483594,
+      "rtol": 1e-05
+    },
+    "held_rms": {
+      "kind": "value",
+      "value": 0.12492011076657657,
+      "rtol": 1e-05
+    },
+    "held_1421": {
+      "kind": "value",
+      "value": 0.9494826902233396,
+      "rtol": 1e-05
+    },
+    "held_5638": {
+      "kind": "value",
+      "value": 0.9291373841350883,
+      "rtol": 1e-05
+    },
+    "held_7608": {
+      "kind": "value",
+      "value": 0.9238469938631486,
+      "rtol": 1e-05
+    },
+    "held08_rms": {
+      "kind": "value",
+      "value": 0.14194212141985663,
+      "rtol": 1e-05
+    },
+    "held08_1421": {
+      "kind": "value",
+      "value": 0.7861234416140359,
+      "rtol": 1e-05
+    },
+    "held08_5638": {
+      "kind": "value",
+      "value": 0.7739792867243578,
+      "rtol": 1e-05
+    },
+    "held08_7608": {
+      "kind": "value",
+      "value": 0.7702817031828961,
+      "rtol": 1e-05
+    },
+    "held07_rms": {
+      "kind": "value",
+      "value": 0.16455552748244315,
+      "rtol": 1e-05
+    },
+    "held07_1421": {
+      "kind": "value",
+      "value": 0.6973541176800805,
+      "rtol": 1e-05
+    },
+    "held07_5638": {
+      "kind": "value",
+      "value": 0.6913319371660408,
+      "rtol": 1e-05
+    },
+    "held07_7608": {
+      "kind": "value",
+      "value": 0.6888730408270025,
+      "rtol": 1e-05
+    },
+    "dev_73_mean": {
+      "kind": "value",
+      "value": 0.09651731118907217,
+      "rtol": 1e-05
+    },
+    "dev_73_min": {
+      "kind": "value",
+      "value": 0.051134014390241234,
+      "rtol": 1e-05
+    },
+    "dev_73_max": {
+      "kind": "value",
+      "value": 0.195842752171419,
+      "rtol": 1e-05
+    },
+    "dev_73_above": {
+      "kind": "exact",
+      "value": 5
+    },
+    "model_ratio_min": {
+      "kind": "value",
+      "value": 0.7410834670087176,
+      "rtol": 1e-05
+    },
+    "model_ratio_max": {
+      "kind": "value",
+      "value": 0.7730503209450091,
+      "rtol": 1e-05
+    },
+    "c1_share": {
+      "kind": "bound",
+      "value": 1.0,
+      "min": 0.95,
+      "basis": "chosen",
+      "note": "share within 20 %, DIGITISED Fig. 7; CHOSEN with the value known"
+    },
+    "c1_count": {
+      "kind": "exact",
+      "value": 164,
+      "margin": 0.020673810057083408,
+      "min_margin": 0.004
+    },
+    "c1_largest_dev": {
+      "kind": "value",
+      "value": 0.1793261899429166,
+      "rtol": 1e-05
+    },
+    "c1_max_factor": {
+      "kind": "value",
+      "value": 5.567580269272202,
+      "rtol": 1e-05
+    },
+    "c2_count_bound": {
+      "kind": "bound",
+      "value": 11.0,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "of 13 DIGITISED points; CHOSEN with the value known"
+    },
+    "c2_count": {
+      "kind": "exact",
+      "value": 11
+    },
+    "c2_mean_ratio": {
+      "kind": "value",
+      "value": 0.8921289967856624,
+      "rtol": 1e-05
+    },
+    "c1_count_corr": {
+      "kind": "exact",
+      "value": 164
+    },
+    "c2_count_corr": {
+      "kind": "exact",
+      "value": 9
+    },
+    "c2_count_026": {
+      "kind": "exact",
+      "value": 10
+    },
+    "ratio_70": {
+      "kind": "value",
+      "value": 4.33535846661004,
+      "rtol": 1e-05
+    },
+    "ratio_1421": {
+      "kind": "value",
+      "value": 5.310143748284873,
+      "rtol": 1e-05
+    },
+    "ratio_5638": {
+      "kind": "value",
+      "value": 4.989609041616122,
+      "rtol": 1e-05
+    },
+    "ratio_7608": {
+      "kind": "value",
+      "value": 3.262048368778574,
+      "rtol": 1e-05
+    },
+    "ratio_17275": {
+      "kind": "value",
+      "value": 2.8891247992320186,
+      "rtol": 1e-05
+    },
+    "ratio_27696": {
+      "kind": "value",
+      "value": 2.5016502060913632,
+      "rtol": 1e-05
+    },
+    "ratio_68538": {
+      "kind": "value",
+      "value": 2.0431768739422056,
+      "rtol": 1e-05
+    },
+    "c3_min": {
+      "kind": "bound",
+      "value": 4.33535846661004,
+      "min": 4.0,
+      "basis": "chosen",
+      "note": "three lowest flow rates, Sc 700, DIGITISED; CHOSEN with the value known"
+    },
+    "c3_max": {
+      "kind": "value",
+      "value": 5.310143748284873,
+      "rtol": 1e-05
+    },
+    "c4_min": {
+      "kind": "bound",
+      "value": 2.0431768739422056,
+      "min": 1.9,
+      "basis": "chosen",
+      "note": "four highest flow rates, Sc 700, DIGITISED; CHOSEN with the value known"
+    },
+    "c4_max": {
+      "kind": "bound",
+      "value": 3.262048368778574,
+      "max": 3.5,
+      "basis": "chosen",
+      "note": "four highest flow rates, Sc 700, DIGITISED; CHOSEN with the value known"
+    },
+    "sc300_low_min": {
+      "kind": "value",
+      "value": 3.7593379184683102,
+      "rtol": 1e-05
+    },
+    "sc300_low_max": {
+      "kind": "value",
+      "value": 4.54106447961465,
+      "rtol": 1e-05
+    },
+    "sc300_high_min": {
+      "kind": "value",
+      "value": 1.3969718744542419,
+      "rtol": 1e-05
+    },
+    "sc300_high_max": {
+      "kind": "value",
+      "value": 2.548129262456551,
+      "rtol": 1e-05
+    },
+    "sc1000_low_min": {
+      "kind": "value",
+      "value": 4.594827595131112,
+      "rtol": 1e-05
+    },
+    "sc1000_low_max": {
+      "kind": "value",
+      "value": 5.66388804114823,
+      "rtol": 1e-05
+    },
+    "sc1000_high_min": {
+      "kind": "value",
+      "value": 2.56244108377948,
+      "rtol": 1e-05
+    },
+    "sc1000_high_max": {
+      "kind": "value",
+      "value": 3.4875473721134806,
+      "rtol": 1e-05
+    },
+    "c5_wall_dev": {
+      "kind": "bound",
+      "value": 0.08969103448797933,
+      "max": 0.15,
+      "basis": "chosen",
+      "note": "four lowest flow rates with wall, Sc 700; CHOSEN with the value known"
+    },
+    "wall_high_min": {
+      "kind": "value",
+      "value": 0.23791759027083462,
+      "rtol": 1e-05
+    },
+    "wall_high_max": {
+      "kind": "value",
+      "value": 0.7784765166412709,
+      "rtol": 1e-05
+    },
+    "wall300_below_min": {
+      "kind": "value",
+      "value": 0.10121410452157475,
+      "rtol": 1e-05
+    },
+    "wall300_below_max": {
+      "kind": "value",
+      "value": 0.21041984547868642,
+      "rtol": 1e-05
+    },
+    "pe_re_min": {
+      "kind": "value",
+      "value": 875.1133186072345,
+      "rtol": 1e-05
+    },
+    "pe_re_max": {
+      "kind": "value",
+      "value": 936.1001317523056,
+      "rtol": 1e-05
+    },
+    "pe_re_mean": {
+      "kind": "value",
+      "value": 901.7821431878341,
+      "rtol": 1e-05
+    },
+    "sc_fig_mean": {
+      "kind": "value",
+      "value": 333.6593929794986,
+      "rtol": 1e-05
+    },
+    "sc_fig_min": {
+      "kind": "value",
+      "value": 323.7919278846768,
+      "rtol": 1e-05
+    },
+    "sc_fig_max": {
+      "kind": "value",
+      "value": 346.35704874835307,
+      "rtol": 1e-05
+    },
+    "sc_fig_round": {
+      "kind": "value",
+      "value": 330.0,
+      "rtol": 1e-05
+    },
+    "columns_min": {
+      "kind": "value",
+      "value": 0.5992559513353057,
+      "rtol": 1e-05
+    },
+    "columns_max": {
+      "kind": "value",
+      "value": 1.5349292348199903,
+      "rtol": 1e-05
+    },
+    "c17_min": {
+      "kind": "value",
+      "value": 2.493592395057967,
+      "rtol": 1e-05
+    },
+    "c17_max": {
+      "kind": "value",
+      "value": 5.438400515732619,
+      "rtol": 1e-05
+    },
+    "c17_bound": {
+      "kind": "bound",
+      "value": 2.493592395057967,
+      "min": 2.3,
+      "basis": "chosen",
+      "note": "simulation over measured Sc 754 points; CHOSEN with the value known"
+    },
+    "c16_min": {
+      "kind": "bound",
+      "value": 1.9795492487479132,
+      "min": 1.7,
+      "basis": "chosen",
+      "note": "Maier Fig. 9, 900 < Pe < 5000; CHOSEN with the value known"
+    },
+    "c16_max": {
+      "kind": "bound",
+      "value": 2.25,
+      "max": 2.6,
+      "basis": "chosen",
+      "note": "Maier Fig. 9, 900 < Pe < 5000; CHOSEN with the value known"
+    },
+    "c16_correlation": {
+      "kind": "bound",
+      "value": 0.47544428997231925,
+      "max": 0.6,
+      "basis": "chosen",
+      "note": "Eq. 18 at the Schmidt number 476 of Maier et al., p. 2068; the bound is CHOSEN with the value known"
+    },
+    "c18_bed": {
+      "kind": "value",
+      "value": 0.8280566113803454,
+      "rtol": 1e-05
+    },
+    "c18_interstitial": {
+      "kind": "value",
+      "value": 0.264698136909284,
+      "rtol": 1e-05
+    },
+    "c6_low": {
+      "kind": "bound",
+      "value": 0.4714174124456197,
+      "min": 0.3,
+      "basis": "theory",
+      "note": "the criterion's own limit; least of porosity 0.33, 0.37, 0.414"
+    },
+    "c6_high": {
+      "kind": "bound",
+      "value": 0.04757420019399417,
+      "max": 0.3,
+      "basis": "theory",
+      "note": "the criterion's own limit; greatest of the three"
+    },
+    "crit_sim": {
+      "kind": "value",
+      "value": 0.033460114354802145,
+      "rtol": 1e-05
+    },
+    "crit_coef": {
+      "kind": "value",
+      "value": 0.10347694633408919,
+      "rtol": 1e-05
+    },
+    "han_low_min": {
+      "kind": "value",
+      "value": 0.9555874382273236,
+      "rtol": 1e-05
+    },
+    "han_low_max": {
+      "kind": "value",
+      "value": 1.2939490012660748,
+      "rtol": 1e-05
+    },
+    "han422_low_ratio_min": {
+      "kind": "value",
+      "value": 1.6896473450699883,
+      "rtol": 1e-05
+    },
+    "han422_low_ratio_max": {
+      "kind": "value",
+      "value": 2.539933817974266,
+      "rtol": 1e-05
+    },
+    "near_far_min": {
+      "kind": "value",
+      "value": 0.623588100966454,
+      "rtol": 1e-05
+    },
+    "near_far_max": {
+      "kind": "value",
+      "value": 0.7644199408630348,
+      "rtol": 1e-05
+    },
+    "near_mid_min": {
+      "kind": "value",
+      "value": 0.8880404439912235,
+      "rtol": 1e-05
+    },
+    "near_mid_max": {
+      "kind": "value",
+      "value": 1.0819645179577384,
+      "rtol": 1e-05
+    },
+    "han_theta_min": {
+      "kind": "value",
+      "value": 0.03219608804863187,
+      "rtol": 1e-05
+    },
+    "near_far_there": {
+      "kind": "value",
+      "value": 0.7157757583510934,
+      "rtol": 1e-05
+    },
+    "drawing_low": {
+      "kind": "value",
+      "value": 1.9386950051312806,
+      "rtol": 1e-05
+    },
+    "drawing_high": {
+      "kind": "value",
+      "value": 0.13775425213885195,
+      "rtol": 1e-05
+    },
+    "pet_limit_printed": {
+      "kind": "value",
+      "value": -1.8599999999999999,
+      "rtol": 1e-05
+    },
+    "width_300": {
+      "kind": "value",
+      "value": 2.093433007298747,
+      "rtol": 1e-05
+    },
+    "width_1421": {
+      "kind": "value",
+      "value": 2.1274681207243593,
+      "rtol": 1e-05
+    },
+    "width_10000": {
+      "kind": "value",
+      "value": 2.1233461595149707,
+      "rtol": 1e-05
+    },
+    "length_closed": {
+      "kind": "value",
+      "value": 306.26285686915895,
+      "rtol": 1e-05
+    },
+    "length_estimate": {
+      "kind": "value",
+      "value": 325.6355714854801,
+      "rtol": 1e-05
+    },
+    "length_exchange": {
+      "kind": "value",
+      "value": 185.24808143482343,
+      "rtol": 1e-05
+    },
+    "front_73": {
+      "kind": "value",
+      "value": 1.52591042880474,
+      "rtol": 0.001
+    },
+    "front_160": {
+      "kind": "value",
+      "value": 1.6991171322191316,
+      "rtol": 0.001
+    },
+    "front_420": {
+      "kind": "value",
+      "value": 1.8058845816310762,
+      "rtol": 0.001
+    },
+    "jv_ratio_min": {
+      "kind": "value",
+      "value": 0.9784818527858712,
+      "rtol": 1e-05
+    },
+    "jv_ratio_max": {
+      "kind": "value",
+      "value": 1.1810974901908304,
+      "rtol": 1e-05
+    },
+    "c10_order_min": {
+      "kind": "bound",
+      "value": 1.9497994034827426,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order"
+    },
+    "c10_order_max": {
+      "kind": "bound",
+      "value": 1.9814714118924193,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order"
+    },
+    "c10_roundoff": {
+      "kind": "bound",
+      "value": 5.1766673127274087e-08,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "round-off of the pymrm ladder: a companion computation in other units (factor 1.1) moves the fitted values by less than this fraction of the last difference of the ladder"
+    },
+    "c11_gap": {
+      "kind": "bound",
+      "value": 5.80826751583885e-07,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "pymrm limit against the transform"
+    },
+    "pe_fit_limit": {
+      "kind": "value",
+      "value": 1.2475955183176979,
+      "rtol": 1e-05
+    },
+    "c12_variance_gap": {
+      "kind": "bound",
+      "value": 4.0237877374504905e-07,
+      "max": 0.001,
+      "basis": "tolerance",
+      "note": "variance of the pymrm curve, 20 residence times"
+    },
+    "c12_order": {
+      "kind": "value",
+      "value": 1.8860626469256525,
+      "rtol": 0.001
+    },
+    "record1_1421": {
+      "kind": "value",
+      "value": 0.5797143193033099,
+      "rtol": 0.001
+    },
+    "inversion_change": {
+      "kind": "bound",
+      "value": 5.44855494055696e-10,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "truncation of the numerical inversion: twice the nodes change the predicted Pe_L of every variant at the seven flow rates by less than this relative amount"
+    },
+    "inversion_gap": {
+      "kind": "bound",
+      "value": 2.1162230856575093e-09,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "two inversions"
+    },
+    "reuse_long": {
+      "kind": "value",
+      "value": 0.4594743251325166,
+      "rtol": 1e-06
+    },
+    "reuse_short": {
+      "kind": "value",
+      "value": 0.8289797264643577,
+      "rtol": 0.001
+    }
+  },
+  "quoted": {
+    "sc300_low_min": [
+      "3.8"
+    ],
+    "c3_max": [
+      "5.3"
+    ],
+    "sc300_high_min": [
+      "1.4"
+    ],
+    "c4_max": [
+      "3.3"
+    ],
+    "crit_coef": [
+      "0.10"
+    ],
+    "sc_fig_round": [
+      "330"
+    ]
+  },
+  "breaks": {
+    "c1_share": [
+      "Sc 700 for every series of Fig. 7",
+      "75 in Eq. 19 read as 7.5"
+    ],
+    "c1_count": [
+      "Sc 700 for every series of Fig. 7",
+      "75 in Eq. 19 read as 7.5"
+    ],
+    "c1_largest_dev": [
+      "Sc 700 for every series of Fig. 7",
+      "75 in Eq. 19 read as 7.5"
+    ],
+    "c1_max_factor": [
+      "limit 1/2 instead of 2 in the simple rule"
+    ],
+    "c2_count_bound": [
+      "75 in Eq. 19 read as 7.5",
+      "Sc 1 for Jacques and Vermeulen",
+      "porosity 0.62 for Jacques and Vermeulen"
+    ],
+    "c2_count": [
+      "75 in Eq. 19 read as 7.5",
+      "Sc 1 for Jacques and Vermeulen",
+      "porosity 0.62 for Jacques and Vermeulen"
+    ],
+    "c2_mean_ratio": [
+      "75 in Eq. 19 read as 7.5",
+      "Sc 1 for Jacques and Vermeulen",
+      "porosity 0.62 for Jacques and Vermeulen"
+    ],
+    "c1_count_corr": [
+      "Sc 700 for every series of Fig. 7",
+      "75 in Eq. 19 read as 7.5"
+    ],
+    "c2_count_corr": [
+      "75 in Eq. 19 read as 7.5",
+      "Sc 1 for Jacques and Vermeulen",
+      "porosity 0.62 for Jacques and Vermeulen"
+    ],
+    "c2_count_026": [
+      "75 in Eq. 19 read as 7.5",
+      "Sc 1 for Jacques and Vermeulen",
+      "porosity 0.62 for Jacques and Vermeulen"
+    ],
+    "jv_ratio_min": [
+      "porosity 0.62 for Jacques and Vermeulen",
+      "sensitivity: bed of 60 d instead of 114 d for Jacques and Vermeulen"
+    ],
+    "jv_ratio_max": [
+      "porosity 0.62 for Jacques and Vermeulen",
+      "sensitivity: bed of 60 d instead of 114 d for Jacques and Vermeulen"
+    ],
+    "ratio_70": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "ratio_1421": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "ratio_5638": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "ratio_7608": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "ratio_17275": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "ratio_27696": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "ratio_68538": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "c3_min": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: simulation at Sc 300"
+    ],
+    "c3_max": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "c4_min": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: simulation at Sc 300"
+    ],
+    "c4_max": [
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "sc300_low_min": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "sc300_low_max": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "sc300_high_min": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "sc300_high_max": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "sc1000_low_min": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "sc1000_low_max": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "sc1000_high_min": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "sc1000_high_max": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: simulation at Sc 300",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "c5_wall_dev": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: simulation at Sc 300"
+    ],
+    "wall_high_min": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: simulation at Sc 300"
+    ],
+    "wall_high_max": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: simulation at Sc 300"
+    ],
+    "wall300_below_min": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57"
+    ],
+    "wall300_below_max": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57"
+    ],
+    "pe_re_min": [
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "pe_re_max": [
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "pe_re_mean": [
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "sc_fig_mean": [
+      "porosity 0.50 in the theory, as its authors plot it",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "sc_fig_min": [
+      "porosity 0.50 in the theory, as its authors plot it",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "sc_fig_max": [
+      "porosity 0.50 in the theory, as its authors plot it",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "sc_fig_round": [
+      "porosity 0.50 in the theory, as its authors plot it",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "columns_min": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: simulation at Sc 300"
+    ],
+    "columns_max": [
+      "simulation set beside the correlation at Sc 1 (a gas)",
+      "simulation set beside the correlation at Sc 57",
+      "variant: simulation at Sc 300"
+    ],
+    "c17_min": [
+      "measured points of Sc 57 instead of 754"
+    ],
+    "c17_max": [
+      "measured points of Sc 57 instead of 754"
+    ],
+    "c17_bound": [
+      "measured points of Sc 57 instead of 754"
+    ],
+    "c16_min": [
+      "Peclet number of Maier et al. taken with the superficial velocity"
+    ],
+    "c16_max": [
+      "Peclet number of Maier et al. divided by the porosity"
+    ],
+    "c16_correlation": [
+      "Sc 1 for Maier et al."
+    ],
+    "c18_bed": [
+      "porosity 0.50 in the theory, as its authors plot it",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "c18_interstitial": [
+      "porosity 0.50 in the theory, as its authors plot it",
+      "variant: flow axis made with the superficial velocity"
+    ],
+    "pet_limit_printed": [
+      "14 instead of 0.14 in Augier's Eq. 18"
+    ],
+    "c6_low": [
+      "criterion for a bed of 5 d"
+    ],
+    "c6_high": [
+      "criterion at 1421 for a bed of 160 d"
+    ],
+    "crit_sim": [
+      "porosity 0.50 in the theory, as its authors plot it",
+      "criterion at 1421 for a bed of 160 d"
+    ],
+    "crit_coef": [
+      "porosity 0.50 in the theory, as its authors plot it"
+    ],
+    "fit_rms": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
+    ],
+    "fit_n": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
+    ],
+    "fit_Pe_inf": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
+    ],
+    "pred_1421": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
+      "no held liquid"
+    ],
+    "pred_5638": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
+      "no held liquid"
+    ],
+    "pred_7608": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
+      "no held liquid"
+    ],
+    "pred_17275": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
+      "no held liquid"
+    ],
+    "pred_27696": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
+      "no held liquid"
+    ],
+    "pred_68538": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
+      "no held liquid"
+    ],
+    "span_1421_min": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
+      "no held liquid"
+    ],
+    "span_5638_min": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
+      "no held liquid"
+    ],
+    "span_7608_min": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
+      "no held liquid"
+    ],
+    "known_1421_min": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
+      "no held liquid"
+    ],
+    "known_1421_max": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: rms limit 0.145, which keeps the baseline and the variants that fit better",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
+      "no held liquid"
+    ],
+    "known_5638_min": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
+      "no held liquid"
+    ],
+    "known_5638_max": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: rms limit 0.145, which keeps the baseline and the variants that fit better",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
+      "no held liquid"
+    ],
+    "above_corr_min": [
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value"
+    ],
+    "inside": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone",
+      "no held liquid"
+    ],
+    "known_gap": [
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
+    ],
+    "rms_n1": [
+      "sensitivity: velocity taken as known in the fits"
+    ],
+    "n1_1421": [
+      "sensitivity: velocity taken as known in the fits"
+    ],
+    "n1_5638": [
+      "sensitivity: velocity taken as known in the fits"
+    ],
+    "n1_7608": [
+      "sensitivity: velocity taken as known in the fits"
+    ],
+    "dev_73_mean": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
+    ],
+    "dev_73_min": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
+    ],
+    "dev_73_max": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
+    ],
+    "dev_73_above": [
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900"
+    ],
+    "model_ratio_min": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
+    ],
+    "model_ratio_max": [
+      "competing variant: only n = 1 with a constant held fraction",
+      "competing variant: moving liquid alone at $Pe_0$ = 0.4, below the correlation's value",
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
+    ],
+    "fit_n_se": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "velocity taken as known: the fitted velocity, $Pe_0$ = 10 alone"
+    ],
+    "pe0_1_rms": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "pe0_1_1421": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "pe0_1_5638": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "pe0_1_7608": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "pe0_1_Pe_inf": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held_rms": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held_1421": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held_5638": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held_7608": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held08_rms": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held08_1421": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held08_5638": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held08_7608": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held07_rms": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held07_1421": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held07_5638": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "held07_7608": [
+      "sensitivity: fit to all points of Han et al., also below $Pe_m$ 900",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "pe0_50_1421": [
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "han_low_min": [
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "han_low_max": [
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "han422_low_ratio_min": [
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "distances of Han et al. compared with the wrong probes"
+    ],
+    "han422_low_ratio_max": [
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "distances of Han et al. compared with the wrong probes"
+    ],
+    "near_far_min": [
+      "distances of Han et al. compared with the wrong probes"
+    ],
+    "near_far_max": [
+      "distances of Han et al. compared with the wrong probes"
+    ],
+    "near_mid_min": [
+      "distances of Han et al. compared with the wrong probes"
+    ],
+    "near_mid_max": [
+      "distances of Han et al. compared with the wrong probes"
+    ],
+    "han_theta_min": [
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "near_far_there": [
+      "distances of Han et al. compared with the wrong probes"
+    ],
+    "drawing_low": [
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "distances of Han et al. compared with the wrong probes"
+    ],
+    "drawing_high": [
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "distances of Han et al. compared with the wrong probes"
+    ],
+    "front_73": [
+      "no held liquid"
+    ],
+    "front_160": [
+      "no held liquid"
+    ],
+    "front_420": [
+      "no held liquid"
+    ],
+    "c10_order_min": [
+      "numerical dispersion left in the pymrm bed"
+    ],
+    "c10_order_max": [
+      "numerical dispersion left in the pymrm bed"
+    ],
+    "c10_roundoff": [
+      "companion curve stored in single precision"
+    ],
+    "c11_gap": [
+      "numerical dispersion left in the pymrm bed",
+      "exchange time 10 % longer in the pymrm bed only"
+    ],
+    "pe_fit_limit": [
+      "numerical dispersion left in the pymrm bed",
+      "exchange time 10 % longer in the pymrm bed only"
+    ],
+    "c12_variance_gap": [
+      "exchange time 10 % longer in the pymrm bed only",
+      "record of 3 residence times for the variance"
+    ],
+    "c12_order": [
+      "numerical dispersion left in the pymrm bed",
+      "record of 3 residence times for the variance"
+    ],
+    "record1_1421": [
+      "exchange time 10 % longer in the pymrm bed only"
+    ],
+    "width_300": [
+      "design at Sc 57"
+    ],
+    "width_1421": [
+      "design at Sc 57"
+    ],
+    "width_10000": [
+      "design at Sc 57"
+    ],
+    "length_closed": [
+      "design at Sc 57",
+      "design at k tau = 2"
+    ],
+    "length_estimate": [
+      "design at Sc 57",
+      "design at k tau = 2"
+    ],
+    "length_exchange": [
+      "design at k tau = 2"
+    ],
+    "inversion_change": [
+      "inversion with 40 nodes"
+    ],
+    "inversion_gap": [
+      "second inversion with 8 terms"
+    ],
+    "reuse_long": [
+      "reuse case with the superficial velocity"
+    ],
+    "reuse_short": [
+      "reuse case with the superficial velocity"
+    ]
+  },
+  "rows": {
+    "defined": 36,
+    "recorded": 36
+  }
+}
