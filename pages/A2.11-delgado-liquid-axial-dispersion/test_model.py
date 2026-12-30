@@ -44,9 +44,11 @@ def test_reuse_functions():
     for bad in ((6e4, 57.0), (0.0, 700.0), (500.0, 1.0), (500.0, 3000.0), (np.nan, 700.0)):
         with pytest.raises(ValueError):
             M.axial_peclet(*bad)
-    for bad in ((16.4, 1421.0), (73.4, 1e4), (-1.0, 1000.0)):
+    for bad in ((16.4, 1421.0), (73.4, 1e4), (-1.0, 1000.0), (450.0, 2000.0)):
         with pytest.raises(ValueError):
             M.fitted_axial_peclet(*bad)
+    with pytest.raises(ValueError, match="axial_peclet"):
+        M.fitted_axial_peclet(100.0, 500.0)
     with pytest.raises(ValueError):
         M.axial_peclet(-5.0, 700.0, extrapolate=True)
 

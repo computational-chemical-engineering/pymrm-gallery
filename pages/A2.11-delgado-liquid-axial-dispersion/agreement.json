@@ -9,6 +9,128 @@
     "threads": "1"
   },
   "metrics": {
+    "fit_rms": {
+      "kind": "value",
+      "value": 0.1442318353672342,
+      "rtol": 1e-05
+    },
+    "fit_n": {
+      "kind": "value",
+      "value": -0.09681913800162721,
+      "rtol": 1e-05
+    },
+    "fit_Pe_inf": {
+      "kind": "value",
+      "value": 0.5615646347707758,
+      "rtol": 1e-05
+    },
+    "fit_n_se": {
+      "kind": "value",
+      "value": 0.12454700566529116,
+      "rtol": 0.001
+    },
+    "pred_1421": {
+      "kind": "value",
+      "value": 1.4809030966744485,
+      "rtol": 1e-05
+    },
+    "pred_5638": {
+      "kind": "value",
+      "value": 1.3729626591274753,
+      "rtol": 1e-05
+    },
+    "pred_7608": {
+      "kind": "value",
+      "value": 1.3479747921358003,
+      "rtol": 1e-05
+    },
+    "pred_17275": {
+      "kind": "value",
+      "value": 1.2773919720221132,
+      "rtol": 1e-05
+    },
+    "pred_27696": {
+      "kind": "value",
+      "value": 1.2356286113668262,
+      "rtol": 1e-05
+    },
+    "pred_68538": {
+      "kind": "value",
+      "value": 1.1542538384675165,
+      "rtol": 1e-05
+    },
+    "span_1421_min": {
+      "kind": "value",
+      "value": 1.4510597382393002,
+      "rtol": 1e-05
+    },
+    "span_1421_max": {
+      "kind": "value",
+      "value": 3.8892782437455846,
+      "rtol": 1e-05
+    },
+    "span_5638_min": {
+      "kind": "value",
+      "value": 1.3729626591274753,
+      "rtol": 1e-05
+    },
+    "span_5638_max": {
+      "kind": "value",
+      "value": 2.6108529782052847,
+      "rtol": 1e-05
+    },
+    "span_7608_min": {
+      "kind": "value",
+      "value": 1.3479747921358003,
+      "rtol": 1e-05
+    },
+    "span_7608_max": {
+      "kind": "value",
+      "value": 2.5266110796680237,
+      "rtol": 1e-05
+    },
+    "known_1421_min": {
+      "kind": "value",
+      "value": 1.2121425441344256,
+      "rtol": 1e-05
+    },
+    "known_1421_max": {
+      "kind": "value",
+      "value": 1.8548898529493971,
+      "rtol": 1e-05
+    },
+    "known_5638_min": {
+      "kind": "value",
+      "value": 1.1440175215436026,
+      "rtol": 1e-05
+    },
+    "known_5638_max": {
+      "kind": "value",
+      "value": 1.5928660333739137,
+      "rtol": 1e-05
+    },
+    "inside": {
+      "kind": "bound",
+      "value": 1.191971544146932,
+      "min": 1.0,
+      "basis": "theory",
+      "note": "simulated Pe_L at Pe_m 1421 and 5638 inside the span of the variants with rms below 0.16: least of span end / value and value / span end; 1 is the edge of the span"
+    },
+    "rms_n1": {
+      "kind": "value",
+      "value": 0.19241865826850788,
+      "rtol": 1e-05
+    },
+    "n1_1421": {
+      "kind": "value",
+      "value": 0.6255567070155401,
+      "rtol": 1e-05
+    },
+    "n1_5638": {
+      "kind": "value",
+      "value": 0.6255567070155401,
+      "rtol": 1e-05
+    },
     "c1_share": {
       "kind": "bound",
       "value": 1.0,
@@ -295,104 +417,84 @@
       "basis": "theory",
       "note": "the criterion's own limit; greatest of the three"
     },
-    "c7_rms": {
-      "kind": "bound",
-      "value": 0.12000854045757113,
-      "max": 0.14,
-      "basis": "chosen",
-      "note": "rms of ln Pe_L, 37 DIGITISED points; CHOSEN with the value known"
-    },
-    "c7_n": {
-      "kind": "bound",
-      "value": 0.26346696943510794,
-      "min": 0.1,
-      "max": 0.5,
-      "basis": "chosen",
-      "note": "exponent of the exchange time; CHOSEN with the value known"
-    },
-    "fit_n": {
+    "crit_sim": {
       "kind": "value",
-      "value": 0.26346696943510794,
+      "value": 0.033460114354802145,
       "rtol": 1e-05
     },
-    "fit_Pe_inf": {
+    "han_low_min": {
       "kind": "value",
-      "value": 0.47436842312541616,
+      "value": 0.9555874382273236,
       "rtol": 1e-05
     },
-    "fit_n_se": {
+    "han_low_max": {
       "kind": "value",
-      "value": 0.06708927958383316,
-      "rtol": 0.001
-    },
-    "pred_70": {
-      "kind": "value",
-      "value": 0.514360910063307,
+      "value": 1.2939490012660748,
       "rtol": 1e-05
     },
-    "pred_1421": {
+    "han_low_ratio_min": {
       "kind": "value",
-      "value": 0.9172872949423843,
+      "value": 2.043865754965813,
       "rtol": 1e-05
     },
-    "pred_5638": {
+    "han_low_ratio_max": {
       "kind": "value",
-      "value": 1.2174969363063008,
+      "value": 2.7376253136814066,
       "rtol": 1e-05
     },
-    "pred_7608": {
+    "near_far_min": {
       "kind": "value",
-      "value": 1.281587954344099,
+      "value": 0.623588100966454,
       "rtol": 1e-05
     },
-    "pred_17275": {
+    "near_far_max": {
       "kind": "value",
-      "value": 1.4426574913401895,
+      "value": 0.7644199408630348,
       "rtol": 1e-05
     },
-    "pred_27696": {
+    "near_mid_min": {
       "kind": "value",
-      "value": 1.5232382511346632,
+      "value": 0.8880404439912235,
       "rtol": 1e-05
     },
-    "pred_68538": {
+    "near_mid_max": {
       "kind": "value",
-      "value": 1.6511069241012974,
+      "value": 1.0819645179577384,
       "rtol": 1e-05
     },
-    "over_pred_70": {
+    "han_theta_min": {
       "kind": "value",
-      "value": 4.292301698277335,
+      "value": 0.03219608804863187,
       "rtol": 1e-05
     },
-    "over_pred_1421": {
+    "near_far_there": {
       "kind": "value",
-      "value": 2.5554816549058383,
+      "value": 0.7157757583510934,
       "rtol": 1e-05
     },
-    "over_pred_5638": {
+    "drawing_low": {
       "kind": "value",
-      "value": 1.7990724453158975,
+      "value": 1.9386950051312806,
       "rtol": 1e-05
     },
-    "over_pred_7608": {
+    "drawing_high": {
       "kind": "value",
-      "value": 1.1190170374413622,
+      "value": 0.13775425213885195,
       "rtol": 1e-05
     },
-    "over_pred_17275": {
+    "all_rms": {
       "kind": "value",
-      "value": 0.9708471872060231,
+      "value": 0.16163683489901895,
       "rtol": 1e-05
     },
-    "over_pred_27696": {
+    "all_1421": {
       "kind": "value",
-      "value": 0.9692583031350395,
+      "value": 1.4579126330267225,
       "rtol": 1e-05
     },
-    "over_pred_68538": {
+    "all_5638": {
       "kind": "value",
-      "value": 1.2113085898955975,
+      "value": 0.9024074770670539,
       "rtol": 1e-05
     },
     "pet_limit_printed": {
@@ -427,93 +529,37 @@
     },
     "length_exchange": {
       "kind": "value",
-      "value": 254.247228287675,
+      "value": 185.24808143482343,
       "rtol": 1e-05
     },
-    "front_16.4": {
+    "front_73": {
       "kind": "value",
-      "value": 1.2491987804339706,
-      "rtol": 0.001
-    },
-    "front_73.4": {
-      "kind": "value",
-      "value": 1.7949033958708307,
+      "value": 1.52591042880474,
       "rtol": 0.001
     },
     "front_160": {
       "kind": "value",
-      "value": 1.9183969677241886,
+      "value": 1.6991171322191316,
       "rtol": 0.001
     },
     "front_420": {
       "kind": "value",
-      "value": 2.000933758372023,
+      "value": 1.8058845816310762,
       "rtol": 0.001
     },
     "jv_ratio_min": {
       "kind": "value",
-      "value": 1.1371872143521742,
+      "value": 0.9784818527858712,
       "rtol": 1e-05
     },
     "jv_ratio_max": {
       "kind": "value",
-      "value": 1.4491782183415105,
-      "rtol": 1e-05
-    },
-    "c8_70": {
-      "kind": "bound",
-      "value": 3.0378182716273403,
-      "min": 1.5,
-      "basis": "chosen",
-      "note": "least over the variants with the 73.4 d bed, rms up to 0.14 and at most 5 d of spread; CHOSEN with the value known"
-    },
-    "c8_70_least": {
-      "kind": "value",
-      "value": 3.0378182716273403,
-      "rtol": 1e-05
-    },
-    "c8_1421_least": {
-      "kind": "value",
-      "value": 1.3065529398105493,
-      "rtol": 1e-05
-    },
-    "c8_1421_greatest": {
-      "kind": "value",
-      "value": 2.789394427701561,
-      "rtol": 1e-05
-    },
-    "v1421_min": {
-      "kind": "value",
-      "value": 0.9919578193971774,
-      "rtol": 1e-05
-    },
-    "v1421_max": {
-      "kind": "value",
-      "value": 4.634803373527848,
-      "rtol": 1e-05
-    },
-    "n0_70": {
-      "kind": "value",
-      "value": 1.5640355862912307,
-      "rtol": 1e-05
-    },
-    "c9_inside": {
-      "kind": "exact",
-      "value": 4
-    },
-    "no_short_bed_70": {
-      "kind": "value",
-      "value": 1.1415153414212644,
-      "rtol": 1e-05
-    },
-    "spread10_70": {
-      "kind": "value",
-      "value": 1.4933949273063543,
+      "value": 1.1810974901908304,
       "rtol": 1e-05
     },
     "c10_order_min": {
       "kind": "bound",
-      "value": 1.9643813575936504,
+      "value": 1.9497994034827426,
       "min": 1.9,
       "max": 2.1,
       "basis": "theory",
@@ -521,7 +567,7 @@
     },
     "c10_order_max": {
       "kind": "bound",
-      "value": 1.9863363475218434,
+      "value": 1.9814714118924193,
       "min": 1.9,
       "max": 2.1,
       "basis": "theory",
@@ -529,62 +575,62 @@
     },
     "c10_roundoff": {
       "kind": "bound",
-      "value": 2.3563365454299745e-07,
+      "value": 5.1766673127274087e-08,
       "max": 1e-05,
       "basis": "tolerance",
       "note": "round-off of the pymrm ladder: a companion computation in other units (factor 1.1) moves the fitted values by less than this fraction of the last difference of the ladder"
     },
     "c11_gap": {
       "kind": "bound",
-      "value": 2.7686218850853095e-07,
+      "value": 5.80826751583885e-07,
       "max": 1e-05,
       "basis": "tolerance",
       "note": "pymrm limit against the transform"
     },
     "pe_fit_limit": {
       "kind": "value",
-      "value": 0.9175019888814475,
+      "value": 1.2475955183176979,
       "rtol": 1e-05
     },
     "c12_variance_gap": {
       "kind": "bound",
-      "value": 2.5388097729672765e-07,
+      "value": 4.0237877374504905e-07,
       "max": 0.001,
       "basis": "tolerance",
       "note": "variance of the pymrm curve, 20 residence times"
     },
     "c12_order": {
       "kind": "value",
-      "value": 1.886047339607283,
+      "value": 1.8860626469256525,
       "rtol": 0.001
     },
     "record1_1421": {
       "kind": "value",
-      "value": 0.4820773764207912,
+      "value": 0.5797143193033099,
       "rtol": 0.001
     },
     "inversion_change": {
       "kind": "bound",
-      "value": 1.6681571890497793e-07,
+      "value": 8.925059025166604e-09,
       "max": 1e-06,
       "basis": "tolerance",
       "note": "truncation of the numerical inversion: twice the nodes change the predicted Pe_L of every variant at the seven flow rates by less than this relative amount"
     },
     "inversion_gap": {
       "kind": "bound",
-      "value": 2.11216277801185e-09,
+      "value": 2.1162230856575093e-09,
       "max": 1e-07,
       "basis": "tolerance",
       "note": "two inversions"
     },
     "reuse_long": {
       "kind": "value",
-      "value": 0.4626004851891611,
+      "value": 0.4594743251325166,
       "rtol": 1e-06
     },
     "reuse_short": {
       "kind": "value",
-      "value": 0.5253294601439387,
+      "value": 0.8289797264643577,
       "rtol": 0.001
     }
   },
@@ -856,125 +902,216 @@
     "c6_high": [
       "criterion at 1421 for a bed of 160 d"
     ],
-    "c7_rms": [
-      "competing variant: n = 1"
+    "crit_sim": [
+      "criterion at 1421 for a bed of 160 d"
     ],
-    "c7_n": [
-      "competing variant: n = 1"
+    "fit_rms": [
+      "competing variant: only n = 1",
+      "sensitivity: fit to all 50 points of Han et al.",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
     ],
     "fit_n": [
-      "competing variant: n = 1"
+      "competing variant: only n = 1",
+      "sensitivity: fit to all 50 points of Han et al.",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
     ],
     "fit_Pe_inf": [
-      "competing variant: n = 1"
-    ],
-    "fit_n_se": [
-      "competing variant: n = 1"
-    ],
-    "pred_70": [
-      "competing variant: n = 1",
-      "no held liquid"
+      "competing variant: only n = 1",
+      "sensitivity: fit to all 50 points of Han et al.",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
     ],
     "pred_1421": [
-      "competing variant: n = 1",
+      "competing variant: only n = 1",
+      "sensitivity: fit to all 50 points of Han et al.",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
       "no held liquid"
     ],
     "pred_5638": [
-      "competing variant: n = 1",
+      "competing variant: only n = 1",
+      "sensitivity: fit to all 50 points of Han et al.",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
       "no held liquid"
     ],
     "pred_7608": [
-      "competing variant: n = 1",
+      "competing variant: only n = 1",
+      "sensitivity: fit to all 50 points of Han et al.",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
       "no held liquid"
     ],
     "pred_17275": [
-      "competing variant: n = 1",
+      "competing variant: only n = 1",
+      "sensitivity: fit to all 50 points of Han et al.",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
       "no held liquid"
     ],
     "pred_27696": [
-      "competing variant: n = 1",
+      "competing variant: only n = 1",
+      "sensitivity: fit to all 50 points of Han et al.",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
       "no held liquid"
     ],
     "pred_68538": [
-      "competing variant: n = 1",
+      "competing variant: only n = 1",
+      "sensitivity: fit to all 50 points of Han et al.",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
       "no held liquid"
     ],
-    "over_pred_70": [
-      "competing variant: n = 1",
+    "span_1421_min": [
+      "competing variant: only n = 1",
+      "sensitivity: rms limit 0.145, which leaves the baseline",
+      "sensitivity: fit to all 50 points of Han et al.",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
       "no held liquid"
     ],
-    "over_pred_1421": [
-      "competing variant: n = 1",
+    "span_1421_max": [
+      "competing variant: only n = 1",
+      "sensitivity: rms limit 0.145, which leaves the baseline",
+      "sensitivity: fit to all 50 points of Han et al.",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
       "no held liquid"
     ],
-    "over_pred_5638": [
-      "competing variant: n = 1",
+    "span_5638_min": [
+      "competing variant: only n = 1",
+      "sensitivity: fit to all 50 points of Han et al.",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
       "no held liquid"
     ],
-    "over_pred_7608": [
-      "competing variant: n = 1",
+    "span_5638_max": [
+      "competing variant: only n = 1",
+      "sensitivity: rms limit 0.145, which leaves the baseline",
+      "sensitivity: fit to all 50 points of Han et al.",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
       "no held liquid"
     ],
-    "over_pred_17275": [
-      "competing variant: n = 1",
+    "span_7608_min": [
+      "competing variant: only n = 1",
+      "sensitivity: fit to all 50 points of Han et al.",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
       "no held liquid"
     ],
-    "over_pred_27696": [
-      "competing variant: n = 1",
+    "span_7608_max": [
+      "competing variant: only n = 1",
+      "sensitivity: rms limit 0.145, which leaves the baseline",
+      "sensitivity: fit to all 50 points of Han et al.",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
       "no held liquid"
     ],
-    "over_pred_68538": [
-      "competing variant: n = 1",
+    "known_1421_min": [
+      "competing variant: only n = 1",
+      "sensitivity: rms limit 0.145, which leaves the baseline",
+      "sensitivity: fit to all 50 points of Han et al.",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
       "no held liquid"
     ],
-    "c8_70": [
-      "sensitivity: the variant without the 73.4 d bed, Pe_0 = 3, n = 0 joins the answer",
-      "sensitivity: the variant with 10 d of extra spread, Pe_0 = 3 joins the answer",
+    "known_1421_max": [
+      "competing variant: only n = 1",
+      "sensitivity: rms limit 0.145, which leaves the baseline",
+      "sensitivity: fit to all 50 points of Han et al.",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
       "no held liquid"
     ],
-    "c8_70_least": [
-      "sensitivity: the variant without the 73.4 d bed, Pe_0 = 3, n = 0 joins the answer",
-      "sensitivity: the variant with 10 d of extra spread, Pe_0 = 3 joins the answer",
-      "sensitivity: rms limit 0.15 instead of 0.14",
-      "no held liquid",
-      "a tenth of the exchange time in every reading"
-    ],
-    "c8_1421_least": [
-      "sensitivity: the variant without the 73.4 d bed, Pe_0 = 3, n = 0 joins the answer",
-      "sensitivity: the variant with 10 d of extra spread, Pe_0 = 3 joins the answer",
-      "sensitivity: rms limit 0.15 instead of 0.14",
-      "no held liquid",
-      "a tenth of the exchange time in every reading"
-    ],
-    "c8_1421_greatest": [
-      "no held liquid",
-      "a tenth of the exchange time in every reading"
-    ],
-    "v1421_min": [
-      "no held liquid",
-      "a tenth of the exchange time in every reading"
-    ],
-    "v1421_max": [
-      "no held liquid",
-      "a tenth of the exchange time in every reading"
-    ],
-    "n0_70": [
-      "a tenth of the exchange time in every reading"
-    ],
-    "c9_inside": [
-      "no held liquid",
-      "a tenth of the exchange time in every reading"
-    ],
-    "no_short_bed_70": [
+    "known_5638_min": [
+      "competing variant: only n = 1",
+      "sensitivity: fit to all 50 points of Han et al.",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
       "no held liquid"
     ],
-    "spread10_70": [
+    "known_5638_max": [
+      "competing variant: only n = 1",
+      "sensitivity: rms limit 0.145, which leaves the baseline",
+      "sensitivity: fit to all 50 points of Han et al.",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
       "no held liquid"
     ],
-    "front_16.4": [
+    "inside": [
+      "competing variant: only n = 1",
+      "sensitivity: rms limit 0.145, which leaves the baseline",
+      "sensitivity: fit to all 50 points of Han et al.",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
       "no held liquid"
     ],
-    "front_73.4": [
+    "rms_n1": [
+      "sensitivity: velocity taken as known in the fits"
+    ],
+    "n1_1421": [
+      "sensitivity: velocity taken as known in the fits"
+    ],
+    "n1_5638": [
+      "sensitivity: velocity taken as known in the fits"
+    ],
+    "fit_n_se": [
+      "sensitivity: fit to all 50 points of Han et al.",
+      "sensitivity: velocity taken as known in the fits",
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "han_low_min": [
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "han_low_max": [
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "han_low_ratio_min": [
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "han_low_ratio_max": [
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "near_far_min": [
+      "distances of Han et al. compared with the wrong probes"
+    ],
+    "near_far_max": [
+      "distances of Han et al. compared with the wrong probes"
+    ],
+    "near_mid_min": [
+      "distances of Han et al. compared with the wrong probes"
+    ],
+    "near_mid_max": [
+      "distances of Han et al. compared with the wrong probes"
+    ],
+    "han_theta_min": [
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "near_far_there": [
+      "distances of Han et al. compared with the wrong probes"
+    ],
+    "drawing_low": [
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "distances of Han et al. compared with the wrong probes"
+    ],
+    "drawing_high": [
+      "Peclet number of Han et al. taken without (1 - eps)/eps",
+      "distances of Han et al. compared with the wrong probes"
+    ],
+    "all_rms": [
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "all_1421": [
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "all_5638": [
+      "Peclet number of Han et al. taken without (1 - eps)/eps"
+    ],
+    "front_73": [
       "no held liquid"
     ],
     "front_160": [
@@ -1045,7 +1182,7 @@
     ]
   },
   "rows": {
-    "defined": 33,
-    "recorded": 33
+    "defined": 34,
+    "recorded": 34
   }
 }

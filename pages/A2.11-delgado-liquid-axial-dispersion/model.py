@@ -19,8 +19,6 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from functools import lru_cache
 
-import copy
-
 import numpy as np
 from scipy.optimize import least_squares
 from scipy.sparse.linalg import splu
@@ -196,47 +194,25 @@ def fit_plain(tl, c, L, free_velocity=False):
 
 @dataclass(frozen=True)
 class Exchange:
-    """Slowly exchanging liquid: held fraction(s) ``beta`` with exchange time(s) ``theta`` (in d/u).
+    """Slowly exchanging liquid: held fraction ``beta`` with exchange time ``theta`` (in d/u).
 
-    ``beta`` and ``theta`` may be arrays with one value per bed; ``beta2`` and ``theta2`` add a second
-    held fraction. ``Pe0`` is the ``Pe_L`` of the moving liquid alone.
+    ``beta`` and ``theta`` may be arrays with one value per bed. ``Pe0`` is the ``Pe_L`` of the moving
+    liquid alone.
     """
 
     theta: object
     beta: object
     Pe0: float = 2.0
-    theta2: object = None
-    beta2: object = None
-    kernel: str = "film"
 
     def phi(self, s):
         """``phi(s)``: accumulation term of moving plus held liquid."""
-        held = _kernel(s * np.asarray(self.theta)[..., None], self.kernel)
         b = np.asarray(self.beta)[..., None]
-        out = 1.0 - b + b * held
-        if self.theta2 is not None:
-            b2 = np.asarray(self.beta2)[..., None]
-            out = out + b2 * (_kernel(s * np.asarray(self.theta2)[..., None], self.kernel) - 1.0)
-        return s * out
+        return s * (1.0 - b + b / (1.0 + s * np.asarray(self.theta)[..., None]))
 
     def transfer(self, s, L):
         """Transfer function of the moving liquid from the inlet to ``zeta = L``."""
         L = np.asarray(L, float)[..., None]
         return np.exp(0.5 * self.Pe0 * L * (1.0 - np.sqrt(1.0 + 4.0 * self.phi(s) / self.Pe0)))
-
-    def long_bed(self):
-        """``Pe_L`` of a very long bed, ``1/Pe_inf = 1/Pe0 + beta theta``."""
-        return 1.0 / (1.0 / self.Pe0 + np.asarray(self.beta) * np.asarray(self.theta))
-
-
-def _kernel(x, kind):
-    # transfer from moving to held liquid: one resistance (film), or diffusion into a sphere with the
-    # same mean time
-    if kind == "film":
-        return 1.0 / (1.0 + x)
-    y = np.sqrt(15.0 * x)
-    e = np.exp(-2.0 * y)
-    return 3.0 * (y * (1.0 + e) / (1.0 - e) - 1.0) / y**2
 
 
 @lru_cache(maxsize=8)
@@ -247,17 +223,12 @@ def _waves(times, n_nodes):
 
 
 # codehealth: allow params -- the bed, the record and the two knobs of the inversion
-def step_response(ex, L, tl, average="flux", n_nodes=700, shift=12.0):
+def step_response(ex, L, tl, n_nodes=700, shift=12.0):
     """Step response at the end of beds of length ``L`` by a Fourier sum over the transfer function.
 
     ``f(t) = e^{at}/T [F(a)/2 + sum Re F(a + i k pi/T) e^{i k pi t/T}]`` with ``T`` twice the last time
     and ``a T = shift``; the aliasing error is ``e^{-2 shift}``. All beds share the nodes because time is
     counted in residence times ``tl = T/L``.
-
-    Parameters
-    ----------
-    average : {"flux", "area"}
-        Concentration of the moving liquid, or the mean over moving and held liquid.
     """
     L = np.atleast_1d(np.asarray(L, float))
     period = 2.0 * tl[-1]
@@ -265,8 +236,6 @@ def step_response(ex, L, tl, average="flux", n_nodes=700, shift=12.0):
     sig = shift / period + 1j * np.pi * k / period
     s = sig[None, :] / L[:, None]
     F = ex.transfer(s, L) / sig[None, :]
-    if average == "area":
-        F = F * ex.phi(s) / s
     F[:, 0] *= 0.5
     cos, sin = _waves(tl.tobytes(), n_nodes)
     return np.exp(shift * tl / period) / period * (F.real @ cos - F.imag @ sin)
@@ -302,62 +271,47 @@ def transform_moments(ex, L, radius=0.01, n=64):
 
 @dataclass(frozen=True)
 class Reading:
-    """One reading of the length model: what is fixed, what is fitted and on which beds.
+    """One variant of the length model: what is fixed, what is fitted and to which points.
 
-    ``n``, ``Pe_inf`` : exponent of the exchange time and long-bed value; ``None`` means fitted.
-    ``shortest`` : keep the measured bed of 73.4 d. ``Pe_m_max`` : leave out points above it.
+    ``n`` : exponent of the exchange time; ``None`` means fitted. ``Pe_m_min`` : leave out points below it.
+    ``free_velocity`` : the fit of each step response has the velocity as a second unknown, as in Han et al.
     ``window`` : length of the fitted record in residence times. ``spread`` : standard deviation, in d,
-    of a fixed extra inlet or probe spread in the measured values. ``two_times`` : exchange by flow plus
-    exchange by diffusion. ``theta_factor`` : a factor on the exchange time after the fit.
+    of a fixed extra inlet or probe spread in the measured values.
     """
 
     label: str = "baseline"
     Pe0: float = 2.0
     n: float | None = None
-    Pe_inf: float | None = None
-    shortest: bool = True
-    Pe_m_max: float = np.inf
-    average: str = "flux"
-    kernel: str = "film"
-    free_velocity: bool = False
+    Pe_m_min: float = 900.0
+    free_velocity: bool = True
     window: float = 3.0
     spread: float = 0.0
-    two_times: bool = False
-    theta_factor: float = 1.0
 
 
-# codehealth: allow params -- the three fitted constants, Pe_0 and a break-row factor
-def closure(Pe_m, C, n, Pe_inf, Pe0=2.0, factor=1.0):
+# codehealth: allow params -- the three fitted constants and Pe_0
+def closure(Pe_m, C, n, Pe_inf, Pe0=2.0):
     """Exchange time ``theta = C Pe_m^n`` and held fraction ``beta = (1/Pe_inf - 1/Pe0)/theta``.
 
     ``beta`` cannot pass 1: where it would, ``theta`` is raised to the value that gives 1.
     """
     extra = max(1.0 / Pe_inf - 1.0 / Pe0, 0.0)
-    theta = np.maximum(factor * C * np.asarray(Pe_m, float) ** n, extra)
+    theta = np.maximum(C * np.asarray(Pe_m, float) ** n, extra)
     return theta, extra / theta
 
 
+def _constants(x, rd):
+    # C, n and Pe_inf from the fitted vector
+    return float(np.exp(x[0])), float(x[1]) if rd.n is None else rd.n, float(np.exp(x[-1]))
+
+
 def _exchange(x, rd, Pe_m):
-    if rd.two_times:                      # exchange by flow (time C1) and by diffusion (time C2 Pe_m)
-        extra = max(np.exp(-x[2]) - 1.0 / rd.Pe0, 0.0)
-        w = 1.0 / (1.0 + np.exp(-x[3]))
-        t1, t2 = np.exp(x[0]) * np.ones_like(Pe_m), np.exp(x[1]) * Pe_m
-        scale = np.maximum(w * extra / t1 + (1.0 - w) * extra / t2, 1.0)
-        t1, t2 = t1 * scale, t2 * scale
-        return Exchange(t1, w * extra / t1, rd.Pe0, t2, (1.0 - w) * extra / t2)
-    x = list(x)
-    C = np.exp(x.pop(0))
-    n = x.pop(0) if rd.n is None else rd.n
-    Pe_inf = np.exp(x.pop(0)) if rd.Pe_inf is None else rd.Pe_inf
-    theta, beta = closure(Pe_m, C, n, Pe_inf, rd.Pe0, rd.theta_factor)
-    return Exchange(theta, beta, rd.Pe0, kernel=rd.kernel)
+    return Exchange(*closure(Pe_m, *_constants(x, rd), rd.Pe0), rd.Pe0)
 
 
-# codehealth: allow params -- what one reading of the fit can change
-def apparent(ex, L, window=3.0, average="flux", free_velocity=False, **inversion):
+def apparent(ex, L, window=3.0, free_velocity=True, **inversion):
     """``Pe_L`` that a fit of plain dispersion reports for beds of length ``L`` (300 equal times)."""
     tl = window * np.arange(1, 301) / 300.0
-    return fit_plain(tl, step_response(ex, L, tl, average, **inversion), L, free_velocity)
+    return fit_plain(tl, step_response(ex, L, tl, **inversion), L, free_velocity)
 
 
 class LengthModel:
@@ -380,38 +334,25 @@ class LengthModel:
     def __init__(self, reading, L, Pe_m, Pe_L):
         rd = self.reading = reading
         L, Pe_m, Pe_L = (np.asarray(v, float) for v in (L, Pe_m, Pe_L))
-        keep = (Pe_m <= rd.Pe_m_max) & (rd.shortest | (L > 100.0))
+        keep = Pe_m > rd.Pe_m_min
         self.L, self.Pe_m, self.Pe_L = L[keep], Pe_m[keep], Pe_L[keep]
-
-        def residual(x):
-            return np.log(self._measured(x) / self.Pe_L)
-
-        if rd.two_times:
-            starts = [[2.0, -5.0, -0.8, 0.0], [1.0, -4.0, -0.8, 1.0]]
-        else:
-            base = [(0.7, True), (0.27, rd.n is None), (-0.74, rd.Pe_inf is None)]
-            c0 = {None: 0.7, 0.0: 2.5}.get(rd.n, 0.7 if rd.n is None else 2.5 - 7.0 * rd.n)
-            starts = [[c0 if i == 0 else v for i, (v, free) in enumerate(base) if free]]
-        fits = [least_squares(residual, s, diff_step=1e-5, xtol=1e-10, ftol=1e-12, gtol=1e-12)
-                for s in starts]
-        best = min(fits, key=lambda f: f.cost)
+        start = [0.7, 0.27, -0.74] if rd.n is None else [2.5 - 7.0 * rd.n, -0.74]
+        best = least_squares(lambda x: np.log(self._measured(x) / self.Pe_L), start,
+                             diff_step=1e-5, xtol=1e-10, ftol=1e-12, gtol=1e-12)
         if not best.success:
-            raise RuntimeError(f"fit of reading {rd.label!r}: {best.message}")
+            raise RuntimeError(f"fit of variant {rd.label!r}: {best.message}")
         self.x, self.jac = best.x, best.jac
         self.rms = float(np.sqrt(np.mean(best.fun**2)))
 
     def _measured(self, x):
         rd = self.reading
-        pe = apparent(_exchange(x, rd, self.Pe_m), self.L, rd.window, rd.average, rd.free_velocity)
+        pe = apparent(_exchange(x, rd, self.Pe_m), self.L, rd.window, rd.free_velocity)
         return 1.0 / (1.0 / pe + rd.spread**2 / (2.0 * self.L))
 
     @property
     def parameters(self):
-        """``C``, ``n``, ``Pe_inf`` (one exchange time)."""
-        rd, x = self.reading, list(self.x)
-        C = float(np.exp(x.pop(0)))
-        n = float(x.pop(0)) if rd.n is None else rd.n
-        return C, n, (float(np.exp(x.pop(0))) if rd.Pe_inf is None else rd.Pe_inf)
+        """``C``, ``n``, ``Pe_inf``."""
+        return _constants(self.x, self.reading)
 
     def standard_errors(self):
         """Standard errors of the fitted parameters (linear, equal weights)."""
@@ -429,7 +370,7 @@ class LengthModel:
         rd = self.reading
         Pe_m = np.atleast_1d(np.asarray(Pe_m, float))
         L = np.broadcast_to(np.asarray(L, float), Pe_m.shape)
-        return apparent(self.exchange(Pe_m), L, rd.window, rd.average, rd.free_velocity, **inversion)
+        return apparent(self.exchange(Pe_m), L, rd.window, rd.free_velocity, **inversion)
 
 
 # ------------------------------------------------------------------------ the same bed with pymrm
@@ -527,10 +468,16 @@ FIG7_RANGE = {
 
 The series Sc 1358 is left out: only 3 of its markers could be read."""
 
-HAN_RANGE = {73.4: (481, 4640), 210.0: (517, 11991), 320.0: (539, 12880), 420.0: (521, 13440)}
-"""Smallest and largest ``Pe_m`` of the measured points per bed length (Delgado Fig. 2, digitised)."""
+HAN_D = {5: 421.71, 4: 320.29, 3: 211.43, 2: 73.43}
+"""Distance from the inlet over particle diameter of the probes of Han et al. (1985): 147.6, 112.1, 74.0 and 25.7 cm
+over 0.35 cm (pp. 282 to 284)."""
 
-HAN_FIT = (1.917, 0.2635, 0.4744)
+HAN_RANGE = {HAN_D[2]: (1400.0, 4723.0), HAN_D[3]: (1400.0, 12043.0), HAN_D[4]: (1400.0, 11944.0),
+             HAN_D[5]: (1400.0, 12449.0)}
+"""Range of ``Pe_m`` of the length model per distance: from 1400, just below the lowest fitted points
+(1413 to 1427), to the highest measured point (Han et al. Fig. 9, digitised)."""
+
+HAN_FIT = (31.839, -0.096819, 0.56156)
 """``C``, ``n``, ``Pe_inf`` of the length model fitted to the four distances of Han et al. (baseline)."""
 
 
@@ -543,17 +490,18 @@ def data_limits(table, key):
 
 
 # codehealth: allow params -- one range check for both reuse functions
-def _checked(name, table, key, Pe_m, extrapolate):
+def _checked(name, table, key, Pe_m, extrapolate, below=""):
     key, q = float(key), np.asarray(Pe_m, float)
     if not (np.isfinite(key) and key > 0 and np.all(np.isfinite(q)) and np.all(q > 0)):
         raise ValueError(f"{name} and Pe_m must be positive numbers")
     if extrapolate:
         return q
-    if not min(table) <= key <= max(table):
+    if not 0.999 * min(table) <= key <= 1.001 * max(table):
         raise ValueError(f"{name} = {key:g} is outside the measured {min(table):g} to {max(table):g}")
     lo, hi = data_limits(table, key)
     if np.any(q < lo * (1 - 1e-9)) or np.any(q > hi * (1 + 1e-9)):
-        raise ValueError(f"at {name} = {key:g} the measurements cover Pe_m {lo:.0f} to {hi:.0f}")
+        hint = below if np.any(q < lo) else ""
+        raise ValueError(f"at {name} = {key:g} the range of Pe_m is {lo:.0f} to {hi:.0f}{hint}")
     return q
 
 
@@ -584,19 +532,20 @@ def axial_peclet(Pe_m, Sc, extrapolate=False):
 
 
 def fitted_axial_peclet(L_over_d, Pe_m, extrapolate=False):
-    """``Pe_L`` that a fit of plain dispersion reports for a bed of ``L_over_d`` (model fitted to Han).
+    """``Pe_L`` that a fit of plain dispersion reports at ``L_over_d`` from the inlet (model fitted to Han).
 
-    Water-like liquid with ``Sc`` near 560 only: the model has no Schmidt number of its own. The bed
-    of 16.4 d of the simulation is an extrapolation and needs ``extrapolate=True``.
+    For a liquid with ``Sc`` near 560 only: the model has no Schmidt number of its own. The range is ``Pe_m``
+    1400 to about 12,000 and 73.4 to 422 particle diameters; the fitted points begin at ``Pe_m`` 1413. The bed of 16.4 d of the simulation is an
+    extrapolation and needs ``extrapolate=True``; its result depends on the assumed ``Pe_0`` (here 2).
 
     Raises
     ------
     ValueError
         As :func:`axial_peclet`; also for a scalar ``L_over_d`` that is not positive.
     """
-    q = np.atleast_1d(_checked("L/d", HAN_RANGE, L_over_d, Pe_m, extrapolate))
-    C, n, Pe_inf = HAN_FIT
-    out = apparent(Exchange(*closure(q, C, n, Pe_inf)), np.full(q.shape, float(L_over_d)))
+    q = np.atleast_1d(_checked("L/d", HAN_RANGE, L_over_d, Pe_m, extrapolate,
+                               "; below it use axial_peclet, but at low flow the measurements scatter by a factor of two or more"))
+    out = apparent(Exchange(*closure(q, *HAN_FIT)), np.full(q.shape, float(L_over_d)))
     return out if np.ndim(Pe_m) else float(out[0])
 
 
@@ -616,43 +565,17 @@ def front_width(ex, L, low=0.1, high=0.9):
 FLOWS = ("70", "1421", "5638", "7608", "17275", "27696", "68538")
 """Names of the seven flow rates of the simulation without wall (rounded ``Pe_m``)."""
 
-LENGTH_READINGS = (
-    Reading("baseline: Pe_0 = 2, n and Pe_inf fitted"),
-    Reading("n = 1/3", n=1 / 3),
-    Reading("n = 1 (exchange time d^2/D_m)", n=1.0),
-    Reading("n = 0 (exchange time d/u)", n=0.0),
-    Reading("Pe_0 = 1.5", Pe0=1.5),
-    Reading("Pe_0 = 3", Pe0=3.0),
-    Reading("Pe_inf = 0.424 (mean of the long beds)", Pe_inf=0.424),
-    Reading("without the 3 points above Pe_m 11,900", Pe_m_max=11900.0),
-    Reading("mean over moving and held liquid", average="area"),
-    Reading("held liquid as spheres", kernel="sphere"),
-    Reading("velocity fitted too", free_velocity=True),
-    Reading("record of 2 residence times", window=2.0),
-    Reading("record of 6 residence times", window=6.0),
-)
-"""Readings of the length model that keep the shortest measured bed and add no spread."""
+BASE = Reading("$Pe_0$ = 2 (baseline)")
+N_ONE = Reading("$n$ = 1, exchange by diffusion alone", n=1.0)
+VARIANTS = (BASE, Reading("$Pe_0$ = 3", Pe0=3.0), Reading("$Pe_0$ = 5", Pe0=5.0), Reading("$Pe_0$ = 10", Pe0=10.0),
+            Reading("$n$ = 0, exchange time constant in $d/u$", n=0.0),
+            Reading("$Pe_0$ = 5 and 5 d of extra spread in the data", Pe0=5.0, spread=5.0), N_ONE)
+"""The variants of the length model in the table of the page."""
 
-SPREAD_READINGS = tuple(
-    Reading(f"Pe_0 = {p:g}, spread {s:g} d, n {'fitted' if n is None else f'= {n:.3g}'}", Pe0=p, spread=s, n=n)
-    for p in (2.0, 3.0, 5.0) for s, n in ((5.0, None), (5.0, 0.0), (5.0, 1 / 3), (5.0, 1.0)))
-"""The same model with 5 d of extra inlet or probe spread in the measured values."""
-
-PE0_5 = Reading("Pe_0 = 5", Pe0=5.0)
-SPREAD5_COMBOS = tuple(
-    Reading(f"Pe_0 = {p:g}, spread 5 d, " + ("Pe_inf = 0.424" if pinf else "Pe_inf fitted") + (", velocity fitted" if vel else ""),
-            Pe0=p, spread=5.0, Pe_inf=pinf, free_velocity=vel)
-    for p in (2.0, 3.0, 5.0) for pinf in (None, 0.424) for vel in (False, True) if pinf is not None or vel)
-"""Combinations of the variants of the first two sets: 5 d of spread with the long-bed value or the velocity changed."""
-VERDICT_READINGS = LENGTH_READINGS + (PE0_5,) + SPREAD_READINGS + SPREAD5_COMBOS
-"""The variants over which the verdict at Pe_m 70 is taken (before the limits on rms and spread)."""
-TWO_TIMES = Reading("two exchange times, d/u and d^2/D_m", two_times=True)
-CORNERS = (Reading("without the 73.4 d bed", shortest=False),
-           Reading("without the 73.4 d bed, Pe_0 = 3, n = 0", shortest=False, Pe0=3.0, n=0.0),
-           Reading("spread 7 d", spread=7.0), Reading("spread 10 d", spread=10.0),
-           Reading("spread 7 d, Pe_0 = 3", spread=7.0, Pe0=3.0),
-           Reading("spread 10 d, Pe_0 = 3", spread=10.0, Pe0=3.0))
-"""Readings outside the verdict: they show what it rests on."""
+_LEGACY = dict(Pe_m_min=0.0, free_velocity=False)
+CHECK_READINGS = (Reading("check", **_LEGACY), Reading("check, n = 1/3", n=1 / 3, **_LEGACY),
+                  Reading("check, n = 1", n=1.0, **_LEGACY))
+"""Fits to the points of Delgado's Fig. 2, used for the rows of the check table only."""
 
 
 @dataclass(frozen=True)
@@ -671,19 +594,16 @@ class Config:
     eps_sim: float = 0.37             # Augier p. 1059
     axis_eps: float = 1.0             # below 1: flow axis of Fig. 14 made with the superficial velocity
     eps_gunn: float = 0.375           # Gunn's equation, middle of the beds of Fig. 7
-    superficial: float = 0.37         # reading: Pe_m axis of Augier Fig. 14 made with U, not U/eps
-    jump_at: int = 2                  # the pair of flow rates between which D_L jumps
     crit_L: float = 16.4
     crit_L_high: float = 16.4
-    require_shortest: bool = True     # the verdict keeps only variants that fit the shortest measured bed
     jv_reach: float = 5.0             # CHOSEN: Jacques and Vermeulen points up to this multiple of Han's highest Pe_m
-    fit: Reading = LENGTH_READINGS[0]
-    verdict_readings: tuple = VERDICT_READINGS
-    rms_limit: float = 0.14           # CHOSEN with the values known: variants that describe the measured beds
-    spread_limit: float = 5.0         # CHOSEN: d of extra spread that the verdict allows
+    eps_han: float = 0.41             # Han et al. p. 283; turns their Pe_p into Pe_m
+    han_reference: int = 5            # the probe to which D_L at the shortest distance is compared
+    han_middle: int = 3               # a second probe for the same comparison
+    variants: tuple = VARIANTS
+    rms_limit: float = 0.16           # CHOSEN with the values known: variants that describe the measurements
     jv_length: float = 640.0 / 5.6    # d, the longest bed over the smallest particles of Jacques and Vermeulen (Delgado Table 1)
     held: bool = True                 # False: no held liquid in the prediction at 16.4 d
-    theta_factor: float = 1.0         # on the exchange time in every reading of the span
     central: bool = True
     theta_pymrm: float = 1.0          # factor on the exchange time in the pymrm bed only
     unit: float = 1.1                 # of the round-off companion
@@ -747,17 +667,9 @@ def study_simulation(cfg, data):
     pm = m / data["maier"][1]
     high = m > 900.0 * cfg.maier_factor
     out |= _low_high("c16", pm[high])
-    out["c16_value_max"], out["c16_value_min"] = out["c16_max"], out["c16_min"]
     out["c16_correlation"] = float(delgado(m[high], cfg.Sc_maier).max())
-    out["c16_at_95"] = float(pm[np.argmin(np.abs(np.log(m / 95.0 / cfg.maier_factor)))])
     out["c18_bed"] = float(koch_brady(q[1], cfg.eps_sim))
     out["c18_interstitial"] = float(koch_brady(q[1], cfg.eps_sim, "interstitial"))
-    # superficial reading of the axis: both Pe_m and Pe_L are larger by 1/eps
-    u = (sim / delgado(q / cfg.superficial, cfg.Sc)) / cfg.superficial
-    out |= _low_high("superficial", u)
-    i = cfg.jump_at
-    out["jump_flow"] = float(q[i + 1] / q[i])
-    out["jump_D"] = float((q[i + 1] / sim[i + 1]) / (q[i] / sim[i]))
     return out
 
 
@@ -801,21 +713,82 @@ def measured_ratio(data, Sc):
     return sim[ok] / np.exp(np.interp(np.log(qs[ok]), np.log(x), y))
 
 
-def study_length(cfg, data):
-    """The length model fitted to Han's beds and carried to 16.4 d (baseline and criterion)."""
-    q, sim = data["sim"]
-    L, qh, pe = data["han"]
-    eps = np.array([0.33, 0.37, 0.414])
-    out = {"c6_low": float(length_criterion(cfg.crit_L, q[0], eps).min()),
-           "c6_high": float(length_criterion(cfg.crit_L_high, q[1], eps).max())}
-    m = LengthModel(cfg.fit, L, qh, pe)
-    C, n, Pe_inf = m.parameters
-    out |= {"c7_rms": m.rms, "c7_n": n, "fit_n": n, "fit_Pe_inf": Pe_inf,
-            "fit_n_se": float(m.standard_errors()[1]) if cfg.fit.n is None else 0.0}
-    pred = m.predict(16.4, q) if cfg.held else fit_no_held(16.4, q, cfg.fit.Pe0)
-    out |= {f"pred_{k}": float(v) for k, v in zip(FLOWS, pred)}
-    out |= {f"over_pred_{k}": float(v) for k, v in zip(FLOWS, sim / pred)}
+def han_points(cfg, data):
+    """Distance, ``Pe_m`` and ``Pe_L`` of Han et al.: ``Pe_m = Pe_p (1-eps)/eps`` with their Eq. 5."""
+    L, Pe_p, D = data["han"]
+    Pe_m = Pe_p * (1.0 - cfg.eps_han) / cfg.eps_han
+    return L, Pe_m, Pe_m / D
+
+
+def study_han(cfg, data):
+    """What the points of Han et al. show without any model."""
+    L, q, pe = han_points(cfg, data)
+    k = ((1.0 - cfg.eps_han) / cfg.eps_han) ** 2
+    low = q < 500.0
+    out = _low_high("han_low", pe[low]) | _low_high("han_low_ratio", pe[low] / delgado(q[low], 560.0))
+    ref = np.isclose(L, HAN_D[cfg.han_reference])
+    # D_L at the shortest distance over D_L at 422 d, at the same flow, as in their Fig. 10
+    near = np.isclose(L, HAN_D[2]) & (q > 900.0)
+    mid = np.isclose(L, HAN_D[cfg.han_middle])
+    at_ref, at_mid = (np.exp(np.interp(np.log(q[near]), np.log(q[k_]), np.log(pe[k_]))) for k_ in (ref, mid))
+    out |= _low_high("near_far", at_ref / pe[near]) | _low_high("near_mid", at_mid / pe[near])
+    i = np.argmin((L / q * k)[near])       # the point farthest below the length criterion
+    out |= {"han_theta_min": float((L / q * k)[near][i]), "near_far_there": float((at_ref / pe[near])[i])}
+    # the same measurements as drawn in Delgado's Fig. 2, at the greatest distance
+    Lo, qo, po = data["han_fig2"]
+    far = Lo == 420.0
+    new = np.exp(np.interp(np.log(qo[far]), np.log(q[ref]), np.log(pe[ref])))
+    out["drawing_low"] = float((new / po[far])[0])
+    out["drawing_high"] = float(np.abs(new / po[far] - 1.0)[qo[far] > 5000.0].max())
+    out["_drawing"] = (qo[far][0], po[far][0], new[0])
     return out
+
+
+def study_criterion(cfg, data):
+    """The length criterion for the bed of the simulation, for porosities 0.33, 0.37 and 0.414."""
+    q, eps = data["sim"][0], np.array([0.33, 0.37, 0.414])
+    return {"c6_low": float(length_criterion(cfg.crit_L, q[0], eps).min()),
+            "c6_high": float(length_criterion(cfg.crit_L_high, q[1], eps).max()),
+            "crit_sim": float(length_criterion(cfg.crit_L_high, q[1], cfg.eps_sim))}
+
+
+_FITS = {}   # fits by variants and porosity: the break rows that change neither use them again
+
+
+def study_length(cfg, data):
+    """The length model fitted to Han et al. and carried to 16.4 d: baseline and variants."""
+    q, sim = data["sim"]
+    key = (cfg.variants, cfg.eps_han)
+    if key not in _FITS:
+        _FITS[key] = all_readings(cfg.variants, han_points(cfg, data), q)
+    fits = _FITS[key]
+    first = fits[0][1]
+    out = {"fit_rms": first.rms, "fit_n": first.parameters[1], "fit_Pe_inf": first.parameters[2],
+           "_points": len(first.L), "_fits": fits}
+    if first.reading.n is None:
+        out["fit_n_se"] = float(first.standard_errors()[1])
+    pred = fits[0][2] if cfg.held else fit_no_held(16.4, q, first.reading.Pe0)
+    out |= {f"pred_{k}": float(v) for k, v in zip(FLOWS[1:], pred[1:])}
+    good = np.array([p for _, m, p in fits if m.rms < cfg.rms_limit] if cfg.held else [pred])[:, 1:4]
+    for i, k in enumerate(FLOWS[1:4]):
+        out |= _low_high(f"span_{k}", good[:, i])
+    # the same beds read with the velocity known, since the paper does not print how the simulation was fitted
+    known = np.array([apparent(m.exchange(q[1:3]), np.full(2, 16.4), free_velocity=False)
+                      for _, m, _ in fits if m.rms < cfg.rms_limit]) if cfg.held else good[:, :2]
+    out |= _low_high("known_1421", known[:, 0]) | _low_high("known_5638", known[:, 1])
+    s = sim[1:3]
+    out["inside"] = float(np.minimum(good[:, :2].max(0) / s, s / good[:, :2].min(0)).min())
+    n1 = [(m, p) for rd, m, p in fits if rd.n == 1.0]
+    if n1:
+        out |= {"rms_n1": n1[0][0].rms, "n1_1421": float(n1[0][1][1]), "n1_5638": float(n1[0][1][2])}
+    return out
+
+
+def study_all_points(cfg, data):
+    """The baseline fitted to every point of Han et al., also those below ``Pe_m`` 900."""
+    m = LengthModel(replace(BASE, Pe_m_min=0.0), *han_points(cfg, data))
+    p = m.predict(16.4, data["sim"][0][1:3])
+    return {"all_rms": m.rms, "all_1421": float(p[0]), "all_5638": float(p[1])}
 
 
 def fit_no_held(L, Pe_m, Pe0):
@@ -824,60 +797,10 @@ def fit_no_held(L, Pe_m, Pe0):
     return apparent(Exchange(one, 0.0 * one, Pe0), L * one)
 
 
-_FITTED = {}   # fitted models by variant: the fit does not depend on the break-row factor
-
-
-def all_readings(readings, data, theta_factor=1.0):
-    """Fit every reading; returns a list of ``(reading, model, prediction at 16.4 d)``."""
-    out = []
-    for rd in readings:
-        m = _FITTED.get(rd) or _FITTED.setdefault(rd, LengthModel(rd, *data["han"]))
-        if theta_factor != 1.0:
-            m = copy.copy(m)
-            m.reading = replace(rd, theta_factor=theta_factor)
-        out.append((rd, m, m.predict(16.4, data["sim"][0])))
-    return out
-
-
-def in_verdict(rd, m, cfg):
-    """True for the variants of the verdict: they keep the shortest bed, fit within ``rms_limit`` and have at most ``spread_limit`` of spread."""
-    return rd is None or ((rd.shortest or not cfg.require_shortest) and rd.spread <= cfg.spread_limit and m.rms <= cfg.rms_limit)
-
-
-def study_readings(cfg, data, fits=None):
-    """Simulation over prediction at Pe_m 70 and 1421 over the variants of the length model."""
-    q, sim = data["sim"]
-    if not cfg.held:
-        fits = [(None, None, fit_no_held(16.4, q, 2.0))]
-    elif fits is None:
-        fits = all_readings(cfg.verdict_readings, data, cfg.theta_factor)
-    used = [f for f in fits if in_verdict(f[0], f[1], cfg)]
-    low = sim[:2] / np.array([p for _, _, p in used])[:, :2]
-    v1421 = np.array([sim[1] / p[1] for rd, _, p in fits if rd is None or (rd.shortest and rd.spread <= cfg.spread_limit)])
-    out = {"c8_70": float(low[:, 0].min()), "c8_70_least": float(low[:, 0].min()),
-           "c8_1421_least": float(low[:, 1].min()), "c8_1421_greatest": float(low[:, 1].max()), "_variants": len(used),
-           "v1421_min": float(v1421.min()), "v1421_max": float(v1421.max()),
-           "_all_variants": len(fits)}
-    n0 = [(rd, m, p) for rd, m, p in fits if rd is not None and rd.Pe0 == 5.0 and rd.spread == 5.0 and rd.n == 0.0 and rd.Pe_inf is None]
-    if n0:
-        out |= {"n0_70": float(sim[0] / n0[0][2][0]), "_n0_rms": n0[0][1].rms}
-    span = np.array([p for rd, _, p in fits if rd is None or (rd.spread == 0.0 and rd.Pe0 < 5.0)])
-    if len(span):
-        inside = (sim[3:] * 1.03 >= span[:, 3:].min(0)) & (sim[3:] * 0.97 <= span[:, 3:].max(0))
-        out["c9_inside"] = int(inside.sum())
-    return out
-
-
-def study_corners(cfg, data, fits=None):
-    """Simulation over prediction at the two flow rates of the verdict, for the readings outside it."""
-    q, sim = data["sim"]
-    if fits is None:
-        fits = [(None, None, fit_no_held(16.4, q, 2.0))] * 3 if not cfg.held else all_readings(
-            (CORNERS[1], CORNERS[5], TWO_TIMES), data)
-    out = {}
-    for tag, (_, _, p) in zip(("no_short_bed", "spread10", "two_times"), fits):
-        out |= {f"{tag}_70": float(sim[0] / p[0]), f"{tag}_1421": float(sim[1] / p[1])}
-    return out
+def all_readings(readings, points, Pe_m):
+    """Fit every variant to ``points``; returns a list of ``(variant, model, prediction at 16.4 d)``."""
+    models = [LengthModel(rd, *points) for rd in readings]
+    return [(rd, m, m.predict(16.4, Pe_m)) for rd, m in zip(readings, models)]
 
 
 def study_front(cfg, data=None):
@@ -885,8 +808,8 @@ def study_front(cfg, data=None):
     one, zero = np.ones(1), np.zeros(1)
     ex = Exchange(*closure(np.array([1421.0]), *HAN_FIT)) if cfg.held else Exchange(one, zero)
     plain = Exchange(one, zero)
-    return {f"front_{L:g}": front_width(ex, L) / front_width(plain, L)
-            for L in (16.4, 73.4, 160.0, 420.0, 2000.0)}
+    return {f"front_{L:.0f}": front_width(ex, L) / front_width(plain, L)
+            for L in (73.43, 160.0, 420.0)}
 
 
 # codehealth: allow params -- grid, unit and fitted constants, turned by the grid study and break rows
@@ -898,13 +821,17 @@ def pymrm_bed(cfg, Pe_m, n, fit=HAN_FIT, unit=1.0):
 
 
 def study_pymrm(cfg, data=None, grids=(82, 164, 328, 656)):
-    """Grid study of the pymrm bed, its gap to the transform and the variance of its curve."""
+    """Grid study of the pymrm bed, its gap to the transform and the variance of its curve.
+
+    The fit of this study has the velocity known: with a fitted velocity the errors nearly cancel (about 1e-4 on
+    the coarsest grid) and show no clean order there.
+    """
     tl = np.arange(1, 301) / 100.0
 
     def fitted(n, unit=1.0, kind=np.float64):
         step = n // 82
         _, c = pymrm_bed(cfg, 1421.0, n, unit=unit).run(3 * 16.4, 300 * step)
-        return float(fit_plain(tl, c.astype(kind)[None, step::step], [16.4])[0])
+        return float(fit_plain(tl, c.astype(kind)[None, step::step], [16.4], free_velocity=False)[0])
 
     def by_variance(n, Pe_m=1421.0, record=None):
         record = cfg.record if record is None else record
@@ -914,7 +841,7 @@ def study_pymrm(cfg, data=None, grids=(82, 164, 328, 656)):
     st = observed_orders(fitted, grids)
     v = np.array(st["values"])
     other = np.array([fitted(n, cfg.unit, cfg.companion_type) for n in grids])
-    exact = float(apparent(Exchange(*closure(np.array([1421.0]), *HAN_FIT)), np.array([16.4]))[0])
+    exact = float(apparent(Exchange(*closure(np.array([1421.0]), *HAN_FIT)), np.array([16.4]), free_velocity=False)[0])
     sv = observed_orders(by_variance, grids[:3])
     out = {"c10_order_min": min(st["orders"]), "c10_order_max": max(st["orders"]),
            "c10_roundoff": float(np.abs(other - v).max() / abs(v[-1] - v[-2])),
@@ -960,7 +887,7 @@ def study_design(cfg, data=None):
 
 
 STUDIES = {"correlation": study_correlation, "simulation": study_simulation, "length": study_length,
-           "readings": study_readings, "corners": study_corners, "front": study_front, "pymrm": study_pymrm, "transverse": study_transverse,
+           "criterion": study_criterion, "han": study_han, "all_points": study_all_points, "front": study_front, "pymrm": study_pymrm, "transverse": study_transverse,
            "design": study_design, "jv": study_jv}
 
 
@@ -972,10 +899,11 @@ def run(cfg, only, data):
     return out
 
 
-def check_rows(data, B, model):
+def check_rows(data, B):
     """The page's value for every row of ``data/check_values.csv``.
 
-    ``B`` holds the results of the studies and ``model`` the fitted :class:`LengthModel`.
+    ``B`` holds the results of the studies. The rows of the length model are fits to the points of Delgado's
+    Fig. 2, made here for the check only.
     """
     q, sim = data["sim"]
     qw, wall = data["wall"]
@@ -994,20 +922,21 @@ def check_rows(data, B, model):
     r |= {f"column_over_pe18_Pem{v:.0f}": x for v, x in zip(qc, col / delgado(qc, 700.0))}
     r |= {"fig7_points": len(q7), "fig7_within20_eq18": B["c1_count"],
           "fig7_within20_gunn_eps0375": B["c1_gunn_count"], "fig7_largest_dev_eq18": B["c1_largest_dev"],
-          "jv_within20": B["c2_count"], "jv_mean_ratio": B["c2_mean_ratio"], "han_points": len(data["han"][0]),
+          "jv_within20": B["c2_count"], "jv_mean_ratio": B["c2_mean_ratio"], "han_points": len(data["han_fig2"][0]),
           "long_beds_mean_pe": data["long_beds"].mean()}
     theta, beta = closure(np.array([1421.0]), 1.797, 0.271, 0.476)
     ex = Exchange(theta, beta)
     tag = "step_C1.797_n0.271_Pinf0.476_Pem1421_L16.4_T"
     r |= {tag + t: v for t, v in zip(("10", "16.4", "30"), step_euler(ex, 16.4, [10.0, 16.4, 30.0]))}
     var = transform_moments(ex, 16.4)[1]
-    r |= {"beta_named": beta[0], "theta_named": theta[0], "pe_fit_named": apparent(ex, [16.4])[0],
+    r |= {"beta_named": beta[0], "theta_named": theta[0], "pe_fit_named": apparent(ex, [16.4], free_velocity=False)[0],
           "variance_named": var, "pe_from_variance_named": 2 * 16.4 / var}
+    (_, model, pred), (_, third, _), (_, one, _) = all_readings(CHECK_READINGS, data["han_fig2"], q)
     C, n, Pe_inf = model.parameters
     r |= {"fit_C": C, "fit_n": n, "fit_Pinf": Pe_inf, "fit_rms_ln": model.rms,
-          "fit_rms_ln_n1": B["rms_n1"], "fit_rms_ln_n1over3": B["rms_n1over3"]}
-    for v, k in zip(q, FLOWS):
-        r |= {f"pred16_Pem{v:.0f}": B[f"pred_{k}"], f"cfd_over_pred_Pem{v:.0f}": B[f"over_pred_{k}"]}
+          "fit_rms_ln_n1": one.rms, "fit_rms_ln_n1over3": third.rms}
+    for v, x, s in zip(q, pred, sim):
+        r |= {f"pred16_Pem{v:.0f}": x, f"cfd_over_pred_Pem{v:.0f}": s / x}
     root = find_roots(lambda x: float(model.predict(np.exp(x), 1421.0)[0]) - 1.1 * Pe_inf,
                       np.log(20.0), np.log(2000.0), n_scan=20)["roots"]
     if len(root) != 1:

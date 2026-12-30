@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Axial dispersion of a liquid in a packed bed: Delgado's review and a resolved simulation"
-# description: "Liquids spread along a packed column more than a simple rule says, and Delgado's correlation carries the difference through the Schmidt number. Simulations without a column wall give less spreading than measured liquid columns; the page puts them beside the correlation and the measurements and tests how much of the gap a short bed can account for."
+# description: "Liquids spread along a packed column more than a simple rule says, and Delgado's correlation carries the difference through the Schmidt number. A simulation of a bed 16 particle diameters long without a column wall gives less spreading; the page puts it beside the correlation and the measurements and tests how much of the gap the short bed can account for."
 # categories: [sec:A, struct:S4, tier:T2, data:tier4]
 # date: 2026-12-30
 # ---
@@ -29,13 +29,15 @@
 # The axial dispersion coefficient says how much a dissolved substance spreads along a packed column. In a liquid it can be
 # several times larger than a simple rule says, and Delgado (2006) gives a correlation of measurements that contains this
 # through the Schmidt number (kinematic viscosity over diffusivity). Augier, Idoux and Delenne (2010) computed it for a liquid
-# in a short bed without a column wall and report good agreement with the simple rule, which, as they note, generally fits
-# gases better than liquids. **Read from their figure, their coefficient is 3.8 to 5.3 times smaller than Delgado's correlation
-# gives at the three lowest flow rates and 1.4 to 3.3 times smaller at the four highest; these ranges cover Schmidt numbers
-# from 300 to 700, because the paper states 700 while the axes of its figures, read with its printed definitions, give about
-# 330.** The cause is open: another simulation without a wall (Maier and co-workers, 2000) also gives little spreading, and a
-# theory without a wall (Koch and Brady, 1985) gives more; for a long column of liquid use the correlation, which rests on
-# measured columns, and not the coefficient of such a simulation.
+# in a bed 16 particle diameters long without a column wall, report good agreement with the simple rule, and warn that so
+# short a bed can lead to errors. **Read from their figure, their coefficient is 3.8 to 5.3 times smaller than Delgado's
+# correlation gives at the three lowest flow rates and 1.4 to 3.3 times smaller at the four highest (Schmidt numbers 300 to
+# 700); at the second to fourth flow rates, measurements at four distances from the inlet of one bed (Han and co-workers,
+# 1985), carried to 16 diameters with a model, allow that the short bed accounts for a part or all of this.** So for a long
+# column of liquid use the correlation, which rests on measured columns, and not the coefficient of such a short simulated bed.
+#
+# The paper states a Schmidt number of 700, while the axes of its figures give about 330 (R2). At the lowest flow rate the
+# published measurements scatter so much that they include the simulated value.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -160,24 +162,23 @@ def table(rows, header):
 #
 # **Printed.** Simulation without wall: mean particle diameter 610 µm with a standard deviation of 14 % (p. 1057), height 1 cm, so $L/d$ = 16.4; porosity
 # 0.37 after shrinking (p. 1059); $Sc = 700$, "in the range (1 < Re < 100)" (p. 1061). With wall: 620 particles, a slice of a
-# column of 1.5 cm. Han et al.: porosity 0.41, $Sc$ 560 (Delgado, Table 1), one bed of 1,500 mm measured at 73.4, 210, 320 and 420 particle diameters from the inlet (Delgado, Fig. 2).
+# column of 1.5 cm. Han et al.: spheres of 0.35 cm, porosity 0.41, $Sc$ 560, one bed of 150 cm with probes at 73.4, 211, 320 and 422 particle diameters from the inlet (pp. 282 to 284).
 #
-# **Not printed.** How $D_L$ was fitted in the simulation (velocity, length of the record); how Han et al. read $D_L$ (Delgado's Table 1 has step and
-# pulse response, no details), and whether their values contain spreading at the inlet or in the probes.
+# **Not printed.** How $D_L$ was fitted in the simulation (velocity, length of the record).
 #
-# **CHOSEN by the page.** The model of held liquid, $Pe_0 = 2$ (the simple rule at high flow), one exchange time with a power law, equal
-# weights in $\ln Pe_L$, a fitted record of three residence times, a porosity of 0.40 for Jacques and Vermeulen (printed range
-# 0.26 to 0.40), and every threshold of the answers in R3. Each threshold was set with its values known; the limit of 0.14 on the fit was set after the variants were seen.
+# **CHOSEN by the page.** The model of held liquid, $Pe_0 = 2$ (the simple rule at high flow) in the baseline, one exchange time with a power law, equal
+# weights in $\ln Pe_L$, a fitted record of three residence times, the points above $Pe_m$ 900 for the fit, a porosity of 0.40 for Jacques and Vermeulen (printed range
+# 0.26 to 0.40), and the limit of 0.16 on the deviation of a fit in R3. The limits were set with the values known.
 
 # %% [markdown]
 # ## The data
 #
 # **Every measured or simulated point on this page was read from a figure** (digitised, tier 4); no paper used here prints a table of
 # dispersion coefficients. Each file has a sidecar with the method and the reading error: 3 % in $D_L$ for the simulation, 0.004 in $Pe_L$ for
-# Fig. 7, 1 % (3 % for the bed of 210 d) for Fig. 2, 3 % for Maier et al. Markers hidden under others are left out.
+# Fig. 7, 2 % for Han et al., 3 % for Maier et al. Markers hidden under others are left out.
 #
-# Delgado plots data of others, cited to their origin and not consulted here: Guedes de Carvalho and Delgado (2003) in Figs. 2 and 7,
-# Han, Bhakta and Carbonell (1985) in Fig. 2, Jacques and Vermeulen (1958) in Fig. 8.
+# Han, Bhakta and Carbonell (1985) are read from their own Fig. 9 (step responses). Their Peclet number (Eq. 5, p. 279) is $Pe_p = (ud/D_m)\,\varepsilon/(1-\varepsilon)$, so $Pe_m = Pe_p(1-\varepsilon)/\varepsilon$.
+# Delgado plots data of others, cited to their origin and not consulted here: Guedes de Carvalho and Delgado (2003) in Fig. 7, Jacques and Vermeulen (1958) in Fig. 8.
 #
 # **Left out.** Delgado's Figs. 6 and 9 collect liquid data of many laboratories, a "thick cloud" running parallel to the simple rule "though
 # somewhat below it (at approximately, 0.3 < Pe_L < 2)" (p. 286). Read by eye, no point of Fig. 6 between $Pe_m$ 1000 and 70,000 lies above $Pe_L$ 1.0,
@@ -188,9 +189,9 @@ def table(rows, header):
 # %%
 _f = {k: load_data(f"{n}.csv", page=PAGE) for k, n in {
     "fig2": "delgado-fig2-bed-length", "fig7": "delgado-fig7-schmidt", "fig8": "delgado-fig8-jacques-vermeulen",
-    "a14": "augier-fig14", "a15": "augier-fig15", "maier": "maier2000-fig9"}.items()}
+    "a14": "augier-fig14", "a15": "augier-fig15", "maier": "maier2000-fig9", "han": "han1985-fig9"}.items()}
 for n in ("delgado-fig2-bed-length", "delgado-fig7-schmidt", "delgado-fig8-jacques-vermeulen", "augier-fig14", "augier-fig15",
-          "maier2000-fig9", "check_values"):
+          "maier2000-fig9", "han1985-fig9", "check_values"):
     print(cite_data(load_meta(f"{n}.csv", page=PAGE)))
 
 
@@ -210,16 +211,19 @@ DATA = {
     "sim": series("DL_no_wall"), "wall": series("DL_wall_1.5cm"),
     "columns": series("DL_measured_1cm", "DL_measured_2cm"), "transverse": series("DT_no_wall"),
     "maier": (_f["maier"].Pe.to_numpy(float), _f["maier"].DL_over_Dm.to_numpy(float)),
-    "han": (_han.L_over_d.to_numpy(float), _han.Pe_m.to_numpy(float), (_han.Pe_m / _han.DL_over_Dm).to_numpy()),
+    "han": tuple(_f["han"][k].to_numpy(float) for k in ("L_over_d", "Pe_p", "DL_over_Dm")),
+    "han_fig2": (_han.L_over_d.to_numpy(float), _han.Pe_m.to_numpy(float), (_han.Pe_m / _han.DL_over_Dm).to_numpy()),   # check table only
     "long_beds": (_long.Pe_m / _long.DL_over_Dm).to_numpy(),
     "curve_max": float(_f["a15"][_f["a15"].series == "drawn_curve"].Pe_T_raw.max()),
     "factors": _factors, "contraction": _factors["0.98R"], "re15": {k: g.Re.to_numpy(float) for k, g in _c.groupby("series")}}
 print({k: len(v[0]) for k, v in DATA.items() if isinstance(v, tuple)}, "points")
 # the ranges used by the two reuse functions are those of the files
-for tab, key, name in ((M.FIG7_RANGE, "Sc", "fig7"), (M.HAN_RANGE, "L_over_d", "fig2")):
-    for k, (lo, hi) in tab.items():
-        q = _f[name][_f[name][key] == k].Pe_m
-        assert (q.min(), q.max()) == (lo, hi), (name, k)
+for k, (lo, hi) in M.FIG7_RANGE.items():
+    q = _f["fig7"][_f["fig7"].Sc == k].Pe_m
+    assert (q.min(), q.max()) == (lo, hi), k
+Lh, qh, ph = M.han_points(M.Config(), DATA)
+for k, (lo, hi) in M.HAN_RANGE.items():
+    assert abs(qh[Lh == k].max() - hi) < 1, k
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -236,29 +240,29 @@ for tab, key, name in ((M.FIG7_RANGE, "Sc", "fig7"), (M.HAN_RANGE, "L_over_d", "
 # - **Exchange.** `construct_coefficient_matrix` with a 2 by 2 block per cell.
 #
 # The second route inverts $G(s)/s$ numerically. The fits to the measured beds use that route, because it handles all beds at once; the pymrm
-# solution checks it and gives the tail of the curve. Before any result, the page's functions must reproduce 94 values from an independent script.
+# solution checks it and gives the tail of the curve. Before any result, the page's functions must reproduce 94 values from an independent script (its fits use the points of Han et al. as Delgado's Fig. 2 draws them).
 
 # %%
 _t = time.time()
-MODEL = M.LengthModel(M.LENGTH_READINGS[0], *DATA["han"])
 CFG = M.Config()
-FITS = M.all_readings(M.VERDICT_READINGS, DATA)
-CORNER = M.all_readings(M.CORNERS + (M.TWO_TIMES,), DATA)
+B = M.run(CFG, ("length",), DATA)
+FITS = B["_fits"]
+MODEL = FITS[0][1]
 TIMES["fits of the variants"] = time.time() - _t
 _t = time.time()
-B = M.run(CFG, ("correlation", "simulation", "length", "transverse", "design", "front", "jv"), DATA)
-B |= M.study_readings(CFG, DATA, FITS) | M.study_corners(CFG, DATA, [CORNER[1], CORNER[5], CORNER[6]])
-B |= {"rms_n1over3": FITS[1][1].rms, "rms_n1": FITS[2][1].rms}
+B |= M.run(CFG, ("correlation", "simulation", "criterion", "han", "all_points", "transverse", "design", "front", "jv"), DATA)
 TIMES["other studies"] = time.time() - _t
 _t = time.time()
 B |= M.run(CFG, ("pymrm",), DATA)
 TIMES["pymrm"] = time.time() - _t
-CHECK = M.check_rows(DATA, B, MODEL)
-_tab = load_data("check_values.csv", page=PAGE)
+CHECK = M.check_rows(DATA, B)
 assert_check_values(CHECK, page=PAGE)
 assert np.allclose(M.HAN_FIT, MODEL.parameters, rtol=2e-4), "the constants of the reuse function are not the fit"
 say("""**One difference between the sources.** For the transverse coefficient, Augier's Eq. 18 prints the constant 0.14 where Delgado's Eq. 44b has 14 (both read on the page images). With 0.14 the limit
-at high flow is $Pe_T$ = <<pet_limit_printed:.2f>>, which is negative.""")
+at high flow is $Pe_T$ = <<pet_limit_printed:.2f>>, which is negative.
+
+**Han et al. in two places.** Delgado's Fig. 2 also draws their measurements, with other values at low flow: at $Pe_m$ <<q:.0f>> and the greatest distance it has $Pe_L$ <<a:.2f>>, their own figure <<b:.2f>> (<<drawing_low:.1f>> times as high);
+above $Pe_m$ 5000 the two agree within <<drawing_high:.0%>>. The page uses the original.""", q=B["_drawing"][0], a=B["_drawing"][1], b=B["_drawing"][2])
 
 # %% [markdown]
 # ## Results
@@ -290,7 +294,9 @@ relative to the correlation <<c1_count_corr>> of them do. These are the data to 
 $Pe_L$ is <<c1_max_factor:.2f>> times the measured one.
 
 The data of Jacques and Vermeulen give a partly independent test, because Delgado draws his curve beside them (Fig. 11): of the <<NJ>> points, <<c2_count>> lie within 20 % (relative to the measured value; relative to the correlation
-<<c2_count_corr>>), and the correlation is on average <<low:.0%>> below them (porosity 0.40 CHOSEN; with 0.26, the other end of the printed range, <<c2_count_026>> points are inside).""",
+<<c2_count_corr>>), and the correlation is on average <<low:.0%>> below them (porosity 0.40 CHOSEN; with 0.26, the other end of the printed range, <<c2_count_026>> points are inside).
+
+Not every liquid follows it at low flow: the points of Han et al. (Sc 560, drawn in R2) for $Pe_m$ below 500 have <<han_low_ratio_min:.1f>> to <<han_low_ratio_max:.1f>> times the correlation's $Pe_L$.""",
     N=len(q7), NJ=len(DATA["jv"][0]), low=1 - B["c2_mean_ratio"])
 
 # %% [markdown]
@@ -304,6 +310,8 @@ s754 = Sc7 == 754
 ax.plot(x, M.simple_rule(x), "k--", lw=1.8, label="the simple rule")
 ax.plot(x, M.delgado(x, 700.0), color="#1b9e77", lw=2.4, label="Delgado's correlation, Sc 700")
 ax.plot(q7[s754], pe7[s754], "^", color="#1b9e77", ms=5, mfc="none", label="measured, Sc 754 (long columns)")
+_far = Lh == M.HAN_D[5]
+ax.plot(qh[_far], ph[_far], "s", color="k", ms=5, mfc="none", label="measured, Sc 560, at 422 d (Han et al.)")
 ax.plot(qs, sim, "D", color="#c0392b", ms=8, label="simulation without wall (Augier et al.)")
 ax.plot(*DATA["wall"], "D", color="#c0392b", ms=7, mfc="none", label="simulation with wall, 1.5 cm (Augier et al.)")
 qc, pc = DATA["columns"]
@@ -316,7 +324,7 @@ ax.annotate("", xy=(qs[1], sim[1] * 0.93), xytext=(qs[1], M.delgado(qs[1], 700.0
 ax.text(qs[1] * 1.1, 1.05, f"factor {B['ratio_1421']:.1f}", fontsize=10)
 ax.set(xscale="log", yscale="log", ylim=(0.16, 11), xlabel="molecular Peclet number $Pe_m = u d/D_m$ (flow)",
        ylabel="axial Peclet number $Pe_L = u d/D_L$\n(low = much spreading)",
-       title="Simulations without a wall give less spreading\nthan measured liquid columns")
+       title="Above $Pe_m$ 1000 the simulations without a wall give\nless spreading than the measured liquid columns")
 ax.set_yticks([0.2, 0.5, 1, 2, 5], ["0.2", "0.5", "1", "2", "5"])
 ax.yaxis.set_minor_formatter(NullFormatter())
 ax.legend(fontsize=7.5, ncol=2, loc="upper right")
@@ -332,13 +340,14 @@ table([[f"{q:.0f}", f"{s:.2f}", f"{M.simple_rule(q):.2f}", *(f"{_r[sc][i]:.2f}" 
         f"{_m[i]:.1f}" if np.isfinite(_m[i]) else "beyond the data"] for i, (q, s) in enumerate(zip(qs, sim))],
       ["$Pe_m$", "simulated $Pe_L$, no wall", "simple rule", "no wall / correlation, Sc 300", "Sc 700", "Sc 1000",
        "no wall / measured points, Sc 754"])
-say("""The columns with "/" are ratios of $Pe_L$, so 4 means a dispersion coefficient four times smaller. The runs with a wall are in the next paragraph.
+say("""The columns with "/" are ratios of $Pe_L$, so 4 means a dispersion coefficient four times smaller. 
 
 **At Sc 700, the value the authors state,** the coefficient without wall is <<c3_min:.2f>> to <<c3_max:.2f>> times smaller than the correlation gives at the three
 lowest flow rates and <<c4_min:.2f>> to <<c4_max:.2f>> times at the four highest. Beside the measured points of Sc 754, to which the correlation was fitted, it is
 <<c17_min:.1f>> to <<c17_max:.1f>> times smaller at the six flow rates they cover.
 
-The liquid data of other laboratories in Delgado's Fig. 6 (read by eye) scatter so much at $Pe_m$ 70 that they include the simulated value, and from $Pe_m$ 1421 up (simulated $Pe_L$ <<sim_min:.1f>> to <<sim_max:.1f>>) they do not.
+**At $Pe_m$ 70 the measurements disagree among themselves.** The liquid data in Delgado's Fig. 6 (read by eye) include the simulated value there; from $Pe_m$ 1421 up (simulated $Pe_L$ <<sim_min:.1f>> to <<sim_max:.1f>>) they do not.
+Han et al. have $Pe_L$ <<han_low_min:.2f>> to <<han_low_max:.2f>> for $Pe_m$ 160 to 480, where the correlation gives about 0.47. For $6 < Pe_m < 300$ Delgado calls the data of Miyauchi and Kikuchi "higher than our experimental data" (p. 288).
 
 **Conditions.** The Schmidt number of these runs is uncertain. The paper states 700 (p. 1061), but the <<_n_pairs>> flow rates that its Figs. 14 and 15 share have $Pe_m/Re$ between <<pe_re_min:.0f>> and <<pe_re_max:.0f>>.
 (Paired from the highest flow rate down; $Pe_m$ <<left_out:,.0f>> has no partner in Fig. 15 and is left out.)
@@ -353,6 +362,8 @@ are below the range 1 < Re < 100 that the paper prints. The page does not know w
 # dispersion coefficient is well predicted. This confirms and quantifies the strong impact of the wall on global hydrodynamics inside small columns filled with
 # particles, even when ∅/d > 20" (p. 1062). They call the agreement with the measured columns "reasonable", although those "are not strictly comparable" in diameter and length.
 # Delgado's review reports that "the effect of D/d is not significant in the measured longitudinal dispersion coefficient when the ratio is greater than 12" (Hiby, p. 283).
+# Augier et al. (2008, pp. 469 and 470) had fitted $Pe_L$ = 0.25 to their 1 cm column, eight times the spreading of the rule's limit of 2. A two-dimensional model with a higher porosity and a faster flow near the wall, and $Pe_L$ = 2 inside,
+# reproduces that curve, and the plate heights of both columns acceptably. This concerns narrow columns.
 
 # %%
 say("""At Sc 700 those runs lie within <<c5_wall_dev:.0%>> of the correlation at their four lowest flow rates; at Sc 300 their $Pe_L$ is <<wall300_below_min:.0%>> to <<wall300_below_max:.0%>> below it. Above $Pe_m$ 7,500 they leave it on the other side at Sc 700: their $Pe_L$ is
@@ -362,8 +373,8 @@ of run differ in more than the wall (620 and 440 particles, another cut of the b
 **Another simulation without a wall.** Maier et al. (2000) followed tracer particles through random packs of 10 d x 10 d x 20 d with periodic sides, porosity 0.44. For the five Peclet numbers between 900 and 5000 their circles give $Pe_L$
 between <<c16_min:.2f>> and <<c16_max:.2f>>, near the simple rule, where the correlation has at most <<c16_correlation:.2f>> at their Schmidt number of <<sc:.0f>> (from their p. 2068: Pe = 476 corresponds to Re = 1).
 
-**What they add on the cause.** "A partial explanation for the difference between our simulation results and earlier data may be the effect of container walls" (p. 2077), shown for cubic packings only; their random packs have no runs with a wall.
-Earlier simulations "have generally been in good agreement with the experimental results", which they suspect to be "a consequence of numerical artifacts" (p. 2074); two of them, in packs only 6 d or 7 d long, give $D_L/D_m$ of 1.18 and 1.25 times $Pe_m$
+**What they add on the cause.** "A partial explanation for the difference between our simulation results and earlier data may be the effect of container walls" (p. 2077), shown for cubic packings with argon in air at Peclet numbers up to about 12 (Fig. 6); their random packs have no runs with a wall.
+Earlier simulations "have generally been in good agreement with the experimental results", which "may be a consequence of numerical artifacts" (p. 2074); two of them, in packs only 6 d or 7 d long, give $D_L/D_m$ of 1.18 and 1.25 times $Pe_m$
 at $Pe_m$ 720 and 1000. NMR measurements mark all the liquid at once and, the abstract says, are supported by their results: "longitudinal dispersion rates are significantly lower than reported in earlier experimental literature" (p. 2065).
 Beside three NMR studies the simulated $D_L$ differs by "a factor of two or more" in some cases and agrees "within 15%" in others, and "some results are preasymptotic" (p. 2075).
 
@@ -371,98 +382,68 @@ Beside three NMR studies the simulated $D_L$ differs by "a factor of two or more
 (flux per area of bed) and <<c18_interstitial:.2f>> if the velocity is read as the interstitial one; the simulation has <<s:.2f>> and the correlation <<corr:.2f>>. The volume-fraction dependence of their terms in dense beds "cannot, however, be determined from the dilute-bed analysis"
 (p. 419), and Maier et al. suggest "a much lower contribution from boundary-layer dispersion than predicted by theory" (p. 2074).
 
-**Cause not established.** The wall is one proposed explanation; a theory without any wall gives more spreading than these simulations. The page did not remove either cause and watch the gap go.""", sc=CFG.Sc_maier, s=sim[1], corr=M.delgado(qs[1], 700.0))
+**Cause not established.** One simulation without a wall is low although its authors saw a plateau after about 3 d (R3), and a theory without a wall is higher. So the length need not be the only reason.""", sc=CFG.Sc_maier, s=sim[1], corr=M.delgado(qs[1], 700.0))
 
 # %% [markdown]
 # ### R3. Is the short bed the reason?
 
 # %%
+say("""**Answer: it may be, at the second to fourth flow rates** ($Pe_m$ 1421 to 7608). There the simulated bed of 16.4 d is far shorter than Delgado's length criterion asks: at 1421 the criterion gives at most <<c6_high:.3f>>, against the 0.3 needed.
+In the measurements of Han et al. above $Pe_m$ 1400, $D_L$ at 73.4 d is <<near_far_min:.2f>> to <<near_far_max:.2f>> times its value at 422 d. A model fitted to them and carried to 16.4 d gives a $Pe_L$ that spans the simulated one (table).
+
+The step from 73.4 to 16.4 d is the model's, not measured, and it is the larger part of the gap. Between 73.4 and 211 d the measurements show no clear change (ratio of $D_L$ <<near_mid_min:.2f>> to <<near_mid_max:.2f>>). The criterion alone would not give it: the least criterion value in these measurements is <<han_theta_min:.3f>>, about the <<crit_sim:.3f>> of the simulation at 1421, and there
+$D_L$ is still <<near_far_there:.2f>> times the value at 422 d.""")
+
+# %%
 TABLE1 = {   # Delgado's Table 1 (pp. 301 to 303), read on the page images: rows with a remark on the effect of bed height or length
     "no effect": ["Ebach and White", "Koump", "Cairns and Prausnitz", "Liles and Geankoplis", "Hennico et al.", "Nakanishi"],
     "effect": ["Carberry and Bretton", "Smith and Bretton"]}
-_eps = CFG.eps_sim / (1 - CFG.eps_sim)
-say("""**Answer.** At $Pe_m$ 70, no: in the variants that describe the measured beds the simulation stays at least <<c8_70_least:.1f>> times above the prediction. At 1421 and 5638 the length accounts for a part, and how large a part depends on the variant.
-At the four highest flow rates a fitted model meets the simulated values, but this is weak and there is evidence against it.
-
-The authors name the length themselves: their bed is <<L:.1f>> particles long. Their criterion (13), $z/d \\gg Pe\\,\\varepsilon/(1-\\varepsilon)$ with $Pe$ the Peclet number of the dispersion itself, is not Delgado's Eq. 11 used below.
-For the axial coefficient it reads <<L:.1f>> >> <<ax:.1f>>, for the transverse one <<L:.1f>> >> <<t_lo:.0f>> to <<t_hi:.0f>>.
-
-Han et al. measured at four distances from the inlet of one bed of 1,500 mm (73.4 to 420 d; "at different positions in the bed", Delgado, p. 283). For $Pe_m$ < 700 the coefficients were "nearly identical" at all distances;
-above 700 they grew with distance. Their lowest flow rate is <<han_min:.0f>>, so $Pe_m$ 70 lies outside their data. Koch and Brady explain such a growth by the time that the diffusive layer on the particles needs to build up (p. 421). Besides Han et al., Delgado's Table 1 lists <<n_no>> studies that state no effect of the bed height
-(<<names_no>>) and <<n_yes>> that state one (<<names_yes>>); two further rows mention $L$ or $L/D$ without saying what it is and are not counted.""",
-    L=CFG.crit_L, ax=DATA["sim"][1].max() * _eps, t_lo=(DATA["transverse"][1] * _eps).min(), t_hi=(DATA["transverse"][1] * _eps).max(), han_min=DATA["han"][1].min(),
-    n_no=len(TABLE1["no effect"]), n_yes=len(TABLE1["effect"]), names_no=", ".join(TABLE1["no effect"]), names_yes=", ".join(TABLE1["effect"]))
-
-# %%
-Lh, qh, ph = DATA["han"]
 fig, axs = plt.subplots(1, 3, figsize=(10.5, 3.9), sharey=True)
 Ls = np.geomspace(12, 700, 60)
-for ax, (lo, hi, q0, i) in zip(axs, ((1500, 1600, 1565.0, 1), (4600, 5500, 4650.0, 2), (7700, 7800, 7770.0, 3))):
+_shown = ((FITS[0], "#2980b9", "-", "model, $Pe_0$ = 2"), (FITS[3], "0.45", ":", "model, $Pe_0$ = 10"), (FITS[-1], "#e67e22", "--", "model, $n$ = 1 (worse fit)"))
+for ax, (lo, hi, q0, i) in zip(axs, ((1400, 1440, 1420.0, 1), (4400, 4800, 4680.0, 2), (7600, 7800, 7700.0, 3))):
     k = (qh > lo) & (qh < hi)
-    ax.plot(Ls, MODEL.predict(Ls, np.full(60, q0)), color="#2980b9", lw=2, label="model fitted to all 37 points")
-    for rd, m, _ in (CORNER[1], CORNER[5]):
-        ax.plot(Ls, m.predict(Ls, np.full(60, q0)), color="0.55", lw=1.1, ls=":" if rd.shortest else "--",
-                label=("10 d extra spread in the data" if rd.shortest else "shortest bed left out") + ", $Pe_0$ = 3")
+    for (_, m, _), color, ls, label in _shown:
+        ax.plot(Ls, m.predict(Ls, np.full(60, q0)), color=color, lw=1.8, ls=ls, label=label)
     ax.plot(Lh[k], ph[k], "o", color="k", ms=6, label="measured (Han et al.)")
     ax.plot(16.4, sim[i], "D", color="#c0392b", ms=8, label="simulation without wall")
     ax.axhline(M.delgado(q0, 560.0), color="#1b9e77", lw=1.5, label="correlation, Sc 560")
-    ax.set(xscale="log", yscale="log", xlabel="bed length / particle diameter",
-           title=f"measured at $Pe_m$ about {q0:.0f}\nsimulated at {qs[i]:.0f}", ylim=(0.35, 2.9))
+    ax.set(xscale="log", yscale="log", xlabel="distance from inlet / particle diameter",
+           title=f"measured at $Pe_m$ about {q0:.0f}\nsimulated at {qs[i]:.0f}", ylim=(0.35, 5.5))
     ax.set_xticks([20, 50, 100, 200, 500], ["20", "50", "100", "200", "500"])
     ax.minorticks_off()
-axs[0].set_yticks([0.4, 0.6, 1, 2], ["0.4", "0.6", "1", "2"])
+axs[0].set_yticks([0.4, 0.6, 1, 2, 4], ["0.4", "0.6", "1", "2", "4"])
 axs[0].set_ylabel("axial Peclet number $Pe_L$")
 _h, _l = axs[0].get_legend_handles_labels()
 fig.legend(_h, _l, fontsize=8, ncol=3, loc="lower center")
 fig.tight_layout(rect=(0, 0.13, 1, 1))
 plt.show()
 
-
-_by = {rd: (m, p) for rd, m, p in FITS + CORNER}
-_pick = lambda lab: next(r for r in M.VERDICT_READINGS + M.CORNERS if r.label == lab)   # noqa: E731
-SHOWN = [("baseline: $Pe_0$ = 2, $n$ and $Pe_\\infty$ fitted", M.LENGTH_READINGS[0]), ("$n$ = 0", M.LENGTH_READINGS[3]), ("$n$ = 1", M.LENGTH_READINGS[2]),
-         ("$Pe_0$ = 5 with 5 d of extra spread", _pick("Pe_0 = 5, spread 5 d, n fitted")), ("$Pe_0$ = 5, 5 d and $n$ = 0", _pick("Pe_0 = 5, spread 5 d, n = 0")),
-         ("$Pe_0$ = 5, 5 d and $Pe_\\infty$ = 0.424", _pick("Pe_0 = 5, spread 5 d, Pe_inf = 0.424")),
-         ("$Pe_0$ = 5, 5 d and velocity fitted", _pick("Pe_0 = 5, spread 5 d, Pe_inf fitted, velocity fitted")),
-         ("$Pe_0$ = 3 with 10 d of extra spread", M.CORNERS[5]), ("without the 73.4 d bed, $Pe_0$ = 3 and $n$ = 0", M.CORNERS[1])]
-_hd = ["variant (one change unless stated)", "rms of ln $Pe_L$", "$Pe_L$ at 16.4 d, $Pe_m$ 70", "1421", "5638", "17275",
-       "simulation / prediction, $Pe_m$ 70", "1421"]
-table([[name, f"{_by[rd][0].rms:.3f}", *(f"{_by[rd][1][i]:.2f}" for i in (0, 1, 2, 4)), f"{sim[0] / _by[rd][1][0]:.2f}", f"{sim[1] / _by[rd][1][1]:.2f}"]
-       for name, rd in SHOWN], _hd)
+table([[rd.label, f"{m.rms:.3f}", *(f"{v:.2f}" for v in p[1:4])] for rd, m, p in FITS] + [["**simulation without wall**", ""] + [f"**{v:.2f}**" for v in sim[1:4]]],
+      ["variant (baseline with one change)", "rms of ln $Pe_L$", "$Pe_L$ at 16.4 d, $Pe_m$ 1421", "5638", "7608"])
 
 # %%
-_b = [B[f"pred_{k}"] for k in M.FLOWS]
-_rall = sim[:2] / np.array([p for _, _, p in FITS])[:, :2]
-_least = min((f for f in FITS if f[0].shortest and f[0].spread <= CFG.spread_limit), key=lambda f: sim[1] / f[2][1])
-say("""The table shows <<n_shown>> of the <<n_all>> variants of the code. All <<n_all>> give the simulation <<a70:.1f>> to <<b70:.1f>> times the prediction at $Pe_m$ 70 and <<a1421:.1f>> to <<b1421:.1f>> at 1421.
+_jl = (DATA["jv"][0] * CFG.Sc_jv / CFG.eps_jv > 100) & (DATA["jv"][0] * CFG.Sc_jv / CFG.eps_jv < 500)
+say("""**The model.** It is the bed with held liquid described above, fitted to the <<_points>> points with $Pe_m$ above 900, where $D_L$ depends on the distance. Han et al. fitted each step response with the velocity and $D_L$ both unknown (p. 283), and the model is read in the same way (by least squares in $c$; they fitted transformed readings).
+The baseline has $Pe_\\infty$ = <<fit_Pe_inf:.2f>> and $n$ = <<fit_n:.2f>> ± <<fit_n_se:.2f>> (one standard error).
 
-**The fit.** <<N>> digitised points, rms deviation <<c7_rms:.3f>> in $\\ln Pe_L$ (about 12 % in $Pe_L$); $\\theta$ grows as $Pe_m^n$ with n = <<fit_n:.2f>> ± <<fit_n_se:.2f>> (one standard error), and the
-long-bed value is $Pe_\\infty$ = <<fit_Pe_inf:.3f>>. The factor $C$ and $n$ are strongly correlated, so only predictions are quoted. The length criterion of Delgado (at least 0.3) is met at $Pe_m$ 70, where it gives <<c6_low:.2f>> or more for porosities 0.33 to 0.414, and missed by far at 1421 (at most <<c6_high:.3f>>).
+**The measurements do not fix $Pe_0$, on which the prediction depends most:** 2, 3, 5 and 10 fit almost equally well. So they allow a part of the gap or all of it. The variants with an rms below <<rms:.2f>> span <<span_1421_min:.2f>> to <<span_1421_max:.2f>> at $Pe_m$ 1421,
+<<span_5638_min:.2f>> to <<span_5638_max:.2f>> at 5638 and <<span_7608_min:.2f>> to <<span_7608_max:.2f>> at 7608, and the simulated values lie inside.
+How the simulation was fitted is not printed: with its velocity taken as known the model gives less, <<known_1421_min:.2f>> to <<known_1421_max:.2f>> and <<known_5638_min:.2f>> to <<known_5638_max:.2f>> at the first two, and a part of the gap remains. With $n$ = 1 the fit is clearly worse and the prediction, <<n1_1421:.2f>>, far too low.
+The span also depends on the points used: fitted to all <<N>> of them, the baseline gives <<all_1421:.2f>> and <<all_5638:.2f>> at 1421 and 5638.
+More extra spread than 5 d is unlikely: the step was made by filling a manifold that held 3 mm of water, about 1 d (p. 283; the inference is ours). The three highest flow rates are above the measured ones and are not judged.
 
-**At $Pe_m$ 70 no variant explains the gap.** The <<_variants>> variants that keep the shortest measured bed, fit within an rms of <<rms_limit:.2f>> in $\\ln Pe_L$ and assume at most <<spread_limit:.0f>> d of extra spread give the simulation at least <<c8_70_least:.2f>> times the prediction.
-The threshold of 1.5 and the limit of <<rms_limit:.2f>> were CHOSEN, the limit with the values known. With $n$ = 0 (rms <<_n0_rms:.3f>>, outside the limit) <<n0_70:.2f>> remain, with 10 d of extra spread and $Pe_0$ = 3 <<spread10_70:.2f>>, and without
-the 73.4 d bed, with $Pe_0$ = 3 and $n$ = 0, <<no_short_bed_70:.2f>>. So the answer holds for the variants that describe the measured beds. Two reasons need no model: the length criterion is met at $Pe_m$ 70, and Han et al. found nearly the same
-coefficient at all distances for $Pe_m$ < 700 (Delgado, p. 283).
+**At $Pe_m$ 70** the criterion is met (at least <<c6_low:.2f>>), and Han et al. write that "for $Pe_p < 10^3$ the values of $D^*_{xx}$ are nearly identical for all values of $x = L$" (p. 284; that is $Pe_m$ below <<pm3:,.0f>>). So the length is not expected to matter there.
+But the measurements themselves disagree at low flow: Han et al. have the values given in R2, Jacques and Vermeulen <<jl:.2f>> to <<jh:.2f>> for 110 to 430, and Pfannkuch's points in Delgado's Fig. 6 run from about 0.4 to 2.6 (by eye).
+The data therefore do not say whether the simulated <<s70:.1f>> is low spreading or not.
 
-**At 1421 and 5638 the page gives no answer.** Within the limits, <<c8_1421_least:.1f>> to <<c8_1421_greatest:.1f>> times remain at 1421. Over all variants that keep the shortest bed and have at most 5 d of extra spread the range is <<v1421_min:.1f>> to <<v1421_max:.1f>>;
-the least belongs to a variant with rms <<rms_least:.3f>>, just outside the limit.
+**What speaks against the length as the only reason.** Maier et al. saw without a wall that $D_L$ "reaches an asymptote" after about 3 particle diameters of travel "for all values of Pe" (p. 2075), with the tracer spread through all the liquid at the start and not as a step at the inlet.
+Delgado's Table 1 lists <<n_no>> studies that state no effect of the bed height and <<n_yes>> that state one, besides Han et al. The beds of Jacques and Vermeulen, at most <<L:.0f>> d long, do not decide: at $Pe_m$ <<jq0:,.0f>> and <<jq1:,.0f>>, above the fitted flow rates and at Sc 820,
+the baseline gives <<jv_ratio_max:.2f>> and <<jv_ratio_min:.2f>> times their measured $Pe_L$.
 
-**The four highest flow rates.** The baseline model carried to 16.4 d gives $Pe_L$ <<a:.2f>>, <<b:.2f>>, <<c:.2f>> and <<d:.2f>> where the simulation has <<sa:.2f>>, <<sb:.2f>>, <<sc:.2f>> and <<sd:.2f>>. Of the four
-simulated values, <<c9_inside>> lie inside the span of the variants with $Pe_0$ up to 3 and no extra spread, within the 3 % reading error. The evidence is weak: $Pe_0 = 2$ is
-the simple rule's own limit, so the model returns to the rule for any bed short against the exchange; with $Pe_0 = 5$ the predictions run from <<p5a:.1f>> to <<p5b:.1f>>, above the simulation; and three of the four
-flow rates lie above the highest one that Han et al. measured (13,440).""", n_shown=len(SHOWN), n_all=len(FITS), a70=_rall[:, 0].min(), b70=_rall[:, 0].max(), a1421=_rall[:, 1].min(), b1421=_rall[:, 1].max(),
-    rms_limit=CFG.rms_limit, spread_limit=CFG.spread_limit, N=len(Lh), a=_b[3], b=_b[4], c=_b[5], d=_b[6], sa=sim[3], sb=sim[4], sc=sim[5], sd=sim[6], rms_least=_least[1].rms,
-    p5a=_by[M.PE0_5][1][3:].min(), p5b=_by[M.PE0_5][1][3:].max())
-
-# %%
-_jq, _jm, _jp = B["_jv_pem"], B["_jv_model"], B["_jv_measured"]
-_ls = lambda v, f: ", ".join(format(x, f) for x in v)   # noqa: E731
-say("""**A test that speaks against it.** The beds of Jacques and Vermeulen were at most <<L:.0f>> d long (Delgado, Table 1: 304.8 to 640 mm, particles of 5.6 to 19.1 mm). At $Pe_m$ <<pem>>, above the flow rates of Han et al. and within five times
-the highest of them, their $Pe_L$ is <<meas>>, near the correlation. The fitted model gives <<mod>> at <<L:.0f>> d and more in a shorter bed, which is <<jv_ratio_min:.2f>> to <<jv_ratio_max:.2f>> times too high. The model is carried
-outside its measured flow range and to another Schmidt number (<<Sc:.0f>> against 560), as it is for the simulation. So the model overstates the effect of a short bed there, and that it meets the four simulated values does not show that the length is the reason.
-
-Beside this stands what Maier et al. saw: without a wall $D_L$ "reaches an asymptote" after about 3 particle diameters of travel "for all values of Pe" (p. 2075), with the tracer spread through all the liquid at
-the start and not as a step at the inlet.""", L=CFG.jv_length, pem=_ls(_jq, ",.0f"), meas=_ls(_jp, ".2f"), mod=_ls(_jm, ".2f"), Sc=CFG.Sc_jv)
+Koch and Brady explain the growth of $D_L$ that Han et al. measured by the time that the diffusive layer on the particles needs to build up (p. 421).""",
+    rms=CFG.rms_limit, N=len(Lh), pm3=1000 * 0.59 / 0.41, s70=sim[0], jl=DATA["jv"][1][_jl].min(), jh=DATA["jv"][1][_jl].max(), L=CFG.jv_length, jq0=B["_jv_pem"][0], jq1=B["_jv_pem"][1],
+    n_no=len(TABLE1["no effect"]), n_yes=len(TABLE1["effect"]))
 
 # %% [markdown]
 # **A fit or the variance?** In this model the variance of the outlet curve gives the long-bed value also in a bed of 16.4 d, because the tail carries the
@@ -480,7 +461,7 @@ ax.set(xlabel="time / mean residence time", ylabel="missing part of the step, $1
 ax.legend(fontsize=8)
 plt.tight_layout()
 plt.show()
-say("""At $Pe_m$ 1421 the fit gives <<pe_fit_limit:.3f>>; the variance of a record of six residence times gives <<record1_1421:.3f>>, against the long-bed value <<fit_Pe_inf:.3f>>. This holds for the model; in a real record noise and drift in the tail weigh heavily in a variance.""")
+say("""At $Pe_m$ 1421 a fit with the velocity known gives <<pe_fit_limit:.2f>> (<<pred_1421:.2f>> with the velocity fitted, as in R3); the variance of a record of six residence times gives <<record1_1421:.3f>>, against the long-bed value <<fit_Pe_inf:.3f>>. This holds for the model; in a real record noise and drift in the tail weigh heavily in a variance.""")
 
 # %% [markdown]
 # ### R4. What the difference does in a column
@@ -493,8 +474,8 @@ _q = (70.0, 300.0, 1421.0, 1e4, 6e4)
 _inside = lambda q, sc: M.data_limits(M.FIG7_RANGE, sc)[0] <= q <= M.data_limits(M.FIG7_RANGE, sc)[1]   # noqa: E731
 table([[f"{sc:g}"] + [f"{np.sqrt(M.simple_rule(q) / M.delgado(q, sc)):.2f}" + ("" if _inside(q, sc) else " *") for q in _q] for sc in (57.0, 200.0, 700.0, 1930.0)],
       ["width by the correlation / width by the rule: Sc"] + [f"$Pe_m$ {q:g}" for q in _q])
-say("""(* outside the measured points of Fig. 7.) At Sc 700 the factor is <<width_300:.2f>>, <<width_1421:.2f>> and <<width_10000:.2f>> at $Pe_m$ 300, 1421 and 10,000. **It needs a long bed.** In the fitted model of R3 at $Pe_m$ 1421, whose long-bed factor is
-<<inf:.2f>>, the front (10 to 90 %) is <<front_16.4:.2f>> times as wide as the rule says after 16.4 d, <<front_73.4:.2f>> after 73.4 d, <<front_160:.2f>> after 160 d and <<front_420:.2f>> after 420 d.
+say("""(* outside the measured points of Fig. 7.) At Sc 700 the factor is <<width_300:.2f>>, <<width_1421:.2f>> and <<width_10000:.2f>> at $Pe_m$ 300, 1421 and 10,000. **It needs a long bed.** In the baseline model of R3 at $Pe_m$ 1421, whose long-bed factor is
+<<inf:.2f>>, the front (10 to 90 %) is <<front_73:.2f>> times as wide as the rule says after 73.4 d, <<front_160:.2f>> after 160 d and <<front_420:.2f>> after 420 d.
 The length criterion asks about <<coef:.2f>> $Pe_m$ particle diameters at porosity 0.37: <<crit:.0f>> at 1421 and <<crit_1e4:.0f>> at 10,000.
 
 For a first-order reaction with rate constant times residence time $k\\tau$, the rule gives too little unconverted reactant. The correlation gives more than 5 % more than the rule in beds shorter than about
@@ -513,7 +494,7 @@ assert B["length_estimate"] == max(B["length_estimate"], B["length_closed"], B["
 _n, _v, _o, _w = B["_ladders"]
 table([[str(n), f"{16.4 / n:.3f}", f"{v:.6f}", f"{w[0]:.6f}" if w else ""] for n, v, w in zip(_n, _v, [[x] for x in _w] + [None])],
       ["cells over 16.4 d", "cell size / d", "fitted $Pe_L$", "$Pe_L$ from the variance, 20 residence times"])
-_nodes = max(float(np.abs(m.predict(16.4, qs, n_nodes=1400, shift=15.0) / p - 1).max()) for _, m, p in FITS + CORNER)
+_nodes = max(float(np.abs(m.predict(16.4, qs, n_nodes=1400, shift=15.0) / p - 1).max()) for _, m, p in FITS)
 B["inversion_change"] = _nodes
 _e = M.Exchange(*M.closure(np.array([1421.0]), *M.HAN_FIT))
 _tl = np.arange(1, 301) / 100
@@ -523,12 +504,12 @@ print(f"round-off: the same ladder in other units (a companion computation scale
 print(f"limit of the pymrm ladder against the transform: gap below 1e-5 (here {B['c11_gap']:.1e})")
 print(f"variance limit against the closed form 1/Pe_inf = 1/Pe_0 + beta theta: gap below 1e-3 (here {B['c12_variance_gap']:.1e})")
 print(f"two inversions of the transform, largest difference in c: below 1e-7 (here {B['inversion_gap']:.0e})")
-print(f"twice the nodes in the inversion, all {len(FITS + CORNER)} variants at seven flow rates: relative change of the predicted Pe_L below 1e-6 (here {B['inversion_change']:.0e})")
+print(f"twice the nodes in the inversion, all {len(FITS)} variants at seven flow rates: relative change of the predicted Pe_L below 1e-6 (here {B['inversion_change']:.0e})")
 
 # %% [markdown]
 # - The variance relation holds by construction for an exact solution, so its gap measures the discretisation and the cut-off of the tail.
-# - Of the 94 check values, the rows for the fitted parameters, the seven predictions and their ratios come from an inversion of the same transform: they guard the
-#   transcription of the model. The rows for the correlations and ratios are a second transcription of the printed equations.
+# - Of the 94 check values, the rows for the fitted parameters, the seven predictions and their ratios belong to a fit to the points as Delgado's Fig. 2 draws them and come from an inversion of the same transform: they guard the
+#   transcription of the model, not the results of R3. The rows for the correlations and ratios are a second transcription of the printed equations.
 
 # %% [markdown]
 # ### Claims and break table
@@ -551,9 +532,7 @@ BOUNDS = {   # name: (options); every other number below is a value
     "c16_correlation": dict(max=0.6, basis=CH, note="Eq. 18 at the Schmidt number 476 of Maier et al., p. 2068; the bound is " + _set),
     "c6_low": dict(min=0.3, basis="theory", note="the criterion's own limit; least of porosity 0.33, 0.37, 0.414"),
     "c6_high": dict(max=0.3, basis="theory", note="the criterion's own limit; greatest of the three"),
-    "c7_rms": dict(max=0.14, basis=CH, note=f"rms of ln Pe_L, 37 DIGITISED points; {_set}"),
-    "c7_n": dict(min=0.1, max=0.5, basis=CH, note=f"exponent of the exchange time; {_set}"),
-    "c8_70": dict(min=1.5, basis=CH, note=f"least over the variants with the 73.4 d bed, rms up to 0.14 and at most 5 d of spread; {_set}"),
+    "inside": dict(min=1.0, basis="theory", note="simulated Pe_L at Pe_m 1421 and 5638 inside the span of the variants with rms below 0.16: least of span end / value and value / span end; 1 is the edge of the span"),
     "c10_order_min": dict(min=1.9, max=2.1, basis="theory", note="second order"),
     "c10_order_max": dict(min=1.9, max=2.1, basis="theory", note="second order"),
     "c10_roundoff": dict(max=1e-5, basis="tolerance", note="round-off of the pymrm ladder: a companion computation in other units (factor 1.1) moves the fitted values by less than this fraction of the last difference of the ladder"),
@@ -563,12 +542,10 @@ BOUNDS = {   # name: (options); every other number below is a value
     "inversion_gap": dict(max=1e-7, basis="tolerance", note="two inversions"),
 }
 EXACT = {"c1_count": (0.2 - B["c1_largest_dev"], 0.004), "c1_gunn_count": None, "c1_rule_count": None, "c2_count": None, "c2_count_026": None,
-         "c9_inside": None, "c1_count_corr": None, "c2_count_corr": None}
-SKIP = {"rms_n1", "rms_n1over3", "pe_fit_finest", "record2_1421", "record1_68538", "record2_68538", "jump_flow", "jump_D", "c1_gunn_count", "c1_rule_count", "superficial_min", "superficial_max", "c16_at_95", "short_time_count", "short_time_max", "short_time_sim",
-        "two_times_70", "two_times_1421", "no_short_bed_1421", "spread10_1421", "width_70", "width_60000", "front_2000", "c16_value_max", "c16_value_min"}
-B["curve_max"] = DATA["curve_max"]
+         "c1_count_corr": None, "c2_count_corr": None}
+SKIP = {"pe_fit_finest", "record2_1421", "record1_68538", "record2_68538", "c1_gunn_count", "c1_rule_count", "width_70", "width_60000"}
 for name, x in B.items():
-    if name in SKIP or name == "curve_max" or name.startswith("_"):
+    if name in SKIP or name.startswith("_"):
         continue
     if name in BOUNDS:
         claims.bound(name, x, **BOUNDS[name])
@@ -581,8 +558,6 @@ for lit, name in (("3.8", "sc300_low_min"), ("5.3", "c3_max"), ("1.4", "sc300_hi
     claims.says(lit, name)   # the numbers typed in the opening
 
 # %%
-R_ = M.LENGTH_READINGS
-_all = ("correlation", "simulation", "length", "readings", "corners", "front", "pymrm", "transverse", "design")
 ROWS = [   # (label, configuration, studies rerun)
     ("Sc 700 for every series of Fig. 7", replace(CFG, Sc_fig7=700.0), ("correlation",)),
     ("75 in Eq. 19 read as 7.5", replace(CFG, constant75=7.5), ("correlation",)),
@@ -598,15 +573,16 @@ ROWS = [   # (label, configuration, studies rerun)
     ("Sc 1 for Maier et al.", replace(CFG, Sc_maier=1.0), ("simulation",)),
     ("porosity 0.50 in the theory, as its authors plot it", replace(CFG, eps_sim=0.50), ("simulation",)),
     ("variant: flow axis made with the superficial velocity", replace(CFG, axis_eps=0.37), ("simulation",)),
-    ("criterion for a bed of 5 d", replace(CFG, crit_L=5.0), ("length",)),
-    ("criterion at 1421 for a bed of 160 d", replace(CFG, crit_L_high=160.0), ("length",)),
-    ("competing variant: n = 1", replace(CFG, fit=R_[2]), ("length",)),
-    ("sensitivity: the variant without the 73.4 d bed, Pe_0 = 3, n = 0 joins the answer", replace(CFG, verdict_readings=M.VERDICT_READINGS + (M.CORNERS[1],), require_shortest=False), ("readings",)),
-    ("sensitivity: the variant with 10 d of extra spread, Pe_0 = 3 joins the answer", replace(CFG, verdict_readings=M.VERDICT_READINGS + (M.CORNERS[5],), spread_limit=10.0), ("readings",)),
-    ("sensitivity: rms limit 0.15 instead of 0.14", replace(CFG, rms_limit=0.15), ("readings",)),
+    ("criterion for a bed of 5 d", replace(CFG, crit_L=5.0), ("criterion",)),
+    ("criterion at 1421 for a bed of 160 d", replace(CFG, crit_L_high=160.0), ("criterion",)),
+    ("competing variant: only n = 1", replace(CFG, variants=(M.N_ONE,), rms_limit=1.0), ("length",)),
+    ("sensitivity: rms limit 0.145, which leaves the baseline", replace(CFG, rms_limit=0.145), ("length",)),
+    ("sensitivity: fit to all 50 points of Han et al.", replace(CFG, variants=(replace(M.BASE, Pe_m_min=0.0),), rms_limit=1.0), ("length",)),
+    ("sensitivity: velocity taken as known in the fits", replace(CFG, variants=tuple(replace(v, free_velocity=False) for v in (M.BASE, M.N_ONE)), rms_limit=1.0), ("length",)),
+    ("Peclet number of Han et al. taken without (1 - eps)/eps", replace(CFG, eps_han=0.5, variants=(M.BASE,), rms_limit=1.0), ("length", "han", "all_points")),
+    ("distances of Han et al. compared with the wrong probes", replace(CFG, han_reference=3, han_middle=4), ("han",)),
     ("sensitivity: bed of 60 d instead of 114 d for Jacques and Vermeulen", replace(CFG, jv_length=60.0), ("jv",)),
-    ("no held liquid", replace(CFG, held=False), ("length", "readings", "corners", "front")),
-    ("a tenth of the exchange time in every reading", replace(CFG, theta_factor=0.1), ("readings",)),
+    ("no held liquid", replace(CFG, held=False), ("length", "front")),
     ("numerical dispersion left in the pymrm bed", replace(CFG, central=False), ("pymrm",)),
     ("exchange time 10 % longer in the pymrm bed only", replace(CFG, theta_pymrm=1.1), ("pymrm",)),
     ("record of 3 residence times for the variance", replace(CFG, record=3.0), ("pymrm",)),
@@ -643,8 +619,8 @@ print(f"\n{len(ROWS) + len(EXTRA)} rows; {len(_caught)} of {len(claims.metrics)}
 print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f}" for k, v in TIMES.items()) + ")")
 
 # %% [markdown]
-# **What the page does not claim.** That a simulation, the rule or a measurement is in error. Why the simulated coefficients are low. That the length of the bed plays no part: the answer at $Pe_m$ 70 holds for the variants that describe
-# the measured beds, and at 1421 and 5638 the page gives none. That the wall runs confirm the correlation. That the correlation holds beyond the measured points.
+# **What the page does not claim.** That a simulation, the rule or a measurement is in error. Why the simulated coefficients are low: the short bed may account for a part or all of it at $Pe_m$ 1421 to 7608, but this rests on a model carried from
+# 73.4 to 16.4 d. At $Pe_m$ 70 and above the measured flow rates the page gives no answer. That the wall runs confirm the correlation. That the correlation holds beyond the measured points.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -652,7 +628,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # To the comparison itself (R1, R2, R4) nothing: those are closed formulas. For the short bed (R3) pymrm solves the bed with held liquid in time from standard operators, which
 # checks the numerical inversion of the transform and gives the long tail of the outlet curve; `checks.observed_orders` and `checks.find_roots` do the grid study and the design lengths.
 #
-# This page adds the size of the difference for the simulation of Augier et al., its test against the measured points, and the test of the bed length with its limits.
+# This page adds the size of the difference for the simulation of Augier et al., its test against the measured points, and an estimate of what the bed length can account for.
 
 # %% [markdown]
 # ## Reuse
@@ -660,23 +636,24 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # %%
 say("""- **For a long column of liquid use `axial_peclet(Pe_m, Sc)`** (Delgado's Eqs. 18 and 19), with the Schmidt number at the column's temperature. The dispersion coefficient is $D_L = u d/Pe_L$ with $u$ the interstitial velocity, as in $Pe_m$.
   It is for random, well-packed spheres, and it raises an error outside the points measured at nearby Schmidt numbers; above Sc 1930 no points were measured and it refuses.
-- **A bed is long** when $(L/d)(1/Pe_m)((1-\\varepsilon)/\\varepsilon)^2 \\ge 0.3$, that is, at porosity 0.37, for $L/d$ of at least about <<coef:.2f>> $Pe_m$. For a bed shorter than that **`fitted_axial_peclet(L_over_d, Pe_m)`** gives what a fit of plain dispersion would report.
-  It holds for beds like those of Han et al. (Sc near 560, 73 to 420 particle diameters), has no Schmidt number in it and refuses beds above 420 d. Between 420 d and the criterion the page has no tested value: a bed of 600 d at $Pe_m$ 8,000 and porosity 0.40 gives
+- **A bed is long** when $(L/d)(1/Pe_m)((1-\\varepsilon)/\\varepsilon)^2 \\ge 0.3$, that is, at porosity 0.37, for $L/d$ of at least about <<coef:.2f>> $Pe_m$. For a shorter bed **`fitted_axial_peclet(L_over_d, Pe_m)`** gives what a fit of plain dispersion would report,
+  by the baseline model of R3. It holds for beds like that of Han et al. (Sc near 560, 73 to 422 particle diameters, $Pe_m$ 1,400 to about 12,000) and has no Schmidt number in it. Inside that range it says little more than their Fig. 9.
+  Below $Pe_m$ 1,400, where the fitted points begin, it refuses: use the correlation, and expect the scatter shown in R2 at low flow. Between 422 d and the criterion the page has no tested value: a bed of 600 d at $Pe_m$ 8,000 and porosity 0.40 gives
   <<example:.2f>> against 0.3, and if its dispersion grows with length as Han et al. found, the correlation overstates its spreading.
-- **Do not carry a coefficient from a simulation without wall into a column model** before the cause of the gap is known. Compare it with the correlation at the same $Pe_m$ and $Sc$ first.
+- **Do not carry a coefficient from a short simulated bed without wall into a column model.** Compare it with the correlation first.
 - **Check which velocity is in a Peclet number.** With the superficial one the comparison shifts by the porosity.
 - **Related pages:** `A2.5` (dispersion of a gas), `A2.6` (Gunn's equation), `A2.1` (end conditions), `A2.3` (a tube before its long-time regime), `D1.8`, and `J1.10`
   (the same exchange model as plate height in chromatography).""", coef=0.3 / M.length_criterion(1.0, 1.0, 0.37), example=M.length_criterion(600.0, 8000.0, 0.40))
 
 # %%
-# another case: a salt solution in water at Sc 560, porosity 0.40, superficial velocity 1 mm/s, 0.5 mm spheres
-_u, _d, _Dm = 1e-3 / 0.40, 0.5e-3, 0.893e-6 / 560
+# another case: a salt solution in water at Sc 560, porosity 0.40, superficial velocity 2 mm/s, 0.5 mm spheres
+_u, _d, _Dm = 2e-3 / 0.40, 0.5e-3, 0.893e-6 / 560
 _pm = _u * _d / _Dm
 B["reuse_long"], B["reuse_short"] = float(M.axial_peclet(_pm, 560.0)), M.fitted_axial_peclet(100.0, _pm)
 print(f"Pe_m = {_pm:.0f}: long column Pe_L = {B['reuse_long']:.3f}, D_L = {_u * _d / B['reuse_long']:.2e} m2/s; "
       f"fit in a bed of 100 d: Pe_L = {B['reuse_short']:.3f}; simple rule: {M.simple_rule(_pm):.3f}")
 for f, a in ((M.axial_peclet, (6e4, 57.0)), (M.axial_peclet, (-5.0, 700.0)), (M.axial_peclet, (500.0, 1.0)), (M.axial_peclet, (500.0, 3000.0)),
-             (M.fitted_axial_peclet, (16.4, 1421.0)), (M.fitted_axial_peclet, (73.4, 1e4))):
+             (M.fitted_axial_peclet, (16.4, 1421.0)), (M.fitted_axial_peclet, (73.4, 1e4)), (M.fitted_axial_peclet, (100.0, 500.0))):
     try:
         f(*a)
         raise SystemExit("a wrong input was accepted")

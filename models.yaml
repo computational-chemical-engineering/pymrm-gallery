@@ -1762,10 +1762,10 @@ models:
     description: >
       Liquids spread along a packed column more than a simple rule says, and Delgado's correlation carries the difference
       through the Schmidt number. The page scores the correlation on digitised data for Schmidt numbers of 57 to 1930 and puts the
-      resolved simulation of Augier, Idoux and Delenne beside it. Without a column wall the simulated coefficient agrees with the
+      resolved simulation of Augier, Idoux and Delenne, a bed 16 particle diameters long, beside it. Without a column wall the simulated coefficient agrees with the
       simple rule, as its authors report, and gives less spreading than the correlation, as does another simulation without a wall; with the wall it
-      is close to the correlation at low flow. A bed with slowly exchanging liquid, fitted to measurements at four distances from the inlet of one bed
-      and solved with pymrm, tests how much of the gap the short simulated bed can account for.
+      is close to the correlation at low flow. A bed with slowly exchanging liquid, fitted to the measurements of Han, Bhakta and Carbonell at four
+      distances from the inlet of one bed and solved with pymrm, estimates how much of the gap the short simulated bed can account for.
     section: A
     status: planned
     tier: T2
@@ -1785,11 +1785,12 @@ models:
       container: "Chemical Engineering Science 65, 1055-1064"
       doi: 10.1016/j.ces.2009.09.059
     pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, construct_coefficient_matrix, checks.observed_orders, checks.find_roots]
-    data: {tier: 4, method: digitised, status: partial, note: "Delgado Figs. 2, 7 and 8, Augier Figs. 14 and 15 and Maier Fig. 9; markers hidden under others are left out"}
+    data: {tier: 4, method: digitised, status: partial, note: "Han Fig. 9, Delgado Figs. 2, 7 and 8, Augier Figs. 14 and 15 and Maier Fig. 9; markers hidden under others are left out"}
     note: >
-      Both papers read from the page images, with Maier et al. (Phys. Fluids 12, 2065, 2000) and Koch and Brady
-      (J. Fluid Mech. 154, 399, 1985) beside them. The data that Delgado plots are cited to their origin (Guedes de Carvalho and
-      Delgado 2003; Han, Bhakta and Carbonell 1985; Jacques and Vermeulen 1958), which were not consulted. The model of
+      Both papers read from the page images, with Han, Bhakta and Carbonell (AIChE J. 31, 277, 1985), Maier et al. (Phys. Fluids 12,
+      2065, 2000), Koch and Brady (J. Fluid Mech. 154, 399, 1985) and Augier et al. (Sep. Purif. Technol. 63, 466, 2008) beside
+      them. The other data that Delgado plots are cited to their origin (Guedes de Carvalho and Delgado 2003; Jacques and
+      Vermeulen 1958), which were not consulted. The model of
       slowly exchanging liquid is the page's own choice.
     related: [A2.1, A2.3, A2.5, A2.6, D1.8, J1.10]
 

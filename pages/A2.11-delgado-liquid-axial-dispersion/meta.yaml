@@ -38,33 +38,41 @@ reference_related:
     title: "Pore-scale simulation of dispersion"
     container: "Physics of Fluids 12, 2065-2079"
     doi: "10.1063/1.870452"
-    note: "Read from the page images, p. 2066 and pp. 2073 to 2078; a second simulation without a wall."
+    note: "Read from the page images, pp. 2065, 2066 and 2071 to 2078; a second simulation without a wall."
   - authors: ["Koch, D. L.", "Brady, J. F."]
     year: 1985
     title: "Dispersion in fixed beds"
     container: "Journal of Fluid Mechanics 154, 399-427"
     doi: "10.1017/s0022112085001598"
     note: "Read from the page images, p. 399 and pp. 417 to 421; the definition of the velocity (p. 403) from the text layer."
+  - authors: ["Han, N. W.", "Bhakta, J.", "Carbonell, R. G."]
+    year: 1985
+    title: "Longitudinal and lateral dispersion in packed beds: Effect of column length and particle size distribution"
+    container: "AIChE Journal 31, 277-288"
+    doi: "10.1002/aic.690310215"
+    note: "Read from the page images, p. 279 and pp. 282 to 284: Eq. 5, the procedure and Fig. 9; one bed measured at four distances from the inlet."
+  - authors: ["Augier, F.", "Laroche, C.", "Brehon, E."]
+    year: 2008
+    title: "Application of computational fluid dynamics to fixed bed adsorption calculations: Effect of hydrodynamics at laboratory and industrial scale"
+    container: "Separation and Purification Technology 63, 466-474"
+    doi: "10.1016/j.seppur.2008.06.007"
+    note: "Read from the page images, pp. 469 and 470: the tracer tests in columns of 1 and 2 cm."
 
 origin_not_consulted:
   - authors: ["Guedes de Carvalho, J. R. F.", "Delgado, J. M. P. Q."]
     year: 2003
     container: "AIChE Journal 49, 1980-1985"
     doi: "10.1002/aic.690490808"
-    note: "Measurements plotted by Delgado in Figs. 2 and 7."
-  - authors: ["Han, N. W.", "Bhakta, J.", "Carbonell, R. G."]
-    year: 1985
-    container: "AIChE Journal 31, 277-288"
-    doi: "10.1002/aic.690310215"
-    note: "One bed measured at four distances from the inlet, plotted by Delgado in Fig. 2."
+    note: "Measurements plotted by Delgado in Fig. 7 and, for the check table, in Fig. 2."
   - authors: ["Jacques, G. L.", "Vermeulen, T."]
     year: 1958
     container: "University of California Radiation Laboratory Report 8029"
     note: "Plotted by Delgado in Fig. 8."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 44
+runtime_seconds: 27
 datasets:
+  - han1985-fig9.csv
   - delgado-fig2-bed-length.csv
   - delgado-fig7-schmidt.csv
   - delgado-fig8-jacques-vermeulen.csv
@@ -92,6 +100,6 @@ agreement: >
 
 caveats: >
   Every measured or simulated point was read from a figure. The cause of the gap is not established. The model of held
-  liquid is the page's own choice; its answer at low flow holds for the variants that describe the measured beds and rests on
-  the shortest measured bed and on little extra spread from the inlet or the probes. How the simulated and the
-  measured coefficients were fitted is not printed. The limits on the fit and on the extra spread were set with the values known.
+  liquid is the page's own choice; it is carried from 73.4 to 16.4 particle diameters, and its result depends on the
+  Peclet number of the moving liquid, which the measurements do not fix. How the simulated coefficients were fitted is
+  not printed. The limit on the deviation of a fit was set with the values known.

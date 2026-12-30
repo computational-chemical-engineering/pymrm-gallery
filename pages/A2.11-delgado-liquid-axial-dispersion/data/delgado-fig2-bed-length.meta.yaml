@@ -21,7 +21,7 @@ origin_of_data:
   year: 1985
   container: AIChE Journal 31, 277-288
   doi: 10.1002/aic.690310215
-  consulted: false
+  consulted: true
 - authors:
   - Guedes de Carvalho, J. R. F.
   - Delgado, J. M. P. Q.
@@ -59,6 +59,7 @@ columns:
 - name: DL_over_Dm
   unit: '-'
   description: axial dispersion over molecular diffusion coefficient
-use: Fit of the length model (Han, 37 points); mean of the long beds as one reading.
+use: Rows of the check table (fit to the 37 points of Han et al., mean of the long beds). The results of the page use the
+  original figure of Han et al. (han1985-fig9.csv).
 redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
   research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
