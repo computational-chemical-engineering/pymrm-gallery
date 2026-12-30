@@ -26,7 +26,7 @@ paper:
 blocker: null
 correction_search: 'Crossref by doi on 30 December 2026 (updated-by, relation, filter=updates): none for 10.1016/j.biortech.2014.04.013, 10.1016/j.algal.2013.08.002,
   10.1016/j.biortech.2016.04.067, 10.1016/j.biortech.2017.05.013 and 10.1039/d3su00458a. Not found in Crossref is no proof of absence. Sheehan and Savage 2017 and the
-  2024 review were read (main texts, not the supplements): neither corrects nor mentions the row labels.'
+  2024 review were read (of the review also the supplement, on 30 December 2026; of the 2017 paper the main text only): neither corrects nor mentions the row labels.'
 notes: 'CRITICAL page: separate code and two text checks. The row labels of Table 3 do not give the calculated yields of Figs. 2 and 3; the same column read as 1p 2p 1l 2l 1c 2c does. The markers of Fig. 2
   start at the ambient extraction (Table 2, first row), not at all solids; its curves start within 1.5 wt% of it. The colours of Fig. 3 do not separate the algae. Second sources: Valdez and
   Savage 2013 (10.1016/j.algal.2013.08.002), Hietala et al. 2016 (10.1016/j.biortech.2016.04.067). The case file was stale (needs-paper).'

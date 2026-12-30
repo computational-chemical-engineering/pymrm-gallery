@@ -118,8 +118,9 @@ def table(header, rows):
 # biocrude yields. For algal biomass the models of Valdez and Savage (2013) and Valdez et al. (2014) "perform very well and move closer
 # to being the best models"; the best lumped kinetic model for microalgae is there that of Hietala and Savage (2021)
 # (Guirguis, Seshasayee, Motavaf and Savage 2024, RSC Sustainability 2, 736-756, doi 10.1039/d3su00458a, p. 749). This
-# concerns the size of the biocrude yield over many studies, not the ranking of algae at 300 °C and above, and the article
-# does not state which reading of Table 3 it used (its supplement was not read). The systems whose biocrude yields were predicted
+# concerns the size of the biocrude yield over many studies, not the ranking of algae at 300 °C and above. Neither the article nor
+# its supplement states in which order it read the rows of Table 3; the supplement prints neither the constants of 2014 nor a remark on their labels.
+# The systems whose biocrude yields were predicted
 # poorly, with more than 100 % relative error, are there "HTL of isolated carbohydrates alone, isolated proteins alone, biomass with high
 # carbohydrate and low protein content, and biomass with high protein and low carbohydrate content" (p. 749). So the pure feeds below
 # are extremes of the model, not predictions of real feeds.
