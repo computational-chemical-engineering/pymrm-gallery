@@ -1,0 +1,64 @@
+dataset_id: delgado-fig2-bed-length
+title: 'Fig. 2 of Delgado (2006): axial dispersion coefficient for seven bed lengths'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Delgado, J. M. P. Q.
+  year: 2006
+  title: A critical review of dispersion in packed beds
+  container: Heat and Mass Transfer 42, 279-310
+  doi: 10.1007/s00231-005-0019-0
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+origin_of_data:
+- authors:
+  - Han, N. W.
+  - Bhakta, J.
+  - Carbonell, R. G.
+  year: 1985
+  container: AIChE Journal 31, 277-288
+  doi: 10.1002/aic.690310215
+  consulted: false
+- authors:
+  - Guedes de Carvalho, J. R. F.
+  - Delgado, J. M. P. Q.
+  year: 2003
+  container: AIChE Journal 49, 1980-1985
+  doi: 10.1002/aic.690490808
+  consulted: false
+acquisition:
+  method: digitised
+  resolution: 600 dpi bitmap; 757 px (Pe_m) and 500 px (D_L/D_m) per decade
+  figure: Fig. 2, p. 283
+  tool: poppler pdfimages, PyMuPDF, numpy, scipy with the planner's scripts in the build notes (gallery-p-notes/a211_data/tools),
+    not in the repository
+  procedure: Native 600 dpi bitmap; legend symbols as templates, positions where at least 93 % of the template is
+    found; overlapping markers separated by hand from the detections. Log axes from the frame lines.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+  estimated_error: 1 % in Pe_m and D_L/D_m (2 px); 3 % in D_L/D_m for the triangles of L/d 210, whose box centre
+    and centroid differ by that much
+  completeness: 'Han et al.: 10, 10, 10 and 7 points for L/d 420, 320, 210, 73.4. Long beds: 30 points, some hidden
+    markers left out'
+conditions: Liquid, Sc 560 (Han et al., Table 1); the three long beds have no name in the legend, their d = 0.462
+  mm is that of Guedes de Carvalho and Delgado. Table 1 of the review gives Re 0.13 to 5.2 for Han et al., thus
+  Pe_m up to 7,100 at Sc 560 and voidage 0.41, while the figure has points up to 13,440
+columns:
+- name: source
+  unit: '-'
+  description: Han or GuedesDelgado
+- name: L_over_d
+  unit: '-'
+  description: bed length over particle diameter, printed in the legend
+- name: Pe_m
+  unit: '-'
+  description: u d/D_m
+- name: DL_over_Dm
+  unit: '-'
+  description: axial dispersion over molecular diffusion coefficient
+use: Fit of the length model (Han, 37 points); mean of the long beds as one reading.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

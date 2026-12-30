@@ -1756,6 +1756,43 @@ models:
       and show where the 1D effective coefficient breaks down at short times.
     related: [A2.1, A2.5, J6.9, J6.7, A2.7]
 
+  - id: A2.11
+    slug: delgado-liquid-axial-dispersion
+    title: "Axial dispersion of a liquid in a packed bed: Delgado's review and a resolved simulation"
+    description: >
+      Liquids spread along a packed column more than a simple rule says, and Delgado's correlation carries the difference
+      through the Schmidt number. The page scores the correlation on digitised data for Schmidt numbers of 57 to 1930 and puts the
+      resolved simulation of Augier, Idoux and Delenne beside it. Without a column wall the simulated coefficient agrees with the
+      simple rule, as an earlier simulation does at high flow, and is well below the correlation; with the wall it is close to the correlation at
+      low flow. A bed with slowly exchanging liquid, fitted to measured beds of four lengths and solved with pymrm, tests how much of
+      the gap the short simulated bed can account for.
+    section: A
+    status: planned
+    tier: T2
+    priority: P2
+    structures: [S4]
+    phases: [liquid]
+    reference:
+      authors: ["Delgado, J. M. P. Q."]
+      year: 2006
+      title: "A critical review of dispersion in packed beds"
+      container: "Heat and Mass Transfer 42, 279-310"
+      doi: 10.1007/s00231-005-0019-0
+    reference_secondary:
+      authors: ["Augier, F.", "Idoux, F.", "Delenne, J. Y."]
+      year: 2010
+      title: "Numerical simulations of transfer and transport properties inside packed beds of spherical particles"
+      container: "Chemical Engineering Science 65, 1055-1064"
+      doi: 10.1016/j.ces.2009.09.059
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, construct_coefficient_matrix, checks.observed_orders, checks.find_roots]
+    data: {tier: 4, method: digitised, status: partial, note: "Delgado Figs. 2, 7 and 8, Augier Figs. 14 and 15 and Maier Fig. 9; markers hidden under others are left out"}
+    note: >
+      Both papers read from the page images, with Maier et al. (Phys. Fluids 12, 2065, 2000) and Koch and Brady
+      (J. Fluid Mech. 154, 399, 1985) beside them. The data that Delgado plots are cited to their origin (Guedes de Carvalho and
+      Delgado 2003; Han, Bhakta and Carbonell 1985; Jacques and Vermeulen 1958), which were not consulted. The model of
+      slowly exchanging liquid is the page's own choice.
+    related: [A2.1, A2.3, A2.5, A2.6, D1.8, J1.10]
+
   - id: A3.1
     slug: whitman-two-film
     title: "Whitman's two-film theory, and what his three runs can actually test"

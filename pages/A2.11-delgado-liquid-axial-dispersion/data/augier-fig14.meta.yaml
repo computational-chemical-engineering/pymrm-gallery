@@ -1,0 +1,44 @@
+dataset_id: augier-fig14
+title: 'Fig. 14 of Augier et al. (2010): axial and transverse dispersion, simulated and measured'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Augier, F.
+  - Idoux, F.
+  - Delenne, J. Y.
+  year: 2010
+  title: Numerical simulations of transfer and transport properties inside packed beds of spherical particles
+  container: Chemical Engineering Science 65, 1055-1064
+  doi: 10.1016/j.ces.2009.09.059
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: vector paths (no pixel limit); log axes, tick residual below 0.013 decades
+  figure: Fig. 14, p. 1062
+  tool: poppler pdfimages, PyMuPDF, numpy, scipy with the planner's scripts in the build notes (gallery-p-notes/a211_data/tools),
+    not in the repository
+  procedure: Marker centres from the vector paths of the PDF; log axes from the drawn ticks (tick residual below
+    0.013 decades).
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+  estimated_error: 3 % in D/D_m, 2 % in Pe_m
+  completeness: all markers
+conditions: Sc 700 for the simulations; measured columns are from Augier et al. (2008), Sc not printed here
+columns:
+- name: series
+  unit: '-'
+  description: 'DL_no_wall, DL_wall_1.5cm, DT_no_wall: simulation; DL_measured_1cm, DL_measured_2cm: columns'
+- name: Pe_m
+  unit: '-'
+  description: V d/D_m
+- name: D_over_Dm
+  unit: '-'
+  description: dispersion over molecular diffusion coefficient
+use: The simulated axial coefficients (main comparison), the runs with wall, the measured columns and the transverse
+  coefficients.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

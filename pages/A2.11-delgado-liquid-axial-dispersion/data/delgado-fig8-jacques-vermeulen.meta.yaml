@@ -1,0 +1,44 @@
+dataset_id: delgado-fig8-jacques-vermeulen
+title: 'Fig. 8 of Delgado (2006): the points of Jacques and Vermeulen'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Delgado, J. M. P. Q.
+  year: 2006
+  title: A critical review of dispersion in packed beds
+  container: Heat and Mass Transfer 42, 279-310
+  doi: 10.1007/s00231-005-0019-0
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+origin_of_data:
+- authors:
+  - Jacques, G. L.
+  - Vermeulen, T.
+  year: 1958
+  container: University of California Radiation Laboratory Report 8029
+  consulted: false
+acquisition:
+  method: digitised
+  resolution: 150 dpi grey image
+  figure: Fig. 8, p. 287
+  tool: poppler pdfimages, PyMuPDF, numpy, scipy with the planner's scripts in the build notes (gallery-p-notes/a211_data/tools),
+    not in the repository
+  procedure: 150 dpi grey image; centres of the grey discs.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+  estimated_error: 0.01 in Pe_L, 1 % in Re
+  completeness: 13 points
+conditions: Sc 820; voidage 0.26-0.40 (Table 1), the page takes 0.40, which matches the same points in Fig. 11
+columns:
+- name: Re
+  unit: '-'
+  description: rho U d/mu, superficial
+- name: Pe_L
+  unit: '-'
+  description: u d/D_L
+use: Score of the correlation on an older laboratory.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
