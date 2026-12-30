@@ -22,7 +22,7 @@ acquisition:
   estimated_error: 0.0005 in the loading, 1.5 % in the pressure; the points of Jou et al. agree with those read from Hoff (2003), Fig.
     4.7, within 1 %
   completeness: All 39 drawn markers. The original measurements are those of refs 21 to 23 of the paper (Jou et al. 1995, Lee et al.
-    1976, Mason and Dodge 1936); the figures do not say which marker is whose.
+    1976 in Can. J. Chem. Eng. 54, 214, which is not the article that Hoff draws, Mason and Dodge 1936); the figures do not say which marker is whose.
   operator: Claude Opus 5.6 (assisted)
   date: '2026-12-30'
 conditions: 30 wt% (Fig. 1) and 15 wt% (Fig. 2) MEA

@@ -36,20 +36,20 @@ also_read:
   - authors: ["Hoff, K. A."]
     year: 2003
     container: "Dr.ing. thesis, Norwegian University of Science and Technology, https://hdl.handle.net/11250/248056"
-    note: "Points of Lee et al., Jou et al. and Shen and Li (Figs. 4.5, 4.7, 4.13); published bicarbonate constant (Eqs. A1.13 and A1.14, p. 203); two-reaction scheme (pp. 59-62)."
+    note: "Points of Lee et al., Jou et al. and Shen and Li (Figs. 4.5, 4.7, 4.13); the Lee et al. of his reference list is J. Appl. Chem. Biotechnol. 26, 541-549 (1976), not the article cited by Gabrielsen et al. (ref. 22, Can. J. Chem. Eng. 54, 214); published bicarbonate constant (Eqs. A1.13 and A1.14, p. 203); two-reaction scheme (pp. 57-62); loading and range of his model (pp. 68, 72)."
   - authors: ["Notz, R.", "Mangalapally, H. P.", "Hasse, H."]
     year: 2012
     container: "International Journal of Greenhouse Gas Control 6, 84-112"
-    note: "Range of the CO2 pressure in flue gas (p. 103); where the operating line meets the equilibrium curve (p. 105)."
+    note: "Range of the CO2 pressure in flue gas, as quoted from other authors (p. 103); where the operating line meets the equilibrium curve (p. 105)."
 
 origin_not_consulted:
   - {authors: ["Jou, F.-Y.", "Mather, A. E.", "Otto, F. D."], year: 1995, note: "Points read second hand from Hoff (2003)."}
-  - {authors: ["Lee, J. I.", "Otto, F. D.", "Mather, A. E."], year: 1976, note: "Points read second hand from Hoff (2003)."}
+  - {authors: ["Lee, J. I.", "Otto, F. D.", "Mather, A. E."], year: 1976, note: "Points read second hand from Hoff (2003), whose reference list has J. Appl. Chem. Biotechnol. 26, 541-549; Gabrielsen et al. cite another article of the same authors and year, Can. J. Chem. Eng. 54, 214."}
   - {authors: ["Shen, K.-P.", "Li, M.-H."], year: 1992, note: "Points read second hand from Hoff (2003)."}
   - {authors: ["Dugas, R. E.", "Rochelle, G. T."], year: 2011, note: "Points from the NIST ThermoML record of doi 10.1021/je101234t; the article was not read."}
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 21
+runtime_seconds: 25
 datasets:
   - hoff-2003-mea-solubility-points.csv
   - tobiesen-2007-fig3-in-house-points.csv
@@ -61,21 +61,25 @@ datasets:
   - check_values.csv
 
 validation:
-  - "every row of the check table (a second script with the same equations, no page code) agrees within its rtol before the first result"
+  - "every row of the check values (a second script with the same equations, no page code) agrees within its rtol before the first result"
   - "the printed formula against the drawn curves of Figs. 1 and 2 of the paper"
   - "transfer units by quadrature against solve_ivp; pymrm captures, extrapolated from 400 and 800 cells, against the quadrature in 12 cases"
   - "each claim has a break row that moves it"
 
 adds: >
   To the formula, nothing. pymrm solves the countercurrent column with both inlets given in one Newton solve; at one
-  temperature a quadrature gives the same.
+  temperature a quadrature gives the same. The page itself adds the size of the deviation in loading and in solvent rate, and one
+  equilibrium constant for the return of carbamate to bicarbonate, fitted as a function of temperature (two numbers).
 
 agreement: >
-  The printed formula returns the drawn curves of the paper within the reading error. Near a loading of 0.5 it returns lower
-  loadings than four sets of measurements at 60 C and 12 kPa. With bicarbonate added the loadings above 0.48 come much closer
-  and those between 0.40 and 0.48 fit slightly worse. The values are printed on the page and checked by CI.
+  The printed formula returns the drawn curves of the paper within the reading error. At 60 C and 12 kPa it returns a loading inside
+  its stated range of 0.02 to 0.48 while four sets of measurements lie just above it. With bicarbonate added the loadings above 0.48
+  come much closer, and those between 0.40 and 0.48 come out too high against four of the five sets. The values are printed on the
+  page and checked by CI.
 
 caveats: >
-  Four of the five sets of measurements are digitised. The laboratories differ among themselves by as much as the formula is
-  off. The added constant is an apparent one, fitted with the printed constants kept. The absorber has one temperature
-  and one coefficient. At 60 C and 3 to 4 kPa the difference with two sets is within the error of a loading.
+  Four of the five sets of measurements are digitised. At 60 C three of the four sets agree closely and the loadings of Jou are
+  higher; the largest excess is against Jou, which the authors took as the newest source. The added constant is an apparent one,
+  one equilibrium constant fitted as a function of temperature (two numbers) with the printed constants kept. The advice to use one
+  form for the whole column was tested on the same sets that it was set on, and can ask for too little solvent. The absorber has one
+  temperature and one coefficient. At 60 C and 3 to 4 kPa the difference with two sets is within the error of a loading.

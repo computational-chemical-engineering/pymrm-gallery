@@ -52,6 +52,7 @@ class Config:
     refit_sets: tuple = ("Shen and Li", "in-house", "Dugas")  # sets for the refit of five constants
     refit_law: str = "printed"    # form whose A, B and C are refitted among the rivals
     over_least: float = 1.05      # solvent rate over the formula's least rate, for the heights
+    wet_gas: bool = True          # pilot runs: entering gas saturated with water at its inlet temperature
     lean_ode: float = None        # lean loading in the solve_ivp route only
     lean_column: float = None     # lean loading in the pymrm route only
     column_cases: tuple = ()      # subset of the grid cases; empty: all
@@ -173,7 +174,10 @@ def loading(p, T, w, bicarbonate=True):
 
     The formula is explicit from the loading to the pressure only. ``T``, ``w`` and
     ``bicarbonate`` as for :func:`pressure`. Raises ``ValueError`` for ``p <= 0`` and
-    outside the ranges of ``T`` and ``w``; warns when the result leaves the range of loadings.
+    outside the ranges of ``T`` and ``w``. Warns when the result lies outside 0.02 to 0.48
+    (printed formula) or outside 0.02 to ``FIT_MAX``, the largest loading in the fit of the
+    constant (version with bicarbonate). The unit of ``p`` is not checked: a pressure in bar
+    or mbar raises nothing and returns the loading for that number of kPa.
     """
     T, w = _check_inputs(T, w)
     p = np.asarray(p, float)
@@ -482,7 +486,7 @@ def water_vapour(T_C):
 
 def pilot_ratios(runs, law, cfg=CONFIG, shift=0.0):
     """Equilibrium pressure at the rich end over the CO2 pressure of the entering gas."""
-    gas = runs.CO2_in_dry_vol_percent / 100 * (runs.P_in_kPa - water_vapour(runs.T_gas_in_C))
+    gas = runs.CO2_in_dry_vol_percent / 100 * (runs.P_in_kPa - (water_vapour(runs.T_gas_in_C) if cfg.wet_gas else 0.0))
     T = runs.T_rich_C.to_numpy() + 273.15
     K = reversion_constant(T, cfg) if law == "bicarbonate" else 0.0
     return np.exp(ln_pressure(runs.rich_loading.to_numpy() - shift, T, amine_fraction(0.30), K, cfg)) / gas.to_numpy()
@@ -516,7 +520,22 @@ def study_paper(cfg, D):
     e, k = f.p_exp_kPa.to_numpy(), f.p_calc_kPa.to_numpy()
     if cfg.swap_parity:
         e, k = k, e
-    return {"curve_max": float(np.abs(dev).max()), "curve_n": len(c),
+    m = D["own"]
+    me = m.p_CO2_kPa.to_numpy()
+    mk = np.exp(ln_pressure(m.loading.to_numpy(), m.T_K.to_numpy(), amine_fraction(m.MEA_wt_percent.to_numpy() / 100), 0.0, cfg))
+    P = D["points"]
+    P = P[(P.theta >= 0.02) & (P.theta <= cfg.border) & P.lab.isin(("Jou", "Lee"))]
+    pc = np.exp(ln_pressure(P.theta.to_numpy(), P["T"].to_numpy(), P.a0.to_numpy(), 0.0, cfg))
+    near = np.array([np.hypot(np.log(P.p.to_numpy()[i] / e), np.log(pc[i] / k)).min() for i in range(len(P))])
+    F3 = {"fig3_cross_tol": 0.05}
+    for lab, tag in (("Jou", "jou"), ("Lee", "lee")):
+        sel = (P.lab == lab).to_numpy()
+        F3[f"fig3_{tag}_n"], F3[f"fig3_{tag}_matched"] = int(sel.sum()), int((near[sel] < 0.05).sum())
+        F3[f"fig3_{tag}_margin"] = float(np.abs(near[sel] - 0.05).min())
+    F3["_fig3_distances"] = {lab: np.sort(near[(P.lab == lab).to_numpy()]) for lab in ("Jou", "Lee")}
+    F3.update(fig12_high_n=int((me > 100).sum()), fig12_high_above=int(((me > 100) & (mk > me)).sum()),
+              fig12_low_n=int((me < 0.1).sum()), fig12_low_below=int(((me < 0.1) & (mk < me)).sum()))
+    return {**F3, "curve_max": float(np.abs(dev).max()), "curve_n": len(c),
             "hot_n": len(q), "hot_rms_printed": rms(loading_error(hot, "printed", cfg)),
             "hot_rms_bicarbonate": rms(loading_error(hot, "bicarbonate", cfg)),
             "fig3_high_n": int((e > 100).sum()), "fig3_high_above": int(((e > 100) & (k > e)).sum()),
@@ -544,6 +563,16 @@ def study_ratios(cfg, D):
             (interpolated_loading(D["points"], lab, T, cfg.p_gas / (1 + fp)) - dt - cfg.lean) / (t1 - cfg.lean)
             for lab, (dt, fp) in READING.items() if f"ratio_{TAG[lab]}_{tag}" in R)
         lowest[tag], shifted[tag] = min(r), min(r) - R[f"ratio_per_001_{tag}"]
+        R[f"ratio_min_{tag}_4pc"] = min((0.96 * R[f"theta_{TAG[lab]}_{tag}"] - cfg.lean) / (t1 - cfg.lean)
+                                        for lab in LABS[:4] if f"theta_{TAG[lab]}_{tag}" in R)
+        th = {lab: R[f"theta_{TAG[lab]}_{tag}"] for lab in LABS[:4] if f"theta_{TAG[lab]}_{tag}" in R}
+        others = [v for k, v in th.items() if k != "Jou"]
+        if th:
+            R[f"meas_min_{tag}"], R[f"meas_max_{tag}"] = min(th.values()), max(th.values())
+        if "Jou" in th and others:
+            R[f"jou_above_{tag}"] = th["Jou"] - max(others)
+        if len(others) > 1:
+            R[f"spread_{tag}"] = max(others) - min(others)
     R.update(ratio_min_40=lowest[40], ratio_min_60=lowest[60],
              ratio_min_40_shifted=shifted[40], ratio_min_60_shifted=shifted[60],
              ratio_min_40_reading=read[40], ratio_min_60_reading=read[60],
@@ -661,6 +690,7 @@ def study_rivals(cfg, D):
     err, extra = dissolved_error(P75, cfg)
     R["dissolved_rms"] = rms(err)
     R["published_rms"] = rms(loading_error(P75, "published", cfg))
+    R["published_window"] = rms(loading_error(window, "published", cfg))
     R["measured_rms"] = rms(loading_error(P75, "published", replace(cfg, k6_factor=2 * cfg.k6_factor)))
     R["published_over_fit"] = float(published_constant(313.15, cfg) / reversion_constant(313.15, cfg))
     R["measured_over_fit"] = 2 * R["published_over_fit"]
@@ -716,7 +746,24 @@ def study_flue(cfg, D):
                         where = (celsius(T), p, lean, capture)
                     height.append(h)
     v = np.array([x[0] for x in labs])
-    return {"flue_ratio_min": min(ratio), "flue_ratio_max": max(ratio), "flue_n": len(ratio),
+    # the lean loading cannot change the side of a ratio: count the pairs (set, T, p) once
+    pairs = {}
+    for r_, a, T, p, lean in labs:
+        pairs.setdefault((a, T, p), []).append((r_ > 1, lean, r_))
+    mid = {}
+    for (a, T, p), v_ in pairs.items():
+        m_ = interpolated_loading(D["points"], a, T, p)
+        mid[a, T, p] = m_
+    base = [(k, [x for x in v_ if np.isclose(x[1], cfg.lean)]) for k, v_ in pairs.items()]
+    S = {}
+    for tag, test in (("low", lambda m_: m_ <= cfg.border), ("high", lambda m_: m_ > cfg.border)):
+        r_ = np.array([x[0][2] for k, x in base if x and test(mid[k])])
+        S[f"split_{tag}_n"], S[f"split_{tag}_above"] = len(r_), int((r_ > 1).sum())
+        S[f"split_{tag}_min"], S[f"split_{tag}_max"] = (float(r_.min()), float(r_.max())) if len(r_) else (np.nan, np.nan)
+    S["flue_pairs_n"] = len(pairs)
+    S["flue_pairs_above"] = sum(all(x[0] for x in v_) for v_ in pairs.values())
+    S["flue_pairs_side_changes"] = sum(len({x[0] for x in v_}) > 1 for v_ in pairs.values())
+    return {**S, "flue_ratio_min": min(ratio), "flue_ratio_max": max(ratio), "flue_n": len(ratio),
             "flue_lab_n": len(v), "flue_lab_above": int((v > 1).sum()), "flue_lab_margin": float(np.abs(v - 1).min()), "flue_lab_min": float(v.min()),
             "flue_lab_max": float(v.max()),
             "height_n": len(height), "height_max": max(height), "_height_where": where,
@@ -752,12 +799,24 @@ def study_grid(cfg, D):
     pinched = {k: k[2] * (Case(k[0] + 273.15, 12.0, k[1], cfg).rich() - cfg.lean) - g["exact"] < 1e-4
                for k, g in G.items()}
     slow = [G[k] for k in G if not pinched[k]]
-    return {"grid_cases_n": len(G), "grid_cases_in_window": int(sum(window)), "grid_cases_slow": len(slow),
-            "order_min": min(g["self_orders"].min() for g in slow),
-            "order_max": max(g["self_orders"].max() for g in slow),
-            "order_exact_min": min(g["exact_orders"].min() for g in slow),
-            "order_exact_max": max(g["exact_orders"].max() for g in slow),
-            "error_800_slow": max(v for k, v in fine.items() if not pinched[k]),
+    LD = {}
+    for k, g in G.items():
+        if pinched[k]:
+            lim = capture_limit(Case(k[0] + 273.15, 12.0, k[1], cfg), k[2])
+            LD[k] = (lim - g["exact"], lim - g["captures"], g["self_orders"])
+    seen = [v for v in LD.values() if v[0] > 1e-11]
+    lo = [_orders(np.log(v[1] / v[0])) for v in seen]
+    return {"ld_roundoff_cases": len(LD) - len(seen), "ld_cases": len(seen), "_ld": LD,
+            "ld_order_min": min((float(np.nanmin(o)) for o in lo), default=np.nan),
+            "ld_order_max": max((float(np.nanmax(o)) for o in lo), default=np.nan),
+            "ld_finest_min": min((float(v[2][-1]) for v in seen), default=np.nan),
+            "ld_finest_max": max((float(v[2][-1]) for v in seen), default=np.nan),
+            "grid_cases_n": len(G), "grid_cases_in_window": int(sum(window)), "grid_cases_slow": len(slow),
+            "order_min": min((g["self_orders"].min() for g in slow), default=np.nan),
+            "order_max": max((g["self_orders"].max() for g in slow), default=np.nan),
+            "order_exact_min": min((g["exact_orders"].min() for g in slow), default=np.nan),
+            "order_exact_max": max((g["exact_orders"].max() for g in slow), default=np.nan),
+            "error_800_slow": max((v for k, v in fine.items() if not pinched[k]), default=np.nan),
             "error_800_fast": max([v for k, v in fine.items() if pinched[k]], default=0.0),
             "limit_gap": max(abs(g["gap"]) for g in G.values()),
             "balance": max(g["balance"] for g in G.values()), "newton_max": max(g["nit"] for g in G.values()),
@@ -767,11 +826,121 @@ def study_grid(cfg, D):
 def study_pilot(cfg, D):
     """Equilibrium at the rich end of the 20 pilot runs against the entering gas."""
     a, b = (pilot_ratios(D["pilot"], law, cfg) for law in ("printed", "bicarbonate"))
+    more = pilot_ratios(D["pilot"], "printed", cfg, -0.01)
+    less = pilot_ratios(D["pilot"], "printed", cfg, 0.01)
+    dry = pilot_ratios(D["pilot"], "printed", replace(cfg, wet_gas=False))
+    fa, fb = 1 - a, 1 - b            # driving force at the rich end, over the CO2 pressure of the entering gas
+    rel = np.abs(fb - fa) / np.abs(fa)
+    diff, same = rel > 0.1, np.sign(fa) == np.sign(fb)
     return {"pilot_n": len(a), "pilot_above": int((a > 1).sum()), "pilot_above_bicarbonate": int((b > 1).sum()),
             "pilot_max": float(a.max()), "pilot_max_bicarbonate": float(b.max()),
             "pilot_margin": float(np.abs(a - 1).min()),
             "pilot_max_shifted": float(pilot_ratios(D["pilot"], "printed", cfg, 0.01).max()),
+            "pilot_above_less": int((less > 1).sum()), "pilot_margin_less": float(np.abs(less - 1).min()),
+            "pilot_margin_more": float(np.abs(more - 1).min()), "pilot_margin_dry": float(np.abs(dry - 1).min()),
+            "pilot_above_dry": int((dry > 1).sum()), "pilot_max_dry": float(dry.max()),
+            "pilot_above_more": int((more > 1).sum()), "pilot_max_more": float(more.max()),
+            "pilot_force_diff_n": int(diff.sum()), "pilot_force_diff_margin": float(np.abs(rel - 0.1).min()),
+            "pilot_force_flip_n": int((~same).sum()), "pilot_force_ratio_min": float((fa / fb)[same].min()),
+            "_force_runs": [int(i) for i in D["pilot"].run[diff]],
             "pilot_rich_max": float(D["pilot"].rich_loading.max())}
+
+
+ADVICE_P = (3.0, 4.0, 6.0, 8.0, 12.0, 16.0)   # kPa
+RULE_LIMIT = 0.45                            # loading above which the rule takes the version with bicarbonate
+
+
+def advice_rows(cfg, D):
+    """Every (set, temperature, pressure) that a measured set brackets: both loadings, and the ratios of the
+    least solvent rate of each form to that with the measured loading (linear in ln p between neighbours)."""
+    out = []
+    for lab in LABS:
+        a0 = amine_fraction(0.15 if lab == "Lee" else 0.30)
+        for T in cfg.T_design[:2]:
+            for p in ADVICE_P:
+                m = interpolated_loading(D["points"], lab, T, p)
+                if np.isfinite(m):
+                    a, b = (float(solve_loading(p, T, a0, k, cfg)) for k in (0.0, float(reversion_constant(T, cfg))))
+                    out.append(dict(lab=lab, w=0.15 if lab == "Lee" else 0.30, T=T, p=p, m=m, a=a, b=b,
+                                    rP=(m - cfg.lean) / (a - cfg.lean), rB=(m - cfg.lean) / (b - cfg.lean)))
+    f = pd.DataFrame(out)
+    f["rR"] = np.where(np.maximum(f.a, f.b) <= RULE_LIMIT, f.rP, f.rB)
+    return f
+
+
+def _range(x):
+    x = np.asarray(x, float)
+    return (float(x.min()), float(x.max())) if len(x) else (np.nan, np.nan)
+
+
+def study_advice(cfg, D):
+    """The advice tested against the measured sets, and the checks on the interpolation."""
+    f, R = advice_rows(cfg, D), {}
+    for tag, g in (("30", f[f.w > 0.2]), ("15", f[f.w < 0.2])):
+        for form, col in (("printed", "rP"), ("bic", "rB"), ("rule", "rR")):
+            R[f"adv{tag}_{form}_min"], R[f"adv{tag}_{form}_max"] = _range(g[col])
+        R[f"adv{tag}_n"] = len(g)
+    for form, col in (("printed", "rP"), ("bic", "rB"), ("rule", "rR")):
+        R[f"adv30nj_{form}_min"], R[f"adv30nj_{form}_max"] = _range(f[(f.w > 0.2) & (f.lab != "Jou")][col])
+    R["_border"], move = {}, 0.0
+    for lim in (0.44, 0.46):
+        rr = np.where(np.maximum(f.a, f.b) <= lim, f.rP, f.rB)
+        for tag, sel in (("30", (f.w > 0.2).to_numpy()), ("15", (f.w < 0.2).to_numpy())):
+            R["_border"][lim, tag] = _range(rr[sel])
+            move = max(move, abs(R["_border"][lim, tag][0] - R[f"adv{tag}_rule_min"]),
+                       abs(R["_border"][lim, tag][1] - R[f"adv{tag}_rule_max"]))
+    R["rule_border_move"] = move
+    # dilute gas at the second temperature of the design, 3 and 4 kPa
+    d = f[np.isclose(f["T"], cfg.T_design[1]) & f.p.isin((3.0, 4.0)) & (f.w > 0.2)]
+    R["dilute_min"], R["dilute_max"] = _range(d.rP)
+
+    def pick(lab, T, p):
+        z = f[(f.lab == lab) & np.isclose(f["T"], T) & (f.p == p)]
+        return z.iloc[0] if len(z) else None
+
+    z = pick("Shen and Li", cfg.T_design[1], 3.0)
+    R["quick_60_3"] = (z.b - cfg.lean) / (z.a - cfg.lean) if z is not None else np.nan
+    for lab, tag in (("Shen and Li", "shen"), ("Dugas", "dugas")):
+        z = pick(lab, cfg.T_design[1], 3.0)
+        R[f"{tag}_60_3"] = z.rP if z is not None else np.nan
+    for T, tag in zip(cfg.T_design[:2], (40, 60)):
+        z = pick("Lee", T, 12.0)
+        R[f"lee_ratio_{tag}"] = z.rP if z is not None else np.nan
+    # the version with bicarbonate between 0.40 and 0.48: sign of its error
+    P = D["points"]
+    q = P[(P.theta > 0.40) & (P.theta <= cfg.border)]
+    eb, ep = loading_error(q, "bicarbonate", cfg), loading_error(q, "printed", cfg)
+    other, w30 = (q.lab != "Jou").to_numpy(), (q.w > 0.2).to_numpy()
+    jou = (q.lab == "Jou").to_numpy()
+    per = [float(eb[(q.lab == lab).to_numpy()].mean()) for lab in LABS if (q.lab == lab).any()]
+    R["sets_high_n"], R["sets_high"] = len(per), sum(v > 0 for v in per)
+    R["high_n"], R["high_count"] = int(other.sum()), int((eb[other] > 0).sum())
+    R["jou_low_n"], R["jou_low_count"] = int(jou.sum()), int((eb[jou] < 0).sum())
+    for tag, sel in (("30", other & w30), ("15", other & ~w30)):
+        R[f"mean_bic_{tag}"], R[f"mean_printed_{tag}"] = float(eb[sel].mean()), float(ep[sel].mean())
+    # the interpolation at the design pressure, at the second temperature
+    T, p, a0 = cfg.T_design[1], cfg.p_gas, amine_fraction(0.30)
+    t1 = Case(T, p, "printed", cfg).rich()
+    dist, lin, first, nb = [], [], [], {}
+    for lab in LABS[:4]:
+        z = P[(P.lab == lab) & np.isclose(P["T"], T)].sort_values("p")
+        if len(z) < 2 or not z.p.iloc[0] <= p <= z.p.iloc[-1]:
+            continue
+        hi = int(np.searchsorted(z.p.to_numpy(), p))
+        lo = hi - 1
+        (pl, tl), (ph, th) = (z.p.iloc[lo], z.theta.iloc[lo]), (z.p.iloc[hi], z.theta.iloc[hi])
+        nb[lab] = (float(pl), float(ph))
+        s = (np.log(p) - np.log(pl)) / (np.log(ph) - np.log(pl))
+        for K in (0.0, float(reversion_constant(T, cfg))):
+            g = lambda x: float(solve_loading(x, T, a0, K, cfg))
+            dist.append((g(p) + (1 - s) * (tl - g(pl)) + s * (th - g(ph)) - cfg.lean) / (t1 - cfg.lean))
+        lin.append((tl + (th - tl) * (p - pl) / (ph - pl) - cfg.lean) / (t1 - cfg.lean))
+        first.append((th - cfg.lean) / (float(solve_loading(ph, T, a0, 0.0, cfg)) - cfg.lean))
+    for name, v in (("interp_dist", dist), ("interp_lin", lin), ("first_above", first)):
+        lo_, hi_ = _range(v)
+        R[f"{name}_min"], R[f"{name}_max"] = 100 * (lo_ - 1), 100 * (hi_ - 1)
+    R["_neighbours"] = nb
+    return R
 
 
 STUDIES = {k[6:]: f for k, f in list(globals().items()) if k.startswith("study_")}
