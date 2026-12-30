@@ -53,8 +53,15 @@ def test_batch_yields_refuses_and_warns():
             M.batch_yields(K, *args, start)
     with pytest.raises(ValueError):
         M.batch_yields(K, 0.5, 0.2, 0.3, 300, 20, (80, 25, 5))
+    with pytest.raises(ValueError, match="fractions"):
+        M.batch_yields(K, 0.5, 0.2, 0.3, 300, 20, (0.8, 0.05, 0.05))
     with pytest.warns(M.CompositionFades):
         M.batch_yields(K, 0.5, 0.2, 0.3, 350, 20, start)
+    with pytest.warns(M.CompositionFades):
+        M.batch_yields(K, 0.5, 0.2, 0.3, 300, 20, start)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        M.batch_yields(K, 0.5, 0.2, 0.3, 300, 10, start)
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         assert M.batch_yields(K, 0.5, 0.2, 0.3, 250, 20, start)["biocrude"] > 0

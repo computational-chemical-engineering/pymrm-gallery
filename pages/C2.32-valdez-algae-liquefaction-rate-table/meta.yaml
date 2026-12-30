@@ -32,7 +32,7 @@ reference_secondary:
   note: "Fig. 7 (p. 421) gives the start values of Nannochloropsis; p. 417 the heat-up; p. 423 the exchange between products."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 6
+runtime_seconds: 23
 datasets:
   - valdez2014-table1-composition.csv
   - valdez2014-table2-yields.csv
@@ -44,9 +44,9 @@ datasets:
 
 validation:
   - "every row of the check table (closed form of the batch, not the page's code) agrees within its rtol before the first result"
-  - "the calculated yields against all yields drawn in Fig. 3 at 250 and 300 C and all curves of Fig. 2"
+  - "the page's calculated yields against all yields that the paper calculates at 250 and 300 C (Fig. 3) and all curves of Fig. 2"
   - "the tube in pymrm against its closed form on four grids, at Peclet numbers 100, 10 and 1"
-  - "each claim has a break row that makes it fail"
+  - "each check except the identity has a break row that makes it fail"
 
 adds: >
   Little for the kinetics: it is six linear equations, solved with the matrix exponential of scipy. pymrm supplies the
@@ -54,10 +54,10 @@ adds: >
   construct_coefficient_matrix) and checks.find_roots and checks.observed_orders.
 
 agreement: >
-  With the first six rows of Table 3 read by component, the model gives the yields drawn at 250 and 300 C; with the
+  With the first six rows of Table 3 read by component, the model gives the yields that the paper calculates at 250 and 300 C; with the
   printed row labels it does not. The values are printed on the page and checked by CI.
 
 caveats: >
-  The calculated yields of the paper and all yields of Nannochloropsis are read from vector figures (DIGITISED). The feeds
-  of pure protein, lipid and carbohydrate, the tube and every threshold are the page's own (CHOSEN). At 350 and 400 C the drawn
+  The yields that the paper calculates and all yields of Nannochloropsis are read from vector figures (DIGITISED); the supplement of the 2013 paper was not read. The feeds
+  of pure protein, lipid and carbohydrate, the tube and every threshold are the page's own (CHOSEN). At 350 and 400 C those
   yields do not tell the order of the rows.

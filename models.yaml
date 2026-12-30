@@ -5558,7 +5558,7 @@ models:
     description: >
       The lumped kinetic model of Valdez, Tocco and Savage for microalgae in hot compressed water, which starts from the
       protein, lipid and carbohydrate content of the alga. The page shows in which order the rows of the printed
-      rate table give the calculated yields of the paper, for how long the biocrude yield still depends on the alga at
+      rate table give the yields that the paper calculates, for how long the calculated biocrude yield still depends on the alga at
       250 to 400 C, and compares this with the measured yields. A steady tube with axial dispersion shows whether the
       composition still matters in a continuous unit.
     section: C
@@ -5581,7 +5581,7 @@ models:
     pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, construct_coefficient_matrix, checks.observed_orders]
     data: {tier: 2, method: table, status: partial, note: "Tables 1 to 3 as printed; Figs. 2 and 3 of the 2014 paper and Fig. 7 of the 2013 paper read from their vector drawings"}
     note: >
-      Read in full from the page images (300 ppi). The Nannochloropsis yields of the 2014 fit are printed only in figures. The
+      Read in full from the page images (300 ppi). The Nannochloropsis yields are read from figures; the supplement of the 2013 paper was not read. The
       tube and the feeds of pure protein, lipid and carbohydrate are the page's own choice.
     related: [C2.8, C2.26, C2.27, B3.12]
 

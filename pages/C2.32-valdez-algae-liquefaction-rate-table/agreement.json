@@ -14,14 +14,14 @@
       "value": 6.661282594113596,
       "min": 2.0,
       "basis": "chosen",
-      "note": "threshold CHOSEN with the planning value known"
+      "note": "threshold CHOSEN with the result known"
     },
     "k1_ratio_300": {
       "kind": "bound",
       "value": 2.9119326861291004,
       "min": 2.0,
       "basis": "chosen",
-      "note": "threshold CHOSEN with the planning value known"
+      "note": "threshold CHOSEN with the result known"
     },
     "k2_miss_250": {
       "kind": "bound",
@@ -29,7 +29,7 @@
       "max": 2.0,
       "basis": "chosen",
       "unit": "wt%",
-      "note": "threshold CHOSEN with the planning value known"
+      "note": "threshold CHOSEN with the result known"
     },
     "k2_miss_300": {
       "kind": "bound",
@@ -37,7 +37,7 @@
       "max": 2.0,
       "basis": "chosen",
       "unit": "wt%",
-      "note": "threshold CHOSEN with the planning value known"
+      "note": "threshold CHOSEN with the result known"
     },
     "k2_miss_fig2": {
       "kind": "bound",
@@ -45,7 +45,7 @@
       "max": 2.0,
       "basis": "chosen",
       "unit": "wt%",
-      "note": "threshold CHOSEN with the planning value known"
+      "note": "threshold CHOSEN with the result known"
     },
     "k3_rank": {
       "kind": "exact",
@@ -59,7 +59,7 @@
       "value": 1.7198046971950207,
       "min": 1.5,
       "basis": "chosen",
-      "note": "threshold CHOSEN with the planning value known"
+      "note": "threshold CHOSEN with the result known"
     },
     "k4_component": {
       "kind": "bound",
@@ -67,7 +67,7 @@
       "max": 1.0,
       "basis": "chosen",
       "unit": "wt%",
-      "note": "threshold CHOSEN with the planning value known"
+      "note": "threshold CHOSEN with the result known"
     },
     "k4_printed": {
       "kind": "bound",
@@ -75,7 +75,7 @@
       "min": 5.0,
       "basis": "chosen",
       "unit": "wt%",
-      "note": "threshold CHOSEN with the planning value known"
+      "note": "threshold CHOSEN with the result known"
     },
     "k5_max": {
       "kind": "bound",
@@ -83,7 +83,7 @@
       "max": 3.1,
       "basis": "chosen",
       "unit": "wt%",
-      "note": "threshold CHOSEN with the planning value known"
+      "note": "threshold CHOSEN with the result known"
     },
     "k6_latest": {
       "kind": "bound",
@@ -91,7 +91,7 @@
       "max": 12.0,
       "basis": "chosen",
       "unit": "min",
-      "note": "threshold CHOSEN with the planning value known"
+      "note": "threshold CHOSEN with the result known"
     },
     "k7_fade_300": {
       "kind": "bound",
@@ -100,41 +100,72 @@
       "max": 35.0,
       "basis": "chosen",
       "unit": "min",
-      "note": "threshold CHOSEN with the planning value known"
+      "note": "threshold CHOSEN with the result known"
     },
     "k8_measured_1": {
       "kind": "bound",
-      "value": 7.185574483508521,
+      "value": 6.879963095983398,
       "min": 6.2,
       "basis": "chosen",
       "unit": "wt%",
-      "note": "threshold CHOSEN with the planning value known"
+      "note": "threshold CHOSEN with the result known"
     },
     "k8_measured_2": {
       "kind": "bound",
-      "value": 6.76942135018291,
+      "value": 6.894954197780939,
       "min": 6.2,
       "basis": "chosen",
       "unit": "wt%",
-      "note": "threshold CHOSEN with the planning value known"
+      "note": "threshold CHOSEN with the result known"
     },
     "k8_drawn_1": {
       "kind": "bound",
-      "value": -0.07852784825419423,
+      "value": -0.10597603435587773,
       "min": -1.55,
       "max": 1.55,
       "basis": "chosen",
       "unit": "wt%",
-      "note": "threshold CHOSEN with the planning value known"
+      "note": "threshold CHOSEN with the result known"
     },
     "k8_drawn_2": {
       "kind": "bound",
-      "value": -0.9260156856224357,
+      "value": -1.0320988400802145,
       "min": -1.55,
       "max": 1.55,
       "basis": "chosen",
       "unit": "wt%",
-      "note": "threshold CHOSEN with the planning value known"
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k8_positive_1": {
+      "kind": "bound",
+      "value": 11.0,
+      "min": 11.0,
+      "basis": "chosen",
+      "unit": "runs of 11",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k8_positive_2": {
+      "kind": "bound",
+      "value": 11.0,
+      "min": 11.0,
+      "basis": "chosen",
+      "unit": "runs of 11",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k8_calc_max": {
+      "kind": "bound",
+      "value": 2.421561681060794,
+      "max": 3.0,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "bound_250_round": {
+      "kind": "bound",
+      "value": 0.02989691443692632,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with the result known"
     },
     "k9_order": {
       "kind": "bound",
@@ -150,7 +181,7 @@
       "max": 0.001,
       "basis": "chosen",
       "unit": "wt%",
-      "note": "threshold CHOSEN with the planning value known"
+      "note": "threshold CHOSEN with the result known"
     },
     "k10_plug": {
       "kind": "bound",
@@ -158,7 +189,7 @@
       "max": 3.1,
       "basis": "chosen",
       "unit": "wt%",
-      "note": "threshold CHOSEN with the planning value known"
+      "note": "threshold CHOSEN with the result known"
     },
     "k10_mixed": {
       "kind": "bound",
@@ -166,15 +197,23 @@
       "min": 6.2,
       "basis": "chosen",
       "unit": "wt%",
-      "note": "threshold CHOSEN with the planning value known"
+      "note": "threshold CHOSEN with the result known"
     },
-    "k11_redraw": {
+    "k11_aqueous": {
       "kind": "bound",
-      "value": 0.20171913067798053,
-      "max": 0.25,
+      "value": 1.1748987667292283,
+      "max": 1.5,
       "basis": "chosen",
       "unit": "wt%",
-      "note": "threshold CHOSEN with the planning value known"
+      "note": "threshold CHOSEN with the result known"
+    },
+    "k11_printed_form": {
+      "kind": "bound",
+      "value": 3.796678858570864,
+      "min": 2.0,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
     },
     "sum_of_lumps": {
       "kind": "bound",
@@ -278,17 +317,64 @@
       "kind": "value",
       "value": 21.408775319830102,
       "rtol": 0.02
+    },
+    "bound_300_round": {
+      "kind": "value",
+      "value": 0.04076220397836621,
+      "rtol": 0.02
+    },
+    "round_spread_12": {
+      "kind": "value",
+      "value": 2.297870413813252,
+      "rtol": 0.02
+    },
+    "round_fade": {
+      "kind": "value",
+      "value": 11.02710584339665,
+      "rtol": 0.02
+    },
+    "five_starts": {
+      "kind": "value",
+      "value": 2.0254677669945433,
+      "rtol": 0.02
+    },
+    "pe_limit_350": {
+      "kind": "value",
+      "value": 25.85460987257157,
+      "rtol": 0.02
+    },
+    "pe_limit_400": {
+      "kind": "value",
+      "value": 10.180240890467879,
+      "rtol": 0.02
+    },
+    "pair_350_af": {
+      "kind": "value",
+      "value": 5.654222544400151,
+      "rtol": 0.02
+    },
+    "pair_350_se_af": {
+      "kind": "value",
+      "value": 2.663296305423365,
+      "rtol": 0.02
+    },
+    "k11_all": {
+      "kind": "value",
+      "value": 1.6504628532832655,
+      "rtol": 0.02
+    },
+    "eq5_miss_400": {
+      "kind": "value",
+      "value": 3.796678858570864,
+      "rtol": 0.02
     }
   },
   "quoted": {
-    "bound_250": [
-      "2.7 %"
+    "bound_250_round": [
+      "at most 3 %"
     ],
     "left_250": [
       "18 %"
-    ],
-    "spread_12": [
-      "2.2"
     ],
     "k2_miss_250": [
       "at most 2"
@@ -296,9 +382,8 @@
     "k2_miss_300": [
       "at most 2"
     ],
-    "k6_latest": [
-      "at most 12",
-      "11"
+    "k8_calc_max": [
+      "at most 3"
     ],
     "k8_measured_1": [
       "7"
@@ -312,17 +397,8 @@
     "rms_250_printed": [
       "4.8"
     ],
-    "rms_300_component": [
-      "4.0"
-    ],
-    "rms_300_printed": [
-      "4.2"
-    ],
     "slow_rate": [
       "0.031"
-    ],
-    "k7_fade_300": [
-      "30"
     ]
   },
   "breaks": {
@@ -406,13 +482,36 @@
     "nan_400_1min": [
       "k3 and k4 ten times smaller"
     ],
+    "k8_calc_max": [
+      "k3 and k4 ten times smaller"
+    ],
+    "round_spread_12": [
+      "k3 and k4 ten times smaller",
+      "rounding of the constants five times larger (sensitivity)"
+    ],
+    "round_fade": [
+      "k3 and k4 ten times smaller",
+      "rounding of the constants five times larger (sensitivity)"
+    ],
+    "five_starts": [
+      "k3 and k4 ten times smaller"
+    ],
     "k8_measured_1": [
       "Nannochloropsis minus Scenedesmus in place of the lipid-rich alga"
     ],
     "k8_measured_2": [
       "Nannochloropsis minus Scenedesmus in place of the lipid-rich alga"
     ],
+    "k8_positive_1": [
+      "Nannochloropsis minus Scenedesmus in place of the lipid-rich alga"
+    ],
+    "k8_positive_2": [
+      "Nannochloropsis minus Scenedesmus in place of the lipid-rich alga"
+    ],
     "pair_350": [
+      "Nannochloropsis minus Scenedesmus in place of the lipid-rich alga"
+    ],
+    "pair_350_af": [
       "Nannochloropsis minus Scenedesmus in place of the lipid-rich alga"
     ],
     "k8_drawn_1": [
@@ -422,6 +521,9 @@
       "differences per dry mass"
     ],
     "pair_350_se": [
+      "printed deviations taken as those of a mean"
+    ],
+    "pair_350_se_af": [
       "printed deviations taken as those of a mean"
     ],
     "left_250": [
@@ -445,15 +547,36 @@
     "k10_plug": [
       "mean time 6 min"
     ],
+    "pe_limit_350": [
+      "mean time 6 min"
+    ],
+    "pe_limit_400": [
+      "mean time 6 min"
+    ],
     "k10_mixed": [
       "Pe 100 in place of Pe 1"
     ],
-    "k11_redraw": [
-      "Eq. 5 as printed in the redrawing"
+    "k11_aqueous": [
+      "Eq. 5 as printed in the check of the other form"
+    ],
+    "k11_all": [
+      "Eq. 5 as printed in the check of the other form"
+    ],
+    "k11_printed_form": [
+      "Eq. 5 with the carbohydrate constant on the dissolved products in place of the printed form"
+    ],
+    "eq5_miss_400": [
+      "Eq. 5 with the carbohydrate constant on the dissolved products in place of the printed form"
+    ],
+    "bound_250_round": [
+      "rounding of the constants five times larger (sensitivity)"
+    ],
+    "bound_300_round": [
+      "rounding of the constants five times larger (sensitivity)"
     ]
   },
   "rows": {
-    "defined": 14,
-    "recorded": 14
+    "defined": 16,
+    "recorded": 16
   }
 }

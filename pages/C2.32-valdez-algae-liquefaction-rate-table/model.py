@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 from scipy.linalg import expm
-from scipy.optimize import least_squares, minimize_scalar
+from scipy.optimize import minimize_scalar
 from scipy.sparse.linalg import splu
 
 from pymrm import (compute_boundary_values, construct_coefficient_matrix, construct_convflux_upwind,
@@ -153,6 +153,7 @@ class Config:
     mixed_Pe: float = 1.0
     inlet_dispersion: bool = True
     k11_eq5: str = "aqueous"
+    round_scale: float = 1.0
 
 
 class Study:
@@ -239,22 +240,67 @@ class Study:
         return {"rms": rms[order], "orders": perms[order], "rank": rank, "own": float(rms[own]),
                 "best_other": float(min(others)), "different": len(order)}
 
-    def redraw(self, T):
-        """Fit the ten constants inside the rounding of their printed digits to the drawn yields.
+    def eq5_miss(self, T, eq5):
+        """Largest miss of the calculated yields against those the paper calculates (all algae, times, products), wt%."""
+        return float(np.abs(self.misses(T, "component", eq5)).max())
 
-        Fractions: carbohydrate 0.33 for all three algae. Returns calculated minus drawn yields.
-        """
-        lo, w = self.d.k[T] - self.d.half[T], 2 * self.d.half[T]
-        x = np.array([self.x0(a, T, REDRAWN[a]) for a in ALGAE])
+    def left_measured(self, T):
+        """Share of the starting solids measured after each run, shape (3 algae, 4 times)."""
+        s0 = np.array([self.d.start[a, T][0] for a in ALGAE])
+        return self.measured(T)[:, :, 0] / s0[:, None]
 
-        def miss(u):
-            m = network(lo + w * u, self.cfg.component, self.cfg.k11_eq5)
-            return (batch(m, x, TIMES[T]) - self.drawn(T)).ravel()
+    def corners(self, T):
+        """The ten constants of Table 3 at ``T`` with each of the first eight moved by plus or minus half a unit
+        of its last printed digit (times ``round_scale``): 256 columns."""
+        k, h = np.asarray(self.d.k[T], dtype=float), np.asarray(self.d.half[T], dtype=float) * self.cfg.round_scale
+        sign = np.array(list(itertools.product((-1.0, 1.0), repeat=8)))
+        out = np.tile(k, (len(sign), 1))
+        out[:, :8] += sign * h[:8]
+        return np.maximum(out, 0.0)
 
-        fit = least_squares(miss, np.full(10, 0.5), bounds=(0, 1), xtol=1e-10, ftol=1e-10)
-        if not fit.success:
-            raise RuntimeError(f"redraw at {T} C: {fit.message}")
-        return miss(fit.x).reshape(3, 4, 4)
+    def rounding_bound(self, T, t):
+        """Largest share of the solids that the printed labels can leave after ``t`` min, over the 256 roundings."""
+        m = network(self.corners(T), "printed")
+        return float(np.exp(-t * np.min(-np.diagonal(m, axis1=-2, axis2=-1)[..., :3], axis=-1)).max())
+
+    def rounding_spread(self, t=12.0, level=SIGMA):
+        """Over 256 roundings, both orders and both forms of Eq. 5 at 350 and 400 C: the largest spread of the pure
+        classes at ``t`` and the latest time at which it exceeds ``level`` (bisection; 90 where the spread never falls below ``level``)."""
+        worst, latest = 0.0, 0.0
+        for T in (350, 400):
+            for role in ("component", "printed"):
+                for eq5 in ("printed", "aqueous"):
+                    m = network(self.corners(T), role, eq5, self.cfg.exchange)
+
+                    def sp(q):
+                        return 100.0 * np.ptp(expm(m * q)[..., 4, :3], axis=-1)
+
+                    worst = max(worst, float(sp(t).max()))
+                    grid = np.linspace(7.0, 90.0, 333)
+                    above = np.array([sp(q) > level for q in grid])
+                    down = (np.diff(above.astype(int), axis=0) == -1).sum(0)
+                    if not above[0].all() or down.max() > 1 or (down == 0).any() != above[-1].any():
+                        raise RuntimeError(f"{T} C, {role}: not one downward crossing of {level} wt% in 7 to 90 min")
+                    lo, hi = np.full(len(m), 7.0), np.full(len(m), 90.0)     # no crossing: at or beyond 90 min
+                    for _ in range(50):
+                        mid = 0.5 * (lo + hi)
+                        up = np.array([100.0 * np.ptp(expm(m[i] * mid[i])[4, :3]) > level for i in range(len(m))])
+                        lo, hi = np.where(up, mid, lo), np.where(up, hi, mid)
+                    latest = max(latest, float(hi.max()))
+        return worst, latest
+
+    def five_starts(self, t0=12.0, t_max=90.0):
+        """Largest difference in biocrude between the five starts of 100 wt% protein, lipid, carbohydrate,
+        dissolved products and biocrude, over ``t0`` to ``t_max`` min at 350 and 400 C, wt%."""
+        t = np.linspace(t0, t_max, 313)
+        return 100.0 * max(float(np.ptp(expm(self.m(T) * t[:, None, None])[:, 4, :5], axis=-1).max()) for T in (350, 400))
+
+    def pe_limit(self, T, level=SIGMA):
+        """Peclet number above which the spread of the pure classes at the outlet stays below ``level``."""
+        r = find_roots(lambda x: self.tube_spread(T, 10.0**x) - level, 0.0, 3.0, n_scan=61, xtol=1e-9)
+        if r["failed"] or len(r["roots"]) > 1 or (not r["roots"] and self.tube_spread(T, 1e3) < level):
+            raise RuntimeError(f"{T} C: not one crossing of {level} wt% in Pe 1 to 1000: {r['roots']}")
+        return float(10.0 ** r["roots"][0]) if r["roots"] else 1e3        # no crossing: at or beyond 1000
 
     # -- R2: measured biocrude --------------------------------------------------
     def rms_measured(self, T, role="component"):
@@ -319,15 +365,20 @@ class Study:
             out.append(v[0] - v[1])
         return np.concatenate(out)
 
-    def pair_error(self, T=350):
-        """Standard error of the mean difference C. protothecoides minus Scenedesmus at 350 C, dry."""
-        v = sum((self.d.sd[T, a][:, BC]**2).sum() for a in (CPR, SCE)) / self.cfg.replicates
+    def pair11(self, a, b, what="measured", basis=None):
+        """The same for the 11 runs at 300 C (not the first, 10 min), 350 and 400 C."""
+        return self.pair(a, b, what, temperatures=(300, 350, 400), basis=basis)[1:]
+
+    def pair_error(self, T=350, basis="dry"):
+        """Standard error of the mean difference C. protothecoides minus Scenedesmus at 350 C."""
+        ash = {a: (1 - self.d.composition[a][3] / 100) if basis == "ash-free" else 1.0 for a in (CPR, SCE)}
+        v = sum(((self.d.sd[T, a][:, BC] / ash[a])**2).sum() for a in (CPR, SCE)) / self.cfg.replicates
         return float(np.sqrt(v) / len(TIMES[T]))
 
     # -- R5: the tube ---------------------------------------------------------------
-    def tube_spread(self, T, Pe, tau=None, role="component"):
+    def tube_spread(self, T, Pe, tau=None, role="component", eq5=None):
         """Spread of the pure classes at the outlet of the tube, closed form, wt%."""
-        m, tau = self.m(T, role), self.cfg.tube_time if tau is None else tau
+        m, tau = self.m(T, role, eq5), self.cfg.tube_time if tau is None else tau
         return float(np.ptp([tube_exact(m, tau, Pe, x)[4] for x in PURE]))
 
     def tube_grid(self, T, Pe, tau, x_in, ns=(100, 200, 400, 800)):
@@ -394,24 +445,36 @@ class Study:
             "fade_earliest": lambda: min(fades()),
             "spread_12": lambda: max(self.spread_after(T, 12.0, r, e) for T, r, e in hot),
             "k7_fade_300": lambda: self.fade(300),
-            "k8_measured_1": lambda: float(self.pair(*self.cfg.pairs[0]).mean()),
-            "k8_measured_2": lambda: float(self.pair(*self.cfg.pairs[1]).mean()),
-            "k8_drawn_1": lambda: float(self.pair(*self.cfg.pairs[0], "drawn").mean()),
-            "k8_drawn_2": lambda: float(self.pair(*self.cfg.pairs[1], "drawn").mean()),
+            "k8_measured_1": lambda: float(self.pair11(*self.cfg.pairs[0]).mean()),
+            "k8_measured_2": lambda: float(self.pair11(*self.cfg.pairs[1]).mean()),
+            "k8_positive_1": lambda: float((self.pair11(*self.cfg.pairs[0]) > 0).sum()),
+            "k8_positive_2": lambda: float((self.pair11(*self.cfg.pairs[1]) > 0).sum()),
+            "k8_drawn_1": lambda: float(self.pair11(*self.cfg.pairs[0], "drawn").mean()),
+            "k8_drawn_2": lambda: float(self.pair11(*self.cfg.pairs[1], "drawn").mean()),
+            "k8_calc_max": lambda: max(float(np.abs(self.pair11(a, b, "calculated", "ash-free")).max())
+                                       for a, b in ((CPR, SCE), (CPR, NAN), (NAN, SCE))),
             "pair_350": lambda: float(self.pair(*self.cfg.pairs[0], temperatures=(350,), basis="dry").mean()),
             "pair_350_se": self.pair_error,
+            "pair_350_af": lambda: float(self.pair(*self.cfg.pairs[0], temperatures=(350,), basis="ash-free").mean()),
+            "pair_350_se_af": lambda: self.pair_error(basis="ash-free"),
+            "bound_250_round": lambda: self.rounding_bound(250, 20.0),
+            "bound_300_round": lambda: self.rounding_bound(300, 10.0),
+            "round_spread_12": lambda: once("round", self.rounding_spread)[0],
+            "round_fade": lambda: once("round", self.rounding_spread)[1],
+            "five_starts": self.five_starts,
+            "pe_limit_350": lambda: self.pe_limit(350),
+            "pe_limit_400": lambda: self.pe_limit(400),
             "nan_400_1min": lambda: float(batch(self.m(400), self.x0(NAN, 400), [1.0])[0, BC]),
             "k9_order": lambda: float(max(np.concatenate([g["orders_exact"] for g in tube()]), key=lambda q: abs(q - 1.02))),
             "k9_gap": lambda: float(max(g["richardson_gap"] for g in tube())),
             "k10_plug": lambda: max(self.tube_spread(T, np.inf) for T in (350, 400)),
             "k10_mixed": lambda: min(self.tube_spread(T, self.cfg.mixed_Pe) for T in (350, 400)),
-            "k11_redraw": lambda: float(max(np.abs(self.redraw(T)).max() for T in TEMPERATURES)),
+            "k11_aqueous": lambda: max(self.eq5_miss(T, self.cfg.k11_eq5) for T in (350, 400)),
+            "k11_all": lambda: max(self.eq5_miss(T, self.cfg.k11_eq5) for T in TEMPERATURES),
+            "k11_printed_form": lambda: max(self.eq5_miss(T, self.cfg.eq5) for T in (350, 400)),
+            "eq5_miss_400": lambda: self.eq5_miss(400, self.cfg.eq5),
         }
         return {n: f[n]() for n in (names or f)}
-
-
-# Fractions (protein, lipid, carbohydrate) that redraw Fig. 3 best: carbohydrate 0.33 for every alga
-REDRAWN = {NAN: (0.58, 0.09, 0.33), CPR: (0.12, 0.57, 0.33), SCE: (0.56, 0.09, 0.33)}
 
 
 def tube_exact(m, tau, Pe, x_in):
@@ -495,10 +558,12 @@ def batch_yields(k, protein, lipid, carbohydrate, T, t, start):
         250, 300, 350 or 400 C. The paper gives no law between these columns, so others raise.
     t : float
         Batch time in min, heat-up included. The runs lie between 10 min (20 min at 250 C) and 90, 60,
-        60 and 40 min at the four temperatures; outside that range the function warns.
+        60 and 40 min at the four temperatures; outside that range the function warns. It also warns where the model should not rank algae:
+        at 300 C from 20 min, at 350 and 400 C at any time, and whenever the pure classes differ by less than 3.1 wt%.
     start : tuple of float
         Ash-free solids, aqueous products and biocrude at time zero, wt% (an extraction at room
-        temperature). Yields come back on the same basis.
+        temperature). Yields come back on the same basis. A start in fractions raises; a start that
+        still holds the ash cannot be seen and gives yields that are too high.
 
     Returns
     -------
@@ -513,6 +578,8 @@ def batch_yields(k, protein, lipid, carbohydrate, T, t, start):
         raise ValueError(f"fractions {f.tolist()} must be non-negative and add to 1 (ash-free)")
     if s.shape != (3,) or not np.all(np.isfinite(s)) or np.any(s < 0) or not 0 < s.sum() <= 100.5:
         raise ValueError("start must be (solids without ash, aqueous, biocrude), non-negative, at most 100 wt%")
+    if s.sum() <= 1.5:
+        raise ValueError("start is in wt%, for example (86, 0.88, 2.9), not in fractions")
     if not (np.isfinite(t) and t >= 0):
         raise ValueError(f"t = {t} min must not be negative")
     if not TIMES[T][0] <= t <= TIMES[T][-1]:
@@ -520,7 +587,7 @@ def batch_yields(k, protein, lipid, carbohydrate, T, t, start):
     m = network(k[T], "component")
     y = batch(m, np.r_[s[0] * f, s[1:], 0.0], [t])[0]
     width = spread(m, t)
-    if width < SIGMA and t >= 1:
-        warnings.warn(f"at {T} C and {t} min pure protein, lipid and carbohydrate differ by {width:.1f} wt% "
-                      "in biocrude: do not rank algae with this number", CompositionFades, stacklevel=2)
+    if (T >= 350 or (T == 300 and t >= 20) or width < SIGMA) and t >= 1:
+        warnings.warn(f"at {T} C and {t} min: do not use the model to rank algae "
+                      f"(pure protein, lipid and carbohydrate differ by {width:.1f} wt% in biocrude)", CompositionFades, stacklevel=2)
     return {**dict(zip(PRODUCTS, y.tolist())), "pure_spread": width}
