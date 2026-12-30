@@ -1,0 +1,44 @@
+dataset_id: riedel2001-fig2
+title: 'Fig. 2 of Riedel et al. (2001): equilibrium conversion of CO2 and measured conversion at 21.4 g s/cm3'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not a data table.
+source:
+  authors:
+  - Riedel, T.
+  - Schaub, G.
+  - Jun, K.-W.
+  - Lee, K.-W.
+  year: 2001
+  title: Kinetics of CO2 Hydrogenation on a K-Promoted Fe Catalyst
+  container: Industrial & Engineering Chemistry Research 40(5), 1355-1363
+  doi: 10.1021/ie000084k
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: '300 ppi; 1 px = 0.26 %-points in conversion'
+  figure: Fig. 2, journal page 1358
+  tool: poppler pdfimages + the planner's script digitise_riedel.py (numpy, pillow), kept in the build notes (c229_data/),
+    not in the repository
+  procedure: 'Native 300 ppi 1-bit figure bitmap (pdfimages). Axes: least-squares lines through the tick marks (residual
+    at most 0.13 °C, 0.03 g s/cm3 and 0.1 %-points). Circles: sub-pixel fit of a disc or a ring. Curves: centre of the
+    ink run per pixel column, local straight line at each node.'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+  estimated_error: +-0.3 %-points (1 px = 0.26); the measured points read 0.2 to 0.3 above the same runs in Figs. 3,
+    4 and 7
+  completeness: 4 measured points; curves A and B at 11 temperatures
+conditions: '1 MPa, H2/CO2 = 3. Curve A: equilibrium of H2, CO2, CO, H2O; curve B: with CH4 and C3H8 (both calculated
+  by the authors with RGIBBS). Measured points at 21.4 g s/cm3'
+columns:
+- name: series
+  unit: '-'
+  description: measured, curve A or curve B
+- name: T_C
+  unit: °C
+  description: temperature
+- name: X_CO2_percent
+  unit: '%'
+  description: conversion of CO2

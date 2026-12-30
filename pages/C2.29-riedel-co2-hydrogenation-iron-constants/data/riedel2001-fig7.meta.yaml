@@ -1,0 +1,43 @@
+dataset_id: riedel2001-fig7
+title: 'Fig. 7 of Riedel et al. (2001): calculated against measured conversion of CO2'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not a data table.
+source:
+  authors:
+  - Riedel, T.
+  - Schaub, G.
+  - Jun, K.-W.
+  - Lee, K.-W.
+  year: 2001
+  title: Kinetics of CO2 Hydrogenation on a K-Promoted Fe Catalyst
+  container: Industrial & Engineering Chemistry Research 40(5), 1355-1363
+  doi: 10.1021/ie000084k
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: '300 ppi bitmap; reading error in estimated_error'
+  figure: Fig. 7, journal page 1361
+  tool: poppler pdfimages + the planner's script digitise_riedel.py (numpy, pillow), kept in the build notes (c229_data/),
+    not in the repository
+  procedure: 'Native 300 ppi 1-bit figure bitmap (pdfimages). Axes: least-squares lines through the tick marks (residual
+    at most 0.13 °C, 0.03 g s/cm3 and 0.1 %-points). Circles: sub-pixel fit of a disc or a ring. Symbols at 330 and 360
+    °C are half-tone: centres read by eye on 5x to 16x enlargements.'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+  estimated_error: '300 °C: +-0.15 %-points, +-0.4 for the three partly hidden points near 26, 29.5 and 34.6 %; 330 and
+    360 °C: +-0.5'
+  completeness: 14 of 14 points at 300 °C, 8 of 9 at 330 °C, 7 of 7 at 360 °C
+conditions: 1 MPa, H2/CO2 = 3. The residence time of the points is not printed
+columns:
+- name: T_C
+  unit: °C
+  description: temperature
+- name: X_measured_percent
+  unit: '%'
+  description: measured conversion
+- name: X_calculated_percent
+  unit: '%'
+  description: conversion calculated by the authors

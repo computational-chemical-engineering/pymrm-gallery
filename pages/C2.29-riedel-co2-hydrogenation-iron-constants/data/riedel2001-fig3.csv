@@ -1,0 +1,80 @@
+kind,quantity,tau_g_s_per_cm3,percent
+measured,X_CO2,0.202543,3.00003
+measured,X_CO2,0.195718,10.4171
+measured,X_CO2,0.245763,13.4128
+measured,X_CO2,0.348129,16.8408
+measured,X_CO2,0.457318,20.1549
+measured,X_CO2,0.639301,22.7183
+measured,X_CO2,1.03739,27.1929
+measured,X_CO2,2.43638,29.4908
+measured,X_CO2,4.04465,34.5341
+measured,X_CO2,7.51369,36.8472
+measured,X_CO2,7.51369,34.2308
+measured,X_CO2,10.0046,40.1083
+measured,X_CO2,14.9864,43.7107
+measured,X_CO2,21.4467,45.6825
+measured,Y_HC,0.0546817,-0.0259728
+measured,Y_HC,0.184344,1.4529
+measured,Y_HC,0.368602,5.61649
+measured,Y_HC,0.455043,7.86134
+measured,Y_HC,0.659774,10.4854
+measured,Y_HC,1.06014,16.2265
+measured,Y_HC,2.43638,21.2394
+measured,Y_HC,4.04465,30.2113
+measured,Y_HC,7.50232,32.1073
+measured,Y_HC,7.50232,28.6945
+measured,Y_HC,10.0273,34.6858
+measured,Y_HC,14.9864,39.7671
+measured,Y_HC,21.424,42.4973
+model curve,X_CO2,3,30.9827
+model curve,X_CO2,3.4,31.7828
+model curve,X_CO2,5,34.9489
+model curve,X_CO2,6,36.5391
+model curve,X_CO2,8.5,39.7321
+model curve,X_CO2,9,40.2895
+model curve,X_CO2,11,42.2649
+model curve,X_CO2,12,43.1348
+model curve,X_CO2,13,43.9059
+model curve,X_CO2,14,44.6461
+model curve,X_CO2,16,45.9008
+model curve,X_CO2,17,46.4336
+model curve,X_CO2,18,46.8542
+model curve,X_CO2,19,47.2447
+model curve,X_CO2,20,47.5597
+model curve,X_CO2,21,47.8334
+model curve,Y_HC,1.5,17.2465
+model curve,Y_HC,2,20.1225
+model curve,Y_HC,3,24.444
+model curve,Y_HC,3.4,25.841
+model curve,Y_HC,5,30.1442
+model curve,Y_HC,6,32.1948
+model curve,Y_HC,8.5,35.9443
+model curve,Y_HC,9,36.5418
+model curve,Y_HC,11,38.5442
+model curve,Y_HC,12,39.3609
+model curve,Y_HC,13,40.0967
+model curve,Y_HC,14,40.7566
+model curve,Y_HC,16,41.9055
+model curve,Y_HC,17,42.3888
+model curve,Y_HC,18,42.8309
+model curve,Y_HC,19,43.2387
+model curve,Y_HC,20,43.6167
+model curve,Y_HC,21,43.9619
+model curve,Y_CO,1.5,8.65871
+model curve,Y_CO,2,7.25959
+model curve,Y_CO,3,5.42154
+model curve,Y_CO,3.4,5.01833
+model curve,Y_CO,5,4.5552
+model curve,Y_CO,6,4.27886
+model curve,Y_CO,8.5,3.588
+model curve,Y_CO,9,3.48958
+model curve,Y_CO,11,3.12017
+model curve,Y_CO,12,2.98217
+model curve,Y_CO,13,2.7847
+model curve,Y_CO,14,2.7324
+model curve,Y_CO,16,2.60116
+model curve,Y_CO,17,2.45398
+model curve,Y_CO,18,2.412
+model curve,Y_CO,19,2.32225
+model curve,Y_CO,20,2.30637
+model curve,Y_CO,21,2.3023
