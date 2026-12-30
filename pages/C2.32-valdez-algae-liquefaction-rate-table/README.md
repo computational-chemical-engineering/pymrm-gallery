@@ -5,7 +5,7 @@ A lumped kinetic model that turns the protein, lipid and carbohydrate content of
 - **Structures:** `S1` (batch network), `S3` (steady tube with axial dispersion)
 - **References:** P. J. Valdez, V. J. Tocco and P. E. Savage, Bioresour. Technol. 163, 123-127 (2014), doi `10.1016/j.biortech.2014.04.013`. P. J. Valdez and P. E. Savage, Algal Res. 2, 416-425 (2013), doi `10.1016/j.algal.2013.08.002`. D. C. Hietala, J. L. Faeth and P. E. Savage, Bioresour. Technol. 214, 102-111 (2016), doi `10.1016/j.biortech.2016.04.067`. P. M. Guirguis, M. S. Seshasayee, B. Motavaf and P. E. Savage, RSC Sustain. 2, 736-756 (2024), doi `10.1039/d3su00458a` (a review of published models; article and supplement read). J. D. Sheehan and P. E. Savage, Bioresour. Technol. 239, 144-150 (2017), doi `10.1016/j.biortech.2017.05.013` (a refit of the network with Arrhenius constants; main text read, supplement not).
 - **Data:** Tables 1 to 3 as printed, and Table 2 of the 2017 paper; Figs. 2 and 3 of the 2014 paper and Fig. 7 of the 2013 paper, DIGITISED from the vector drawings; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
