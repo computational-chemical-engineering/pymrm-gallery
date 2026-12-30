@@ -1,12 +1,16 @@
 id: C2.31
 section: C
-title: Explicit CO2 solubility in aqueous alkanolamines
 catalog_reference: Gabrielsen et al., Industrial & Engineering Chemistry Research
   44 (2005)
 priority: P1
-tier: T2
-structures: S10
-status: needs-paper
+status: published
+title: "CO2 solubility in MEA at high loading: the formula of Gabrielsen et al. (2005) with bicarbonate added"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-30 FROM THE PAGE IMAGES (300 PPI). GABRIELSEN 2005 ON DISK (ZOTERO), READ IN FULL: PRINTS THE FORMULA (EQS 11, 14), TABLE 1 AND
+  THE RANGE 0.02-0.48; NO MEASURED VALUE AS A NUMBER. ALSO USED: HOFF THESIS 2003 (OPEN): POINTS OF LEE 1976, JOU 1995, SHEN AND LI 1992 IN VECTOR FIGURES, REVERSION CONSTANT EQ. A1.13;
+  TOBIESEN 2007 (ZOTERO): IN-HOUSE POINTS FIG. 3, 20 PILOT RUNS; NOTZ 2012 (ZOTERO): FLUE GAS RANGE; NIST THERMOML RECORD OF DUGAS AND ROCHELLE 2011 (OPEN DATA, CHECKED AGAINST THE JSON FILE).
+  CITED, NOT ON DISK, NOT NEEDED: JOU 1995, LEE 1976, SHEN AND LI 1992, MASON AND DODGE 1936, ASTARITA 1967 AND 1983, AUSTGEN 1989.'
+tier: T1
+structures: [S7]
 reference:
   authors:
   - Gabrielsen, J.
@@ -17,16 +21,22 @@ reference:
   title: A Model for Estimating CO2 Solubility in Aqueous Alkanolamines
   container: Industrial & Engineering Chemistry Research 44 3348-3354
   doi: 10.1021/ie048857i
+reference_secondary:
+  authors:
+  - Tobiesen, F. A.
+  - Svendsen, H. F.
+  - Juliussen, O.
+  year: 2007
+  title: Experimental Validation of a Rigorous Absorber Model for CO2 Postcombustion Capture
+  container: AIChE Journal 53 846-865
+  doi: 10.1002/aic.11133
 paper:
-  on_disk: null
+  on_disk: /home/eajfpeters/Zotero/data/storage/L5GP46BM/   # second: /home/eajfpeters/Zotero/data/storage/BFSS3LLT/ ; third: Hoff2003-membrane-contactor-CO2-alkanolamine-thesis-NTNU.pdf
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-30'
+blocker: null
+correction_search: 'Crossref by doi on 30 December 2026 (updated-by, filter=updates): none for 10.1021/ie048857i and 10.1002/aic.11133. Not found in Crossref
+  is no proof of absence. Fan et al. 2009 (Ind. Eng. Chem. Res. 48, 2717) and Aronu et al. 2011 not read.'
+notes: 'The catalogue says "tables": the paper has none with solubility data. The parity sentence on p. 3351 and Fig. 3 point in opposite directions. Structure S7 (was S10).
+  CRITICAL page: separate code and two text checks. Crossref 2026-12-30: no update to 10.1021/ie048857i.'
+updated: '2026-12-30'

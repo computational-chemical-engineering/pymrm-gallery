@@ -1,0 +1,47 @@
+dataset_id: riedel2001-fig3
+title: 'Fig. 3 of Riedel et al. (2001): conversion and yields against the modified residence time, 300 °C'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not a data table.
+source:
+  authors:
+  - Riedel, T.
+  - Schaub, G.
+  - Jun, K.-W.
+  - Lee, K.-W.
+  year: 2001
+  title: Kinetics of CO2 Hydrogenation on a K-Promoted Fe Catalyst
+  container: Industrial & Engineering Chemistry Research 40(5), 1355-1363
+  doi: 10.1021/ie000084k
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: '300 ppi; 1 px = 0.046 g s/cm3 in residence time'
+  figure: Fig. 3, journal page 1359
+  tool: poppler pdfimages + the planner's script digitise_riedel.py (numpy, pillow), kept in the build notes (c229_data/),
+    not in the repository
+  procedure: 'Native 300 ppi 1-bit figure bitmap (pdfimages). Axes: least-squares lines through the tick marks (residual
+    at most 0.13 °C, 0.03 g s/cm3 and 0.1 %-points). Circles: sub-pixel fit of a disc or a ring. Curves: centre of the
+    ink run per pixel column near a guide line, local straight line at each node, nodes under a symbol left out.'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+  estimated_error: +-0.2 %-points; +-0.05 g s/cm3 on the time axis (1 px = 0.046)
+  completeness: '14 measured conversions, 13 hydrocarbon yields (one of the 14 rings lies under other symbols), 3 curves
+    for 1.5 to 21 g s/cm3. The CO points (half-tone, partly hidden) are not taken here, see Fig. 4. The first measured
+    point (printed 0.042 g s/cm3, 3.35 %) sits in a cluster and reads 0.20 and 3.0: use the printed values'
+conditions: 300 °C, 1 MPa, H2/CO2 = 3. 'measured' are experiments, 'model curve' is the authors' calculation
+columns:
+- name: kind
+  unit: '-'
+  description: measured or model curve
+- name: quantity
+  unit: '-'
+  description: X_CO2 conversion, Y_CO and Y_HC yields on carbon
+- name: tau_g_s_per_cm3
+  unit: g s/cm3
+  description: modified residence time, volume at 0 °C and 0.1 MPa
+- name: percent
+  unit: '%'
+  description: value

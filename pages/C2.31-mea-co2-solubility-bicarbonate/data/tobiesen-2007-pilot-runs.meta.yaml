@@ -1,0 +1,71 @@
+dataset_id: tobiesen-2007-pilot-runs
+title: 'Tables E1 and E2 of Tobiesen et al. (2007): 20 runs of a pilot absorber with 30 wt% MEA'
+status: complete
+source:
+  authors:
+  - Tobiesen, F. A.
+  - Svendsen, H. F.
+  - Juliussen, O.
+  year: 2007
+  title: Experimental Validation of a Rigorous Absorber Model for CO2 Postcombustion Capture
+  container: AIChE Journal 53 846-865
+  doi: 10.1002/aic.11133
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  figure: Tables E1 and E2, journal page 865
+  tool: typed from the page image (300 ppi), compared with the text layer
+  procedure: As printed; densities left out.
+  resolution: as printed
+  estimated_error: none beyond the printed digits
+  completeness: 20 of 20 runs
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+conditions: 30 wt% MEA, packing height 4.36 m (Table 1)
+columns:
+- name: run
+  unit: '-'
+  description: run number
+- name: gas_flow_wet_m3_h
+  unit: m3/h
+  description: gas flow, wet
+- name: T_gas_in_C
+  unit: C
+  description: gas inlet temperature
+- name: P_in_kPa
+  unit: kPa
+  description: gas inlet pressure
+- name: CO2_in_dry_vol_percent
+  unit: vol% dry
+  description: CO2 in the entering gas
+- name: T_gas_out_C
+  unit: C
+  description: gas outlet temperature
+- name: P_out_kPa
+  unit: kPa
+  description: gas outlet pressure
+- name: CO2_out_dry_vol_percent
+  unit: vol% dry
+  description: CO2 in the leaving gas
+- name: liquid_flow_l_min
+  unit: l/min
+  description: liquid flow
+- name: T_lean_C
+  unit: C
+  description: liquid inlet temperature
+- name: lean_loading
+  unit: mol/mol
+  description: loading of the entering liquid
+- name: T_rich_C
+  unit: C
+  description: liquid outlet temperature
+- name: rich_loading
+  unit: mol/mol
+  description: loading of the leaving liquid
+- name: MEA_kmol_m3
+  unit: kmol/m3
+  description: MEA concentration at 25 C
+- name: T4_max_C
+  unit: C
+  description: temperature in the packing 3.3 m above its bottom

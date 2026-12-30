@@ -1,0 +1,44 @@
+dataset_id: gabrielsen-2005-fig1-fig2-points
+title: 'Figs. 1 and 2 of Gabrielsen et al. (2005): measured CO2 pressure over 30 and 15 wt% MEA'
+status: complete
+source:
+  authors:
+  - Gabrielsen, J.
+  - Michelsen, M. L.
+  - Stenby, E. H.
+  - Kontogeorgis, G. M.
+  year: 2005
+  title: A Model for Estimating CO2 Solubility in Aqueous Alkanolamines
+  container: Industrial & Engineering Chemistry Research 44 3348-3354
+  doi: 10.1021/ie048857i
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Figs. 1 and 2, journal pages 3350 and 3351
+  tool: pdfimages (embedded 600 ppi bitmaps), numpy and scipy template matching (dig_gab.py, dig_run.py, kept in the private notes)
+  procedure: The legend symbol of each series is correlated with the bitmap; centre of the best match.
+  resolution: 1 px = 3.3e-4 in the loading, 1.3 % in the pressure
+  estimated_error: 0.0005 in the loading, 1.5 % in the pressure; the points of Jou et al. agree with those read from Hoff (2003), Fig.
+    4.7, within 1 %
+  completeness: All 39 drawn markers. The original measurements are those of refs 21 to 23 of the paper (Jou et al. 1995, Lee et al.
+    1976 in Can. J. Chem. Eng. 54, 214, which is not the article that Hoff draws, Mason and Dodge 1936); the figures do not say which marker is whose.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+conditions: 30 wt% (Fig. 1) and 15 wt% (Fig. 2) MEA
+columns:
+- name: figure
+  unit: '-'
+  description: figure number
+- name: MEA_wt_percent
+  unit: wt%
+  description: MEA in the CO2-free solution
+- name: T_K
+  unit: K
+  description: temperature
+- name: loading
+  unit: mol CO2/mol MEA
+  description: loading
+- name: p_CO2_kPa
+  unit: kPa
+  description: equilibrium CO2 partial pressure

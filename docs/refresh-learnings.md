@@ -986,3 +986,17 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 959 | 2026-12-30 | `J1.20` | Two sets of static data in one table (dosed and weighed) are two references: a sentence that a reference supports an end of a range is tested for each set, by carrying its difference over in the page's own way. |
 | 960 | 2026-12-30 | `J1.20` | "Rows of kind X exist at 25 °C only" came from the columns that were transcribed, not from the table: a statement about what a table holds is read on the whole table. |
 | 961 | 2026-12-30 | `J1.20` | A page that was published without the supplement says so; when the supplement comes, first look for data that test the page's own headline comparison. |
+| 962 | 2026-12-30 | `C2.29` | Read how a paper fitted its constants, not only which: here the fit also varied the inlet flows, which none of plan, plan check and build had used; a "nothing else does it" sentence must cover the inputs the authors themselves varied, common to all runs and run by run. |
+| 963 | 2026-12-30 | `C2.29` | "The other runs point the same way" is rescored without the run that carries the headline (4.6 points became 1.6). |
+| 964 | 2026-12-30 | `C2.29` | A factor between two printings may be a way of counting (per molecule or per carbon atom): check it at every temperature before it is offered as an explanation; here it held at 300 C and not at 360 C. |
+| 965 | 2026-12-30 | `C2.29` | A denial about the texts read ("do not mention the unit") is false as soon as the source itself prints it: write which texts were read and stop there. |
+| 966 | 2026-12-30 | `C2.29` | Markdown shown by code needs a plain-text repr, or the comparison between BLAS kernels cannot see its numbers. |
+| 967 | 2026-12-30 | `C2.31` | "Inside the stated range" is judged with the state that the range is about, not with the formula's own output (formula 0.463, measured 0.484 to 0.509, range ends at 0.48). |
+| 968 | 2026-12-30 | `C2.31` | A count over a grid of cases leaves out the axes that cannot change the verdict (96 of 108 is 32 of 36). |
+| 969 | 2026-12-30 | `C2.31` | A verdict tested at a measuring error is tested in both directions. |
+| 970 | 2026-12-30 | `C2.31` | A rule offered for reuse is tested over the whole range that its functions accept, or the text names the tested range: here the rule held at 40 and 60 C and asked for 5 to 13 % too little solvent at 80 C. |
+| 971 | 2026-12-30 | `C2.31` | An order window set from last-cell reads fails with face reads; a capture fixed by equilibrium has no first-order error. |
+| 972 | 2026-12-30 | `C2.31` | An advice is tested as the rule it states, against the measured sets, not form by form. |
+| 973 | 2026-12-30 | `C2.31` | The margin of an advice belongs to every input it was tested at: here also to the lean loading, which a check of the numbers alone does not show. |
+| 974 | 2026-12-30 | `C2.31` | "Which the authors used in their fit" beside a misfit is read as a miss of fitted data: say whether the points behind the number were in the fit. |
+| 975 | 2026-12-30 | `C2.31` | A refitted parameter is quoted as a weakness of a rival only after a refit with that parameter held (heat -170 free, but the error is nearly the same at -88). |

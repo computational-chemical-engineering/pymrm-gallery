@@ -1,0 +1,47 @@
+dataset_id: riedel2001-fig4
+title: 'Fig. 4 of Riedel et al. (2001): selectivities against the conversion of CO2, 300 °C'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not a data table.
+source:
+  authors:
+  - Riedel, T.
+  - Schaub, G.
+  - Jun, K.-W.
+  - Lee, K.-W.
+  year: 2001
+  title: Kinetics of CO2 Hydrogenation on a K-Promoted Fe Catalyst
+  container: Industrial & Engineering Chemistry Research 40(5), 1355-1363
+  doi: 10.1021/ie000084k
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: '300 ppi bitmap; reading error in estimated_error'
+  figure: Fig. 4, journal page 1359
+  tool: poppler pdfimages + the planner's script digitise_riedel.py (numpy, pillow), kept in the build notes (c229_data/),
+    not in the repository
+  procedure: 'Native 300 ppi 1-bit figure bitmap (pdfimages). Axes: least-squares lines through the tick marks (residual
+    at most 0.13 °C, 0.03 g s/cm3 and 0.1 %-points). Circles: sub-pixel fit of a disc or a ring. Curves as in Fig. 3.
+    CO points: centre of the dither dots. Error bar at 3.35 %: its two end strokes.'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+  estimated_error: +-0.3 %-points; CO points +-1; bar ends +-0.3
+  completeness: 14 S_HC, 13 S_CO, 13 S_dC points (one S_CO and one S_dC near 34.5 % lie under another symbol), 2 curves,
+    1 error bar
+conditions: 300 °C, 1 MPa, H2/CO2 = 3, 0.042 to 21.4 g s/cm3. 'measured' are experiments, 'model curve' is the authors'
+  calculation. The two curves add up to 97.4 to 104.2 %
+columns:
+- name: kind
+  unit: '-'
+  description: measured, model curve, error bar top or error bar bottom
+- name: quantity
+  unit: '-'
+  description: S_HC, S_CO, S_dC (C loss)
+- name: X_CO2_percent
+  unit: '%'
+  description: conversion of CO2
+- name: selectivity_C_percent
+  unit: C %
+  description: selectivity on carbon

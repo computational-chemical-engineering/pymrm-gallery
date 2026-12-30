@@ -1,0 +1,29 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (constants, plug flow, selectivities, dispersed bed, scores)"
+status: complete
+source:
+  authors: ["Riedel, T.", "Schaub, G.", "Jun, K.-W.", "Lee, K.-W."]
+  year: 2001
+  title: "Kinetics of CO2 Hydrogenation on a K-Promoted Fe Catalyst"
+  container: "Industrial & Engineering Chemistry Research 40(5), 1355-1363"
+  doi: 10.1021/ie000084k
+  access: >
+    The equations are those of the paper: Table 2 and Eq. 5 (p. 1356), Eq. 7 (p. 1357), Eqs. 8 and 9 (p. 1358),
+    Eqs. 12 to 14 (p. 1360), Table 4 and Eq. 15 (p. 1361). The bed with axial dispersion is the page's own, not the
+    paper's. The values are computed from these equations by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script c229_check_values.py (numpy and scipy: three reaction extents by Radau, selectivity by integration over the conversion, brentq, solve_bvp for the dispersed bed, Nelder-Mead for the refit; no pymrm, no page code), 2026-12-30"
+  date: 2026-12-30
+  estimated_error: "none beyond floating point for the closed-form rows; 1e-7 for the marches, 1e-6 for the dispersed bed, 3e-3 for the two refitted numbers"
+conditions: >
+  300 C, 1 MPa, feed H2/CO2/Ar 71.76/24.1/4.14 mol % unless the row name says otherwise. In the row names A0 is
+  "micromol only", A1 "micromol with the factor 3", A1n the same without the direct reaction, A2 the factor 3 on the
+  Fischer-Tropsch constant only, A3 its a and b divided by 3, A4 "dissertation constants", P the printed unit.
+notes: "242 rows; the script's output, unchanged. The rows rms_* and refit_* rest on the DIGITISED curves."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

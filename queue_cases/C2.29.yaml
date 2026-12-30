@@ -1,11 +1,14 @@
 id: C2.29
 section: C
-title: CO2 hydrogenation on K-promoted Fe (RWGS + FT)
 catalog_reference: Riedel et al., Industrial & Engineering Chemistry Research 40 (2001)
 priority: P1
 tier: T2
-structures: S1+S2
-status: needs-paper
+status: published
+title: "CO2 to hydrocarbons on iron (Riedel et al., 2001): how to read the printed rate constants"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-30 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (PAGE = PDF + 1354). RATE LAWS,
+  KEQ, CONSTANTS AND FEED PRINTED; RESULTS ARE FIGURES 2, 3, 4 AND 7, DIGITISED BY THE PLANNER. SECOND SOURCE: IGLESIAS GONZALEZ, DISSERTATION, KIT
+  2015 (OPEN ACCESS), TABLE K.18, WHICH REPRINTS CONSTANTS OF RIEDEL''S DISSERTATION (2002). THAT DISSERTATION IS NOT ON DISK AND NOT NEEDED.'
+structures: [S2, S3]
 reference:
   authors:
   - Riedel, T.
@@ -13,19 +16,17 @@ reference:
   - Jun, K.-W.
   - Lee, K.-W.
   year: 2001
-  title: Kinetics of CO2 Hydrogenation on a K-Promoted Fe Catalyst
-  container: Industrial & Engineering Chemistry Research 40 1355-1363
+  title: 'Kinetics of CO2 Hydrogenation on a K-Promoted Fe Catalyst'
+  container: Industrial & Engineering Chemistry Research 40(5), 1355-1363
   doi: 10.1021/ie000084k
 paper:
-  on_disk: null
+  on_disk: /home/eajfpeters/Zotero/data/storage/NWVQ3G42 (Riedel); /home/eajfpeters/Code/pymrm_suite/worktrees/gallery-p-notes/c229_iglesias-gonzalez-2015-thesis.pdf
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-30'
+blocker: null
+correction_search: 'Crossref by doi on 30 December 2026 (updated-by, filter=updates): none for 10.1021/ie000084k. Not found in Crossref is no
+  proof of absence. Web searches (9) for a remark on the unit or a factor: none found; read for it: Bruebach et al. 2022 (main text, not the
+  SI), Iglesias Gonzalez 2015 (all lines with Riedel); through a page summary only: two MDPI papers. Willauer 2013 and the Saeidi/Najari papers not read.'
+notes: 'The case file said structures S1+S2 and "PDF not on disk"; both changed. Issue number 5 added. Table 3 prints six literature constants that
+  are all 3.6 times a round number; their sources are not on disk, nothing is concluded.'
+updated: '2026-12-30'

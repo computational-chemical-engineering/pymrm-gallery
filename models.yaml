@@ -1337,6 +1337,7 @@ models:
     - A2.7
     - A2.2
     - D1.2
+    - C2.29
     note: >
       Experimentally validated, but read the caveat: gamma and beta were fitted by
       the authors to the same Figure 9 markers this page digitises, so the 11.75 %
@@ -4941,7 +4942,7 @@ models:
       least 0.242 <!-- claim: r4_R220_needed_lo --> mmol/(min g) at 220 C, and
       the largest rate measured there is 0.225 <!-- claim: r4_fig8_max_220 -->.
     page: pages/C2.7-yates-satterfield-fischer-tropsch/
-    related: [F2.3, C1.1, C2.13, C2.1, C2.22]
+    related: [F2.3, C1.1, C2.13, C2.1, C2.22, C2.29]
 
   - id: C2.13
     slug: voltz-co-propylene-oxidation
@@ -5254,7 +5255,7 @@ models:
       Heats and heat capacities are not printed; the page reads them from the
       NIST WebBook and tests the alternatives.
     page: pages/C2.5-vandenbussche-froment-methanol-co2-route/
-    related: [C2.1, C2.10, C1.1, C2.19, C2.4, D3.3, C2.21, C2.18]
+    related: [C2.1, C2.10, C1.1, C2.19, C2.4, D3.3, C2.21, C2.18, C2.29]
 
   - id: C2.19
     slug: franckaerts-froment-ethanol-dehydrogenation
@@ -5315,7 +5316,7 @@ models:
       container: "Chemical Engineering Science 58, 5195-5210"
       doi: 10.1016/j.ces.2003.08.014
     data: {tier: 2, method: table, status: complete, note: "Tables 2 to 5; Figs. 7, 8, 10, 12, 14 and 15 digitised"}
-    related: [F3.5, C2.25, A3.2, F3.1, F3.9]
+    related: [F3.5, C2.25, A3.2, F3.1, F3.9, C2.31]
 
   - id: C2.21
     slug: printed-rate-laws-co2-methanol-tube
@@ -5345,7 +5346,7 @@ models:
     note: >
       Read from the page images. Nestler et al. (2020), Chemical Engineering Journal 394, 124881, prints the constants of Graaf (1990) and Henkel (2011), which were
       not consulted. The Seidel law is used as corrected in Chemical Engineering Science 223, 115724 (2020).
-    related: [C2.4, C2.5, C2.19, D3.3, C2.18]
+    related: [C2.4, C2.5, C2.19, D3.3, C2.18, C2.29]
 
   - id: C2.22
     slug: todic-fischer-tropsch-carbon-balance
@@ -5395,7 +5396,7 @@ models:
       container: "Chemical Engineering Science 55, 5531-5543"
       doi: 10.1016/S0009-2509(00)00182-2
     data: {tier: 2, method: table, status: complete, note: "Bishnoi and Rochelle Table 4 (23 runs); Derks et al. 2006 (10.1016/j.ces.2006.07.009) Tables 3 to 9 (158 runs), read from a repository copy"}
-    related: [F3.1, F3.2, F3.3, F3.5, F3.6, A3.2, C2.24]
+    related: [F3.1, F3.2, F3.3, F3.5, F3.6, A3.2, C2.24, C2.31]
 
   - id: C2.26
     slug: girisuta-cellulose-levulinic-acid
@@ -5515,6 +5516,42 @@ models:
     data: {tier: 2, method: table, status: complete}
     related: [C2.26, C1.5, C2.19, C2.8, C2.27]
 
+  - id: C2.29
+    slug: riedel-co2-hydrogenation-iron-constants
+    title: "CO2 to hydrocarbons on iron (Riedel et al., 2001): how to read the printed rate constants"
+    description: >
+      Reverse water gas shift, Fischer-Tropsch synthesis and direct hydrogenation of CO2 on a potassium-promoted
+      iron catalyst in an isothermal plug-flow bed. The page finds a reading of the printed rate constants (micromol
+      instead of mol, and the two constants that form hydrocarbons times 3) that returns the curves the paper draws at 300 C, compares it
+      with a second set of constants, credited to the first author, shows that the same recipe overshoots at 330 and 360 C, and estimates what axial
+      dispersion does in the laboratory bed.
+    section: C
+    status: published
+    page: pages/C2.29-riedel-co2-hydrogenation-iron-constants/
+    tier: T2
+    priority: P1
+    structures: [S2, S3]
+    phases: [gas-solid]
+    reference:
+      authors: ["Riedel, T.", "Schaub, G.", "Jun, K.-W.", "Lee, K.-W."]
+      year: 2001
+      container: "Industrial & Engineering Chemistry Research 40(5), 1355-1363"
+      doi: 10.1021/ie000084k
+    reference_secondary:
+      authors: ["Iglesias González, M."]
+      year: 2015
+      container: "Dissertation, Karlsruhe Institute of Technology"
+      doi: 10.5445/IR/1000051662
+    predicts: [CO2 conversion and yields of CO and hydrocarbons against residence time, conversion loss by axial dispersion]
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, NumJac, newton, checks.observed_orders, checks.find_roots]
+    data: {tier: 4, method: digitised, status: complete, note: "Figs. 2, 3, 4 and 7 digitised by the planner; Table 4 and Table K.18 of the thesis as printed"}
+    note: >
+      Read in full from the page images (300 ppi). The residence times of the points at 330 and 360 C and the H2 and H2O
+      balances and the inlet flows after the fit are not printed. The factor 3 is what Eq. 9 gives when the reactions are written for three carbon
+      atoms (Fig. 5); written per carbon atom (Eqs. 2, 3) it agrees with the printed balances. At 360 C the paper's calculated values for the longest
+      bed and the run before it are close to those without the factor. Cause not established.
+    related: [C2.5, C2.21, C2.7, C2.30, D3.7, A2.5]
+
   - id: C2.30
     slug: ammonia-decomposition-plug-flow
     title: "Ammonia cracking in a plug-flow reactor: what the gas expansion does to a fitted rate constant"
@@ -5525,7 +5562,6 @@ models:
       Vecchione and Del Prete (2014) in the same reactor.
     section: C
     status: published
-    page: pages/C2.30-ammonia-decomposition-plug-flow/
     page: pages/C2.30-ammonia-decomposition-plug-flow/
     tier: T1
     priority: P1
@@ -5550,7 +5586,43 @@ models:
       as 1.5e-9 mol m-3 s-1 in four places; read as 1.5e9 kmol m-3 s-1 with pressures in Pa it gives 87.8 % at 400 C, 10 bar and
       2400 1/h, where the model point of its Fig. 5 stands at 86.7 % (DIGITISED); the condition of the second model point off equilibrium is not
       printed, and the three supplier points cannot be tested.
-    related: [C2.3, C2.19, C2.26, J4.6]
+    related: [C2.3, C2.19, C2.26, J4.6, C2.29]
+
+  - id: C2.31
+    slug: mea-co2-solubility-bicarbonate
+    title: "CO2 solubility in MEA at high loading: the formula of Gabrielsen et al. (2005) with bicarbonate added"
+    description: >
+      The explicit formula of Gabrielsen, Michelsen, Stenby and Kontogeorgis (2005) for the CO2 pressure over
+      monoethanolamine counts carbamate only, so its loading stays below 0.5 mol CO2 per mol amine. The page compares the
+      loading at a given pressure with five sets of measurements (at 12 kPa and 60 C over 30 wt% MEA, with solvent entering at a loading of 0.2, an absorber calculated with the formula
+      seems to need 8 <!-- claim: excess_min_60 --> to 9 <!-- claim: excess_inhouse_60 --> % more solvent than with three of the sets and 17
+      <!-- claim: excess_max_60 --> % more than with that of Jou et al.), adds the return of carbamate to bicarbonate with one more
+      equilibrium constant fitted as a function of temperature (two numbers), and shows in an isothermal countercurrent absorber what the difference does to the
+      least solvent rate and to the height.
+    section: C
+    status: published
+    page: pages/C2.31-mea-co2-solubility-bicarbonate/
+    tier: T1
+    priority: P1
+    structures: [S7]
+    phases: [gas-liquid]
+    reference:
+      authors: ["Gabrielsen, J.", "Michelsen, M. L.", "Stenby, E. H.", "Kontogeorgis, G. M."]
+      year: 2005
+      container: "Industrial & Engineering Chemistry Research 44, 3348-3354"
+      doi: 10.1021/ie048857i
+    reference_secondary:
+      authors: ["Tobiesen, F. A.", "Svendsen, H. F.", "Juliussen, O."]
+      year: 2007
+      container: "AIChE Journal 53, 846-865"
+      doi: 10.1002/aic.11133
+    predicts: [CO2 loading of an MEA solution at a given CO2 pressure, least solvent rate of a CO2 absorber, CO2 capture against solvent rate]
+    pymrm_api: [construct_div, construct_convflux_upwind, construct_coefficient_matrix, newton, checks.check_jacobian, checks.find_roots]
+    data: {tier: 4, method: digitised, status: complete, note: "Points of five data sets, four read from figures (Hoff 2003; Tobiesen et al. 2007) and one from the NIST ThermoML archive; Tables E1 and E2 of Tobiesen et al. as printed"}
+    note: >
+      Read from the page images. The paper prints its parameters but no measured pressure as a number. Its sentence on the
+      direction of the misfit (p. 3351) and its Fig. 3 point in opposite directions; the page follows the figure.
+    related: [C2.24, C2.25, F3.5, F3.9]
 
   - id: D1.1
     slug: froment-fixed-bed-ladder
@@ -6145,7 +6217,7 @@ models:
       Jess and Kern's simulation results and the pellet calculation with quantities derived
       from Post et al.'s microreactor experiments.
     page: pages/D3.7-jess-kern-ft-multitubular-runaway/
-    related: [D1.1, D2.2, D2.3, D3.5, C2.7, F2.3]
+    related: [D1.1, D2.2, D2.3, D3.5, C2.7, F2.3, C2.29]
 
   - id: D3.8
     slug: degroote-froment-cpox-adiabatic-reformer
@@ -7297,7 +7369,7 @@ models:
     pymrm_api: [construct_grad, construct_div, NumJac, newton, find_roots, observed_orders]
     data: {tier: 6, method: table, status: complete}
     page: pages/F3.5-co2-amine-absorption/
-    related: [F3.1, F3.2, A4.9, J4.8, C2.25, C2.24, F3.9, J3.23]
+    related: [F3.1, F3.2, A4.9, J4.8, C2.25, C2.24, F3.9, J3.23, C2.31]
 
   - id: F3.1
     slug: hatta-regimes
@@ -7528,7 +7600,7 @@ models:
       container: "Industrial & Engineering Chemistry Research 43 4908-4921"
       doi: 10.1021/ie034325a
     data: {tier: 4, method: digitised}
-    related: [A3.15, C2.24, F3.1, F3.5, H1.3]
+    related: [A3.15, C2.24, F3.1, F3.5, H1.3, C2.31]
 
   # ---------------------------------------------------------------- section G
   - id: G1.1

@@ -1,0 +1,40 @@
+dataset_id: dugas-rochelle-2011-7m-mea
+title: Equilibrium CO2 pressure over 7 mol/kg MEA from Dugas and Rochelle (2011), as recorded in the NIST ThermoML archive
+status: complete
+source:
+  authors:
+  - Dugas, R. E.
+  - Rochelle, G. T.
+  year: 2011
+  title: CO2 Absorption Rate into Concentrated Aqueous Monoethanolamine and Piperazine
+  container: Journal of Chemical & Engineering Data 56 2187-2195
+  doi: 10.1021/je101234t
+  access: "NIST/TRC ThermoML archive, https://trc.nist.gov/ThermoML/10.1021/je101234t.html (open). The article itself was not consulted. Cite with the article: NIST/TRC ThermoML Archive, doi 10.18434/mds2-2422"
+  licence: 12 numerical values (facts) out of 50; the record itself is not stored here
+acquisition:
+  method: table
+  figure: ThermoML record, data set 1 (50 points); the 12 points at 7 mol MEA per kg water
+  tool: the JSON record of the archive
+  procedure: All 12 rows (temperature, two molalities, pressure) compared with the JSON file of the archive and found equal.
+  resolution: as printed in the record
+  estimated_error: expanded uncertainty of each pressure in the last column, as assessed by the compiler of the record
+  completeness: 12 of 50 points; the others are at 9, 11 and 13 mol/kg
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+conditions: 7 mol MEA per kg water (29.95 wt%)
+columns:
+- name: T_K
+  unit: K
+  description: temperature
+- name: m_CO2_mol_per_kg
+  unit: mol/kg water
+  description: CO2 molality
+- name: m_MEA_mol_per_kg
+  unit: mol/kg water
+  description: MEA molality
+- name: p_CO2_kPa
+  unit: kPa
+  description: equilibrium CO2 partial pressure
+- name: U95_kPa
+  unit: kPa
+  description: expanded uncertainty of the pressure, 95 %, as assessed by the compiler of the record

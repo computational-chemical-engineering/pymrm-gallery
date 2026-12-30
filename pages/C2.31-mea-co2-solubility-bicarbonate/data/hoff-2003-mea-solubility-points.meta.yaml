@@ -1,0 +1,43 @@
+dataset_id: hoff-2003-mea-solubility-points
+title: CO2 pressure over MEA solutions from Lee et al. (1976, J. Appl. Chem. Biotechnol. 26, 541), Jou et al. (1995) and Shen and Li (1992), as drawn by Hoff (2003)
+status: complete
+source:
+  authors:
+  - Hoff, K. A.
+  year: 2003
+  title: Modeling and Experimental Study of Carbon Dioxide Absorption in a Membrane Contactor (Dr. Ing. thesis)
+  container: Norwegian University of Science and Technology, Trondheim
+  url: https://hdl.handle.net/11250/248056
+  access: Openly available from the university archive.
+  licence: not stated (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Figs. 4.5, 4.7 and 4.13, printed pages 74, 75 and 78 (PDF pages 88, 89 and 92)
+  tool: pdftocairo (vector graphics to SVG) and a Python script (dig_hoff.py, svgp.py, kept in the private notes)
+  procedure: Centre of each marker path between the axis lines; triangles by the mean of their corners. The two temperatures drawn with
+    closed symbols in one path are separated by the pressure ladder (Lee) or by the legend shape (Shen and Li).
+  resolution: 0.01 pt = 2e-5 decade in the loading
+  estimated_error: 0.0005 in the loading and 1 % in the pressure (0.3 kPa for Shen and Li, read on a linear axis)
+  completeness: All markers of the three figures. The original papers were not consulted. The article of Lee et al. is the one in Hoff's reference list (J. Appl. Chem. Biotechnol. 26, 541-549); Gabrielsen et al. cite another article of the same authors and year (Can. J. Chem. Eng. 54, 214).
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+conditions: 15 wt% (Lee) and 30 wt% (Jou, Shen and Li) MEA, 25 to 80 C
+columns:
+- name: source
+  unit: '-'
+  description: original source of the measurement
+- name: MEA_wt_percent
+  unit: wt%
+  description: MEA in the CO2-free solution
+- name: T_C
+  unit: C
+  description: temperature
+- name: loading
+  unit: mol CO2/mol MEA
+  description: loading
+- name: p_CO2_kPa
+  unit: kPa
+  description: equilibrium CO2 partial pressure
+- name: figure
+  unit: '-'
+  description: figure of the thesis

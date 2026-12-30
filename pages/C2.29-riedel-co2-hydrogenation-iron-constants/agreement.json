@@ -1,0 +1,974 @@
+{
+  "page": "C2.29",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "unit_ratio": {
+      "kind": "bound",
+      "value": 56289.87268191542,
+      "min": 10000.0,
+      "basis": "chosen",
+      "note": "inlet rate over CO2 fed per gram at 0.042 g s/cm3"
+    },
+    "X_printed_unit_short": {
+      "kind": "value",
+      "value": 96.51192519527518,
+      "rtol": 1e-05
+    },
+    "worst_factor3": {
+      "kind": "bound",
+      "value": 1.6653258914462965,
+      "max": 2.5,
+      "basis": "chosen",
+      "note": "points rms, worst of six DIGITISED curves, 300 C"
+    },
+    "all_factor3": {
+      "kind": "value",
+      "value": 0.9781037651224234,
+      "rtol": 1e-05
+    },
+    "worst_factor3_read_high": {
+      "kind": "bound",
+      "value": 1.6974918666588181,
+      "max": 2.5,
+      "basis": "chosen",
+      "note": "the same with every point moved by its reading error"
+    },
+    "worst_micromol": {
+      "kind": "bound",
+      "value": 12.846642489862099,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "worst of six DIGITISED curves"
+    },
+    "all_micromol": {
+      "kind": "bound",
+      "value": 9.06968063303089,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "all six DIGITISED curves"
+    },
+    "worst_dissertation": {
+      "kind": "bound",
+      "value": 1.5421339436967374,
+      "max": 2.5,
+      "basis": "chosen",
+      "note": "worst of six DIGITISED curves"
+    },
+    "single_count": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.3579481184320211,
+      "min_margin": 0.05,
+      "note": "of ten constants refitted alone, and the three k together, 300 C"
+    },
+    "single_ft": {
+      "kind": "value",
+      "value": 3.042991445938951,
+      "rtol": 0.001
+    },
+    "single_next": {
+      "kind": "value",
+      "value": 6.251962571546942,
+      "rtol": 0.001
+    },
+    "free_unit": {
+      "kind": "bound",
+      "value": 0.9681593571427194,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "refitted unit in 1e-6"
+    },
+    "free_unit_min": {
+      "kind": "bound",
+      "value": 0.9424444175865925,
+      "min": 0.9,
+      "basis": "chosen",
+      "note": "lowest with one curve left out"
+    },
+    "free_unit_max": {
+      "kind": "bound",
+      "value": 1.014822853122373,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "highest with one curve left out"
+    },
+    "free_factor": {
+      "kind": "bound",
+      "value": 3.0531499040466894,
+      "min": 2.7,
+      "max": 3.4,
+      "basis": "chosen",
+      "note": "refitted factor on both hydrocarbon constants"
+    },
+    "free_factor_min": {
+      "kind": "bound",
+      "value": 2.929697920178408,
+      "min": 2.7,
+      "basis": "chosen",
+      "note": "lowest with one curve left out"
+    },
+    "free_factor_max": {
+      "kind": "bound",
+      "value": 3.1207902599790764,
+      "max": 3.4,
+      "basis": "chosen",
+      "note": "highest with one curve left out"
+    },
+    "k18_shift_min": {
+      "kind": "bound",
+      "value": 0.9044023996354644,
+      "min": 0.9,
+      "basis": "chosen",
+      "note": "Table K.18 over Table 4 in micromol, three temperatures"
+    },
+    "k18_shift_max": {
+      "kind": "bound",
+      "value": 0.9600719725023261,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "the same, largest"
+    },
+    "k18_ft_min": {
+      "kind": "bound",
+      "value": 2.8474376012171185,
+      "min": 2.7,
+      "basis": "chosen",
+      "note": "Fischer-Tropsch, smallest of three temperatures"
+    },
+    "k18_ft_max": {
+      "kind": "bound",
+      "value": 2.8843282340829295,
+      "max": 3.1,
+      "basis": "chosen",
+      "note": "Fischer-Tropsch, largest"
+    },
+    "bed_ratio_factor3": {
+      "kind": "bound",
+      "value": 2.7090250881076066,
+      "min": 2.5,
+      "max": 2.8,
+      "basis": "chosen",
+      "note": "catalyst for 45 %, micromol only over factor 3"
+    },
+    "bed_ratio_dissertation": {
+      "kind": "bound",
+      "value": 2.600278567241038,
+      "min": 2.5,
+      "max": 2.8,
+      "basis": "chosen",
+      "note": "the same over the dissertation constants"
+    },
+    "X_micromol_300": {
+      "kind": "value",
+      "value": 38.91189288741921,
+      "rtol": 1e-05
+    },
+    "X_micromol_330": {
+      "kind": "value",
+      "value": 50.02937693551323,
+      "rtol": 1e-05
+    },
+    "X_micromol_360": {
+      "kind": "value",
+      "value": 60.61928163635384,
+      "rtol": 1e-05
+    },
+    "X_factor3_300": {
+      "kind": "value",
+      "value": 48.96594110632279,
+      "rtol": 1e-05
+    },
+    "X_factor3_330": {
+      "kind": "value",
+      "value": 60.56024345604044,
+      "rtol": 1e-05
+    },
+    "X_factor3_360": {
+      "kind": "value",
+      "value": 70.54882177958102,
+      "rtol": 1e-05
+    },
+    "X_dissertation_300": {
+      "kind": "value",
+      "value": 48.55146729897379,
+      "rtol": 1e-05
+    },
+    "X_dissertation_330": {
+      "kind": "value",
+      "value": 60.08102427480109,
+      "rtol": 1e-05
+    },
+    "X_dissertation_360": {
+      "kind": "value",
+      "value": 70.06868188313138,
+      "rtol": 1e-05
+    },
+    "X_measured_360": {
+      "kind": "value",
+      "value": 55.8673,
+      "rtol": 1e-05
+    },
+    "X_measured7_360": {
+      "kind": "value",
+      "value": 54.902,
+      "rtol": 1e-05
+    },
+    "X_drawn_360": {
+      "kind": "value",
+      "value": 59.1861,
+      "rtol": 1e-05
+    },
+    "over_330": {
+      "kind": "bound",
+      "value": 8.29532427480109,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "lower of two readings minus DIGITISED Fig. 2"
+    },
+    "over_360": {
+      "kind": "bound",
+      "value": 14.201381883131376,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "lower of two readings minus DIGITISED Fig. 2"
+    },
+    "drawn360_micromol": {
+      "kind": "bound",
+      "value": 1.4331816363538152,
+      "max": 2.5,
+      "basis": "chosen",
+      "note": "largest gap to two DIGITISED points of Fig. 7 at 15 and 21.4"
+    },
+    "drawn360_factor3": {
+      "kind": "bound",
+      "value": 10.001890542160353,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "smallest excess over the same two points"
+    },
+    "ft_mult_300": {
+      "kind": "value",
+      "value": 3.2676718024414746,
+      "rtol": 1e-05
+    },
+    "ft_mult_330": {
+      "kind": "value",
+      "value": 2.2463477151727593,
+      "rtol": 1e-05
+    },
+    "ft_mult_360": {
+      "kind": "value",
+      "value": 0.8608209841144482,
+      "rtol": 1e-05
+    },
+    "assign_360_micromol": {
+      "kind": "value",
+      "value": 0.9512091263954827,
+      "rtol": 1e-05
+    },
+    "assign_360_factor3": {
+      "kind": "value",
+      "value": 4.568970798110102,
+      "rtol": 1e-05
+    },
+    "X_E20_330": {
+      "kind": "value",
+      "value": 55.56937948058338,
+      "rtol": 1e-05
+    },
+    "X_E20_360": {
+      "kind": "value",
+      "value": 61.4569311686058,
+      "rtol": 1e-05
+    },
+    "X_propane_300": {
+      "kind": "value",
+      "value": 47.90542379976076,
+      "rtol": 1e-05
+    },
+    "X_propane_360": {
+      "kind": "value",
+      "value": 67.86846371435924,
+      "rtol": 1e-05
+    },
+    "direct_min": {
+      "kind": "bound",
+      "value": 5.600449950482093,
+      "min": 4.00838,
+      "basis": "chosen",
+      "note": "above the lower end of the DIGITISED error bar"
+    },
+    "direct_max": {
+      "kind": "bound",
+      "value": 6.96511387759592,
+      "max": 7.7338,
+      "basis": "chosen",
+      "note": "below the upper end of the DIGITISED error bar"
+    },
+    "S_no_direct": {
+      "kind": "value",
+      "value": 6.130149057313885,
+      "rtol": 1e-05
+    },
+    "S_micromol": {
+      "kind": "value",
+      "value": 2.153711194874197,
+      "rtol": 1e-05
+    },
+    "S_initial": {
+      "kind": "bound",
+      "value": 0.13639933221659142,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "C %, closed form at zero conversion"
+    },
+    "Bo_low_flow": {
+      "kind": "bound",
+      "value": 20.796068907431113,
+      "max": 50.0,
+      "basis": "chosen",
+      "note": "largest of beds of 8, 15 and 32 cm at 7 cm3/min"
+    },
+    "Bo_high_flow": {
+      "kind": "bound",
+      "value": 413.23907766785237,
+      "max": 800.0,
+      "basis": "chosen",
+      "note": "32 cm at 140 cm3/min, an upper bound"
+    },
+    "loss_base": {
+      "kind": "bound",
+      "value": 1.8277531991953708,
+      "min": 1.0,
+      "max": 2.5,
+      "basis": "chosen",
+      "note": "points, bed of 30 cm"
+    },
+    "loss_27": {
+      "kind": "value",
+      "value": 1.985819609771788,
+      "rtol": 0.0001
+    },
+    "loss_33": {
+      "kind": "value",
+      "value": 1.6940668059750195,
+      "rtol": 0.0001
+    },
+    "disp_order_min": {
+      "kind": "bound",
+      "value": 0.9586278909134375,
+      "min": 0.95,
+      "basis": "theory",
+      "note": "first order upwind, self-convergence"
+    },
+    "disp_order_max": {
+      "kind": "bound",
+      "value": 1.0117866214522144,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "first order upwind, self-convergence"
+    },
+    "disp_finest": {
+      "kind": "bound",
+      "value": 0.001177058528484931,
+      "min": 1e-09,
+      "basis": "tolerance",
+      "note": "finest grid difference, over 1e3 times round-off"
+    },
+    "disp_gap": {
+      "kind": "bound",
+      "value": 0.00034054738706856824,
+      "max": 0.0005,
+      "basis": "tolerance",
+      "note": "points, Richardson limit against collocation"
+    },
+    "routes_gap": {
+      "kind": "bound",
+      "value": 1.2491652157109456e-10,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "six flows against three extents"
+    },
+    "selectivity_gap": {
+      "kind": "bound",
+      "value": 8.497889059100316e-10,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "march in conversion against march in time"
+    },
+    "carbon_gap": {
+      "kind": "bound",
+      "value": 9.237055564881302e-14,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "points, conversion minus yields"
+    },
+    "shift_eq_300": {
+      "kind": "value",
+      "value": 23.395379061187743,
+      "rtol": 1e-05
+    },
+    "within_10_percent": {
+      "kind": "exact",
+      "value": 23,
+      "margin": 0.06716138292537277,
+      "min_margin": 0.02,
+      "note": "of 26 DIGITISED points of Fig. 7"
+    },
+    "within_15_percent": {
+      "kind": "exact",
+      "value": 26,
+      "margin": 0.10874957372825356,
+      "min_margin": 0.02,
+      "note": "of 26 DIGITISED points of Fig. 7"
+    },
+    "beyond_10_least_moved": {
+      "kind": "bound",
+      "value": 6.87448084910014,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "%, deviation of the point beyond 10 % that moves most when both values move by the DIGITISED reading error"
+    },
+    "excess_factor3_330": {
+      "kind": "value",
+      "value": 8.77454345604044,
+      "rtol": 1e-05
+    },
+    "excess_factor3_360": {
+      "kind": "value",
+      "value": 14.681521779581018,
+      "rtol": 1e-05
+    },
+    "gap_330_factor3": {
+      "kind": "value",
+      "value": 2.865343456040442,
+      "rtol": 1e-05
+    },
+    "gap_330_micromol": {
+      "kind": "value",
+      "value": 7.66552306448677,
+      "rtol": 1e-05
+    },
+    "inlet_ratio_330": {
+      "kind": "value",
+      "value": 2.7651562666475438,
+      "rtol": 0.0001
+    },
+    "inlet_ratio_360": {
+      "kind": "value",
+      "value": 2.3104452696869977,
+      "rtol": 0.0001
+    },
+    "inlet_flow_330": {
+      "kind": "value",
+      "value": 1.2966651809182093,
+      "rtol": 0.0001
+    },
+    "inlet_flow_360": {
+      "kind": "value",
+      "value": 2.8875869269522876,
+      "rtol": 0.0001
+    },
+    "ft_mult_feed_low_300": {
+      "kind": "value",
+      "value": 3.935217624680471,
+      "rtol": 0.0001
+    },
+    "ft_mult_feed_low_330": {
+      "kind": "value",
+      "value": 2.7792103155567762,
+      "rtol": 0.0001
+    },
+    "ft_mult_feed_low_360": {
+      "kind": "value",
+      "value": 1.0639559973699824,
+      "rtol": 0.0001
+    },
+    "ft_mult_feed_high_300": {
+      "kind": "value",
+      "value": 2.7601368338807024,
+      "rtol": 0.0001
+    },
+    "ft_mult_feed_high_330": {
+      "kind": "value",
+      "value": 1.8578625804380824,
+      "rtol": 0.0001
+    },
+    "ft_mult_feed_high_360": {
+      "kind": "value",
+      "value": 0.7125697007301198,
+      "rtol": 0.0001
+    },
+    "feed_gain_300": {
+      "kind": "value",
+      "value": 1.56617268999306,
+      "rtol": 0.0001
+    },
+    "a_direct_thesis": {
+      "kind": "value",
+      "value": 60.0,
+      "rtol": 1e-05
+    },
+    "a_direct_paper": {
+      "kind": "value",
+      "value": 90.0,
+      "rtol": 1e-05
+    },
+    "k_direct_330_read": {
+      "kind": "value",
+      "value": 1.97e-09,
+      "rtol": 1e-05
+    },
+    "inlet_ratio_all": {
+      "kind": "value",
+      "value": 8.901396833243696,
+      "rtol": 0.001
+    },
+    "inlet_flow_all": {
+      "kind": "value",
+      "value": 5.133847092096415,
+      "rtol": 0.001
+    },
+    "inlet_pair_ratio_5": {
+      "kind": "value",
+      "value": 2.9197522603082704,
+      "rtol": 0.0001
+    },
+    "inlet_pair_ratio_20": {
+      "kind": "value",
+      "value": 4.16987780782821,
+      "rtol": 0.0001
+    },
+    "inlet_pair_scale_5": {
+      "kind": "value",
+      "value": 2.870188835132866,
+      "rtol": 0.0001
+    },
+    "inlet_pair_scale_20": {
+      "kind": "value",
+      "value": 1.018645706951717,
+      "rtol": 0.0001
+    },
+    "excess_factor3_300": {
+      "kind": "value",
+      "value": 3.0475411063227895,
+      "rtol": 1e-05
+    },
+    "inlet_ratio_worst": {
+      "kind": "bound",
+      "value": 14.908195894780091,
+      "min": 2.5,
+      "basis": "chosen",
+      "note": "points rms, worst of six DIGITISED curves, ratio H2/CO2 refitted without the factor"
+    },
+    "inlet_flow_worst": {
+      "kind": "bound",
+      "value": 9.829844622419898,
+      "min": 2.5,
+      "basis": "chosen",
+      "note": "points rms, worst of six DIGITISED curves, ratio and residence time scale refitted without the factor"
+    },
+    "assign_360_micromol_wo": {
+      "kind": "value",
+      "value": 0.8445493879562125,
+      "rtol": 1e-05
+    },
+    "assign_360_factor3_wo": {
+      "kind": "value",
+      "value": 1.684092873415647,
+      "rtol": 1e-05
+    },
+    "pair_worst": {
+      "kind": "bound",
+      "value": 1.9694000329807884,
+      "max": 2.5,
+      "basis": "chosen",
+      "note": "points rms, worst of six DIGITISED curves, pair of constants other than k_FT"
+    },
+    "pair_all": {
+      "kind": "value",
+      "value": 1.5037910298551338,
+      "rtol": 1e-05
+    },
+    "S_no_direct_micromol": {
+      "kind": "value",
+      "value": 2.1043514213670673,
+      "rtol": 1e-05
+    },
+    "ft_mult_fig3_300": {
+      "kind": "value",
+      "value": 2.794170669519836,
+      "rtol": 1e-05
+    },
+    "k18_direct_min": {
+      "kind": "bound",
+      "value": 2.6846949265460025,
+      "min": 2.5,
+      "basis": "chosen",
+      "note": "direct constant, Table K.18 over Table 4 in micromol, smallest of three temperatures"
+    },
+    "k18_direct_max": {
+      "kind": "bound",
+      "value": 2.763904725369501,
+      "max": 3.1,
+      "basis": "chosen",
+      "note": "the same, largest"
+    }
+  },
+  "quoted": {
+    "X_factor3_300": [
+      "49"
+    ],
+    "X_micromol_300": [
+      "39"
+    ],
+    "excess_factor3_330": [
+      "9"
+    ],
+    "excess_factor3_360": [
+      "15"
+    ],
+    "excess_factor3_300": [
+      "3"
+    ]
+  },
+  "breaks": {
+    "unit_ratio": [
+      "printed numbers taken as micromol"
+    ],
+    "X_printed_unit_short": [
+      "printed numbers taken as micromol"
+    ],
+    "worst_factor3": [
+      "equilibrium constant inverted (factor 3)"
+    ],
+    "all_factor3": [
+      "equilibrium constant inverted (factor 3)"
+    ],
+    "worst_factor3_read_high": [
+      "equilibrium constant inverted (factor 3)"
+    ],
+    "X_factor3_300": [
+      "equilibrium constant inverted (factor 3)"
+    ],
+    "X_factor3_330": [
+      "equilibrium constant inverted (factor 3)"
+    ],
+    "X_factor3_360": [
+      "equilibrium constant inverted (factor 3)"
+    ],
+    "worst_micromol": [
+      "factor 3 put into 'micromol only'"
+    ],
+    "all_micromol": [
+      "factor 3 put into 'micromol only'"
+    ],
+    "X_micromol_300": [
+      "factor 3 put into 'micromol only'"
+    ],
+    "X_micromol_330": [
+      "factor 3 put into 'micromol only'"
+    ],
+    "X_micromol_360": [
+      "factor 3 put into 'micromol only'"
+    ],
+    "gap_330_factor3": [
+      "the two readings exchanged at 330 \u00b0C"
+    ],
+    "gap_330_micromol": [
+      "factor 3 put into 'micromol only'",
+      "the two readings exchanged at 330 \u00b0C"
+    ],
+    "worst_dissertation": [
+      "dissertation hydrocarbon constants divided by 3"
+    ],
+    "bed_ratio_factor3": [
+      "bed size with the factor 3 on the direct reaction only"
+    ],
+    "bed_ratio_dissertation": [
+      "dissertation hydrocarbon constants divided by 3"
+    ],
+    "X_dissertation_300": [
+      "dissertation hydrocarbon constants divided by 3"
+    ],
+    "X_dissertation_330": [
+      "dissertation hydrocarbon constants divided by 3"
+    ],
+    "X_dissertation_360": [
+      "dissertation hydrocarbon constants divided by 3"
+    ],
+    "single_count": [
+      "single refits started from the factor 3"
+    ],
+    "single_ft": [
+      "single refits started from the factor 3"
+    ],
+    "single_next": [
+      "single refits started from the factor 3"
+    ],
+    "free_unit": [
+      "free refit with the gas volume at 300 \u00b0C",
+      "free refit with the equilibrium constant inverted",
+      "free refit with the gas volume at 0.2 MPa"
+    ],
+    "free_unit_min": [
+      "free refit with the gas volume at 300 \u00b0C",
+      "free refit with the equilibrium constant inverted"
+    ],
+    "free_unit_max": [
+      "free refit with the gas volume at 0.2 MPa"
+    ],
+    "free_factor": [
+      "free refit with the equilibrium constant inverted",
+      "free refit with k_FT already 4 times larger"
+    ],
+    "free_factor_min": [
+      "free refit with k_FT already 4 times larger"
+    ],
+    "free_factor_max": [
+      "free refit with the equilibrium constant inverted"
+    ],
+    "k18_shift_min": [
+      "kg taken as 1100 g"
+    ],
+    "k18_shift_max": [
+      "Pa to MPa without the g per kg"
+    ],
+    "k18_ft_min": [
+      "kg taken as 1100 g"
+    ],
+    "k18_ft_max": [
+      "Pa to MPa without the g per kg"
+    ],
+    "k18_direct_min": [
+      "kg taken as 1100 g"
+    ],
+    "k18_direct_max": [
+      "Pa to MPa without the g per kg"
+    ],
+    "over_330": [
+      "overshoot computed with the micromol only"
+    ],
+    "over_360": [
+      "overshoot computed with the micromol only"
+    ],
+    "X_measured_360": [
+      "measured and drawn values taken from the 330 \u00b0C run"
+    ],
+    "X_measured7_360": [
+      "measured and drawn values taken from the 330 \u00b0C run"
+    ],
+    "X_drawn_360": [
+      "measured and drawn values taken from the 330 \u00b0C run"
+    ],
+    "drawn360_micromol": [
+      "the two readings exchanged at 360 \u00b0C"
+    ],
+    "drawn360_factor3": [
+      "the two readings exchanged at 360 \u00b0C",
+      "activation energy 20 kJ/mol in the factor 3"
+    ],
+    "assign_360_micromol": [
+      "the two readings exchanged at 360 \u00b0C"
+    ],
+    "assign_360_factor3": [
+      "the two readings exchanged at 360 \u00b0C"
+    ],
+    "assign_360_micromol_wo": [
+      "the two readings exchanged at 360 \u00b0C"
+    ],
+    "assign_360_factor3_wo": [
+      "the two readings exchanged at 360 \u00b0C"
+    ],
+    "ft_mult_300": [
+      "multiplier for the measured instead of the drawn value"
+    ],
+    "ft_mult_330": [
+      "multiplier for the measured instead of the drawn value"
+    ],
+    "ft_mult_360": [
+      "multiplier for the measured instead of the drawn value"
+    ],
+    "X_E20_330": [
+      "activation energy 30 instead of 20 kJ/mol"
+    ],
+    "X_E20_360": [
+      "activation energy 30 instead of 20 kJ/mol"
+    ],
+    "X_propane_300": [
+      "propane variant with 2 H2 per C"
+    ],
+    "X_propane_360": [
+      "propane variant with 2 H2 per C"
+    ],
+    "direct_min": [
+      "no factor in the test without the direct reaction"
+    ],
+    "direct_max": [
+      "factor 6 in the test without the direct reaction"
+    ],
+    "S_no_direct": [
+      "no factor in the test without the direct reaction"
+    ],
+    "S_initial": [
+      "direct constant 100 times larger"
+    ],
+    "S_no_direct_micromol": [
+      "factor 3 put into the reading without the factor, test without the direct reaction"
+    ],
+    "S_micromol": [
+      "selectivity of 'micromol only' with the factor 3"
+    ],
+    "Bo_low_flow": [
+      "particle Peclet number 2, as the paper states"
+    ],
+    "Bo_high_flow": [
+      "particle Peclet number 2, as the paper states"
+    ],
+    "loss_base": [
+      "particle Peclet number 2, as the paper states",
+      "Dirichlet inlet in the finite volumes only"
+    ],
+    "loss_27": [
+      "particle Peclet number 2, as the paper states",
+      "Dirichlet inlet in the finite volumes only"
+    ],
+    "loss_33": [
+      "particle Peclet number 2, as the paper states",
+      "Dirichlet inlet in the finite volumes only"
+    ],
+    "disp_order_min": [
+      "particle Peclet number 2, as the paper states",
+      "Dirichlet inlet in the finite volumes only",
+      "refinement ratio 2 read as 2.5"
+    ],
+    "disp_order_max": [
+      "Dirichlet inlet in the finite volumes only",
+      "levels 200, 400, 600 read as doublings"
+    ],
+    "disp_finest": [
+      "grid study at a residence time of 1e-9 g s/cm3"
+    ],
+    "disp_gap": [
+      "Dirichlet inlet in the finite volumes only",
+      "levels 200, 400, 600 read as doublings"
+    ],
+    "within_10_percent": [
+      "agreement counted within 8 % instead of 10 %"
+    ],
+    "routes_gap": [
+      "7/3 H2 per C in the second route only"
+    ],
+    "selectivity_gap": [
+      "7/3 H2 per C in the second route only"
+    ],
+    "carbon_gap": [
+      "hydrocarbon counted with 2 carbon atoms"
+    ],
+    "shift_eq_300": [
+      "H2/CO2 = 2 in the shift equilibrium"
+    ],
+    "inlet_ratio_330": [
+      "inlet roots with the micromol only instead of the factor 3"
+    ],
+    "inlet_ratio_360": [
+      "inlet roots with the micromol only instead of the factor 3"
+    ],
+    "inlet_flow_330": [
+      "inlet roots with the micromol only instead of the factor 3"
+    ],
+    "inlet_flow_360": [
+      "inlet roots with the micromol only instead of the factor 3"
+    ],
+    "ft_mult_feed_low_300": [
+      "sensitivity: H2/CO2 spread of 10 % instead of 5 %"
+    ],
+    "ft_mult_feed_low_330": [
+      "sensitivity: H2/CO2 spread of 10 % instead of 5 %"
+    ],
+    "ft_mult_feed_low_360": [
+      "sensitivity: H2/CO2 spread of 10 % instead of 5 %"
+    ],
+    "ft_mult_feed_high_300": [
+      "sensitivity: H2/CO2 spread of 10 % instead of 5 %"
+    ],
+    "ft_mult_feed_high_330": [
+      "sensitivity: H2/CO2 spread of 10 % instead of 5 %"
+    ],
+    "ft_mult_feed_high_360": [
+      "sensitivity: H2/CO2 spread of 10 % instead of 5 %"
+    ],
+    "feed_gain_300": [
+      "sensitivity: H2/CO2 spread of 10 % instead of 5 %"
+    ],
+    "inlet_ratio_all": [
+      "inlet refit with the factor 3 already in"
+    ],
+    "inlet_flow_all": [
+      "inlet refit with the factor 3 already in"
+    ],
+    "inlet_ratio_worst": [
+      "inlet refit with the factor 3 already in"
+    ],
+    "inlet_flow_worst": [
+      "inlet refit with the factor 3 already in"
+    ],
+    "a_direct_thesis": [
+      "Table K.18 taken as printed: a of the direct reaction 90 and its constant at 330 \u00b0C 19.7e-9"
+    ],
+    "a_direct_paper": [
+      "Table 4 with the water constant a of the direct reaction as in Table K.18"
+    ],
+    "k_direct_330_read": [
+      "Table K.18 taken as printed: a of the direct reaction 90 and its constant at 330 \u00b0C 19.7e-9"
+    ],
+    "inlet_pair_ratio_5": [
+      "inlet pairs per run with the factor 3 already in"
+    ],
+    "inlet_pair_ratio_20": [
+      "inlet pairs per run with the factor 3 already in"
+    ],
+    "inlet_pair_scale_5": [
+      "inlet pairs per run with the factor 3 already in"
+    ],
+    "inlet_pair_scale_20": [
+      "inlet pairs per run with the factor 3 already in"
+    ],
+    "excess_factor3_330": [
+      "excess over the measured value computed with the micromol only"
+    ],
+    "excess_factor3_360": [
+      "excess over the measured value computed with the micromol only"
+    ],
+    "excess_factor3_300": [
+      "excess over the measured value computed with the micromol only"
+    ],
+    "pair_worst": [
+      "pair of constants with both multipliers left at 1"
+    ],
+    "pair_all": [
+      "pair of constants with both multipliers left at 1"
+    ],
+    "beyond_10_least_moved": [
+      "reading error of Fig. 7 taken as zero"
+    ],
+    "within_15_percent": [
+      "agreement counted within 12 % instead of 15 %"
+    ],
+    "ft_mult_fig3_300": [
+      "multiplier for the end of Fig. 3 taken to return the measured value"
+    ]
+  },
+  "rows": {
+    "defined": 45,
+    "recorded": 45
+  }
+}

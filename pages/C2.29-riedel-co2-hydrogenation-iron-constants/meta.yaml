@@ -1,0 +1,91 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: C2.29
+slug: riedel-co2-hydrogenation-iron-constants
+title: "CO2 to hydrocarbons on iron (Riedel et al., 2001): how to read the printed rate constants"
+section: C
+status: published
+tier: T2
+priority: P1
+structures: [S2, S3]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Riedel, T.", "Schaub, G.", "Jun, K.-W.", "Lee, K.-W."]
+  year: 2001
+  title: "Kinetics of CO2 Hydrogenation on a K-Promoted Fe Catalyst"
+  container: "Industrial & Engineering Chemistry Research 40(5), 1355-1363"
+  doi: "10.1021/ie000084k"
+  note: >
+    Read from the page images (journal page = PDF page + 1354): Table 2 and Eq. 5 (p. 1356), conditions and
+    Eq. 7 (p. 1357), Eqs. 8 and 9 and Fig. 2 (p. 1358), Figs. 3 to 5 (p. 1359), Eqs. 12-14 and Fig. 6 (p. 1360),
+    Table 4, Eq. 15 and Fig. 7 (p. 1361), Nomenclature (p. 1362). No PDF and no page image is stored in the repository.
+
+reference_secondary:
+  authors: ["Iglesias González, M."]
+  year: 2015
+  title: "Gaseous Hydrocarbon Synfuels from H2/CO2 based on Renewable Electricity"
+  container: "Dissertation, Karlsruhe Institute of Technology"
+  doi: "10.5445/IR/1000051662"
+  note: "Table K.18 (p. 252): constants credited to Riedel (2002) in the caption and to Riedel et al. (2001) in the text (p. 251)."
+
+also_read:
+  - authors: ["Brübach, L.", "Hodonj, D.", "Pfeifer, P."]
+    year: 2022
+    container: "Industrial & Engineering Chemistry Research 61, 1644"
+    note: >
+      Article and supporting information. Refits the form of the 2001 model, without the direct reaction, to its own
+      data (article p. 1651; supporting information p. S-9 and Table S5). It does not mention Table 4 of 2001.
+
+origin_not_consulted:
+  - authors: ["Riedel, T."]
+    year: 2002
+    container: "Dissertation, Karlsruhe, as cited by Iglesias González (2015)"
+    note: "Not available; its constants are read second hand from Table K.18."
+  - authors: ["Willauer, H. D."]
+    year: 2013
+    container: "Journal of CO2 Utilization 3-4, 56"
+    note: "Not available; cites the 2001 model."
+  - authors: ["Edwards, M. F.", "Richardson, J. F."]
+    year: 1968
+    container: "Chemical Engineering Science 23, 109-123"
+    note: "Eq. 17, used here as printed on page A2.5."
+  - authors: ["Fuller, E. N.", "Schettler, P. D.", "Giddings, J. C."]
+    year: 1966
+    container: "Industrial & Engineering Chemistry 58(5), 18-27"
+    note: "Eq. 4, used here as printed on page A4.5."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 40
+datasets:
+  - riedel2001-fig2.csv
+  - riedel2001-fig3.csv
+  - riedel2001-fig4.csv
+  - riedel2001-fig7.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result"
+  - "plug flow by six component flows (LSODA) against three reaction extents (Radau)"
+  - "the dispersed bed by finite volumes with Richardson extrapolation against collocation (solve_bvp)"
+  - "C, H and O balances of the three reactions"
+  - "each claim has a break row that moves it"
+
+adds: >
+  Nothing to the message: the plug-flow bed is an initial value problem solved with SciPy. pymrm solves the bed with axial
+  dispersion, which the paper does not have (construct_convflux_upwind, construct_grad, construct_div, NumJac, newton), and
+  checks.observed_orders and checks.find_roots serve the grid study and the crossings.
+
+agreement: >
+  At 300 C the constants of Table 4 give the paper's own calculated curves (DIGITISED) when they are read in micromol and
+  the two that form hydrocarbons are multiplied by 3. The same recipe overshoots at 330 and 360 C, and none of the three readings holds at
+  300, 330 and 360 C together. The values are printed on the page and checked by CI.
+
+caveats: >
+  All scores rest on DIGITISED figures. The limit for "gives the curves" is CHOSEN, set after the first runs on these curves were known. The balances
+  of H2 and H2O and the inlet flows after the fit are not printed in the paper. The cause of the difference is not established. The dispersion of the
+  laboratory bed is an estimate from correlations with a CHOSEN porosity and an assumed bulk density.
