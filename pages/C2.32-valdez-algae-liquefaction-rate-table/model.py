@@ -167,6 +167,8 @@ class Config:
     ``component`` and ``printed`` name the row order used in each role. ``runs`` selects the runs scored
     on measured biocrude, ``pair`` the algae of the two differences, ``basis`` the mass they refer to;
     ``ea_factor`` and ``log_base`` act on the Arrhenius constants (``arrhenius_constants``).
+    ``start_solids`` starts every alga as solids only, all of its ash-free mass. ``rival_carb`` is the
+    carbohydrate fraction that :meth:`rival_comp` gives to every alga (``None``: the fractions of Table 1).
     """
 
     component: str = "component"
@@ -187,6 +189,8 @@ class Config:
     round_scale: float = 1.0
     ea_factor: float = 1.0
     log_base: float = 10.0
+    start_solids: bool = False
+    rival_carb: float = 0.33
 
 
 class Study:
@@ -206,6 +210,19 @@ class Study:
         k = {T: arrhenius_constants(self.d.arrhenius, T, self.cfg.ea_factor, self.cfg.log_base) for T in TEMPERATURES}
         return Study(replace(self.d, k=k), replace(self.cfg, component="component"))
 
+    def rival_comp(self):
+        """Fractions with one carbohydrate fraction for all algae, protein and lipid as in Table 1, not renormalised.
+
+        ``None`` (for ``rival_carb = None``) leaves the fractions of Table 1 in place.
+        """
+        if self.cfg.rival_carb is None:
+            return None
+        return {a: np.r_[fractions(self.d.composition[a])[:2], self.cfg.rival_carb] for a in ALGAE}
+
+    def solid_start(self):
+        """The same study with every alga starting as solids only (ash-free mass, nothing extracted)."""
+        return Study(self.d, replace(self.cfg, start_solids=True))
+
     def leave_rate(self, T, i, role="component"):
         """Rate at which protein (i = 0), lipid (1) or carbohydrate (2) leaves the solids, k1 + k2, 1/min."""
         return float(-self.m(T, role)[i, i])
@@ -215,8 +232,10 @@ class Study:
         return self.leave_rate(T, 2, role)
 
     def x0(self, alga, T, comp=None):
-        """Start state: measured start, split by the fractions of Table 1 (or ``comp``)."""
+        """Start state: measured start (or all solids), split by the fractions of Table 1 (or ``comp``)."""
         s, a, b = self.d.start[alga, T]
+        if self.cfg.start_solids:
+            s, a, b = 100.0 - self.d.composition[alga][3], 0.0, 0.0
         f = fractions(self.d.composition[alga]) if comp is None else np.asarray(comp, dtype=float)
         return np.r_[s * f, a, b, 0.0]
 
@@ -476,6 +495,16 @@ class Study:
             "k2_miss_250": lambda: largest(250, "component"),
             "k2_miss_300": lambda: largest(300, "component"),
             "k2_miss_fig2": curves,
+            "k10_mixed_max": lambda: max(self.tube_spread(T, self.cfg.mixed_Pe) for T in (350, 400)),
+            "tube3_max": lambda: max(float(np.ptp([tube_exact(self.m(T), self.cfg.tube_time, self.cfg.mixed_Pe,
+                                                              np.r_[100 * fractions(self.d.composition[a]), 0, 0, 0])[BC] for a in ALGAE]))
+                                     for T in (350, 400)),
+            "order_diff_hot": lambda: max(float(np.abs(batch(self.m(T, "component"), PURE, [t])[:, 0, BC]
+                                                       - batch(self.m(T, "printed"), PURE, [t])[:, 0, BC]).max())
+                                          for T in (350, 400) for t in TIMES[T]),
+            "rival_miss": lambda: max(float(np.abs(self.misses(T, "component", comp=self.rival_comp())).max()) for T in (250, 300)),
+            "rival_rank": lambda: self.ranking(self.rival_comp())["rank"],
+            "rival_next": lambda: (lambda r: r["best_other"] / r["own"])(self.ranking(self.rival_comp())),
             "miss_printed_250": lambda: largest(250, "printed"),
             "miss_printed_300": lambda: largest(300, "printed"),
             "k3_rank": lambda: once("rank", self.ranking)["rank"],
@@ -526,6 +555,10 @@ class Study:
             "refit_carb_300": lambda: self.refit().carb_rate(300),
             "refit_cs_mean": lambda: float(self.refit().pair11(CPR, SCE, "calculated", "ash-free").mean()),
             "refit_cn_mean": lambda: float(self.refit().pair11(CPR, NAN, "calculated", "ash-free").mean()),
+            "refit_solid_cs_mean": lambda: float(self.solid_start().refit().pair11(CPR, SCE, "calculated", "ash-free").mean()),
+            "refit_solid_cn_mean": lambda: float(self.solid_start().refit().pair11(CPR, NAN, "calculated", "ash-free").mean()),
+            "refit_solid_positive": lambda: float(min((self.solid_start().refit().pair11(CPR, b, "calculated", "ash-free") > 0).sum()
+                                                      for b in (SCE, NAN))),
             "refit_rms_250": lambda: self.refit().rms_measured(250),
             "refit_rms_400": lambda: self.refit().rms_measured(400),
             "refit_spread_350": lambda: float(spread(self.refit().m(350), 12.0)),
@@ -536,9 +569,13 @@ class Study:
 def tube_exact(m, tau, Pe, x_in):
     """Outlet of a steady tube with axial dispersion, closed form through the eigenvalues of M.
 
-    ``Pe = inf`` is plug flow and ``Pe = 0`` a stirred tank; ``tau`` is the mean time in min.
+    ``Pe = inf`` is plug flow and ``Pe = 0`` a stirred tank; ``tau`` is the mean time in min. A negative or
+    undefined ``Pe`` raises. ``x_in`` lists the six lumps: protein, lipid and carbohydrate solids (in that order),
+    dissolved products, biocrude, gas.
     """
     x_in = np.asarray(x_in, dtype=float)
+    if not Pe >= 0:
+        raise ValueError(f"Pe = {Pe}: the Peclet number is 0 (stirred tank) or larger, up to inf (plug flow)")
     if np.isinf(Pe):
         return expm(tau * m) @ x_in
     if Pe == 0:
@@ -570,6 +607,8 @@ class Tube:
     """
 
     def __init__(self, m, tau, Pe, n, inlet_dispersion=True):
+        if not Pe > 0:
+            raise ValueError(f"Pe = {Pe}: the finite-volume tube needs a positive Peclet number (inf is plug flow)")
         self.shape, self.z_f = (n, 6), np.linspace(0.0, 1.0, n + 1)
         # inlet, outward normal -z:  x - (1/Pe) dx/dz = x_in   ->  (1/Pe) dx/dn + x = x_in
         # outlet, outward normal +z: dx/dz = 0                 ->  dx/dn = 0
@@ -660,7 +699,7 @@ def batch_yields_arrhenius(arrhenius, protein, lipid, carbohydrate, T, t, start)
 
     The paper gives these constants as a rule for any temperature of 250 to 400 C. Section 4 of the page
     prints how far its biocrude lies from the measured biocrude of the three algae of Valdez et al. (2014), and
-    that it does not give the measured ranking of these algae either; the composition of the feed matters for
+    how the calculated ranking of these algae depends on the start; the composition of the feed matters for
     longer than with the constants of Table 3.
 
     Parameters

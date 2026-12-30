@@ -83,3 +83,15 @@ def test_arrhenius_constants_and_batch():
             M.batch_yields_arrhenius(ARR, *args)
     with pytest.warns(UserWarning):
         M.batch_yields_arrhenius(ARR, 0.12, 0.57, 0.31, 325, 5, start)
+
+
+def test_tube_refuses_negative_peclet():
+    """A negative Peclet number raises in both tube routes; Pe = 0 stays the stirred tank."""
+    m = M.network(K[350], "component")
+    with pytest.raises(ValueError):
+        M.tube_exact(m, 12.0, -1.0, M.PURE[0])
+    with pytest.raises(ValueError):
+        M.tube_exact(m, 12.0, float("nan"), M.PURE[0])
+    with pytest.raises(ValueError):
+        M.Tube(m, 12.0, -1.0, 20)
+    assert np.isfinite(M.tube_exact(m, 12.0, 0.0, M.PURE[0])).all()

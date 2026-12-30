@@ -14,10 +14,9 @@ You know the protein, lipid and carbohydrate content of an alga and want its bio
 
 The calculation starts from what water and dichloromethane take out of your alga at room temperature; the paper gives no rule without it.
 
-- **Row order.** Of `720` possible orders this one comes closest to the 96 yields that the paper calculates at `250` and `300 °C`; at `350` and `400 °C` they do not tell it.
-- **Ranking at `250 °C`.** The model puts the lipid-rich alga below the two others, as measured, but does not rank these two.
-- **Limits.** The constants come from batch runs with `15 wt%` alga, of `10 min` (`20 min` at `250 °C`) or longer. In a well-mixed tube the calculated biocrude depends on the composition also at `350` and `400 °C`. Three algae do not show that lipid causes the higher yield.
-- **Between two temperatures.** The 2014 paper gives no rule; a later paper does, with other constants (`arrhenius_constants`): rms 5.9 <!-- claim: refit_rms_250 --> wt% from the measured biocrude at `250 °C`, 7.8 <!-- claim: refit_rms_400 --> at `400 °C`, and no measured ranking of the algae either.
+- **Row order.** Of `720` orders this one is closest to the yields that the paper calculates at `250` and `300 °C`; at `350` and `400 °C` they do not tell it, and from `10 min` on both readings give the same biocrude there to within 0.5 <!-- claim: order_diff_hot --> wt%.
+- **Limits.** The constants come from batch runs of `10 min` or longer (`20 min` at `250 °C`). In a well-mixed tube the composition still moves the biocrude at `350` and `400 °C`: by 7.7 <!-- claim: k10_mixed --> to 9.4 <!-- claim: k10_mixed_max --> wt% for pure classes, at most 0.5 <!-- claim: tube3_max --> for the three algae. Three algae do not show that lipid causes the higher yield.
+- **Between two temperatures.** The 2014 paper gives no rule; a later paper does (`arrhenius_constants`). Started as solids, its lipid-rich alga comes out above both others in all 11 <!-- claim: refit_solid_positive --> runs, by 1.7 <!-- claim: refit_solid_cs_mean --> and 1.3 <!-- claim: refit_solid_cn_mean --> wt% instead of 7 <!-- claim: k8_measured_1 -->, from the measured starts it does not. That paper does not print its start.
 
 ## Files
 

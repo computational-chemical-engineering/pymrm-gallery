@@ -152,6 +152,37 @@
       "unit": "runs of 11",
       "note": "threshold CHOSEN with the result known"
     },
+    "refit_solid_positive": {
+      "kind": "bound",
+      "value": 11.0,
+      "min": 11.0,
+      "basis": "chosen",
+      "unit": "runs of 11",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "order_diff_hot": {
+      "kind": "bound",
+      "value": 0.4569206392213019,
+      "max": 0.5,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "tube3_max": {
+      "kind": "bound",
+      "value": 0.48826429730563525,
+      "max": 0.5,
+      "basis": "chosen",
+      "unit": "wt%",
+      "note": "threshold CHOSEN with the result known"
+    },
+    "rival_rank": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 1.7349887521931429,
+      "min_margin": 0.5,
+      "note": "margin: rms of the next order over the first, minus 1, with one carbohydrate fraction for all algae"
+    },
     "k8_calc_max": {
       "kind": "bound",
       "value": 2.421561681060794,
@@ -417,6 +448,26 @@
       "kind": "value",
       "value": 33.04844847776775,
       "rtol": 0.02
+    },
+    "refit_solid_cs_mean": {
+      "kind": "value",
+      "value": 1.659881609340259,
+      "rtol": 0.02
+    },
+    "refit_solid_cn_mean": {
+      "kind": "value",
+      "value": 1.2812433017522984,
+      "rtol": 0.02
+    },
+    "rival_miss": {
+      "kind": "value",
+      "value": 0.5487521541570999,
+      "rtol": 0.02
+    },
+    "k10_mixed_max": {
+      "kind": "value",
+      "value": 9.374948354791101,
+      "rtol": 0.02
     }
   },
   "quoted": {
@@ -532,6 +583,13 @@
     "order_shift_250": [
       "the two row orders exchanged"
     ],
+    "rival_miss": [
+      "the two row orders exchanged",
+      "Table 1 fractions in place of one carbohydrate fraction for all algae (sensitivity)"
+    ],
+    "rival_rank": [
+      "the two row orders exchanged"
+    ],
     "k5_max": [
       "measured biocrude of one run only (C. protothecoides, first time)"
     ],
@@ -559,6 +617,9 @@
       "rounding of the constants five times larger (sensitivity)"
     ],
     "five_starts": [
+      "k3 and k4 ten times smaller"
+    ],
+    "order_diff_hot": [
       "k3 and k4 ten times smaller"
     ],
     "k8_measured_1": [
@@ -618,7 +679,13 @@
     "pe_limit_400": [
       "mean time 6 min"
     ],
+    "tube3_max": [
+      "mean time 6 min"
+    ],
     "k10_mixed": [
+      "Pe 100 in place of Pe 1"
+    ],
+    "k10_mixed_max": [
       "Pe 100 in place of Pe 1"
     ],
     "k11_aqueous": [
@@ -661,6 +728,18 @@
       "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol",
       "natural logarithm in place of the decimal logarithm of A in the 2017 constants"
     ],
+    "refit_solid_cs_mean": [
+      "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol",
+      "natural logarithm in place of the decimal logarithm of A in the 2017 constants"
+    ],
+    "refit_solid_cn_mean": [
+      "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol",
+      "natural logarithm in place of the decimal logarithm of A in the 2017 constants"
+    ],
+    "refit_solid_positive": [
+      "activation energies of the 2017 constants taken in kcal/mol in place of kJ/mol",
+      "natural logarithm in place of the decimal logarithm of A in the 2017 constants"
+    ],
     "bound_250_round": [
       "rounding of the constants five times larger (sensitivity)"
     ],
@@ -669,7 +748,7 @@
     ]
   },
   "rows": {
-    "defined": 18,
-    "recorded": 18
+    "defined": 19,
+    "recorded": 19
   }
 }
