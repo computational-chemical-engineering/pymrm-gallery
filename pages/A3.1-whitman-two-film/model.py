@@ -358,9 +358,9 @@ class TwoFilm:
         RuntimeError
             When ``require_success`` and Newton does not converge.
         ValueError
-            When Newton converged, for a plain film (``ka = 0``) with the equilibrium jump, the
-            converged ``p2`` lies outside the closed range between ``f(c3)``
-            and ``p1``. That is a root of the equilibrium row that is not the
+            When Newton converged with the equilibrium jump and ``p2`` lies
+            outside the closed range between ``f(c3)`` and ``p1`` (from ``f(0)``
+            on when ``ka > 0``). That is a root of the equilibrium row that is not the
             physical one, which a small backward error cannot detect.
         """
         def fun(u):
@@ -379,13 +379,16 @@ class TwoFilm:
             p, self.x_f, None, ({"a": 0.0, "b": 1.0, "d": p1}, {"a": 0.0, "b": 1.0, "d": p2}))
         _, dc_lo, _, _ = compute_boundary_values(
             c, self.x_f, None, ({"a": 0.0, "b": 1.0, "d": c2}, {"a": 0.0, "b": 1.0, "d": c3}))
-        if self.jump and self.ka == 0.0 and res.success:
+        if self.jump and res.success:
             lo, hi = sorted((float(self.peq(c3)), float(p1)))
+            if self.ka > 0.0:                       # a reaction can take c2 below c3
+                lo = min(lo, float(self.peq(0.0)))
             eps = 1e-9 * max(abs(lo), abs(hi), 1.0)
             if not lo - eps <= p2 <= hi + eps:
                 raise ValueError(
                     f"TwoFilm at p1 = {p1:g}, c3 = {c3:g}: p2 = {p2:g} lies outside "
-                    f"[f(c3), p1] = [{lo:g}, {hi:g}]; the equilibrium row has converged "
+                    f"[{lo:g}, {hi:g}], the range between f(c3) and p1 (from f(0) "
+                    "with a reaction); the equilibrium row has converged "
                     "to a root that is not the physical one. Pass ceq to start "
                     "from c2 = f^-1(p1).")
         n_gas, n_liq = -self.k_p * float(np.ravel(dp_hi)[0]), -self.k_c * float(np.ravel(dc_lo)[0])

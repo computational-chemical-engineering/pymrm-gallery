@@ -1806,7 +1806,7 @@ models:
       aqueous acid. His worked example is reproduced from his Table 1. The rate he
       predicts for run 2 agrees with the measurement within 1 %, but the gas film
       holds 99.4 % of the resistance there: without the liquid film the prediction
-      changes by 0.6 %, so this run does not test the liquid film.
+      changes by 0.6 %, so this run cannot show that there is a liquid film.
       A single film of either kind misses the three runs by 42-59 %; two films fit
       them to 0.38 % with one degree of freedom to spare, and that degree of
       freedom is off by 0.93 %.

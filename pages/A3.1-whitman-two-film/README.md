@@ -5,9 +5,9 @@ liquid film in series, with equilibrium at the interface between them, and
 compares this with three runs of HCl absorption into aqueous acid at 30 °C.
 He takes the gas-film coefficient from run 3 and the liquid-film coefficient
 from run 1, and predicts the rate of run 2 to within 1 %<!-- claim: run2_rate_reldev -->.
-**That agreement tests the gas film only: in run 2 the gas film holds 99.4 %<!-- claim: run2_gasfilm_resistance_share -->
+**That agreement is a check of the gas film and cannot show that there is a liquid film: in run 2 the gas film holds 99.4 %<!-- claim: run2_gasfilm_resistance_share -->
 of the resistance, and without the liquid film the prediction changes by 0.6 %<!-- claim: run2_liquid_film_effect -->.**
-The liquid film shows in run 1, where the gas film alone would absorb 2.4<!-- claim: run1_nolf_over_observed -->
+The liquid film shows in run 1, where the gas film alone, with the coefficient of run 3, would absorb 2.4<!-- claim: run1_nolf_over_observed -->
 times the measured rate, but run 1 is also the run that fixes the liquid-film
 coefficient. The page reproduces his worked example from Table 1, rebuilds the
 films in pymrm, and measures what the three runs can test.
@@ -84,10 +84,10 @@ limit check; [`F3.1`](../F3.1-hatta-regimes/) owns enhancement.
 - 2026-12-31: gave Whitman's step 2 as "eq. (4)" and step 4 as "eq. (7)". He finds p2 from eq. (8) with
   the printed K_p and k_p, and k_c from the rate over c2 - c3, which is eq. (4); the page's p2 uses
   eq. (4) with the measured rate, so the two routes differ by a fraction of a mmHg.
-- 2026-12-31: advised that `TwoFilm` fits "Any partition-equilibrium interface has this shape". For a saturating
+- 2026-12-31: recommended `TwoFilm` for any partition-equilibrium interface without a restriction. For a saturating
   isotherm (Langmuir) the default start can converge to a second root above saturation without an error.
   `TwoFilm` now takes the inverse equilibrium as `ceq` and raises a `ValueError` when p2 lies outside
-  the closed range between f(c3) and p1.
+  the closed range between f(c3) and p1 (from f(0) on when there is a reaction).
 - 2026-12-31: said that "Table 1 is a measurement" and that Whitman's worked-example numbers "are
   targets". c1 and p3 are equilibrium values by definition, and the c2 of run 1 and the interface
   pair of run 2 are his readings of the line of Fig. 3: their agreement tests the reconstructed line.
@@ -95,7 +95,7 @@ limit check; [`F3.1`](../F3.1-hatta-regimes/) owns enhancement.
   rests on one run. He says that the data are insufficient to prove the theory, counts run 2 as a
   check, and concludes that the experiments afforded checks of its validity (p. 433).
 - 2026-12-31: said that "Nothing in three runs can check" that k_p and k_c are constant, and elsewhere
-  that "they do carry over". Runs 2 and 3 check k_p at one gas pressure; nothing checks k_c a second time.
+  that "they do carry over". Runs 2 and 3 check k_p at one gas pressure; for k_c they set only a lower limit.
 - 2026-12-31: said that without run 1 the data "admit every value above about 0.4", and that the
   coupling "fails without that derivative". The lower edge depends on the rms limit chosen (the page's
   limit is stated in the table); the coupling fails to converge for run 1 only, while runs 2 and 3

@@ -81,3 +81,9 @@ def test_saturating_equilibrium_needs_the_inverse_start():
     assert abs(s["N"] / n_exact - 1) < 1e-9
     with pytest.raises(ValueError, match="not the physical one"):
         TwoFilm(kp, kc, peq, dpeq, n=8).solve(p1, c3)
+    # with a first-order reaction in the liquid film
+    q, K, p1 = 3.0, 0.8, 20.0
+    with pytest.raises(ValueError, match="not the physical one"):
+        TwoFilm(kp, kc, peq, dpeq, ka=0.1, n=50).solve(p1, c3)
+    s = TwoFilm(kp, kc, peq, dpeq, ka=0.1, n=50, ceq=ceq).solve(p1, c3)
+    assert abs(s["N"] / 1.449 - 1) < 1e-2
