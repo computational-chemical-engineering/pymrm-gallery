@@ -34,7 +34,7 @@ re_agree_cc,51,,Reynolds number at which the paper says eq. (9) and Chilton-Colb
 maxdev_cc,51,,maximum deviation the paper claims between eq. (9) and Chilton-Colburn,12,per cent,"results in a maximum deviation from it of only +/- 12 per cent over the Reynolds number range 2000-20,000",stated_result
 re_lo_cc,51,,lower end of the Reynolds range of that claim,2000,-,"over the Reynolds number range 2000-20,000",stated_range
 re_hi_cc,51,,upper end of the Reynolds range of that claim,20000,-,"over the Reynolds number range 2000-20,000",stated_range
-c_allen,52,,constant of Allen's free-rise velocity equation,0.25,-,"V = 1/4 (Delta-rho^2 g^2 / (rho_c mu_c))^1/3 d",quoted_constant
+c_allen,52,,constant of Allen's free-rise velocity equation,0.25,-,"V = 1/4 (Delta-rho^2 g^2 / (rho_c u_c)) d",quoted_constant
 c_froessling_allen,52,,constant of correlation (1) obtained from Froessling + Allen,0.28,-,"A constant of 0 28 instead of 0 31, as proposed, is thereby obtained",theory_prediction
 c_friedlander,53,,constant of Friedlander's Stokes-region mass-transfer equation,0.89,-,"[N_SL = 0 89 (dV/D_L)^1/3]",quoted_constant
 c_stokes_fried,53,,constant of correlation (1) obtained from Friedlander + Stokes,0.34,-,"when a constant of 0 34 is obtained",theory_prediction

@@ -1,0 +1,63 @@
+dataset_id: calderbank-mooyoung-1961-single-points
+title: Four single-point rows of Calderbank & Moo-Young's Range of Variables table (page 43)
+status: complete
+
+source:
+  authors:
+    - "Calderbank, P. H."
+    - "Moo-Young, M. B."
+  year: 1961
+  container: "Chemical Engineering Science 16(1-2) 39-54"
+  doi: 10.1016/0009-2509(61)87005-X
+  access: >
+    Institutional subscription (TU Eindhoven), lawful access. The Elsevier PDF is
+    held outside this repository and is not committed. No page image is
+    reproduced anywhere in this repository.
+  licence: "all rights reserved (numeric facts extracted; no figure or page image reproduced)"
+
+acquisition:
+  method: table
+  tool: >
+    pdftoppm -r 300 render of PDF page 5 (journal page 43, a landscape table),
+    rotated -90 degrees, rows read at 2x zoom against the k_L, D_L, density and
+    viscosity columns.
+  figure: "none - this is the paper's own printed table, not a figure"
+  operator: "pymrm-gallery fixer agent"
+  date: 2026-12-31
+  estimated_error: >
+    None on the transcription of the digits as read; the printed values carry
+    two to three digits.
+
+conditions:
+  what_these_rows_are: >
+    Rows with one k_L, one D_L, one density difference, one continuous-phase
+    density and one viscosity, so that each defines one point of the eq. (1)
+    data. The diameter column is not transcribed: it prints a range for [12]
+    (0.01-0.065 cm), [15] (0.33-0.415 cm) and [17] (0.14-0.47 cm), and 0.075 cm
+    for the ethanol row. The paper does not say how the values were averaged. The
+    Legend column gives the symbol of each row on Fig. 1. CGS as printed: k_L cm/sec, D_L cm2/sec, densities g/cm3, viscosity cP.
+  rows_not_transcribed: >
+    The other rows of the table print a range in at least one of these columns;
+    only the four with one value of these five quantities are
+    kept.
+
+columns:
+  - {name: row_id,           unit: "-",    description: stable key}
+  - {name: reference,        unit: "-",    description: the Reference column as printed}
+  - {name: system,           unit: "-",    description: the system of the row, from the legend of the same table}
+  - {name: kL,               unit: cm/sec, description: liquid-phase mass-transfer coefficient}
+  - {name: kL_units,         unit: "-",    description: units as printed}
+  - {name: D_L_mant,         unit: "-",    description: mantissa of the diffusivity}
+  - {name: D_L_exp_printed,  unit: "-",    description: power of ten as printed}
+  - {name: D_L_units,        unit: "-",    description: units as printed}
+  - {name: drho,             unit: g/cm3,  description: phase density difference}
+  - {name: rho_c,            unit: g/cm3,  description: continuous-phase density}
+  - {name: rho_units,        unit: "-",    description: units as printed}
+  - {name: mu_c,             unit: cP,     description: continuous-phase viscosity}
+  - {name: mu_units,         unit: "-",    description: units as printed}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist, 1991);
+  extraction for scientific research is covered by Art. 15n Auteurswet (DSM
+  Art. 3). Four rows of a table are extracted; no figure, no page image and no
+  substantial portion of the text is reproduced.

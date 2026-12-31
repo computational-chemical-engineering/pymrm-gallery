@@ -1,0 +1,10 @@
+# The four rows of the "Range of Variables (see Fig 1)" table (journal page 43 of
+# Calderbank & Moo-Young 1961) that print one value of k_L, one D_L, one density
+# difference, one continuous-phase density and one viscosity: each defines one
+# point of the eq. (1) data. Read at 300 ppi on the page image, rotated -90 degrees.
+# The first row is the "This work" row for the aqueous ethanol solution with C6H6.
+row_id,reference,system,kL,kL_units,D_L_mant,D_L_exp_printed,D_L_units,drho,rho_c,rho_units,mu_c,mu_units
+this_work_ethanol_c6h6,This work,aq. ethanol solution - C6H6,0.007,cm/sec,1.13,-5,cm2/sec,1.00,1.00,g/cm3,1.00,cP
+ref12_brine_nacl,[12],brine - NaCl,0.011,cm/sec,1.35,-5,cm2/sec,0.89,1.178,g/cm3,1.55,cP
+ref15_water_sucrose,[15],water - sucrose,0.00435,cm/sec,4.5,-6,cm2/sec,0.588,1,g/cm3,1,cP
+ref17_water_thiosulphate,[17],water - sodium thiosulphate,0.00291,cm/sec,6.2,-6,cm2/sec,0.69,1.00,g/cm3,1.0,cP
