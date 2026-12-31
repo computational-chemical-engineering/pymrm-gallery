@@ -4557,6 +4557,7 @@ models:
       - C2.19
       - B1.4
       - F2.3
+      - C1.8
     note: >
       THE FORMALISM PAGE for section C: C2.3, C2.4, C2.10 and C2.19 are LHHW
       instances that should import this page's anatomy (which species in the
@@ -4860,7 +4861,8 @@ models:
       and the coverage of the surface. It then holds that share at other values, fits the energies again and gives, by our
       estimate, how much the misfit to the measured rates rises.
     section: C
-    status: planned
+    status: published
+    page: pages/C1.8-grabow-methanol-route-share/
     tier: T2
     priority: P2
     structures: [S1, S10]
@@ -4887,7 +4889,7 @@ models:
         doi: 10.1016/0009-2509(88)85127-3
         note: "Rate law and runs from the data of pages C2.4 and C2.21."
     pymrm_api: [newton, checks.check_jacobian]
-    data: {tier: 2, method: table, status: complete, note: "Printed tables of both articles and their SI; Graaf's law and runs from pages C2.4 and C2.21; the sets with a held share are computed"}
+    data: {tier: 2, method: table, status: complete, note: "Printed tables of both articles and their SI; Figs. 8a and 9a (2011) and Fig. 5 (2017) digitised; Graaf's law and runs from pages C2.4 and C2.21; the sets with a held share are computed"}
     related: [C2.4, C2.5, C2.21, C2.18, C1.1]
 
   - id: C2.1
@@ -5156,7 +5158,7 @@ models:
     note: >
       Read from the page images. Units of the constants, the equilibrium constants, the catalyst mass and the basis of the space velocity are not
       printed; the choices are labelled. The page takes the units of the dehydration law from Bercic and Levec (1992, 1993), both read; the paper does not say that it kept them.
-    related: [C2.4, C2.5, C2.21, D3.3]
+    related: [C2.4, C2.5, C2.21, D3.3, C1.8]
 
   - id: C2.8
     slug: sundaram-froment-thermal-cracking
@@ -5303,7 +5305,7 @@ models:
       Graaf et al. (1986), not consulted; the page uses the forms quoted by
       Vanden Bussche and Froment (1996), page C2.5. D3.3 imports GraafKinetics.
     page: pages/C2.4-graaf-methanol-synthesis/
-    related: [C1.1, C2.1, C2.5, D3.1, D3.3, C2.21, C2.18]
+    related: [C1.1, C2.1, C2.5, D3.1, D3.3, C2.21, C2.18, C1.8]
 
   - id: C2.5
     slug: vandenbussche-froment-methanol-co2-route
@@ -5341,7 +5343,7 @@ models:
       Heats and heat capacities are not printed; the page reads them from the
       NIST WebBook and tests the alternatives.
     page: pages/C2.5-vandenbussche-froment-methanol-co2-route/
-    related: [C2.1, C2.10, C1.1, C2.19, C2.4, D3.3, C2.21, C2.18, C2.29]
+    related: [C2.1, C2.10, C1.1, C2.19, C2.4, D3.3, C2.21, C2.18, C2.29, C1.8]
 
   - id: C2.19
     slug: franckaerts-froment-ethanol-dehydrogenation
@@ -5432,7 +5434,7 @@ models:
     note: >
       Read from the page images. Nestler et al. (2020), Chemical Engineering Journal 394, 124881, prints the constants of Graaf (1990) and Henkel (2011), which were
       not consulted. The Seidel law is used as corrected in Chemical Engineering Science 223, 115724 (2020).
-    related: [C2.4, C2.5, C2.19, D3.3, C2.18, C2.29]
+    related: [C2.4, C2.5, C2.19, D3.3, C2.18, C2.29, C1.8]
 
   - id: C2.22
     slug: todic-fischer-tropsch-carbon-balance

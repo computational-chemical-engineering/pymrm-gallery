@@ -5,7 +5,7 @@ A mechanism of 49 surface steps for methanol on copper in a well-mixed reactor, 
 - **Structures:** `S1`, `S10` (one well-mixed reactor in steady state, 22 surface balances, one site balance)
 - **References:** L. C. Grabow and M. Mavrikakis, ACS Catal. 1(4), 365-384 (2011), doi `10.1021/cs200055d`; S. Rangarajan, C. T. Maravelias and M. Mavrikakis, J. Phys. Chem. C 121(46), 25847-25863 (2017), doi `10.1021/acs.jpcc.7b08089`; both with their Supporting Information. Rate law and conditions of G. H. Graaf et al. (1988) through pages `C2.4` and `C2.21`. P. Rubert-Nason et al., AIChE J. 60(4), 1336-1346 (2014), doi `10.1002/aic.14322`, for the fits before those of 2017.
 - **Data:** printed tables; DIGITISED curves of Figs. 8a and 9a (2011), Fig. 5 (2017) and, through page `C2.21`, Fig. 4 of Graaf et al.; and computed (not measured) sets of energies: 32 with a share held and 16 fits to synthetic runs. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
