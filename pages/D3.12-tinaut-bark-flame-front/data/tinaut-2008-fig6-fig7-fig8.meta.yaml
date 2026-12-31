@@ -1,0 +1,45 @@
+dataset_id: tinaut-2008-fig6-fig7-fig8
+title: "Figs. 6, 7 and 8 of Tinaut et al. (2008): highest temperature, fuel flux, front speed and fuel/air ratio at nine conditions"
+status: complete
+provenance_tier:
+  tier: 4
+  note: "DIGITISED readings of figures, not data tables."
+source:
+  authors: ["Tinaut, F. V.", "Melgar, A.", "Pérez, J. F.", "Horrillo, A."]
+  year: 2008
+  title: "Effect of biomass particle size and air superficial velocity on the gasification process in a downdraft fixed bed gasifier. An experimental and modelling study"
+  container: "Fuel Processing Technology 89, 1076-1089"
+  doi: 10.1016/j.fuproc.2008.04.010
+  access: "Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "200 ppi embedded grey bitmaps; 1 px = 0.28e-3 kg/m2/s (4 and 15 mm) or 0.70e-3 (9 mm) in Fig. 7a, 0.069 or 0.142 mm/min in Fig. 7b, 2.4 K in Fig. 6, 0.0075 in Fig. 8"
+  figure: "Figs. 6, 7a, 7b and 8, journal page 1084"
+  tool: "poppler pdfimages; the planner's scripts dig_tinaut_fig7.py and dig_tinaut_bars.py, kept in the build notes, not in the repository"
+  procedure: "Fig. 7: centre of the bounding box of each marker, grid lines by centroid. Figs. 6 and 8: half-dark row of the black bar, centre line of the outline of the white bar."
+  operator: "Claude Opus 5.6 (assisted), planner of the page"
+  date: 2026-12-31
+  estimated_error: "1.5 px for the markers, 1 px for the bars"
+conditions: >
+  Table 7: particle size 4, 9 and 15 mm, air 6, 12 and 18 l/min. Suffix exp: measured, suffix mod: computed in the paper. Fuel flux over front speed is one bulk density per size within 5 %, so Figs. 7a and 7b are one set of measurements.
+columns:
+  - {name: condition, unit: "-", description: "Table 7"}
+  - {name: dp_mm, unit: "mm", description: "particle size"}
+  - {name: air_l_per_min, unit: "l/min", description: "air flow"}
+  - {name: mair_exp_kg_m2_s, unit: "kg/m2/s", description: "air flux"}
+  - {name: mbms_exp_kg_m2_s, unit: "kg/m2/s", description: "wet fuel flux, Fig. 7a"}
+  - {name: SV_exp_m_s, unit: "m/s", description: "air velocity"}
+  - {name: Vfront_exp_mm_min, unit: "mm/min", description: "front speed, Fig. 7b"}
+  - {name: Tmax_exp_K, unit: "K", description: "highest temperature, Fig. 6"}
+  - {name: Frg_exp, unit: "-", description: "fuel/air ratio, Fig. 8"}
+  - {name: mair_mod_kg_m2_s, unit: "kg/m2/s", description: "air flux"}
+  - {name: mbms_mod_kg_m2_s, unit: "kg/m2/s", description: "wet fuel flux"}
+  - {name: SV_mod_m_s, unit: "m/s", description: "air velocity"}
+  - {name: Vfront_mod_mm_min, unit: "mm/min", description: "front speed"}
+  - {name: Ts_max_mod_K, unit: "K", description: "highest bed temperature"}
+  - {name: Frg_mod, unit: "-", description: "fuel/air ratio"}
+use: "Front speeds, heat balance by hand, bulk density."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
