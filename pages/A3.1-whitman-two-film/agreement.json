@@ -145,10 +145,30 @@
       "value": 0.4090380724501271,
       "rtol": 0.001
     },
+    "run2_order_reversal": {
+      "kind": "value",
+      "value": 0.0025217000812819412,
+      "rtol": 0.001
+    },
+    "run2_rate_reldev_no_liquid_film_kp_unrounded": {
+      "kind": "value",
+      "value": 0.003185026669259128,
+      "rtol": 0.01
+    },
     "run2_rate_reldev_no_liquid_film": {
       "kind": "value",
       "value": 0.0005375188742993142,
       "rtol": 0.01
+    },
+    "run1_nolf_rate_g_per_h": {
+      "kind": "value",
+      "value": 100.2351682189659,
+      "rtol": 0.001
+    },
+    "run1_nolf_over_observed": {
+      "kind": "value",
+      "value": 2.444760200462583,
+      "rtol": 0.001
     },
     "run2_liquid_film_effect": {
       "kind": "value",
@@ -250,6 +270,11 @@
     "dof_gap_fraction": {
       "kind": "value",
       "value": 0.30764958049501906,
+      "rtol": 0.001
+    },
+    "ratio_order_reversal": {
+      "kind": "value",
+      "value": 0.006255925752052471,
       "rtol": 0.001
     },
     "kp_disagreement_is_gasfilm_dof": {
@@ -434,6 +459,15 @@
       "99.4 %"
     ],
     "run2_liquid_film_effect": [
+      "0.6 %"
+    ],
+    "run1_nolf_over_observed": [
+      "2.4"
+    ],
+    "run1_nolf_rate_g_per_h": [
+      "100"
+    ],
+    "ratio_order_reversal": [
       "0.6 %"
     ],
     "kc_band_low_without_run1": [
@@ -669,6 +703,21 @@
     ],
     "run2_liquid_film_effect": [
       "k_c -> infinity (liquid film deleted)"
+    ],
+    "run2_order_reversal": [
+      "k_c -> infinity (liquid film deleted)"
+    ],
+    "run2_rate_reldev_no_liquid_film_kp_unrounded": [
+      "k_p rounded to the printed 0.59 (not 24.1 / 41.0)"
+    ],
+    "ratio_order_reversal": [
+      "k_c -> infinity (liquid film deleted)"
+    ],
+    "run1_nolf_rate_g_per_h": [
+      "k_p taken from run 1's K_p instead of run 3's"
+    ],
+    "run1_nolf_over_observed": [
+      "k_p taken from run 1's K_p instead of run 3's"
     ],
     "run2_gasfilm_resistance_share": [
       "k_c / 8"

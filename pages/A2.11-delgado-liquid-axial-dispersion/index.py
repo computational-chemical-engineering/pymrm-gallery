@@ -33,7 +33,8 @@
 # short a bed can lead to errors. **Read from their figure, their coefficient is 3.8 to 5.3 times smaller than Delgado's
 # correlation gives at the three lowest flow rates and 1.4 to 3.3 times smaller at the four highest (Schmidt numbers 300 to
 # 700).** **At molecular Peclet numbers $Pe_m$ (flow against molecular diffusion) of 1421 to 7608 a part of this, or all of it, may
-# come from the short bed, but that rests on a model carried beyond the measured distances.** So for a long
+# come from the short bed, but that rests on a model carried beyond the measured distances; a later simulation study names the column
+# wall as another possible reason.** So for a long
 # column of liquid (at porosity 0.37, longer than about 0.10 $Pe_m$ particle diameters) use the correlation, which rests on measured columns, and not the coefficient of such a short simulated bed.
 #
 # The paper states a Schmidt number of 700, while the axes of its figures give about 330 with the printed definitions (R2). At the lowest flow rate the
@@ -453,6 +454,30 @@ Koch and Brady write that the growth of $D_L$ with time that Han et al. observed
     rms=CFG.rms_limit, N=len(Lh), pm3=1000 * (1 - CFG.eps_han) / CFG.eps_han, pm5k=5000 * (1 - CFG.eps_han) / CFG.eps_han, s70=sim[0], s1=sim[1], s2=sim[2], s3=sim[3], pe_inf_corr=M.PE_INF_CORR, corr_1421=M.delgado(1421.0, CFG.Sc),
     manifold_d=3.0 / (CFG.eps_han * 3.5), jl=DATA["jv"][1][_jl].min(), jh=DATA["jv"][1][_jl].max(),
     n_no=len(TABLE1["no effect"]), n_yes=len(TABLE1["effect"]), n_all=sum(map(len, TABLE1.values())))
+
+# %% [markdown]
+# **The column wall as another possible reason.** Maier et al. (2003, Phys. Fluids 15, 3795-3815) simulated random packs with and without a cylindrical wall.
+# Without a wall $D_L$ reached its final value after about 7 particle diameters of travel (p. 3813; simulated at $Pe_m$ 476, p. 3803); inside a cylinder it went on growing, on a time scale
+# set by the square of the cylinder radius (abstract). On the measurements of Han et al., to which the model above is fitted, they write that these data suggest "that the
+# dispersion coefficient grows throughout the experiment and, contrary to their claims, does not indicate asymptotic behavior", that the last
+# station divided by itself (always 1) stands in Fig. 10 of Han et al., and that "it seems possible that the growth in dispersion which they observed was the effect
+# of confinement" (p. 3796). They end with "the conjecture that the enhancement of dispersion by confining walls affects virtually every set of
+# experimental data published in the literature"; "if so", the well-known plots "overstate the magnitude of the unconfined dispersion coefficient by at
+# least a factor of 2" (p. 3814).
+#
+# They also put their model of the wall beside the measurements of Han et al. (p. 3812, Fig. 30). In the model the growth of $D_L$ from the middle to the end
+# of the column hardly depends on the flow rate (a factor of about 1.2 to 1.3, read by eye). They write that this "is not consistent with the experimental
+# data", where the factor runs from about 0.9 to 1.7, and that "experimental error may play a role". With two laws for the
+# transverse dispersion coefficient taken from data the growth in the model does not depend on the flow rate; with certain other choices the model can
+# follow such a dependence (p. 3813).
+#
+# This matters for the answer above in three ways. The model of this page gives the growth with distance to slowly exchanging liquid; if the wall causes
+# it, the model says nothing about a bed without a wall, and the value simulated by Augier et al. may be right for such a bed. The length criterion with 0.3 comes from
+# Fig. 10 of Han et al., so it is questioned as well. And the correlation then holds for columns with a wall like those measured, which is what an
+# engineer has. In an extremely long column the wall may add more than the measured columns show: for a radius of 100 particle diameters, at $Pe_m$ 476,
+# their model gives in the end about ten times the value without a wall, which takes a length of about 100,000 particle diameters. At a length of 16 radii,
+# which they call more typical of experiments, it gives about twice the value without a wall (p. 3812), less than the correlation gives.
+# The data read here do not decide between the two explanations: all measurements were made in columns with a wall.
 
 # %%
 T, c = M.pymrm_bed(CFG, 1421.0, 328).run(6 * 16.4, 2400)

@@ -1,0 +1,41 @@
+dataset_id: rangarajan-2017-tables-1-2
+title: 'Fluxes, degrees of rate control and coverages of the primary solution'
+status: complete
+source:
+  authors:
+  - Rangarajan, S.
+  - Maravelias, C. T.
+  - Mavrikakis, M.
+  year: 2017
+  title: Sequential-Optimization-Based Framework for Robust Modeling and Design of Heterogeneous Catalytic Systems
+  container: Journal of Physical Chemistry C 121(46), 25847-25863
+  doi: 10.1021/acs.jpcc.7b08089
+  access: Open access article (ACS AuthorChoice) and its Supporting Information, held outside the repository. No PDF and no page image is stored.
+  licence: ACS AuthorChoice License (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  figure: Tables 1 and 2 (p. 25853), text (p. 25852)
+  resolution: 300 dpi
+  method_detail: read on the page images
+  operator: Claude Opus 5.6 (planning agent, think), for the gallery maintainers
+  date: '2026-12-31'
+  estimated_error: none beyond the printed digits
+conditions: '528 K, 75 atm, CO:CO2:H2 0.1:0.1:0.8, total carbon inlet flow 1 mol C per mol of sites and second'
+columns:
+- name: table
+  unit: '-'
+  description: 'place'
+- name: quantity
+  unit: '-'
+  description: 'as printed'
+- name: step_2011
+  unit: '-'
+  description: 'number in Table 2 of 2011'
+- name: value
+  unit: '1/s for fluxes, - for coverages'
+  description: 'printed'
+- name: degree_of_rate_control
+  unit: '-'
+  description: 'printed, Eq. 30'
+redistribution_basis: Numerical values are facts and are not protected by copyright. Extraction for scientific research by
+  a research organisation with lawful access is covered by Art. 15n Auteurswet (DSM Directive (EU) 2019/790 Art. 3).

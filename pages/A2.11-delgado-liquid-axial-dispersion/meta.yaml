@@ -39,6 +39,12 @@ reference_related:
     container: "Physics of Fluids 12, 2065-2079"
     doi: "10.1063/1.870452"
     note: "Read from the page images, pp. 2065, 2066 and 2071 to 2078; a second simulation without a wall."
+  - authors: ["Maier, R. S.", "Kroll, D. M.", "Bernard, R. S.", "Howington, S. E.", "Peters, J. F.", "Davis, H. T."]
+    year: 2003
+    title: "Hydrodynamic dispersion in confined packed beds"
+    container: "Physics of Fluids 15, 3795-3815"
+    doi: "10.1063/1.1624836"
+    note: "Read: abstract, introduction, short-time simulations, analysis of the packed cylinder, predictions for higher flow rates and conclusions (pp. 3795, 3796, 3803 and 3812 to 3814); simulations with and without a column wall."
   - authors: ["Koch, D. L.", "Brady, J. F."]
     year: 1985
     title: "Dispersion in fixed beds"

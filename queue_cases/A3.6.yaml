@@ -131,7 +131,8 @@ notes: >-
   are exactly 0.0 and therefore below check_agreement.py's ABS_FLOOR - each has a
   break row that makes it non-zero and a named companion metric that CI does
   compare. scripts/check_metadata.py passes with 0 warnings.
-updated: '2026-08-05'
+correction_search: 'Crossref by doi on 31 December 2026 (updated-by, update-to): none for 10.1016/0009-2509(61)87005-X. Not found in Crossref is no proof of absence.'
+updated: '2026-12-31'
 doi_source: >-
   Confirmed 2026-08-05 from the article's own printed header on a 300 ppi page
   image (see paper.citation_trap), from three running footers, and from the

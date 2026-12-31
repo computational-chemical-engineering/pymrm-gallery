@@ -1,0 +1,1059 @@
+{
+  "page": "C1.8",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_rms": {
+      "kind": "bound",
+      "value": 0.03837114877823999,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "8 printed numbers of set 259, flux R25 not among them"
+    },
+    "c1_methanol": {
+      "kind": "value",
+      "value": 0.05012299403139392,
+      "rtol": 0.001
+    },
+    "c1_r25": {
+      "kind": "value",
+      "value": 0.04678821353978776,
+      "rtol": 0.001
+    },
+    "c1_ch3o": {
+      "kind": "value",
+      "value": 0.0030398788648708167,
+      "rtol": 0.001
+    },
+    "c1_met": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 0.03601802944156954,
+      "min_margin": 0.01,
+      "note": "of the 11 printed fluxes and coverages of set 259, met within 10 %"
+    },
+    "c1_control_gap": {
+      "kind": "bound",
+      "value": 0.021003209121085997,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "4 printed degrees of rate control"
+    },
+    "c2_methanol": {
+      "kind": "bound",
+      "value": 0.15285176331452544,
+      "min": -0.2,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "ln ratio, run printed in the SI of 2017"
+    },
+    "c2_water": {
+      "kind": "bound",
+      "value": 0.05915140236673466,
+      "min": -0.2,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "the same, water"
+    },
+    "c3_count": {
+      "kind": "exact",
+      "value": 33,
+      "margin": 0.009496711717317918,
+      "min_margin": 0.001,
+      "note": "of 33 sets within 1.25 times the misfit against the law of set 259"
+    },
+    "c3_best": {
+      "kind": "value",
+      "value": 0.8213719532879388,
+      "rtol": 0.001
+    },
+    "c3_worst": {
+      "kind": "value",
+      "value": 1.240503288282682,
+      "rtol": 0.001
+    },
+    "c3_floor": {
+      "kind": "bound",
+      "value": 19.314342094411074,
+      "max": 20.0,
+      "basis": "chosen",
+      "note": "kJ/mol, the two conditions on the barriers, 528 K"
+    },
+    "c4_n5": {
+      "kind": "exact",
+      "value": 8,
+      "note": "clusters at 5 kJ/mol; printed: eight"
+    },
+    "c4_n10": {
+      "kind": "exact",
+      "value": 5,
+      "note": "clusters at 10 kJ/mol; printed: five"
+    },
+    "c4_n15": {
+      "kind": "exact",
+      "value": 2,
+      "note": "clusters at 15 kJ/mol; printed: two"
+    },
+    "c5_min": {
+      "kind": "value",
+      "value": 71.2352158211239,
+      "rtol": 0.001
+    },
+    "c5_max": {
+      "kind": "value",
+      "value": 83.25389542356902,
+      "rtol": 0.001
+    },
+    "c5_label_min": {
+      "kind": "value",
+      "value": 54.707672993074205,
+      "rtol": 0.001
+    },
+    "c5_label_max": {
+      "kind": "value",
+      "value": 80.86913125051124,
+      "rtol": 0.001
+    },
+    "c6_rise_60": {
+      "kind": "bound",
+      "value": 11.055222832842526,
+      "max": 20.0,
+      "basis": "chosen",
+      "note": "by our estimate, route held at 60 %; the article calls fits up to about 20 % good"
+    },
+    "c6_rise_95": {
+      "kind": "bound",
+      "value": 12.712071414966825,
+      "max": 20.0,
+      "basis": "chosen",
+      "note": "by our estimate, route held at 95 %"
+    },
+    "c6_rise_90": {
+      "kind": "bound",
+      "value": 8.311739567759895,
+      "max": 20.0,
+      "basis": "chosen",
+      "note": "by our estimate, route held at 90 %"
+    },
+    "c7_outside": {
+      "kind": "bound",
+      "value": 0.0020000000000095497,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "kJ/mol outside the range of the 33 sets"
+    },
+    "c8_ratio": {
+      "kind": "bound",
+      "value": 2.401947642725634,
+      "min": 2.2,
+      "max": 2.6,
+      "basis": "chosen",
+      "note": "printed 0.7/0.29 with its rounding"
+    },
+    "c9_min": {
+      "kind": "value",
+      "value": 41.50697187280764,
+      "rtol": 0.001
+    },
+    "c9_max": {
+      "kind": "value",
+      "value": 66.83715571445299,
+      "rtol": 0.001
+    },
+    "c9_rise_75": {
+      "kind": "bound",
+      "value": 16.260259997315764,
+      "max": 20.0,
+      "basis": "chosen",
+      "note": "by our estimate, route held at 75 %, test condition"
+    },
+    "c10_rise_40": {
+      "kind": "bound",
+      "value": 13.670939335994866,
+      "max": 20.0,
+      "basis": "chosen",
+      "note": "by our estimate, approximate label held at 40 %"
+    },
+    "c10_label_40": {
+      "kind": "value",
+      "value": 41.658764497227594,
+      "rtol": 0.001
+    },
+    "c10_label_95": {
+      "kind": "value",
+      "value": 89.76683855662499,
+      "rtol": 0.001
+    },
+    "c11_formate_min": {
+      "kind": "value",
+      "value": 0.0002302887771934772,
+      "rtol": 0.01
+    },
+    "c11_formate_max": {
+      "kind": "value",
+      "value": 0.2253696460798549,
+      "rtol": 0.001
+    },
+    "c11_H_min": {
+      "kind": "value",
+      "value": 0.0018131561834990066,
+      "rtol": 0.01
+    },
+    "c11_H_max": {
+      "kind": "value",
+      "value": 0.27135539875698145,
+      "rtol": 0.001
+    },
+    "c12_min": {
+      "kind": "value",
+      "value": 76.43196868667074,
+      "rtol": 0.001
+    },
+    "c12_max": {
+      "kind": "value",
+      "value": 77.76598617224454,
+      "rtol": 0.001
+    },
+    "c13_rms": {
+      "kind": "bound",
+      "value": 0.011266857052457186,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "35 degrees of rate control of 2011"
+    },
+    "c13_fig9": {
+      "kind": "bound",
+      "value": 0.004686822773566805,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "coverages, DIGITISED Fig. 9a"
+    },
+    "c14_checks": {
+      "kind": "bound",
+      "value": 0.21287722606899706,
+      "max": 1.0,
+      "basis": "tolerance",
+      "note": "largest deviation over the row's own tolerance"
+    },
+    "c15_carbon": {
+      "kind": "bound",
+      "value": 6.371569938323773e-13,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "carbon balance"
+    },
+    "c15_water": {
+      "kind": "bound",
+      "value": 3.0637492542950895e-11,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "CO2 used = water + formic acid"
+    },
+    "c16_gap": {
+      "kind": "bound",
+      "value": 0.049305400306119296,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "points of the estimated rise, against rise_percent of the stored sets"
+    },
+    "c17_restarts": {
+      "kind": "exact",
+      "value": 0,
+      "note": "rungs of the flow that had to be tried again, set 259"
+    },
+    "c17_jacobian": {
+      "kind": "bound",
+      "value": 3.391097794537337e-06,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "exact Jacobian against central differences"
+    },
+    "c18_rise": {
+      "kind": "bound",
+      "value": 11.280023709746432,
+      "min": 10.055222832842526,
+      "max": 21.055222832842524,
+      "basis": "chosen",
+      "note": "by our estimate, live refit, one start"
+    },
+    "c18_rise_90": {
+      "kind": "bound",
+      "value": 17.31746878511304,
+      "min": 13.311739567759895,
+      "max": 21.0,
+      "basis": "chosen",
+      "note": "by our estimate, 90 % held, one start from set 259, ends by itself"
+    },
+    "c18_capped": {
+      "kind": "exact",
+      "value": 0,
+      "note": "1 if the refit with 60 % held ended at the cap of evaluations"
+    },
+    "c18_share": {
+      "kind": "bound",
+      "value": 60.01213641937289,
+      "min": 59.9,
+      "max": 60.1,
+      "basis": "tolerance",
+      "note": "share held in the live refit"
+    },
+    "r2_483_split": {
+      "kind": "value",
+      "value": 68.88984557052703,
+      "rtol": 0.001
+    },
+    "est_worst": {
+      "kind": "value",
+      "value": 49.28999973788321,
+      "rtol": 0.001
+    },
+    "n_within": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 2.5997113183408134,
+      "min_margin": 0.1,
+      "note": "by our estimate, of the 33 sets with a rise of at most 4.54 %"
+    },
+    "y20_low": {
+      "kind": "value",
+      "value": 56.65806165963033,
+      "rtol": 0.001
+    },
+    "y20_high": {
+      "kind": "value",
+      "value": 100.10656658691349,
+      "rtol": 0.001
+    },
+    "y2_low": {
+      "kind": "value",
+      "value": 66.12322549948641,
+      "rtol": 0.001
+    },
+    "y2_high": {
+      "kind": "value",
+      "value": 79.01498093868325,
+      "rtol": 0.001
+    },
+    "yt_low": {
+      "kind": "value",
+      "value": 33.03941105443742,
+      "rtol": 0.001
+    },
+    "yt_high": {
+      "kind": "value",
+      "value": 76.7290497182286,
+      "rtol": 0.001
+    },
+    "s_min": {
+      "kind": "value",
+      "value": 12.00252118500658,
+      "rtol": 0.001
+    },
+    "s_max": {
+      "kind": "value",
+      "value": 114.55973261221119,
+      "rtol": 0.001
+    },
+    "art_limit": {
+      "kind": "value",
+      "value": 20.68965517241379,
+      "rtol": 0.001
+    },
+    "rnd_63": {
+      "kind": "value",
+      "value": 4.540904231082136,
+      "rtol": 0.001
+    },
+    "rnd_150": {
+      "kind": "value",
+      "value": 2.56,
+      "rtol": 0.001
+    },
+    "y63_low": {
+      "kind": "value",
+      "value": 64.05640307854924,
+      "rtol": 0.001
+    },
+    "y63_high": {
+      "kind": "value",
+      "value": 83.66175301726638,
+      "rtol": 0.001
+    },
+    "lv_min_60": {
+      "kind": "value",
+      "value": 8.347180253917728,
+      "rtol": 0.001
+    },
+    "lv_max_60": {
+      "kind": "value",
+      "value": 12.962879218311555,
+      "rtol": 0.001
+    },
+    "lv_min_90": {
+      "kind": "value",
+      "value": 6.886459206380834,
+      "rtol": 0.001
+    },
+    "lv_max_90": {
+      "kind": "value",
+      "value": 9.333782104954434,
+      "rtol": 0.001
+    },
+    "t_95_route": {
+      "kind": "value",
+      "value": 94.97369966123144,
+      "rtol": 0.001
+    },
+    "low_end_set": {
+      "kind": "exact",
+      "value": 483,
+      "note": "set with the lowest route share at the industrial condition"
+    },
+    "c5_min_no483": {
+      "kind": "value",
+      "value": 72.19019377241774,
+      "rtol": 0.001
+    },
+    "rb_n": {
+      "kind": "exact",
+      "value": 32,
+      "note": "of the 33 sets with more than 50 % by the path of the article"
+    },
+    "rb_min": {
+      "kind": "value",
+      "value": 69.18274768259558,
+      "rtol": 0.001
+    },
+    "rb_max": {
+      "kind": "value",
+      "value": 83.25513462794952,
+      "rtol": 0.001
+    },
+    "rb_483": {
+      "kind": "value",
+      "value": 2.3453706732548865,
+      "rtol": 0.001
+    },
+    "rb_60": {
+      "kind": "value",
+      "value": 55.91287274347147,
+      "rtol": 0.001
+    },
+    "rb_95": {
+      "kind": "value",
+      "value": 91.99748997741567,
+      "rtol": 0.001
+    },
+    "rb_575": {
+      "kind": "value",
+      "value": 76.79632279907185,
+      "rtol": 0.001
+    },
+    "rb_t40": {
+      "kind": "value",
+      "value": 83.70075200003278,
+      "rtol": 0.001
+    },
+    "rb_t35": {
+      "kind": "value",
+      "value": 76.31847734621797,
+      "rtol": 0.001
+    },
+    "tl40_route": {
+      "kind": "value",
+      "value": 39.818778092497304,
+      "rtol": 0.001
+    },
+    "t75_route": {
+      "kind": "value",
+      "value": 74.96771093841362,
+      "rtol": 0.001
+    },
+    "f5_edge": {
+      "kind": "value",
+      "value": 8.609271523178808,
+      "rtol": 0.001
+    },
+    "f5_far_lo": {
+      "kind": "value",
+      "value": 14.238410596026485,
+      "rtol": 0.001
+    },
+    "f5_far_hi": {
+      "kind": "value",
+      "value": 15.89403973509933,
+      "rtol": 0.001
+    },
+    "f5_within": {
+      "kind": "exact",
+      "value": 13,
+      "margin": 1.0322999300183051,
+      "min_margin": 0.2,
+      "note": "by our estimate, of the 33 sets within the edge of the near group of Fig. 5"
+    },
+    "f5_too_high": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 1.0322999300183051,
+      "min_margin": 0.2,
+      "note": "sets in the near group of Fig. 5 (fewest) beyond those that the estimate puts within the edge"
+    },
+    "pen_points": {
+      "kind": "bound",
+      "value": 0.803017981243328,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points of the rise, upper bound on the first-order term of the penalty"
+    },
+    "syn_n": {
+      "kind": "exact",
+      "value": 16,
+      "note": "held fits of the synthetic runs"
+    },
+    "syn_n_below": {
+      "kind": "exact",
+      "value": 15,
+      "margin": 0.45312932705621733,
+      "min_margin": 0.1,
+      "note": "of the synthetic held fits with a real rise below 20 %"
+    },
+    "syn_rise_min": {
+      "kind": "value",
+      "value": 3.0194757160682206,
+      "rtol": 0.001
+    },
+    "syn_rise_max": {
+      "kind": "value",
+      "value": 36.29757267006293,
+      "rtol": 0.001
+    },
+    "syn_est_above": {
+      "kind": "value",
+      "value": 13.109275599387015,
+      "rtol": 0.001
+    },
+    "syn_est_below": {
+      "kind": "value",
+      "value": 6.086060344876447,
+      "rtol": 0.001
+    },
+    "syn_n_over_63": {
+      "kind": "exact",
+      "value": 15,
+      "margin": 0.8186173762799029,
+      "min_margin": 0.1,
+      "note": "of the synthetic real rises above the limit with 63 energies counted"
+    },
+    "syn_free_min": {
+      "kind": "value",
+      "value": 66.4701,
+      "rtol": 0.001
+    },
+    "syn_free_max": {
+      "kind": "value",
+      "value": 83.62079999999999,
+      "rtol": 0.001
+    },
+    "rise_60_up": {
+      "kind": "value",
+      "value": 17.141283177718975,
+      "rtol": 0.001
+    },
+    "rise_90_up": {
+      "kind": "value",
+      "value": 14.397799912636343,
+      "rtol": 0.001
+    },
+    "syn_live_gap": {
+      "kind": "bound",
+      "value": 0.0013467279837939827,
+      "max": 0.05,
+      "basis": "tolerance",
+      "note": "points, one stored synthetic row recomputed from its stored energies"
+    },
+    "c19_label_balance": {
+      "kind": "bound",
+      "value": 2.0134254117287753e-06,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "label in minus label out, relative, set 259, 111 reactors"
+    },
+    "t_60_route": {
+      "kind": "value",
+      "value": 60.05573140662606,
+      "rtol": 0.001
+    },
+    "t_90_route": {
+      "kind": "value",
+      "value": 89.98274840126099,
+      "rtol": 0.001
+    },
+    "t_259_route": {
+      "kind": "value",
+      "value": 73.00977567205895,
+      "rtol": 0.001
+    },
+    "t_259_net": {
+      "kind": "value",
+      "value": 69.29778807151183,
+      "rtol": 0.001
+    },
+    "t_259_label": {
+      "kind": "value",
+      "value": 70.33244517422418,
+      "rtol": 0.001
+    },
+    "t_259_test": {
+      "kind": "value",
+      "value": 58.613639486925095,
+      "rtol": 0.001
+    },
+    "t_259_net_test": {
+      "kind": "value",
+      "value": 39.24520133697164,
+      "rtol": 0.001
+    }
+  },
+  "quoted": {
+    "c5_min": [
+      "71"
+    ],
+    "c5_max": [
+      "83"
+    ],
+    "c3_count": [
+      "33"
+    ],
+    "art_limit": [
+      "20"
+    ],
+    "t_60_route": [
+      "60"
+    ],
+    "t_90_route": [
+      "90"
+    ],
+    "syn_est_below": [
+      "6.1"
+    ],
+    "syn_est_above": [
+      "13.1"
+    ],
+    "syn_n": [
+      "16"
+    ],
+    "rise_60_up": [
+      "17"
+    ],
+    "rise_90_up": [
+      "14"
+    ],
+    "rb_483": [
+      "2"
+    ],
+    "rnd_63": [
+      "4.5"
+    ],
+    "syn_free_min": [
+      "66"
+    ],
+    "syn_free_max": [
+      "84"
+    ],
+    "t_259_route": [
+      "73"
+    ],
+    "n_within": [
+      "9"
+    ],
+    "c9_min": [
+      "42"
+    ],
+    "c9_max": [
+      "67"
+    ],
+    "c10_label_40": [
+      "42"
+    ],
+    "c10_label_95": [
+      "90"
+    ],
+    "y63_low": [
+      "64"
+    ],
+    "y63_high": [
+      "84"
+    ]
+  },
+  "breaks": {
+    "c1_rms": [
+      "set 259: barriers with zero-point and thermal terms"
+    ],
+    "c1_methanol": [
+      "set 259: barriers with zero-point and thermal terms"
+    ],
+    "c1_r25": [
+      "set 259: barriers with zero-point and thermal terms"
+    ],
+    "c1_ch3o": [
+      "set 259: barriers with zero-point and thermal terms"
+    ],
+    "c1_met": [
+      "set 259: barriers with zero-point and thermal terms"
+    ],
+    "c1_control_gap": [
+      "set 259: barriers with zero-point and thermal terms"
+    ],
+    "t_259_route": [
+      "set 259: barriers with zero-point and thermal terms"
+    ],
+    "t_259_net": [
+      "set 259: barriers with zero-point and thermal terms"
+    ],
+    "t_259_label": [
+      "set 259: barriers with zero-point and thermal terms",
+      "CO2 made from CO counted as labelled"
+    ],
+    "t_259_test": [
+      "set 259: barriers with zero-point and thermal terms"
+    ],
+    "t_259_net_test": [
+      "set 259: barriers with zero-point and thermal terms"
+    ],
+    "s_min": [
+      "set 259: barriers with zero-point and thermal terms"
+    ],
+    "s_max": [
+      "set 259: barriers with zero-point and thermal terms"
+    ],
+    "c2_methanol": [
+      "run printed in the SI: flow doubled"
+    ],
+    "c2_water": [
+      "run printed in the SI: flow doubled"
+    ],
+    "c3_count": [
+      "Table S2: barrier rows added to the DFT barriers directly"
+    ],
+    "c3_best": [
+      "Table S2: barrier rows added to the DFT barriers directly"
+    ],
+    "c3_worst": [
+      "Table S2: barrier rows added to the DFT barriers directly"
+    ],
+    "c4_n5": [
+      "Table S2: barrier rows added to the DFT barriers directly"
+    ],
+    "c4_n10": [
+      "Table S2: barrier rows added to the DFT barriers directly"
+    ],
+    "c4_n15": [
+      "Table S2: barrier rows added to the DFT barriers directly"
+    ],
+    "c5_min": [
+      "Table S2: barrier rows added to the DFT barriers directly",
+      "group A alone in place of the 33 sets"
+    ],
+    "c5_max": [
+      "Table S2: barrier rows added to the DFT barriers directly",
+      "group A alone in place of the 33 sets"
+    ],
+    "c9_min": [
+      "Table S2: barrier rows added to the DFT barriers directly"
+    ],
+    "c9_max": [
+      "Table S2: barrier rows added to the DFT barriers directly"
+    ],
+    "c11_formate_min": [
+      "Table S2: barrier rows added to the DFT barriers directly",
+      "group A alone in place of the 33 sets"
+    ],
+    "c11_formate_max": [
+      "Table S2: barrier rows added to the DFT barriers directly"
+    ],
+    "c11_H_min": [
+      "Table S2: barrier rows added to the DFT barriers directly",
+      "group A alone in place of the 33 sets"
+    ],
+    "c11_H_max": [
+      "Table S2: barrier rows added to the DFT barriers directly",
+      "group A alone in place of the 33 sets"
+    ],
+    "c5_label_min": [
+      "Table S2: barrier rows added to the DFT barriers directly",
+      "CO2 made from CO counted as labelled"
+    ],
+    "c5_label_max": [
+      "Table S2: barrier rows added to the DFT barriers directly",
+      "CO2 made from CO counted as labelled"
+    ],
+    "est_worst": [
+      "Table S2: barrier rows added to the DFT barriers directly"
+    ],
+    "c3_floor": [
+      "Table S2: barrier rows added to the DFT barriers directly"
+    ],
+    "n_within": [
+      "Table S2: barrier rows added to the DFT barriers directly"
+    ],
+    "r2_483_split": [
+      "Table S2: barrier rows added to the DFT barriers directly"
+    ],
+    "c6_rise_60": [
+      "route held at 55 % in place of 60 % (sensitivity)",
+      "stored sets held at 55, 105, 52.5 % (industrial), label 45 %, 80, 32.5, 30 % (test) (sensitivity)"
+    ],
+    "t_60_route": [
+      "route held at 55 % in place of 60 % (sensitivity)",
+      "stored sets held at 55, 105, 52.5 % (industrial), label 45 %, 80, 32.5, 30 % (test) (sensitivity)"
+    ],
+    "rb_60": [
+      "route held at 55 % in place of 60 % (sensitivity)",
+      "stored sets held at 55, 105, 52.5 % (industrial), label 45 %, 80, 32.5, 30 % (test) (sensitivity)",
+      "article's path counted with the six steps of our count",
+      "article's path counted by step 36 only"
+    ],
+    "c6_rise_90": [
+      "route held at 105 % in place of 90 % (sensitivity)"
+    ],
+    "t_90_route": [
+      "route held at 105 % in place of 90 % (sensitivity)"
+    ],
+    "c7_outside": [
+      "range of the energies without set 483"
+    ],
+    "c8_ratio": [
+      "misfit on logarithms in place of plain differences"
+    ],
+    "c9_rise_75": [
+      "test condition: held at 80 % in place of 75 %",
+      "stored sets held at 55, 105, 52.5 % (industrial), label 45 %, 80, 32.5, 30 % (test) (sensitivity)"
+    ],
+    "c10_label_40": [
+      "label held at 100 % in place of 40 and 95 % (sensitivity)",
+      "CO2 made from CO counted as labelled"
+    ],
+    "c10_rise_40": [
+      "label held at 100 % in place of 40 and 95 % (sensitivity)"
+    ],
+    "c10_label_95": [
+      "label held at 100 % in place of 40 and 95 % (sensitivity)",
+      "CO2 made from CO counted as labelled"
+    ],
+    "c12_min": [
+      "CO2 made from CO counted as labelled",
+      "the set held at 60 % added to those held at 85 to 110 %"
+    ],
+    "c12_max": [
+      "CO2 made from CO counted as labelled"
+    ],
+    "c19_label_balance": [
+      "CO2 made from CO counted as labelled"
+    ],
+    "c6_rise_95": [
+      "stored sets held at 55, 105, 52.5 % (industrial), label 45 %, 80, 32.5, 30 % (test) (sensitivity)"
+    ],
+    "t_95_route": [
+      "stored sets held at 55, 105, 52.5 % (industrial), label 45 %, 80, 32.5, 30 % (test) (sensitivity)"
+    ],
+    "rb_95": [
+      "stored sets held at 55, 105, 52.5 % (industrial), label 45 %, 80, 32.5, 30 % (test) (sensitivity)",
+      "article's path counted with the six steps of our count",
+      "article's path counted by step 36 only"
+    ],
+    "rb_575": [
+      "stored sets held at 55, 105, 52.5 % (industrial), label 45 %, 80, 32.5, 30 % (test) (sensitivity)",
+      "article's path counted with the six steps of our count",
+      "article's path counted by step 36 only"
+    ],
+    "tl40_route": [
+      "stored sets held at 55, 105, 52.5 % (industrial), label 45 %, 80, 32.5, 30 % (test) (sensitivity)"
+    ],
+    "t75_route": [
+      "stored sets held at 55, 105, 52.5 % (industrial), label 45 %, 80, 32.5, 30 % (test) (sensitivity)"
+    ],
+    "rb_t40": [
+      "stored sets held at 55, 105, 52.5 % (industrial), label 45 %, 80, 32.5, 30 % (test) (sensitivity)",
+      "article's path counted with the six steps of our count",
+      "article's path counted by step 36 only"
+    ],
+    "rb_t35": [
+      "stored sets held at 55, 105, 52.5 % (industrial), label 45 %, 80, 32.5, 30 % (test) (sensitivity)",
+      "article's path counted with the six steps of our count",
+      "article's path counted by step 36 only"
+    ],
+    "rb_n": [
+      "article's path counted with the six steps of our count",
+      "article's path counted by step 36 only"
+    ],
+    "rb_min": [
+      "article's path counted with the six steps of our count",
+      "article's path counted by step 36 only"
+    ],
+    "rb_max": [
+      "article's path counted by step 36 only"
+    ],
+    "rb_483": [
+      "article's path counted with the six steps of our count",
+      "article's path counted by step 36 only"
+    ],
+    "lv_min_60": [
+      "one feed left out, rise not scaled back to 75 runs"
+    ],
+    "lv_max_60": [
+      "one feed left out, rise not scaled back to 75 runs"
+    ],
+    "lv_min_90": [
+      "one feed left out, rise not scaled back to 75 runs"
+    ],
+    "lv_max_90": [
+      "one feed left out, rise not scaled back to 75 runs"
+    ],
+    "f5_edge": [
+      "best objective of Fig. 5 read as 0.29 in place of 0.302 (sensitivity)"
+    ],
+    "f5_far_lo": [
+      "best objective of Fig. 5 read as 0.29 in place of 0.302 (sensitivity)"
+    ],
+    "f5_far_hi": [
+      "best objective of Fig. 5 read as 0.29 in place of 0.302 (sensitivity)"
+    ],
+    "f5_within": [
+      "best objective of Fig. 5 read as 0.29 in place of 0.302 (sensitivity)"
+    ],
+    "f5_too_high": [
+      "best objective of Fig. 5 read as 0.29 in place of 0.302 (sensitivity)"
+    ],
+    "pen_points": [
+      "penalty of 20 % of the objective in place of 4 % (sensitivity)"
+    ],
+    "rnd_63": [
+      "20 fitted energies counted in place of 63, cut at 0.40 in place of 0.35"
+    ],
+    "y63_low": [
+      "20 fitted energies counted in place of 63, cut at 0.40 in place of 0.35"
+    ],
+    "y63_high": [
+      "20 fitted energies counted in place of 63, cut at 0.40 in place of 0.35"
+    ],
+    "art_limit": [
+      "20 fitted energies counted in place of 63, cut at 0.40 in place of 0.35"
+    ],
+    "syn_n_below": [
+      "synthetic real rise against the misfit of set 259 in place of the best free fit",
+      "synthetic limit of 10 % in place of 20 % (sensitivity)",
+      "synthetic runs of the first four seeds only (sensitivity)"
+    ],
+    "syn_rise_min": [
+      "synthetic real rise against the misfit of set 259 in place of the best free fit",
+      "synthetic runs of the first four seeds only (sensitivity)"
+    ],
+    "syn_rise_max": [
+      "synthetic real rise against the misfit of set 259 in place of the best free fit",
+      "synthetic runs of the first four seeds only (sensitivity)"
+    ],
+    "syn_est_above": [
+      "synthetic real rise against the misfit of set 259 in place of the best free fit",
+      "synthetic runs of the first four seeds only (sensitivity)"
+    ],
+    "syn_est_below": [
+      "synthetic real rise against the misfit of set 259 in place of the best free fit"
+    ],
+    "syn_n_over_63": [
+      "synthetic real rise against the misfit of set 259 in place of the best free fit",
+      "synthetic runs of the first four seeds only (sensitivity)"
+    ],
+    "syn_free_min": [
+      "synthetic share taken from the held fits in place of the free fits"
+    ],
+    "syn_free_max": [
+      "synthetic share taken from the held fits in place of the free fits",
+      "synthetic runs of the first four seeds only (sensitivity)"
+    ],
+    "rise_60_up": [
+      "synthetic real rise against the misfit of set 259 in place of the best free fit"
+    ],
+    "rise_90_up": [
+      "synthetic real rise against the misfit of set 259 in place of the best free fit"
+    ],
+    "syn_n": [
+      "synthetic runs of the first four seeds only (sensitivity)"
+    ],
+    "syn_live_gap": [
+      "synthetic row recomputed with the free fit replaced by set 259"
+    ],
+    "low_end_set": [
+      "group A alone in place of the 33 sets"
+    ],
+    "c5_min_no483": [
+      "group A alone in place of the 33 sets"
+    ],
+    "c13_rms": [
+      "set of 2011: electronic barriers in its rule"
+    ],
+    "c13_fig9": [
+      "set of 2011: electronic barriers in its rule"
+    ],
+    "c14_checks": [
+      "change of the number of moles left out of the reactor"
+    ],
+    "c15_carbon": [
+      "by-products left out of the carbon balance"
+    ],
+    "c15_water": [
+      "formic acid left out of the CO2 balance"
+    ],
+    "c16_gap": [
+      "90 conditions in place of 108"
+    ],
+    "y20_low": [
+      "limit of 30 % in place of 20 %, 25 % at the test condition"
+    ],
+    "y20_high": [
+      "limit of 30 % in place of 20 %, 25 % at the test condition"
+    ],
+    "yt_low": [
+      "limit of 30 % in place of 20 %, 25 % at the test condition"
+    ],
+    "yt_high": [
+      "limit of 30 % in place of 20 %, 25 % at the test condition"
+    ],
+    "y2_low": [
+      "limit of 10 % in place of 2.6 %"
+    ],
+    "y2_high": [
+      "limit of 10 % in place of 2.6 %"
+    ],
+    "rnd_150": [
+      "limit of 10 % in place of 2.6 %"
+    ],
+    "c17_restarts": [
+      "flow raised by factors of 10"
+    ],
+    "c17_jacobian": [
+      "Jacobian 0.1 % too large"
+    ],
+    "c18_rise": [
+      "refit stopped after 10 evaluations"
+    ],
+    "c18_capped": [
+      "refit stopped after 10 evaluations"
+    ],
+    "c18_rise_90": [
+      "refit with 90 % held started from the stored set"
+    ],
+    "c18_share": [
+      "refit with a weight of 1 on the held share"
+    ]
+  },
+  "rows": {
+    "defined": 38,
+    "recorded": 38
+  }
+}

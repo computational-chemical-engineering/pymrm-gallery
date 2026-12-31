@@ -1,0 +1,32 @@
+dataset_id: grabow-2011-enthalpy-shifts
+title: Fitted enthalpy shifts of 16 surface species
+status: complete
+source:
+  authors:
+  - Grabow, L. C.
+  - Mavrikakis, M.
+  year: 2011
+  title: Mechanism of methanol synthesis on Cu through CO2 and CO hydrogenation
+  container: ACS Catalysis 1(4), 365-384
+  doi: 10.1021/cs200055d
+  access: Publisher PDF and Supporting Information held outside the repository, lawful access. No PDF and no page image is
+    stored.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  figure: Table 5, p. 375
+  resolution: 300 dpi
+  method_detail: read on the page image
+  operator: Claude Opus 5.6 (planning agent, think), for the gallery maintainers
+  date: '2026-12-31'
+  estimated_error: none beyond the printed digits
+conditions: 'negative: more stable than on Cu(111) by quantum chemistry'
+columns:
+- name: species
+  unit: '-'
+  description: ''
+- name: dH_fit_eV
+  unit: eV
+  description: ''
+redistribution_basis: Numerical values are facts and are not protected by copyright. Extraction for scientific research by
+  a research organisation with lawful access is covered by Art. 15n Auteurswet (DSM Directive (EU) 2019/790 Art. 3).

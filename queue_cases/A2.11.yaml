@@ -30,7 +30,7 @@ paper:
   open_access: false
   checked: '2026-12-30'
 blocker: null
-notes: 'Read on page images: Delgado (2006), Augier, Idoux and Delenne (2010), Han, Bhakta and Carbonell (1985), Maier et al. (2000), Koch and Brady (1985), Augier, Laroche and Brehon (2008).
+notes: 'Read on page images: Delgado (2006), Augier, Idoux and Delenne (2010), Han, Bhakta and Carbonell (1985), Maier et al. (2000), Koch and Brady (1985), Augier, Laroche and Brehon (2008); Maier et al. (2003), pp. 3795, 3796, 3813 and 3814, on 31 December 2026.
   Eq. 19 of Delgado is missing in the text layer. Origins of the data in his Figs. 7 and 8 (Guedes de Carvalho and Delgado 2003, Jacques and Vermeulen 1958) were not consulted.'
-correction_search: 'Crossref by doi on 30 December 2026 (updated-by, relation, filter=updates): none for the six papers named in the notes. Not found in Crossref is no proof of absence.'
-updated: '2026-12-30'
+correction_search: 'Crossref by doi on 30 December 2026 (updated-by, relation, filter=updates): none for the six papers first named in the notes; on 31 December 2026 none for Maier et al. (2003). Not found in Crossref is no proof of absence.'
+updated: '2026-12-31'

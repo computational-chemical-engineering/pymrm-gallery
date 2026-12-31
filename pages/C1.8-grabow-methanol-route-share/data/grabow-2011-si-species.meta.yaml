@@ -1,0 +1,63 @@
+dataset_id: grabow-2011-si-species
+title: Shomate parameters of the 8 gases and 22 surface species
+status: complete
+source:
+  authors:
+  - Grabow, L. C.
+  - Mavrikakis, M.
+  year: 2011
+  title: Mechanism of methanol synthesis on Cu through CO2 and CO hydrogenation
+  container: ACS Catalysis 1(4), 365-384
+  doi: 10.1021/cs200055d
+  access: Publisher PDF and Supporting Information held outside the repository, lawful access. No PDF and no page image is
+    stored.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  figure: SI Tables 2 and 3, p. S4
+  resolution: 300 dpi
+  method_detail: digital text layer, compared with the page image; every row reproduces its printed S0 within 0.06 J/(mol
+    K) and its column H within 0.02 kJ/mol
+  operator: Claude Opus 5.6 (planning agent, think), for the gallery maintainers
+  date: '2026-12-31'
+  estimated_error: none beyond the printed digits
+conditions: 'as printed: the gas corrections (CO -0.6 eV, HCOOH +0.2 eV) are NOT included'
+columns:
+- name: table
+  unit: '-'
+  description: S2 gas, S3 surface
+- name: species
+  unit: '-'
+  description: '* is an adsorbed species; H2COOCH3* is printed CH2OOCH3*'
+- name: dH0_kJ_mol
+  unit: kJ/mol
+  description: enthalpy at 298.15 K (the column the model uses)
+- name: S0_J_mol_K
+  unit: J/(mol K)
+  description: entropy at 298.15 K
+- name: A
+  unit: as in Eq. 2 of the SI
+  description: Shomate coefficient
+- name: B
+  unit: as in Eq. 2 of the SI
+  description: Shomate coefficient
+- name: C
+  unit: as in Eq. 2 of the SI
+  description: Shomate coefficient
+- name: D
+  unit: as in Eq. 2 of the SI
+  description: Shomate coefficient
+- name: E
+  unit: as in Eq. 2 of the SI
+  description: Shomate coefficient
+- name: F
+  unit: as in Eq. 2 of the SI
+  description: Shomate coefficient
+- name: G
+  unit: as in Eq. 2 of the SI
+  description: Shomate coefficient
+- name: H
+  unit: kJ/mol
+  description: column H of the SI
+redistribution_basis: Numerical values are facts and are not protected by copyright. Extraction for scientific research by
+  a research organisation with lawful access is covered by Art. 15n Auteurswet (DSM Directive (EU) 2019/790 Art. 3).

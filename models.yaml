@@ -1767,7 +1767,7 @@ models:
       resolved simulation of Augier, Idoux and Delenne, a bed 16 particle diameters long, beside it. Its authors report good agreement of the simulation
       without a column wall with the simple rule; the page finds less spreading than the correlation gives, as in another simulation without a wall, and with the
       wall the simulation is close to the correlation at low flow. A bed with slowly exchanging liquid, fitted to the measurements of Han, Bhakta and Carbonell at four
-      distances from the inlet of one bed and solved with pymrm, shows that at molecular Peclet numbers of 1421 to 7608 the short bed may account for a part of the gap or all of it; the measurements do not say how much.
+      distances from the inlet of one bed and solved with pymrm, shows that at molecular Peclet numbers of 1421 to 7608 the short bed may account for a part of the gap or all of it; the measurements do not say how much, and Maier et al. (2003) name the column wall as another possible reason.
     section: A
     status: published
     page: pages/A2.11-delgado-liquid-axial-dispersion/
@@ -1801,16 +1801,12 @@ models:
     slug: whitman-two-film
     title: "Whitman's two-film theory, and what his three runs can actually test"
     description: >
-      The resistance-in-series picture every absorption calculation still uses,
-      rebuilt as the two-domain diffusion problem it claims to be and then measured
-      against the three runs Whitman published with it. His equilibrium curve is
-      reconstructed from four equilibrium pairs hidden in Table 1's own columns
-      rather than digitised from his figure; his worked example is reproduced end
-      to end with his printed numbers held out; and the one prediction he
-      holds out is shown to be 99.4 % gas-film controlled, so deleting the liquid
-      film entirely moves it from -0.558 % to +0.054 % of the observed rate:
-      closer, not further, and the limit is taken analytically rather than with a
-      large-k_c constant.
+      Whitman's 1923 two-film theory of gas absorption, solved as diffusion
+      through two films and compared with his three runs of HCl absorption into
+      aqueous acid. His worked example is reproduced from his Table 1. The rate he
+      predicts for run 2 agrees with the measurement within 1 %, but the gas film
+      holds 99.4 % of the resistance there: without the liquid film the prediction
+      changes by 0.6 %, so this run cannot show that there is a liquid film.
       A single film of either kind misses the three runs by 42-59 %; two films fit
       them to 0.38 % with one degree of freedom to spare, and that degree of
       freedom is off by 0.93 %.
@@ -1884,19 +1880,18 @@ models:
       two-film fit to those three rates (0.379 % rms against 41.7 % and 59.5 % for
       a single gas or liquid film) is the one genuine model test, and it has
       exactly one degree of freedom, which comes out 0.934 % adrift (reported on
-      the page rather than smoothed over), and it is worse than the +0.319 % a
-      ONE-parameter gas film achieves on the same quantity, which the page also
+      the page rather than smoothed over), against +0.319 % for a
+      ONE-parameter gas film on the same quantity, which the page also
       reports. The liquid-film coefficient k_c is
       identified by run 1 alone: remove that run and the remaining data admit
-      every k_c above a lower edge, with no upper end. The equilibrium relation is a
+      every k_c above a lower edge (about 0.4 at 2 % rms), with no upper end. The equilibrium relation is a
       RECONSTRUCTION from Table 1's own printed (c, p) pairs, not a digitisation
       of Fig. 3 and not a thermodynamic correlation for HCl. k_p and k_c are
       per-apparatus conductances carrying no area and no film thickness. The page
       deliberately does NOT compare film theory with penetration (A3.2) or surface
       renewal (A3.3), since Whitman's data cannot see the diffusivity exponent that
       separates them, and it does not hand that comparison to either: the
-      three-way comparison is TAKEN on A3.2, which holds all three sources at
-      once and finds film and surface renewal fitting A3.2's one measured
+      three-way comparison is TAKEN on A3.2, which works from textbook accounts (Higbie's paper is not consulted there) and finds film and surface renewal fitting A3.2's one measured
       coefficient by construction while penetration alone predicts it with no
       free constant. A3.2 does not settle the underlying diffusivity exponent
       either. The reaction cell
@@ -2328,9 +2323,10 @@ models:
       reports two steps that do not close: eq. (6) cannot produce eq. (7)
       (-48.0 % <!-- claim: eq7_from_printed_eq6_rel_dev --> as printed), and eq. (9)
       meets Chilton-Colburn at Re = 4480 <!-- claim: pipe_cross_Re -->, not 10,000,
-      while the pipe chain itself reproduces. A printed table exponent is corrected
-      from the paper's own correlation, with a control that passes. Nothing here
-      judges the three fitted constants: no figure is digitised.
+      while the arithmetic of the pipe chain reproduces, from a printed Blasius constant that is
+      0.25 <!-- claim: blasius_printed_over_group --> of the one the friction factor gives. A printed table exponent does not
+      fit its own row by the paper's own correlation; a control row does. Nothing here
+      tests the three fitted constants: no figure is digitised.
     section: A
     status: published
     page: pages/A3.6-calderbank-moo-young/
@@ -2373,16 +2369,17 @@ models:
           The penetration model behind the 1/2 exponent. Not on disk, not
           consulted. The page's mobile branch is checked against the closed form
           2 sqrt(D u_s / pi L), which it derives, and attributes nothing to Higbie
-          beyond the exponent Calderbank & Moo-Young attribute to him. A2.2/A3.3
+          beyond the exponent Calderbank & Moo-Young attribute to him. A3.2/A3.3
           own penetration and surface renewal as cases in their own right.
       - authors: ["Allen, H. S."]
         year: 1900
         container: "Phil. Mag. 50, 323 - this paper's reference [49]"
         note: >
           The free-rise velocity used in the note added in proof. Not on disk. The
-          page uses the equation EXACTLY as Calderbank & Moo-Young print it,
-          constant 1/4 included, and separately checks that 1/4 against the drag
-          law C_D = 10 Re^(-1/2) Allen is quoted for, which gives 0.2610 (+4.4 %).
+          page uses the equation with a power 1/3 on the property group and with mu_c;
+          the paper prints neither (p. 52), and the units close only with both. The
+          constant 1/4 is as printed; the page checks it against the drag law
+          C_D = 10 Re^(-1/2) Allen is quoted for, which gives 0.2610 <!-- claim: allen_quarter_from_drag_law --> (+4.4 % <!-- claim: allen_quarter_rel_dev -->).
       - authors: ["Friedlander, S. K."]
         year: 1957
         container: "AIChE J. 3, 43 - this paper's reference [50]"
@@ -2413,8 +2410,10 @@ models:
           The spherical-cap-bubble data and the theoretical
           K_L = 0.975 D^(1/2)(g/d)^(1/4) that the note added in proof says eq. (2)
           represents. Not on disk. The page uses only the equation as printed, and
-          shows that the two coincide at one diameter per liquid, none of which
-          falls inside the 0.20-0.80 cm the large-bubble runs covered.
+          shows that the two coincide at one diameter per liquid, which grows with the
+          viscosity: below the 0.20-0.80 cm of the large-bubble runs in water, inside it for
+          liquids of density 1 g/cm3 from 1.8 <!-- claim: baird_inside_visc_lo_cP --> to 14.3 <!-- claim: baird_inside_visc_hi_cP --> cP,
+          above it for more viscous liquids.
       - authors: ["Kolmogoroff, A. N."]
         year: 1941
         container: "C. R. Acad. Sci. USSR 30, 301 and later - this paper's reference [28]"
@@ -2437,9 +2436,10 @@ models:
         Transcribed from pdftoppm renders of the Elsevier scan at its NATIVE 300
         ppi (pdfimages -list: CCITT-G4 bilevel, 300x300 ppi, each page stored as a
         stack of 2250 x 115 px strips), with EVERY numeric cropped and re-read at
-        digit scale before being written down. Two CSVs: 33 printed constants,
-        exponents and stated results; and the two "This work" rows of the Range of
-        Variables table, which are the two sides of the regime split. NO FIGURE IS
+        digit scale before being written down. Three CSVs: 33 printed constants,
+        exponents and stated results; two of the five "This work" rows of the Range of
+        Variables table, which are the two sides of the regime split; and four
+        single-point rows of the same table. NO FIGURE IS
         DIGITISED - the paper's six figures are all scatter correlation plots, the
         route needs a maintainer review that is not available, and nothing this
         page claims needs one.
@@ -4552,6 +4552,7 @@ models:
       - C2.19
       - B1.4
       - F2.3
+      - C1.8
     note: >
       THE FORMALISM PAGE for section C: C2.3, C2.4, C2.10 and C2.19 are LHHW
       instances that should import this page's anatomy (which species in the
@@ -4845,6 +4846,47 @@ models:
     data: {tier: 4, method: table, status: complete}
     related: [C1.1, C1.2, C1.3, C2.8, C2.27, B3.14, B3.12]
 
+  - id: C1.8
+    slug: grabow-methanol-route-share
+    title: "Grabow and Mavrikakis (2011): 49 surface steps to methanol, and how firmly the rates fix the route"
+    description: >
+      A model of methanol synthesis on copper with 49 elementary steps, 22 adsorbed species and energies from quantum
+      chemistry, in a well-mixed reactor. The page puts the 33 sets of energies that Rangarajan et al. (2017) fitted to
+      measured rates back into the reactor and compares the share of methanol that takes the CO2 route, through formate,
+      and the coverage of the surface. It then holds that share at other values, fits the energies again and gives, by our
+      estimate, how much the misfit to the measured rates rises.
+    section: C
+    status: published
+    page: pages/C1.8-grabow-methanol-route-share/
+    tier: T2
+    priority: P2
+    structures: [S1, S10]
+    phases: [gas-solid]
+    reference:
+      authors: ["Grabow, L. C.", "Mavrikakis, M."]
+      year: 2011
+      container: "ACS Catalysis 1(4), 365-384"
+      doi: 10.1021/cs200055d
+    reference_secondary:
+      - authors: ["Rangarajan, S.", "Maravelias, C. T.", "Mavrikakis, M."]
+        year: 2017
+        container: "Journal of Physical Chemistry C 121(46), 25847-25863"
+        doi: 10.1021/acs.jpcc.7b08089
+        note: "Read on page images, with its Supporting Information; the 33 sets are Table S2."
+      - authors: ["Rubert-Nason, P.", "Mavrikakis, M.", "Maravelias, C. T.", "Grabow, L. C.", "Biegler, L. T."]
+        year: 2014
+        container: "AIChE Journal 60(4), 1336-1346"
+        doi: 10.1002/aic.14322
+        note: "Read: earlier fits of a smaller network to the same 75 runs; the unit and the sums of squares of its Table 1."
+      - authors: ["Graaf, G. H.", "Stamhuis, E. J.", "Beenackers, A. A. C. M."]
+        year: 1988
+        container: "Chemical Engineering Science 43(12), 3185-3195"
+        doi: 10.1016/0009-2509(88)85127-3
+        note: "Rate law and runs from the data of pages C2.4 and C2.21."
+    pymrm_api: [newton, checks.check_jacobian]
+    data: {tier: 2, method: table, status: complete, note: "Printed tables of both articles and their SI; Figs. 8a and 9a (2011) and Fig. 5 (2017) digitised; Graaf's law and runs from pages C2.4 and C2.21; the sets with a held share are computed"}
+    related: [C2.4, C2.5, C2.21, C2.18, C1.1]
+
   - id: C2.1
     slug: xu-froment-smr
     title: "Steam methane reforming kinetics (Xu & Froment)"
@@ -5111,7 +5153,7 @@ models:
     note: >
       Read from the page images. Units of the constants, the equilibrium constants, the catalyst mass and the basis of the space velocity are not
       printed; the choices are labelled. The page takes the units of the dehydration law from Bercic and Levec (1992, 1993), both read; the paper does not say that it kept them.
-    related: [C2.4, C2.5, C2.21, D3.3]
+    related: [C2.4, C2.5, C2.21, D3.3, C1.8]
 
   - id: C2.8
     slug: sundaram-froment-thermal-cracking
@@ -5258,7 +5300,7 @@ models:
       Graaf et al. (1986), not consulted; the page uses the forms quoted by
       Vanden Bussche and Froment (1996), page C2.5. D3.3 imports GraafKinetics.
     page: pages/C2.4-graaf-methanol-synthesis/
-    related: [C1.1, C2.1, C2.5, D3.1, D3.3, C2.21, C2.18]
+    related: [C1.1, C2.1, C2.5, D3.1, D3.3, C2.21, C2.18, C1.8]
 
   - id: C2.5
     slug: vandenbussche-froment-methanol-co2-route
@@ -5296,7 +5338,7 @@ models:
       Heats and heat capacities are not printed; the page reads them from the
       NIST WebBook and tests the alternatives.
     page: pages/C2.5-vandenbussche-froment-methanol-co2-route/
-    related: [C2.1, C2.10, C1.1, C2.19, C2.4, D3.3, C2.21, C2.18, C2.29]
+    related: [C2.1, C2.10, C1.1, C2.19, C2.4, D3.3, C2.21, C2.18, C2.29, C1.8]
 
   - id: C2.19
     slug: franckaerts-froment-ethanol-dehydrogenation
@@ -5387,7 +5429,7 @@ models:
     note: >
       Read from the page images. Nestler et al. (2020), Chemical Engineering Journal 394, 124881, prints the constants of Graaf (1990) and Henkel (2011), which were
       not consulted. The Seidel law is used as corrected in Chemical Engineering Science 223, 115724 (2020).
-    related: [C2.4, C2.5, C2.19, D3.3, C2.18, C2.29]
+    related: [C2.4, C2.5, C2.19, D3.3, C2.18, C2.29, C1.8]
 
   - id: C2.22
     slug: todic-fischer-tropsch-carbon-balance
@@ -6433,7 +6475,7 @@ models:
     description: >
       A flame front travels down a bed of pine bark that is lit on top and fed with air from below. A one-dimensional model with separate gas and particle
       temperatures, drying, pyrolysis, burning and two radiation streams has the front speed as an unknown. The measured speed is met without heat loss to
-      the tube wall; the bed temperature behind the flame together with its fall points to a loss, but not to its size. With heat loss the model meets the speed, the temperature and the cooling together at seven of the eight conditions (all but C4), without loss at none; the share of the heat that the wall takes depends on inputs that the paper does not print.
+      the tube wall; the bed temperature behind the flame together with its fall points to a loss, but not to its size. With wall loss, fronts fitted to the speed and to that temperature also meet the measured cooling at seven of the eight conditions (all but C4), without loss at none; the share of the heat that the wall takes depends on inputs that the paper does not print.
     section: D
     status: published
     page: pages/D3.12-tinaut-bark-flame-front/
