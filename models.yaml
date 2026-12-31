@@ -4926,8 +4926,8 @@ models:
       The Numaguchi-Kikuchi rate law for steam reforming and shift, rebuilt from its printed constants and
       tested as an intrinsic law. One constant effectiveness factor redraws the design curves of the paper at
       2 bar for space velocities from 5,000 to 8,500 1/h; its pellet equation, solved for an isothermal pellet
-      without film, gives, for a diffusivity rising as T^0.5 to T^1.75, a factor that falls more than tenfold along
-      that bed and, with one fitted diffusivity, brings the intrinsic law close to the apparent curve. The five measured outlets leave the activation energy open, and the
+      without film, gives, for the pore diffusivities scanned here, which rise as T^0.5 to T^1.75, a factor that falls about tenfold or more along
+      that bed and, with one fitted diffusivity, brings the intrinsic law close to the apparent curve. For a law without effectiveness factor, with E_S/E_R kept at the ratio of Table 2 and two temperature shapes, the five measured outlets leave the activation energy open, and the
       law is compared with Xu and Froment with and without pore diffusion.
     section: C
     status: published

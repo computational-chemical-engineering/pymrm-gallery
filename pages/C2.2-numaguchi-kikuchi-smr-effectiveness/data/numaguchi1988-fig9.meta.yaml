@@ -1,6 +1,6 @@
 dataset_id: numaguchi1988-fig9
-title: Numaguchi and Kikuchi (1988), Fig. 9, approach temperature difference against S/C, 2 and 4 bar (the curves
-  at 7 to 25.5 bar merge and were not read)
+title: Numaguchi and Kikuchi (1988), Fig. 9, approach temperature difference against S/C, 2 and 4 bar over S/C 1.6 to 4.5, and
+  11, 16 and 25.5 bar at S/C 4.5 only (the curves of 7 to 25.5 bar were not read along S/C, and 7 bar not at all)
 status: complete
 provenance_tier:
   tier: 4
@@ -23,11 +23,13 @@ acquisition:
     not in the repository
   procedure: 'The four frame lines are fitted through their dark pixels and mapped bilinearly, so that the skew
     of the scan drops out; a curve is the centre of the dark run nearest a guide polyline in five neighbouring pixel
-    columns (circles of Fig. 3: centres read by eye on enlarged crops). Overlays checked by eye. 13 points.'
-  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
-  date: '2026-12-22'
-  estimated_error: 0.005 and 0.8 K
-  completeness: 13 points
+    columns (circles of Fig. 3: centres read by eye on enlarged crops). Overlays checked by eye. 13 points. The three points at 11, 16 and 25.5 bar (curves 4, 5 and 6) are the centres of the
+    dark runs of the pixel column at S/C 4.5, averaged over five neighbouring columns, read with no model value in view; the
+    curves are told apart by their order from the top (six runs in that column).'
+  operator: planner (Claude Opus 5.6, assisted) for the 2 and 4 bar curves; Claude Sonnet 5.5 for the three points at S/C 4.5 (2026-12-31); sidecar brought to the repository schema by the builder
+  date: '2026-12-22; the three points at S/C 4.5: 2026-12-31'
+  estimated_error: 0.005 and 0.8 K (1 K for the three points at S/C 4.5)
+  completeness: 16 points
 columns:
 - name: series
   unit: '-'
