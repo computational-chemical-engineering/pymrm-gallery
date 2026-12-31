@@ -1031,7 +1031,7 @@ models:
       - describe_bc
       - interp_cntr_to_stagg_tvd
     data: {tier: 6, method: analytical, status: complete}
-    related: [A2.2, A2.3, A2.4, A2.5, A2.6, A2.7, D1.2]
+    related: [A2.2, A2.3, A2.4, A2.5, A2.6, A2.7, D1.2, A2.11]
     note: >
       Covers A2.2. Wehner & Wilhelm's eq. (20) for the reaction section is
       algebraically identical to Danckwerts' eq. (33) and they say so on p. 91,
@@ -1338,6 +1338,7 @@ models:
     - A2.2
     - D1.2
     - C2.29
+    - A2.11
     note: >
       Experimentally validated, but read the caveat: gamma and beta were fitted by
       the authors to the same Figure 9 markers this page digitises, so the 11.75 %
@@ -1423,6 +1424,7 @@ models:
       - A2.3
       - A2.7
       - A3.4
+      - A2.11
     note: >
       The headline is about Gunn's correlations and comes from printed constants only:
       eq. (3) gives p_inf = 0.17 + 0.33 = 0.50, so Pe -> 2 for spheres, while eqs (4)
@@ -1754,7 +1756,46 @@ models:
     note: >
       Strong "pymrm improves the original" candidate: solve the real 2D problem
       and show where the 1D effective coefficient breaks down at short times.
-    related: [A2.1, A2.5, J6.9, J6.7, A2.7]
+    related: [A2.1, A2.5, J6.9, J6.7, A2.7, A2.11]
+
+  - id: A2.11
+    slug: delgado-liquid-axial-dispersion
+    title: "Axial dispersion of a liquid in a packed bed: Delgado's review and a resolved simulation"
+    description: >
+      Liquids spread along a packed column more than a simple rule says, and Delgado's correlation carries the difference
+      through the Schmidt number. The page scores the correlation on digitised data for Schmidt numbers of 57 to 1930 and puts the
+      resolved simulation of Augier, Idoux and Delenne, a bed 16 particle diameters long, beside it. Its authors report good agreement of the simulation
+      without a column wall with the simple rule; the page finds less spreading than the correlation gives, as in another simulation without a wall, and with the
+      wall the simulation is close to the correlation at low flow. A bed with slowly exchanging liquid, fitted to the measurements of Han, Bhakta and Carbonell at four
+      distances from the inlet of one bed and solved with pymrm, shows that at molecular Peclet numbers of 1421 to 7608 the short bed may account for a part of the gap or all of it; the measurements do not say how much.
+    section: A
+    status: published
+    page: pages/A2.11-delgado-liquid-axial-dispersion/
+    tier: T2
+    priority: P2
+    structures: [S4]
+    phases: [liquid]
+    reference:
+      authors: ["Delgado, J. M. P. Q."]
+      year: 2006
+      title: "A critical review of dispersion in packed beds"
+      container: "Heat and Mass Transfer 42, 279-310"
+      doi: 10.1007/s00231-005-0019-0
+    reference_secondary:
+      authors: ["Augier, F.", "Idoux, F.", "Delenne, J. Y."]
+      year: 2010
+      title: "Numerical simulations of transfer and transport properties inside packed beds of spherical particles"
+      container: "Chemical Engineering Science 65, 1055-1064"
+      doi: 10.1016/j.ces.2009.09.059
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, construct_coefficient_matrix, checks.observed_orders, checks.find_roots]
+    data: {tier: 4, method: digitised, status: partial, note: "Han Fig. 9, Delgado Figs. 2, 7 and 8, Augier Figs. 14 and 15 and Maier Fig. 9; markers hidden under others are left out"}
+    note: >
+      Both papers read from the page images, with Han, Bhakta and Carbonell (AIChE J. 31, 277, 1985), Maier et al. (Phys. Fluids 12,
+      2065, 2000), Koch and Brady (J. Fluid Mech. 154, 399, 1985) and Augier et al. (Sep. Purif. Technol. 63, 466, 2008) beside
+      them. The other data that Delgado plots are cited to their origin (Guedes de Carvalho and Delgado 2003; Jacques and
+      Vermeulen 1958), which were not consulted. The model of
+      slowly exchanging liquid is the page's own choice.
+    related: [A2.1, A2.3, A2.5, A2.6, D1.8, J1.10]
 
   - id: A3.1
     slug: whitman-two-film
@@ -5867,7 +5908,7 @@ models:
       container: "Chemical Engineering Science 38(10), 1691-1699"
       doi: 10.1016/0009-2509(83)85026-X
     data: {tier: 4, method: digitised}
-    related: [A1.1, A3.14, D1.1, D1.5]
+    related: [A1.1, A3.14, D1.1, D1.5, A2.11]
 
   - id: D2.1
     slug: barkelew-runaway-diagram
@@ -9191,7 +9232,7 @@ models:
         printed curve labels on Fig. 8 are read as text and used only to say which of Table 3's
         printed endpoints came from which route. The paper prints FOUR tables.
       status: complete
-    related: [J1.5, J1.6, J1.8, A2.3, A2.4, A2.6]
+    related: [J1.5, J1.6, J1.8, A2.3, A2.4, A2.6, A2.11]
 
   - id: J1.11
     slug: skarstrom-psa-cycle

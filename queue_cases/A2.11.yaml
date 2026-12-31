@@ -1,28 +1,36 @@
 id: A2.11
 section: A
-title: 'Packed-bed dispersion: Delgado review and resolved simulations'
-catalog_reference: Delgado, Heat and Mass Transfer 42 (2006)
 priority: P2
 tier: T2
-structures: S4
-status: needs-paper
+status: published
+title: "Axial dispersion of a liquid in a packed bed: Delgado's review and a resolved simulation"
+catalog_reference: Delgado, Heat and Mass Transfer 42 (2006); Augier, Idoux and Delenne, Chem. Eng. Sci. 65 (2010)
+structures: [S4]
+source_decision: 'DECIDED BY THE PLANNER 2026-12-30 FROM THE PAGE IMAGES (300 DPI). BOTH PAPERS ON DISK. PRINTED: DELGADO EQS. 11-14, 18, 19, 44, 45 AND
+  TABLE 1; AUGIER EQS. 12-19 AND THE CONDITIONS. RESULTS ONLY AS FIGURES: DELGADO FIGS. 2, 7, 8 (BITMAP), AUGIER FIGS. 14, 15 (VECTOR). PRINTED ONLY IN PART: HOW THE
+  FIT OF D_L WAS DONE (BY THE METHOD OF HAN, P. 1058; WINDOW AND VELOCITY NOT FOUND), CONDITIONS OF THE MEASURED COLUMNS. ALL RESULTS REST ON DIGITISED POINTS, LABELLED SO.'
 reference:
   authors:
   - Delgado, J. M. P. Q.
   year: 2006
   title: A critical review of dispersion in packed beds
-  container: Heat and Mass Transfer 42 279-310
+  container: Heat and Mass Transfer 42, 279-310
   doi: 10.1007/s00231-005-0019-0
+reference_secondary:
+  authors:
+  - Augier, F.
+  - Idoux, F.
+  - Delenne, J. Y.
+  year: 2010
+  title: Numerical simulations of transfer and transport properties inside packed beds of spherical particles
+  container: Chemical Engineering Science 65, 1055-1064
+  doi: 10.1016/j.ces.2009.09.059
 paper:
-  on_disk: null
+  on_disk: '/home/eajfpeters/Zotero/data/storage/FURXYRWY/Delgado - 2006 - A critical review of dispersion in packed beds.pdf'
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-30'
+blocker: null
+notes: 'Read on page images: Delgado (2006), Augier, Idoux and Delenne (2010), Han, Bhakta and Carbonell (1985), Maier et al. (2000), Koch and Brady (1985), Augier, Laroche and Brehon (2008).
+  Eq. 19 of Delgado is missing in the text layer. Origins of the data in his Figs. 7 and 8 (Guedes de Carvalho and Delgado 2003, Jacques and Vermeulen 1958) were not consulted.'
+correction_search: 'Crossref by doi on 30 December 2026 (updated-by, relation, filter=updates): none for the six papers named in the notes. Not found in Crossref is no proof of absence.'
+updated: '2026-12-30'

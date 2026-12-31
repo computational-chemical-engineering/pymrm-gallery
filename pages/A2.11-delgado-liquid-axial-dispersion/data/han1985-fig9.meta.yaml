@@ -1,0 +1,48 @@
+dataset_id: han1985-fig9
+title: 'Fig. 9 of Han, Bhakta and Carbonell (1985): axial dispersion coefficient from step responses at four distances from the inlet of one bed'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Han, N. W.
+  - Bhakta, J.
+  - Carbonell, R. G.
+  year: 1985
+  title: 'Longitudinal and lateral dispersion in packed beds: Effect of column length and particle size distribution'
+  container: AIChE Journal 31, 277-288
+  doi: 10.1002/aic.690310215
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: native 300 dpi bitmap of the scan; 279 px (Pe_p) and 276 px (D_L/D_m) per decade
+  figure: Fig. 9, p. 284
+  tool: poppler pdfimages, numpy, scipy; the scripts are not in the repository
+  procedure: Log axes from the frame lines and the decade ticks. Marker centres read on the enlarged bitmap; for every
+    marker that stands alone the centre agrees with that of its connected component. Touching markers separated by hand.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+  estimated_error: 2 % in Pe_p and D_L/D_m; up to about 4 % for touching markers
+  completeness: '14, 14, 12 and 10 points for probes 5, 4, 3 and 2. Two markers of probe 3, near Pe_p 115 and 310, are
+    hidden under others and left out.'
+conditions: Water with NaCl, Sc 560, D_m 1.545e-5 cm2/s (p. 282); spheres of 0.35 cm, void fraction 0.41 (p. 283); bed of
+  150 cm, 27 cm square (p. 282). Each step response was fitted with the step solution of plain dispersion, velocity and
+  D_L both unknown (p. 283). The distance of probe 3 is 74.0 cm in Figs. 5, 6 and 9 and 47.0 cm in the text (p. 282); 74.0 is used.
+columns:
+- name: probe
+  unit: '-'
+  description: number of the probe in the paper
+- name: L_over_d
+  unit: '-'
+  description: distance from the inlet over particle diameter, from the printed distances and 0.35 cm
+- name: Pe_p
+  unit: '-'
+  description: their Peclet number (Eq. 5, p. 279), (v d/D_m) eps/(1-eps) with v the interstitial velocity
+- name: DL_over_Dm
+  unit: '-'
+  description: axial dispersion over molecular diffusion coefficient
+use: Fit of the length model (the points with Pe_m above 900) and the values at low flow. Pe_m = Pe_p (1-eps)/eps.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

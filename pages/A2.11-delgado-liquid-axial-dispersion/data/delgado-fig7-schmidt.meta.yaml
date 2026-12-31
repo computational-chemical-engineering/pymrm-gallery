@@ -1,0 +1,49 @@
+dataset_id: delgado-fig7-schmidt
+title: 'Fig. 7 of Delgado (2006): Pe_L against Pe_m at eleven Schmidt numbers'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Delgado, J. M. P. Q.
+  year: 2006
+  title: A critical review of dispersion in packed beds
+  container: Heat and Mass Transfer 42, 279-310
+  doi: 10.1007/s00231-005-0019-0
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+origin_of_data:
+- authors:
+  - Guedes de Carvalho, J. R. F.
+  - Delgado, J. M. P. Q.
+  year: 2003
+  container: AIChE Journal 49, 1980-1985
+  doi: 10.1002/aic.690490808
+  consulted: false
+acquisition:
+  method: digitised
+  resolution: 600 dpi bitmap
+  figure: Fig. 7, p. 287
+  tool: poppler pdfimages, PyMuPDF, numpy, scipy with the planner's scripts in the build notes (gallery-p-notes/a211_data/tools),
+    not in the repository
+  procedure: Native 600 dpi bitmap; legend symbols as templates; markers hidden under others are left out.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-30'
+  estimated_error: 0.004 in Pe_L, 1 % in Pe_m
+  completeness: 164 markers identified (3 of the series Sc 1358, 11 of Sc 1930); about 25 visible markers of the
+    crossed symbols and some overlapped open ones are left out
+conditions: Water, glass spheres; Eqs. 18 and 19 of the review were fitted to these data
+columns:
+- name: Sc
+  unit: '-'
+  description: Schmidt number, printed in the legend
+- name: Pe_m
+  unit: '-'
+  description: u d/D_m
+- name: Pe_L
+  unit: '-'
+  description: u d/D_L
+use: Score of the correlation; direct comparison with the simulation (Sc 754); range of the reuse function.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
