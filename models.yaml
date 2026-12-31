@@ -4871,6 +4871,11 @@ models:
         container: "Journal of Physical Chemistry C 121(46), 25847-25863"
         doi: 10.1021/acs.jpcc.7b08089
         note: "Read on page images, with its Supporting Information; the 33 sets are Table S2."
+      - authors: ["Rubert-Nason, P.", "Mavrikakis, M.", "Maravelias, C. T.", "Grabow, L. C.", "Biegler, L. T."]
+        year: 2014
+        container: "AIChE Journal 60(4), 1336-1346"
+        doi: 10.1002/aic.14322
+        note: "Read: earlier fits of a smaller network to the same 75 runs; the unit and the scores of its Table 1."
       - authors: ["Graaf, G. H.", "Stamhuis, E. J.", "Beenackers, A. A. C. M."]
         year: 1988
         container: "Chemical Engineering Science 43(12), 3185-3195"

@@ -36,13 +36,11 @@ reference_secondary:
     container: "Chemical Engineering Science 43(12), 3185-3195"
     doi: 10.1016/0009-2509(88)85127-3
     note: "Rate law, conditions and flows from the data of pages C2.4 and C2.21."
-
-origin_not_consulted:
   - authors: ["Rubert-Nason, P.", "Mavrikakis, M.", "Maravelias, C. T.", "Grabow, L. C.", "Biegler, L. T."]
     year: 2014
     container: "AIChE Journal 60(4), 1336-1346"
     doi: 10.1002/aic.14322
-    note: "Was not read; known here from the 2017 article."
+    note: "Read: earlier fits of a smaller network to the same 75 runs; the unit and the scores of its Table 1."
 
 pymrm_min_version: "3.4.1"
 runtime_seconds: 105

@@ -3,7 +3,7 @@
 A mechanism of 49 surface steps for methanol on copper in a well-mixed reactor, with the 33 sets of energies that a later article fitted to measured rates. The page compares the route to methanol and the surface of the 33 sets, then holds the share of one route and fits the energies again.
 
 - **Structures:** `S1`, `S10` (one well-mixed reactor in steady state, 22 surface balances, one site balance)
-- **References:** L. C. Grabow and M. Mavrikakis, ACS Catal. 1(4), 365-384 (2011), doi `10.1021/cs200055d`; S. Rangarajan, C. T. Maravelias and M. Mavrikakis, J. Phys. Chem. C 121(46), 25847-25863 (2017), doi `10.1021/acs.jpcc.7b08089`; both with their Supporting Information. Rate law and conditions of G. H. Graaf et al. (1988) through pages `C2.4` and `C2.21`. Rubert-Nason et al. (2014), doi `10.1002/aic.14322`, was not read.
+- **References:** L. C. Grabow and M. Mavrikakis, ACS Catal. 1(4), 365-384 (2011), doi `10.1021/cs200055d`; S. Rangarajan, C. T. Maravelias and M. Mavrikakis, J. Phys. Chem. C 121(46), 25847-25863 (2017), doi `10.1021/acs.jpcc.7b08089`; both with their Supporting Information. Rate law and conditions of G. H. Graaf et al. (1988) through pages `C2.4` and `C2.21`. P. Rubert-Nason et al., AIChE J. 60(4), 1336-1346 (2014), doi `10.1002/aic.14322`, for the fits before those of 2017.
 - **Data:** printed tables, one DIGITISED figure, and 32 computed (not measured) sets of energies with a share held. Each file has a provenance sidecar.
 - **Status:** planned in `models.yaml` (set to published at publication)
 - **Runtime:** see `meta.yaml` `runtime_seconds`

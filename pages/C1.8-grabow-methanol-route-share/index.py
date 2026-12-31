@@ -131,10 +131,14 @@ def say(text, **v):
 # case for the specific problem at hand", and "A full-fledged analysis of the uncertainty on the parameter estimates is
 # beyond the scope of this work" (p. 25859).
 #
-# So the authors claim no range for the share, and neither the 2011 nor the 2017 article gives one. **This page adds** the
+# So the authors claim no range for the share, and none of the three articles named here gives one. **This page adds** the
 # shares and the coverages of the other 32 printed solutions, and the range when the share is held and the energies are
-# fitted again. To hold a quantity and refit is a known method (profile likelihood). A fit of a smaller network to the same
-# data, Rubert-Nason et al. (2014, doi 10.1002/aic.14322), was not read.
+# fitted again. To hold a quantity and refit is a known method (profile likelihood).
+#
+# **The article in between.** Rubert-Nason, Mavrikakis, Maravelias, Grabow and Biegler (2014, doi 10.1002/aic.14322) fitted 26
+# energies of a smaller network to the same 75 runs, also from many starts. They "identified several solutions of similar quality,
+# with different parameter sets" (p. 1344), and they write that the fit is in places "flat with respect to one or more parameters"
+# (p. 1340). They print the energies of seven solutions, but no share of the two routes.
 
 # %% [markdown]
 # ## The published model
@@ -441,8 +445,10 @@ say("**The reading of Table S2.** Scored against the law, the 33 sets have <<a:.
     d=B["c4_n5"], e=B["c4_n10"], f=B["c4_n15"])
 _s11 = REACTORS.solve(E2011)
 B["c8_ratio"] = reading(_s11)["law"]
-say("**The score.** On this score the set of 2011 has <<a:.2f>> times the sum of squares of set 259; the printed 0.7 and 0.29 give "
-    "<<b:.2f>>.", a=B["c8_ratio"], b=0.7 / 0.29)
+say("**The score.** On this score the set of 2011 has <<a:.2f>> times the sum of squares of set 259; the 0.7 and 0.29 printed in 2017 give "
+    "<<b:.2f>>. The 2014 article prints 1.38 for the set of 2011 (Table 1) where the 2017 article has 0.7, and both have 0.34 for the "
+    "best fit of 2014; with 1.38 the printed ratio is <<c:.1f>>. This page uses the score of the 2017 article.",
+    a=B["c8_ratio"], b=0.7 / 0.29, c=1.38 / 0.29)
 
 COLORS = dict(zip(("A", "B1", "B2", "C", "D", "E", "482", "483"),
                   ("#0072B2", "#56B4E9", "#CC79A7", "#009E73", "#D55E00", "#E69F00", "0.55", "0.0")))
@@ -467,7 +473,7 @@ TIMES["R2, 33 sets"] = time.time() - _t
 #
 # The authors plot the 75 runs without their conditions (their Fig. 3), so that misfit cannot be computed. **The estimate:** their score is the sum
 # of squared differences of methanol and water rates, with weights of 1 (Eq. 9, p. 25848; p. 25852). Its
-# best value is the printed 0.29, in units of (0.01 1/s)². At a minimum the first-order change is zero, so the rise is the squared distance
+# best value is the printed 0.29, in units of (0.01 1/s)² (the unit stands in Table 1 of the 2014 article). At a minimum the first-order change is zero, so the rise is the squared distance
 # to the rates of the best set:
 #
 # $$\text{rise} \approx \frac{75}{108}\,\frac{\sum_{108}\left[(M - M_{259})^2 + (W - W_{259})^2\right]}{0.29\times10^{-4}\ \mathrm{s^{-2}}} .$$
