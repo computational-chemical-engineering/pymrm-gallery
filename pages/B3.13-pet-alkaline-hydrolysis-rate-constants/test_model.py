@@ -36,6 +36,15 @@ def test_heap_against_check_table():
         assert b["balance"] < 1e-10
 
 
+def test_start_with_the_koh_above_the_heap():
+    """The same total KOH only in the clear liquid: it conserves KOH and the heap is slower than with an even start."""
+    even, above = (M.Heap(M.HeapCase(start=s), 20).march(2.0, 24) for s in ("even", "above"))
+    assert above["balance"] < 1e-10
+    assert above["X"][-1] < even["X"][-1]
+    with pytest.raises(ValueError):
+        M.HeapCase(start="middle")
+
+
 def test_constant_per_unit_against_direct_integration():
     """An invented polymer: the constant per unit gives the shrinkage that the source's own density gives."""
     k, chain, rho, m_unit, a0, C = 3e-7, 9.0, 950.0, 0.31, 2e-3, 1500.0

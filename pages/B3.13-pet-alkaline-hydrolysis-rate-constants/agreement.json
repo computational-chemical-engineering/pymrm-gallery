@@ -641,6 +641,23 @@
       "value": 2.139112856936076,
       "rtol": 0.02
     },
+    "above_ratio_min": {
+      "kind": "value",
+      "value": 1.9276236373038615,
+      "rtol": 0.02
+    },
+    "above_ratio_max": {
+      "kind": "value",
+      "value": 2.128581238737614,
+      "rtol": 0.02
+    },
+    "above_excess": {
+      "kind": "bound",
+      "value": 0.0105316181984616,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "mixed-vessel factor minus the largest factor of the four heaps that start with KOH above the heap"
+    },
     "c9_heap_rms": {
       "kind": "bound",
       "value": 9.903671995696781,
@@ -923,8 +940,8 @@
     "c4_min": [
       "1"
     ],
-    "c4_max": [
-      "4"
+    "ratio_flake_thin": [
+      "5"
     ],
     "step_wan_3.3_20": [
       "2.6"
@@ -1498,6 +1515,15 @@
     "mixed28_ratio": [
       "first-order surface in place of the power 0.28"
     ],
+    "above_ratio_min": [
+      "KOH spread evenly through all the liquid in place of the clear liquid above the heap"
+    ],
+    "above_ratio_max": [
+      "KOH spread evenly through all the liquid in place of the clear liquid above the heap"
+    ],
+    "above_excess": [
+      "KOH spread evenly through all the liquid in place of the clear liquid above the heap"
+    ],
     "mixed_ratio": [
       "surface power 0.28 in the heap"
     ],
@@ -1567,8 +1593,8 @@
     ]
   },
   "rows": {
-    "defined": 36,
-    "recorded": 36
+    "defined": 37,
+    "recorded": 37
   },
   "rows_nan": {
     "step_kumar_20_50": [
