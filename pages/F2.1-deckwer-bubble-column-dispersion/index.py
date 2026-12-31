@@ -31,8 +31,8 @@
 # oxygen profiles in two tall bubble columns. At their tap-water run in the 15 cm column (gas 0.53 cm/s,
 # liquid 2.5 m3/h), such a fit to 20 evenly spaced points returns 0.831 of the $k_La$ put into a
 # coupled liquid and gas model when the gas composition is taken as constant, and 0.943 when it is
-# linear in height.** At the same gas velocity the constant form is 16.9 % low at 0.4 m3/h and 15.2 %
-# low at 6 m3/h; at three water runs in the 20 cm column it gives 0.931 to 0.987, within the
+# linear in height.** At the same gas velocity the constant form is about as low at all liquid flows computed from 0.4 m3/h (16.9 % low)
+# to 6 m3/h (15.2 % low); at three water runs in the 20 cm column the fit returns 0.931 to 0.987, within the
 # scatter of the paper's $k_La$ correlation for that column. The paper itself concludes that at high liquid and low gas flow neglecting the
 # variation of the gas composition "is not justified", changes to the linear form and reports that this raises $k_La$ by up to 20 per cent; this
 # page adds the error that each form leaves against the coupled model, which the paper does not solve.
@@ -1268,11 +1268,14 @@ print("S3, gas phase, against the coupled model: constant-y St ratios "
 #   that is too low, and the size of $\Delta y_t$ alone does not tell by how much. To avoid
 #   this error, give `fit_stanton` the coupled model:
 #   `lambda x, St: coupled_bvp(Pe, St, Lam, theta0, psi0, y0, y_ref, h).sol(x)[0]`.
+#   The data are $\theta = c/c_{ref}$ with $c_{ref} = y_{ref}\,p_t/H$, `psi0` is `y0 / y_ref`, and
+#   `h` is the hydrostatic head over $p_t$, the pressure at the top.
 #   Set $\Lambda$ by `capacity_ratio`, with the gas velocity and the pressure at the gas entry.
 # - `fit_stanton` needs a model that accepts a complex St. `CoupledColumn` does not, and the
 #   fit then returns `nan`. Use it to compute profiles, or fit it with
-#   `scipy.optimize.least_squares`. Read $c(0)$, $c(1)$ and the gas outlet with
-#   `CoupledColumn.boundary()`: the first cell is not $c(0)$.
+#   `scipy.optimize.least_squares`. Read $\theta(0)$, $\theta(1)$ and $\psi(1)$ with
+#   `CoupledColumn.boundary()` (`y_over_yref` turns $\psi$ into $y/y_{ref}$): the first cell
+#   is not $\theta(0)$.
 # - The upwind discretisation is first order with a strong second-order term at the
 #   inlet face: extrapolate with both terms (`richardson` in this notebook), or use a finer grid.
 #

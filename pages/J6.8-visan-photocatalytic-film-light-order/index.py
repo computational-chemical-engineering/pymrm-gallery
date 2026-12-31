@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Visan et al. (2019): how diffusion changes the order in light intensity of a photocatalytic film"
-# description: "Light absorption, diffusion and laminar flow in a coated photocatalytic channel. In 120 computed cases of a liquid channel 100 µm high, with light that decays over 1 µm and a rate of first order in the reactant, the order in light falls from about 3/4 to below 1/3 over the decade of light around order 1/2."
+# description: "Light absorption, diffusion and laminar flow in a coated photocatalytic channel. In 120 computed cases of a liquid channel 100 µm high, with light that decays over 1 µm and a rate proportional to the light and to the reactant concentration, the order in light falls from about 3/4 to below 1/3 over the decade of light around order 1/2."
 # categories: [sec:J, struct:S3, struct:S6, struct:S7, tier:T2, data:tier6]
 # date: 2026-12-23
 # ---
