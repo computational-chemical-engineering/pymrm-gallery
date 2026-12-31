@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: C1.8
 slug: grabow-methanol-route-share
-title: "Grabow and Mavrikakis (2011): 49 surface steps to methanol, and why 33 fits that agree do not fix the route"
+title: "Grabow and Mavrikakis (2011): 49 surface steps to methanol, and how firmly the rates fix the route"
 section: C
 status: planned
 tier: T2
@@ -40,10 +40,10 @@ reference_secondary:
     year: 2014
     container: "AIChE Journal 60(4), 1336-1346"
     doi: 10.1002/aic.14322
-    note: "Read: earlier fits of a smaller network to the same 75 runs; the unit and the scores of its Table 1."
+    note: "Read: fits of a smaller network to the same 75 runs; the unit and the sums of squares of its Table 1."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 105
+runtime_seconds: 121
 datasets:
   - grabow-2011-steps.csv
   - grabow-2011-si-species.csv
@@ -53,13 +53,16 @@ datasets:
   - rangarajan-2017-table-s2.csv
   - rangarajan-2017-tables-1-2.csv
   - c18-profile-sets.csv
+  - c18-fig5-scores.csv
+  - c18-synthetic-runs.csv
   - check_values.csv
 
 validation:
   - "every row of the check table (another program, same equations) agrees within its rtol before the first result"
   - "the fluxes, coverages and degrees of rate control printed for the best set of 2017, and Table 6 and Fig. 9a of 2011"
   - "the stored sets with a held share: the page returns the rises of another program"
-  - "carbon balance and CO2 balance, identities of the reactor equations"
+  - "carbon balance and CO2 balance, identities of the reactor equations; the label that enters with the feed leaves in the carbon gases"
+  - "synthetic runs with a known answer test the distance estimate of the rise"
   - "each claim has a break row that moves it"
 
 adds: >
@@ -68,10 +71,10 @@ adds: >
   checks.check_jacobian; SciPy in a loop would do the same.
 
 agreement: >
-  The model returns the printed values of both articles closely, except one flux (CH3O* + H*) of the best set of 2017. The
+  The model returns the printed values of both articles closely, except one flux (CH3O* + H*) and the coverage of CH3O* of the best set of 2017. The
   numbers are printed on the page and checked by CI.
 
 caveats: >
   The conditions of the measured runs are not printed, so the rise of the misfit is an estimate: it assumes that the authors' best
-  set is a minimum of their score and that 108 chosen conditions stand for their runs. The industrial condition lies outside
+  set is a minimum of their objective and that 108 chosen conditions stand for their runs; synthetic runs with a known answer show how far the estimate can lie from the real rise. The industrial condition lies outside
   the runs. The route share is neither the CO2 used nor the origin of the carbon.

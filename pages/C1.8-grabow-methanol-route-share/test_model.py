@@ -57,6 +57,11 @@ def test_shares_at(mech, best):
     assert abs(out["net_co2"] - out["water"] / out["methanol"]) < 1e-3
     with pytest.warns(UserWarning, match="extrapolation"):
         M.shares_at(mech, best, y, 528.0, 76.0, 5.0)
+    for q in (0.01, 3.0):                                            # flow outside that of the 108 conditions
+        with pytest.warns(UserWarning, match="extrapolation"):
+            M.shares_at(mech, best, y, 505.0, 40.0, q)
+    with pytest.raises(ValueError, match="neither CO2 nor water"):
+        M.shares_at(mech, best, {"CO": 0.1, "H2": 0.9}, 505.0, 40.0, 0.5)
     for bad in (dict(y_in={"CO": 0.2, "H2": 0.7}), dict(y_in={"CO": -0.1, "CO2": 0.2, "H2": 0.9}), dict(y_in={"H2": 1.0}),
                 dict(T=540.0), dict(T=480.0), dict(P=0.0), dict(q=-1.0)):
         with pytest.raises(ValueError):
@@ -68,3 +73,18 @@ def test_rise_limits():
     assert M.rise_limits([0, 1, 2], [4, 0, 2], 1.0) == (0.75, 1.5)
     with pytest.raises(ValueError):
         M.rise_limits([0, 1, 2], [4, 0, 0.5], 1.0)
+
+
+def test_refit_refuses_a_percentage(mech, best):
+    """A share of 60 (per cent) in place of 0.60 is an error, not a search that runs on."""
+    with pytest.raises(ValueError, match="fraction"):
+        M.refit(mech, best, (np.zeros(63), np.ones(63)), M.INDUSTRIAL, M.INDUSTRIAL, 60.0)
+
+
+def test_label_is_what_labelled_co2_measures(mech, best):
+    """Label in with the feed equals label out; CO2 made from CO is not labelled; both counts of the route."""
+    s = M.Reactors(mech, **M.stack(M.INDUSTRIAL, M.TEST)).solve(best)
+    assert np.abs(s.label_balance_gap()).max() < 1e-5
+    assert np.abs(s.label_balance_gap(("CO2*",))).max() > 1e-2
+    assert abs(s.label[0] - 0.7033) < 1e-3 and abs(s.label_of_adsorbed_co2[0] - 0.7138) < 1e-3
+    assert abs(s.route_ch3o2[0] - s.route[0]) < 0.01

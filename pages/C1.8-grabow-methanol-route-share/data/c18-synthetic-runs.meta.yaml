@@ -1,0 +1,31 @@
+dataset_id: c18-synthetic-runs
+title: Synthetic runs with a known answer, to test the distance estimate of the rise (computed, not measured)
+status: complete
+source:
+  authors: ['PyMRM Gallery contributors']
+  year: 2026
+  access: Computed for this page by make_synthetic.py in this directory, on model.py of the page; no measurement and no printed table. The page recomputes one row from its stored energies.
+  licence: 'computed values'
+acquisition:
+  method: 'for seeds 1 to 8, the rates of set 259 (Rangarajan et al. 2017, SI Table S2) at the 108 conditions of the page are multiplied by (1 + a relative error of one size); the size is chosen per seed so that set 259 misses these rates by 0.29e-4 x 108/75 (1/s)^2, the printed sum of squares scaled to 108 conditions. The 63 energies are fitted freely and then with the route share at the industrial condition held at 0.60 and at 0.90, at most 600 evaluations per search, inside the range of the 33 printed sets. Every search begins from nine sets (the printed sets 259, 15, 45, 248, 270, 482 and 483, and the stored sets held at 0.60 and 0.90); the held searches also from the best free fit, the free searches also from the best held fit. The selected fit is the one with the smallest misfit.'
+  operator: "Claude Sonnet 5.5 (assisted), make_synthetic.py in this directory"
+  resolution: energies rounded to 1e-4 kJ/mol
+  date: '2026-12-31'
+  estimated_error: 'a search from ten starts gives an upper value of the misfit of a held fit, so a real rise is an upper value; the selected searches ended before the cap, except the held search of seed 2 at 0.60 (capped_held = 1); capped_other = 1 marks a draw in which a search that was not selected ended at the cap'
+conditions: 'industrial: 528 K, 75 atm, CO:CO2:H2 0.1:0.1:0.8, 5 mol feed per mol of sites and second'
+columns:
+- {name: seed, unit: '-', description: seed of the draw of the relative errors}
+- {name: error_size, unit: '-', description: size of the relative error (standard deviation of the draw after scaling)}
+- {name: held, unit: '-', description: route share held at the industrial condition}
+- {name: reached, unit: '-', description: route share of the held fit}
+- {name: free_route, unit: '-', description: route share of the best free fit}
+- {name: misfit_259_1e-6, unit: 1e-6 1/s^2, description: sum of squared differences of methanol and water rates of set 259 from the synthetic rates, 108 conditions}
+- {name: misfit_free_1e-6, unit: 1e-6 1/s^2, description: the same for the best free fit}
+- {name: misfit_held_1e-6, unit: 1e-6 1/s^2, description: the same for the held fit}
+- {name: distance_sq_1e-6, unit: 1e-6 1/s^2, description: sum of squared differences of the rates of the held fit from those of the best free fit}
+- {name: rise_real_percent, unit: '%', description: 100 x (misfit_held / misfit_free - 1)}
+- {name: rise_estimate_percent, unit: '%', description: 100 x distance_sq / misfit_free, the distance estimate of the page}
+- {name: 'capped_held, capped_free, capped_other', unit: '-', description: '1 if the selected held search, the selected free search, or any other search of the draw ended at the cap of evaluations'}
+- {name: evaluations_max, unit: '-', description: largest number of evaluations of any search of the draw}
+- {name: 'Ea_Rk, BE_s', unit: kJ/mol, description: energies of the held fit, as in c18-profile-sets.csv}
+- {name: 'free_Ea_Rk, free_BE_s', unit: kJ/mol, description: energies of the best free fit}

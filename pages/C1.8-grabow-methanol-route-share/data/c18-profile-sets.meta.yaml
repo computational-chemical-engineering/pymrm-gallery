@@ -16,7 +16,7 @@ conditions: 'industrial: 528 K, 75 atm, CO:CO2:H2 0.1:0.1:0.8, 5 mol feed per mo
 columns:
 - {name: held_quantity, unit: '-', description: 'route (through formate or formic acid) or label (carbon from CO2)'}
 - {name: held_condition, unit: '-', description: industrial or test}
-- {name: held_value, unit: '-', description: value held}
+- {name: held_value, unit: '-', description: 'value held; for the label rows it is the value of an approximate label (adsorbed CO2 taken as fully labelled) that was held in the search, and the page gives the label of a run with labelled CO2 in the feed'}
 - {name: sum_sq_diff_1e-6_108cond, unit: 1e-6 1/s^2, description: sum of squared differences of methanol and water rates from set 259}
 - {name: rise_percent, unit: '%', description: 'that sum x 75/108 divided by 29e-6 1/s^2: rise of the misfit of the 2017 article, by our estimate'}
 - {name: 'route_*, net_*, label_*', unit: '-', description: the three shares at the two conditions}

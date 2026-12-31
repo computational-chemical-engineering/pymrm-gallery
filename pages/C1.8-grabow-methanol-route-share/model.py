@@ -22,7 +22,7 @@ from scipy.spatial.distance import pdist
 
 from pymrm import NewtonBreakdown, NumJac, newton
 
-__all__ = ["GAS", "SURFACE", "FREE", "STEPS_CO2", "Energies", "Mechanism", "Reactors", "Solution", "table_s2_energies",
+__all__ = ["GAS", "SURFACE", "FREE", "STEPS_CO2", "STEPS_CH3O2", "Energies", "Mechanism", "Reactors", "Solution", "table_s2_energies",
            "stored_energies", "graaf_rates", "reactor_flow", "graaf_conditions", "feed6_conditions", "INDUSTRIAL",
            "TEST", "estimated_rise", "clusters", "refit", "shares_at"]
 
@@ -52,6 +52,7 @@ GAS_CORRECTION = {"CO": -0.6 * EV, "HCOOH": 0.2 * EV}                # kJ/mol (2
 
 # steps by which carbon leaves formate or formic acid towards methanol, products CH2O*, CH2OH*, HCO*, HCOH*
 STEPS_CO2 = (22, 23, 36, 28, 34, 35)
+STEPS_CH3O2 = (23, 36)                                               # CH3O2* to CH2O* and to CH2OH*
 NO_TS = (12, 22, 23, 39, 44)                                         # factor 1e13 1/s, no transition state in the SI
 
 # where each carbon atom goes: step -> pairs (reactant, product); a methyl formate has a formyl (a) and a methoxy (b) C
@@ -264,11 +265,11 @@ def table_s2_energies(mech, table, column, reference="set_259", reading="transit
     return Energies(binding, barrier)
 
 
-def stored_energies(row):
-    """Energies of one row of ``c18-profile-sets.csv``."""
+def stored_energies(row, prefix=""):
+    """Energies of one row of ``c18-profile-sets.csv`` (or, with ``prefix="free_"``, the free fit of a synthetic run)."""
     barrier = np.zeros(49)
-    barrier[8:] = [row[f"Ea_R{k}"] for k in range(9, 50)]
-    return Energies(np.array([row[f"BE_{s}"] for s in _S], float), barrier)
+    barrier[8:] = [row[f"{prefix}Ea_R{k}"] for k in range(9, 50)]
+    return Energies(np.array([row[f"{prefix}BE_{s}"] for s in _S], float), barrier)
 
 
 # codehealth: allow params -- the options of newton
@@ -335,9 +336,72 @@ class Solution:
         """CO2 used per methanol, net."""
         return -self.made[:, _IX["CO2"]] / self.methanol
 
+    def route_via(self, steps):
+        """Share of the methanol that the net rates of the given steps (1 to 49) carry."""
+        return self.net[:, [k - 1 for k in steps]].sum(axis=1) / self.methanol
+
+    @property
+    def route_ch3o2(self):
+        """Share of the methanol that leaves CH3O2*: net rates of steps 23 and 36, the path named on p. 25852 of 2017."""
+        return self.route_via(STEPS_CH3O2)
+
+    def _label_pools(self, fixed=()):
+        """Label (0 to 1) of every carbon pool when only the CO2 of the feed is labelled.
+
+        The pools are the adsorbed carbon species and the gases CO and CO2. A pool takes the label of the carbon that
+        enters it, weighted by the one-way rates of the steps and, for a gas, by the feed. ``fixed`` names pools forced to
+        the label 1 (a defect for the break table: CO2 made from CO counted as labelled).
+        """
+        flows = list(_CARBON_FLOWS) + [(1, "f", "gCO2", "CO2*"), (1, "r", "CO2*", "gCO2"),
+                                       (3, "f", "gCO", "CO*"), (3, "r", "CO*", "gCO")]
+        ix = {s: i for i, s in enumerate(sorted({s for *_, u, v in flows for s in (u, v)}))}
+        m, n = len(self.x), len(ix)
+        A, b = np.zeros((m, n, n)), np.zeros((m, n))
+        one_way = {"f": self.forward, "r": self.reverse}
+        for k, way, source, into in flows:                           # carbon that enters `into` from `source`
+            i, rate = ix[into], one_way[way][:, k - 1]
+            A[:, i, i] += rate
+            A[:, i, ix[source]] -= rate
+        r = self.reactors
+        for gas, label_in in (("CO", 0.0), ("CO2", 1.0)):            # the feed enters the gas pool with its own label
+            i, fed = ix["g" + gas], r.q * r.y_in[:, _IX[gas]]
+            A[:, i, i] += fed
+            b[:, i] += label_in * fed
+        for s in fixed:
+            A[:, ix[s], :], b[:, ix[s]] = 0.0, 1.0
+            A[:, ix[s], ix[s]] = 1.0
+        scale = A[:, np.arange(n), np.arange(n)]
+        z = np.linalg.solve(A / scale[:, :, None], (b / scale)[..., None])[..., 0]
+        return {s: z[:, i] for s, i in ix.items()}
+
     @property
     def label(self):
-        """Share of the carbon of the methanol that comes from CO2: the label in methanol when only CO2 carries it."""
+        """Share of the carbon of the methanol that comes from the CO2 of the feed (what a run with labelled CO2 measures)."""
+        return self.label_with()
+
+    def label_with(self, fixed=()):
+        """The label of the methanol with the pools ``fixed`` forced to the label 1 (a defect for the break table)."""
+        return self._label_pools(fixed)["CH3OH*"]
+
+    def label_balance_gap(self, fixed=()):
+        """Relative gap between the label that enters with the feed and the label that leaves in all carbon gases."""
+        z, r = self._label_pools(fixed), self.reactors
+        n = 1.0 + self.made.sum(axis=1) / r.q
+        y = np.exp(self.x[:, :NG]) / r.P[:, None]
+        out = r.q * n * (y[:, _IX["CO"]] * z["gCO"] + y[:, _IX["CO2"]] * z["gCO2"])
+        for gas, pool in (("CH3OH", "CH3OH*"), ("HCOOH", "HCOOH*"), ("CH2O", "CH2O*")):
+            out = out + self.made[:, _IX[gas]] * z[pool]
+        out = out + self.made[:, _IX["HCOOCH3"]] * (z["HCOOCH3*a"] + z["HCOOCH3*b"])
+        label_in = r.q * r.y_in[:, _IX["CO2"]]
+        return out / label_in - 1.0
+
+    @property
+    def label_of_adsorbed_co2(self):
+        """Label of the methanol when adsorbed CO2 counts as fully labelled and adsorbed CO as unlabelled.
+
+        This is the quantity held in the search that made the rows of ``c18-profile-sets.csv`` with a label held; it
+        is not what a run with labelled CO2 measures, because CO2 that the shift reaction makes from CO counts as labelled.
+        """
         ix = {s: i for i, s in enumerate(sorted({s for *_, u, v in _CARBON_FLOWS for s in (u, v)} - {"CO*", "CO2*"}))}
         m, n = len(self.x), len(ix)
         A, b = np.zeros((m, n, n)), np.zeros((m, n))
@@ -593,6 +657,7 @@ def feed(**fractions):
 
 
 ATM = 1.01325                                                        # bar
+Q_RUNS = (0.04, 0.9)                                                 # flow of the 108 conditions, mol feed/(mol sites s), rounded outwards
 INDUSTRIAL = dict(y_in=feed(CO=0.1, CO2=0.1, H2=0.8), T=528.0, P=75 * ATM, q=5.0)              # 2017 p. 25852
 TEST = dict(y_in=feed(CO=0.053, CO2=0.047, H2=0.90), T=499.3, P=29.9 * ATM, q=0.19)            # 2011 p. 375, q CHOSEN
 
@@ -761,6 +826,7 @@ class Refit:
     evaluations: int
     message: str
     history: list = field(default_factory=list)
+    capped: bool = False
 
 
 # codehealth: allow params -- the search and its limits, each used by a claim
@@ -784,11 +850,18 @@ def refit(mech, start, box, runs, held, share, weight=100.0, max_nfev=200, targe
     inset : float
         The start is moved this fraction of each range away from the ends of ``box``.
 
+    Raises
+    ------
+    ValueError
+        For a share outside -0.5 to 2 (a percentage given in place of a fraction).
+
     Returns
     -------
     Refit
         One start can stop in a poor valley: its rise is an upper value.
     """
+    if not -0.5 <= share <= 2.0:
+        raise ValueError(f"share = {share}: give a fraction (0.6 for 60 %), not a percentage")
     cond = Reactors(mech, **stack(runs, held))
     m = len(cond.T) - 1
     state = {"sol": cond.solve(start), "u": as_vector(mech, start)}
@@ -826,7 +899,18 @@ def refit(mech, start, box, runs, held, share, weight=100.0, max_nfev=200, targe
                         xtol=1e-7, gtol=1e-10)
     sol = solve(out.x)
     return Refit(from_vector(mech, out.x), estimated_rise(sol.methanol[:m], sol.water[:m], *target),
-                 float(sol.route[m]), out.nfev, out.message, history)
+                 float(sol.route[m]), out.nfev, out.message, history, out.status == 0)
+
+
+def synthetic_runs(methanol, water, seed, misfit):
+    """Rates of a set times (1 + a relative error of one size), with a known answer.
+
+    The errors are standard normal numbers scaled so that the sum of squared differences from the given rates equals
+    ``misfit`` (1/s)^2. Returns the two arrays of rates and the size of the relative error.
+    """
+    a, b = np.random.default_rng(seed).standard_normal((2, len(methanol)))
+    size = float(np.sqrt(misfit / (np.sum((methanol * a) ** 2) + np.sum((water * b) ** 2))))
+    return methanol * (1 + size * a), water * (1 + size * b), size
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -854,7 +938,12 @@ def shares_at(mech, en, y_in, T, P, q):
     ------
     ValueError
         For a composition that is negative or does not add to 1, a non-positive pressure or flow, a feed without
-        hydrogen or without carbon oxides, or a temperature outside 483 to 528 K.
+        hydrogen or without carbon oxides, a feed with neither CO2 nor water, or a temperature outside 483 to 528 K.
+
+    Warns
+    -----
+    UserWarning
+        Outside the conditions of the 108 runs of the page, including their flow ``Q_RUNS``.
     """
     y = feed(**y_in)
     if np.any(y < 0) or not abs(y.sum() - 1.0) <= 1e-6:
@@ -865,9 +954,11 @@ def shares_at(mech, en, y_in, T, P, q):
         raise ValueError("pressure and flow must be positive")
     if not 483.0 <= T <= 528.0:
         raise ValueError(f"T = {T} K is outside 483 to 528 K")
-    if not (483.5 <= T <= 516.7 and 15.0 <= P <= 50.0):
-        warnings.warn("outside the conditions of the runs (483.5 to 516.7 K, 15 to 50 bar): an extrapolation",
-                      stacklevel=2)
+    if y[_IX["CO2"]] + y[_IX["H2O"]] <= 0:
+        raise ValueError("the feed has neither CO2 nor water: no oxygen to make them, their pressures would be zero")
+    if not (483.5 <= T <= 516.7 and 15.0 <= P <= 50.0 and Q_RUNS[0] <= q <= Q_RUNS[1]):
+        warnings.warn(f"outside the conditions of the runs (483.5 to 516.7 K, 15 to 50 bar, {Q_RUNS[0]} to {Q_RUNS[1]} mol "
+                      "of feed per mol of sites and second): an extrapolation", stacklevel=2)
     sol = Reactors(mech, y, T, P, q).solve(en)
     return dict(methanol=float(sol.methanol[0]), water=float(sol.water[0]), route=float(sol.route[0]),
                 net_co2=float(sol.net_co2[0]), label=float(sol.label[0]),

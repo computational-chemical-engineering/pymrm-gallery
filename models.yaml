@@ -4847,7 +4847,7 @@ models:
 
   - id: C1.8
     slug: grabow-methanol-route-share
-    title: "Grabow and Mavrikakis (2011): 49 surface steps to methanol, and why 33 fits that agree do not fix the route"
+    title: "Grabow and Mavrikakis (2011): 49 surface steps to methanol, and how firmly the rates fix the route"
     description: >
       A model of methanol synthesis on copper with 49 elementary steps, 22 adsorbed species and energies from quantum
       chemistry, in a well-mixed reactor. The page puts the 33 sets of energies that Rangarajan et al. (2017) fitted to
@@ -4875,7 +4875,7 @@ models:
         year: 2014
         container: "AIChE Journal 60(4), 1336-1346"
         doi: 10.1002/aic.14322
-        note: "Read: earlier fits of a smaller network to the same 75 runs; the unit and the scores of its Table 1."
+        note: "Read: earlier fits of a smaller network to the same 75 runs; the unit and the sums of squares of its Table 1."
       - authors: ["Graaf, G. H.", "Stamhuis, E. J.", "Beenackers, A. A. C. M."]
         year: 1988
         container: "Chemical Engineering Science 43(12), 3185-3195"
