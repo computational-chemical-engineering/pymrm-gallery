@@ -25,5 +25,6 @@ paper:
   checked: '2026-12-31'
 blocker: null
 notes: 'Table 2 prints D0 with 10^-4, Fig. 8 with 10^4: its line needs 10^4. Second source: Knoblauch et al. (2015), doi 10.1039/C4CP05742B. Surface rate: Ji et al. (2016), doi 10.1039/C6CP01935H.
-  Crossref looked at on 2026-12-30 for 10.1021/jp500755t and 10.1039/C6CP01935H: no correction; Knoblauch to be looked at before publication.'
+  CRITICAL PAGE.'
+correction_search: 'Crossref by doi on 31 December 2026 (updated-by, filter=updates): none for 10.1021/jp500755t, 10.1039/c4cp05742b and 10.1039/c6cp01935h. Not found in Crossref is no proof of absence.'
 updated: '2026-12-31'
