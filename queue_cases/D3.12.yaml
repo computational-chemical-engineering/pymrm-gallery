@@ -1,28 +1,27 @@
 id: D3.12
 section: D
-title: Dynamic stratified downdraft biomass gasifier (Di Blasi)
 catalog_reference: Di Blasi, Chemical Engineering Science 55 (2000)
 priority: P2
 tier: T2
-structures: S4+S5+S7
 status: needs-paper
+title: "Flame front in a bed of bark (Tinaut et al. 2008): what the bed behind the flame tells"
+source_decision: 'PLANNER 2026-12-31, FROM PAGE IMAGES: BUILD, ORIGIN MOVED FROM DI BLASI (2000) TO TINAUT ET AL. (2008), PAGE = PDF + 1075. EQS 1-15, TABLES 2-8 PRINTED; WALL, RADIATION, VOID FRACTION, GAS-SOLID
+  FACTOR AND THE WAY TO THE FRONT SPEED NOT PRINTED. STRIPPED FRONT MODEL WITH CHOSEN INPUTS; FIGS 4, 5, 6, 7, 8 DIGITISED.'
+structures: S5+S7+S10+S4
 reference:
   authors:
-  - Di Blasi, C.
-  year: 2000
-  title: Dynamic behaviour of stratified downdraft gasifiers
-  container: Chemical Engineering Science 55 2931-2944
-  doi: 10.1016/s0009-2509(99)00562-x
+  - Tinaut, F. V.
+  - Melgar, A.
+  - Pérez, J. F.
+  - Horrillo, A.
+  year: 2008
+  title: Effect of biomass particle size and air superficial velocity on the gasification process in a downdraft fixed bed gasifier. An experimental and modelling study
+  container: Fuel Processing Technology 89 1076-1089
+  doi: 10.1016/j.fuproc.2008.04.010
 paper:
-  on_disk: null
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Tinaut2008-effect-biomass-particle-size-air-velocity-downdraft-gasification-FuelProcessTechnol89-1076.pdf
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-31'
+blocker: null
+notes: 'Catalogue named Di Blasi (2000); its inputs are not printed (first plan). Fig. 5c repeats 5b.'
+updated: '2026-12-31'
