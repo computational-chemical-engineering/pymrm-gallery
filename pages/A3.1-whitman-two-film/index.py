@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Whitman's two-film theory, and what his three runs can actually test"
-# description: "Whitman's 1923 two-film theory of gas absorption, solved as diffusion through two films and compared with his three runs of HCl absorption into aqueous acid. His worked example is reproduced from his Table 1. The rate he predicts for run 2 agrees with the measurement within 1 %, but the gas film holds 99.4 % of the resistance there: without the liquid film the prediction changes by 0.6 %, so this run does not test the liquid film."
+# description: "Whitman's 1923 two-film theory of gas absorption, solved as diffusion through two films and compared with his three runs of HCl absorption into aqueous acid. His worked example is reproduced from his Table 1. The rate he predicts for run 2 agrees with the measurement within 1 %, but the gas film holds 99.4 % of the resistance there: without the liquid film the prediction changes by 0.6 %, so this run cannot show that there is a liquid film."
 # categories: [sec:A, struct:S3, tier:T0, data:tier3, phase:gas-liquid]
 # date: 2026-08-05
 # ---
@@ -31,10 +31,10 @@
 # compares this with three runs of HCl absorption into aqueous acid at 30 °C.
 # He takes the gas-film coefficient from run 3 and the liquid-film coefficient
 # from run 1, and predicts the rate of run 2 to within 1 %.
-# **That agreement tests the gas film only: in run 2 the gas film holds 99.4 % of
-# the resistance, and without the liquid film the prediction changes by 0.6 %.**
-# The liquid film shows in run 1, where the gas film alone would absorb 2.4 times
-# the measured rate, but run 1 is also the run that fixes the liquid-film
+# **That agreement is a check of the gas film and cannot show that there is a liquid
+# film: in run 2 the gas film holds 99.4 % of the resistance, and without the liquid film the prediction changes by 0.6 %.**
+# The liquid film shows in run 1, where the gas film alone, with the coefficient of
+# run 3, would absorb 2.4 times the measured rate, but run 1 is also the run that fixes the liquid-film
 # coefficient. The page reproduces his worked example from Table 1, rebuilds the
 # films in pymrm, and measures what the three runs can test.
 
@@ -230,7 +230,8 @@ def brk(row, metric, broken):
 #   opposite in general ("the values of $k_p$ and $k_c$ will, of course, be
 #   dependent on experimental conditions") and then assumes constancy for the
 #   worked example. Runs 2 and 3 give the same $k_p$ to within 1 %, at one gas
-#   pressure; no run checks $k_p$ at the pressure of run 1, or $k_c$ a second time.
+#   pressure; no run checks $k_p$ at the pressure of run 1, and for $k_c$ runs 2 and
+#   3 set only a lower limit.
 # - The interface is at equilibrium, and the equilibrium relation is the one
 #   plotted in Figs 2 and 3.
 #
@@ -274,7 +275,7 @@ def brk(row, metric, broken):
 #
 # **Tier.** In Table 1 the rate, $p_1$ and $c_3$ describe the runs; $c_1$ and
 # $p_3$ are equilibrium values by definition (Whitman does not say how he
-# obtained them; they lie on the line of his Fig. 3 within reading error), and
+# obtained them; they lie close to the line of his Fig. 3), and
 # the last columns are arithmetic. It is tier 3, but a very small set:
 # three runs, no replicates, no error estimate, no apparatus description, and the
 # paper's own subtitle is *"A Preliminary Experimental Confirmation"*. Whitman
@@ -695,7 +696,7 @@ print(f"On his Fig. 3 that is {abs(np.log10(R2['p2'] / printed('p2_run2'))):.3f}
 # the whole resistance sits in the gas film. Whitman says as much for dilute
 # acid: below a surface concentration of about 250 g/l "rate of absorption is
 # determined solely by rate of diffusion through the gas film" (p. 431). The
-# table below puts a number on it for run 2. The table below fixes $k_p$ and
+# table below puts a number on it for run 2: it fixes $k_p$ and
 # sweeps $k_c$, ending with $k_c \to \infty$: **deleting the liquid film
 # entirely**.
 #
@@ -1070,8 +1071,8 @@ print(f"     k_c = infinity    run3/run2 = {RAT['nolf']:.5f}")
 # section 2, and this ratio, in effect the same comparison of run 3 with run 2)
 # the model without the liquid film has the smaller deviation. That is no
 # evidence against a liquid film: a change of 0.6 % in one of the two rates
-# reverses the order, and Whitman gives no experimental error. Run 1 cannot be
-# described without it: the gas film alone gives 100 g/h, against 41.0 measured.
+# reverses the order, and Whitman gives no experimental error. With the $k_p$ of
+# run 3, run 1 cannot be described without it: the gas film alone gives 100 g/h, against 41.0 measured.
 #
 # ### 5. What the three runs can say about the liquid-film coefficient, and what they cannot
 #
@@ -1163,7 +1164,7 @@ fig.tight_layout()
 plt.show()
 
 # %% [markdown]
-# **Run 1 is the only run that carries information about $k_c$.** Every subset
+# **Run 1 is the only run that sets an upper limit to $k_c$.** Every subset
 # that contains it pins the coefficient to within about 5 %; the subset that
 # does not admits every value above its lower edge, because its profile falls
 # towards the deleted-film fit, which is far inside the threshold. The remaining
@@ -1184,11 +1185,13 @@ plt.show()
 #
 # What the data *do* establish, and it is not nothing: **a single film of either
 # kind cannot describe these three runs**, by tens of per cent, and a two-film
-# description can. Whitman concludes that "the concept of a single gas or liquid
-# film is permissible only when the relationship between concentration and
-# pressure is approximately a direct proportion" (p. 433). The qualitative claim
-# survives; the quantitative liquid-film
-# coefficient is untested.
+# description can. That is Whitman's conclusion too: the methods formerly proposed
+# "are entirely incapable of handling cases of this nature" (p. 433). He adds that
+# "the concept of a single gas or liquid film is permissible only when the
+# relationship between concentration and pressure is approximately a direct
+# proportion" (p. 433); runs 2 and 3 are the limiting case he sets apart (p. 432),
+# which the gas film alone describes although the curve is far from linear. The
+# value of the liquid-film coefficient rests on run 1 alone.
 #
 # ### 6. Where resistance additivity breaks: the textbook formula
 #
@@ -1807,7 +1810,8 @@ print("rows that do not fail their claim: "
 # root above saturation, and from its default start $c_2 = c_3$ `TwoFilm` can
 # converge to that root. Pass `ceq`, the inverse $f^{-1}$, to start from
 # $c_2 = f^{-1}(p_1)$; after the solve `TwoFilm` raises a `ValueError` when $p_2$
-# lies outside the closed range between $f(c_3)$ and $p_1$. Where the jump is linear
+# lies outside the closed range between $f(c_3)$ and $p_1$ (from $f(0)$ on when there is
+# a reaction). Where the jump is linear
 # (a constant partition coefficient), `pymrm.construct_interface_matrices`
 # eliminates the interface values instead.
 #
@@ -1822,7 +1826,7 @@ print("rows that do not fail their claim: "
 #   transfer them to another apparatus or other operating conditions: Whitman says that
 #   $k_p$ and $k_c$ depend on the experimental conditions (p. 431), and absorption coefficients
 #   in general on the apparatus and the operating conditions (p. 429). Whitman himself takes them from
-#   runs 3 and 1 to run 2; that confirms $k_p$ to within 1 % and says almost nothing about $k_c$.
+#   runs 3 and 1 to run 2; that confirms $k_p$ to within 1 % and sets only a lower limit to $k_c$.
 # - The reconstructed equilibrium relation
 #   $\log_{10}(p/\mathrm{mmHg}) = A + B\,c$ is fitted to *Whitman's own four
 #   printed points* at 30 °C and is a reconstruction of the curve he drew, not a

@@ -38,8 +38,8 @@
 #   directly, this was up to 6.1 points too low and up to 13.1 too high. With 6.1 added, the fits forced to 60 and 90 % are 17 and 14 % worse.
 # - **Which share.** We count all steps by which carbon leaves formate or formic acid. By the narrower path that the article names, set 483 has 2 %.
 # - **The 95 % test.** Its limit, a rise of 4.5 %, is smaller than the error of our estimate, so the range is rough. Free fits to eight synthetic
-#   draws (few) gave 66 to 84 % where the true share is 73 %. The 33 fits span about as much, but not all of them lie within this limit (about 20
-#   by the article's Fig. 5, DIGITISED, and 9 by our estimate), so their span does not measure it.
+#   draws (few) gave 66 to 84 % where the true share is 73 %. The 33 fits span about as much, but not all of them lie within this limit (about 20 of the
+#   33 by the article's Fig. 5, DIGITISED, and 9 by our estimate), so their span does not measure it.
 # - **The origin of the carbon** is another number: in fits less than 20 % worse by our estimate, before the 6.1 points are added, 42 to 90 % of it
 #   comes from the CO2 of the feed.
 # - **The industrial condition** (528 K, 76 bar) lies outside the runs: the share is extrapolated. At a test condition inside the runs (499 K, 30 bar) the

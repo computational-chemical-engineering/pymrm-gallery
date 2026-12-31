@@ -2324,8 +2324,8 @@ models:
       (-48.0 % <!-- claim: eq7_from_printed_eq6_rel_dev --> as printed), and eq. (9)
       meets Chilton-Colburn at Re = 4480 <!-- claim: pipe_cross_Re -->, not 10,000,
       while the arithmetic of the pipe chain reproduces, from a printed Blasius constant that is
-      0.25 <!-- claim: blasius_printed_over_group --> of the one the friction factor gives. A printed table exponent is corrected
-      from the paper's own correlation, with a control that passes. Nothing here
+      0.25 <!-- claim: blasius_printed_over_group --> of the one the friction factor gives. A printed table exponent does not
+      fit its own row by the paper's own correlation; a control row does. Nothing here
       tests the three fitted constants: no figure is digitised.
     section: A
     status: published

@@ -44,7 +44,7 @@ reference_related:
     title: "Hydrodynamic dispersion in confined packed beds"
     container: "Physics of Fluids 15, 3795-3815"
     doi: "10.1063/1.1624836"
-    note: "Read: abstract, introduction, short-time simulations and conclusions (pp. 3795, 3796, 3813 and 3814); simulations with and without a column wall."
+    note: "Read: abstract, introduction, short-time simulations, analysis of the packed cylinder, predictions for higher flow rates and conclusions (pp. 3795, 3796, 3803 and 3812 to 3814); simulations with and without a column wall."
   - authors: ["Koch, D. L.", "Brady, J. F."]
     year: 1985
     title: "Dispersion in fixed beds"

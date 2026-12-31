@@ -155,10 +155,11 @@ T_START = time.time()
 #   = 0.31\left(\frac{\Delta\rho\,\mu_c\,g}{\rho_c^{2}}\right)^{1/3},\qquad
 # k_L\,N_{Sc}^{1/2} = 0.42\left(\frac{\Delta\rho\,\mu_c\,g}{\rho_c^{2}}\right)^{1/3}.$$
 #
-# Eq. (1) is for bubbles below about 2½ mm, which "move in liquids as rigid
+# The paper gives eq. (1) for bubbles below about 2½ mm (p. 42), which "move in liquids as rigid
 # spheres under conditions of hindered flow in the boundary layer sense"; eq. (2)
 # is for bubbles above it, where "the conditions of unhindered flow envisaged by
-# HIGBIE obtained".
+# HIGBIE obtained". In its Fig. 3 clean bubbles leave the value of eq. (1) at about
+# 0.5 to 0.9 mm already.
 #
 # The heat-transfer half of eq. (1) is the Chilton-Colburn analogue and is not
 # separately checked here. On page 44 eq. (1) appears in a "more precise form"
