@@ -1,0 +1,46 @@
+dataset_id: ackermann-2014-fig4-setup1-weight
+title: 'Fig. 4 of Ackermann et al. (2014): weight, large cylinder, small crucible'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Ackermann, S.
+  - Scheffe, J. R.
+  - Steinfeld, A.
+  year: 2014
+  title: Diffusion of Oxygen in Ceria at Elevated Temperatures and Its Application to H2O/CO2 Splitting Thermochemical Redox
+    Cycles
+  container: The Journal of Physical Chemistry C 118(10), 5216-5225
+  doi: 10.1021/jp500755t
+  access: Publisher PDF held outside the repository, lawful access (ACS AuthorChoice). No PDF and no page image is stored
+    in this repository.
+  licence: 'ACS AuthorChoice: copying and redistribution for non-commercial purposes (facts extracted; no figure is reproduced)'
+acquisition:
+  method: digitised
+  resolution: 600 ppi; 66.6 px per min, 444.33 px per 1e-3
+  figure: Fig. 4, journal page 5220 (PDF page 5)
+  tool: pixel positions of the symbol centres on the embedded 600 ppi bitmap (data.py), frame as in the procedure; written
+    to this file by j72_write_data.py (kept in the build notes gallery-p-notes/, not in this repository)
+  procedure: Embedded 600 ppi image, frame at pixels 181 to 1513 (0 to 20 min) and 111 to 1444 (0 to -3e-3), 66.6 px per
+    min and 444.33 px per 1e-3. Positions read on the bitmap.
+  operator: Claude Opus 5.6 (assisted), second reading; sidecar brought to the repository schema by the builder
+  date: '2026-12-31'
+  estimated_error: +-0.02e-3 in delta, +-0.05 min
+  completeness: all 13 points of the second reading, 0.78 to 19.7 min
+  readings: 'Second reading, 2026-12-31, on the 600 ppi embedded bitmaps, made before the first reading of 2026-12-30 was
+    opened (plan check, data.py); the file holds all 13 points of the second reading. First reading (2026-12-30, planner,
+    coarser) is kept in the build notes. Difference between the two readings: rms 0.0049e-3, largest 0.0094e-3 in delta
+    (first reading interpolated at the new times, 11 of 13 inside its range).'
+conditions: T = 1723 K, pO2 1.10e-3 to 2.25e-3 atm; MEASURED
+columns:
+- name: t_min
+  unit: min
+  description: time after the switch
+- name: delta_change_1e-3
+  unit: 1e-3
+  description: delta(t) - delta(0)
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+use: 'Fig. 4: gas (surface value) and weight of the runs B1 (large cylinder) and B3 (small cylinder).'

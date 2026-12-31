@@ -1,0 +1,45 @@
+dataset_id: check_values
+title: Independent check values for the page (printed laws, series, the three laws on the four runs, scores, Eq. 12 as printed,
+  times for 90 %, gas time)
+status: complete
+provenance_tier:
+  tier: 6
+  note: Computed by a second route.
+source:
+  authors:
+  - Ackermann, S.
+  - Scheffe, J. R.
+  - Steinfeld, A.
+  year: 2014
+  title: Diffusion of Oxygen in Ceria at Elevated Temperatures and Its Application to H2O/CO2 Splitting Thermochemical Redox
+    Cycles
+  container: The Journal of Physical Chemistry C 118(10), 5216-5225
+  doi: 10.1021/jp500755t
+  access: 'The equations are those of the paper: Eqs. 7, 8, 11, 12 (pp. 5218, 5219) and 15 (p. 5219); Eq. 8 (p. 21556) and
+    Eq. 11 (p. 21559) of Ji et al. (2016), doi 10.1039/c6cp01935h; the pellet of Knoblauch et al. (2015). The values are
+    computed, not read from the papers.'
+  licence: computed values
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude (assisted): the plan''s script j72_check_values.py (numpy and scipy: finite volumes in delta with solve_ivp
+    BDF, exact exponential integrals, eigenfunction series, node scheme of Eq. 12; no pymrm, no page code), 2026-12-31'
+  date: '2026-12-31'
+  estimated_error: none beyond floating point for the closed forms and the series; the rows of the laws with diffusion were
+    converged in cells and steps and carry rtol 1e-4 to 1e-2 (one row 1e-1)
+conditions: 1723 K; Table 1 cylinders; the constants of j72-joint-fit-constants.csv for the reading 'line'; pellet 1683.15
+  K, 7e-4 atm, delta 0.0081 to 0.0128; constant D = 8.07e-5/60/0.016 cm2/s in the series rows
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+use: 180 rows; the script's output, unchanged. Rows that use the digitised curves or the stored constants guard the transcription
+  of the model, not the readings.

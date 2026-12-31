@@ -1,0 +1,45 @@
+dataset_id: knoblauch-2015-fig8
+title: 'Fig. 8 of Knoblauch et al. (2015): isothermal mass loss of the CeO2 pellet'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Knoblauch, N.
+  - Dörrer, L.
+  - Fielitz, P.
+  - Schmücker, M.
+  - Borchardt, G.
+  year: 2015
+  title: Surface controlled reduction kinetics of nominally undoped polycrystalline CeO2
+  container: Physical Chemistry Chemical Physics 17, 5849-5860
+  doi: 10.1039/c4cp05742b
+  access: Publisher PDF held outside the repository (journal page = PDF page + 5848). No PDF and no page image is stored
+    in this repository.
+  licence: CC BY 3.0 (facts extracted; no figure is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi; 15.25 px per min, 137.4 px per 0.1 mg
+  figure: Fig. 8, journal page 5854 (PDF page 6)
+  tool: poppler pdfimages + j72_dig_build.py (numpy; kept in the build notes gallery-p-notes/, not in this repository)
+  procedure: 'Axes from the frame. The measured line is grey and the fitted exponential black: mean row of the grey pixels
+    near the exponential in three columns, or of the black line where the two overlap.'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-31'
+  estimated_error: +-0.002 mg (3 px), +-0.1 min
+  completeness: 33 times from 1 to 49.5 min for each of the three temperatures
+conditions: MEASURED mass change after the temperature became constant; 7e-4 atm; pellet of 911.4 mg
+columns:
+- name: T_C
+  unit: degC
+  description: temperature
+- name: t_min
+  unit: min
+  description: time after the temperature became constant
+- name: mass_change_mg
+  unit: mg
+  description: m(t) - m0
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+use: The measured time for 90 % of the change, beside the printed time constant, and the size of the isothermal change.
