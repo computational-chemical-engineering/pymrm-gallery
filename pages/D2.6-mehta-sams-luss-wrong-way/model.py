@@ -1,7 +1,7 @@
 """Mehta, Sams and Luss (1981): the transient bed after a feed-temperature step, by pymrm.
 
-Two finite-volume models of the same physics (eqs 2 and 3, first order, adiabatic,
-eta = 1) in the paper's groups, each one ``newton`` solve per implicit Euler step,
+Finite-volume models of the bed (eqs 2 and 3, first order, adiabatic, eta = 1) in the
+paper's groups, each one ``newton`` solve per implicit Euler step,
 every step checked.
 
 ``FrontFrame`` writes the bed in the frame of the temperature front, ``s = z - t`` on
@@ -17,7 +17,12 @@ sees (all characteristics run downstream).
 
 ``LabFrame`` is the same physics on a fixed grid in ``z`` with upwind convection of
 both fields, inlet ``x = 1``, ``y = theta``: the temperature jump is a contact
-discontinuity there and numerical diffusion smears it.
+discontinuity there and the implicit time step smears it by numerical diffusion.
+
+``DispersedBed`` is the bed on a fixed grid in ``z`` with axial heat dispersion added to
+eq 3. With ``dt = h`` the temperature is moved exactly one cell per step, which has no
+numerical diffusion, so the only smearing is the dispersion term. It holds no front
+equations.
 
 No plotting and no data loading.
 """
@@ -29,7 +34,8 @@ import numpy as np
 from scipy.optimize import minimize_scalar
 from scipy.sparse import block_array, csc_array, diags_array
 
-from pymrm import NumJac, construct_convflux_upwind, construct_div, newton
+from pymrm import (NumJac, construct_coefficient_matrix, construct_convflux_upwind,
+                   construct_div, construct_grad, newton)
 
 
 class StepFailed(RuntimeError):
@@ -329,3 +335,91 @@ class LabFrame:
         if not (1e-3 * dt < r.x < 1.999 * dt):
             raise RuntimeError(f"peak refinement ended on its bracket, tau = {r.x:g}")
         return float(r.x), float(-r.fun)
+
+
+class DispersedBed:
+    """The bed on a fixed grid in ``z`` with axial heat dispersion, ``dt = h``.
+
+    The temperature balance is eq 3 (adiabatic) plus ``(z_r / Pe) d2y/dz2``. Each step moves
+    the temperature one cell downstream (exact transport at unit speed) and then solves the
+    source, the dispersion and the implicit upwind balance of ``x`` in one Newton system.
+    The initial state is the steady state of the same discrete equations with feed 1.
+
+    Parameters
+    ----------
+    case : characteristics.Case
+    peclet : float
+        Peclet number of heat: superficial velocity times bed length times the volumetric
+        heat capacity of the fluid, over the effective axial heat conductivity of the bed.
+        ``numpy.inf`` switches the dispersion off.
+    n_z : int
+        Cells on ``[0, z_r]``.
+    tol : float
+        ``newton`` step tolerance.
+    """
+
+    def __init__(self, case, peclet, n_z=400, tol=1e-10):
+        self.c = case
+        self.n = n_z
+        self.tol = tol
+        self.h = case.z_r / n_z
+        z_f = np.linspace(0.0, case.z_r, n_z + 1)
+        self.z_c = 0.5 * (z_f[1:] + z_f[:-1])
+        shape = (n_z, 2)                                   # (cells, [x, y])
+        div = construct_div(shape, z_f, nu=0, axis=0)      # nu = 0: Cartesian
+
+        def upwind(v, inlet):
+            # z = 0, OUTWARD normal -z: Dirichlet, x = 1 and y = feed; z = z_r: outflow
+            bc = ({"a": 0.0, "b": 1.0, "d": np.array(inlet)}, {"outflow": True})
+            conv, conv_bc = construct_convflux_upwind(shape, z_f, self.z_c, bc,
+                                                      v=np.array(v), axis=0)
+            return div @ conv, np.asarray((div @ conv_bc).todense()).ravel()
+        # Dispersion. OUTWARD normal n at both ends: dy/dn = 0, no dispersive heat flux
+        # through the end faces. At z = 0 the feed then brings in all the heat, y(feed) per
+        # unit time in total (the flux condition of a closed inlet); at z = z_r it is the
+        # zero gradient of a closed outlet, so the last cell carries the outlet temperature.
+        no_flux = {"a": 1.0, "b": 0.0, "d": 0.0}
+        grad, _ = construct_grad(shape, z_f, self.z_c, (no_flux, no_flux), axis=0)
+        d_ax = construct_coefficient_matrix(np.array([[0.0, case.z_r / peclet]]),
+                                            shape=(n_z + 1, 2))
+        disp = -(div @ d_ax @ grad)
+        A_x, self.g_x = upwind([1.0, 0.0], [1.0, 0.0])
+        self.A = A_x + disp                                # one time step, y already moved
+        A_xy, self.g_1 = upwind([1.0, 1.0], [1.0, 1.0])
+        self.A_1 = A_xy + disp                             # steady state with feed 1
+        self.m = np.tile([1.0 / case.v_c, 1.0], n_z)
+        self.numjac = NumJac(shape)
+        self.source = _source(case.gamma, case.beta)
+
+    def _solve(self, w0, A, g_const, m_dt, what):
+        def residual(w):
+            src, jsrc = self.numjac(self.source, w.reshape(self.n, 2))
+            return (m_dt * (w - w0) + A @ w + g_const - src.ravel(),
+                    diags_array(m_dt, format="csc") + A - jsrc)
+        r = newton(residual, w0, tol=self.tol, maxfev=50)
+        if not r.success:
+            raise StepFailed(f"{what}: status {r.status}, {r.message}", r)
+        return r.x
+
+    def steady(self, x0, y0):
+        """Steady state with feed 1, from the starting profiles ``x0(z)``, ``y0(z)``."""
+        w0 = np.stack([x0(self.z_c), y0(self.z_c)], axis=-1).ravel()
+        return self._solve(w0, self.A_1, self.g_1, np.zeros(2 * self.n), "steady state")
+
+    def march(self, x0, y0, t_end):
+        """Step the feed from 1 to ``theta`` at ``t = 0`` and march to ``t_end``.
+
+        Returns
+        -------
+        t, exit : numpy.ndarray
+            Times and outlet temperatures; ``exit[0]`` is the initial steady state.
+        """
+        w = self.steady(x0, y0)
+        ex = [w[-1]]
+        n_t = int(round(t_end / self.h))
+        for k in range(n_t):
+            w_old = w.copy()
+            w_old[1::2] = np.concatenate([[self.c.theta], w[1:-1:2]])   # one cell downstream
+            w = self._solve(w_old, self.A, self.g_x, self.m / self.h, f"step {k + 1}")
+            ex.append(w[-1])
+        return self.h * np.arange(n_t + 1), np.array(ex)

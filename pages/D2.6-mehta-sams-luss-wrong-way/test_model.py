@@ -12,7 +12,7 @@ sys.path.insert(0, str(HERE.parents[1] / "shared"))
 from gallery_utils import load_claims, load_data  # noqa: E402
 from pymrm.checks import observed_orders  # noqa: E402
 from characteristics import T, steady_dense, y_minus, yp_eq34, yp_eq41  # noqa: E402
-from model import FrontFrame  # noqa: E402
+from model import DispersedBed, FrontFrame  # noqa: E402
 
 PAGE = HERE.name
 
@@ -40,6 +40,14 @@ def test_front_frame_peak_against_eq59():
     o = observed_orders(peak, (1, 2, 4))
     assert 0.8 < o["orders"][-1] < 1.2
     assert abs(o["extrapolated"] - y_minus(T.z_r, T)) < 10 * o["error_estimate"]
+
+
+def test_dispersed_bed_peak():
+    """At Peclet 500 a coarse fixed grid is near the stored peak, far below eq 59."""
+    st = steady_dense(1.0, T, T.z_r * (1 + 1e-9))
+    _, ex = DispersedBed(T, 500.0, 100).march(lambda z: st.sol(z)[0], lambda z: st.sol(z)[1], T.z_r)
+    assert abs(ex.max() - load_claims(PAGE)["r7_peak_500"]) < 2e-3
+    assert ex.max() < y_minus(T.z_r, T) - 0.1
 
 
 def test_stored_claim():

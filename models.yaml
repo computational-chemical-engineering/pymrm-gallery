@@ -6137,9 +6137,10 @@ models:
     slug: mehta-sams-luss-wrong-way
     title: "Mehta, Sams and Luss (1981): wrong-way behaviour of a packed bed"
     description: >
-      The wrong-way temperature excursion of an adiabatic packed bed after a feed-temperature
-      step down, checking the finite-bed exit peak against corrected eq 59, its independence
-      of v_c, and the gap to the long-bed limit eq 34 over theta in [0.97, 0.999] for a bed of length 2.
+      After a drop of the feed temperature the outlet of an adiabatic packed bed first gets
+      hotter: the paper's formula for that peak (eq 59, a misprint corrected), checked by an
+      independent solution of the plug-flow transient, its distance to the long-bed limit eq 34,
+      and how much of the peak axial heat dispersion leaves.
     section: D
     status: published
     page: pages/D2.6-mehta-sams-luss-wrong-way/
@@ -6153,7 +6154,7 @@ models:
       container: "AIChE Journal 27(2), 234-246"
       doi: 10.1002/aic.690270210
     predicts: [Transient temperature excursion on cooling]
-    pymrm_api: [construct_convflux_upwind, construct_div, NumJac, newton, checks.find_roots, checks.observed_orders]
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, construct_coefficient_matrix, NumJac, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 0, method: table, status: complete}
     related: [D1.1, D2.2, D2.3, I1.2, I1.7, D3.11, D3.10, D3.12]
 
