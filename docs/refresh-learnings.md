@@ -1024,3 +1024,8 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 997 | 2026-12-30 | `A2.11` | A sentence shortened to gain room can change its subject ("3 mm of water left in the manifold" became "the manifold held"): a cut source statement is read against the source again. |
 | 998 | 2026-12-30 | `A2.11` | When a page is shortened, evidence for the other side is not cut: here the measurements that support the low values had gone. |
 | 999 | 2026-12-30 | `B3.13` | A later paper that cites the two compared sources is searched for the same ambiguity: here a third molar density (76.4 mol/m³) again corresponds to whole chains, beside a rate written in repeat units. |
+| 1000 | 2026-12-31 | `D3.12` | The largest share in a table was the edge of the scan: before "up to X" is written, go one step beyond the largest value tried. The share went from 39 % to about 60 %, and no upper limit was found. |
+| 1001 | 2026-12-31 | `D3.12` | The test of one temperature became a test of the temperature together with its fall at eight conditions: with one temperature alone three conditions could be met without any loss. |
+| 1002 | 2026-12-31 | `D3.12` | A band read by a threshold loses faint traces and traces that run along a thicker curve: count the traces of the bundle at the place that is read, in every panel. |
+| 1003 | 2026-12-31 | `D3.12` | A fitted share that was stable over single changes of the inputs fell from 0.27 to 0.06 once the mixing length was followed to the edge of the printed range of the heat-transfer factor. |
+| 1004 | 2026-12-31 | `D3.12` | A constant that a class binds at import cannot be changed from the notebook through the module: give the reader the name that works, and run the advice once. |
