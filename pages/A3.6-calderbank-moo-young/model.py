@@ -183,7 +183,8 @@ class BoundaryLayer:
             ``kbar`` the mean coefficient from the step fluxes (the sum of
             ``dx`` times the face flux, read with ``compute_boundary_values``,
             over ``L``); ``kbar_balance`` the same from the exit-plane balance
-            ``sum(u V c) / L``; ``k_local`` the coefficient of the last step;
+            ``sum(u V c) / L`` (with ``k1`` set it counts only the solute that
+            leaves unreacted: read ``kbar``); ``k_local`` the coefficient of the last step;
             ``c`` the exit profile, shape ``(n_y, 1)``.
         """
         bc = self.bc(interface)

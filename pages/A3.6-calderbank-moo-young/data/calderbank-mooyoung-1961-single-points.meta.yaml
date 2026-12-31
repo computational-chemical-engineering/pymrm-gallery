@@ -37,8 +37,8 @@ conditions:
     for the ethanol row. The paper does not say how the values were averaged. The
     Legend column gives the symbol of each row on Fig. 1. CGS as printed: k_L cm/sec, D_L cm2/sec, densities g/cm3, viscosity cP.
   rows_not_transcribed: >
-    The table has other rows (ranges, or a single k_L with a range of the other
-    columns); only the four with one value of these five quantities are
+    The other rows of the table print a range in at least one of these columns;
+    only the four with one value of these five quantities are
     kept.
 
 columns:

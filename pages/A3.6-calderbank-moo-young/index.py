@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Calderbank & Moo-Young: one regime split, two powers of the diffusivity, and the arithmetic that does not close"
-# description: "The correlation that says k_L depends on nothing but the physical properties, written twice: once for rigid interfaces with Sc^-2/3 and once for mobile ones with Sc^-1/2. This page reproduces the authors' own two theoretical derivations of the small-bubble constant from scratch, rebuilds the exponent split as a pymrm boundary layer and maps the transition between the two that the paper only sketches, and reports the two places where the paper's own printed arithmetic does not close: eq. (6) cannot produce eq. (7), and eq. (9) does not meet Chilton-Colburn where the paper says it does."
+# description: "The correlation that says k_L depends on nothing but the physical properties, written twice: once for rigid interfaces with Sc^-2/3 and once for mobile ones with Sc^-1/2. This page reproduces the authors' own two theoretical derivations of the small-bubble constant, rebuilds the exponent split as a pymrm boundary layer and maps the transition between the two that the paper only sketches, and reports two places where the paper's own printed arithmetic does not close: eq. (6) cannot produce eq. (7), and eq. (9) does not meet Chilton-Colburn where the paper says it does."
 # categories: [sec:A, struct:S3, struct:S4, tier:T0, data:tier6, phase:gas-liquid]
 # date: 2026-08-05
 # ---
@@ -28,8 +28,8 @@
 #
 # This page is about the mass-transfer coefficient k_L in the fluid around bubbles, drops or solid particles that move
 # freely under gravity. **Calderbank and Moo-Young (1961) give two equations in which it depends on the physical
-# properties alone, not on size or stirrer power: for solids, small drops and small bubbles, which behave as rigid
-# spheres, k_L goes with D^(2/3) (eq. 1, constant 0.31); for bubbles above about 2½ mm, in a shallow pool without
+# properties alone, not on size or stirrer power: for solids, small drops and bubbles below about 0.5 to 0.9 mm,
+# which behave as rigid spheres, k_L goes with D^(2/3) (eq. 1, constant 0.31); for bubbles above about 2½ mm, in a shallow pool without
 # surface-active impurities and at a gas rate that is not high, it goes with D^(1/2) (eq. 2, constant 0.42).** A solved boundary layer along an interface that is held still or allowed to move gives
 # the same two exponents, and shows what lies between them. The page also repeats the paper's arithmetic; two results
 # do not follow from the printed numbers: eq. (7) for packed beds, and the Reynolds number at which eq. (9) for pipes
@@ -103,7 +103,7 @@ T_START = time.time()
 # > causing hindered flow in the boundary layer sense, and that under these
 # > circumstances the mass transfer coefficient was proportional to the 2/3 power
 # > of the diffusion coefficient, as found by FROESSLING and others. For large
-# > bubbles (> 2½ mm diameter) form drag predominated and the conditions of
+# > bubbles (> 2·5 mm diameter) form drag predominated and the conditions of
 # > unhindered flow envisaged by HIGBIE obtained, and as postulated by HIGBIE the
 # > mass transfer coefficient was proportional to the ½ power of the diffusion
 # > coefficient.
@@ -764,7 +764,7 @@ print(f"with the exact exponent -5/16: crossing at {A['pipe_cross_Re_exact_expon
       f"largest |deviation| {A['pipe_maxdev_over_range_exact_exponent']:.1%}")
 print(f"\nThe deviation changes sign inside the stated range: "
       f"{A['pipe_deviation_changes_sign_in_range']}, so the paper's '+/-' is right about the "
-      "shape; the size and the crossing are what its sentence gets wrong.")
+      "shape; the stated crossing and the 12 per cent do not follow from the two printed equations.")
 
 # %%
 from IPython.display import Markdown, display
@@ -1341,7 +1341,7 @@ print(f"\nThe large-bubble row of the Range of Variables table starts at d = "
 # towards rigid-sphere values) and models it nowhere. It ends at hindered flow, and
 # the paper says that the decline of large-bubble coefficients is "probably
 # associated with the properties of the wake behind the bubble". Fig. 1 names the two
-# ends unhindered and hindered interfacial flow; describing what lies between them by one interface velocity,
+# ends "Unhindered interfacial flow and oscillation" and "Hindered interfacial flow"; describing what lies between them by one interface velocity,
 # without a wake, is this page's own, simpler model. Written as $u(y) = u_s + \dot\gamma y$, one group
 # $\Lambda = u_s/(\dot\gamma\,\delta_{\rm Lev})$ controls it, the exponent
 # $\mathrm d\ln k_L/\mathrm d\ln D_L$ falls at every step of the scan from $2/3$
@@ -1364,11 +1364,14 @@ print(f"the scan falls at {claims['transition_steps_decreasing']} of {LAMS.size 
 # ## Reuse
 #
 # **Take the correlation.** Eqs. (1) and (2) are two lines of code and need no
-# solver. The rule for choosing between them follows the paper (pp. 41 to 47): solid particles, small drops, bubbles
-# below the transition region, or a liquid with surface-active impurities, or a deep
-# pool, where the coefficient of a large bubble falls with height or residence time: eq. (1); clean,
+# solver. The rule for choosing between them follows the paper (pp. 41 to 47): solid particles that move freely
+# or are just suspended (above that stirrer power the paper follows eq. 4, p. 50), small drops, bubbles
+# below the transition region, or a liquid with surface-active impurities: eq. (1). In a deep pool the coefficient of a
+# large bubble falls with height or residence time (p. 46) towards eq. (1), which is then the lower limit. Clean,
 # freshly formed bubbles above 2½ mm in a shallow pool, at a gas rate that is not high: eq. (2). At the high
 # gas flow rates of sieve-plate columns large bubbles approach eq. (1) too (pp. 46 and 47).
+# In an aerated stirred vessel more power makes the bubbles smaller, so $k_L$ can fall from the value of eq. (2) to that
+# of eq. (1) (p. 45).
 #
 # Just below 2½ mm neither equation holds for a clean bubble. In Fig. 3 (p. 45) $k_L$ leaves the small-bubble value at about
 # 0.5 to 0.9 mm and reaches the large-bubble value at about 2½ mm, and at a large gas hold-up the transition
@@ -1376,9 +1379,9 @@ print(f"the scan falls at {claims['transition_steps_decreasing']} of {LAMS.size 
 # used here sit far above the crossover $N_{Sc}^\star$ (section 2), so in a
 # liquid the choice matters.
 #
-# **Do not read eq. (2) as size-independent outside its window**: section 7 shows
-# where it and Baird's equation coincide, and how far that diameter moves with the
-# viscosity.
+# **Above 0.8 cm** the paper says that eq. (2) represents Baird's data up to 5 cm (p. 53), but Baird's theoretical
+# equation falls as $d^{-1/4}$ and is 2.46 times lower at 5 cm in water (section 7, which also shows how the diameter
+# where the two coincide moves with the viscosity). This page does not decide between them.
 #
 # **Take the boundary-layer solver.** `BoundaryLayer` in `model.py` is the generic
 # convection-diffusion layer over a moving or rigid wall: change `u_s` and `gdot`
@@ -1386,7 +1389,8 @@ print(f"the scan falls at {claims['transition_steps_decreasing']} of {LAMS.size 
 # with `construct_coefficient_matrix`; assign `layer.u` before `run`, and choose `y_span` for the new profile: the
 # domain height is `y_span` times a thickness computed from `u_s` and `gdot`, and `u` must stay positive in it). It is `S4` machinery marched in space rather
 # than time, as `S2` does for a plug-flow reactor. A first-order reaction keeps the
-# problem linear: setting the attribute `k1` adds $-k_1 c$ to the operator. A nonlinear rate
+# problem linear: setting the attribute `k1` adds $-k_1 c$ to the operator; read `kbar` then, because
+# `kbar_balance` counts only the solute that leaves unreacted. A nonlinear rate
 # needs `newton` per step.
 #
 # **Take the exponent diagnostic.** `d_ln_k_d_ln_D` differentiates the coefficient of this
@@ -1409,8 +1413,8 @@ print(f"the scan falls at {claims['transition_steps_decreasing']} of {LAMS.size 
 # 6.6 %: a correlation with that scatter is an order-of-magnitude tool. Eq. (7)
 # does not follow from the printed eq. (6); it lies close to Fallat's correlation (voidage 0.40 to 0.42)
 # but is no evidence for the power-dissipation argument. The ±12 % claim about eq. (9) does not hold as stated. The
-# small-bubble row of the Range of Variables table has a wrong power of ten on
-# $D_L$, and two further rows of the same column are unusable.
+# small-bubble row of the Range of Variables table prints a power of ten on
+# $D_L$ that does not fit the rest of the row, and two further rows of that column do not fit the paper's Figs. 1 and 4 as printed.
 
 # %%
 print(f"Runtime (here {time.time() - T_START:.0f} s)")

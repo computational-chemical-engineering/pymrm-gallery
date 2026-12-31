@@ -23,7 +23,7 @@ doi:[10.1016/0009-2509(61)87005-X](https://doi.org/10.1016/0009-2509(61)87005-X)
 
 This page is about the mass-transfer coefficient `k_L` in the fluid around bubbles, drops or solid particles that move freely under
 gravity. **Calderbank and Moo-Young (1961) give two equations in which it depends on the physical properties alone, not on size or
-stirrer power: for solids, small drops and small bubbles, which behave as rigid spheres, `k_L` goes with `D^(2/3)` (eq. 1, constant
+stirrer power: for solids, small drops and bubbles below about `0.5` to `0.9 mm`, which behave as rigid spheres, `k_L` goes with `D^(2/3)` (eq. 1, constant
 `0.31`); for bubbles above about `2½ mm`, in a shallow pool without surface-active impurities and at a gas rate that is not high, it
 goes with `D^(1/2)` (eq. 2, constant `0.42`).** A solved boundary
 layer along an interface that is held still or allowed to move gives the same two exponents, and shows what lies between them. The
@@ -86,12 +86,14 @@ the crossing of eq. (9) with Chilton-Colburn.
 
 ## Corrections
 
+- 2026-12-31: said of two further rows of the $D_L$ column that they are "unusable", and in the data file that they print diffusivities "that cannot be right in any phase". They do not fit the
+  paper's own Figs. 1 and 4 as printed; read by eye, those figures fit the powers `10^-4` and `10^-5`.
 - 2026-12-31: said that neither equation "had been tested on gas-liquid dispersions, for a simple reason: nobody could measure interfacial area in a bubble swarm". The paper (p. 41) says the equations had not been tested with gas bubbles over extreme variations of diffusion coefficient and liquid viscosity; the lack of area measurements is its reason for the present work (p. 40).
 - 2026-12-31: said "the two `This work` rows of the Range of Variables table on journal pages 42-43", "the running footer on journal pages 44, 47, 49 and 51" and "the four competing suspension-power laws". The table stands on journal page 43 with five `This work` rows, the footers are on pages 41, 45, 47, 49, 51 and 53, and the paper prints three suspension-power laws besides eq. (10) (Kneule, Zwietering, Oyama and Endoh).
 - 2026-12-31: said of the exponent "Near 1/2 the interface moves with the liquid, near 2/3 it is rigid, and above 2/3 a stagnant film or shell takes part."
   A fast first-order reaction at a rigid wall gives 0.50 <!-- claim: exp_reaction_rigid --> in this layer's solver, and a profile `u ∝ y^2` gives 0.75 <!-- claim: exp_profile_y2 -->, with no moving interface and no stagnant film.
 - 2026-12-31: said "A reacting solute makes the problem nonlinear and needs `newton` per step." A first-order reaction keeps the problem linear (the `k1` attribute of `BoundaryLayer`); a nonlinear rate needs `newton`.
-- 2026-12-31: said "Eq. (7) should not be used" and, for a packed bed, "for the reason in section 4". Eq. (7) does not follow from the printed eq. (6), but it lies within 4.6 % <!-- claim: fallat_dev_printed_eq7 --> of Fallat's correlation, nearer than either reading of eq. (6).
+- 2026-12-31: said "Eq. (7) should not be used" and, for a packed bed, "for the reason in section 4". Eq. (7) does not follow from the printed eq. (6), but over `N_Re` = 100 to 10,000 its largest deviation from Fallat's correlation is 4.6 % <!-- claim: fallat_dev_printed_eq7 -->, against 6.4 % <!-- claim: fallat_dev_sigma_inverse --> for the nearer reading of eq. (6).
 - 2026-12-31: said that Baird's equation and eq. (2) coincide at one diameter per liquid, "none of which falls inside the 0.20-0.80 cm".
   The diameter grows with the viscosity: it lies inside the diameters of the large-bubble runs for liquids of density 1 g/cm3 from 1.8 <!-- claim: baird_inside_visc_lo_cP --> to 14.3 <!-- claim: baird_inside_visc_hi_cP --> cP.
 - 2026-12-31: said the page uses Allen's equation "EXACTLY as Calderbank & Moo-Young print it". The paper prints it (p. 52) without the

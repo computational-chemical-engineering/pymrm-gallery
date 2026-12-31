@@ -46,8 +46,8 @@ conditions:
     (0.20-0.80 cm against 0.02-0.06 cm). Having both is what lets this page
     evaluate on BOTH SIDES of the split rather than at one convenient point.
   printed_defect_in_the_D_L_COLUMN: >
-    THE SMALL-BUBBLE ROW'S DIFFUSIVITY EXPONENT IS WRONG AS PRINTED, and the
-    proof comes from the paper's own correlation and its own printed k_L range,
+    THE SMALL-BUBBLE ROW'S DIFFUSIVITY EXPONENT DOES NOT FIT THE ROW AS PRINTED;
+    the evidence comes from the paper's own correlation and its own printed k_L range,
     not from plausibility.
     Printed: D_L = 3.4 - 17.8 x 10^-4 cm2/sec. Evaluating eq. (1) at the corners
     of the same row gives k_L in [0.0329, 0.2118] cm/s against the row's own
@@ -66,12 +66,12 @@ conditions:
     D_L_exp_printed therefore carries -4, as printed. The notebook uses -6 for
     every quantitative statement, prints both, and says so.
   two_further_rows_scoped_out: >
-    The table has three more "This work" rows. Two of them print diffusivities
-    that cannot be right in any phase - 2.6 - 9.5 x 10^-1 cm2/sec and
-    6.5 - 9.3 x 10^5 cm2/sec - and no reading of the paper fixes the second at
-    all. They are not transcribed, not used, and not guessed at. That the same
-    column fails in three of five rows is itself the reason this page leans on
-    the two rows whose exponents it can check.
+    The table has three more "This work" rows. The ethanol row is in the
+    single-points CSV. The other two print D_L as 2.6 - 9.5 x 10^-1 and
+    6.5 - 9.3 x 10^5 cm2/sec, which do not fit the paper's own figures: the
+    wax-H2 points of Fig. 4 fit 10^-4, and the two water-resin bead symbols of
+    Fig. 1 fit 10^-5 (read by eye; those symbols also stand about ten times
+    above the row's printed k_L). The rows are not transcribed and not used.
   units: >
     CGS throughout, as printed: k_L cm/sec, D_L cm2/sec, densities g/cm3,
     viscosity cP (= 0.01 P), diameter cm. g = 981 cm/s2 is NOT printed in the
