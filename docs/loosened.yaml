@@ -2271,3 +2271,7 @@
   metric: data_sc_windows_above_crossover
   date: 2026-12-31
   reason: "with the crossing corrected to 0.1617 the break row on the small-bubble D exponent no longer moves this count; the new row 'eq. (1) constant 0.31 read as 3.1' does"
+- page: B3.13
+  metric: c4_max
+  date: 2026-12-31
+  reason: "the opening said a factor of about 1 to 4 was left, which holds for the three readings of the area only; with Kumar and Guria's pieces at 0.25 mm the factor is 4.9, so the opening now says 1 to 5 (claims ratio_radius and ratio_flake_thin) and the bound on the three readings stays as a check of the table"
