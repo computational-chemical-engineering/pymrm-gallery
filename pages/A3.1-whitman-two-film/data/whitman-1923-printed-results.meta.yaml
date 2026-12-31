@@ -55,7 +55,7 @@ conditions:
     read on the grid lines labelled -0.6 to 2.6 (66 px per 0.4), to about 0.03. The top
     edge of the frame lies a full step of 0.4 above 2.6, so at 3.0 on that grid, although
     the label there is 2.8; the right edge lies near 480 g/l. Fig. 3 plots a
-    single straight dashed line together with data of Dolezalek (1898, crosses)
+    single straight line, part solid and part dashed, together with data of Dolezalek (1898, crosses)
     and Bates & Kirschman (1919, circles); those authors' points are not
     transcribed.
   prose_claims: >

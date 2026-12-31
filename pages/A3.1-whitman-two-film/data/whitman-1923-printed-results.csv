@@ -12,7 +12,7 @@
 #   figure_axis      = a printed axis tick label of Figs 2 and 3
 #   digitised_fig3   = read by this page from the drawn line of Fig. 3 (not printed)
 quantity,value,unit,reprint_page,role,note
-p2_run1,156,mmHg,432,derived_in_paper,"interface partial pressure of run 1, from eq. (4) with k_p taken as K_p of run 3"
+p2_run1,156,mmHg,432,derived_in_paper,"interface partial pressure of run 1, from eq. (8) with K_p = 0.24 and k_p = 0.59"
 c2_run1,412,g_per_l,432,read_from_fig3,"interface liquid concentration in equilibrium with p2 = 156 mmHg"
 k_c_run1,1.2,g_per_h_per_g_per_l,432,derived_in_paper,"printed as 41.0/(412-378) = 1.2"
 p2_run2,0.6,mmHg,432,read_from_fig3,"solves eq. (7) for run 2 together with c2_run2"

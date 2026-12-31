@@ -1,10 +1,16 @@
 # A3.1: Whitman's two-film theory, and what his three runs can actually test
 
-Two films in series, equilibrium at the interface between them, and the
-absorption rate is whatever both films can pass at once. The result is
-algebraic, which makes it easy to "validate" by rearranging it. This page
-reproduces Whitman's worked example, rebuilds the films as a pymrm diffusion
-problem, and measures what his three runs can and cannot test.
+Whitman (1923) describes gas absorption as diffusion through a gas film and a
+liquid film in series, with equilibrium at the interface between them, and
+compares this with three runs of HCl absorption into aqueous acid at 30 °C.
+He takes the gas-film coefficient from run 3 and the liquid-film coefficient
+from run 1, and predicts the rate of run 2 to within 1 %<!-- claim: run2_rate_reldev -->.
+**That agreement is a check of the gas film and cannot show that there is a liquid film: in run 2 the gas film holds 99.4 %<!-- claim: run2_gasfilm_resistance_share -->
+of the resistance, and without the liquid film the prediction changes by 0.6 %<!-- claim: run2_liquid_film_effect -->.**
+The liquid film shows in run 1, where the gas film alone, with the coefficient of run 3, would absorb 2.4<!-- claim: run1_nolf_over_observed -->
+times the measured rate, but run 1 is also the run that fixes the liquid-film
+coefficient. The page reproduces his worked example from Table 1, rebuilds the
+films in pymrm, and measures what the three runs can test.
 
 - **Structure:** `S3` (1-D steady BVP, two domains coupled by a nonlinear interface)
 - **Reference (origin, not consulted):** Whitman (1923), *Chemical and
@@ -41,12 +47,12 @@ convention puts in Table 1, not digitised from Fig. 3.
 |---|---|
 | four equilibrium pairs on one semi-log line | worst residual 0.383<!-- claim: eq_curve_worst_resid_pct --> % in p |
 | Whitman's held-out run-2 rate, from Table 1 alone | 0.558 % <!-- claim: run2_rate_reldev --> low |
-| same, liquid film deleted (closed form) | 0.054 % <!-- claim: run2_rate_reldev_no_liquid_film --> high: closer |
+| same, liquid film deleted (closed form) | 0.054 % <!-- claim: run2_rate_reldev_no_liquid_film --> high (0.32 % <!-- claim: run2_rate_reldev_no_liquid_film_kp_unrounded --> low with k_p unrounded): the run cannot tell the two apart |
 | gas-film share of run 2's resistance | 99.4 % <!-- claim: run2_gasfilm_resistance_share --> |
 | three runs, rms: gas film / liquid film / two films | 41.7<!-- claim: gasfilm_3run_rms_pct --> % / 59.5<!-- claim: liquidfilm_3run_rms_pct --> % / 0.379<!-- claim: twofilm_3run_rms_pct --> % |
 | the one degree of freedom (run3/run2): two films / gas film alone | +0.934<!-- claim: dof_ratio_overpredict_pct --> % / +0.319<!-- claim: gasfilm_dof_ratio_dev_pct --> % |
 | k_c admitted at 2 % rms, over the subsets with run 1 | bands within 1.126 <!-- claim: kc_band_low_run1_subsets --> to 1.244 <!-- claim: kc_band_high_run1_subsets -->; common to all 1.137 <!-- claim: kc_band_low_run1_common --> to 1.232 <!-- claim: kc_band_high_run1_common --> |
-| k_c admitted with run 1 removed | from 0.396 <!-- claim: kc_band_low_without_run1 -->, no upper end |
+| k_c admitted at 2 % rms with run 1 removed | from 0.396 <!-- claim: kc_band_low_without_run1 -->, no upper end |
 | 1/K_p = 1/k_p + m/k_c on run 1, tangent / secant m | 34.1<!-- claim: constH_run1_tangent_err_pct --> % / 12.8<!-- claim: constH_run1_secant_err_pct --> % |
 | K_p, K_c over the operating window at fixed k_p, k_c | factors 3.80 <!-- claim: Kp_range_factor --> and 13.59 <!-- claim: Kc_range_factor --> |
 | reacting liquid film vs the exact film profile, 200 cells | 9.9e-10 <!-- claim: reaction_vs_exact_film_n200 -->, second order |
@@ -63,6 +69,37 @@ limit check; [`F3.1`](../F3.1-hatta-regimes/) owns enhancement.
 
 ## Corrections
 
+- 2026-12-31: said that the page "puts a number on why" Sherwood and Pigford (1951) found the theory
+  never adequately checked, and that it answers "the question the 1962 Foreword raises". Their remark
+  is about all experiments from 1923 to 1951 and the Foreword raises no question; the page examines
+  only Whitman's three runs of 1923.
+- 2026-12-31: said that "the data show less liquid-film effect than the theory needs", and that
+  deleting the liquid film moves the run-2 prediction "closer". For run 1 the gas film alone absorbs
+  2.4<!-- claim: run1_nolf_over_observed --> times the measured rate. For run 2 and for the ratio of runs 3 and 2 the difference
+  between the two models is 0.6 %<!-- claim: ratio_order_reversal --> in one of two rates, which reverses the order; with k_p unrounded
+  the run-2 prediction without the liquid film is 0.32 %<!-- claim: run2_rate_reldev_no_liquid_film_kp_unrounded --> low.
+- 2026-12-31: presented the gas-film control of run 2 and the failure of a single film as findings of
+  this page. Whitman states both (pp. 431-433); the page adds the numbers, such as the gas film's
+  99.4 %<!-- claim: run2_gasfilm_resistance_share --> of the resistance in run 2.
+- 2026-12-31: gave Whitman's step 2 as "eq. (4)" and step 4 as "eq. (7)". He finds p2 from eq. (8) with
+  the printed K_p and k_p, and k_c from the rate over c2 - c3, which is eq. (4); the page's p2 uses
+  eq. (4) with the measured rate, so the two routes differ by a fraction of a mmHg.
+- 2026-12-31: recommended `TwoFilm` for any partition-equilibrium interface without a restriction. For a saturating
+  isotherm (Langmuir) the default start can converge to a second root above saturation without an error.
+  `TwoFilm` now takes the inverse equilibrium as `ceq` and raises a `ValueError` when p2 lies outside
+  the closed range between f(c3) and p1 (from f(0) on when there is a reaction).
+- 2026-12-31: said that "Table 1 is a measurement" and that Whitman's worked-example numbers "are
+  targets". c1 and p3 are equilibrium values by definition, and the c2 of run 1 and the interface
+  pair of run 2 are his readings of the line of Fig. 3: their agreement tests the reconstructed line.
+- 2026-12-31: said that Whitman "says the same thing in plainer words" as the page's finding that k_c
+  rests on one run. He says that the data are insufficient to prove the theory, counts run 2 as a
+  check, and concludes that the experiments afforded checks of its validity (p. 433).
+- 2026-12-31: said that "Nothing in three runs can check" that k_p and k_c are constant, and elsewhere
+  that "they do carry over". Runs 2 and 3 check k_p at one gas pressure; for k_c they set only a lower limit.
+- 2026-12-31: said that without run 1 the data "admit every value above about 0.4", and that the
+  coupling "fails without that derivative". The lower edge depends on the rms limit chosen (the page's
+  limit is stated in the table); the coupling fails to converge for run 1 only, while runs 2 and 3
+  converge, more slowly.
 - 2026-12-27: said that the line of Fig. 3 "exits at the top-right corner" of the box
   of 460 g/l and 2.8. The frame ends near 480 g/l and, on the evenly spaced grid, at 3.0. The line
   does pass near 2.8 at 460 g/l; the page now compares with the drawn line at two ticks.
