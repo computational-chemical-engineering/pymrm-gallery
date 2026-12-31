@@ -116,7 +116,7 @@
     },
     "distances_in_band": {
       "kind": "exact",
-      "value": 1,
+      "value": 3,
       "note": "of the nine distances read in Fig. 5 for C5"
     },
     "Tgas145_both": {
@@ -272,7 +272,7 @@
     },
     "share_dist_60": {
       "kind": "value",
-      "value": 0.4319,
+      "value": 0.3615,
       "rtol": 0.01
     },
     "share_dist_240": {
@@ -347,6 +347,11 @@
       "basis": "chosen",
       "note": "145 to 240 mm at C5, any zeta, fronts in or below the band; half the measured fall"
     },
+    "wl_C5_share_wall_high": {
+      "kind": "value",
+      "value": 0.2012,
+      "rtol": 0.01
+    },
     "wl_conditions_met": {
       "kind": "exact",
       "value": 7,
@@ -382,6 +387,21 @@
       "value": 0.3851,
       "rtol": 0.01
     },
+    "wl_met_low": {
+      "kind": "exact",
+      "value": 7,
+      "note": "count over the stored rows"
+    },
+    "wl_met_high": {
+      "kind": "exact",
+      "value": 7,
+      "note": "count over the stored rows"
+    },
+    "nl_met_any": {
+      "kind": "exact",
+      "value": 0,
+      "note": "count over the stored rows"
+    },
     "fall_low": {
       "kind": "value",
       "value": 23.0,
@@ -389,7 +409,7 @@
     },
     "fall_high": {
       "kind": "value",
-      "value": 50.0,
+      "value": 90.5,
       "rtol": 0.01
     },
     "fall_C5": {
@@ -617,7 +637,7 @@
       "0.303"
     ],
     "distances_in_band": [
-      "1"
+      "3"
     ],
     "share_mean950_z002": [
       "4 %"
@@ -626,13 +646,16 @@
       "2 %"
     ],
     "share_dist_60": [
-      "43 %"
+      "36 %"
     ],
     "share_dist_240": [
       "21 %"
     ],
     "wl_C5_share_low": [
       "10 %"
+    ],
+    "wl_C5_share_wall_high": [
+      "20 %"
     ],
     "wl_C5_share_high": [
       "39 %"
@@ -875,8 +898,7 @@
       "repeated fits with 100 K less at 240 mm in every fit"
     ],
     "nl_both_count": [
-      "fit to speed and temperature added to the fronts without loss",
-      "every front without loss 100 K colder"
+      "fit to speed and temperature added to the fronts without loss"
     ],
     "nl_C5_lowest": [
       "fit to speed and temperature added to the fronts without loss",
@@ -909,6 +931,18 @@
     ],
     "wl_C5_share_high": [
       "every front with loss read 20 K hotter at 100 mm"
+    ],
+    "wl_C5_share_wall_high": [
+      "every front with loss read 20 K hotter at 100 mm"
+    ],
+    "wl_met_low": [
+      "reading errors of the fall of 1, 2 and 3 K instead of those of R6"
+    ],
+    "wl_met_high": [
+      "reading errors of the fall of 1, 2 and 3 K instead of those of R6"
+    ],
+    "nl_met_any": [
+      "reading errors of the fall of 60, 70 and 80 K instead of those of R6"
     ],
     "wl_near240_count": [
       "every front with loss 100 K colder at 240 mm"
@@ -981,8 +1015,8 @@
     ]
   },
   "rows": {
-    "defined": 47,
-    "recorded": 47
+    "defined": 49,
+    "recorded": 49
   },
   "rows_nan": {
     "share_dist_240": [

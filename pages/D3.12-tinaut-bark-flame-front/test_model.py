@@ -46,3 +46,21 @@ def test_unknown_particle_size_and_tube_constant():
     with pytest.raises(ValueError, match="RHO_BULK"):
         M.BarkFront(6, 0.1, 0.1)
     assert M.BarkFront.diameter == M.TUBE_DIAMETER == 0.05
+
+
+def test_diameter_is_read_when_a_front_is_made():
+    """`BarkFront.diameter` sets the wall area per bed volume of a front made after it is set; `TUBE_DIAMETER` is only its value at import."""
+    old = M.BarkFront.diameter
+    narrow = M.BarkFront(*M.CONDITIONS["C5"], 0.29, 18.0).solve()
+    try:
+        M.BarkFront.diameter = 0.10
+        wide = M.BarkFront(*M.CONDITIONS["C5"], 0.29, 18.0).solve()
+        M.TUBE_DIAMETER = 0.02                          # no effect on a front made now
+        again = M.BarkFront(*M.CONDITIONS["C5"], 0.29, 18.0).solve()
+    finally:
+        M.BarkFront.diameter = old
+        M.TUBE_DIAMETER = 0.05
+    assert narrow.converged and wide.converged and again.converged
+    assert abs(wide.speed / narrow.speed - 1) > 0.05
+    assert abs(again.speed / wide.speed - 1) < 1e-9
+    assert M.BarkFront.diameter == old == 0.05

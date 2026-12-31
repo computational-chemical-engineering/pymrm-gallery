@@ -54,7 +54,7 @@ agreement: >
   Three sets of constants meet the measured speed of condition C5 with different heat losses to the wall. The one fitted
   to the bed temperature behind the front as well predicts that temperature at seven other conditions better than the two
   others; the fit without wall loss predicts the other speeds best. Without wall loss no front met both the bed temperature
-  and its fall at any of the eight conditions, with the heat-transfer factor at least about 0.02; with wall loss, fronts met both at seven of the eight conditions, and the share of the heat that the wall takes depends on inputs that the paper does not print. The values are printed on the page and checked by CI.
+  and its fall at any of the eight conditions, with the heat-transfer factor at least about 0.02; with wall loss, fronts met both at seven of the eight conditions (all but C4), and the share of the heat that the wall takes depends on inputs that the paper does not print. The values are printed on the page and checked by CI.
 
 caveats: >
   The paper prints no void fraction, density, radiation coefficient, wall coefficient or inlet temperature, and no

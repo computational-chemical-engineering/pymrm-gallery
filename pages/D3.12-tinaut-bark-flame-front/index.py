@@ -26,16 +26,16 @@
 #
 # **Catalog ID:** `D3.12` · **Structures:** `S5`, `S7`, `S10`, `S4` · **Tier:** T2
 #
-# **The speed of a flame in a narrow bed of bark does not by itself tell how much heat the tube wall takes. That the bed cools behind the flame points to a loss, but not to its size.** Tinaut et al. (2008) lit such a bed on top and let the flame travel down against the air; in one of their runs it moved at 13.5 mm/min, and 145 mm behind it thermocouples near the wall read about 900 K and were falling. A one-dimensional model of the front meets that speed without any heat to the wall, but then the bed stays at 1142 K and hardly cools. With heat loss the model can meet the speed, the temperature and the cooling together, but not with one loss only: in the fits found, the wall has taken 10 % to 39 % of the heat by 60 mm behind the front, depending on inputs that the paper does not print.
+# **The speed of a flame in a narrow bed of bark does not by itself tell how much heat the tube wall takes. The temperature of the bed behind the flame together with its fall points to a loss, but not to its size.** Tinaut et al. (2008) lit such a bed on top and let the flame travel down against the air; in one of their runs it moved at 13.5 mm/min, and 145 mm behind it thermocouples near the wall read about 900 K and were falling. A one-dimensional model of the front meets that speed without any heat to the wall, but then, with this page's base inputs, the bed stays at 1142 K and hardly cools. With heat loss the model can meet the speed, the temperature and the cooling together, but not with one loss only: in the fits found, the wall has taken 10 % to 20 % of the heat by 60 mm behind the front with a wall at room temperature, and up to 39 % with a tube that stores heat; the inputs behind this spread are not printed in the paper.
 #
 # The other eight speeds favour the fit without loss (rms of ln speed ratio 0.100 against 0.303), and at C4 (15 mm particles, the highest air flow)
 # neither fronts without loss nor fronts with loss meet the temperature and the cooling. The test (R6) is whether a front fitted to the measured
 # speed also meets the bed temperature and its fall from 100 to 145 mm: without loss none did at any of the eight conditions, with loss some did at
-# seven, with the factor on the heat transfer from gas to particles at least about 0.02; input sets tried, not all possible ones. The fit with the
-# base inputs gives 27 % by 60 mm, but it falls by 100 K from 100 to 145 mm where 42 K was measured; over all fits to speed and temperature the
+# seven, all but C4, for each reading of the fall tried in R6, with the factor on the heat transfer from gas to particles at least about 0.02; input sets tried, not all possible ones. The fit with the
+# base inputs gives 27 % by 60 mm, but it falls by 100 K from 100 to 145 mm where 42 K was measured; over all fits at C5 to speed and temperature, with the factor at least about 0.02, the
 # share runs from a few per cent to about half, and is smaller if the bed is hotter in the middle than at the sensors. The paper attributes the
-# cooling of its own model mainly to the wall (p. 1085) and shows the loss only in a figure whose label can be read in two ways (Fig. 12). The fit
-# with the base inputs lies in the measured band at 1 of 9 distances.
+# cooling of its own model mainly to the wall (p. 1085); its heat to the wall has to be read from figures (R2). The fit
+# with the base inputs lies in the measured band at 3 of 9 distances.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -87,14 +87,14 @@ claims = Claims(PAGE.split("-")[0])
 # with the oxygen; behind the flame the hot char can only react with the CO2 and the steam (**gasification**), which takes up heat.
 #
 # Tinaut, Melgar, Pérez and Horrillo (2008) burned pine bark in such a tube, 50 mm wide and 700 mm long, at three particle sizes and
-# three air flows (the measurements were published before, in a conference paper of 2005 that was not read here, p. 1082), and built a
+# three air flows and built a
 # one-dimensional steady model with "two sub-models regarding the heat transfer through the wall, transient and steady" (p. 1078); the
 # coefficients are not printed. Eight thermocouples, 30 mm apart, stick "only 5 mm" into the bed (p. 1081). The drawing of the apparatus
 # (Fig. 3, p. 1082) shows insulation around the tube.
 #
 # The question of this page: what do the front speed and the bed behind the flame tell about the heat that the tube wall takes? The text gives
 # no number for the loss; Fig. 12 plots the heat from gas to wall for C5, but its label "6xGas-wall" can be read in two ways that differ widely
-# (R2). The paper does not discuss whether the speed fixes the loss. What it says about the cooling is in R1.
+# (R2).What it says about the cooling is in R1.
 
 # %% [markdown]
 # ## The published model
@@ -103,8 +103,7 @@ claims = Claims(PAGE.split("-")[0])
 # reactions, rate constants and properties. **The paper does not print** the density of the bed, the absorption coefficient and the emissivity, the
 # coefficients to the wall, the inlet temperature, the composition of the volatiles, the front-speed condition of its steady model, or the spread
 # of repeated runs. The heat transfer between gas and particles is "multiplied by empirical factors with values in the range 0.02-1" (p. 1084),
-# cited from Di Blasi (2000), not read here; the factor used is not printed. The void-fraction correlation (Froment and Bischoff) and the loss
-# equations (Hobbs et al.) were not read. So the authors' model cannot be rebuilt from this paper alone; this page uses a smaller front model with
+# cited from Di Blasi (2000), not read here; the factor used is not printed. So the authors' model cannot be rebuilt from this paper alone; this page uses a smaller front model with
 # the printed kinetics and properties, and lists the inputs that it chose.
 #
 # **The model of this page.** The frame moves with the front, $x$ runs from the fresh fuel to the char, and solid and gas both
@@ -131,8 +130,7 @@ claims = Claims(PAGE.split("-")[0])
 # | $\varepsilon$ | `Closures.void` | $k_a d_p$ | `Closures.ka_dp` |
 #
 # **Reading.** Table 3 multiplies the gasification rates by ratios of molar masses; read as mass rates of char they give the molar rates $k_{g1}$ and
-# $1.67\,k_{g1}$ used here (the other reading is a row of the repeated fits, R7). **Oddities in print:** Fig. 5 shows the same panel twice, as (b)
-# and (c), both labelled C2, and C12 is missing; the Stefan-Boltzmann constant is printed as 5.76e-8 (the page uses 5.67e-8).
+# $1.67\,k_{g1}$ used here (the other reading is a row of the repeated fits, R7). **Oddities in print:** the Stefan-Boltzmann constant is printed as 5.76e-8 (the page uses 5.67e-8).
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -168,7 +166,7 @@ print("\nNIST enthalpy, h(1000 K) - h(298 K) in kJ/mol: "
 # All results of the paper are figures, digitised; each file has a sidecar with the method and the reading error. Fig. 4 shows the eight
 # thermocouples of one run, typical, with the front speed of condition C5 (9 mm, 0.10 m/s), so it is taken as the C5 run. Fig. 5 shows traces for
 # eight of the nine conditions against distance with the front at 0.15 m: "145 mm behind the front" is 0.295 m, "100 mm" is 0.25 m (a second
-# file, for the fall in R6). The fronts of R6 are in `no_loss.csv` and `with_loss.csv`.
+# file, for the fall in R6).
 
 # %%
 fig4 = load_data("tinaut-2008-fig4.csv", page=PAGE)
@@ -218,10 +216,10 @@ print(pd.DataFrame({"mm/min, Fig. 7b": SPEED, "mm/min, paper's model": bars.Vfro
 # - **`NumJac((n, 13))`** differentiates the carried quantities, the conduction potential and the sources, all local to a cell.
 # - **The front speed as an unknown:** one more column and one more row ($T_s = 500$ K at $x = 0.05$ m). In a fit $V$ is given instead, and
 #   $\zeta$, or $\zeta$ and $u$, take the extra columns; the bed temperature behind the front is the second extra row, so a fit is one Newton solve.
-# - **Path to the steady state:** implicit steps that grow by 1.6, each solved by `newton` with bounds on the temperatures, then one steady solve.
+#
 # - **Boundaries** (outward normal): $x = 0$ has the fresh fuel, the air and radiation of a surface at 293 K; $x = L$ is a free outlet.
 #
-# The grid has cells of 1 mm up to 0.10 m and then stretched ones up to 6 mm, 150 in a bed of 0.30 m.
+#
 
 # %%
 t0 = time.time()
@@ -256,9 +254,7 @@ TIMES = {"C5": time.time() - t0}
 
 # %% [markdown]
 # **Wall share** is the heat that the wall takes up to 60 mm behind the front, divided by the heat that the oxygen in the air can release with this
-# fuel. The names of the three fits are used below without further explanation. Before any result: 122 rows from a second program and from
-# arithmetic on the digitised points. The rows of the front model come from a program without pymrm, on the same grid and with the same upwind
-# scheme and chosen inputs, so they guard the transcription and the solver and nothing else.
+# fuel.Before any result: 122 rows from a second program and from arithmetic on the digitised points; the rows of the front model share its grid, upwind scheme and chosen inputs, so they guard the transcription and the solver and nothing else.
 
 # %%
 def nine(front, speeds=None):
@@ -359,7 +355,7 @@ print(f"{len(COMPUTED)} rows of the second program met; front model: speeds with
 # for small particles it underestimates both. Of the temperatures
 # it says that the measured one is "slightly lower than the calculated solid temperature in the nine points studied" "because the temperature
 # was measured very near to the gasifier wall (5 mm deep)", and that the estimated ones "follow the same trend", "an indicator of an
-# appropriate heat transfer model" (p. 1083); R3 prints both for C5.
+# appropriate heat transfer model" (p. 1083);R3 prints both.
 # Once gas and bed have the same temperature and "the chemical reactions are frozen", "the solid and gas temperatures diminish, mainly due
 # to the heat losses at the gasifier wall" (p. 1085); p. 1086 names "the energy consumption by the chemical reduction reactions and the heat
 # loss through the wall of the gasifier" together. The arrival times in Fig. 4 give the speed of Fig. 7b for C5.
@@ -390,6 +386,9 @@ FIG12 = fig12_gas()
 print(f"Fig. 12, heat from the gas to the wall at C5, {FIG12_W} W under the curve by hand: {FIG12['low_W']:.1f} W if the label means a curve "
       f"enlarged six times, {FIG12['high_W']:.0f} W if the heat is six times the curve; {FIG12['low_share']:.2f} or {FIG12['high_share']:.2f} "
       f"of the {PAPER['released']:.0f} W released (the curve of the solid was not integrated here)")
+print(f"The CO, H2 and char that are left are counted in the balance of Fig. 10, so if that profile conserves heat the {PAPER['share']:.2f} is its heat "
+      f"to the wall, apart from radiation through the section. That is close to the reading of Fig. 12 that gives {FIG12['high_share']:.2f} for the gas alone; "
+      f"the other reading gives {FIG12['low_share']:.2f}. Which one the authors mean is not established here.")
 
 # %% [markdown]
 # ### R3. One speed, three different heat losses
@@ -422,8 +421,14 @@ def distances_in_band(front):
 
 
 INSIDE = distances_in_band(both)
-_near = both.behind(0.06) - (_p.T_high_C.iloc[0] + 273)
-print(f"fit to speed and temperature: inside the band of Fig. 5 at {INSIDE} of {len(_p)} distances read; at 60 mm it is {_near:.0f} K above the band")
+_ts = both.behind(_p.z_m.to_numpy() - 0.15) - 273
+_mm = np.round(1e3 * (_p.z_m.to_numpy() - 0.15)).astype(int)
+ABOVE, BELOW = _mm[(_ts > _p.T_high_C).to_numpy()], _mm[(_ts < _p.T_low_C).to_numpy()]
+_near = float(_ts[0] - _p.T_high_C.iloc[0])
+print(f"fit to speed and temperature: inside the band of Fig. 5 at {INSIDE} of {len(_p)} distances read, above it at "
+      f"{', '.join(map(str, ABOVE)) + ' mm' if len(ABOVE) else 'no distance'} and below it at {', '.join(map(str, BELOW)) + ' mm' if len(BELOW) else 'no distance'} "
+      f"behind the front; "
+      f"at 60 mm it is {abs(_near):.0f} K {'above' if _near > 0 else 'below'} the upper edge of the band")
 ax.vlines(1e3 * (_p.z_m - 0.15), _p.T_low_C + 273, _p.T_high_C + 273, color="tab:orange", lw=5, alpha=0.7,
           label="thermocouples, Fig. 5 (band of the traces)")
 ax.plot(BEHIND4, T4, "o", color="tab:green", ms=6, label="thermocouples at 2690 s, Fig. 4")
@@ -436,8 +441,8 @@ plt.show()
 # %% [markdown]
 # All three curves have the same front speed, and their highest temperatures lie within the spread of the eight thermocouples. Behind the flame
 # they part: at 145 mm the fit without wall loss lies far above the measured band and the fit with a strong wall loss far below it. The third
-# curve goes through the band there because it was fitted there; its shape is not met: closer to the flame it lies above the band, by the number
-# printed above, and further back it is too cold (R8).
+# curve goes through the band there because it was fitted there; its shape is not met: closer to the flame it lies above the band at the distances
+# printed above (and inside it at the others), and further back it is too cold (R8).
 #
 # **The sensors sit 5 mm from the wall.** If the wall takes heat, they read at most the mean of the cross-section, so the fit to speed and
 # temperature takes too much loss. The model has no radial direction; rows with a hotter mean bed in R7 estimate the effect.
@@ -521,8 +526,9 @@ for g, f in FASTER.items():
 # %% [markdown]
 # ### R6. Temperature and cooling together
 #
-# One temperature does not decide (R7), and a fall by itself is no proof of a loss (below). What can be tested at all eight conditions is the
-# pair: the bed temperature 145 mm behind the front and its fall from 100 to 145 mm (each band edge of Fig. 5 is read to 10 K). The test uses
+# One temperature does not decide (R7), and a fall by itself does not settle it (below). What can be tested at all eight conditions is the
+# pair: the bed temperature 145 mm behind the front and its fall from 100 to 145 mm (the band edges of Fig. 5 are read to 10 K, and to 30 K where a trace runs
+# along the computed curve;the fall carries about 10 K, the reading error used; a table below tries others). The test uses
 # fronts without loss, each fitted to the measured speed of its condition, for nine sets of the unprinted inputs and every mixing length that gives
 # a fit (`no_loss.csv`), and fronts with loss, fitted to the speed and to the middle of the band, for eight sets and, at C5, a tube that stores
 # heat (`with_loss.csv`). "In or below the band" means below the upper edge plus the reading error; a front with loss meets
@@ -537,37 +543,56 @@ wl = load_data("with_loss.csv", page=PAGE)
 wl = wl.assign(fall=wl.T100_K - wl.T145_K)
 ORDER = ["C9", "C2", "C10", "C5", "C11", "C3", "C6", "C4"]
 MID100 = {c: (r.T_low_C + r.T_high_C) / 2 + 273 for c, r in fig100.iterrows()}
-READ_ERR, ZMIN = 10.0, 0.02        # K per band edge; the low end of the paper's range for zeta
+READ_ERR, ZMIN = 10.0, 0.02        # K, reading error of the fall; the low end of the paper's range for zeta
 FALL_FAR = T4_145 - T4_240         # C5, 145 to 240 mm, Fig. 4
 
 
-def measured_falls(shift=0.0):
-    """Fall of the bed from 100 to 145 mm behind the front (K), from the middles of the two bands; `shift` moves the 100 mm reading."""
-    return {c: MID100[c] + shift - MIDDLE[c] for c in MID100}
+def measured_falls(shift=0.0, edge=None):
+    """Fall of the bed from 100 to 145 mm behind the front (K), from the middles of the two bands, or from their lower (`edge` "low")
+    or upper (`edge` "high") edges only; `shift` moves the 100 mm reading."""
+    if edge is None:
+        return {c: MID100[c] + shift - MIDDLE[c] for c in MID100}
+    k = 0 if edge == "low" else 1
+    return {c: fig100[("T_low_C", "T_high_C")[k]][c] + 273 + shift - BAND[c][k] for c in MID100}
 
 
-def no_loss_table(table, falls, zmin=ZMIN):
+def no_loss_table(table, falls, zmin=ZMIN, err=READ_ERR):
     """Fronts without loss with zeta of at least zmin, per condition: lowest bed temperature at 145 mm, number in or below the band
     (within the reading error), largest fall of those, and how many of those fall as much as measured (within the reading error)."""
     rows = {}
     for c, g in table[table.zeta >= zmin - 1e-9].groupby("condition"):
-        low = g[g.T145_K <= BAND[c][1] + READ_ERR]
+        low = g[g.T145_K <= BAND[c][1] + err]
         rows[c] = {"fronts": len(g), "lowest": g.T145_K.min(), "in or below": len(low),
                    "largest fall": low.fall.max() if len(low) else np.nan,
-                   "both": int((low.fall >= falls[c] - READ_ERR).sum()),
+                   "both": int((low.fall >= falls[c] - err).sum()),
                    "fall far": low.fall_far.max() if len(low) else np.nan}
     return pd.DataFrame(rows).T.reindex(ORDER)
 
 
-def with_loss_table(table, falls, zmin=ZMIN):
+def with_loss_table(table, falls, zmin=ZMIN, err=READ_ERR):
     """Fronts with loss and zeta of at least zmin, per condition: how many fall from 100 to 145 mm as measured (within the reading error),
     the least and largest wall share (by 60 mm) among those, and the largest fall of all."""
     rows = {}
     for c, g in table[table.zeta >= zmin - 1e-9].groupby("condition"):
-        hit = g[(g.fall - falls[c]).abs() <= READ_ERR]
+        hit = g[(g.fall - falls[c]).abs() <= err]
         rows[c] = {"fronts": len(g), "meet": len(hit), "share low": hit.wall_share.min() if len(hit) else np.nan,
                    "share high": hit.wall_share.max() if len(hit) else np.nan, "largest fall": g.fall.max()}
     return pd.DataFrame(rows).T.reindex(ORDER)
+
+
+READINGS = (("5 K", 5.0, ZMIN, None), ("10 K, as above", READ_ERR, ZMIN, None), ("15 K", 15.0, ZMIN, None),
+            ("10 K, zeta of at least 0.03", READ_ERR, 0.03, None), ("10 K, falls from the lower edges only", READ_ERR, ZMIN, "low"),
+            ("10 K, falls from the upper edges only", READ_ERR, ZMIN, "high"))   # reading error of the fall, lowest zeta, edges of the bands
+
+
+def err_claims(table_nl, table_wl, readings=READINGS, shift=0.0):
+    """Claims on the number of conditions where the pair is met, with and without loss, for several readings of the fall."""
+    with_loss, without = [], []
+    for _, err, zmin, edge in readings:
+        falls = measured_falls(shift=shift, edge=edge)
+        with_loss.append(int((with_loss_table(table_wl, falls, zmin, err).meet.fillna(0.0) > 0).sum()))
+        without.append(int((no_loss_table(table_nl, falls, zmin, err).both.fillna(0.0) > 0).sum()))
+    return {"wl_met_low": min(with_loss), "wl_met_high": max(with_loss), "nl_met_any": max(without)}
 
 
 FALL = measured_falls()
@@ -648,13 +673,16 @@ HOLD = [c for c in ORDER if TA.both[c] == 0]
 OPEN = [c for c in ORDER if TA.both[c] > 0]
 FALL_ALL = nl.groupby("condition").fall.max()
 LARGEST = TA["largest fall"]
+SAME = [c for c in ORDER if FALL_ALL[c] >= FALL[c] - READ_ERR]       # a front without loss falls as much as measured, within the reading error
+OTHERS_MAX = max(FALL_ALL[c] for c in ORDER if c not in ("C9", "C2"))
 
 
 def top_of_bed(front, ka_dp, temp=900.0):
     """Conduction plus radiation in the bed (W/m/K) at a temperature, and the heat capacity flow of the gas 145 mm behind the front (W/m2/K).
 
-    Radiation as diffusion, 16 sigma T^3 dp / (3 ka dp), as in the optically thick limit; conduction as printed for the solid and in the gas."""
-    k = 0.13 + 3e-4 * (temp - 273) + front.closures.void * 25.77e-3 + 16 * M.SIGMA * temp**3 * front.dp / (3 * ka_dp)
+    Radiation as the two streams of the model carry it in the diffusion limit, 8 sigma T^3 dp / (ka dp); conduction as printed for the solid
+    and in the gas."""
+    k = 0.13 + 3e-4 * (temp - 273) + front.closures.void * 25.77e-3 + 8 * M.SIGMA * temp**3 * front.dp / ka_dp
     flow = float(front.behind(0.145, M.VOL)) * 2100.0
     for name, n in (("N2", front.n_n2), *((nm, float(front.behind(0.145, fld))) for nm, fld in
                                            (("CO2", M.CO2), ("H2O", M.H2O), ("CO", M.CO), ("H2", M.H2)))):
@@ -662,17 +690,20 @@ def top_of_bed(front, ka_dp, temp=900.0):
     return k, flow
 
 
-K_HI, FLOW = top_of_bed(both, 0.63)
-K_LO, _ = top_of_bed(both, 1.0)
+T1_DEPTH = 120.0     # mm, first thermocouple below the top of the bed as Fig. 3 draws it (8 thermocouples 30 mm apart span 152 px there; 88 px from the top)
+REACH = {c: [1e3 * k / fl for k, fl in (top_of_bed(f, ka) for ka in (1.0, 0.35))] for c, f in (("C5", both), ("C3", NINE["M"]["C3"]))}
 display(Markdown(
     f"- **Below $\\zeta$ = 0.02** it holds at {', '.join(HOLD)}; at C5 the fronts in the band fall by at most {TA['fall far']['C5']:.0f} K from 145 to 240 mm, "
     f"against {FALL_FAR:.0f} K measured. At {', '.join(OPEN) or 'no condition'} the largest falls of the fronts in the band "
     f"({', '.join(f'{LARGEST[c]:.0f}' for c in OPEN)} K) are too near the measured ones ({', '.join(f'{FALL[c]:.0f}' for c in OPEN)} K) to tell.\n"
-    f"- **A fall by itself is no proof of a loss.** With 4 mm particles (C9, C2) the fastest-cooling front without loss falls by {FALL_ALL['C9']:.0f} and "
-    f"{FALL_ALL['C2']:.0f} K from 100 to 145 mm; the measured falls are {FALL['C9']:.0f} and {FALL['C2']:.0f} K. The pair is the test.\n"
+    f"- **A fall by itself does not settle it.** The fastest-cooling front without loss falls from 100 to 145 mm by {FALL_ALL['C9']:.0f} K at C9 and "
+    f"{FALL_ALL['C2']:.0f} K at C2 (4 mm particles) and by at most {OTHERS_MAX:.0f} K at the other conditions; the measured falls are {FALL['C9']:.0f} and "
+    f"{FALL['C2']:.0f} K at C9 and C2, so they exceed it by {FALL['C9'] - FALL_ALL['C9']:.0f} and {FALL['C2'] - FALL_ALL['C2']:.0f} K. At {', '.join(SAME) or 'no condition'} "
+    f"a front without loss falls at least as much as was measured less the reading error of {READ_ERR:.0f} K. The pair is the test.\n"
     f"- **Input sets tried, not all possible ones.**\n"
-    f"- **The other end of the bed.** Heat lost at the top cannot reach the sensors: conduction and radiation carry {K_LO:.1f} to {K_HI:.1f} W/m/K "
-    f"at 900 K, against a heat capacity flow of the gas of {FLOW:.0f} W/m2/K, so it reaches {1e3 * K_LO / FLOW:.0f} to {1e3 * K_HI / FLOW:.0f} mm against the flow."))
+    f"- **The other end of the bed.** Heat lost at the top reaches about {REACH['C5'][0]:.0f} to {REACH['C5'][1]:.0f} mm down against the flow at C5 and "
+    f"{REACH['C3'][0]:.0f} to {REACH['C3'][1]:.0f} mm at C3 (conduction and radiation as the two streams of the model carry them at 900 K, ka dp from 1 to 0.35, "
+    f"against the heat capacity flow of the gas 145 mm behind the front); Fig. 3 draws the first thermocouple about {T1_DEPTH:.0f} mm below the top of the bed."))
 
 # %%
 MET = [c for c in ORDER if WL.meet[c] > 0]
@@ -689,12 +720,29 @@ display(Markdown(
     f"from 100 to 145 mm, the measured fall is {FALL['C5']:.0f} K (the star lies above the box). The table gives, per condition, the number of fronts with loss "
     f"that meet the pair and their least and largest share."))
 
+# %%
+SENS_ROWS = {}
+for label, err, zmin, edge in READINGS:
+    f = measured_falls(edge=edge)
+    a, b = no_loss_table(nl, f, zmin, err), with_loss_table(wl, f, zmin, err)
+    ok = [c for c in ORDER if b.meet[c] > 0]
+    SENS_ROWS[label] = {"met with loss": len(ok), "not met with loss": ", ".join(c for c in ORDER if c not in ok) or "-",
+                        "met without loss": int((a.both > 0).sum()), "share at C5": f"{b['share low']['C5']:.2f} to {b['share high']['C5']:.2f}"}
+print("conditions (of eight) where a front meets the pair, for other readings of the fall:")
+print(pd.DataFrame(SENS_ROWS).T.to_string())
+SINGLE = [c for c in ORDER if WL.meet[c] == 1]
+WL3 = with_loss_table(wl, FALL, zmin=0.03)
+NEAR = [c for c in MET if not WL3.meet[c] > 0]
+print(f"met by a single front with loss: {', '.join(SINGLE) or 'none'}; met only with zeta below 0.03: {', '.join(NEAR) or 'none'}")
+ERR_COUNTS = err_claims(nl, wl)
+print(f"over these readings the pair is met with loss at {ERR_COUNTS['wl_met_low']} to {ERR_COUNTS['wl_met_high']} of the eight conditions "
+      f"and without loss at {'none' if ERR_COUNTS['nl_met_any'] == 0 else ERR_COUNTS['nl_met_any']}")
+
 # %% [markdown]
 # ### R7. How large is the loss?
 #
-# **At C5, among the fits with loss that also cool as measured (R6), the wall has taken 10 % to 39 % of the heat by 60 mm.** The table repeats both fits for other inputs that the paper
-# does not print: the cases tried, not the limits of the share. It comes from `make_scan.py`; three rows are computed again below. A blank means
-# that the solver found no fit, which proves nothing.
+# **At C5, among the fits with loss that also cool as measured (R6), the wall has taken 10 % to 20 % of the heat by 60 mm with a wall at room temperature, and up to 39 % with a tube that stores heat.** The table repeats both fits for other inputs that the paper
+# does not print: the cases tried, not the limits of the share. It comes from `make_scan.py`; three rows are computed again below.
 
 # %%
 _cols = {"label": "input", "zeta_no_wall": "zeta, no wall", "T145_no_wall_K": "its Ts 145", "zeta": "zeta",
@@ -747,7 +795,7 @@ print(f"fits that also come within 25 K of the measured {T4_240:.0f} K at 240 mm
 # - **The share depends on inputs that the paper does not print.** A slowly mixing flame sends less heat from gas to particles, so the fit asks
 #   for less loss: down to 4 % at $\zeta$ = 0.02 with weaker absorption and faster gasification, up to about half with a tube that stores heat. The gas
 #   145 mm behind the front is then several hundred kelvins hotter than the bed.
-# - **The share depends on the distance of the fit,** because the shape of the curve is not met: with base inputs 43 % at 60 mm, 21 % at 240 mm.
+# - **The share depends on the distance of the fit,** because the shape of the curve is not met: with base inputs 36 % at 60 mm, 21 % at 240 mm.
 # - **The char left over stays open:** a tenth to two thirds of it is gone at 240 mm, at the same speed and temperature.
 # - **A hotter mean bed** than the sensors read lowers the share (the paper gives no radial profile): with $\zeta$ = 0.02 it is 4 % for 950 K and
 #   2 % for 1000 K. **Each condition fitted alone** gives a share of its own.
@@ -794,7 +842,7 @@ plt.show()
 #
 # The fit to speed and temperature is too cold at 240 mm (left panel above). A tube wall that stores heat gives it back and meets both temperatures
 # with a larger share (**chosen** heat capacity and coefficients). The tube was insulated (Fig. 3), so a wall kept at 293 K is the coldest case; heat
-# that tube and insulation store while the flame passes counts as wall loss here. The paper's model has a transient wall sub-model too (p. 1078).
+# that tube and insulation store while the flame passes counts as wall loss here.
 
 # %%
 print(f"tube that stores heat (24 kJ/m2/K, 40 W/m2/K inside, fitted {tube.outer:.1f} W/m2/K outside): wall share {tube.wall_share():.2f}, "
@@ -854,7 +902,7 @@ TIMES["grid and length"] = time.time() - t0
 # ### Claims and break rows
 #
 # **The rules below were set after the planning values of the three fits were known**, so passing them is no surprise; they guard the statements.
-# Each number of the page is registered, with at least one defect that moves it past its tolerance.
+#
 
 # %%
 F0, F1, F2 = none, strong, both
@@ -924,7 +972,8 @@ def wl_claims(table, falls):
     t = with_loss_table(table, falls).fillna(0.0)
     met = table[(table.condition == "C5") & (table.zeta >= ZMIN - 1e-9) & ((table.fall - falls["C5"]).abs() <= READ_ERR)]
     far = met[(met.T240_K - T4_240).abs() <= 25.0]
-    return {"wl_conditions_met": int((t.meet > 0).sum()), "wl_C4_largest_fall": float(t["largest fall"]["C4"]),
+    plain = met[~met.inputs.str.contains("tube")]
+    return {"wl_C5_share_wall_high": float(plain.wall_share.max()), "wl_conditions_met": int((t.meet > 0).sum()), "wl_C4_largest_fall": float(t["largest fall"]["C4"]),
             "wl_C5_share_low": float(t["share low"]["C5"]), "wl_C5_share_high": float(t["share high"]["C5"]),
             "wl_near240_count": len(far), "wl_near240_low": float(far.wall_share.min()) if len(far) else 0.0,
             "wl_near240_high": float(far.wall_share.max()) if len(far) else 0.0}
@@ -947,7 +996,7 @@ def char_claims(fast, slow):
 
 
 VALUES = (fit_claims(none, strong, both) | nine_claims(NINE) | scan_claims(scan) | left_claims(LEFT)
-          | char_claims(both, SLOW_MIX) | nl_claims(nl, FALL) | wl_claims(wl, FALL) | fall_claims(FALL) | {
+          | char_claims(both, SLOW_MIX) | nl_claims(nl, FALL) | wl_claims(wl, FALL) | err_claims(nl, wl) | fall_claims(FALL) | {
     "fall_base_fit": BASE_FALL, "wl_live_gap": with_loss_gap(LIVE_WL),
     "target_K": TARGET, "fall_far_fig4": FALL_FAR, "nl_live_gap": no_loss_gap(LIVE_NL),
     "fig12_share_low": FIG12["low_share"], "fig12_share_high": FIG12["high_share"],
@@ -998,7 +1047,7 @@ for name, x_ in VALUES.items():
         claims.bound(name, x_, **BOUNDS[name])
     elif name == "distances_in_band":
         claims.exact(name, x_, note="of the nine distances read in Fig. 5 for C5")
-    elif name in ("nl_both_count", "near240_count", "wl_conditions_met", "wl_near240_count"):
+    elif name in ("nl_both_count", "near240_count", "wl_conditions_met", "wl_near240_count", "wl_met_low", "wl_met_high", "nl_met_any"):
         claims.exact(name, x_, note="count over the stored rows")
     elif name == "target_K":
         claims.value(name, x_, rtol=0.001)
@@ -1111,7 +1160,9 @@ ROWS = {
                                                                 T240_K=nl.T240_K - 100.0), FALL),
     "100 mm bands read 10 K higher": fall_claims(measured_falls(shift=10.0)),
     "every front with loss read 20 K hotter at 100 mm": pick(wl_claims(wl.assign(T100_K=wl.T100_K + 20.0, fall=wl.fall + 20.0), FALL),
-                                                           "wl_conditions_met", "wl_C4_largest_fall", "wl_C5_share_low", "wl_C5_share_high"),
+                                                           "wl_conditions_met", "wl_C4_largest_fall", "wl_C5_share_low", "wl_C5_share_high", "wl_C5_share_wall_high"),
+    "reading errors of the fall of 1, 2 and 3 K instead of those of R6": pick(err_claims(nl, wl, tuple((f"{e} K", e, ZMIN, None) for e in (1.0, 2.0, 3.0))), "wl_met_low", "wl_met_high"),
+    "reading errors of the fall of 60, 70 and 80 K instead of those of R6": pick(err_claims(nl, wl, tuple((f"{e} K", e, ZMIN, None) for e in (60.0, 70.0, 80.0))), "nl_met_any"),
     "every front with loss 100 K colder at 240 mm": pick(wl_claims(wl.assign(T240_K=wl.T240_K - 100.0), FALL),
                                                        "wl_near240_count", "wl_near240_low", "wl_near240_high"),
     "a front with loss with the constants of another input set": {
@@ -1162,7 +1213,8 @@ TIMES["break rows"] = time.time() - t0
 # The operators (`construct_convflux_upwind`, `construct_grad`, `construct_div`), `NumJac` for the pointwise functions, and `newton` with bounds
 # for the 13 coupled fields with the front speed, or the fitted constants, as extra unknowns. The balances, the chosen inputs and the hand checks
 # are this page's; the kinetics and properties are the paper's. The paper computes the heat to the wall (Fig. 12); this page adds the test with the
-# bed temperature and its fall, and the spread of what stays open.
+# bed temperature and its fall, and the spread of what stays open. That the computed temperature of a char bed depends strongly on the wall loss is
+# in Di Blasi and Branca (2013), Fuel 104, 847-860, p. 858, for a downdraft gasifier.
 
 # %% [markdown]
 # ## Reuse
@@ -1173,17 +1225,15 @@ TIMES["break rows"] = time.time() - t0
 #   wall loss meets the measured speed.
 # - **Keep the thermocouples logging after the front has passed, and use both the temperature about 150 mm behind it and how fast it falls.**
 #   Compare them with fronts without loss that meet your own speed, with several values of the inputs that you do not know: one loss-free front
-#   is not enough (R6 prints the lowest temperature at each condition). If none has both, the bed loses heat. Fronts with loss should be able to
-#   meet both; if they cannot, the model lacks something else (as at C4). Neither number gives the size of the loss. This is a test at one tube
-#   diameter and one fuel, tried at the eight conditions of R6.
+#   is not enough (R6 prints the lowest temperature at each condition). If none has both, that points to a heat loss, for the inputs that you
+#   tried. Fronts with loss should be able to meet both; if none does, as at C4, this model does not decide. Neither number gives the size of the
+#   loss. This is a test at one tube diameter and one fuel, tried at the eight conditions of R6.The paper says that the temperature at its sensors, 5 mm from the wall, is smaller than at the centre (p. 1083); the model has no radial direction, so in a wider tube put a thermocouple on the axis too.
 # - **A gas temperature would be a further measurement:** in the fits of R7 with a cold wall and zeta of at least about 0.02 the gas 145 mm behind
 #   the front runs from 954 to 1679 K.
 #
-# `heat_left(air, fuel, temp)` is the hand balance of R2. It raises an error outside the range of the nine conditions; it does not see how much CO
-# and H2 leaves, so its result is no wall loss.
+# `heat_left(air, fuel, temp)` is the hand balance of R2.It raises an error outside the range of the nine conditions, and does not see how much CO and H2 leaves, so its result is no wall loss.
 #
-# **Another fuel or bed:** add the bulk density of your particle size to `RHO_BULK`, a line to `CONDITIONS`, and set `TUBE_DIAMETER` (m); for another
-# fuel change the constants at the top of `model.py` and the numbers inside its functions too. **Related pages:** `B3.9` and `B3.14` (pyrolysis of
+# **Another fuel or bed:** add the bulk density of your particle size to `RHO_BULK`, a line to `CONDITIONS`, and set the inner diameter of the tube with `M.BarkFront.diameter = 0.10` (m)before you make a front (`M.TUBE_DIAMETER` is read once, at import); for another fuel change the constants at the top of `model.py` and the numbers inside its functions too. **Related pages:** `B3.9` and `B3.14` (pyrolysis of
 # wood without a flame), `D2.6` (a thermal front in a packed bed), `D3.10` (moving fronts in a fixed catalyst bed).
 
 # %%
@@ -1200,9 +1250,9 @@ for bad in ((-0.12, 0.043, 1100.0), (0.12, 0.043, 500.0), (0.2, 0.02, 1100.0)):
 for literal, name in (
         ("13.5", "speed_fig4"), ("between 890 and 910", "target_K"), ("1142", "T145_none"), ("27 %", "share_both"),
         ("between 3 % and 6 %", "share_low"), ("between 45 % and 60 %", "share_high"), ("0.100", "rms_lnV_none"), ("0.303", "rms_lnV_both"),
-        ("1", "distances_in_band"), ("4 %", "share_low"), ("4 %", "share_mean950_z002"), ("2 %", "share_mean1000_z002"),
-        ("43 %", "share_dist_60"), ("21 %", "share_dist_240"),
-        ("10 %", "wl_C5_share_low"), ("39 %", "wl_C5_share_high"), ("100", "fall_base_fit"), ("42", "fall_C5"),
+        ("3", "distances_in_band"), ("4 %", "share_low"), ("4 %", "share_mean950_z002"), ("2 %", "share_mean1000_z002"),
+        ("36 %", "share_dist_60"), ("21 %", "share_dist_240"),
+        ("10 %", "wl_C5_share_low"), ("20 %", "wl_C5_share_wall_high"), ("39 %", "wl_C5_share_high"), ("100", "fall_base_fit"), ("42", "fall_C5"),
         ("954", "Tgas_low"), ("1679", "Tgas_high"), ("16", "bare_low"), ("21", "bare_high")):
     claims.says(literal, name)
 print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f}" for k, v in TIMES.items()) + ")")
