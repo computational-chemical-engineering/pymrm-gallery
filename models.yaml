@@ -1767,7 +1767,7 @@ models:
       resolved simulation of Augier, Idoux and Delenne, a bed 16 particle diameters long, beside it. Its authors report good agreement of the simulation
       without a column wall with the simple rule; the page finds less spreading than the correlation gives, as in another simulation without a wall, and with the
       wall the simulation is close to the correlation at low flow. A bed with slowly exchanging liquid, fitted to the measurements of Han, Bhakta and Carbonell at four
-      distances from the inlet of one bed and solved with pymrm, shows that at molecular Peclet numbers of 1421 to 7608 the short bed may account for a part of the gap or all of it; the measurements do not say how much.
+      distances from the inlet of one bed and solved with pymrm, shows that at molecular Peclet numbers of 1421 to 7608 the short bed may account for a part of the gap or all of it; the measurements do not say how much, and Maier et al. (2003) name the column wall as another possible reason.
     section: A
     status: published
     page: pages/A2.11-delgado-liquid-axial-dispersion/
