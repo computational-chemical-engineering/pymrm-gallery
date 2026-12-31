@@ -17,7 +17,7 @@ sees (all characteristics run downstream).
 
 ``LabFrame`` is the same physics on a fixed grid in ``z`` with upwind convection of
 both fields, inlet ``x = 1``, ``y = theta``: the temperature jump is a contact
-discontinuity there and the implicit time step smears it by numerical diffusion.
+discontinuity there, and the numerical diffusion of upwind with an implicit Euler step smears it.
 
 ``DispersedBed`` is the bed on a fixed grid in ``z`` with axial heat dispersion added to
 eq 3. With ``dt = h`` the temperature is moved exactly one cell per step, which has no
@@ -408,6 +408,8 @@ class DispersedBed:
 
     def march(self, x0, y0, t_end):
         """Step the feed from 1 to ``theta`` at ``t = 0`` and march to ``t_end``.
+
+        ``x0`` and ``y0`` are functions of ``z``: the initial conversion and temperature profiles.
 
         Returns
         -------

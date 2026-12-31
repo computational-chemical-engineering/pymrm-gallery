@@ -43,5 +43,5 @@ adds: >
   the moving inflow value through shapes_d, construct_div, NumJac, one pymrm.newton per
   implicit Euler step with the three front ODEs in the same system), the lab-frame
   contrast model, the bed with axial heat dispersion, which the paper leaves out and which cuts the
-  exit peak strongly (construct_grad, construct_div), pymrm.checks.find_roots for every root and pymrm.checks.observed_orders
+  exit peak strongly at the condition of Fig. 13 (construct_grad, construct_div), pymrm.checks.find_roots for every root and pymrm.checks.observed_orders
   for every ladder.

@@ -13,9 +13,10 @@ divided by the rate constant at $T_0$) a feed that is `2 %` colder on the absolu
 outlet from 1.150 <!-- claim: r3_yi_exit --> to 1.302 <!-- claim: r3_eq59 --> times $T_0$, before it drops to 1.129 <!-- claim: r3_yn_exit -->. **Use
 their formula (eq 59, with a misprint corrected) for the peak of the plug-flow model, not for
 the peak of a real bed: axial heat dispersion flattens it, and with a Peclet number of `500` only
-23.6 % <!-- claim: r7_share_500 --> of that rise is left at this condition.** That number (superficial velocity times bed length
+23.6 % <!-- claim: r7_share_500 --> of that rise is left at this condition.** The Peclet number (superficial velocity times bed length
 times volumetric heat capacity of the fluid, over the effective axial heat conductivity) is
-chosen by this page; put in the value of your own bed.
+chosen by this page, and the share is computed for this bed only, with a reactant front `500` times
+faster than the temperature front: compute your own bed with `model.DispersedBed`.
 
 The page solves the full transient model with pymrm at the printed condition of Figs 9, 10
 and 13 (`gamma = 12`, `beta = 0.15`, `theta = 0.98`, `v_c = 500`, bed length `2`), checks
@@ -43,7 +44,7 @@ additional finite-bed cases and v_c values, evaluates the limiting-peak curves o
   y_- on the front at t = z_r.
 - The paper's own curves support the correction: digitised by eye (line width about `0.002`), the peak
   of Fig. 13 is at about `1.307` and the front of Fig. 10 at t = `1.6` at about `1.297`, slightly above
-  corrected eq 59 (`1.302` and `1.293`); the root of eq 59 as printed lies below the feed temperature.
+  corrected eq 59 (`1.302` and `1.293`), in Fig. 13 even above the upper limit eq 34, cause not established; the root of eq 59 as printed lies below the feed temperature.
 - Eq 34 is the long-bed upper limit, not the finite-bed peak: p. 242 calls eq 57 with
   y_n = theta + beta (which is eq 34) "an upper limit on the highest temperature in the
   reactor"; at the printed condition it
@@ -77,10 +78,13 @@ additional finite-bed cases and v_c values, evaluates the limiting-peak curves o
 
 ## Things to know before reusing this
 
-- Eq 59 is the peak of the plug-flow model with fluid and solid at one temperature and an
-  irreversible reaction, after a step down of the feed temperature. The paper expects fluid-solid
+- Eq 59 is the peak of the plug-flow model of an adiabatic bed with fluid and solid at one
+  temperature, an irreversible first-order reaction and no diffusion resistance in the particles,
+  after a step down of the feed temperature (in Fig. 13 a Thiele modulus of `0.5` lowers the peak
+  to about 1.20 (read from Fig. 13)). The paper expects fluid-solid
   heat transfer resistance and axial dispersion of energy "to reduce considerably the peak
-  temperature" when v_c is close to 1 (p. 244). Large v_c is no protection against dispersion: see
+  temperature" when v_c is close to 1 (p. 244); it also says that below a critical feed temperature phenomena
+  outside the model must lower the peak (p. 239). Large v_c is no protection against dispersion: see
   the shares above at v_c = `500`. For a real bed add the dispersion (`model.DispersedBed`), and
   heat transfer between fluid and solid where it matters; the page does not compute the latter.
 - Within the model use corrected eq 59, not the printed one, for a bed of finite length; eq 34 is
@@ -107,7 +111,7 @@ additional finite-bed cases and v_c values, evaluates the limiting-peak curves o
 
 - 2026-12-23: advised "Use eq 59 for a bed of finite length" without saying which form. Eq 59 as printed (p. 242) gives 0.67553 <!-- claim: r3_eq59_printed_root --> at the printed condition, below the feed temperature; the corrected form gives 1.30177 <!-- claim: r3_eq59 -->.
 - 2026-12-31: advised "For a bed of finite length use corrected eq 59, not the printed one", with dispersion named as a concern only near v_c = 1 and without saying that the reaction must be irreversible. Eq 59 is the peak of the plug-flow model only: at v_c = `500` axial heat dispersion with a Peclet number of `500` leaves 23.6 % <!-- claim: r7_share_500 --> of the excursion.
-- 2026-12-31: asked "Whether corrected eq 59 predicts the finite-bed exit peak of the full transient model" as if the model tested it. That model takes its peak from the equations that eq 59 integrates; the fixed-grid run without them is the independent check.
+- 2026-12-31: asked "Whether corrected eq 59 predicts the finite-bed exit peak of the full transient model" as if the model tested it; only the findings said that it does not. That model takes its peak from the equations that eq 59 integrates; the fixed-grid run without them is the independent check.
 - 2026-12-31: headed a section "where the simple expression fails". Eq 34 does not fail: the paper gives it as an upper limit (p. 242).
 - 2026-12-31: wrote that the paper "states that the peak is "independent of v_c" (p. 244)" without its reservation. The authors report it as a prediction of the model that goes against physical intuition.
-- 2026-12-31: called the loss of the lab-frame run "upwind at a contact discontinuity in any code". It is the numerical diffusion of the implicit time step: upwind that moves the temperature exactly one cell per step has none.
+- 2026-12-31: called the loss of the lab-frame run "upwind at a contact discontinuity in any code". It is the numerical diffusion of upwind with an implicit Euler step, half of it from each: upwind that moves the temperature exactly one cell per step has none.

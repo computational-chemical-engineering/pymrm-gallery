@@ -13,7 +13,7 @@
 # %% [markdown]
 # ---
 # title: "Mehta, Sams and Luss (1981): wrong-way behaviour of a packed bed"
-# description: "After a drop of the feed temperature the outlet of a packed bed first gets hotter: the peak of Mehta, Sams and Luss (1981) for an adiabatic plug-flow bed, a misprint in their formula corrected, checked by an independent transient solution, and how much of it axial heat dispersion leaves."
+# description: "After a drop of the feed temperature the outlet of a packed bed can first get hotter: the peak of Mehta, Sams and Luss (1981) for an adiabatic plug-flow bed, a misprint in their formula corrected, checked by an independent transient solution, and how much of it axial heat dispersion leaves."
 # categories: [sec:D, struct:S4, tier:T1, data:tier0, phase:gas-solid]
 # date: 2026-11-30
 # ---
@@ -33,9 +33,10 @@
 # outlet from 1.150 to 1.302 times $T_0$, before it drops to 1.129. **Use
 # their formula (eq 59, with a misprint corrected) for the peak of the plug-flow model, not for
 # the peak of a real bed: axial heat dispersion flattens it, and with a Peclet number of 500 only
-# 23.6 % of that rise is left at this condition.** That number (superficial velocity times bed length
+# 23.6 % of that rise is left at this condition.** The Peclet number (superficial velocity times bed length
 # times volumetric heat capacity of the fluid, over the effective axial heat conductivity) is
-# chosen by this page; put in the value of your own bed.
+# chosen by this page, and the share is computed for this bed only, with a reactant front 500 times
+# faster than the temperature front: compute your own bed with `model.DispersedBed`.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -353,7 +354,7 @@ say("Printed parameters (strings): Fig. 7 $\\gamma$ = <<g>>, $\\beta$ = <<b>>, $
 # **The same physics in the lab frame** (`model.LabFrame`): upwind for $x$ and $y$ on a
 # fixed grid in $z$, inlet $x = 1$, $y = \theta$, outflow at $z_r$, implicit Euler with
 # $\Delta t = h$. The temperature jump is then a contact discontinuity that the numerical
-# diffusion of the implicit step smears.
+# diffusion of upwind with an implicit Euler step smears.
 #
 # **The bed with axial heat dispersion** (`model.DispersedBed`), also on a fixed grid in $z$:
 #
@@ -1033,9 +1034,9 @@ say("**The peak.** The model's exit peak is $y_-(z_r)$ on its front, integrated 
 say("**The paper's own curves** support the correction. Digitised by eye on a 600 ppi image (line "
     "width about 0.002), the peak of Fig. 13 is at about 1.307 and the front of Fig. 10 at $t$ = 1.6 "
     "at about 1.297; corrected eq 59 gives <<a:.3f>> and <<b:.3f>>. The printed curves lie slightly "
-    "higher, cause not established. Eq 59 as printed has its only positive root at <<c:.3f>>, below "
+    "higher, in Fig. 13 even above the upper limit eq 34 (<<d:.3f>>), cause not established. Eq 59 as printed has its only positive root at <<c:.3f>>, below "
     "the feed temperature.",
-    a=M["r3_eq59"], b=y_minus(1.6, c1_), c=M["r3_eq59_printed_root"])
+    a=M["r3_eq59"], b=y_minus(1.6, c1_), c=M["r3_eq59_printed_root"], d=M["r3_yp_eq34"])
 say("**The exit history.** Among the <<n:d>> increments between sampled exit values after OBC "
     "($t = z_r/v_c$) through the front arrival ($t = z_r$), the model's exit temperature rises "
     "on <<nr:d>> (eq 43). "
@@ -1424,12 +1425,15 @@ say("- **Eq 59 is the peak of the plug-flow model, not of a real bed.** A fixed-
 # - `characteristics.y_minus(z_r, case)` gives the exit peak of this model after a sudden step
 #   down of the feed temperature (eq 59, corrected), from the new steady state alone: an
 #   irreversible first-order reaction in an adiabatic bed, plug flow, gas and solid at one
-#   temperature. Within this model use it, not eq 34, for a bed of finite length. When the
+#   temperature, no diffusion resistance in the particles. Within this model use it, not eq 34, for a bed of finite length. When the
 #   reactant is consumed to machine precision it raises `ValueError`; there the peak is
 #   `characteristics.yp_eq34(case)`.
 # - **Do not read it as the peak of a real bed.** The peak is a thin spike on the front, and
-#   axial heat dispersion flattens it, also at large $v_c$ (R7). `model.DispersedBed(case,
-#   peclet, n_z)` gives the exit history with that term. Heat transfer resistance between
+#   axial heat dispersion flattens it, also at large $v_c$ (R7). With
+#   `s = characteristics.steady_dense(1.0, case, case.z_r).sol` (the starting guess of the initial
+#   steady state of the bed), `model.DispersedBed(case, peclet, n_z).march(lambda z: s(z)[0],
+#   lambda z: s(z)[1], case.z_r)` gives the times and the exit temperatures with that term; double
+#   `n_z` until the peak no longer changes. Heat transfer resistance between
 #   fluid and solid is in none of the models here.
 # - `model.FrontFrame` is the pattern for a moving discontinuity whose speed is known: put
 #   the grid in its frame, carry the front's own ODEs as extra unknowns, and pass the

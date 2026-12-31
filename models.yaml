@@ -6137,7 +6137,7 @@ models:
     slug: mehta-sams-luss-wrong-way
     title: "Mehta, Sams and Luss (1981): wrong-way behaviour of a packed bed"
     description: >
-      After a drop of the feed temperature the outlet of an adiabatic packed bed first gets
+      After a drop of the feed temperature the outlet of an adiabatic packed bed can first get
       hotter: the paper's formula for that peak (eq 59, a misprint corrected), checked by an
       independent solution of the plug-flow transient, its distance to the long-bed limit eq 34,
       and how much of the peak axial heat dispersion leaves.
