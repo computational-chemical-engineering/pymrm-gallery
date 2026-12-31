@@ -26,47 +26,15 @@
 #
 # **Catalog ID:** `A3.6` · **Structures:** `S3` (1D steady BVP), `S4` (1D marched PDE) · **Tier:** T0
 #
-# Calderbank & Moo-Young's result is one sentence long: in a dispersion whose
-# particles move freely under gravity, the continuous-phase mass-transfer
-# coefficient depends on **nothing but the physical properties**: not on bubble
-# size, not on slip velocity, not on agitator power. They write it twice, because
-# there are two regimes:
-#
-# $$k_L\,N_{Sc}^{2/3} = 0.31\left(\frac{\Delta\rho\,\mu_c\,g}{\rho_c^{2}}\right)^{1/3}
-# \quad\text{(1)}\qquad\qquad
-# k_L\,N_{Sc}^{1/2} = 0.42\left(\frac{\Delta\rho\,\mu_c\,g}{\rho_c^{2}}\right)^{1/3}
-# \quad\text{(2)}$$
-#
-# Eq. (1) is for bubbles below about 2½ mm, which "move in liquids as rigid
-# spheres under conditions of hindered flow in the boundary layer sense"; eq. (2)
-# is for bubbles above it, where "the conditions of unhindered flow envisaged by
-# HIGBIE obtained". **The split is in the exponent on the
-# Schmidt group**, with a constant fitted to each (0.31 and 0.42): $2/3$ against $1/2$, i.e. $k_L \propto D^{2/3}$ against
-# $k_L \propto D^{1/2}$.
-#
-# A single evaluation point sits on one branch and can say nothing about the
-# other, so this page does four separate things.
-#
-# 1. **Reproduces the two derivations the authors do themselves**, in the note
-#    added in proof, of the constant in eq. (1): Froessling combined with Allen's
-#    rise velocity (they print 0.28) and Friedlander combined with Stokes' law
-#    (they print 0.34). Neither is a fit.
-# 2. **Rebuilds the exponent split in pymrm** as a concentration boundary layer
-#    over an interface that is either held still or allowed to move, recovers
-#    $2/3$ and $1/2$ from the solved fields, and checks the magnitudes against two
-#    closed forms, each grid axis on its own refinement ladder.
-# 3. **Maps the transition**, which the paper describes (its Fig. 3 and its
-#    remarks on surface-active agents) and never models. One dimensionless group
-#    controls it, and its halfway point is a root.
-# 4. **Reports two places where the paper's own arithmetic does not close.**
-#    Eq. (6) as printed cannot produce eq. (7); and eq. (9) does not meet
-#    Chilton-Colburn at $N_{Re} = 10{,}000$, nor within ±12 %. Both are shown from
-#    the paper's own printed constants, with every alternative reading printed
-#    beside the printed one, and neither is repaired.
-#
-# **Nothing here tests the three fitted constants.** 0.31, 0.42 and 0.13 are
-# regression lines drawn through Figs 1, 2 and 6, and the only way to judge them is
-# against the points in those figures. That is scoped out; see *The data*.
+# This page is about the mass-transfer coefficient on the liquid side of bubbles, drops or solid particles that move
+# freely under gravity. **Calderbank and Moo-Young (1961) give two equations in which it depends on the physical
+# properties alone, not on size or stirrer power: for solids, drops and small bubbles, which behave as rigid spheres,
+# k_L goes with D^(2/3) (eq. 1, constant 0.31); for bubbles above about 2½ mm in pure liquids it goes with D^(1/2)
+# (eq. 2, constant 0.42).** A solved boundary layer along an interface that is held still or allowed to move gives
+# the same two exponents, and shows what lies between them. The page also repeats the paper's arithmetic; two results
+# do not follow from the printed numbers: eq. (7) for packed beds, and the Reynolds number at which eq. (9) for pipes
+# meets the Chilton-Colburn correlation. It does not test the fitted constants 0.31, 0.42 and 0.13, because nearly
+# all measured points stand only in the paper's figures, which are not digitised here.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -114,8 +82,9 @@ T_START = time.time()
 # ### What the paper set out to do
 #
 # By 1960 the Froessling and Higbie pictures of interphase mass transfer both
-# existed and neither had been tested on gas-liquid dispersions, for a simple
-# reason: nobody could measure interfacial area in a bubble swarm, so nobody could
+# existed, and neither had been tested on gas bubbles over extreme variations of
+# diffusivity and viscosity (p. 41). One obstacle was that the interfacial area in a
+# bubble swarm could not be measured (p. 40), so nobody could
 # separate $k_L$ from $k_L a$. Calderbank's preceding work supplied the missing
 # half: a light-transmission method for interfacial area, a light-reflection
 # method for optically dense dispersions, and a γ-ray transmission method for gas
@@ -145,33 +114,18 @@ T_START = time.time()
 # ### Where this page's numbers come from, and the citation trap on this file
 #
 # Every constant, exponent and stated result used here was read off `pdftoppm`
-# renders of the Elsevier scan at 300 ppi, which is that scan's native
-# resolution (`pdfimages -list` reports every image as CCITT-G4 bilevel at
-# 300×300 ppi). Every numeric was **cropped and re-read at digit scale**, because
+# renders of the Elsevier scan at 300 ppi, the scan's native
+# resolution. Every numeric was **cropped and re-read at digit scale**, because
 # the 1961 Pergamon typesetting sets the decimal point as a *mid-dot* and this scan
 # drops most of them: `0·31` comes back from the text layer as `0 31`, and the
 # English abstract's copy of the turbulence correlation is OCR-ed as `0 18` where
 # the French and German abstracts of the same equation both print `0,13`.
 #
-# **The text layer of this PDF states the wrong year and the wrong volume.** Its
-# first line comes back from `pdftotext` as
-#
-# ```
-# Chemcal   En@neenng Snence, 1981,   1'01        19, pp   39 to 54
-# ```
-#
-# The header **on the page image**, cropped at 300 ppi and enlarged with
-# nearest-neighbour interpolation, reads
-#
-# > Chemical Engineering Science, 1961, Vol 16, pp 39 to 54  Pergamon Press Ltd,
-# > London  Printed in Great Britain
-#
-# and the running footer on journal pages 44, 47, 49 and 51 independently reads
-# *"Chem Engng Sci Vol 16, Nos 1 and 2 December, 1961"*, of which the text layer
-# corrupts one to 1991. The publisher PII `0009-2509(61)87005-X` encodes 61 and the
-# page range 39-54 matches. **The citation on this page was established from the
-# article's own printed header on an image**, not from the text layer, the
-# filename or the PII.
+# **The text layer of this PDF states the wrong year and volume** (1981, Vol 19). The header
+# on the page image, read at 300 ppi, says "Chemical Engineering Science, 1961, Vol 16, pp 39
+# to 54", the running footers on journal pages 41, 45, 47, 49, 51 and 53 say "Vol 16, Nos 1 and 2
+# December, 1961" (the text layer turns one into 1991), and the PII `0009-2509(61)87005-X`
+# encodes 61. The citation comes from the image, not from the text layer.
 #
 # ### What this paper prints as numbers, and what lives only in figures
 #
@@ -181,14 +135,13 @@ T_START = time.time()
 # | $N_{Sh} = N_{Nu} = 2.0 + 0.31\,N_{Ra}^{1/3}$ (page 44) | Fig. 3: the transition region, one system per curve |
 # | The packed-bed chain: eq. (5), Chu's $\Delta p$, eqs. (6), (7), (8) | Fig. 4: transition-region froth data |
 # | The pipe chain: Blasius, eq. (9), Chilton-Colburn, and two claims about how they compare | Fig. 5: $k_La$ on sieve trays |
-# | Eq. (10) and the four competing suspension-power laws | |
+# | Eq. (10) and the competing suspension-power laws of Kneule, Zwietering, Oyama and Endoh | |
 # | The note added in proof: Allen's ¼, Friedlander's 0.89, and the resulting 0.28 and 0.34 | |
 # | Baird's theoretical $K_L = 0.975\,D_L^{1/2}(g/d)^{1/4}$ | |
 # | The Range of Variables table: $k_L$, $D_L$, $\Delta\rho$, $\rho_c$, $\mu_c$, $d$ per data set | |
 #
-# **No figure is digitised on this page.** Everything checked here is printed. The
-# one thing the figures could settle, whether 0.31, 0.42 and 0.13 are good fits, is
-# therefore *not settled here*.
+# **No figure is digitised on this page**, so whether 0.31, 0.42 and 0.13 are good fits
+# is not settled here.
 
 # %% [markdown]
 # ## The published model
@@ -201,6 +154,11 @@ T_START = time.time()
 # $$k_L\,N_{Sc}^{2/3} = \frac{h_c}{C_P\rho_c}N_{Pr}^{2/3}
 #   = 0.31\left(\frac{\Delta\rho\,\mu_c\,g}{\rho_c^{2}}\right)^{1/3},\qquad
 # k_L\,N_{Sc}^{1/2} = 0.42\left(\frac{\Delta\rho\,\mu_c\,g}{\rho_c^{2}}\right)^{1/3}.$$
+#
+# Eq. (1) is for bubbles below about 2½ mm, which "move in liquids as rigid
+# spheres under conditions of hindered flow in the boundary layer sense"; eq. (2)
+# is for bubbles above it, where "the conditions of unhindered flow envisaged by
+# HIGBIE obtained".
 #
 # The heat-transfer half of eq. (1) is the Chilton-Colburn analogue and is not
 # separately checked here. On page 44 eq. (1) appears in a "more precise form"
@@ -243,6 +201,8 @@ T_START = time.time()
 # Froessling's equation combined with Allen's free-rise velocity
 #
 # $$V = \tfrac14\left(\frac{\Delta\rho^{2}g^{2}}{\rho_c\mu_c}\right)^{1/3} d,$$
+#
+# (the paper prints it without the power $1/3$ and with $u_c$ for $\mu_c$ on p. 52; the units close only with both)
 #
 # whereupon "a constant of 0·28 instead of 0·31, as proposed, is thereby obtained";
 # and again from Stokes' law combined with Friedlander's Stokes-region result
@@ -289,6 +249,7 @@ G_CGS = 981.0                     # cm/s^2, not printed in the paper
 EXT = {"froessling": 0.552,       # Froessling (1938), ref. [4]; not printed in this article
        "stokes_den": 18.0,        # Stokes' law V = g drho d^2 / (18 mu)
        "allen_cd": 10.0,          # Allen (1900), ref. [49]: C_D = 10 Re^(-1/2)
+       "blasius_f": 0.0791,       # Blasius friction factor f = 0.0791 Re^(-1/4), BSL 2nd ed. p. 182
        "g": G_CGS}
 WATER = {"drho": 1.00, "mu": 0.010, "rho": 1.000}   # g/cm3, poise, g/cm3; room temperature
 # Printed on journal page 50 beside eq. (5) and in eq. (4), and not rows of the CSV:
@@ -303,11 +264,11 @@ D_EXP_SMALL = -6                  # the small-bubble D_L exponent this page show
 # %% [markdown]
 # ## The data
 #
-# **Tier 6.** This paper contains no individual measurement. Several hundred $k_L$
-# values appear **only as points on Figs 1, 2 and 6**. What is printed is the
-# constants and exponents, a handful of statements the authors make about their own
-# algebra, and a table of the *range* of each variable per data set. Two CSVs are
-# committed, both transcriptions of printed numbers.
+# **Tier 6.** Nearly all measurements appear **only as points on Figs 1, 2 and 6**;
+# the Range of Variables table (p. 43) also prints four single points of the eq. (1)
+# data. What is printed otherwise is the constants and exponents, a handful of
+# statements the authors make about their own algebra, and the *range* of each
+# variable per data set. Three CSVs are committed, all transcriptions of printed numbers.
 #
 # `calderbank-mooyoung-1961-printed-numbers.csv`: every constant, exponent and
 # stated result used on this page, with the equation or sentence it was read from.
@@ -316,22 +277,27 @@ D_EXP_SMALL = -6                  # the small-bubble D_L exponent this page show
 # Every function below takes these as one dictionary, so a mis-read constant is one
 # changed entry.
 #
-# `calderbank-mooyoung-1961-range-of-variables.csv`: the two `This work` rows of
-# the Range of Variables table on journal pages 42-43, the large-bubble row (eq. 2)
+# `calderbank-mooyoung-1961-range-of-variables.csv`: two of the five `This work` rows of
+# the Range of Variables table on journal page 43, the large-bubble row (eq. 2)
 # and the small-bubble/rigid-sphere row (eq. 1). They are *marginal* ranges, so a
 # correlation evaluated at the corners gives a **window** that should bracket the
 # printed $k_L$ window, nothing sharper. Eq. (2)'s constant was fitted to the very
 # runs whose window it is compared with: that comparison is a goodness of fit and a
 # transcription check, not a validation.
 #
+# `calderbank-mooyoung-1961-single-points.csv`: the four rows of the same table with
+# one value in every column; each defines one point of the eq. (1) data.
+#
 # **No dataset from another gallery page is loaded here**, and no number from one
-# is used. `A3.1`, `A3.3` and `A3.4` are related and cited in *Reuse* as context.
+# is used. `A3.1`, `A3.2`, `A3.3` and `A3.4` are related and cited in *Reuse* as context.
 
 # %%
 PN = load_data("calderbank-mooyoung-1961-printed-numbers.csv", page=PAGE).set_index("id")
 RV = load_data("calderbank-mooyoung-1961-range-of-variables.csv", page=PAGE).set_index("row_id")
+SP = load_data("calderbank-mooyoung-1961-single-points.csv", page=PAGE).set_index("row_id")
 for f in ("calderbank-mooyoung-1961-printed-numbers.csv",
-          "calderbank-mooyoung-1961-range-of-variables.csv"):
+          "calderbank-mooyoung-1961-range-of-variables.csv",
+          "calderbank-mooyoung-1961-single-points.csv"):
     print(cite_data(load_meta(f, page=PAGE)))
 
 READS = set()
@@ -435,7 +401,7 @@ def symbolic_identities(P, pv=PV_PRINTED, eq4_power=EQ4_POWER):
 
 
 def algebra(P, X=EXT, d_exp_small=D_EXP_SMALL, water=WATER, pv=PV_PRINTED,
-            eq4_power=EQ4_POWER, skip=()):
+            eq4_power=EQ4_POWER, cp_to_poise=0.01, skip=()):
     """Every check of the paper's algebra, from the printed numbers ``P``."""
     out = {}
     # the two theoretical derivations of eq. (1)'s constant
@@ -449,9 +415,15 @@ def algebra(P, X=EXT, d_exp_small=D_EXP_SMALL, water=WATER, pv=PV_PRINTED,
     out["c34_rel_dev"] = out["c34_value"] / P["c_stokes_fried"] - 1
     out["theory_brackets_fitted"] = bool(out["c28_value"] < P["c_eq1"] < out["c34_value"])
     out["_bracket_margin"] = min(P["c_eq1"] / out["c28_value"] - 1, 1 - P["c_eq1"] / out["c34_value"])
+    # the constant of eq. (1) that each single-point row of the table implies
+    implied = [P["c_eq1"] * r.kL / kL_eq1(r.drho, r.mu_c * cp_to_poise, r.rho_c,
+                                          r.D_L_mant * 10.0**r.D_L_exp_printed, P, X)
+               for r in SP.itertuples()]
+    out["_single_point_constants"] = dict(zip(SP.index, implied))
+    out["single_point_const_min"], out["single_point_const_max"] = min(implied), max(implied)
     # the crossing of eqs (1) and (2) in Sc, and the Sc windows of the two data sets
     de = P["exp_sc_eq1"] - P["exp_sc_eq2"]
-    out["crossover_Sc"] = (P["c_eq2"] / P["c_eq1"])**(1 / de) if de > 0 else np.nan
+    out["crossover_Sc"] = (P["c_eq1"] / P["c_eq2"])**(1 / de) if de > 0 else np.nan
     sc_win = {"this_work_large": sc_window("this_work_large",
                                            int(RV.loc["this_work_large", "D_L_exp_printed"])),
               "this_work_small": sc_window("this_work_small", d_exp_small)}
@@ -474,6 +446,8 @@ def algebra(P, X=EXT, d_exp_small=D_EXP_SMALL, water=WATER, pv=PV_PRINTED,
     out["eq1_window_hi_exponent_5"] = top[-5]
     out["eq1_window_hi_over_printed"] = window("this_work_small", kL_eq1, d_exp_small, P, X)[1] \
         / RV.loc["this_work_small", "kL_hi"]
+    out["eq1_window_lo_over_printed"] = window("this_work_small", kL_eq1, d_exp_small, P, X)[0] \
+        / RV.loc["this_work_small", "kL_lo"]
     dist = sorted((abs(np.log(v)), e) for e, v in top.items())
     out["small_row_exponent_selected"] = int(dist[0][1])
     out["_exponent_margin"] = dist[1][0] - dist[0][0]
@@ -517,6 +491,14 @@ def algebra(P, X=EXT, d_exp_small=D_EXP_SMALL, water=WATER, pv=PV_PRINTED,
             out["pipe_dev_at_claimed_Re"] = dev(re_claim)
             out["pipe_maxdev_paper_direction"] = float(np.max(np.abs(1 / (1 + dev(re_r)) - 1)))
             out["_dev_lo"], out["_dev_hi"] = dev(re_lo), dev(re_hi)
+    # the same chain with the group the pipe's own Blasius friction factor gives: 2 f
+    grp = 2 * X["blasius_f"]
+    c9b = P["c_eq4"] * grp**0.25
+    out["blasius_group_constant"] = grp
+    out["blasius_printed_over_group"] = P["c_blasius"] / grp
+    out["eq9_constant_blasius_group"] = c9b
+    for tag, re_x in (("lo", re_lo), ("hi", re_hi)):
+        out[f"blasius_eq9_over_cc_{tag}"] = (c9b * re_x**P["e_eq9"]) / (P["c_cc"] * re_x**P["e_cc"]) - 1
     x = out["pipe_cross_Re"]
     out["pipe_claim_over_cross"] = re_claim / x
     out["pipe_deviation_changes_sign_in_range"] = bool(re_lo < x < re_hi)
@@ -538,6 +520,14 @@ def algebra(P, X=EXT, d_exp_small=D_EXP_SMALL, water=WATER, pv=PV_PRINTED,
         out["_dstar"] = dstar
         out["baird_cross_d_water_cm"] = dstar["water"]
         out["baird_cross_d_spread"] = dstar["row maximum viscosity"] / dstar["row minimum viscosity"]
+        # the viscosities (cP) at which d* meets the ends of the row's diameters, for water's
+        # density and density difference: d* grows with the viscosity
+        for tag, edge in (("lo", r.d_lo), ("hi", r.d_hi)):
+            try:
+                out[f"baird_inside_visc_{tag}_cP"] = 100 * one_root(
+                    lambda mu: d_agree(water["drho"], mu, water["rho"]) - edge, 1e-4, 10.0)
+            except RuntimeError:
+                out[f"baird_inside_visc_{tag}_cP"] = np.nan
         inside = [r.d_lo <= v <= r.d_hi for v in dstar.values()]
         out["n_baird_crossings_inside_row"] = int(sum(inside))
         out["_baird_margin"] = min(min(abs(np.log(v / r.d_lo)), abs(np.log(v / r.d_hi)))
@@ -632,43 +622,48 @@ print(f"   Allen's {P0['c_allen']} recomputed from C_D = {EXT['allen_cd']:g} Re^
 print("\nFriedlander + Stokes")
 print(f"   {P0['c_friedlander']} * (1/{EXT['stokes_den']:g})^(1/3) = {A['c34_value']:.6f}   "
       f"printed {P0['c_stokes_fried']}   rel {A['c34_rel_dev']:+.2%}")
-print(f"\nThe two predictions bracket the fitted constant: {A['c28_value']:.3f} < "
+print(f"\nRounded to the printed two decimals the predictions are {A['c28_value']:.2f} and "
+      f"{A['c34_value']:.2f}, the printed {P0['c_froessling_allen']} and {P0['c_stokes_fried']}.")
+print(f"The two predictions bracket the fitted constant: {A['c28_value']:.3f} < "
       f"{P0['c_eq1']} < {A['c34_value']:.3f}: {A['theory_brackets_fitted']}")
 
 # %% [markdown]
 # ### 2. Where the two correlations cross, and where the data sit
 #
 # Eqs. (1) and (2) differ in the Schmidt exponent and in the constant, so they give the same
-# $k_L$ at exactly one Schmidt number, $N_{Sc}^\star = (0.42/0.31)^{6}$. The paper
+# $k_L$ at exactly one Schmidt number, $N_{Sc}^\star = (0.31/0.42)^{6}$, about 0.16. The paper
 # notices the crossing in words ("the mass transfer coefficients for large and
 # small bubbles approach each other at low values of the Schmidt group") but never
 # prints the number.
 
 # %%
 SC_STAR, SC_WIN = A["crossover_Sc"], A["_sc_win"]
-print(f"N_Sc* = ({P0['c_eq2']}/{P0['c_eq1']})^6 = {SC_STAR:.4f}")
+print(f"N_Sc* = ({P0['c_eq1']}/{P0['c_eq2']})^6 = {SC_STAR:.4f}")
 for row, (lo, hi) in SC_WIN.items():
     print(f"   {RV.loc[row, 'regime']:32s} Sc in [{lo:.4g}, {hi:.4g}]")
 print(f"{A['data_sc_windows_above_crossover']} of 2 data sets lie wholly above N_Sc*; the lowest "
       f"Schmidt number of either is {A['data_sc_min_over_crossover']:.1f} times N_Sc*, so the "
       "crossing is an extrapolation of both lines.")
+print(f"The table also prints four single points of the eq. (1) data; they imply constants of "
+      f"{A['single_point_const_min']:.2f} to {A['single_point_const_max']:.2f} around the fitted "
+      f"{P0['c_eq1']}.")
 print(f"Over the large-bubble row's Schmidt window eq. (2) gives "
       f"{A['eq2_over_eq1_large_row_sc_min']:.2f} to {A['eq2_over_eq1_large_row_sc_max']:.2f} "
       "times eq. (1).")
 
 # %%
 fig, ax = plt.subplots(figsize=(6.6, 4.3))
-Sc = np.logspace(0, 5, 400)
+Sc = np.logspace(-1.3, 5, 400)
 ax.loglog(Sc, P0["c_eq1"] * Sc**(-2 / 3), lw=2, label=r"eq. (1)  $0.31\,N_{Sc}^{-2/3}$  (rigid)")
 ax.loglog(Sc, P0["c_eq2"] * Sc**(-1 / 2), lw=2, label=r"eq. (2)  $0.42\,N_{Sc}^{-1/2}$  (mobile)")
 ax.axvline(SC_STAR, color="0.4", ls="--", lw=1)
 ax.annotate(rf"$N_{{Sc}}^\star={SC_STAR:.2f}$", (SC_STAR, P0["c_eq1"] * SC_STAR**(-2 / 3)),
-            xytext=(12, 26), textcoords="offset points", fontsize=9,
+            xytext=(14, -42), textcoords="offset points", fontsize=9,
             arrowprops=dict(arrowstyle="->", lw=0.8, color="0.4"))
-for row, col in (("this_work_small", "tab:blue"), ("this_work_large", "tab:orange")):
+for row, col, y_text in (("this_work_small", "tab:blue", 0.9), ("this_work_large", "tab:orange", 1.8)):
     lo, hi = SC_WIN[row]
     ax.axvspan(lo, hi, color=col, alpha=0.10)
-    ax.text(np.sqrt(lo * hi), 4e-4, RV.loc[row, "regime"].split(" and ")[0], ha="center",
+    ax.text(np.sqrt(lo * hi), y_text, RV.loc[row, "regime"].split(" and ")[0], ha="center",
             fontsize=8, color=col)
 ax.set_xlabel(r"$N_{Sc}=\mu_c/\rho_c D_L$")
 ax.set_ylabel(r"$k_L\,/\,(\Delta\rho\,\mu_c g/\rho_c^2)^{1/3}$")
@@ -696,6 +691,8 @@ print("\nTEST  small bubbles and rigid spheres, eq. (1): top of the window / pri
 for e, v in A["_top"].items():
     tag = "  <- as printed" if e == int(r_s.D_L_exp_printed) else ""
     print(f"   D x 10^{e:<3d} -> {v:8.4f}{tag}")
+print(f"   with {D_EXP_SMALL}: top {A['eq1_window_hi_over_printed']:.4f} and bottom "
+      f"{A['eq1_window_lo_over_printed']:.4f} of the printed ends")
 print(f"\nThe exponent whose window top lands nearest the printed ceiling (in log distance) is "
       f"{A['small_row_exponent_selected']}, by a margin of {A['_exponent_margin']:.2f} in ln.")
 print(f"Everything below uses {D_EXP_SMALL}.")
@@ -728,8 +725,8 @@ print(f"   the chain            j_d = {jd['chain']:.4f} Re^(-{A['_chain_exp']:.2
 print("Neither reading of eq. (6) reaches eq. (7). Nothing is repaired.")
 re_f = A["_re_f"]
 print(f"\nAgainst Fallat's measured j_d = {P0['c_fallat']} Re^({P0['e_fallat']}), largest "
-      f"|deviation| over Re = {re_f[0]:,.0f} to {re_f[-1]:,.0f} ({re_f.size} points; the "
-      "ratio of two power laws is monotone, so it sits at an end):")
+      f"|deviation| over Re = {re_f[0]:,.0f} to {re_f[-1]:,.0f} (a range chosen here, the paper does not "
+      f"print Fallat's; {re_f.size} points; the ratio of two power laws is monotone, so it sits at an end):")
 print(f"   printed eq. (7)        {A['fallat_dev_printed_eq7']:.1%}")
 print(f"   eq. (6) with Sigma^-1  {A['fallat_dev_sigma_inverse']:.1%}")
 print(f"   the chain              {A['fallat_dev_chain']:.1%}")
@@ -740,13 +737,14 @@ print("Eq. (7) is close to Fallat, but the printed eq. (6) does not produce it, 
 # %% [markdown]
 # ### 5. The pipe chain, and the claim about it
 #
-# The same machinery on the Blasius equation is the **control** on the packed-bed
-# result: if the pipe chain reproduces, eq. (4)'s constant, the definition of $j_d$
-# and the flow-work argument are sound, and the packed-bed problem is localised to
-# the voidage. The paper then says eq. (9) "agrees with" Chilton-Colburn at
-# $N_{Re} = 10{,}000$ "with a maximum deviation of ±12 per cent" over 2000-20,000.
-# The crossing is a root; the largest deviation is evaluated over the whole stated
-# range.
+# The same machinery on the Blasius equation is an **arithmetic control** on the
+# packed-bed result: the paper's own constants reproduce eq. (9), so the step from
+# $P/v$ to $j_d$ is transcribed correctly, and the packed-bed problem lies in the
+# voidage group. It does not show that eq. (9) is sound: the printed Blasius
+# constant is not the one the paper's own symbols give (below). The paper then says that the Chilton-Colburn equation "agrees with equation (9) at a
+# value of N_Re = 10,000 and results in a maximum deviation from it of only ± 12 per cent over the
+# Reynolds number range 2000–20,000".
+# The crossing is a root; the largest deviation is taken over the stated range.
 
 # %%
 print(f"eq. (9) prefactor: {P0['c_eq4']} * {P0['c_blasius']}^(1/4) = "
@@ -765,6 +763,18 @@ print(f"with the exact exponent -5/16: crossing at {A['pipe_cross_Re_exact_expon
 print(f"\nThe deviation changes sign inside the stated range: "
       f"{A['pipe_deviation_changes_sign_in_range']}, so the paper's '+/-' is right about the "
       "shape; the size and the crossing are what its sentence gets wrong.")
+
+# %%
+from IPython.display import Markdown, display
+display(Markdown(
+    f"With $d_p$ the pipe diameter (p. 53), the Blasius friction factor "
+    f"$f = {EXT['blasius_f']}\\,N_{{Re}}^{{-1/4}}$ (Bird, Stewart and Lightfoot, 2nd ed., "
+    f"pp. 178 and 182) gives ${A['blasius_group_constant']:.3f}\\,N_{{Re}}^{{-1/4}}$ for this "
+    f"group; the paper prints {P0['c_blasius']}, {A['blasius_printed_over_group']:.2f} of it. "
+    f"With {A['blasius_group_constant']:.3f} the same chain gives "
+    f"${A['eq9_constant_blasius_group']:.3f}\\,N_{{Re}}^{{{P0['e_eq9']}}}$, "
+    f"{A['blasius_eq9_over_cc_hi']:.0%} to {A['blasius_eq9_over_cc_lo']:.0%} above Chilton-Colburn "
+    f"over {P0['re_lo_cc']:,.0f} to {P0['re_hi_cc']:,.0f} (this page's calculation)."))
 
 # %% [markdown]
 # ### 6. Two more identities the paper's constants must satisfy
@@ -797,9 +807,10 @@ print("Diameter at which eq. (2) and Baird's equation coincide:")
 for k, v in A["_dstar"].items():
     where = "inside" if r_l.d_lo <= v <= r_l.d_hi else ("below" if v < r_l.d_lo else "above")
     print(f"   {k:24s} d* = {v:8.4f} cm   ({where} the row's {r_l.d_lo}-{r_l.d_hi} cm)")
-print(f"{A['n_baird_crossings_inside_row']} of the {len(A['_dstar'])} crossings fall inside the "
-      "diameters of the large-bubble runs; across the row's viscosity range d* moves by a "
-      f"factor {A['baird_cross_d_spread']:.1f}.")
+print(f"{A['n_baird_crossings_inside_row']} of the {len(A['_dstar'])} sampled liquids fall inside the "
+      f"diameters of the large-bubble runs, but liquids of density 1 g/cm3 from "
+      f"{A['baird_inside_visc_lo_cP']:.1f} to {A['baird_inside_visc_hi_cP']:.1f} cP do; across the "
+      f"row's viscosity range d* moves by a factor {A['baird_cross_d_spread']:.1f}.")
 print(f"At Baird's largest bubble ({P0['d_baird_max']:g} cm) in water, with D_L = "
       f"{A['_baird_DL']:.2g} cm2/s, eq. (2) stands {A['baird_ratio_at_5cm']:.2f} times above his "
       "equation.")
@@ -954,17 +965,47 @@ EXPS = np.array([d_ln_k_d_ln_D(l * GDOT * D_LEV, GDOT) for l in LAMS])
 for l, e in zip(LAMS, EXPS):
     print(f"   Lambda = {l:8.3g}   d ln k / d ln D = {e:.4f}")
 TR = transition()
-TR_GRID = transition(n=800, which=("half",))
-TR_FD = transition(rel=0.075, which=("half",))
+TR_GRID = transition(n=800)
+TR_FD = transition(rel=0.075)
 LAM_HALF, LAM_90 = TR["half"], TR["mobile10"]
 GRID_EFFECT = abs(TR_GRID["half"] / LAM_HALF - 1)
 FD_EFFECT = abs(TR_FD["half"] / LAM_HALF - 1) * 4 / 3    # Richardson estimate of the O(h^2) truncation
+GRID_EFFECT_90 = abs(TR_GRID["mobile10"] / LAM_90 - 1)
+FD_EFFECT_90 = abs(TR_FD["mobile10"] / LAM_90 - 1) * 4 / 3
 print(f"\nhalfway (n = 7/12) at Lambda = {LAM_HALF:.5f}; within 10 % of the mobile end "
       f"(n = {N_MOBILE10:.4f}) at Lambda = {LAM_90:.4f}")
 print(f"   grid: 800 cells and steps move the halfway root by below 1e-4 relative "
       f"(here {GRID_EFFECT:.1e})")
 print(f"   difference step: truncation of the halfway root below 1e-4 relative "
       f"(here {FD_EFFECT:.1e})")
+print(f"   the root within 10 % of the mobile end: grid {GRID_EFFECT_90:.1e}, difference step "
+      f"{FD_EFFECT_90:.1e} relative (three digits are kept)")
+
+# %%
+# The exponent of this layer is not a label for the interface in another model: a
+# fast first-order reaction at a rigid wall, and a profile u = B y^power, both with
+# the solver above (the attributes ``k1`` and ``u`` of ``BoundaryLayer``).
+def d_ln_k_d_ln_D_other(k1=0.0, power=None, n=800, rel=0.15):
+    """Central difference of ln k in ln D for the layer with a reaction or another profile."""
+    k = []
+    for f in (1 / (1 + rel), 1 + rel):
+        D = D_REF * f
+        # domain height in units of the rigid layer thickness; for u = y^power (B = 1) the
+        # layer is (D L)^(1/(power + 2)) thick
+        span = 16.0 if power is None else 16.0 * (D * L_REF)**(1 / (power + 2)) / (9 * D * L_REF / GDOT)**(1 / 3)
+        layer = BoundaryLayer(D=D, L=L_REF, n_y=n, u_s=0.0, gdot=GDOT, y_span=span)
+        layer.k1 = k1
+        if power is not None:
+            layer.u = layer.y_c**power
+        k.append(layer.run(n)["kbar"])
+    return float(np.log(k[1] / k[0]) / (2 * np.log(1 + rel)))
+
+
+K1_FAST = 1.0      # 1/s: the reaction layer sqrt(D/k1) is far thinner than the rigid layer
+EXP_REACT = d_ln_k_d_ln_D_other(k1=K1_FAST)
+EXP_Y2 = d_ln_k_d_ln_D_other(power=2)
+print(f"rigid wall, first-order reaction k1 = {K1_FAST:g} 1/s: d ln k / d ln D = {EXP_REACT:.4f}")
+print(f"rigid wall, u = B y^2, no reaction:               d ln k / d ln D = {EXP_Y2:.4f}")
 
 # %%
 fig, ax = plt.subplots(figsize=(6.6, 4.2))
@@ -1043,6 +1084,7 @@ claims.exact("data_sc_windows_above_crossover", A["data_sc_windows_above_crossov
 value("eq2_over_eq1_large_row_sc_min", A["eq2_over_eq1_large_row_sc_min"])
 value("eq2_over_eq1_large_row_sc_max", A["eq2_over_eq1_large_row_sc_max"])
 for k in ("eq2_window_lo_over_printed", "eq2_window_hi_over_printed", "eq1_window_hi_over_printed",
+          "eq1_window_lo_over_printed",
           "eq1_window_hi_printed_exponent", "eq1_window_hi_exponent_5"):
     value(k, A[k])
 claims.exact("small_row_exponent_selected", A["small_row_exponent_selected"],
@@ -1054,7 +1096,9 @@ for k in ("eq6_prefactor_derived", "eq6_prefactor_rel_dev", "eq7_from_printed_eq
           "fallat_dev_chain", "fallat_dev_eq8", "eq9_prefactor_derived", "eq9_prefactor_rel_dev", "pipe_cross_Re",
           "pipe_cross_Re_exact_exponent", "pipe_claim_over_cross", "pipe_dev_at_claimed_Re",
           "pipe_maxdev_over_range", "pipe_maxdev_over_range_exact_exponent",
-          "pipe_maxdev_paper_direction", "eq10_implied_const"):
+          "pipe_maxdev_paper_direction", "eq10_implied_const", "blasius_group_constant",
+          "blasius_printed_over_group", "eq9_constant_blasius_group", "blasius_eq9_over_cc_lo",
+          "blasius_eq9_over_cc_hi", "single_point_const_min", "single_point_const_max"):
     value(k, A[k])
 claims.exact("pipe_deviation_changes_sign_in_range", A["pipe_deviation_changes_sign_in_range"],
              margin=A["_sign_margin"], min_margin=0.05,
@@ -1066,7 +1110,8 @@ for k in ("chu_identity_resid", "eq10_exponent_resid", "ra_form_resid"):
     bound(k, A[k], max=1e-12, basis="identity",
           note="exact rational arithmetic at two points; nonzero only for a transcription error")
 # --- Baird --------------------------------------------------------------------------------
-for k in ("baird_cross_d_water_cm", "baird_cross_d_spread", "baird_ratio_at_5cm"):
+for k in ("baird_cross_d_water_cm", "baird_cross_d_spread", "baird_ratio_at_5cm",
+          "baird_inside_visc_lo_cP", "baird_inside_visc_hi_cP"):
     value(k, A[k])
 claims.exact("n_baird_crossings_inside_row", A["n_baird_crossings_inside_row"],
              margin=A["_baird_margin"], min_margin=0.05,
@@ -1097,6 +1142,10 @@ bound("bl_domain_effect", DOMAIN, max=1e-8, basis="theory",
       note="profiles of order exp(-16^3) and erfc(8) at the far field; the rest is extrapolation residue")
 bound("exp_rigid", EXP_RIGID, min=2 / 3 - 1e-9, max=2 / 3 + 1e-9, basis="identity",
       note="the grid scales with the one layer thickness: self-similar discrete problem")
+bound("exp_reaction_rigid", EXP_REACT, min=0.5 - 1e-3, max=0.5 + 1e-3, basis="chosen",
+      note="rigid wall with a fast first-order reaction: the exponent tends to 1/2 as the rate grows")
+bound("exp_profile_y2", EXP_Y2, min=0.75 - 1e-4, max=0.75 + 1e-4, basis="theory",
+      note="u = B y^2: the layer thickness goes as (D L / B)^(1/4), so k goes as D^(3/4)")
 bound("exp_mobile", EXP_MOBILE, min=0.5 - 1e-9, max=0.5 + 1e-9, basis="identity",
       note="the grid scales with the one layer thickness: self-similar discrete problem")
 claims.count("transition_steps_decreasing", -np.diff(EXPS), 0.0, min_margin=1e-5,
@@ -1107,6 +1156,10 @@ bound("lambda_half_grid_effect", GRID_EFFECT, max=1e-4, basis="chosen",
       note="keeps the four printed digits: 400 to 800 cells and steps")
 bound("lambda_half_fd_effect", FD_EFFECT, max=1e-4, basis="chosen",
       note="keeps the four printed digits: Richardson estimate of the difference truncation")
+bound("lambda_10pct_grid_effect", GRID_EFFECT_90, max=3e-4, basis="chosen",
+      note="keeps the three printed digits: 400 to 800 cells and steps")
+bound("lambda_10pct_fd_effect", FD_EFFECT_90, max=1e-3, basis="chosen",
+      note="keeps the three printed digits: Richardson estimate of the difference truncation")
 # --- the read log ------------------------------------------------------------------------------
 UNREAD = sorted(k for k in PN.index if k not in READS)
 claims.exact("printed_rows_unread", ",".join(UNREAD),
@@ -1152,10 +1205,12 @@ def with_(key, val):
 algebra_row("Chu's constant 35.4 read as 354", with_("c_chu", 354.0))
 algebra_row("Chu's exponent 0.44 read as 0.50", with_("a_chu", 0.50))
 algebra_row("Blasius 0.0396 read as 0.396", with_("c_blasius", 0.396))
+algebra_row("Blasius friction factor 0.0791 read as 0.0396", X={**EXT, "blasius_f": 0.0396})
 algebra_row("eq. (4) constant 0.13 read as 0.18", with_("c_eq4", 0.18))
 algebra_row("eq. (4) power 1/4 read as 1/3", eq4_power=sp.Rational(1, 3))
 algebra_row("eq. (1) Schmidt exponent 2/3 read as 1/2", with_("exp_sc_eq1", 0.5))
 algebra_row("eq. (2) Schmidt exponent 1/2 read as 2/3", with_("exp_sc_eq2", 2 / 3))
+algebra_row("eq. (1) constant 0.31 read as 3.1", with_("c_eq1", 3.1))
 algebra_row("eqs (1) and (2) constants swapped", Printed({**P0, "c_eq1": P0["c_eq2"], "c_eq2": P0["c_eq1"]}))
 algebra_row("page 44's 0.31 read as 0.13", with_("c_ra", 0.13))
 algebra_row("Allen's 1/4 read as 1/2", with_("c_allen", 0.5))
@@ -1180,6 +1235,7 @@ algebra_row("stated range 2000-20,000 read as 200-20,000", with_("re_lo_cc", 200
 algebra_row("Baird's 0.975 read as 0.75", with_("c_baird", 0.75))
 algebra_row("Baird's largest bubble 5 cm read as 15 cm", with_("d_baird_max", 15.0))
 algebra_row("gravity in SI (9.81) in CGS formulas", X={**EXT, "g": 9.81})
+algebra_row("single-point viscosities in cP entered as poise", cp_to_poise=1.0)
 algebra_row("water viscosity 1 cP entered as 1 poise", water={**WATER, "mu": 1.0})
 algebra_row("small-bubble D exponent left at the printed -4", d_exp_small=-4)
 _saved = set(READS)
@@ -1230,6 +1286,8 @@ brk("flux read two-point to the first cell centre", "ladder_finest_over_roundoff
 brk("far field at 2 and 4 layer thicknesses", "bl_domain_effect", domain_effect((2.0, 4.0)))
 brk("rigid exponent from the mobile profile", "exp_rigid", d_ln_k_d_ln_D(U_S, 0.0))
 brk("mobile exponent from the rigid profile", "exp_mobile", d_ln_k_d_ln_D(0.0, GDOT))
+brk("reaction rate left at zero", "exp_reaction_rigid", d_ln_k_d_ln_D_other(k1=0.0))
+brk("velocity profile u = B y read as the y^2 case", "exp_profile_y2", d_ln_k_d_ln_D_other(power=1))
 _ex2 = np.array([d_ln_k_d_ln_D(l * GDOT * D_LEV, GDOT, y_span=0.5) for l in LAMS])
 brk("transition scanned with the far field at half a layer thickness", "transition_steps_decreasing",
     int(np.sum(-np.diff(_ex2) > 0)))
@@ -1237,10 +1295,14 @@ _loc = transition(local=True)
 brk("transition read from the local k at x = L, not the mean", "lambda_half", _loc["half"])
 brk("transition read from the local k at x = L, not the mean", "lambda_within_10pct_mobile",
     _loc["mobile10"])
-_g = transition(n=50, which=("half",))["half"], transition(n=100, which=("half",))["half"]
-brk("grid effect measured from 50 to 100 cells", "lambda_half_grid_effect", abs(_g[1] / _g[0] - 1))
-_f = transition(rel=1.0, which=("half",))["half"], transition(rel=0.5, which=("half",))["half"]
-brk("difference step ln 2 instead of ln 1.15", "lambda_half_fd_effect", abs(_f[1] / _f[0] - 1) * 4 / 3)
+_g = transition(n=50), transition(n=100)
+brk("grid effect measured from 50 to 100 cells", "lambda_half_grid_effect", abs(_g[1]["half"] / _g[0]["half"] - 1))
+brk("grid effect measured from 50 to 100 cells", "lambda_10pct_grid_effect",
+    abs(_g[1]["mobile10"] / _g[0]["mobile10"] - 1))
+_f = transition(rel=1.0), transition(rel=0.5)
+brk("difference step ln 2 instead of ln 1.15", "lambda_half_fd_effect", abs(_f[1]["half"] / _f[0]["half"] - 1) * 4 / 3)
+brk("difference step ln 2 instead of ln 1.15", "lambda_10pct_fd_effect",
+    abs(_f[1]["mobile10"] / _f[0]["mobile10"] - 1) * 4 / 3)
 
 bt = pd.DataFrame(BREAK, columns=["row", "claim", "caught"])
 caught = bt[bt.caught].groupby("row", sort=False).claim.apply(list)
@@ -1271,12 +1333,13 @@ print(f"\nThe large-bubble row of the Range of Variables table starts at d = "
 # %% [markdown]
 # ## What pymrm adds
 #
-# **The transition is turned into a number.** The paper describes it three times
-# (Fig. 3's intermediate-size bubbles, deep pools driving large-bubble coefficients
-# down to rigid-sphere values, and "surface active agents cause the high mass
-# transfer coefficients for large bubbles to be reduced to those obtained with
-# rigid spheres") and models it nowhere. All three say the interface stops moving.
-# Written as $u(y) = u_s + \dot\gamma y$, one group
+# **The transition is turned into a number.** The paper describes it in several
+# places (the intermediate sizes of Fig. 3, the froths of Fig. 4, and on p. 46 deep
+# pools, surface active agents and high gas rates, which bring large bubbles down
+# towards rigid-sphere values) and models it nowhere. It ends at hindered flow, and
+# the paper says that the decline of large-bubble coefficients is "probably
+# associated with the properties of the wake behind the bubble". The loss of
+# interface mobility below is this page's own, simpler picture. Written as $u(y) = u_s + \dot\gamma y$, one group
 # $\Lambda = u_s/(\dot\gamma\,\delta_{\rm Lev})$ controls it, the exponent
 # $\mathrm d\ln k_L/\mathrm d\ln D_L$ falls at every step of the scan from $2/3$
 # to $1/2$, and the halfway point is a root. The paper's two correlations are the
@@ -1286,29 +1349,28 @@ print(f"\nThe large-bubble row of the Range of Variables table starts at d = "
 # only `find_roots`, for the crossing of eq. (9) with Chilton-Colburn.
 #
 # **The boundary layer does not predict the constants.** It reproduces the
-# exponents and the interpolation between them, which is the mechanism claim. The
-# prefactors 0.31 and 0.42 absorb bubble shape, slip velocity, swarm hindrance and
-# the interfacial-area definition, none of which a flat interface of contact length
-# $L$ contains.
+# exponents and the interpolation between them. The prefactors 0.31 and 0.42 absorb
+# bubble shape, slip velocity and swarm hindrance, none of which a flat interface
+# contains.
 
 # %%
-print(f"halfway at Lambda = {LAM_HALF:.4f}; within 10 % of the mobile end by Lambda = {LAM_90:.3f}")
+print(f"halfway at Lambda = {LAM_HALF:.4f}; within 10 % of the mobile end by Lambda = {LAM_90:.2f}")
 print(f"the scan falls at {claims['transition_steps_decreasing']} of {LAMS.size - 1} steps")
 
 # %% [markdown]
 # ## Reuse
 #
 # **Take the correlation.** Eqs. (1) and (2) are two lines of code and need no
-# solver. The rule for choosing between them, in the paper's own terms: bubbles
-# below about 2½ mm, or any interface contaminated by surface-active material, or a
-# deep pool where a large bubble has had time to accumulate a skin: eq. (1); clean,
+# solver. The rule for choosing between them follows the paper (pp. 41 to 47): bubbles
+# below the transition region, or a liquid with surface-active impurities, or a deep
+# pool, where the coefficient of a large bubble falls with height or residence time: eq. (1); clean,
 # freshly formed bubbles above 2½ mm in a shallow pool, at a gas rate that is not high: eq. (2). At the high
 # gas flow rates of sieve-plate columns large bubbles approach eq. (1) too (pp. 46 and 47).
 #
 # Just below 2½ mm neither equation holds for a clean bubble. In Fig. 3 (p. 45) $k_L$ leaves the small-bubble value at about
 # 0.5 to 0.9 mm and reaches the large-bubble value at about 2½ mm, and at a large gas hold-up the transition
-# lies at larger sizes (p. 46). Take eq. (1) for a clean bubble only below that region. Both of the
-# paper's data sets sit far above the crossover $N_{Sc}^\star$ (section 2), so in a
+# lies at larger sizes (p. 46). Take eq. (1) for a clean bubble only below that region. Both rows
+# used here sit far above the crossover $N_{Sc}^\star$ (section 2), so in a
 # liquid the choice matters.
 #
 # **Do not read eq. (2) as size-independent outside its window**: section 7 shows
@@ -1318,26 +1380,31 @@ print(f"the scan falls at {claims['transition_steps_decreasing']} of {LAMS.size 
 # **Take the boundary-layer solver.** `BoundaryLayer` in `model.py` is the generic
 # convection-diffusion layer over a moving or rigid wall: change `u_s` and `gdot`
 # for a different interface mobility, or give `u` another profile (it is built once
-# with `construct_coefficient_matrix`). It is `S4` machinery marched in space rather
-# than time, as `S2` does for a plug-flow reactor. A reacting solute makes the
-# problem nonlinear and needs `newton` per step.
+# with `construct_coefficient_matrix`; assign `layer.u` before `run`). It is `S4` machinery marched in space rather
+# than time, as `S2` does for a plug-flow reactor. A first-order reaction keeps the
+# problem linear: setting the attribute `k1` adds $-k_1 c$ to the operator. A nonlinear rate
+# needs `newton` per step.
 #
 # **Take the exponent diagnostic.** `d_ln_k_d_ln_D` differentiates the coefficient of this
 # page's layer with respect to the diffusivity at a fixed velocity profile; for another model take the
-# same difference at fixed flow. Near 1/2 the interface moves with the liquid, near 2/3 it is rigid, and above 2/3 a stagnant film or shell takes part. The number does not tell
+# same difference at fixed flow. In this layer without reaction 2/3 is the rigid end and 1/2 the mobile
+# end. In another model the number alone does not identify the interface: with a fast
+# first-order reaction a rigid wall also gives the mobile value, and a profile $u \propto y^2$
+# gives a value above the rigid one (section 10). The number does not tell
 # what drives the flow: eq. (1) (gravity) and eq. (4) (turbulence) both have 2/3.
 #
-# **Related pages.** `A3.3` (Danckwerts surface renewal) solves the penetration
-# limit this page's mobile branch reduces to; the two are not independent
+# **Related pages.** `A3.2` (Higbie penetration) solves the penetration
+# limit this page's mobile branch reduces to, and `A3.3` is the surface-renewal variant; the pages are not independent
 # confirmations of each other, and this page checks against the closed form
-# $2\sqrt{D u_s/\pi L}$, not against `A3.3`. `A3.1` (Whitman two-film) supplies the
+# $2\sqrt{D u_s/\pi L}$, not against `A3.2`. `A3.1` (Whitman two-film) supplies the
 # resistance-in-series bookkeeping that turns a $k_L$ from here into an overall
 # coefficient. `A3.4` (Wakao-Funazkri) is the packed-bed Sherwood correlation;
-# for a packed bed use it, not eq. (7), for the reason in section 4.
+# for a packed bed use it rather than eq. (7), which has no derivation that closes (section 4).
 #
 # **What to be careful with.** Eq. (4)'s 66 % standard deviation is not a typo for
 # 6.6 %: a correlation with that scatter is an order-of-magnitude tool. Eq. (7)
-# should not be used. The ±12 % claim about eq. (9) does not hold as stated. The
+# does not follow from the printed eq. (6); it lies close to Fallat's correlation (voidage 0.40 to 0.42)
+# but is no evidence for the power-dissipation argument. The ±12 % claim about eq. (9) does not hold as stated. The
 # small-bubble row of the Range of Variables table has a wrong power of ten on
 # $D_L$, and two further rows of the same column are unusable.
 

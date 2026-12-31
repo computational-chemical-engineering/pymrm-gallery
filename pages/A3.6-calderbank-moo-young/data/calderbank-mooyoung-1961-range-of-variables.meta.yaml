@@ -1,5 +1,5 @@
 dataset_id: calderbank-mooyoung-1961-range-of-variables
-title: The two "This work" rows of Calderbank & Moo-Young's Range of Variables table - the two sides of the regime split
+title: Two of the five "This work" rows of Calderbank & Moo-Young's Range of Variables table - the two sides of the regime split
 status: complete
 
 source:
@@ -18,8 +18,8 @@ source:
 acquisition:
   method: table
   tool: >
-    pdftoppm -r 300 render of PDF page 5 (the landscape spread carrying journal
-    pages 42-43), rotated -90 degrees, then cropped row by row and column by
+    pdftoppm -r 300 render of PDF page 5 (the landscape table on journal
+    page 43), rotated -90 degrees, then cropped row by row and column by
     column and read at 2-4x nearest-neighbour zoom. 300 ppi is the scan's NATIVE
     resolution (pdfimages -list: CCITT-G4 bilevel, 300x300 ppi throughout).
     THE POWERS OF TEN IN THE D_L COLUMN WERE THE FIRST THING CROPPED, because
@@ -37,8 +37,8 @@ conditions:
     variable across the runs summarised by the row; nothing says the maximum
     viscosity went with the maximum diffusivity. Evaluating a correlation at the
     corners therefore gives a WINDOW that should bracket the printed k_L window,
-    and that is all it can do. No individual measurement is printed anywhere in
-    the article.
+    and that is all it can do. Four other rows of the table print one value per
+    column; they are in the single-points CSV.
   why_only_two_rows: >
     These two are the regime split. `this_work_large` is the unhindered-flow /
     eq. (2) data set, `this_work_small` the hindered-flow / eq. (1) one, and the

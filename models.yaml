@@ -2328,9 +2328,10 @@ models:
       reports two steps that do not close: eq. (6) cannot produce eq. (7)
       (-48.0 % <!-- claim: eq7_from_printed_eq6_rel_dev --> as printed), and eq. (9)
       meets Chilton-Colburn at Re = 4480 <!-- claim: pipe_cross_Re -->, not 10,000,
-      while the pipe chain itself reproduces. A printed table exponent is corrected
+      while the arithmetic of the pipe chain reproduces, from a printed Blasius constant that is
+      0.25 <!-- claim: blasius_printed_over_group --> of the one the friction factor gives. A printed table exponent is corrected
       from the paper's own correlation, with a control that passes. Nothing here
-      judges the three fitted constants: no figure is digitised.
+      tests the three fitted constants: no figure is digitised.
     section: A
     status: published
     page: pages/A3.6-calderbank-moo-young/
@@ -2373,16 +2374,17 @@ models:
           The penetration model behind the 1/2 exponent. Not on disk, not
           consulted. The page's mobile branch is checked against the closed form
           2 sqrt(D u_s / pi L), which it derives, and attributes nothing to Higbie
-          beyond the exponent Calderbank & Moo-Young attribute to him. A2.2/A3.3
+          beyond the exponent Calderbank & Moo-Young attribute to him. A3.2/A3.3
           own penetration and surface renewal as cases in their own right.
       - authors: ["Allen, H. S."]
         year: 1900
         container: "Phil. Mag. 50, 323 - this paper's reference [49]"
         note: >
           The free-rise velocity used in the note added in proof. Not on disk. The
-          page uses the equation EXACTLY as Calderbank & Moo-Young print it,
-          constant 1/4 included, and separately checks that 1/4 against the drag
-          law C_D = 10 Re^(-1/2) Allen is quoted for, which gives 0.2610 (+4.4 %).
+          page uses the equation with a power 1/3 on the property group and with mu_c;
+          the paper prints neither (p. 52), and the units close only with both. The
+          constant 1/4 is as printed; the page checks it against the drag law
+          C_D = 10 Re^(-1/2) Allen is quoted for, which gives 0.2610 <!-- claim: allen_quarter_from_drag_law --> (+4.4 % <!-- claim: allen_quarter_rel_dev -->).
       - authors: ["Friedlander, S. K."]
         year: 1957
         container: "AIChE J. 3, 43 - this paper's reference [50]"
@@ -2413,8 +2415,10 @@ models:
           The spherical-cap-bubble data and the theoretical
           K_L = 0.975 D^(1/2)(g/d)^(1/4) that the note added in proof says eq. (2)
           represents. Not on disk. The page uses only the equation as printed, and
-          shows that the two coincide at one diameter per liquid, none of which
-          falls inside the 0.20-0.80 cm the large-bubble runs covered.
+          shows that the two coincide at one diameter per liquid, which grows with the
+          viscosity: below the 0.20-0.80 cm of the large-bubble runs in water, inside it for
+          liquids of density 1 g/cm3 from 1.8 <!-- claim: baird_inside_visc_lo_cP --> to 14.3 <!-- claim: baird_inside_visc_hi_cP --> cP,
+          above it for more viscous liquids.
       - authors: ["Kolmogoroff, A. N."]
         year: 1941
         container: "C. R. Acad. Sci. USSR 30, 301 and later - this paper's reference [28]"
@@ -2437,9 +2441,10 @@ models:
         Transcribed from pdftoppm renders of the Elsevier scan at its NATIVE 300
         ppi (pdfimages -list: CCITT-G4 bilevel, 300x300 ppi, each page stored as a
         stack of 2250 x 115 px strips), with EVERY numeric cropped and re-read at
-        digit scale before being written down. Two CSVs: 33 printed constants,
-        exponents and stated results; and the two "This work" rows of the Range of
-        Variables table, which are the two sides of the regime split. NO FIGURE IS
+        digit scale before being written down. Three CSVs: 33 printed constants,
+        exponents and stated results; two of the five "This work" rows of the Range of
+        Variables table, which are the two sides of the regime split; and four
+        single-point rows of the same table. NO FIGURE IS
         DIGITISED - the paper's six figures are all scatter correlation plots, the
         route needs a maintainer review that is not available, and nothing this
         page claims needs one.

@@ -16,6 +16,7 @@ only ratios matter.
 """
 
 import numpy as np
+from scipy.sparse import eye_array
 from scipy.sparse.linalg import splu, spsolve
 from scipy.special import gamma as gammafn
 from pymrm import (compute_boundary_values, construct_coefficient_matrix, construct_div,
@@ -124,7 +125,17 @@ class BoundaryLayer:
     y_span : float
         Domain height in units of the smaller of the two layer thicknesses
         ``(9 D L / gdot)^(1/3)`` and ``sqrt(D L / u_s)``.
+
+    Attributes
+    ----------
+    k1 : float
+        First-order rate constant of a reaction ``-k1 c`` in the liquid (the
+        operator stays linear); zero unless set before ``run``.
+    u : ndarray
+        Cell-centre velocity; assign another profile before ``run``.
     """
+
+    k1 = 0.0
 
     def __init__(self, D=1e-9, u_s=0.0, gdot=1.0, L=1.0, n_y=400, stretch=6.0,
                  y_span=16.0):
@@ -178,6 +189,8 @@ class BoundaryLayer:
         div = construct_div(self.shape, self.y_f, nu=0)
         grad, grad_bc = construct_grad(self.shape, self.y_f, self.y_c, bc)
         A = self.D * (div @ grad)
+        if self.k1:
+            A = A - self.k1 * eye_array(self.n_y, format="csc")
         b = self.D * np.asarray((div @ grad_bc).todense()).ravel()
         U = construct_coefficient_matrix(self.u.reshape(-1, 1), self.shape)
         dx = self.L / n_x

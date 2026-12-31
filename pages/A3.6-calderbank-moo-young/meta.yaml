@@ -19,24 +19,25 @@ runtime_seconds: 35
 datasets:
   - calderbank-mooyoung-1961-printed-numbers.csv
   - calderbank-mooyoung-1961-range-of-variables.csv
+  - calderbank-mooyoung-1961-single-points.csv
 
 validation:
   - "THE PAPER'S OWN TWO THEORETICAL DERIVATIONS OF EQ. (1), REPRODUCED. Froessling's `0.552` with Allen's printed `1/4` gives 0.276000 <!-- claim: c28_value --> against the printed `0.28` (-1.43 % <!-- claim: c28_rel_dev -->); inverted, the paper's own `0.28` and `1/4` imply a Froessling coefficient of 0.5600 <!-- claim: froessling_implied_by_paper -->. Friedlander's `0.89` with Stokes' law gives 0.339599 <!-- claim: c34_value --> against the printed `0.34` (-0.12 % <!-- claim: c34_rel_dev -->). The two bracket the fitted `0.31`. Allen's drag law `C_D = 10 Re^(-1/2)` gives 0.2610 <!-- claim: allen_quarter_from_drag_law --> for his printed `1/4`."
-  - "THE PACKED-BED CHAIN, AND THE STEP THAT DOES NOT CLOSE. Eq. (5) applied to Chu's correlation reproduces the printed P/v as an exact identity (below 1e-12 <!-- claim: chu_identity_resid --> at exact rational points), and eq. (4) with it reproduces eq. (6)'s prefactor to -0.28 % <!-- claim: eq6_prefactor_rel_dev -->. The voidage group does not: the chain forces Sigma^-1, eq. (6) prints ((1-Sigma)/Sigma)^(1/3), and neither reading reaches eq. (7): -48.0 % <!-- claim: eq7_from_printed_eq6_rel_dev --> as printed and -5.7 % <!-- claim: eq7_from_sigma_inverse_rel_dev --> with Sigma^-1. Against Fallat's measured j-factor from Re = 100 to 10,000, eq. (7) is within 4.6 % <!-- claim: fallat_dev_printed_eq7 -->, the Sigma^-1 reading within 6.4 % <!-- claim: fallat_dev_sigma_inverse -->."
-  - "THE PIPE CHAIN IS THE CONTROL: `0.13 x 0.0396^(1/4)` gives 0.0579919 <!-- claim: eq9_prefactor_derived --> against the printed `0.058`, which localises the packed-bed problem to the voidage."
+  - "THE PACKED-BED CHAIN, AND THE STEP THAT DOES NOT CLOSE. Eq. (5) applied to Chu's correlation reproduces the printed P/v as an exact identity (below 1e-12 <!-- claim: chu_identity_resid --> at exact rational points), and eq. (4) with it reproduces eq. (6)'s prefactor to -0.28 % <!-- claim: eq6_prefactor_rel_dev -->. The voidage group does not: the chain forces Sigma^-1, eq. (6) prints ((1-Sigma)/Sigma)^(1/3), and neither reading reaches eq. (7): -48.0 % <!-- claim: eq7_from_printed_eq6_rel_dev --> as printed and -5.7 % <!-- claim: eq7_from_sigma_inverse_rel_dev --> with Sigma^-1. Against Fallat's measured j-factor from Re = 100 to 10,000 (a range chosen here; the paper does not print Fallat's), eq. (7) is within 4.6 % <!-- claim: fallat_dev_printed_eq7 -->, the Sigma^-1 reading within 6.4 % <!-- claim: fallat_dev_sigma_inverse -->."
+  - "THE PIPE CHAIN IS A CONTROL OF THE ARITHMETIC: `0.13 x 0.0396^(1/4)` gives 0.0579919 <!-- claim: eq9_prefactor_derived --> against the printed `0.058`, so the packed-bed problem lies in the voidage group. It does not show that eq. (9) is sound: the printed Blasius constant `0.0396` is 0.25 <!-- claim: blasius_printed_over_group --> of the 0.158 <!-- claim: blasius_group_constant --> that the Blasius friction factor gives for that group, and that value gives 0.082 <!-- claim: eq9_constant_blasius_group -->, 20 % <!-- claim: blasius_eq9_over_cc_hi --> to 54 % <!-- claim: blasius_eq9_over_cc_lo --> above Chilton-Colburn over 2000-20,000."
   - "A STATED RESULT THAT DOES NOT REPRODUCE: eq. (9) and Chilton-Colburn cross at Re = 4480 <!-- claim: pipe_cross_Re --> (a root over Re = 1 to 1e9), not 10,000; at 10,000 they differ by -8.5 % <!-- claim: pipe_dev_at_claimed_Re -->, and the largest deviation over 2000-20,000 is 15.2 % <!-- claim: pipe_maxdev_over_range --> against the stated `12 %`. The deviation changes sign inside the range, so the '+/-' is right about the shape."
-  - "A PRINTED TABLE EXPONENT PROVED WRONG, WITH A CONTROL: the small-bubble row's D_L x 10^-4 puts eq. (1) 21.2 <!-- claim: eq1_window_hi_printed_exponent --> times above the row's own k_L ceiling, x 10^-5 still 4.56 <!-- claim: eq1_window_hi_exponent_5 --> times, x 10^-6 at 0.983 <!-- claim: eq1_window_hi_over_printed --> of it. The control, eq. (2) on the large-bubble row as printed, reaches 0.896 <!-- claim: eq2_window_hi_over_printed --> of its printed ceiling with no adjustment."
+  - "A PRINTED TABLE EXPONENT PROVED WRONG, WITH A CONTROL: the small-bubble row's D_L x 10^-4 puts eq. (1) 21.2 <!-- claim: eq1_window_hi_printed_exponent --> times above the row's own k_L ceiling, x 10^-5 still 4.56 <!-- claim: eq1_window_hi_exponent_5 --> times, x 10^-6 at 0.983 <!-- claim: eq1_window_hi_over_printed --> of it and at 0.64 <!-- claim: eq1_window_lo_over_printed --> of its floor. The control, eq. (2) on the large-bubble row as printed, reaches 0.896 <!-- claim: eq2_window_hi_over_printed --> of its printed ceiling with no adjustment."
   - "THE STAGNANT FLOOR, WITH pymrm: the sphere in a shell of 1e4 radii, one sparse solve, gives the floor Sh (1 - R/R_inf) to -3.34e-5 <!-- claim: sh_stagnant_rel_dev --> at 800 cells, second order on nested geometric cells, Richardson limit below 1e-6 <!-- claim: sh_richardson_rel_dev --> from the printed `2.0`."
   - "THE REGIME SPLIT AS A LINEAR MARCH, AGAINST TWO CLOSED FORMS: u(y) dc/dx = D d2c/dy2, backward Euler on one factorised operator, surface flux read with compute_boundary_values. At 800 cells and 800 steps the rigid limit is -1.43e-4 <!-- claim: leveque_rel_err_raw --> from Leveque and the mobile limit -1.60e-4 <!-- claim: higbie_rel_err_raw --> from Higbie; the step ladder is first order, the cell ladder second order, and the two-axis limit is below 1e-7 <!-- claim: leveque_rel_err_xy_extrap --> from each closed form. The exponents come back as 2/3 and 1/2 to round-off, fixed by dimensional analysis, so they test the implementation."
   - "A DEFECT-INJECTION TABLE: the paper's algebra is one function of the printed-number dictionary, rerun under every mis-read constant; the solver claims have rows through call arguments (geometry code, outer and interface conditions, velocity profile, flux read, far field, ladder). Every claim fails at least one row."
 
 adds: >
-  The transition as a number. The paper describes it three times (Fig. 3's
-  intermediate bubbles, the decline of large-bubble coefficients in deep pools,
-  surface-active agents) and models it nowhere. Written as u(y) = u_s + gdot*y,
+  The transition as a number. The paper describes it in several places (Fig. 3's
+  intermediate bubbles, the froths of Fig. 4, deep pools, surface-active agents,
+  high gas rates) and models it nowhere. Written as u(y) = u_s + gdot*y,
   one group Lambda = u_s/(gdot*delta_Leveque) controls it, the exponent falls at
   every step of the scan from 2/3 to 1/2, halfway at Lambda = 0.2721 <!-- claim: lambda_half -->
-  and within `10 %` of the mobile end by Lambda = 1.507 <!-- claim: lambda_within_10pct_mobile -->.
+  and within `10 %` of the mobile end by Lambda = 1.51 <!-- claim: lambda_within_10pct_mobile -->.
   pymrm supplies the operators of the two linear problems and the flux reads; the
   paper's algebra uses only its `find_roots`, for one crossing. The boundary layer does not predict `0.31` or
   `0.42`, which absorb bubble shape, slip velocity and swarm hindrance.
@@ -53,9 +54,10 @@ agreement: >
   three fitted constants.
 
 caveats: >
-  TIER 6: the paper contains no individual measurement. Several hundred k_L values
-  appear only as points on Figs 1, 2 and 6, where the three fitted constants come
-  from; no figure is digitised here, so this page cannot say whether they are good.
+  TIER 6: nearly all measurements appear only as points on Figs 1, 2 and 6, where the
+  three fitted constants come from; no figure is digitised here, so this page cannot say
+  whether they are good. The Range of Variables table (p. 43) prints four single points of
+  the eq. (1) data; they imply constants of 0.21 <!-- claim: single_point_const_min --> to 0.51 <!-- claim: single_point_const_max --> around the fitted 0.31.
 
   THE CORNER-EVALUATION CHECKS ARE GOODNESS OF FIT, NOT VALIDATION: eq. (2)'s
   constant was fitted to the large-bubble runs whose k_L range it is compared

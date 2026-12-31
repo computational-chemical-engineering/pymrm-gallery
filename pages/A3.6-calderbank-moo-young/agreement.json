@@ -58,18 +58,18 @@
     },
     "crossover_Sc": {
       "kind": "value",
-      "value": 6.184798848175144,
+      "value": 0.1616867459311235,
       "rtol": 1e-06
     },
     "data_sc_min_over_crossover": {
       "kind": "value",
-      "value": 17.12124351126758,
+      "value": 654.9173003513986,
       "rtol": 1e-06
     },
     "data_sc_windows_above_crossover": {
       "kind": "exact",
       "value": 2,
-      "margin": 16.12124351126758,
+      "margin": 653.9173003513986,
       "min_margin": 1.0,
       "note": "data sets whose lowest Schmidt number exceeds N_Sc*; margin relative"
     },
@@ -96,6 +96,11 @@
     "eq1_window_hi_over_printed": {
       "kind": "value",
       "value": 0.9832362454385379,
+      "rtol": 1e-06
+    },
+    "eq1_window_lo_over_printed": {
+      "kind": "value",
+      "value": 0.6368990863082102,
       "rtol": 1e-06
     },
     "eq1_window_hi_printed_exponent": {
@@ -205,6 +210,41 @@
       "value": 32.335037288610344,
       "rtol": 1e-06
     },
+    "blasius_group_constant": {
+      "kind": "value",
+      "value": 0.1582,
+      "rtol": 1e-06
+    },
+    "blasius_printed_over_group": {
+      "kind": "value",
+      "value": 0.2503160556257901,
+      "rtol": 1e-06
+    },
+    "eq9_constant_blasius_group": {
+      "kind": "value",
+      "value": 0.08198699560818627,
+      "rtol": 1e-06
+    },
+    "blasius_eq9_over_cc_lo": {
+      "kind": "value",
+      "value": 0.5449123202076342,
+      "rtol": 1e-06
+    },
+    "blasius_eq9_over_cc_hi": {
+      "kind": "value",
+      "value": 0.1992337340053183,
+      "rtol": 1e-06
+    },
+    "single_point_const_min": {
+      "kind": "value",
+      "value": 0.2115724734249093,
+      "rtol": 1e-06
+    },
+    "single_point_const_max": {
+      "kind": "value",
+      "value": 0.50612881991045,
+      "rtol": 1e-06
+    },
     "pipe_deviation_changes_sign_in_range": {
       "kind": "exact",
       "value": true,
@@ -253,6 +293,16 @@
     "baird_ratio_at_5cm": {
       "kind": "value",
       "value": 2.4639180536801306,
+      "rtol": 1e-06
+    },
+    "baird_inside_visc_lo_cP": {
+      "kind": "value",
+      "value": 1.7899773905763967,
+      "rtol": 1e-06
+    },
+    "baird_inside_visc_hi_cP": {
+      "kind": "value",
+      "value": 14.319819124425429,
       "rtol": 1e-06
     },
     "n_baird_crossings_inside_row": {
@@ -411,6 +461,22 @@
       "basis": "identity",
       "note": "the grid scales with the one layer thickness: self-similar discrete problem"
     },
+    "exp_reaction_rigid": {
+      "kind": "bound",
+      "value": 0.5000071669594899,
+      "min": 0.499,
+      "max": 0.501,
+      "basis": "chosen",
+      "note": "rigid wall with a fast first-order reaction: the exponent tends to 1/2 as the rate grows"
+    },
+    "exp_profile_y2": {
+      "kind": "bound",
+      "value": 0.7500000000470124,
+      "min": 0.7499,
+      "max": 0.7501,
+      "basis": "theory",
+      "note": "u = B y^2: the layer thickness goes as (D L / B)^(1/4), so k goes as D^(3/4)"
+    },
     "exp_mobile": {
       "kind": "bound",
       "value": 0.500000000014999,
@@ -449,6 +515,20 @@
       "max": 0.0001,
       "basis": "chosen",
       "note": "keeps the four printed digits: Richardson estimate of the difference truncation"
+    },
+    "lambda_10pct_grid_effect": {
+      "kind": "bound",
+      "value": 7.898459143762526e-05,
+      "max": 0.0003,
+      "basis": "chosen",
+      "note": "keeps the three printed digits: 400 to 800 cells and steps"
+    },
+    "lambda_10pct_fd_effect": {
+      "kind": "bound",
+      "value": 0.0003686490886517883,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "keeps the three printed digits: Richardson estimate of the difference truncation"
     },
     "printed_rows_unread": {
       "kind": "exact",
@@ -493,30 +573,35 @@
       "printed 0.34 read as 0.43"
     ],
     "theory_brackets_fitted": [
+      "eq. (1) constant 0.31 read as 3.1",
       "eqs (1) and (2) constants swapped",
       "Allen's 1/4 read as 1/2",
       "Stokes' 18 read as 24"
     ],
     "crossover_Sc": [
+      "eq. (1) constant 0.31 read as 3.1",
       "eqs (1) and (2) constants swapped"
     ],
     "data_sc_min_over_crossover": [
+      "eq. (1) constant 0.31 read as 3.1",
       "eqs (1) and (2) constants swapped",
       "small-bubble D exponent left at the printed -4"
     ],
     "data_sc_windows_above_crossover": [
       "eq. (1) Schmidt exponent 2/3 read as 1/2",
       "eq. (2) Schmidt exponent 1/2 read as 2/3",
-      "small-bubble D exponent left at the printed -4"
+      "eq. (1) constant 0.31 read as 3.1"
     ],
     "eq2_over_eq1_large_row_sc_min": [
       "eq. (1) Schmidt exponent 2/3 read as 1/2",
       "eq. (2) Schmidt exponent 1/2 read as 2/3",
+      "eq. (1) constant 0.31 read as 3.1",
       "eqs (1) and (2) constants swapped"
     ],
     "eq2_over_eq1_large_row_sc_max": [
       "eq. (1) Schmidt exponent 2/3 read as 1/2",
       "eq. (2) Schmidt exponent 1/2 read as 2/3",
+      "eq. (1) constant 0.31 read as 3.1",
       "eqs (1) and (2) constants swapped"
     ],
     "eq2_window_lo_over_printed": [
@@ -531,17 +616,27 @@
     ],
     "eq1_window_hi_over_printed": [
       "eq. (1) Schmidt exponent 2/3 read as 1/2",
+      "eq. (1) constant 0.31 read as 3.1",
+      "eqs (1) and (2) constants swapped",
+      "gravity in SI (9.81) in CGS formulas",
+      "small-bubble D exponent left at the printed -4"
+    ],
+    "eq1_window_lo_over_printed": [
+      "eq. (1) Schmidt exponent 2/3 read as 1/2",
+      "eq. (1) constant 0.31 read as 3.1",
       "eqs (1) and (2) constants swapped",
       "gravity in SI (9.81) in CGS formulas",
       "small-bubble D exponent left at the printed -4"
     ],
     "eq1_window_hi_printed_exponent": [
       "eq. (1) Schmidt exponent 2/3 read as 1/2",
+      "eq. (1) constant 0.31 read as 3.1",
       "eqs (1) and (2) constants swapped",
       "gravity in SI (9.81) in CGS formulas"
     ],
     "eq1_window_hi_exponent_5": [
       "eq. (1) Schmidt exponent 2/3 read as 1/2",
+      "eq. (1) constant 0.31 read as 3.1",
       "eqs (1) and (2) constants swapped",
       "gravity in SI (9.81) in CGS formulas"
     ],
@@ -651,7 +746,44 @@
     "eq10_implied_const": [
       "eq. (4) constant 0.13 read as 0.18",
       "eq. (4) power 1/4 read as 1/3",
+      "eq. (1) constant 0.31 read as 3.1",
       "eqs (1) and (2) constants swapped"
+    ],
+    "blasius_group_constant": [
+      "Blasius friction factor 0.0791 read as 0.0396"
+    ],
+    "blasius_printed_over_group": [
+      "Blasius 0.0396 read as 0.396",
+      "Blasius friction factor 0.0791 read as 0.0396"
+    ],
+    "eq9_constant_blasius_group": [
+      "Blasius friction factor 0.0791 read as 0.0396",
+      "eq. (4) constant 0.13 read as 0.18"
+    ],
+    "blasius_eq9_over_cc_lo": [
+      "Blasius friction factor 0.0791 read as 0.0396",
+      "eq. (4) constant 0.13 read as 0.18",
+      "eq. (9) exponent -0.31 read as -0.25",
+      "Chilton-Colburn 0.023 read as 0.032",
+      "Chilton-Colburn exponent -0.20 read as -0.31",
+      "stated range 2000-20,000 read as 200-20,000"
+    ],
+    "blasius_eq9_over_cc_hi": [
+      "Blasius friction factor 0.0791 read as 0.0396",
+      "eq. (4) constant 0.13 read as 0.18",
+      "eq. (9) exponent -0.31 read as -0.25",
+      "Chilton-Colburn 0.023 read as 0.032",
+      "Chilton-Colburn exponent -0.20 read as -0.31"
+    ],
+    "single_point_const_min": [
+      "eq. (1) Schmidt exponent 2/3 read as 1/2",
+      "gravity in SI (9.81) in CGS formulas",
+      "single-point viscosities in cP entered as poise"
+    ],
+    "single_point_const_max": [
+      "eq. (1) Schmidt exponent 2/3 read as 1/2",
+      "gravity in SI (9.81) in CGS formulas",
+      "single-point viscosities in cP entered as poise"
     ],
     "pipe_deviation_changes_sign_in_range": [
       "Blasius 0.0396 read as 0.396",
@@ -672,6 +804,7 @@
     ],
     "ra_form_resid": [
       "eq. (1) Schmidt exponent 2/3 read as 1/2",
+      "eq. (1) constant 0.31 read as 3.1",
       "eqs (1) and (2) constants swapped",
       "page 44's 0.31 read as 0.13"
     ],
@@ -692,6 +825,18 @@
       "Baird's largest bubble 5 cm read as 15 cm",
       "gravity in SI (9.81) in CGS formulas",
       "water viscosity 1 cP entered as 1 poise"
+    ],
+    "baird_inside_visc_lo_cP": [
+      "eq. (2) Schmidt exponent 1/2 read as 2/3",
+      "eqs (1) and (2) constants swapped",
+      "Baird's 0.975 read as 0.75",
+      "gravity in SI (9.81) in CGS formulas"
+    ],
+    "baird_inside_visc_hi_cP": [
+      "eq. (2) Schmidt exponent 1/2 read as 2/3",
+      "eqs (1) and (2) constants swapped",
+      "Baird's 0.975 read as 0.75",
+      "gravity in SI (9.81) in CGS formulas"
     ],
     "n_baird_crossings_inside_row": [
       "eqs (1) and (2) constants swapped",
@@ -794,6 +939,12 @@
     "exp_mobile": [
       "mobile exponent from the rigid profile"
     ],
+    "exp_reaction_rigid": [
+      "reaction rate left at zero"
+    ],
+    "exp_profile_y2": [
+      "velocity profile u = B y read as the y^2 case"
+    ],
     "transition_steps_decreasing": [
       "transition scanned with the far field at half a layer thickness"
     ],
@@ -806,7 +957,13 @@
     "lambda_half_grid_effect": [
       "grid effect measured from 50 to 100 cells"
     ],
+    "lambda_10pct_grid_effect": [
+      "grid effect measured from 50 to 100 cells"
+    ],
     "lambda_half_fd_effect": [
+      "difference step ln 2 instead of ln 1.15"
+    ],
+    "lambda_10pct_fd_effect": [
       "difference step ln 2 instead of ln 1.15"
     ]
   },
