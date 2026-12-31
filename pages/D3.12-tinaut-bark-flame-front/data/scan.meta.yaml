@@ -1,0 +1,45 @@
+dataset_id: scan
+title: "Refits of the page model for other inputs, conditions and wall models"
+status: complete
+source:
+  authors: ["Tinaut, F. V.", "Melgar, A.", "Pérez, J. F.", "Horrillo, A."]
+  year: 2008
+  title: "Effect of biomass particle size and air superficial velocity on the gasification process in a downdraft fixed bed gasifier. An experimental and modelling study"
+  container: "Fuel Processing Technology 89, 1076-1089"
+  doi: 10.1016/j.fuproc.2008.04.010
+  access: "Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is stored in this repository."
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed with the page's own model (make_scan.py and model.py in this directory)
+  resolution: "150 cells, bed 0.30 m"
+  operator: "Claude Opus 5.6 (assisted), builder of the page"
+  date: 2026-12-31
+  estimated_error: "grid error as on the page; a blank means that the solver found no fit, which is no proof that there is none"
+conditions: >
+  Kinds: closure (one input changed), together (several), lowest (no heat loss, zeta 0.02, the mixing length meets the speed), edge (zeta 0.02, wall and mixing length meet speed and temperature), mean bed (other target temperature), tube (a tube that stores heat), condition (other conditions of the paper).
+columns:
+  - {name: kind, unit: "-", description: "group of rows"}
+  - {name: label, unit: "-", description: "what is changed"}
+  - {name: condition, unit: "-", description: "Table 7 of the paper"}
+  - {name: mixing_over_dp, unit: "-", description: "mixing length of the gas flame over the particle size"}
+  - {name: speed_mm_min, unit: "mm/min", description: "speed that is met"}
+  - {name: target_K, unit: "K", description: "bed temperature 145 mm behind the front that is met"}
+  - {name: zeta_no_wall, unit: "-", description: "zeta of the fit without heat loss"}
+  - {name: T145_no_wall_K, unit: "K", description: "its bed temperature 145 mm behind the front"}
+  - {name: Tmax_no_wall_K, unit: "K", description: "its highest bed temperature, bed 0.30 m"}
+  - {name: char_gone_no_wall, unit: "-", description: "its share of the char gone at 240 mm"}
+  - {name: zeta, unit: "-", description: "zeta of the fit to speed and temperature"}
+  - {name: wall_W_m2_K, unit: "W/m2/K", description: "its wall coefficient (with a tube: given, bed to tube)"}
+  - {name: outer_W_m2_K, unit: "W/m2/K", description: "fitted coefficient from the tube to the room"}
+  - {name: wall_share, unit: "-", description: "heat to the wall up to 60 mm over the heat the oxygen can release"}
+  - {name: Tgas145_K, unit: "K", description: "gas temperature 145 mm behind the front"}
+  - {name: T240_K, unit: "K", description: "bed temperature 240 mm behind the front"}
+  - {name: char_gone, unit: "-", description: "share of the char gone at 240 mm"}
+  - {name: speed_wall_removed_mm_min, unit: "mm/min", description: "speed at the same zeta without heat loss"}
+  - {name: rms_T145_others_K, unit: "K", description: "rms error of the bed temperature at the other seven conditions"}
+  - {name: rms_ln_speed_others, unit: "-", description: "rms error of the logarithm of the speed at the other conditions"}
+  - {name: others_burning, unit: "-", description: "number of the eight other conditions with a front"}
+use: "Table and figure of the page; three rows are computed again on the page."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

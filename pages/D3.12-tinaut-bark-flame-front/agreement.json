@@ -1,0 +1,799 @@
+{
+  "page": "D3.12",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_speed_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "the speed is fitted, so this is small by construction"
+    },
+    "c1_share_from_none": {
+      "kind": "bound",
+      "value": 0.2661871393680359,
+      "min": 0.2,
+      "basis": "chosen",
+      "note": "rule set with the planning values known"
+    },
+    "c1_share_strong_minus_both": {
+      "kind": "bound",
+      "value": 0.16326945221864836,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "rule set with the planning values known"
+    },
+    "c2_none_above_band": {
+      "kind": "bound",
+      "value": 218.5489225929307,
+      "min": 100.0,
+      "basis": "chosen",
+      "unit": "K",
+      "note": "rule set with the planning values known"
+    },
+    "c2_strong_below_band": {
+      "kind": "bound",
+      "value": 219.39062180948122,
+      "min": 100.0,
+      "basis": "chosen",
+      "unit": "K",
+      "note": "rule set with the planning values known"
+    },
+    "T145_none": {
+      "kind": "value",
+      "value": 1141.5489225929307,
+      "rtol": 0.01
+    },
+    "T145_strong": {
+      "kind": "value",
+      "value": 656.6093781905188,
+      "rtol": 0.01
+    },
+    "T240_both": {
+      "kind": "value",
+      "value": 692.3907793275741,
+      "rtol": 0.01
+    },
+    "share_strong": {
+      "kind": "value",
+      "value": 0.42945659158668426,
+      "rtol": 0.01
+    },
+    "share_both": {
+      "kind": "value",
+      "value": 0.2661871393680359,
+      "rtol": 0.01
+    },
+    "c6_share_quarter": {
+      "kind": "bound",
+      "value": 0.2661871393680359,
+      "min": 0.2,
+      "max": 0.3,
+      "basis": "chosen",
+      "note": "base inputs, 898 K"
+    },
+    "zeta_none": {
+      "kind": "value",
+      "value": 0.1059822178729923,
+      "rtol": 0.01
+    },
+    "zeta_both": {
+      "kind": "value",
+      "value": 0.2895088894648783,
+      "rtol": 0.01
+    },
+    "wall_both": {
+      "kind": "value",
+      "value": 18.06073653045883,
+      "rtol": 0.01
+    },
+    "wall_strong": {
+      "kind": "value",
+      "value": 31.810720668825386,
+      "rtol": 0.01
+    },
+    "distances_in_band": {
+      "kind": "exact",
+      "value": 1,
+      "note": "of the nine distances read in Fig. 5 for C5"
+    },
+    "Tgas145_both": {
+      "kind": "value",
+      "value": 986.7436616854153,
+      "rtol": 0.01
+    },
+    "Tgas145_none": {
+      "kind": "value",
+      "value": 1772.3328785203748,
+      "rtol": 0.01
+    },
+    "c3_ratio_to_none": {
+      "kind": "bound",
+      "value": 0.34614076383159725,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "rms of Ts at 145 mm, conditions where all three burn"
+    },
+    "c3_ratio_to_strong": {
+      "kind": "bound",
+      "value": 0.2631620634394735,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "rms of Ts at 145 mm, conditions where all three burn"
+    },
+    "rms_T_none": {
+      "kind": "value",
+      "value": 229.548624269022,
+      "rtol": 0.01
+    },
+    "rms_T_strong": {
+      "kind": "value",
+      "value": 286.0843151487554,
+      "rtol": 0.01
+    },
+    "rms_T_both": {
+      "kind": "value",
+      "value": 69.90867014576222,
+      "rtol": 0.01
+    },
+    "c4_both_minus_none": {
+      "kind": "bound",
+      "value": 0.11101165774768376,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "rms ln V, conditions where all three burn"
+    },
+    "c4_strong_minus_none": {
+      "kind": "bound",
+      "value": 0.2665220157409591,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "rms ln V, conditions where all three burn"
+    },
+    "rms_lnV_none": {
+      "kind": "value",
+      "value": 0.09990351601297992,
+      "rtol": 0.01
+    },
+    "rms_lnV_strong": {
+      "kind": "value",
+      "value": 0.3701489498140551,
+      "rtol": 0.01
+    },
+    "rms_lnV_both": {
+      "kind": "value",
+      "value": 0.3033534899570549,
+      "rtol": 0.01
+    },
+    "share_low": {
+      "kind": "value",
+      "value": 0.0586,
+      "rtol": 0.01
+    },
+    "share_high": {
+      "kind": "value",
+      "value": 0.4758,
+      "rtol": 0.01
+    },
+    "share_high_cold": {
+      "kind": "value",
+      "value": 0.288,
+      "rtol": 0.01
+    },
+    "T145_no_wall_low": {
+      "kind": "value",
+      "value": 963.52,
+      "rtol": 0.01
+    },
+    "no_wall_above_band_low": {
+      "kind": "bound",
+      "value": 40.51999999999998,
+      "min": 0.0,
+      "basis": "chosen",
+      "unit": "K",
+      "note": "fits without wall loss with zeta of at least 0.02"
+    },
+    "T145_co2_2dp": {
+      "kind": "value",
+      "value": 842.53,
+      "rtol": 0.01
+    },
+    "share_cond_low": {
+      "kind": "value",
+      "value": 0.1256,
+      "rtol": 0.01
+    },
+    "share_cond_high": {
+      "kind": "value",
+      "value": 0.2966,
+      "rtol": 0.01
+    },
+    "conditions_above_50K": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.435,
+      "min_margin": 0.2,
+      "note": "fit without wall loss above the band of its own condition by more than 50 K"
+    },
+    "char_low": {
+      "kind": "value",
+      "value": 0.1095,
+      "rtol": 0.01
+    },
+    "char_high": {
+      "kind": "value",
+      "value": 0.6526,
+      "rtol": 0.01
+    },
+    "bare_low": {
+      "kind": "value",
+      "value": 15.935,
+      "rtol": 0.01
+    },
+    "bare_high": {
+      "kind": "value",
+      "value": 20.153,
+      "rtol": 0.01
+    },
+    "share_hot_bed": {
+      "kind": "value",
+      "value": 0.1435,
+      "rtol": 0.01
+    },
+    "share_slow_44": {
+      "kind": "value",
+      "value": 0.1322,
+      "rtol": 0.01
+    },
+    "T240_slow_44": {
+      "kind": "value",
+      "value": 812.26,
+      "rtol": 0.01
+    },
+    "T145_no_wall_44": {
+      "kind": "value",
+      "value": 922.14,
+      "rtol": 0.01
+    },
+    "Tgas_low": {
+      "kind": "value",
+      "value": 953.8,
+      "rtol": 0.01
+    },
+    "Tgas_high": {
+      "kind": "value",
+      "value": 1679.4,
+      "rtol": 0.01
+    },
+    "rms_T_base": {
+      "kind": "value",
+      "value": 69.2,
+      "rtol": 0.01
+    },
+    "rms_T_edge": {
+      "kind": "value",
+      "value": 118.3,
+      "rtol": 0.01
+    },
+    "rms_T_edge_co2": {
+      "kind": "value",
+      "value": 137.3,
+      "rtol": 0.01
+    },
+    "rms_T_no_exchange": {
+      "kind": "value",
+      "value": 63.9,
+      "rtol": 0.01
+    },
+    "c9_left_low": {
+      "kind": "bound",
+      "value": 0.4282553856758077,
+      "min": 0.42,
+      "basis": "chosen",
+      "note": "nine conditions"
+    },
+    "c9_left_high": {
+      "kind": "bound",
+      "value": 0.5638386919953664,
+      "max": 0.58,
+      "basis": "chosen",
+      "note": "nine conditions"
+    },
+    "c7_char_differs": {
+      "kind": "bound",
+      "value": 0.22800910972587707,
+      "min": 0.2,
+      "basis": "chosen",
+      "note": "mixing length 0.5 and 2 dp, both refitted"
+    },
+    "c7_share_differs": {
+      "kind": "bound",
+      "value": 0.04743247256320213,
+      "max": 0.08,
+      "basis": "chosen",
+      "note": "mixing length 0.5 and 2 dp, both refitted"
+    },
+    "speed_fig4": {
+      "kind": "value",
+      "value": 13.548387096774194,
+      "rtol": 0.01
+    },
+    "slope_fig4": {
+      "kind": "value",
+      "value": 691.9307194193242,
+      "rtol": 0.01
+    },
+    "T145_fig4": {
+      "kind": "value",
+      "value": 904.9759797724399,
+      "rtol": 0.01
+    },
+    "T240_fig4": {
+      "kind": "value",
+      "value": 818.9224489795919,
+      "rtol": 0.01
+    },
+    "peaks_mean": {
+      "kind": "value",
+      "value": 1032.375,
+      "rtol": 0.01
+    },
+    "left_C5_mean_peak": {
+      "kind": "value",
+      "value": 0.5451910008839753,
+      "rtol": 0.01
+    },
+    "paper_left_share": {
+      "kind": "value",
+      "value": 0.3889411896045889,
+      "rtol": 0.01
+    },
+    "paper_char_burnt": {
+      "kind": "value",
+      "value": 0.6613024984553598,
+      "rtol": 0.01
+    },
+    "bare_both": {
+      "kind": "value",
+      "value": 18.483861025698502,
+      "rtol": 0.01
+    },
+    "bare_strong": {
+      "kind": "value",
+      "value": 21.520657412694327,
+      "rtol": 0.01
+    },
+    "c5_cooling_over_slope": {
+      "kind": "bound",
+      "value": 0.1403398446092193,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "12 % CO2 and 12 % steam, 900 K"
+    },
+    "cooling_900": {
+      "kind": "value",
+      "value": 97.10544964365327,
+      "rtol": 0.01
+    },
+    "cooling_900_gas": {
+      "kind": "value",
+      "value": 140.11270994501112,
+      "rtol": 0.01
+    },
+    "T145_gasification_3": {
+      "kind": "value",
+      "value": 1090.1016077005286,
+      "rtol": 0.01
+    },
+    "T145_gasification_30": {
+      "kind": "value",
+      "value": 1336.6167998477997,
+      "rtol": 0.01
+    },
+    "share_tube": {
+      "kind": "value",
+      "value": 0.40132963051134607,
+      "rtol": 0.01
+    },
+    "T240_tube": {
+      "kind": "value",
+      "value": 825.629785386508,
+      "rtol": 0.01
+    },
+    "c8_check_speed": {
+      "kind": "bound",
+      "value": 0.0029118236336133085,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "same scheme and closures as the page"
+    },
+    "c8_check_T145": {
+      "kind": "bound",
+      "value": 0.0007113276756841591,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "same scheme and closures as the page"
+    },
+    "c8_halved_speed": {
+      "kind": "value",
+      "value": 0.007881697011132727,
+      "rtol": 0.01
+    },
+    "c8_halved_T145": {
+      "kind": "value",
+      "value": 0.0020949099195934906,
+      "rtol": 0.01
+    },
+    "c8_long_speed": {
+      "kind": "bound",
+      "value": 0.001871632964719483,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "bed 0.60 m, three fits"
+    },
+    "c8_long_T145": {
+      "kind": "bound",
+      "value": 0.004095511116235517,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "bed 0.60 m, three fits"
+    },
+    "Tmax_none_long": {
+      "kind": "value",
+      "value": 1352.534049073514,
+      "rtol": 0.01
+    },
+    "share_finest": {
+      "kind": "value",
+      "value": 0.2682849357266456,
+      "rtol": 0.01
+    },
+    "c8_elements": {
+      "kind": "bound",
+      "value": 4.440892098500626e-16,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "holds by construction in a conservative scheme"
+    },
+    "c8_heat": {
+      "kind": "bound",
+      "value": 1.1155782320942606e-15,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "holds by construction in a conservative scheme"
+    },
+    "jacobian_gap": {
+      "kind": "bound",
+      "value": 6.920585746148615e-06,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "forward differences in NumJac"
+    },
+    "scan_live_gap": {
+      "kind": "bound",
+      "value": 0.0002071901058785519,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "three stored fits repeated; the void fraction, C10 and mixing rows"
+    }
+  },
+  "quoted": {
+    "share_strong": [
+      "43 %"
+    ],
+    "T145_none": [
+      "1142"
+    ],
+    "T145_strong": [
+      "657"
+    ],
+    "share_low": [
+      "6 %"
+    ],
+    "share_high": [
+      "48 %"
+    ],
+    "T145_co2_2dp": [
+      "843"
+    ],
+    "T145_no_wall_44": [
+      "922"
+    ],
+    "rms_T_base": [
+      "69"
+    ],
+    "rms_T_edge": [
+      "118"
+    ],
+    "rms_T_edge_co2": [
+      "137"
+    ],
+    "rms_T_no_exchange": [
+      "64"
+    ],
+    "Tgas_low": [
+      "954"
+    ],
+    "Tgas_high": [
+      "1679"
+    ],
+    "conditions_above_50K": [
+      "6"
+    ],
+    "bare_low": [
+      "16"
+    ],
+    "bare_high": [
+      "20"
+    ]
+  },
+  "breaks": {
+    "c1_speed_gap": [
+      "strong fit given the wall coefficient of the fit to speed and temperature"
+    ],
+    "c1_share_strong_minus_both": [
+      "strong fit given the wall coefficient of the fit to speed and temperature"
+    ],
+    "c2_strong_below_band": [
+      "strong fit given the wall coefficient of the fit to speed and temperature"
+    ],
+    "T145_strong": [
+      "strong fit given the wall coefficient of the fit to speed and temperature"
+    ],
+    "share_strong": [
+      "strong fit given the wall coefficient of the fit to speed and temperature"
+    ],
+    "wall_strong": [
+      "strong fit given the wall coefficient of the fit to speed and temperature"
+    ],
+    "c1_share_from_none": [
+      "fit without wall loss given the constants of the fit to speed and temperature",
+      "fit to 1043 K instead of 898 K"
+    ],
+    "c2_none_above_band": [
+      "fit without wall loss given the constants of the fit to speed and temperature"
+    ],
+    "T145_none": [
+      "fit without wall loss given the constants of the fit to speed and temperature"
+    ],
+    "zeta_none": [
+      "fit without wall loss given the constants of the fit to speed and temperature"
+    ],
+    "Tgas145_none": [
+      "fit without wall loss given the constants of the fit to speed and temperature"
+    ],
+    "c6_share_quarter": [
+      "fit to 1043 K instead of 898 K"
+    ],
+    "share_both": [
+      "fit to 1043 K instead of 898 K"
+    ],
+    "T240_both": [
+      "fit to 1043 K instead of 898 K"
+    ],
+    "zeta_both": [
+      "fit to 1043 K instead of 898 K"
+    ],
+    "distances_in_band": [
+      "fit to 1043 K instead of 898 K"
+    ],
+    "wall_both": [
+      "fit to 1043 K instead of 898 K"
+    ],
+    "Tgas145_both": [
+      "fit to 1043 K instead of 898 K"
+    ],
+    "share_finest": [
+      "fit to 1043 K instead of 898 K"
+    ],
+    "bare_both": [
+      "fit to 1043 K instead of 898 K"
+    ],
+    "c3_ratio_to_none": [
+      "nine conditions: wall taken away from the fit to speed and temperature"
+    ],
+    "c3_ratio_to_strong": [
+      "nine conditions: wall taken away from the fit to speed and temperature"
+    ],
+    "rms_T_both": [
+      "nine conditions: wall taken away from the fit to speed and temperature"
+    ],
+    "rms_lnV_both": [
+      "nine conditions: wall taken away from the fit to speed and temperature",
+      "speeds of the paper's model used as measured"
+    ],
+    "c4_both_minus_none": [
+      "nine conditions: that front used as the fit without wall loss"
+    ],
+    "rms_T_none": [
+      "nine conditions: that front used as the fit without wall loss"
+    ],
+    "rms_lnV_none": [
+      "nine conditions: that front used as the fit without wall loss",
+      "speeds of the paper's model used as measured"
+    ],
+    "c4_strong_minus_none": [
+      "nine conditions: fit without wall loss and strong fit exchanged"
+    ],
+    "rms_T_strong": [
+      "nine conditions: fit without wall loss and strong fit exchanged"
+    ],
+    "rms_lnV_strong": [
+      "nine conditions: fit without wall loss and strong fit exchanged",
+      "speeds of the paper's model used as measured"
+    ],
+    "bare_strong": [
+      "strong fit with zeta 0.29 before the wall is taken away"
+    ],
+    "c5_cooling_over_slope": [
+      "bound on gasification at 1050 K instead of 900 K"
+    ],
+    "cooling_900": [
+      "bound on gasification at 1050 K instead of 900 K"
+    ],
+    "cooling_900_gas": [
+      "bound on gasification at 1050 K instead of 900 K"
+    ],
+    "T145_gasification_3": [
+      "gasification rates half of the factor named"
+    ],
+    "T145_gasification_30": [
+      "gasification rates half of the factor named"
+    ],
+    "c7_char_differs": [
+      "char does not burn with oxygen, mixing length 0.5 and 2 dp"
+    ],
+    "c7_share_differs": [
+      "mixing length 3 dp with 0.5 dp, wall share of the strong fit"
+    ],
+    "c8_heat": [
+      "products of the char and steam left out of the gas energy balance"
+    ],
+    "c8_elements": [
+      "moisture left out of the element balances"
+    ],
+    "c8_check_speed": [
+      "cells of 2 mm instead of 1 mm"
+    ],
+    "c8_halved_speed": [
+      "cells of 2 mm instead of 1 mm"
+    ],
+    "c8_halved_T145": [
+      "cells of 2 mm instead of 1 mm"
+    ],
+    "c8_check_T145": [
+      "temperature read one cell (6 mm) further back, this program only"
+    ],
+    "c8_long_T145": [
+      "bed of 0.20 m instead of 0.60 m"
+    ],
+    "Tmax_none_long": [
+      "bed of 0.20 m instead of 0.60 m"
+    ],
+    "c8_long_speed": [
+      "bed of 0.12 m instead of 0.60 m"
+    ],
+    "c9_left_low": [
+      "highest temperatures 40 K higher in the hand balance"
+    ],
+    "c9_left_high": [
+      "dry instead of wet fuel flux in the hand balance"
+    ],
+    "left_C5_mean_peak": [
+      "dry instead of wet fuel flux in the hand balance"
+    ],
+    "paper_left_share": [
+      "temperatures of the paper's profile 100 K lower"
+    ],
+    "paper_char_burnt": [
+      "char left behind the flame 0.45 instead of 0.55 mmol/s"
+    ],
+    "speed_fig4": [
+      "thermocouples 28 mm apart"
+    ],
+    "T145_fig4": [
+      "Fig. 4 read 100 s later"
+    ],
+    "T240_fig4": [
+      "Fig. 4 read 100 s later"
+    ],
+    "slope_fig4": [
+      "slope of Fig. 4 without the last thermocouple"
+    ],
+    "peaks_mean": [
+      "only the highest value of the eight traces"
+    ],
+    "share_tube": [
+      "tube with half the heat capacity"
+    ],
+    "T240_tube": [
+      "tube with half the heat capacity"
+    ],
+    "share_low": [
+      "scan without slow flames and tubes"
+    ],
+    "share_high": [
+      "scan without slow flames and tubes"
+    ],
+    "char_high": [
+      "scan without slow flames and tubes"
+    ],
+    "T145_no_wall_low": [
+      "scan with 100 K less in every fit without wall loss"
+    ],
+    "no_wall_above_band_low": [
+      "scan with 100 K less in every fit without wall loss"
+    ],
+    "T145_co2_2dp": [
+      "scan with 100 K less in every fit without wall loss"
+    ],
+    "T145_no_wall_44": [
+      "scan with 100 K less in every fit without wall loss"
+    ],
+    "conditions_above_50K": [
+      "scan with 100 K less in every fit without wall loss"
+    ],
+    "share_hot_bed": [
+      "scan with the stored shares, char and speeds of the row below"
+    ],
+    "share_slow_44": [
+      "scan with the stored shares, char and speeds of the row below"
+    ],
+    "T240_slow_44": [
+      "scan with the stored shares, char and speeds of the row below"
+    ],
+    "rms_T_base": [
+      "scan with the stored shares, char and speeds of the row below"
+    ],
+    "rms_T_edge": [
+      "scan with the stored shares, char and speeds of the row below"
+    ],
+    "rms_T_edge_co2": [
+      "scan with the stored shares, char and speeds of the row below"
+    ],
+    "rms_T_no_exchange": [
+      "scan with the stored shares, char and speeds of the row below"
+    ],
+    "share_high_cold": [
+      "scan without gasification at a third of its rate"
+    ],
+    "char_low": [
+      "scan without gasification at a third of its rate"
+    ],
+    "bare_high": [
+      "scan without gasification at a third of its rate"
+    ],
+    "bare_low": [
+      "scan without the fits at zeta 0.02"
+    ],
+    "Tgas_high": [
+      "scan without the fits at zeta 0.02"
+    ],
+    "Tgas_low": [
+      "scan without the heat of pyrolysis"
+    ],
+    "share_cond_low": [
+      "conditions C3 and C4 left out"
+    ],
+    "share_cond_high": [
+      "conditions C3 and C4 left out"
+    ],
+    "jacobian_gap": [
+      "Jacobian with 1.5 times the zeta of the residual"
+    ],
+    "scan_live_gap": [
+      "live fit with the base void fraction against the stored row of 0.4"
+    ]
+  },
+  "rows": {
+    "defined": 36,
+    "recorded": 36
+  }
+}
