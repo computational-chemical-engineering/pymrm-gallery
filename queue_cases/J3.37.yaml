@@ -1,30 +1,29 @@
 id: J3.37
 section: J
-title: Lithium-sulfur cell, polysulfide model
 catalog_reference: Kumaresan et al., Journal of The Electrochemical Society 155 (2008)
 priority: P2
 tier: T2
-structures: S1+S10+S8
 status: needs-paper
+title: "Kumaresan, Mikhaylik and White (2008): a lithium-sulfur cell and the units of its precipitation constants"
+source_decision: 'DECIDED BY THE PLANNER 2027-01-01 FROM THE PAGE IMAGES. ORIGIN ON DISK (A576-A582, PDF = PAGE - 574). EQUATIONS 1-42 AND
+  TABLES I-V PRINTED; TWO RESULTS AS NUMBERS (A 0.324, B 0.409 AH/G, P. A580), THE REST FIGS. 3-7, DIGITISED. THE DIGITS OF TABLE V
+  RETURN THE PRINTED RESULTS IN MOL/L. THE FIGURES NEED A LI2S MOLAR VOLUME 2.75 TIMES THE PRINTED ONE. NOT PRINTED: T, SIGMA, CUT-OFF, GRID.
+  GHAZNAVI THESIS (WATERLOO 2015) AND ZHANG 2015 MANUSCRIPT ON DISK AND USED FOR PRIORITY. CRITICAL PAGE.'
+structures: [S4, S10, S7]
 reference:
   authors:
   - Kumaresan, K.
   - Mikhaylik, Y.
   - White, R. E.
   year: 2008
-  title: A Mathematical Model for a Lithium-Sulfur Cell
-  container: Journal of The Electrochemical Society 155 A576
+  title: 'A Mathematical Model for a Lithium-Sulfur Cell'
+  container: Journal of The Electrochemical Society 155(8) A576-A582
   doi: 10.1149/1.2937304
 paper:
-  on_disk: null
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Kumaresan2008-mathematical-model-lithiumsulfur-cell-JElectrochemSoc155-A576.pdf
   open_access: true
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2027-01-01'
+blocker: null
+notes: 'Crossref: no update for the DOI (2027-01-01). Critical page: separate code (0-D scipy), two text checks, neutral wording.
+  Marinescu et al. 2016 is a related reference, not the model of the page. Optional: Ghaznavi and Chen part I, J. Power Sources 257, 394.'
+updated: '2027-01-01'
