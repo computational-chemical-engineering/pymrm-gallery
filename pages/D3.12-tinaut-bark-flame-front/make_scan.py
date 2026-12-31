@@ -15,6 +15,12 @@ sets of the inputs that the paper does not print, with the mixing length raised
 from 0.5 particle sizes until no fit is found (about 8 minutes per condition).
 With ``--part`` the rows go to that file instead; ``python make_scan.py merge
 OUT PART ...`` joins parts.
+
+``python make_scan.py with_loss [--part FILE] [CONDITIONS]`` writes
+``data/with_loss.csv``: the same test with heat loss to the wall. Every front is
+fitted to the measured speed and to the middle of the band 145 mm behind the
+front (at C5 also with a tube that stores heat), for eight sets of the inputs,
+with the mixing length raised in steps (about 5 minutes per condition).
 """
 import csv
 import sys
@@ -37,6 +43,8 @@ COLUMNS = ["kind", "label", "condition", "mixing_over_dp", "speed_mm_min", "targ
            "fit_distance_mm"]
 NO_LOSS_COLUMNS = ["condition", "inputs", "mixing_over_dp", "zeta", "speed_mm_min",
                    "T060_K", "T100_K", "T145_K", "T240_K"]
+WITH_LOSS_COLUMNS = ["condition", "inputs", "mixing_over_dp", "zeta", "wall_W_m2_K",
+                     "wall_share", "T060_K", "T100_K", "T145_K", "T240_K"]
 NO_LOSS_CONDITIONS = ["C9", "C2", "C10", "C5", "C11", "C3", "C6", "C4"]
 
 CO2 = {"char_to_co": 0.0}
@@ -98,6 +106,11 @@ NO_LOSS = {
     "gasification x 30": {"f_co2": 30.0, "f_steam": 30.0}, "ka dp 0.35": {"ka_dp": 0.35},
     "ka dp 0.35, gasification x 3": {"ka_dp": 0.35, **FAST},
     "ka dp 0.35, gasification x 10": {"ka_dp": 0.35, "f_co2": 10.0, "f_steam": 10.0},
+    "char burns to CO2": CO2, "char burns to CO2, gasification x 3": {**CO2, **FAST}}
+#: inputs of the fronts with heat loss (label: closures)
+WITH_LOSS = {
+    "base": {}, "gasification x 1/3": SLOW, "gasification x 3": FAST, "ka dp 0.35": {"ka_dp": 0.35},
+    "ka dp 1": {"ka_dp": 1.0}, "ka dp 0.35, gasification x 3": {"ka_dp": 0.35, **FAST},
     "char burns to CO2": CO2, "char burns to CO2, gasification x 3": {**CO2, **FAST}}
 FIT_DISTANCES = (60, 80, 100, 120, 170, 200, 240)   # mm behind the front
 SPEED, TARGET = 13.48, 898.0        # C5, Fig. 7b and Fig. 5
@@ -346,6 +359,53 @@ def no_loss_rows(condition, speed):
     return rows
 
 
+def with_loss_rows(condition, speed, target, seed):
+    """Fronts with heat loss at one condition, each fitted to the measured speed and the bed temperature 145 mm behind the front.
+
+    The mixing length starts at 0.5 particle sizes and is raised in steps that
+    halve (0.5, or 0.25 with char burning to CO2) until the step is below 0.015,
+    the mixing length reaches 16 or the fit leaves zeta 1e-4 to 3 or has no wall
+    loss. At C5 also fits with a tube that stores heat."""
+    rows, positions = [], np.array([0.06, 0.10, 0.145, 0.24])
+
+    def add(label, mixing, front):
+        rows.append(dict(zip(WITH_LOSS_COLUMNS, [
+            condition, label, f"{mixing:.3f}", f"{front.zeta:.5f}", f"{front.wall:.3f}",
+            f"{front.wall_share():.4f}", *[f"{x:.1f}" for x in front.behind(positions)]])))
+
+    for label, options in WITH_LOSS.items():
+        try:
+            front = fit_to_tail(condition, speed, target, Closures(**options, mixing=0.5), seed)
+        except RuntimeError:
+            print(condition, label, "no fit", flush=True)
+            continue
+        mixing, step, tries = 0.5, 0.25 if "char_to_co" in options else 0.5, 0
+        add(label, mixing, front)
+        while step > 0.015 and mixing < 16 and tries < 60:
+            tries += 1
+            try:
+                other = fit_to_tail(condition, speed, target, Closures(**options, mixing=mixing + step), front)
+                if not (1e-4 < other.zeta < 3 and other.wall > 0):
+                    raise RuntimeError("fit outside the range")
+            except RuntimeError:
+                step /= 2
+                continue
+            front, mixing = other, mixing + step
+            add(label, mixing, front)
+        print(condition, label, "last mixing", f"{mixing:.2f}", flush=True)
+    if condition == "C5":
+        for mixing in (0.5, 2.0, 3.0, 4.0):
+            for capacity in (12e3, 24e3, 48e3):
+                for wall in (12.0, 24.0, 40.0, 80.0):
+                    try:
+                        front = fit_to_tail(condition, speed, target, Closures(mixing=mixing),
+                                            tube=make_tube(capacity), wall=wall)
+                    except RuntimeError:
+                        continue
+                    add(f"tube {capacity / 1e3:.0f} kJ/m2/K, {wall:.0f} W/m2/K", mixing, front)
+    return rows
+
+
 def write_rows(path, columns, rows):
     with open(path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, columns, lineterminator="\n")
@@ -364,14 +424,29 @@ def no_loss_main(argv):
     write_rows(part or HERE / "data" / "no_loss.csv", NO_LOSS_COLUMNS, rows)
 
 
+def with_loss_main(argv):
+    """The fronts with heat loss, for the given conditions or all eight."""
+    part = argv[argv.index("--part") + 1] if "--part" in argv else None
+    names = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] != "--part")]
+    speeds, targets = measured()
+    speeds, targets = speeds | {"C5": SPEED}, targets | {"C5": TARGET}
+    seed = fit_to_tail("C5", SPEED, TARGET)
+    rows = []
+    for name in names or NO_LOSS_CONDITIONS:
+        rows += with_loss_rows(name, speeds[name], targets[name], seed)
+    write_rows(part or HERE / "data" / "with_loss.csv", WITH_LOSS_COLUMNS, rows)
+
+
 def merge_main(argv):
-    """Join part files in the order of the conditions."""
+    """Join part files in the order of the conditions; the columns are those of the first part."""
     rows = []
     for path in argv[1:]:
         with open(path, encoding="utf-8") as f:
-            rows += list(csv.DictReader(f))
+            reader = csv.DictReader(f)
+            columns = reader.fieldnames
+            rows += list(reader)
     rows.sort(key=lambda r: NO_LOSS_CONDITIONS.index(r["condition"]))
-    write_rows(argv[0], NO_LOSS_COLUMNS, rows)
+    write_rows(argv[0], columns, rows)
 
 
 def main():
@@ -425,4 +500,5 @@ def extra_main():
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "scan"
     {"scan": main, "extra": extra_main, "no_loss": lambda: no_loss_main(sys.argv[2:]),
+     "with_loss": lambda: with_loss_main(sys.argv[2:]),
      "merge": lambda: merge_main(sys.argv[2:])}[mode]()

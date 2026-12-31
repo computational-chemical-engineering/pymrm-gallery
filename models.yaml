@@ -6433,7 +6433,7 @@ models:
     description: >
       A flame front travels down a bed of pine bark that is lit on top and fed with air from below. A one-dimensional model with separate gas and particle
       temperatures, drying, pyrolysis, burning and two radiation streams has the front speed as an unknown. The measured speed is met without heat loss to
-      the tube wall; the bed temperature behind the flame together with its fall points to a loss, but not to its size.
+      the tube wall; the bed temperature behind the flame together with its fall points to a loss, but not to its size. With heat loss the model meets the speed, the temperature and the cooling together at seven of the eight conditions, without loss at none; the share of the heat that the wall takes depends on inputs that the paper does not print.
     section: D
     status: planned
     tier: T2
