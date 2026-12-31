@@ -12140,9 +12140,10 @@ models:
     description: >
       Light absorption, diffusion and laminar flow in a wall-coated photocatalytic channel, built from the
       equations of a review by Visan et al. The page repairs the printed effectiveness factor for light and
-      diffusion, and computes the apparent order of the rate in light intensity. Diffusion lowers an
-      intrinsic order of 1; in a 100 µm liquid channel, for a rate of first order in the reactant, the order passes
-      one half and falls from about 3/4 to below 1/3 within one decade of light. A saturating (Langmuir-Hinshelwood) rate makes the fall steeper; the page
+      diffusion, and computes the apparent order of the rate in light intensity. In 120 computed cases
+      of a liquid channel 100 µm high, with light that decays over 1 µm and a rate of first order in the reactant,
+      diffusion lowers an intrinsic order of 1: the order falls from about 3/4 to below 1/3 over the decade of light
+      around order 1/2. A saturating (Langmuir-Hinshelwood) rate makes the fall steeper; the page
       also shows for which recombination laws an order between 1/2 and 1 needs no transport at all.
       Nothing here is measured.
     section: J
