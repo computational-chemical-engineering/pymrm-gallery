@@ -1,0 +1,33 @@
+dataset_id: no_loss
+title: "Fronts without heat loss to the wall at the eight conditions with a bed temperature"
+status: complete
+source:
+  authors: ["Tinaut, F. V.", "Melgar, A.", "Pérez, J. F.", "Horrillo, A."]
+  year: 2008
+  title: "Effect of biomass particle size and air superficial velocity on the gasification process in a downdraft fixed bed gasifier. An experimental and modelling study"
+  container: "Fuel Processing Technology 89, 1076-1089"
+  doi: 10.1016/j.fuproc.2008.04.010
+  access: "Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is stored in this repository."
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed with the page's own model (make_scan.py no_loss and model.py in this directory)
+  resolution: "150 cells, bed 0.30 m"
+  operator: "Claude Sonnet 5.5 (assisted), fix round of the page"
+  date: 2026-12-31
+  estimated_error: "grid error as on the page; a series ends where the solver finds no further fit, which is no proof that there is none"
+conditions: >
+  Each front has no heat loss to the wall and zeta fitted to the measured front speed of its condition. For nine sets of the inputs that the paper does not print the mixing length starts at 0.5 particle sizes and is raised in steps that halve until no fit is found.
+columns:
+  - {name: condition, unit: "-", description: "Table 7 of the paper"}
+  - {name: inputs, unit: "-", description: "set of inputs that differ from the base values"}
+  - {name: mixing_over_dp, unit: "-", description: "mixing length of the gas flame over the particle size"}
+  - {name: zeta, unit: "-", description: "fitted factor on the gas-particle heat transfer"}
+  - {name: speed_mm_min, unit: "mm/min", description: "front speed of the fit"}
+  - {name: T060_K, unit: "K", description: "bed temperature 60 mm behind the front"}
+  - {name: T100_K, unit: "K", description: "bed temperature 100 mm behind the front"}
+  - {name: T145_K, unit: "K", description: "bed temperature 145 mm behind the front"}
+  - {name: T240_K, unit: "K", description: "bed temperature 240 mm behind the front"}
+use: "Test of the page: bed temperature and its fall behind the front without heat loss, against the measured ones."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

@@ -6427,6 +6427,28 @@ models:
       Digitised points are the authors' own simulations. The plant recording of Fig. 1 is not used.
     related: [D3.2, D2.6, D2.4, I1.21, J3.28]
 
+  - id: D3.12
+    slug: tinaut-bark-flame-front
+    title: "Flame front in a bed of bark (Tinaut et al. 2008): what the bed behind the flame tells"
+    description: >
+      A flame front travels down a bed of pine bark that is lit on top and fed with air from below. A one-dimensional model with separate gas and particle
+      temperatures, drying, pyrolysis, burning and two radiation streams has the front speed as an unknown. The measured speed is met without heat loss to
+      the tube wall; the bed temperature behind the flame together with its fall points to a loss, but not to its size. With heat loss the model meets the speed, the temperature and the cooling together at seven of the eight conditions (all but C4), without loss at none; the share of the heat that the wall takes depends on inputs that the paper does not print.
+    section: D
+    status: planned
+    tier: T2
+    priority: P2
+    structures: [S5, S7, S10, S4]
+    phases: [gas-solid]
+    reference:
+      authors: ["Tinaut, F. V.", "Melgar, A.", "Pérez, J. F.", "Horrillo, A."]
+      year: 2008
+      container: "Fuel Processing Technology 89, 1076-1089"
+      doi: 10.1016/j.fuproc.2008.04.010
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton]
+    data: {tier: 4, method: digitised, status: placeholder}
+    related: [B3.9, B3.14, D2.6, D3.10]
+
   - id: D3.13
     slug: geisselbrecht-lohc-evaporation
     title: "Geisselbrecht et al. (2024): carrier evaporation, liquid residence time and hydrogen release from perhydro-dibenzyltoluene"

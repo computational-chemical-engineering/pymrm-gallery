@@ -1,0 +1,34 @@
+dataset_id: with_loss
+title: "Fronts with heat loss to the wall at the eight conditions with a bed temperature"
+status: complete
+source:
+  authors: ["Tinaut, F. V.", "Melgar, A.", "Pérez, J. F.", "Horrillo, A."]
+  year: 2008
+  title: "Effect of biomass particle size and air superficial velocity on the gasification process in a downdraft fixed bed gasifier. An experimental and modelling study"
+  container: "Fuel Processing Technology 89, 1076-1089"
+  doi: 10.1016/j.fuproc.2008.04.010
+  access: "Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is stored in this repository."
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed with the page's own model (make_scan.py with_loss and model.py in this directory)
+  resolution: "150 cells, bed 0.30 m"
+  operator: "Claude Sonnet 5.5 (assisted), second fix round of the page"
+  date: 2026-12-31
+  estimated_error: "grid error as on the page; a series ends where the solver finds no further fit or the step falls below 0.015, which is no proof that there is none"
+conditions: >
+  Each front has zeta and the wall coefficient fitted to the measured front speed of its condition and to the middle of the measured band 145 mm behind the front (898 K at C5). Eight sets of the inputs that the paper does not print; the mixing length starts at 0.5 particle sizes and is raised in steps that halve (first step 0.5, or 0.25 with char burning to CO2) until the step is below 0.015, the mixing length reaches 16 or the fit leaves zeta 1e-4 to 3. At C5 also fits with a tube that stores heat (heat capacity 12, 24, 48 kJ/m2/K, coefficient bed to tube 12, 24, 40, 80 W/m2/K, mixing length 0.5, 2, 3, 4) and, with 12 kJ/m2/K, 150, 200 and 300 W/m2/K at mixing lengths 0.5, 1, 1.5, 2, 2.5 and 3, each started from the fit before it.
+columns:
+  - {name: condition, unit: "-", description: "Table 7 of the paper"}
+  - {name: inputs, unit: "-", description: "set of inputs that differ from the base values, or the tube"}
+  - {name: mixing_over_dp, unit: "-", description: "mixing length of the gas flame over the particle size"}
+  - {name: zeta, unit: "-", description: "fitted factor on the gas-particle heat transfer"}
+  - {name: wall_W_m2_K, unit: "W/m2/K", description: "wall coefficient (bed to tube with a tube that stores heat)"}
+  - {name: wall_share, unit: "-", description: "heat taken by the wall up to 60 mm behind the front, over the heat that the oxygen can release"}
+  - {name: T060_K, unit: "K", description: "bed temperature 60 mm behind the front"}
+  - {name: T100_K, unit: "K", description: "bed temperature 100 mm behind the front"}
+  - {name: T145_K, unit: "K", description: "bed temperature 145 mm behind the front"}
+  - {name: T240_K, unit: "K", description: "bed temperature 240 mm behind the front"}
+use: "Test of the page: bed temperature and its fall behind the front with heat loss, against the measured ones."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

@@ -1,0 +1,27 @@
+dataset_id: check-values
+title: "Independent check values: arithmetic on the digitised points and the front model by a second program"
+status: complete
+source:
+  authors: ["Tinaut, F. V.", "Melgar, A.", "Pérez, J. F.", "Horrillo, A."]
+  year: 2008
+  title: "Effect of biomass particle size and air superficial velocity on the gasification process in a downdraft fixed bed gasifier. An experimental and modelling study"
+  container: "Fuel Processing Technology 89, 1076-1089"
+  doi: 10.1016/j.fuproc.2008.04.010
+  access: "Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is stored in this repository."
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "9 to 12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script d312_check_values.py and the front program of the plan check (numpy and scipy, no pymrm, no page code), 2026-12-31"
+  date: 2026-12-31
+  estimated_error: "none beyond floating point for the rows st_, dig_, bal_, c5_ and use_; the rows fr_ and par_ carry the grid error of the same first-order scheme on the same grid as the page"
+conditions: >
+  Rows st_, dig_, bal_, c5_ and use_: arithmetic on printed or digitised values. Rows fr_ and par_: front model on 150 cells, bed 0.30 m, at the constants of the rows par_. They share the closures and the upwind scheme with the page, so they guard the transcription and the solver, not the closures.
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name or mm/min, K"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
+use: "122 rows, unchanged output of the scripts."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

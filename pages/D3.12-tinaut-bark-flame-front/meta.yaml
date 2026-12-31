@@ -1,0 +1,63 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: D3.12
+slug: tinaut-bark-flame-front
+title: "Flame front in a bed of bark (Tinaut et al. 2008): what the bed behind the flame tells"
+section: D
+status: planned
+tier: T2
+priority: P2
+structures: [S5, S7, S10, S4]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Tinaut, F. V.", "Melgar, A.", "Pérez, J. F.", "Horrillo, A."]
+  year: 2008
+  title: "Effect of biomass particle size and air superficial velocity on the gasification process in a downdraft fixed bed gasifier. An experimental and modelling study"
+  container: "Fuel Processing Technology 89, 1076-1089"
+  doi: "10.1016/j.fuproc.2008.04.010"
+  note: >
+    Read from the page images (journal page = PDF page + 1075): Table 1 (p. 1078), Tables 2 and 3 (p. 1079),
+    Tables 4 and 5 (p. 1080), Table 6 (p. 1081), Table 7 and Fig. 4 (p. 1082), Table 8 and Fig. 5 (p. 1083),
+    Figs. 6 to 8 (p. 1084), Fig. 10 (p. 1085), Fig. 12 (p. 1086). No PDF and no page image is stored in the repository.
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 61
+datasets:
+  - tinaut-2008-fig4.csv
+  - tinaut-2008-fig5.csv
+  - tinaut-2008-fig5-100mm.csv
+  - tinaut-2008-fig6-fig7-fig8.csv
+  - tinaut-2008-fig10.csv
+  - scan.csv
+  - no_loss.csv
+  - with_loss.csv
+  - check_values.csv
+
+validation:
+  - "122 rows of a second program and arithmetic on the digitised points agree within their rtol; the rows of the front model share its chosen inputs and upwind scheme"
+  - "element balances of C, H and O and the heat balance over the bed close to round-off (identities of the scheme)"
+  - "cells halved twice and a bed of twice the length for each of the three fits"
+  - "a bound by hand on the cooling by gasification, independent of the front model"
+  - "each claim has a break row that moves it"
+
+adds: >
+  pymrm supplies the transport operators, NumJac for the pointwise functions and newton with bounds for 13 coupled
+  fields with the front speed or the fitted constants as extra unknowns. The page adds the test with the bed temperature
+  and its fall, and the spread of the loss over the inputs that the paper does not print.
+
+agreement: >
+  Three sets of constants meet the measured speed of condition C5 with different heat losses to the wall. The one fitted
+  to the bed temperature behind the front as well predicts that temperature at seven other conditions better than the two
+  others; the fit without wall loss predicts the other speeds best. Without wall loss no front met both the bed temperature
+  and its fall at any of the eight conditions, with the heat-transfer factor at least about 0.02; with wall loss, fronts met both at seven of the eight conditions (all but C4), and the share of the heat that the wall takes depends on inputs that the paper does not print. The values are printed on the page and checked by CI.
+
+caveats: >
+  The paper prints no void fraction, density, radiation coefficient, wall coefficient or inlet temperature, and no
+  condition for the front speed: its model is not rebuilt, and these inputs are CHOSEN. The test for a wall loss rests on
+  the range that the paper names for the factor on the heat transfer between gas and particles (about 0.02 as a border), and
+  on the input sets tried. The size of the loss is not fixed. The sensors sit 5 mm from the wall and the model has no radial direction.
