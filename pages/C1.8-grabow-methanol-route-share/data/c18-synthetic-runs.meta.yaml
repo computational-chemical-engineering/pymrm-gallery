@@ -1,5 +1,5 @@
 dataset_id: c18-synthetic-runs
-title: Synthetic runs with a known answer, to test the distance estimate of the rise (computed, not measured)
+title: Synthetic runs, where the rise can be computed directly, to test the distance estimate of the rise (computed, not measured)
 status: complete
 source:
   authors: ['PyMRM Gallery contributors']
@@ -11,7 +11,7 @@ acquisition:
   operator: "Claude Sonnet 5.5 (assisted), make_synthetic.py in this directory"
   resolution: energies rounded to 1e-4 kJ/mol
   date: '2026-12-31'
-  estimated_error: 'a search from ten starts gives an upper value of the misfit of a held fit, so a real rise is an upper value; the selected searches ended before the cap, except the held search of seed 2 at 0.60 (capped_held = 1); capped_other = 1 marks a draw in which a search that was not selected ended at the cap'
+  estimated_error: 'both misfits are the best of several starts (ten held, eleven free), so neither is proven to be the lowest; the selected searches ended before the cap, except the held search of seed 2 at 0.60 (capped_held = 1); capped_other = 1 marks a draw in which a search that was not selected ended at the cap'
 conditions: 'industrial: 528 K, 75 atm, CO:CO2:H2 0.1:0.1:0.8, 5 mol feed per mol of sites and second'
 columns:
 - {name: seed, unit: '-', description: seed of the draw of the relative errors}

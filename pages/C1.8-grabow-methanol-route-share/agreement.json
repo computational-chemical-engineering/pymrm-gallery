@@ -316,9 +316,9 @@
     "n_excluded": {
       "kind": "exact",
       "value": 24,
-      "margin": 1.358693378173366,
+      "margin": 2.5997113183408134,
       "min_margin": 0.1,
-      "note": "by our estimate, of the 33 sets with a rise above 2.56 %"
+      "note": "by our estimate, of the 33 sets with a rise above 4.54 %"
     },
     "y20_low": {
       "kind": "value",
@@ -654,26 +654,23 @@
     "rise_90_up": [
       "14"
     ],
-    "c6_rise_60": [
-      "11.1"
+    "rb_483": [
+      "2"
     ],
-    "c6_rise_95": [
-      "12.7"
+    "rnd_63": [
+      "4.5"
     ],
-    "t_95_route": [
-      "95"
+    "syn_free_min": [
+      "66"
     ],
-    "tl40_route": [
-      "40"
+    "syn_free_max": [
+      "84"
     ],
-    "t75_route": [
-      "75"
+    "t_259_route": [
+      "73"
     ],
-    "c10_rise_40": [
-      "13.7"
-    ],
-    "c9_rise_75": [
-      "16.3"
+    "n_excluded": [
+      "24"
     ],
     "c10_label_40": [
       "42"
@@ -797,8 +794,7 @@
       "Table S2: barrier rows added to the DFT barriers directly"
     ],
     "n_excluded": [
-      "Table S2: barrier rows added to the DFT barriers directly",
-      "limit of 10 % in place of 2.6 %"
+      "Table S2: barrier rows added to the DFT barriers directly"
     ],
     "r2_483_split": [
       "Table S2: barrier rows added to the DFT barriers directly"

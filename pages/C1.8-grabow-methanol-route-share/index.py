@@ -28,19 +28,21 @@
 #
 # Methanol forms over copper from CO, CO2 and hydrogen by two routes, and an analysis of the outlet gas does not show how much takes each.
 # Rangarajan, Maravelias and Mavrikakis (2017) fitted a model of 49 surface steps to measured rates from many random starts, and printed their
-# 33 best fits. **At an industrial condition all 33 send 71 to 83 % of the methanol through formate, the CO2 route. If a fit up to about 20 %
-# worse still counts as good, as in the article, the rates leave more room than that: fits forced to 60 or to 90 % are only about a tenth worse,
-# by our estimate.** Fits that agree do not show how firmly the data fix a number; to see that, hold the number at another value and fit again.
+# 33 best fits. **At an industrial condition all 33 send 71 to 83 % of the methanol through formate, the CO2 route. How firmly the rates fix this
+# share depends on how much worse a fit may be: by our estimate, fits forced to 60 or to 90 % are only about a tenth worse, which is within the
+# article's limit for a good fit (about 20 %) but not within a 95 % test for independent random errors, which leaves about 64 to 84 %.** Fits that
+# agree do not settle this by themselves: set the limit, hold the number elsewhere and fit again.
 #
-# - **How the rise is estimated.** The conditions of the measured runs are not printed, so the fits cannot be repeated on the runs themselves. We
-#   take the squared distance between the rates of a set and those of the authors' best set, at 108 conditions of our choice. On 16 fits to synthetic
-#   runs with a known answer this was up to 6.1 points too low and up to 13.1 too high; with 6.1 added, the two forced fits are 17 and 14 % worse.
-# - **Range.** By both ways of counting the route (R3), fits held at 60 and 95 % are 11.1 and 12.7 % worse. At a condition inside the runs
-#   (499.3 K, 30 bar) fits with 40 and 75 % are 13.7 and 16.3 % worse.
-# - **A stricter yardstick.** If the measuring errors are independent and random, a 95 % test leaves only 64 to 84 %, by our estimate. That is
-#   close to the 71 to 83 % of the 33 fits: by that yardstick, their agreement does show about how firmly the rates fix the route.
-# - **The origin of the carbon** is another number: the share that comes from the CO2 of the feed can lie from 42 to 90 % in fits less than 20 % worse.
-# - **The industrial condition** (528 K, 76 bar) lies outside the runs, so the share there is extrapolated.
+# - **How "worse" is estimated.** Not all conditions of the 75 runs are printed, so the fits cannot be repeated on the runs themselves. We take the
+#   squared distance to the rates of the authors' best fit, at 108 chosen conditions. On 16 fits to synthetic runs, where the rise can be computed
+#   directly, this was up to 6.1 points too low and up to 13.1 too high. With 6.1 added, the fits forced to 60 and 90 % are 17 and 14 % worse.
+# - **Which share.** We count all steps by which carbon leaves formate or formic acid. By the narrower path that the article names, set 483 has 2 %.
+# - **The 95 % test.** Its limit, a rise of 4.5 %, is smaller than the error of our estimate, so the range is rough. Free fits to eight synthetic
+#   draws (few) gave 66 to 84 % where the true share is 73 %. The 33 fits span about as much, but by our estimate 24 of them lie above this limit,
+#   so their span does not measure it.
+# - **The origin of the carbon** is another number: in fits less than 20 % worse by our estimate, before the 6.1 points are added, 42 to 90 % of it
+#   comes from the CO2 of the feed.
+# - **The industrial condition** (528 K, 76 bar) lies outside the runs: the share is extrapolated.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -106,7 +108,8 @@ def say(text, **v):
 #
 # **What the 2011 article says.** With 49 steps "multiple solutions could be found that fit the experimental data reasonably well" (p. 374). At 499.3 K "roughly 2/3 of CH3OH is
 # formed from CO2" (p. 376), and "conclusions about the main carbon source in CH3OH can only be made for specific
-# conditions and may not be generalized" (p. 379).
+# conditions and may not be generalized" (p. 379). The same page says that "it may be inappropriate to extrapolate results regarding the relative
+# importance of CO versus CO2 hydrogenation" from laboratory to industrial conditions.
 #
 # **What the 2017 article says.** Rangarajan, Maravelias and Mavrikakis fitted the same 49 steps again, from 500 starts.
 # In their best ("primary") solution, number 259, the CO2 pathway "contributes about 80% of the total methanol production
@@ -115,7 +118,10 @@ def say(text, **v):
 # set of 2011 has 0.7 "for the same data set" (p. 25852). "There are 33 solutions with an objective value of less than 0.35 which is about 20% higher than the
 # objective value of the primary solution (0.29)" (p. 25853), and the caption of its Fig. 5 calls them "good" solutions (p. 25854). The authors
 # group the 33 by their energies and conclude that "it is likely that there are multiple distinct reaction mechanisms that account for the experimental
-# data" (p. 25854). On the uncertainty of the parameters: "A full-fledged analysis of the uncertainty on the parameter estimates is beyond the scope of
+# data" (p. 25854). They test the errors of the best fit: it "is unbiased with statistical significance for methanol turnover frequency", while the
+# analysis for water "showed deviation from normality", "primarily caused by a few points with large model-experimental mismatches" (p. 25852).
+# On the uncertainty of the parameters: "An ill-conditioned Hessian often results in spurious large uncertainty bounds, as is the case for the
+# specific problem at hand" (some combinations of energies hardly change the fit), and "A full-fledged analysis of the uncertainty on the parameter estimates is beyond the scope of
 # this work" (p. 25859).
 #
 # **The article in between.** Rubert-Nason, Mavrikakis, Maravelias, Grabow and Biegler (2014, doi 10.1002/aic.14322) fitted 26
@@ -364,9 +370,9 @@ TIMES["R1"] = time.time() - _t
 # %% [markdown]
 # ### R2. The 33 sets agree on the route and not on the surface
 #
-# The caption of Table S2 calls the barrier rows activation barrier or binding energy deviations from DFT (SI p. S7). The page uses column 259 so.
-# For the other columns it takes the difference from column 259 as a difference of transition state energy, the quantity that was varied in the
-# fit (SI pp. S4, S5). Read so, all 33 columns follow the rates as well as the article says (judged
+# The caption of Table S2 reads "Activation barrier or binding energy deviations (from DFT)" (SI p. S7). The note to Table S1, the best set, says
+# that the fit varied the transition state energy and that "we report changes in Ea herein for convenience" (SI pp. S4, S5). The page uses column 259
+# so; for the other columns it takes the difference from column 259 as a difference of transition state energy. Read so, all 33 columns follow the rates as well as the article says (judged
 # against Graaf's rate law, a fit to the runs and not the runs) and keep its two
 # conditions on the barriers within 20 kJ/mol; added to the DFT barriers directly, 5 of the 33 do.
 
@@ -527,7 +533,7 @@ B["y20_low"], B["y20_high"] = limits("route", "industrial", AUTHORS)
 B["y2_low"], B["y2_high"] = limits("route", "industrial", RANDOM)
 B["y63_low"], B["y63_high"] = limits("route", "industrial", RANDOM_63)
 B["yt_low"], B["yt_high"] = limits("route", "test", AUTHORS)
-B["n_excluded"] = int((SETS.rise > RANDOM).sum())
+B["n_excluded"] = int((SETS.rise > RANDOM_63).sum())
 for tag, r in (("60", held("route", "industrial", 0.60)), ("90", held("route", "industrial", 0.90))):
     B |= {f"c6_rise_{tag}": r.rise, f"t_{tag}_route": r.route_ind}
 B |= {"t_259_route": R259["route_ind"], "t_259_net": R259["net_ind"], "t_259_label": R259["label_ind"],
@@ -645,11 +651,11 @@ for ax, where, title in zip(axs, ("industrial", "test"),
     v = SETS[f"route_{tag}"]
     ax.axvspan(v.min(), v.max(), color="#D55E00", alpha=0.10, lw=0)
     ax.plot(x, y, "-s", ms=4, color="0.25", lw=1.5, label="share held, energies fitted again")
-    ax.plot(v, SETS.rise, "o", ms=6, color="#D55E00", mec="white", mew=0.5, label="the 33 printed sets (shaded: their range)")
+    ax.plot(v, SETS.rise, "o", ms=6, color="#D55E00", mec="white", mew=0.5, label="the 33 printed sets (shaded: their range; estimate too high for part of them)")
     if where == "industrial":
         ax.plot(100 * SYN.reached, SYN_REAL, "o", ms=6, mfc="none", mec="#CC79A7", mew=1.3, label="synthetic runs: real rise")
-    ax.axhline(AUTHORS, color="#0072B2", ls="--", lw=1.2, label="20 %: fits up to about this are called good")
-    ax.axhline(RANDOM, color="#009E73", ls=":", lw=1.6, label="2.6 %: limit for random error")
+    ax.axhline(AUTHORS, color="#0072B2", ls="--", lw=1.2, label="20 %: the article's limit for a good fit")
+    ax.axhline(RANDOM_63, color="#009E73", ls=":", lw=1.6, label="4.5 %: 95 % limit, independent random errors")
     ax.set(xlabel="share of the methanol that takes the CO2 route, %", ylim=(-1.5, 55))
     ax.set_title(title, fontsize=10)
     for s_, text in ((483, "483"), (270, "270, 474")):                # outside the 20 % by our estimate
@@ -661,9 +667,9 @@ fig.tight_layout(rect=(0, 0.09, 1, 1))
 plt.show()
 
 # %% [markdown]
-# **How good is the estimate?** Two tests. The first uses synthetic runs with a known answer (`data/make_synthetic.py`, `c18-synthetic-runs.csv`;
+# **How good is the estimate?** Two tests. The first uses synthetic runs, where the rise can be computed directly (`data/make_synthetic.py`, `c18-synthetic-runs.csv`;
 # computed, not measured): eight times, the rates of set 259 at the 108 conditions get a relative error of one size, chosen so that set 259 misses
-# them by the printed 0.29; the 63 energies are fitted freely and with the share held at 60 and at 90 %, each from ten starts. The real rise is the
+# them by the printed 0.29; the 63 energies are fitted freely and with the share held at 60 and at 90 %, from eleven and from ten starts. The real rise is the
 # misfit of the held fit over that of the best free fit; the estimate is the squared distance of the two fits.
 
 # %%
@@ -696,9 +702,10 @@ B |= synthetic_recheck(_row)
 print(f"one stored row (seed {int(_row.seed)}, share held {_row.held}) recomputed from its stored energies: real rise and estimate within 0.05 points "
       f"of the stored ones (here {B['syn_live_gap']:.1e})")
 say("Over the <<n:d>> held fits the estimate lies from <<b:.1f>> points below to <<a:.1f>> points above the real rise, which is what the test is for. "
-    "The real rises run from <<lo:.1f>> to <<hi:.1f>> %, and <<k:d>> of the <<n:d>> stay below 20 %. Each real rise is an upper value, from the best of "
-    "ten starts (the cap of evaluations ended <<c:d>> of the searches that decide).", n=len(SYN), k=B["syn_n_below"], lo=B["syn_rise_min"],
-    hi=B["syn_rise_max"], a=B["syn_est_above"], b=B["syn_est_below"], c=B["syn_capped"])
+    "The real rises run from <<lo:.1f>> to <<hi:.1f>> %, and <<k:d>> of the <<n:d>> stay below 20 %; the exception, <<hi:.1f>> %, "
+    "is a fit held at 60 %, in a draw whose free fit has <<x:.0f>> %. Both misfits are the best of several starts, so neither is proven to be the lowest "
+    "(the cap of evaluations ended <<c:d>> of the searches that decide).", n=len(SYN), k=B["syn_n_below"], lo=B["syn_rise_min"],
+    hi=B["syn_rise_max"], a=B["syn_est_above"], b=B["syn_est_below"], c=B["syn_capped"], x=100 * _row.free_route)
 
 # %% [markdown]
 # The second test uses the 33 printed sets, whose objectives the article's Fig. 5 (DIGITISED, `c18-fig5-scores.csv`) shows in two groups;
@@ -706,10 +713,10 @@ say("Over the <<n:d>> held fits the estimate lies from <<b:.1f>> points below to
 
 # %%
 say("Between <<a:d>> and <<b:d>> of the 33 sets lie within <<e:.0f>> % of the best objective and the others <<c:.0f>> to <<d:.0f>> % above it, while the "
-    "estimate puts only <<f:d>> within <<e:.0f>> %, so it is too high for at least <<h:d>> of them. For the worst, set 483, it gives <<w:.0f>> % "
+    "estimate puts only <<f:d>> within <<e:.0f>> %, so it is too high for at least <<h:d>> of them. For the worst, set <<s:d>>, it gives <<w:.0f>> % "
     "where Fig. 5 shows at most <<c2:.0f>> %.",
     a=int(NEAR.sets_min), b=int(NEAR.sets_max), c=B["f5_far_lo"], d=B["f5_far_hi"], e=B["f5_edge"], f=B["f5_within"],
-    h=B["f5_too_high"], w=B["est_worst"], c2=B["f5_far_hi"])
+    h=B["f5_too_high"], w=B["est_worst"], c2=B["f5_far_hi"], s=int(SETS.rise.idxmax()))
 say("The penalty that the page leaves out is small: with the best objective of Fig. 5 at <<a:.3f>> against the squares of 0.29, it adds at most <<d:.1f>> "
     "points to the rise.", a=NEAR.objective_min, d=B["pen_points"])
 
@@ -717,10 +724,10 @@ say("The penalty that the page leaves out is small: with the best objective of F
 say("**Route share at the industrial condition.** Held at 60 % the misfit rises by <<a:.1f>> %, held at 90 % by <<b:.1f>> %, by our estimate; leaving "
     "out one of the six feeds in turn (scaled to 75 runs again) it is <<c:.1f>> to <<d:.1f>> % and <<e:.1f>> to <<f:.1f>> %.",
     a=B["c6_rise_60"], b=B["c6_rise_90"], c=B["lv_min_60"], d=B["lv_max_60"], e=B["lv_min_90"], f=B["lv_max_90"])
-say("**A stricter yardstick.** If the misfit of the 150 measured rates were independent random error of equal size, the 95 % limit on the rise for one "
+say("**The 95 % test.** If the misfit of the 150 measured rates were independent random error of equal size, the 95 % limit on the rise for one "
     "number would be 3.84/150 = <<a:.1f>> %, or <<b:.1f>> % with all 63 fitted energies counted. By our estimate that leaves <<c:.0f>> to <<d:.0f>> % at "
-    "<<a:.1f>> % and <<e:.0f>> to <<f:.0f>> % at <<b:.1f>> %; <<n:d>> of the 33 printed sets lie above <<a:.1f>> %, and so do <<m:d>> of the <<t:d>> "
-    "real rises of the synthetic runs. In those runs the best free fit has <<m1:.0f>> to <<m2:.0f>> % of the route over the <<k:d>> draws, where the true "
+    "<<a:.1f>> % and <<e:.0f>> to <<f:.0f>> % at <<b:.1f>> %; <<n:d>> of the 33 printed sets lie above <<b:.1f>> %, and so do <<m:d>> of the <<t:d>> "
+    "real rises of the synthetic runs (which have relative errors instead). In those runs the best free fit has <<m1:.0f>> to <<m2:.0f>> % of the route over the <<k:d>> draws, where the true "
     "share is <<tr:.0f>> %: refitting with random errors of this size moves the share over about the range of the limit (<<k:d>> draws are few).",
     a=RANDOM, b=RANDOM_63, c=B["y2_low"], d=B["y2_high"], e=B["y63_low"], f=B["y63_high"], n=B["n_excluded"], m=B["syn_n_over_63"],
     t=len(SYN), k=SYN.seed.nunique(), m1=B["syn_free_min"], m2=B["syn_free_max"], tr=B["t_259_route"])
@@ -866,7 +873,7 @@ SPEC = [  # (name, kind, options); shares and rises in %, rises by our estimate
     ("c18_share", "bound", dict(min=59.9, max=60.1, basis="tolerance", note="share held in the live refit")),
     ("r2_483_split", "value", V(1e-3)),
     ("est_worst", "value", V(1e-3)),
-    ("n_excluded", "exact", dict(margin=float((SETS.rise - RANDOM).abs().min()), min_margin=0.1, note="by our estimate, of the 33 sets with a rise above 2.56 %")),
+    ("n_excluded", "exact", dict(margin=float((SETS.rise - RANDOM_63).abs().min()), min_margin=0.1, note="by our estimate, of the 33 sets with a rise above 4.54 %")),
     ("y20_low", "value", V(1e-3)), ("y20_high", "value", V(1e-3)), ("y2_low", "value", V(1e-3)), ("y2_high", "value", V(1e-3)),
     ("yt_low", "value", V(1e-3)), ("yt_high", "value", V(1e-3)),
     ("s_min", "value", V(1e-3)), ("s_max", "value", V(1e-3)),
@@ -923,7 +930,7 @@ def row_thermal():
 def row_direct():
     sets, vectors, floor, _ = solve_columns("barrier")
     s = REACTORS.solve(M.table_s2_energies(MECH, TABLE_S2, "set_483", reading="barrier"))
-    return set_results(sets, vectors) | {"c3_floor": floor, "n_excluded": int((sets.rise > RANDOM).sum()),
+    return set_results(sets, vectors) | {"c3_floor": floor, "n_excluded": int((sets.rise > RANDOM_63).sum()),
                                          "r2_483_split": 100 * s.rate(34)[I_IND] / s.methanol[I_IND]}
 
 
@@ -968,7 +975,7 @@ def row_limits(industrial, test):
 
 def row_random(limit):
     a, b = limits("route", "industrial", limit)
-    return {"y2_low": a, "y2_high": b, "n_excluded": int((SETS.rise > limit).sum()), "rnd_150": limit}
+    return {"y2_low": a, "y2_high": b, "rnd_150": limit}
 
 
 def row_refit():
@@ -1021,7 +1028,7 @@ def random_limits(fitted=63, cut=0.35):
     """The limit with ``fitted`` energies counted, the range of the share at it, and the limit of the article for the cut ``cut``."""
     limit = 100 * f_dist.ppf(0.95, 1, 150 - fitted) / (150 - fitted)
     low, high = limits("route", "industrial", limit)
-    return {"rnd_63": limit, "y63_low": low, "y63_high": high, "art_limit": 100 * (cut / 0.29 - 1)}
+    return {"rnd_63": limit, "y63_low": low, "y63_high": high, "n_excluded": int((SETS.rise > limit).sum()), "art_limit": 100 * (cut / 0.29 - 1)}
 
 
 ROWS = [
@@ -1089,14 +1096,13 @@ print(f"run time (here {time.time() - T_START:.0f} s: " + ", ".join(f"{k} {v:.0f
 for text, name in (("71", "c5_min"), ("83", "c5_max"), ("33", "c3_count"), ("20", "art_limit"), ("60", "t_60_route"), ("90", "t_90_route"),
                    ("6.1", "syn_est_below"), ("13.1", "syn_est_above"),
                    ("16", "syn_n"), ("17", "rise_60_up"), ("14", "rise_90_up"),
-                   ("11.1", "c6_rise_60"), ("12.7", "c6_rise_95"), ("95", "t_95_route"), ("40", "tl40_route"), ("75", "t75_route"),
-                   ("13.7", "c10_rise_40"), ("16.3", "c9_rise_75"),
+                   ("2", "rb_483"), ("4.5", "rnd_63"), ("66", "syn_free_min"), ("84", "syn_free_max"), ("73", "t_259_route"), ("24", "n_excluded"),
                    ("42", "c10_label_40"), ("90", "c10_label_95"), ("64", "y63_low"), ("84", "y63_high")):
     claims.says(text, name)
 
 # %% [markdown]
 # **What the page does not claim.** That the authors are wrong about the share, or said that the data fix it. That the true share is known, or that no
-# set exists outside the ranges found. That the held sets are physical. That the room found holds for independent random errors: by that yardstick
+# set exists outside the ranges found. That the held sets are physical. That the room found holds for independent random errors: by the 95 % test
 # the range is narrow (opening).
 
 # %% [markdown]
@@ -1110,9 +1116,10 @@ for text, name in (("71", "c5_min"), ("83", "c5_max"), ("33", "c3_count"), ("20"
 #
 # **1. Ask a fitted model how firmly the data fix the number you care about.** Take your best fit and the number you want (a share, a yield, a
 # selectivity). Hold it at other values on both sides, adding it as one more residual with a large weight, fit all constants again and read off the
-# range at a limit on the rise that you set first: for N independent errors of equal size, 384/N % is about the 95 % limit, and a looser limit needs its
-# own reason. If the measurements are not printed, use the distance to the rates of the
-# best fit, as here, and check it on synthetic runs with a known answer (R3); it holds near the best fit only, and for part of the 33 printed sets it is
+# range at a limit on the rise that you set first: for N independent errors of equal size and p fitted constants the 95 % limit is 100 F/(N - p) %, with F the
+# 95 % value of the F distribution for 1 and N - p degrees of freedom (here 4.5 %; 384/N % only if N is much larger than p). A looser limit
+# needs its own reason. If the measurements are not printed, use the distance to the rates of the
+# best fit, as here, and check it on synthetic runs, where the rise can be computed directly (R3); it holds near the best fit only, and for part of the 33 printed sets it is
 # too high. Try several starts, because one may stop early. `refit(mech, start, box, runs, held, share)` does it for this mechanism.
 #
 # **2. Rates, shares and coverages of a set at your condition.** `shares_at(mech, energies, y_in, T, P, q)` returns them, with P in bar and q in mol of

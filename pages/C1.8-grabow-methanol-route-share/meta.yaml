@@ -62,7 +62,7 @@ validation:
   - "the fluxes, coverages and degrees of rate control printed for the best set of 2017, and Table 6 and Fig. 9a of 2011"
   - "the stored sets with a held share: the page returns the rises of another program"
   - "carbon balance and CO2 balance, identities of the reactor equations; the label that enters with the feed leaves in the carbon gases"
-  - "synthetic runs with a known answer test the distance estimate of the rise"
+  - "synthetic runs, where the rise can be computed directly, test the distance estimate of the rise"
   - "each claim has a break row that moves it"
 
 adds: >
@@ -76,5 +76,5 @@ agreement: >
 
 caveats: >
   The conditions of the measured runs are not printed, so the rise of the misfit is an estimate: it assumes that the authors' best
-  set is a minimum of their objective and that 108 chosen conditions stand for their runs; synthetic runs with a known answer show how far the estimate can lie from the real rise. The industrial condition lies outside
+  set is a minimum of their objective and that 108 chosen conditions stand for their runs; synthetic runs, where the rise can be computed directly, show how far the estimate can lie from the real rise. The industrial condition lies outside
   the runs. The route share is neither the CO2 used nor the origin of the carbon.

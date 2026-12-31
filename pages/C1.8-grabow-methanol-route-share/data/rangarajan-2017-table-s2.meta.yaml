@@ -20,7 +20,7 @@ acquisition:
   operator: Claude Opus 5.6 (planning agent, think), for the gallery maintainers
   date: '2026-12-31'
   estimated_error: none beyond the printed digits
-conditions: 'As printed. Sign: negative binds more strongly. The caption of Table S2 calls the barrier rows activation barrier or binding energy deviations from DFT (SI p. S7); the page uses column 259 so. For the other columns it takes the difference from column 259 as a difference of transition state energy, the quantity that was varied in the fit (SI pp. S4, S5). This is the page''s use of the table.'
+conditions: 'As printed. Sign: negative binds more strongly. The caption of Table S2 reads "Activation barrier or binding energy deviations (from DFT)" (SI p. S7). The note to Table S1, the best set, says that the fit varied the transition state energy and that "we report changes in Ea herein for convenience" (SI pp. S4, S5). The page uses column 259 so; for the other columns it takes the difference from column 259 as a difference of transition state energy. This is the page''s use of the table.'
 columns:
 - name: kind
   unit: '-'
