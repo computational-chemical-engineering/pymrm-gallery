@@ -5,7 +5,7 @@ A bed of pine bark is lit on top and fed with air from below; the flame travels 
 - **Structures:** `S5`, `S7`, `S10`, `S4`
 - **Reference:** F. V. Tinaut, A. Melgar, J. F. Pérez, A. Horrillo, Fuel Processing Technology 89, 1076-1089 (2008), doi `10.1016/j.fuproc.2008.04.010` (journal page = PDF page + 1075). Works that the paper cites were not consulted. Mahapatra, Kumar and Dasappa (2016), Fuel Process. Technol. 145, 76-89, is a later paper on fronts in packed beds; it was not read for this page. Di Blasi and Branca (2013), Fuel 104, 847-860, was read on p. 858 only, for the sentence credited in the notebook.
 - **Data:** Figs. 4 to 8 (measured points, digitised, tier 4) and Fig. 5 also 100 mm behind the front, and one height of the computed curves of Fig. 10; rows of a second program for checking; the page's own repeated fits (`make_scan.py`: `scan.csv`, `no_loss.csv`, `with_loss.csv`). Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
