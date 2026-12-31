@@ -308,6 +308,28 @@
       "value": 93.26311169629142,
       "rtol": 1e-06
     },
+    "ji_sample_measured_s": {
+      "kind": "value",
+      "value": 240.35334999937848,
+      "rtol": 1e-06
+    },
+    "ji_sample_printed_s": {
+      "kind": "value",
+      "value": 11.474424711710911,
+      "rtol": 0.001
+    },
+    "ji_sample_ratio": {
+      "kind": "bound",
+      "value": 20.94687585984781,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "reading of Fig. 4 over the printed diffusivity; set with the value known"
+    },
+    "z_leave_out_count": {
+      "kind": "value",
+      "value": 5.0,
+      "rtol": 1e-06
+    },
     "gas_linear_min": {
       "kind": "value",
       "value": 6.2254543921574585,
@@ -525,15 +547,6 @@
     ],
     "pellet_measured_min": [
       "11.6"
-    ],
-    "pellet_ji_min": [
-      "7.6"
-    ],
-    "gas_low_min": [
-      "3"
-    ],
-    "gas_high_min": [
-      "5"
     ]
   },
   "breaks": {
@@ -594,6 +607,9 @@
       "Fig. 8a: pressures of the highest and lowest step exchanged"
     ],
     "z_exponent_less_high95": [
+      "Fig. 8a: pressures of the highest and lowest step exchanged"
+    ],
+    "z_leave_out_count": [
       "Fig. 8a: pressures of the highest and lowest step exchanged"
     ],
     "joint_steep_max": [
@@ -722,6 +738,15 @@
     "cylinder_curve_min": [
       "80 % instead of 90 % of the measured change of the cylinder"
     ],
+    "ji_sample_measured_s": [
+      "time constant of Ji et al. read at 92 cm3/min per gram"
+    ],
+    "ji_sample_printed_s": [
+      "sample of Ji et al. 10 times as thick (5.6 mm)"
+    ],
+    "ji_sample_ratio": [
+      "sample of Ji et al. 10 times as thick (5.6 mm)"
+    ],
     "particle_surface_s": [
       "surface rate of 1 cm/s"
     ],
@@ -805,7 +830,7 @@
     ]
   },
   "rows": {
-    "defined": 28,
-    "recorded": 28
+    "defined": 30,
+    "recorded": 30
   }
 }

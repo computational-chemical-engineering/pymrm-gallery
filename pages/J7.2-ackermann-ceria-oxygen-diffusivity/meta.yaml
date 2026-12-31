@@ -41,7 +41,7 @@ reference_secondary:
     note: "The oxygen balance of the gas (Eqs. 5 to 9, pp. 21555 and 21556) and a measured surface rate (Eq. 11, p. 21559)."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 170
+runtime_seconds: 180
 datasets:
   - ackermann-2014-fig4-setup1-gas.csv
   - ackermann-2014-fig4-setup1-weight.csv

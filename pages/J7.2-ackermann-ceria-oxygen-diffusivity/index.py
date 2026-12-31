@@ -27,33 +27,29 @@
 # **Catalog ID:** `J7.2` · **Structures:** `S6`, `S4` · **Tier:** T2
 #
 # **Do not take the time of a small piece of ceria from the oxygen diffusivity that Ackermann et al. (2014) fitted to a
-# cylinder about a centimetre in size. For the 1 mm pellet that Knoblauch et al. (2015) reduced at 1410 °C, inside the fitted
-# range, it gives 90 % of the change in 0.7 minutes, or 2.5 if the face on its support was closed, where their fitted time
-# constant gives 11.6. The surface rate that Ji et al. (2016) measured on another dense sample gives 7.6 minutes without any
-# resistance in the solid, and the gas, which by our estimate needs 3 to 5 minutes to carry the oxygen away, may have added to
-# it; the cause is not proven.** The weight curves of the cylinders do not show this, because a steeper diffusivity and a
-# surface rate that rises with the oxygen pressure fit four of them about equally well. Ackermann et al. themselves write that
-# "extrapolation to other conditions is questionable": weigh a piece of your own size, and raise the gas flow until the time
-# no longer changes.
+# cylinder about a centimetre in size. A pellet 1 mm thick, which Knoblauch et al. (2015) reduced at 1410 °C, needed 11.6
+# minutes for 90 % of its change by their fitted time constant; the printed diffusivity gives 0.7 minutes, or 2.5 if the face
+# on its support was closed, although temperature and oxygen pressure lie inside the range of the fit. Why the pellet is
+# slower is not proven: the reaction at its surface, the gas that carries the oxygen off, a closed face or several of these
+# can be the reason.** The weight curves of the cylinders cannot tell which law to carry to another size, because three
+# different laws fit four of them about equally well. Ackermann et al. write themselves that "extrapolation to other
+# conditions is questionable" and give small sizes as an example: weigh a piece of your own size, and raise the gas flow
+# until the time no longer changes.
 #
 # A fifth weight curve, left out of the fit, is matched less well by all the laws (R2).
 #
-# Hot ceria, CeO₂, gives off oxygen when the gas around it holds little, and takes it back when the gas holds more. What is
-# missing is counted by $\delta$, the number of oxygen vacancies (empty oxygen sites) per cerium atom: *reduced ceria* is
+# The oxygen missing from CeO₂ is counted by $\delta$, the number of oxygen vacancies (empty oxygen sites) per cerium atom: *reduced ceria* is
 # CeO₂₋δ. The changes were followed by weighing the hot sample in the gas stream. The time asked for here is that for 90 % of
 # the change of $\delta$. A *strut* is one rib of a ceramic foam.
 #
 # **What the papers say about it themselves.** Ackermann et al. assume that the diffusivity is inversely proportional to
-# $\delta$, which "was not confirmed to fit better than other types of concentration dependencies" (p. 5223). They report that
-# the model fails at 0.35 atm of oxygen, where the measured change is much faster, and presume that this has to do with that
-# assumption (Supporting Information, pp. 3 and 4). Reactors with 10 µm particles could be very fast, they write, "provided
+# $\delta$, which "was not confirmed to fit better than other types of concentration dependencies" (p. 5223). Reactors with 10 µm particles could be very fast, they write, "provided
 # removal of the evolved O2 from the surface and heat transfer rates are not limiting" (p. 5222); for a strut they cite
 # experiments in which heat and mass transfer set the rate in a solar reactor, not diffusion in the solid or chemical kinetics (p. 5223). That
 # surface effects begin to dominate in small pieces is in both papers (Ackermann et al., p. 5223; Knoblauch et al., p. 5852).
 # Knoblauch et al. call surface control of their pellet an "ad hoc hypothesis" that their numbers support (p. 5857).
 #
-# **What stays open.** Why the pellet is slower than the diffusivity says: cause not established. The surface can be the
-# reason, the supply of gas, a face closed by the support, or several of these. Ji et al. measured at 1400 °C, with small steps
+# **What stays open.** The cause is not established. Ji et al. measured at 1400 °C, with small steps
 # and at gas flows that no longer mattered, and call their results "in excellent agreement with the measurement of Knoblauch
 # et al." (p. 21559). Knoblauch et al. report one flow only.
 
@@ -142,8 +138,7 @@ def lap(name, start):
 # bring or carry off the oxygen, and on two steps in the piece: diffusion through the solid, which alone gives a time in
 # proportion to the square of the size, and the reaction at its surface, which alone gives a time in proportion to the size.
 #
-# How far do the weight curves of Ackermann et al. fix a description by diffusion alone, and does it give the time of a smaller
-# piece?
+# Do the weight curves of Ackermann et al. fix a description by diffusion alone, and does it give the time of a smaller piece?
 
 # %% [markdown]
 # ## The published model
@@ -176,7 +171,7 @@ def lap(name, start):
 # | surface rate | no resistance in the solid | $k = k_1\,(p/1.31\cdot10^{-3}\,\mathrm{atm})^n$ | $k_1$, $n$ |
 # | both | $D = Z/\delta$ | the same $k$ | $Z$, $k_1$, $n$ |
 #
-# A surface rate that rises with the oxygen pressure is no invention of this page. Knoblauch et al. propose, as an empirical
+# Knoblauch et al. propose, as an empirical
 # description, one that also falls with the number of vacancies, and could not estimate the exponent of the pressure (Eq. 25,
 # p. 5858). Ji et al. measured 0.84 at 1400 °C, with small steps between 5·10⁻⁵ and 10⁻² atm (Eq. 11, p. 21559).
 #
@@ -191,7 +186,7 @@ def lap(name, start):
 # | quantity | value | where |
 # |---|---|---|
 # | $D_0$; $E_A$ | $3.0888\cdot10^{4}$ cm²/s; 344.56 kJ/mol | caption of Fig. 8a, p. 5222 |
-# | $Z$ at 1723 K | $8.07\cdot10^{-5}$ cm²/min | p. 5221 |
+# | $Z$ at 1723 K | $8.07\cdot10^{-5}$ cm²/min, that is $1.345\cdot10^{-6}$ cm²/s | p. 5221 |
 # | large cylinder | 1.095 cm wide, 0.72 cm long | Table 1, p. 5217 |
 # | small cylinder | 0.62 cm wide, 0.35 cm long | Table 1, p. 5217 |
 # | strut; particle | 0.4 mm wide, 0.8 mm long; 10 µm wide and long | Fig. 11, p. 5223 |
@@ -200,13 +195,11 @@ def lap(name, start):
 # | its gas flow | 85 ml/min of argon | p. 5854 |
 #
 # **Where the papers print two values.** Table 2 of Ackermann et al. prints $D_0$ with $10^{-4}$, the caption of Fig. 8a with
-# $10^{4}$; the drawn line and the diffusivities in the text need $10^{4}$ (R3). Below Eq. 11 the full
-# length is $2L$, in Fig. 3 $L = 0.72$ cm; mass and density of Table 1 give 0.72 cm for the full length. The smallest
+# $10^{4}$; the drawn line and the diffusivities in the text need $10^{4}$ (R3). The smallest
 # diffusivity is $1.5\cdot10^{-5}$ cm²/s in the abstract and $1.5\cdot10^{-3}$ on p. 5221; Eq. 7 gives about the first. Fig. 4
 # prints $1.10\cdot10^{-3}$ → $2.25\cdot10^{-3}$ atm and shows $\delta$ falling, an oxidation; the text on p. 5220 gives the change as
 # $2.25\cdot10^{-3}$ to $1.1\cdot10^{-3}$ atm. The page follows the figure. The run of Fig. 7a is labelled 0.69 to 1.31·10⁻³ atm in the
-# paper and 0.65 to 1.21·10⁻³ atm in Fig. S5; the page uses the first. In Table 1 of
-# Knoblauch et al. the density does not follow from weight and dimensions; the page uses these two.
+# paper and 0.65 to 1.21·10⁻³ atm in Fig. S5; the page uses the first.
 #
 # **Not printed, CHOSEN by the page (or by the fit whose constants it uses).**
 #
@@ -216,7 +209,7 @@ def lap(name, start):
 #   between two gas samples there); in Fig. S5 the model starts 0.03 to 0.33 min after the drawn zero. Either each run has its own shift or the two runs of Fig. 4 share one.
 # - *Gas in the run to 0.35 atm.* The pressure follows the switch with a time constant of 5 s (the Supporting
 #   Information says that the gas settles within 20 s). R2 varies it.
-# - *One gas value for the whole surface*, as in the paper, though its Fig. S4 shows differences in the first minutes.
+# - *One gas value for the whole surface*, as in the paper, though its Fig. S4 shows differences around the sample at 20, 80 and 500 s.
 # - *Pressure for the surface rate.* From the $\delta_{eq}$ of the gas with Eq. 15; in Fig. 7a scaled to the printed 1.31·10⁻³
 #   atm at the end.
 # - *Pellet.* It starts uniform at the $\delta$ reached when its temperature became constant: the final $\delta$ minus the
@@ -253,7 +246,7 @@ print(f"Eq. 7 at delta 0.04 and 1673 K: {M.z_arrhenius(1673.0) / 0.04:.2e} cm2/s
 # | S | Fig. S5 | large cylinder | 2.3·10⁻³ to 0.35 atm | yes |
 # | B2 | Fig. 4, setup 2 | large cylinder, large crucible | 1.10 to 2.25·10⁻³ atm | no, scored in R2 |
 #
-# The gas is known in run A from the authors' flow simulation (circles of Fig. 7a) and in the runs B from gas analysis (Fig. 4). All
+# The gas is known in run A from the authors' flow simulation (circles of Fig. 7a) and in the runs B from gas analysis at the outlet of the balance (Fig. 4, p. 5220), taken here as the gas at the surface. All
 # five are oxidations. Left out are Figs. 5, 6 and 9 (other temperatures, pressures and
 # reductions): the paper does not print the gas around the sample for them.
 #
@@ -561,7 +554,7 @@ print(f"{len(CHECK)} of {len(_table)} rows agree; the row nearest to its limit u
 #
 # Knoblauch et al. heated a dense pellet in argon and followed its loss of oxygen at constant temperature. Their run at 1410 °C
 # and 7·10⁻⁴ atm lies inside the range that Ackermann et al. covered (1400 to 1550 °C, 3·10⁻⁴ to 2.5·10⁻³ atm). It is a reduction, while the fitted runs of R2 are oxidations; the paper uses one diffusivity for both (Fig. 9,
-# p. 5223). It reports that oxidation was always faster (p. 5220) and that its model gives this difference (p. 5222). The $Z$ of the printed law follows from the printed $D_0$ and $E_A$.
+# p. 5223). It reports that oxidation was always faster (p. 5220) and that its model gives this difference (p. 5222). The times that the laws of R2 give for the pellet therefore also assume that a surface rate fitted to oxidations at 1450 °C holds for a reduction at 1410 °C. The $Z$ of the printed law follows from the printed $D_0$ and $E_A$.
 
 # %%
 _s = time.time()
@@ -606,7 +599,7 @@ for T_C in (1300, 1355):
     _, a, b = isothermal(T_C)
     law = M.Law(M.z_arrhenius(T_C + 273.15))
     OTHER.append((T_C, float(np.log(10) * KN.tau_min[T_C]), float(M.time_for_fraction(M.PELLET, [law], a, b, P_PELLET)[0]) / 60))
-    print(f"  {T_C} C (below the fitted range): printed law carried down {OTHER[-1][2]:.2f} min, measured {OTHER[-1][1]:.2f} min")
+    print(f"  {T_C} C (below the fitted range): printed law carried down {OTHER[-1][2]:.2f} min, from the fitted time constant {OTHER[-1][1]:.2f} min")
 R["pellet_ratio_1355"], R["pellet_ratio_1300"] = OTHER[1][1] / OTHER[1][2], OTHER[0][1] / OTHER[0][2]
 
 # the other stored fits of the three laws
@@ -645,11 +638,30 @@ say("**Measured against printed.** With the printed diffusivity and both flat fa
     "<<pellet_closed_min:.1f>> min, a factor <<pellet_closed_ratio:.1f>>, below that threshold.", tau=KN.tau_min[1410])
 say("**The laws fitted to the cylinders do not give it either.** The steeper diffusivity gives <<pellet_steep_min:.2f>> min, the surface rate <<pellet_surface_min:.1f>> min and "
     "both together <<pellet_both_min:.1f>> min. Over the four stored fits of each law the longest time is <<pellet_laws_max_min:.1f>> min, and <<pellet_closed_laws_max_min:.1f>> min with the lower face closed. "
-    "At 1355 and 1300 °C, below the range of the diffusivity, the measured times are <<pellet_ratio_1355:.1f>> and "
+    "At 1355 and 1300 °C, below the range of the diffusivity, the times from the fitted time constants are <<pellet_ratio_1355:.1f>> and "
     "<<pellet_ratio_1300:.1f>> times those of the printed law carried down.")
 say("**A surface rate measured on another sample comes nearer.** Eq. 11 of Ji et al., for 1400 °C and small steps, gives <<k:.1e>> cm/s at 7·10⁻⁴ atm; Knoblauch et al. derive <<kk:.2e>> cm/s from the pellet. "
     "With the rate of Ji et al. alone the pellet needs <<pellet_ji_min:.1f>> min, with the printed diffusivity as well <<pellet_ji_both_min:.1f>> min, and with the rate alone and the lower face closed <<pellet_ji_closed_min:.1f>> min.",
     k=float(M.k_ji(P_PELLET)), kk=100 * float(KN.K_m_per_s[1410]))
+
+JI_FIG4 = (6.92e-3, 9.58e-3)       # 1/s, our reading of Fig. 4 of Ji et al. (600 ppi): 1/tau at 92 and from 418 cm3/min per g on
+JI_SAMPLE = dict(width_mm=5.48, thickness_mm=0.56)             # p. 21556
+JI_STEP_ATM = (1.6e-3, 9.1e-4)                                  # Fig. 3 caption: the step whose time constants Fig. 4 gives
+
+
+def ji_sample(thickness_mm=JI_SAMPLE["thickness_mm"], rate=JI_FIG4[1]):
+    """90 % time of the sample of Ji et al. from the reading of Fig. 4 and from the printed diffusivity alone, s."""
+    d0, d1 = (float(M.delta_eq(p, 1673.15)) for p in JI_STEP_ATM)
+    printed = M.time_for_change(1e-3 * JI_SAMPLE["width_mm"], 1e-3 * thickness_mm, float(M.z_arrhenius(1673.15)), np.inf, d0, d1, 1.0, 1673.15)
+    return {"ji_sample_measured_s": float(np.log(10) / rate), "ji_sample_printed_s": float(printed), "ji_sample_ratio": float(np.log(10) / rate / printed)}
+
+
+R.update(ji_sample())
+say("**A second small piece.** The sample of Ji et al. is <<th:.2f>> mm thick, <<w:.2f>> mm wide and free-standing (p. 21556). For its step of Fig. 3 at 1400 °C, from <<p0:s>> to <<p1:s>> atm, the time constant did not change from "
+    "418 to 523 cm³/min per gram (p. 21558). Our reading of Fig. 4 there is 1/τ = <<rate:.2e>> 1/s, so 90 % takes <<ji_sample_measured_s:.0f>> s; the printed diffusivity alone, for a disc of that width and thickness, gives "
+    "<<ji_sample_printed_s:.0f>> s, a factor <<ji_sample_ratio:.0f>> less. Ji et al. read the exponential profile at these flows as control by the surface (p. 21558). This is one more piece much slower than "
+    "the printed diffusivity says; it does not show what slows the pellet of Knoblauch et al.",
+    th=JI_SAMPLE["thickness_mm"], w=JI_SAMPLE["width_mm"], p0=f"{1e3 * JI_STEP_ATM[0]:.1f}·10⁻³", p1=f"{1e4 * JI_STEP_ATM[1]:.1f}·10⁻⁴", rate=JI_FIG4[1])
 
 # %% [markdown]
 # **How much of it can be the gas?** The argon has to carry off the oxygen that leaves the pellet. Ji et al. (2016, Eqs. 5
@@ -659,7 +671,6 @@ say("**A surface rate measured on another sample comes nearer.** Eq. 11 of Ji et
 
 # %%
 R["flow_per_gram"] = FLOW_PELLET / MASS_PELLET
-JI_FIG4 = (6.92e-3, 9.58e-3)       # 1/s, our reading of Fig. 4 of Ji et al. (600 ppi): 1/tau at 92 and from 418 cm3/min per g on
 say("The pellet had <<flow_per_gram:.0f>> cm³/min per gram. Integrated over its change, the balance gives <<gas_eq15_min:.1f>> min for 90 %, and <<gas_low_min:.1f>> to <<gas_high_min:.1f>> min with "
     "exponents of the equilibrium curve from 0.17 to 0.25 (CHOSEN). **The gas alone may have needed <<gas_low_min:.0f>> to <<gas_high_min:.0f>> of the "
     "<<pellet_measured_min:.1f>> minutes**. The form of Ji et al. for a small change (Eq. 8) gives <<gas_linear_min:.1f>> min and is no bound here: over this change the equilibrium pressure falls by a factor <<fall:.0f>>. "
@@ -705,7 +716,7 @@ for name, (piece, times) in MARKS.items():
         ax[1].plot(x, v, "o", color=c, ms=5)
     ax[1].axvline(x, color="0.75", lw=0.8, zorder=0)
     ax[1].text(x, 1.5e-5, name, fontsize=8, ha="center", va="bottom", bbox=dict(fc="w", ec="none", pad=1))
-ax[1].plot(10 * M.PELLET.v_over_s, 60 * R["pellet_measured_min"], "k*", ms=13, label="measured, pellet at 1410 °C")
+ax[1].plot(10 * M.PELLET.v_over_s, 60 * R["pellet_measured_min"], "k*", ms=13, label="pellet, reduction at 1410 °C (fitted time constant)")
 ax[1].plot(10 * M.LARGE.v_over_s, 60 * R["cylinder_curve_min"], "k^", ms=8, label="measured, cylinder at 1450 °C")
 ax[1].set(ylim=(1e-5, 5e3), xlabel="size: volume over surface (mm)", ylabel="time for 90 % of the change (s)",
           title="1450 °C: close together at the cylinder, far apart at small sizes")
@@ -794,12 +805,11 @@ say("**All three laws fit.** Over both readings of the gas and both rules for th
     "<<a:.2f>> to <<b:.2f>> for the surface rate alone and <<c:.2f>> to <<d:.2f>> for both, are lower than the 0.84 of Ji et al., and 0.35 atm lies outside their range.",
     edge=sum(A_EDGE), of=len(A_EDGE), a=min(N_FIT[:4]), b=max(N_FIT[:4]), c=min(N_FIT[4:]), d=max(N_FIT[4:]))
 say("**The run at 0.35 atm makes the difference.** On the other three runs alone the printed form with its own $Z$ gets at most <<joint3_printed_max:.3fu>> and a "
-    "constant surface rate with no resistance in the solid at most <<joint3_surface_max:.3fu>>: they do not decide between diffusion and surface. The authors report the failure at 0.35 atm "
-    "and name \"higher order functions\" of $\\delta$ as an alternative (p. 5223). Not in the three papers: a surface rate that rises with the pressure does as well.")
+    "constant surface rate with no resistance in the solid at most <<joint3_surface_max:.3fu>>: they do not decide between diffusion and surface. The authors write that their model does not describe the rate at 0.35 atm (p. 5223) "
+    "and name \"higher order functions\" of $\\delta$ as an alternative (p. 5223). The page adds that a surface rate that rises with the pressure does as well on this run; Knoblauch et al. use such a rate to explain the jump of the oxidation rate of their own pellet (p. 5858).")
 say("**What the first minute does.** It matters most for the small cylinder. Without a shift and with a straight line to the first gas sample the scores are <<noshift_b3_steep:.3f>> (steeper diffusivity), <<noshift_b3_surface:.3f>> (surface rate) "
     "and <<noshift_b3_both:.3f>> (both). So at face value this run sides with diffusion. With a jump they are <<noshift_jump_b3_steep:.3f>>, <<noshift_jump_b3_surface:.3f>> and <<noshift_jump_b3_both:.3f>>: the order is reversed. The first gas sample is at 1.2 min, "
-    "and the drawn weight starts at -0.53·10⁻³, a fifth of its whole change. The authors read this run as a sample \"at chemical equilibrium for all times\" and write that the release of oxygen \"fully limited the rate of reduction in the smallest sample\" (p. 5220). The two cylinders "
-    "also differ in density (94 and 88.4 %) and in gas per gram.")
+    "and the drawn weight starts at -0.53·10⁻³, a fifth of its whole change. The authors read this run as a sample \"at chemical equilibrium for all times\" and write that the release of oxygen \"fully limited the rate of reduction in the smallest sample\" (p. 5220).")
 
 # %%
 _s = time.time()
@@ -969,9 +979,23 @@ def less_study(swap=False):
 
 
 R.update(less_study())
-_at = FIG8A[FIG8A["T_K"] == 1773].sort_values("p_high_atm").ln_Z.to_numpy()
-if not _at[0] > _at[-1]:
-    raise RuntimeError("the text says that at 1773 K the lower pressure has the larger Z")
+def leave_one_out(swap=False):
+    """Limits of the exponent without each of the ten points, and how many removals bring 0 inside them."""
+    rows = []
+    for i in range(len(FIG8A)):
+        s, _, half = pressure_exponent(swap, FIG8A.drop(FIG8A.index[i]))
+        rows.append((i, s - half, s + half))
+    return rows, sum(lo < 0.0 < hi for _, lo, hi in rows)
+
+
+LOO, R["z_leave_out_count"] = leave_one_out()
+_loo_text = ", ".join(f"{int(FIG8A.T_K.iloc[i])} K to {1e3 * FIG8A.p_high_atm.iloc[i]:.2f}·10⁻³ atm" for i, lo, hi in LOO if lo < 0.0 < hi)
+print("limits of the exponent without one point (lower, upper):", "; ".join(f"{int(FIG8A.T_K.iloc[i])} K/{1e3 * FIG8A.p_high_atm.iloc[i]:.2f}: {lo:.2f}, {hi:.2f}" for i, lo, hi in LOO))
+# the step from 0.69e-3 atm (to 1.31e-3) against the step from 1.00e-3 atm (to 1.91e-3), per temperature
+_lo_step, _hi_step = FIG8A[FIG8A.p_low_atm == 0.69e-3].set_index("T_K").ln_Z, FIG8A[FIG8A.p_low_atm == 1.00e-3].set_index("T_K").ln_Z
+_larger = [int(t) for t in _hi_step.index if _lo_step[t] > _hi_step[t]]
+if sorted(_larger) != [1723, 1773]:
+    raise RuntimeError("the text says that at 1773 and 1723 K the step from 0.69e-3 atm has the larger Z")
 lap("the paper's results", _s)
 say("**$D_0$.** With $10^4$ Eq. 7 gives $D$ = <<v:.1e>> cm²/s at $\\delta$ = 0.01 and 1823 K, <<d0_ratio:.3f>> times the printed 4·10⁻⁴. "
     "**Fig. 11.** Eq. 8 with the fitted $Z(T)$ passes the seven points read from the lines for the particle and the strut within <<fig11_gap:.1eu>> in $\\delta$; the step is 2.1·10⁻³.",
@@ -981,8 +1005,10 @@ say("**The plotted points of Fig. S5 follow Eq. 12 as printed; those of Fig. 7a 
     "With a volume mean on the same nodes Eq. 12 misses Fig. 7a by <<eq12_volume_fig7a:.3f>>, as much as Eq. 8 by finite volumes (<<eq8_fig7a:.3f>>). "
     "For a constant diffusivity, with which the authors tested their scheme (p. 5219), the two forms are the same. R1 and R2 use Eq. 8.")
 say("**Does $Z$ change with the pressure? Fig. 8a hints at it.** Its ten fitted values (DIGITISED) rise with the higher pressure of the step as "
-    "$p^{<<z_exponent:.2f>>}$, standard error <<z_exponent_se:.2f>>, 95 % limits <<z_exponent_low95:.2f>> and <<z_exponent_high95:.2f>> (five constants, ten points). The hint is weak: without one point (1673 K, 0.68·10⁻³ atm) the limits are "
-    "<<z_exponent_less_low95:.2f>> and <<z_exponent_less_high95:.2f>>, and at 1773 K the lower pressure has the larger $Z$.")
+    "$p^{<<z_exponent:.2f>>}$, standard error <<z_exponent_se:.2f>>, 95 % limits <<z_exponent_low95:.2f>> and <<z_exponent_high95:.2f>> (five constants). The hint is weak: leaving out any one of "
+    "<<z_leave_out_count:.0f>> of the ten points brings 0 inside the limits (<<loo:s>>; without 1673 K to 0.68·10⁻³ atm they are <<z_exponent_less_low95:.2f>> and <<z_exponent_less_high95:.2f>>; the lowest lower limit of the other five is <<edge:.4f>>), "
+    "and at <<larger:s>> K the step from 0.69·10⁻³ atm has a larger $Z$ than the step from 1.00·10⁻³ atm.",
+    loo=_loo_text, edge=min(lo for _, lo, _ in LOO if lo > 0.0), larger=" and ".join(str(t) for t in sorted(_larger, reverse=True)))
 
 # %% [markdown]
 # ## Validation
@@ -1165,6 +1191,9 @@ SPEC = [  # (name, kind, options)
     ("pellet_laws_max_min", "value", dict(rtol=1e-3)),
     ("pellet_ratio_1355", "value", dict(rtol=0.01)), ("pellet_ratio_1300", "value", dict(rtol=0.01)),
     ("flow_per_gram", "value", dict(rtol=1e-6)),
+    ("ji_sample_measured_s", "value", dict(rtol=1e-6)), ("ji_sample_printed_s", "value", dict(rtol=1e-3)),
+    ("ji_sample_ratio", "bound", dict(min=10.0, basis=CH, note="reading of Fig. 4 over the printed diffusivity; set with the value known")),
+    ("z_leave_out_count", "value", dict(rtol=1e-6)),
     ("gas_linear_min", "value", dict(rtol=1e-6)), ("gas_eq15_min", "value", dict(rtol=1e-6)),
     ("gas_low_min", "value", dict(rtol=1e-6)), ("gas_high_min", "value", dict(rtol=1e-6)),
     ("cylinder_curve_min", "value", dict(rtol=0.01)),
@@ -1322,7 +1351,8 @@ def row_minutes():
 
 def row_swap():
     s, se, half = pressure_exponent(swap=True)
-    return {"z_exponent": s, "z_exponent_se": se, "z_exponent_low95": s - half, "z_exponent_high95": s + half, **less_study(swap=True)}
+    return {"z_exponent": s, "z_exponent_se": se, "z_exponent_low95": s - half, "z_exponent_high95": s + half, **less_study(swap=True),
+            "z_leave_out_count": leave_one_out(swap=True)[1]}
 
 
 def row_jacobian():
@@ -1372,6 +1402,8 @@ BREAKS = [
     ("pellet run at 1300 C in place of 1410 C", row_other_run),
     ("gas flow ten times larger", row_flow),
     ("80 % instead of 90 % of the measured change of the cylinder", lambda: {"cylinder_curve_min": crossing(_a[:, 0], _a[:, 1], STEP[0] + 0.8 * (STEP[1] - STEP[0]))}),
+    ("sample of Ji et al. 10 times as thick (5.6 mm)", lambda: ji_sample(10 * JI_SAMPLE["thickness_mm"])),
+    ("time constant of Ji et al. read at 92 cm3/min per gram", lambda: ji_sample(rate=JI_FIG4[0])),
     ("surface rate of 1 cm/s", row_fast_surface),
     ("rate of Ji et al. taken at 1e-2 atm", lambda: {"particle_ji_s": float(np.log(10) * _vp / M.k_ji(1e-2)), **ji_study(1e-2)}),
     ("Jacobian of another time step", row_jacobian),
@@ -1399,8 +1431,7 @@ print(f"\n{len(BREAKS)} rows; {len(_done)} of {len(claims.metrics)} claims are f
 
 # %%
 # the numbers typed in the opening
-for literal, name in (("0.7", "pellet_printed_min"), ("2.5", "pellet_closed_min"), ("11.6", "pellet_measured_min"),
-                      ("7.6", "pellet_ji_min"), ("3", "gas_low_min"), ("5", "gas_high_min")):
+for literal, name in (("0.7", "pellet_printed_min"), ("2.5", "pellet_closed_min"), ("11.6", "pellet_measured_min")):
     claims.says(literal, name)
 print("run time by part (here " + ", ".join(f"{k} {v:.0f} s" for k, v in TIMES.items()) + f"; {time.time() - T_START:.0f} s in all)")
 
@@ -1417,7 +1448,7 @@ print("run time by part (here " + ", ".join(f"{k} {v:.0f} s" for k, v in TIMES.i
 # the nonlinear problem, `newton` with the exact Jacobian, and the checks `check_jacobian`, `observed_orders` and `find_roots`.
 #
 # Added to the papers: one score for three laws on four weight curves, the time that the printed
-# $Z/\delta$ gives for the pellet of Knoblauch et al., and the comparison of Eq. 12 as printed with Eq. 8. Not new: that diffusion is too
+# $Z/\delta$ gives for the pellet of Knoblauch et al., and the comparison of Eq. 12 as printed with Eq. 8. Not new: the test by raising the gas flow (Ji et al., p. 21556); that diffusion is too
 # fast to hold up this pellet (Knoblauch et al., Table 2 and p. 5857, with a range of diffusivities estimated from Fig. 1b of
 # Ackermann et al.), that surface effects begin to dominate in small pieces (both papers), a surface rate that rises with the oxygen pressure (Ji et al.), and
 # the oxygen balance of the gas (Ji et al.).
@@ -1430,15 +1461,17 @@ print("run time by part (here " + ", ".join(f"{k} {v:.0f} s" for k, v in TIMES.i
 # `exponent` is $a$ of Eq. 15, and `delta1` must be the equilibrium value with the entering gas,
 # which the function cannot check. If the measured time is close to that time, the experiment says little about the solid. A
 # time much longer than both does not rule out the gas: contact can be far poorer than this balance assumes. Ji et al. needed
-# 418 cm³/min per gram where the balance asks for about 95 (Fig. 7a, p. 21560). Only a time that no longer
-# changes when you raise the flow says something about the solid or its surface.
+# 418 cm³/min per gram where the balance asks for about 95 (Fig. 7a, p. 21560) for their sample, 0.56 mm thick; the flow needed also depends on the thickness (p. 21556). Only a time that no longer
+# changes when you raise the flow says something about the solid or its surface. A curve that is a good exponential does not show surface control either (Ji et al., p. 21556).
 #
 # **2. A cylinder or disc with diffusion and a surface rate.** `time_for_change(diameter_m, length_m, z, k, delta0, delta1, m,
-# T)` gives the time for 90 % of a change after a jump of the gas for your size and the $Z$ and $k$ of your
-# temperature; `T` only triggers the range warning. Use `np.inf` for a step without
+# T)` gives the time in seconds for 90 % of a change after a jump of the gas. Sizes are in m, `z` in cm²/s and `k` in
+# cm/s: the 8.07·10⁻⁵ cm²/min of the table above is 1.345·10⁻⁶ cm²/s. Take both for your temperature. The function refuses only
+# sizes over 0.1 m; a 0.4 mm piece entered as 0.04 is taken as 4 cm. `T` only triggers the range warning. Use `np.inf` for a step without
 # resistance. When laws that fit your curve give different times for your size, measure that size.
 
 # %%
+assert f"{M.Z_PRINTED:.3e}" == "1.345e-06"   # the cm2/s of the table and of the text above
 _d1 = float(M.delta_eq(1e-4))
 say("**Example 1.** 2 g of ceria at 1450 °C, reduced from $\\delta$ = 0.010 to <<d:.4f>> in 500 cm³/min (0 °C, 1 atm) of gas with 10⁻⁴ atm of oxygen: 90 % of the change takes at least <<reuse_gas_min:.0fd>> min.", d=_d1)
 _three = [M.time_for_change(0.005, 0.001, z, k, 0.020, 0.015) for z, k in ((M.Z_PRINTED, np.inf), (np.inf, 4e-4))]
@@ -1450,7 +1483,7 @@ for bad in (lambda: M.gas_time(2.0, -1.0, 1e-4, 0.01, _d1, 0.2168), lambda: M.ti
         print("refused:", err)
 
 # %% [markdown]
-# `time_for_change` refuses sizes over 0.1 m and warns outside 1400 to 1550 °C, the range that Ackermann et al. covered; the
+# `time_for_change` warns outside 1400 to 1550 °C, the range that Ackermann et al. covered; the
 # three laws of this page were fitted at 1450 °C alone. Knoblauch et al. report that their surface rate falls with
 # temperature (Table 2, p. 5855).
 #
