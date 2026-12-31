@@ -369,12 +369,17 @@
     },
     "wl_C5_share_high": {
       "kind": "value",
-      "value": 0.3851,
+      "value": 0.5727,
+      "rtol": 0.01
+    },
+    "wl_C5_share_all": {
+      "kind": "value",
+      "value": 0.5869,
       "rtol": 0.01
     },
     "wl_near240_count": {
       "kind": "exact",
-      "value": 9,
+      "value": 23,
       "note": "count over the stored rows"
     },
     "wl_near240_low": {
@@ -384,12 +389,12 @@
     },
     "wl_near240_high": {
       "kind": "value",
-      "value": 0.3851,
+      "value": 0.5727,
       "rtol": 0.01
     },
     "wl_met_low": {
       "kind": "exact",
-      "value": 7,
+      "value": 6,
       "note": "count over the stored rows"
     },
     "wl_met_high": {
@@ -627,9 +632,6 @@
       "between 3 % and 6 %",
       "4 %"
     ],
-    "share_high": [
-      "between 45 % and 60 %"
-    ],
     "rms_lnV_none": [
       "0.100"
     ],
@@ -658,7 +660,10 @@
       "20 %"
     ],
     "wl_C5_share_high": [
-      "39 %"
+      "57 %"
+    ],
+    "wl_C5_share_all": [
+      "59 %"
     ],
     "fall_base_fit": [
       "100"
@@ -930,19 +935,23 @@
       "every front with loss read 20 K hotter at 100 mm"
     ],
     "wl_C5_share_high": [
-      "every front with loss read 20 K hotter at 100 mm"
+      "every front with loss read 20 K hotter at 100 mm",
+      "fronts with loss without the tubes above 80 W/m2/K"
     ],
     "wl_C5_share_wall_high": [
       "every front with loss read 20 K hotter at 100 mm"
     ],
     "wl_met_low": [
-      "reading errors of the fall of 1, 2 and 3 K instead of those of R6"
+      "reading errors of the fall of 0.25, 0.5 and 1 K instead of those of R6"
     ],
     "wl_met_high": [
-      "reading errors of the fall of 1, 2 and 3 K instead of those of R6"
+      "reading errors of the fall of 0.25, 0.5 and 1 K instead of those of R6"
     ],
     "nl_met_any": [
       "reading errors of the fall of 60, 70 and 80 K instead of those of R6"
+    ],
+    "wl_C5_share_all": [
+      "fronts with loss without the tubes above 80 W/m2/K"
     ],
     "wl_near240_count": [
       "every front with loss 100 K colder at 240 mm"
@@ -1015,8 +1024,8 @@
     ]
   },
   "rows": {
-    "defined": 49,
-    "recorded": 49
+    "defined": 50,
+    "recorded": 50
   },
   "rows_nan": {
     "share_dist_240": [

@@ -365,7 +365,8 @@ def with_loss_rows(condition, speed, target, seed):
     The mixing length starts at 0.5 particle sizes and is raised in steps that
     halve (0.5, or 0.25 with char burning to CO2) until the step is below 0.015,
     the mixing length reaches 16 or the fit leaves zeta 1e-4 to 3 or has no wall
-    loss. At C5 also fits with a tube that stores heat."""
+    loss. At C5 also fits with a tube that stores heat, with 12 to 300 W/m2/K
+    between bed and tube."""
     rows, positions = [], np.array([0.06, 0.10, 0.145, 0.24])
 
     def add(label, mixing, front):
@@ -403,7 +404,23 @@ def with_loss_rows(condition, speed, target, seed):
                     except RuntimeError:
                         continue
                     add(f"tube {capacity / 1e3:.0f} kJ/m2/K, {wall:.0f} W/m2/K", mixing, front)
+        for mixing, wall, front in strong_tube_fits(speed, target):
+            add(f"tube 12 kJ/m2/K, {wall:.0f} W/m2/K", mixing, front)
     return rows
+
+
+def strong_tube_fits(speed, target, mixings=(0.5, 1.0, 1.5, 2.0, 2.5, 3.0), walls=(150.0, 200.0, 300.0)):
+    """Fits at C5 with a tube of 12 kJ/m2/K and a high coefficient between bed and tube, as (mixing length, coefficient, front).
+
+    Each series starts from the fit at 80 W/m2/K and uses every fit as the start of the next one."""
+    fits, tube = [], make_tube(12e3)
+    for mixing in mixings:
+        front = fit_to_tail("C5", speed, target, Closures(mixing=mixing), tube=tube, wall=80.0)
+        for wall in (115.0, *walls):
+            front = fit_to_tail("C5", speed, target, Closures(mixing=mixing), front, tube=tube, wall=wall)
+            if wall in walls:
+                fits.append((mixing, wall, front))
+    return fits
 
 
 def write_rows(path, columns, rows):
