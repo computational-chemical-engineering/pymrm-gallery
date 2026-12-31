@@ -27,10 +27,10 @@
 # **Catalog ID:** `C2.26` · **Structures:** `S1` · **Tier:** T1
 #
 # Girisuta, Janssen and Heeres (2007) built a model on batch experiments that turn cellulose into levulinic acid in
-# dilute sulfuric acid, and calculated with it that a stirred tank (CISTR) gives more than a plug-flow reactor (PFR)
+# dilute sulfuric acid, and calculated with it that a stirred tank (CISTR) gives a higher levulinic acid yield than a plug-flow reactor (PFR)
 # "at any conversion level", up to "~76 mol %" at 150 °C, 1 M acid and 1.7 wt % cellulose. **Do not plan a reactor on
 # that 76 mol % without its residence time: in the rebuilt model the stirred tank reaches it at a conversion of
-# 99.849 % with a mean residence time of 13779 min, more than nine days, and when both reactors get the same residence time, the plug-flow
+# 99.849 % with a mean residence time of 13779 min, about ten days (4 to 27 days within the rounding of the printed constants), and when both reactors get the same residence time, the plug-flow
 # reactor gives more from about 21 to 520 min.** All these are values of the model; the paper reports no stirred-tank
 # experiment. The stirred tank leads at equal conversion also when the desired and the side reactions have equal
 # orders; the different orders decide whether it can pass the best yield of the plug-flow reactor. The page marches
@@ -145,7 +145,7 @@ def md(text):
 # - $C_{H^+} = C_{H_2SO_4}$ (CHOSEN): no rate equation states it, but the 2007 paper uses it in its mass-transfer estimate (p. 1702: with a partition ratio $m$ of ~8, 0.5 M sulfuric acid gives ~4 kmol/m³ of H⁺ in the cellulose, so ~0.5 M in the water; this is our reading of an estimate). The digitised Fig. 14 of the 2006 paper supports it too (section "The data"); $C_{H^+} = 2\,C_{H_2SO_4}$ is reported without a verdict.
 # - $C_{CEL,0} = 0.110$ M (1.7 wt %) and 0.50 M (7.7 wt %): eq. 8 prints no numbers, only the water content of the cellulose, ~4 wt % (p. 1697). The printed pair "0.15 M ... 30 mol %" (p. 1699) gives 0.50 M at 7.7 wt %, and 0.110 M scales that to 1.7 wt %; the band [0.09, 0.116] M is reported.
 # - $E_{2H}$ = 111.3 kJ/mol in the network (2007 Table 3, the paper that carries the page) and 111 in the HMF-only rows (2006 Table 2, that model's own paper).
-# - The HMF step at 150 °C. The paper included the acid-catalysed decomposition of HMF in its kinetic model "only for the high-temperature (200 °C) experiments" (p. 1701). The page keeps the step at both temperatures, as eqs 35 to 37 of the continuous-reactor model carry $R_{1H}$ and $R_{2H}$; the page does not test the model without it.
+# - The HMF step at 150 °C. The paper included the acid-catalysed decomposition of HMF in its kinetic model "only for the high-temperature (200 °C) experiments" (p. 1701). The page keeps the step at both temperatures, as eqs 35 to 37 of the continuous-reactor model carry $R_{1H}$ and $R_{2H}$; the paper's own reactor curves contain it too: the 0.1 M line of its Fig. 13 (X = 99 %) lies on the model with the HMF side reaction and visibly below the model without it (our reading of the figure).
 # - `max(c, 0)` in the rates, because $c^{0.88}$ and $c^{0.98}$ have an infinite slope at zero.
 # - Isothermal batch, PFR and CISTR: eqs 29-38 contain no $T(t)$. The heat-up law (eq. 5, $T_i$ = 298.15 K, $h$ = 0.596 and 0.359 per min) is used only for the Fig. 4 batch.
 # - The time marches (BDF2 with a backward-Euler start), the conversion grids (0.05 to 0.95 in steps of 0.05, then 0.99, 0.995, 0.999: 22 points; a 139-point grid to $1-10^{-6}$ for monotonicity), and the equal-order variant with $k_2$ matched at $C_{ref} = C_{CEL,0}$.
@@ -368,11 +368,11 @@ plt.tight_layout(); plt.show()
 psi999 = float(S.cistr_curve(P, [0.999], C0)["psi"][0])
 pfr_at76 = xs[X76]
 md(f"**The 76 mol % of the stirred tank needs X = {100 * X76:.3f} % and a residence time of {tau76:.0f} min ({tau76 / 1440:.1f} days) at 150 °C, 1 M, 0.110 M.** A PFR at that conversion gives {100 * pfr_at76['Y']['value']:.2f} % in {pfr_at76['tau']['value']:.0f} min, "
-   f"and at most {100 * sup150:.2f} % at any residence time (in the model; the paper's highest measured yield, 60 mol % in a batch at this condition, is on p. 1696). The 76 mol % is a model value: the paper reports batch experiments only. The stirred tank crosses that yield at τ_x = {cr150['cross'][1]:.1f} min ({cr150['cross'][1] / 60:.1f} h; X = {100 * cr150['cross'][0]:.2f} %). At 200 °C: PFR maximum {100 * sup200:.2f} %, τ_x = {cr200['cross'][1]:.2f} min. "
+   f"and at most {100 * sup150:.2f} % at any residence time (in the model; the paper states 60 mol % as its highest measured yield, in a batch at this condition, p. 1696, and its Fig. 9 shows measured yields up to about 66 mol %, our reading). The 76 mol % is a model value: the paper reports batch experiments only. The stirred tank crosses that yield at τ_x = {cr150['cross'][1]:.1f} min ({cr150['cross'][1] / 60:.1f} h; X = {100 * cr150['cross'][0]:.2f} %). At 200 °C: PFR maximum {100 * sup200:.2f} %, τ_x = {cr200['cross'][1]:.2f} min. "
    f"For the paper's \"about 76 mol %\" read as 75.5 to 76.5 %, the conversion runs from {100 * cr150[0.755][0]:.3f} to {100 * cr150[0.765][0]:.3f} % and the residence time from {cr150[0.755][1]:.0f} to {cr150[0.765][1]:.0f} min. "
-   f"The paper states that the yield increases with the conversion, and in its Fig. 16a the stirred-tank curve ends at the right-hand edge of the axis at about 76 mol % (our reading); it prints neither the conversion nor the residence time for it. "
+   f"The paper states that the yield increases with the conversion, and in its Fig. 16a the stirred-tank curve runs into the right-hand edge of the axis at 75 to 78 mol % (our reading; the frame hides its end); it prints neither the conversion nor the residence time for it. "
    f"In the rebuilt model the CISTR yield passes 76 mol % at X = {100 * X76:.3f} % and τ = {tau76:.0f} min and is {100 * psi999:.2f} % at X = 0.999 (no decrease along the 139-point conversion grid), "
-   "so ~76 mol % is where the paper's curve ends and not a maximum in the conversion.")
+   "so in the rebuilt model 76 mol % is a point on a rising curve and not a maximum in the conversion.")
 adv_c = adv["corners"]
 ms_c0 = {c0: S.message_set(P, c0, temps=(150.0,))[150.0] for c0 in (0.09, 0.116)}
 ms_h2 = S.message_set(P, temps=(150.0,), H_factor=2)[150.0]
@@ -382,8 +382,8 @@ md(f"Robustness at 150 °C. Half-unit rounding of the 24 printed constants, move
    f"E2H = 111 in the network: τ_x = {ms_e2['taux']:.2f} min. With C_H+ = 2 C_H2SO4 (reported, no verdict) τ_x = {ms_h2['taux']:.1f} min and τ(76 %) = {ms_h2['tau76']:.0f} min.")
 lap("R4 and robustness")
 win = S.equal_tau_window(P, C0)
-md(f"At equal residence time and 150 °C the plug-flow reactor is ahead of the stirred tank from {win['t_lo']:.0f} to {win['t_hi']:.0f} min, by up to {100 * win['gap_max']:.1f} points (near {win['t_gap']:.0f} min); "
-   f"beyond {win['t_hi']:.0f} min the stirred tank is ahead. The paper compares the two at equal conversion only.")
+md(f"At equal residence time and 150 °C the plug-flow reactor is ahead of the stirred tank from {win['t_lo']:.1f} to {win['t_hi']:.1f} min, by up to {100 * win['gap_max']:.1f} points (near {win['t_gap']:.0f} min); "
+   f"beyond {win['t_hi']:.1f} min the stirred tank is ahead. The paper compares the two at equal conversion only.")
 lap("equal residence time")
 
 # %% [markdown]
@@ -426,7 +426,7 @@ md(f"(a) {'holds' if va else 'FAILS'}: X(0.76) = {X76:.6f} and τ(0.76) = {tau76
 # So in that variant the stirred tank never reaches the best the PFR can give, and the crossover cannot exist: verdict (d).
 # For the printed orders ($a_C = 0.98 < b_C = 1.01$, $a_G = 1.09 < b_G = 1.30$, $a_H = 0.88 < b_H = 1.23$) each selectivity tends to 1 as the concentration tends to zero, so $\Psi_{CISTR} \to 1$
 # as $X \to 1$. This is a property of the fitted power law far below the fitted concentrations (the cellulose factor goes as $((1-X)C_{CEL,0})^{0.03}$). It puts the extrapolated supremum at the boundary $X \to 1$.
-# The paper states that the yield increases with the conversion and calls ~76 mol % the highest obtainable yield in a CISTR; on the rebuilt model the CISTR yield keeps rising along the conversion grid (verdict (c)), so ~76 mol % is where the paper's curve ends and not a maximum in the conversion.
+# The paper states that the yield increases with the conversion and calls ~76 mol % the highest obtainable yield in a CISTR; on the rebuilt model the CISTR yield keeps rising along the conversion grid (verdict (c)), so in the rebuilt model 76 mol % is a point on a rising curve and not a maximum in the conversion.
 #
 # **Basis of the comparison.** The ranking of the paper is at equal conversion (CHOSEN basis of R3). At equal residence time (the basis of R4; the paper does not compare there) R4 plots both yields
 # and reports $\tau_x$, where the stirred-tank yield crosses the PFR supremum.
@@ -507,7 +507,7 @@ ROWS = ["eq. 16 as printed (E2C in k2G)", "C_H+ = 2 C_H2SO4", "E2H = 120 kJ/mol"
         "orders of the glucose and HMF steps swapped", "E1 and E2 swapped for cellulose and glucose",
         "equal orders in all three steps", "equal orders in the cellulose step only",
         "march only: a_H = 0.89", "march only: b_H = a_H + 0.01", "newton only: a_G = 1.10", "conversion-domain route only: k1RC = 0.411",
-        "backward-Euler steps instead of BDF2", "decomposition lump left out of the invariant", "exact Jacobian only: a_H = 0.89", "equal orders with a_G = 2.0 and a_H = 1.6"]
+        "backward-Euler steps instead of BDF2", "decomposition lump left out of the invariant", "exact Jacobian only: a_H = 0.89", "desired orders above the side orders: a_G = 2.0 (b_G = 1.09), a_H = 1.6 (b_H = 0.88)"]
 claims.define_rows(ROWS)
 R = {i: ROWS[i] for i in range(len(ROWS))}
 
@@ -567,6 +567,10 @@ claims.value("m3_tau_lo", win["t_lo"], rtol=1e-4, note="residence time at which 
 claims.value("m3_tau_hi", win["t_hi"], rtol=1e-4, note="residence time beyond which the stirred tank is ahead at equal residence time, 150 C")
 claims.value("m3_gap_max", win["gap_max"], rtol=1e-4, note="largest plug-flow lead at equal residence time, fraction of the feed")
 claims.value("w1_lead_X80_printed", lead_pr["lead80"], rtol=1e-4, note="lead at X = 0.80 and 150 C with the printed orders, fraction of the feed")
+claims.value("w1_eq_lead_X999", lead_eq["by_T"][150.0]["lead"][i999], rtol=1e-3, note="lead at X = 0.999 and 150 C with equal orders, fraction of the feed")
+claims.value("w1_lead_X999_printed", lead_pr["by_T"][150.0]["lead"][i999], rtol=1e-4, note="lead at X = 0.999 and 150 C with the printed orders, fraction of the feed")
+claims.value("a_tau76_low_days", adv_c["tau76_low"] / 1440, rtol=1e-6, note="residence time of the 76 mol % at the low rounding corner, days")
+claims.value("a_tau76_high_days", adv_c["tau76_high"] / 1440, rtol=1e-6, note="residence time of the 76 mol % at the high rounding corner, days")
 # ---- R4 and its robustness
 claims.value("r4_sup_150", sup150, rtol=1e-6); claims.value("r4_sup_200", sup200, rtol=1e-6)
 claims.bound("r4_sup_dev", maxrel([(sup150, chk["pfr_YLA_sup_150C"]), (sup200, chk["pfr_YLA_sup_200C"])]), max=1e-8, basis="tolerance", note="Richardson supremum of the march against the check table")
@@ -668,6 +672,9 @@ row(7, {"a_X76": ms7["X76"], "a_tau76": ms7["tau76"], "a_X755": ms7["X755"], "a_
         "r4_taux_E2H111": S.message_set(P, C0, temps=(150.0,), E2H=P["E2H_G06"], k2RG=0.0013)[150.0]["taux"],
         "w1_eq_lead_max150": S.lead_summary(P, C0, temps=(150.0,), equal_orders=True, k2RG=0.0013)["max150"],
         "w1_lead_X80_printed": S.lead_summary(P, C0, temps=(150.0,), k2RG=0.0013)["lead80"],
+        "w1_eq_lead_X999": S.lead_summary(P, C0, temps=(150.0,), equal_orders=True, k2RG=0.0013)["by_T"][150.0]["lead"][i999],
+        "w1_lead_X999_printed": S.lead_summary(P, C0, temps=(150.0,), k2RG=0.0013)["by_T"][150.0]["lead"][i999],
+        "a_tau76_low_days": adv7["tau76_low"] / 1440, "a_tau76_high_days": adv7["tau76_high"] / 1440,
         "m3_tau_lo": W7["t_lo"], "m3_tau_hi": W7["t_hi"], "m3_gap_max": W7["gap_max"]})
 lap("break rows 0-7")
 # row 8: orders of the glucose and HMF steps swapped
@@ -712,7 +719,7 @@ row(17, {"v3_companion": c17, "v3_companion_margin": abs(t17["LA"]["by_level"][C
 # row 18: exact Jacobian only, a_H = 0.89
 net18, _ = S.network(P, 150.0, 1.0, C0, aH=0.89)
 row(18, {"v3_jac_dev": float(np.abs(J_num - net18.jacobian(y_j, 10.0)).max() / np.abs(J_exact).max())})
-# row 19: equal orders, but the desired steps of glucose and HMF made higher in order than their loss steps
+# row 19: b := a in every step, then a_G and a_H raised alone, so the desired steps of glucose and HMF have higher orders than their side steps
 l19 = S.lead_summary(P, C0, equal_orders=True, aG=2.0, aH=1.6)
 row(19, {"w1_eq_lead_count": int(sum(np.sum(l19["by_T"][TC]["lead"] > 0) for TC in (150.0, 200.0)))})
 lap("break rows 8-19")

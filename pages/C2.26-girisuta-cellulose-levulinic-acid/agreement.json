@@ -348,6 +348,30 @@
       "rtol": 0.0001,
       "note": "lead at X = 0.80 and 150 C with the printed orders, fraction of the feed"
     },
+    "w1_eq_lead_X999": {
+      "kind": "value",
+      "value": 0.0050387133633914005,
+      "rtol": 0.001,
+      "note": "lead at X = 0.999 and 150 C with equal orders, fraction of the feed"
+    },
+    "w1_lead_X999_printed": {
+      "kind": "value",
+      "value": 0.1887036263160502,
+      "rtol": 0.0001,
+      "note": "lead at X = 0.999 and 150 C with the printed orders, fraction of the feed"
+    },
+    "a_tau76_low_days": {
+      "kind": "value",
+      "value": 4.18065095940758,
+      "rtol": 1e-06,
+      "note": "residence time of the 76 mol % at the low rounding corner, days"
+    },
+    "a_tau76_high_days": {
+      "kind": "value",
+      "value": 26.77224537131525,
+      "rtol": 1e-06,
+      "note": "residence time of the 76 mol % at the high rounding corner, days"
+    },
     "r4_sup_150": {
       "kind": "value",
       "value": 0.5984511372216924,
@@ -647,6 +671,18 @@
     "w1_lead_X80_printed": [
       "k2RG = 0.0013"
     ],
+    "w1_eq_lead_X999": [
+      "k2RG = 0.0013"
+    ],
+    "w1_lead_X999_printed": [
+      "k2RG = 0.0013"
+    ],
+    "a_tau76_low_days": [
+      "k2RG = 0.0013"
+    ],
+    "a_tau76_high_days": [
+      "k2RG = 0.0013"
+    ],
     "m3_tau_lo": [
       "k2RG = 0.0013"
     ],
@@ -720,7 +756,7 @@
       "exact Jacobian only: a_H = 0.89"
     ],
     "w1_eq_lead_count": [
-      "equal orders with a_G = 2.0 and a_H = 1.6"
+      "desired orders above the side orders: a_G = 2.0 (b_G = 1.09), a_H = 1.6 (b_H = 0.88)"
     ]
   },
   "rows": {
