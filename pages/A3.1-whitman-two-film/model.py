@@ -221,6 +221,12 @@ class TwoFilm:
     liquid_flux_factor : float, optional
         Multiplies the liquid flux in the flux-continuity row; ``1`` is the
         model, anything else a break row only.
+    ceq : callable, optional
+        Inverse of the equilibrium, ``c = f^-1(p)``. When given, Newton starts
+        from ``c2 = f^-1(p1)`` (a flat gas film at ``p1``) instead of the
+        deleted-liquid-film state. Pass it for a saturating equilibrium (a
+        Langmuir isotherm), whose equilibrium row has a second root above
+        saturation that the default start can reach.
 
     Attributes
     ----------
@@ -233,11 +239,12 @@ class TwoFilm:
     """
 
     def __init__(self, k_p, k_c, peq, dpeq, n=40, ka=0.0, nu=0, jump=True,
-                 exact_jacobian=True, liquid_flux_factor=1.0):
+                 exact_jacobian=True, liquid_flux_factor=1.0, ceq=None):
         self.k_p, self.k_c, self.peq, self.dpeq = float(k_p), float(k_c), peq, dpeq
         self.n, self.ka, self.nu, self.jump = int(n), float(ka), nu, jump
         self.exact_jacobian = exact_jacobian
         self.liquid_flux_factor = float(liquid_flux_factor)
+        self.ceq = ceq
         self.x_f = np.linspace(0.0, 1.0, self.n + 1)   # unit thickness: D/delta = k
         self.layout = BlockLayout({"p": (self.n, 1), "p2": (1, 1), "c2": (1, 1),
                                    "c": (self.n, 1)}, axis=0)
@@ -302,10 +309,18 @@ class TwoFilm:
             np.array([[-float(self.dpeq(c2))]]), "p2", "c2"))
 
     def initial_guess(self, p1, c3):
-        """The deleted-liquid-film state: ``c2 = c3``, ``p2 = f(c3)``, linear profiles."""
+        """The start of the Newton iteration, with linear profiles.
+
+        Without ``ceq`` it is the deleted-liquid-film state, ``c2 = c3`` and
+        ``p2 = f(c3)``; with ``ceq`` it is ``c2 = f^-1(p1)`` and ``p2 = p1``.
+        """
         u = np.zeros(self.shape)
-        c2 = float(c3)
-        p2 = float(self.peq(c2)) if self.jump else c2
+        if self.ceq is not None and self.jump:
+            c2 = float(self.ceq(p1))
+            p2 = float(p1)
+        else:
+            c2 = float(c3)
+            p2 = float(self.peq(c2)) if self.jump else c2
         x_c = 0.5 * (self.x_f[1:] + self.x_f[:-1])
         self.layout.put(u, "p", p1 + (p2 - p1) * x_c)
         self.layout.put(u, "p2", p2)
@@ -342,6 +357,11 @@ class TwoFilm:
         ------
         RuntimeError
             When ``require_success`` and Newton does not converge.
+        ValueError
+            When Newton converged, for a plain film (``ka = 0``) with the equilibrium jump, the
+            converged ``p2`` lies outside the closed range between ``f(c3)``
+            and ``p1``. That is a root of the equilibrium row that is not the
+            physical one, which a small backward error cannot detect.
         """
         def fun(u):
             return self.residual(u, p1, c3)
@@ -359,6 +379,15 @@ class TwoFilm:
             p, self.x_f, None, ({"a": 0.0, "b": 1.0, "d": p1}, {"a": 0.0, "b": 1.0, "d": p2}))
         _, dc_lo, _, _ = compute_boundary_values(
             c, self.x_f, None, ({"a": 0.0, "b": 1.0, "d": c2}, {"a": 0.0, "b": 1.0, "d": c3}))
+        if self.jump and self.ka == 0.0 and res.success:
+            lo, hi = sorted((float(self.peq(c3)), float(p1)))
+            eps = 1e-9 * max(abs(lo), abs(hi), 1.0)
+            if not lo - eps <= p2 <= hi + eps:
+                raise ValueError(
+                    f"TwoFilm at p1 = {p1:g}, c3 = {c3:g}: p2 = {p2:g} lies outside "
+                    f"[f(c3), p1] = [{lo:g}, {hi:g}]; the equilibrium row has converged "
+                    "to a root that is not the physical one. Pass ceq to start "
+                    "from c2 = f^-1(p1).")
         n_gas, n_liq = -self.k_p * float(np.ravel(dp_hi)[0]), -self.k_c * float(np.ravel(dc_lo)[0])
         return dict(N=n_gas, N_gas_face=n_gas, N_liquid_face=n_liq, p2=p2, c2=c2,
                     p=p.ravel(), c=c.ravel(), nit=res.nit, success=bool(res.success),

@@ -100,7 +100,7 @@ validation:
     over 2.88 decades of pressure. Nothing forces this: they are eight
     separately printed numbers taken from four different table cells across
     three runs. It is the strongest available check that no digit was misread,
-    and it is what Whitman's own Fig. 3 - which plots a straight dashed line on
+    and it is what Whitman's own Fig. 3 - which plots a straight line on
     exactly those axes - asserts.
   prose_ratios: >
     Whitman's three stated ratios recomputed from the printed table:
@@ -129,7 +129,8 @@ redistribution_basis: >
   and no figure is reproduced here or on the page.
 
 caveat: >
-  TIER 3 - a measurement, but a very small one. These are three runs, reported
+  TIER 3 - a very small set: the rate, p1 and c3 describe the runs, while c1 and p3 are
+  equilibrium values by definition. These are three runs, reported
   without an apparatus description, without replicates and without an error
   estimate, and the paper's own title calls them "A preliminary experimental
   confirmation". Whitman writes that they "are insufficient to prove definitely

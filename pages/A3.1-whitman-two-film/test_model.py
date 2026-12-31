@@ -62,3 +62,22 @@ def test_stored_claims_reproduced():
                             kp, kc, eq.p)["N"]
     dev = abs(n2 / float(r.loc[2, "dW_dtheta_g_per_h"]) - 1)
     assert abs(dev / stored["run2_rate_reldev"] - 1) <= 0.01
+
+
+def test_saturating_equilibrium_needs_the_inverse_start():
+    """Langmuir p = c / (K (q - c)): the default start reaches a root above saturation."""
+    import pytest
+    from scipy.optimize import brentq
+
+    q, K, kp, kc, p1, c3 = 2.0, 0.5, 1.0, 0.5, 10.0, 0.1
+    peq = lambda c: c / (K * (q - c))                      # noqa: E731
+    dpeq = lambda c: q / (K * (q - c) ** 2)                # noqa: E731
+    ceq = lambda p: q * K * p / (1.0 + K * p)              # noqa: E731
+    # exact rate: kp (p1 - f(c2)) = kc (c2 - c3) on 0 <= c2 < q
+    c2 = brentq(lambda c: kp * (p1 - peq(c)) - kc * (c - c3), c3, q - 1e-12)
+    n_exact = kc * (c2 - c3)
+    assert abs(n_exact - 0.772) < 1e-3
+    s = TwoFilm(kp, kc, peq, dpeq, n=8, ceq=ceq).solve(p1, c3)
+    assert abs(s["N"] / n_exact - 1) < 1e-9
+    with pytest.raises(ValueError, match="not the physical one"):
+        TwoFilm(kp, kc, peq, dpeq, n=8).solve(p1, c3)

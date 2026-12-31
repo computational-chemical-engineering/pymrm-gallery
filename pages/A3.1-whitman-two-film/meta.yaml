@@ -25,7 +25,7 @@ validation:
   - "the line drawn in Fig. 3, DIGITISED at 460 and 180 g/l to about 0.03 in log10 p, met within 0.03 and 0.08"
   - "Whitman's worked example reproduced from Table 1 alone with his printed numbers held out (all but the first depend on the reconstructed curve); the held-out run-2 rate is 0.558 % below the observed one"
   - "three models on the three runs: single gas film 41.7 % rms, single liquid film 59.5 %, two films 0.379 % with one degree of freedom left, which the two-film model misses by 0.934 % where a parameter-free gas film misses by 0.319 %"
-  - "power analysis: run 2 is 99.4 % gas-film controlled; deleting the liquid film (closed form, checked by Richardson extrapolation of the root solve) moves the prediction to 0.054 % above the observation; the bands of k_c of the subsets with run 1 lie within 1.126 to 1.244 (root-found edges) and share 1.137 to 1.232, without run 1 every k_c above 0.396"
+  - "power analysis: run 2 is 99.4 % gas-film controlled; deleting the liquid film (closed form, checked by Richardson extrapolation of the root solve) moves the prediction to 0.054 % above the observation; the bands of k_c of the subsets with run 1 lie within 1.126 to 1.244 (root-found edges) and share 1.137 to 1.232, without run 1 every k_c above 0.396 at 2 % rms"
   - "the linearised overall coefficient 1/K_p = 1/k_p + m/k_c against the exact nonlinear interface: run 1 off by 34.1 % (tangent m) and 12.8 % (secant m); exact with a linear equilibrium and with the chord from c3 to the solved interface"
   - "pymrm two-film solve against the algebra: an identity (a linear profile is exact in the finite-volume scheme), labelled as such; it moves for nu = 1 and for a missing equilibrium jump"
   - "a first-order reaction in the liquid film against the exact reacting-film profile: second order on a resolved layer; at a fast reaction the rate tends to k_p (p1 - f(0)), the gap set by the intercept of the reconstructed line, not by the grid"
@@ -42,9 +42,9 @@ adds: >
   against the exact reacting-film profile at second order, the check that
   carries the same model to kinetics with no closed form, and the coupling
   pattern itself (two films on one BlockLayout, the interface values as
-  shapes_d unknowns, the one nonlinear row with an exact derivative). The most
-  useful output, the power analysis of what three runs can test, needs no
-  solver at all.
+  shapes_d unknowns, the one nonlinear row with an exact derivative). The
+  analysis of what the three runs can test needs no solver; that runs 2 and 3
+  are controlled by the gas film is stated by Whitman (pp. 431-432).
 
 agreement: >
   Against printed results: Whitman's worked example reproduced from Table 1
@@ -124,5 +124,4 @@ caveats: >
   reaction cell is a limit check, not an enhancement model; F3.1 owns Hatta.
   k_p and k_c are assumed equal across all three runs, which
   Whitman explicitly says need not hold ("the values of k_p and k_c will, of
-  course, be dependent on experimental conditions") and which three runs cannot
-  check.
+  course, be dependent on experimental conditions") and which the three runs check for k_p only, between runs 2 and 3.

@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Whitman's two-film theory, and what his three runs can actually test"
-# description: "The resistance-in-series picture that every absorption calculation still uses, rebuilt as the diffusion problem it claims to be, and then measured against the three runs Whitman published with it. His equilibrium curve is reconstructed from four equilibrium pairs in his own table rather than digitised from his figure; his worked example is reproduced end to end with his printed numbers held out; and the one prediction he holds out is 99.4 % gas-film controlled, so deleting the liquid film entirely moves it by 0.6 % and moves it closer to the measurement."
+# description: "Whitman's 1923 two-film theory of gas absorption, solved as diffusion through two films and compared with his three runs of HCl absorption into aqueous acid. His worked example is reproduced from his Table 1. The rate he predicts for run 2 agrees with the measurement within 1 %, but the gas film holds 99.4 % of the resistance there: without the liquid film the prediction changes by 0.6 %, so this run does not test the liquid film."
 # categories: [sec:A, struct:S3, tier:T0, data:tier3, phase:gas-liquid]
 # date: 2026-08-05
 # ---
@@ -26,30 +26,17 @@
 #
 # **Catalog ID:** `A3.1` · **Structures:** `S3` (1D steady BVP) · **Tier:** T0
 #
-# Two films in series, one equilibrium at the interface between them, and the
-# absorption rate is whatever both films can pass at once:
-#
-# $$\frac{\mathrm{d}W}{\mathrm{d}\theta} \;=\; k_p\,(p_1-p_2)\;=\;k_c\,(c_2-c_3),
-# \qquad p_2 = f(c_2).$$
-#
-# That is the whole of Whitman (1923). It is one of the most-cited results in
-# chemical engineering, and it is an *algebraic* statement, not a differential
-# one, which makes it easy to "validate" by rearranging it.
-#
-# So this page does three separate things and keeps them apart.
-#
-# 1. **Reproduces Whitman's worked example**: the interface pair he had to find
-#    by hand on a chart, the liquid-film coefficient he derived from it, and the
-#    rate he predicted for a run he held out. All of it from Table 1's printed
-#    numbers, with **his equilibrium curve reconstructed rather than digitised**.
-# 2. **Rebuilds the two films as a steady-diffusion problem in pymrm**, with the
-#    equilibrium jump at the interface as a coupling condition, and says plainly
-#    that its agreement with the algebra is an identity.
-# 3. **Measures what his data can test.** Three runs, two coefficients. The one
-#    held-out prediction is 99.4 % controlled by the gas film, so **deleting the
-#    liquid film entirely** moves it by 0.6 %, and moves it *closer* to the
-#    observed rate. Sherwood and Pigford wrote in 1951 that the theory "has never
-#    been adequately checked experimentally". This page puts a number on why.
+# Whitman (1923) describes gas absorption as diffusion through a gas film and a
+# liquid film in series, with equilibrium at the interface between them, and
+# compares this with three runs of HCl absorption into aqueous acid at 30 °C.
+# He takes the gas-film coefficient from run 3 and the liquid-film coefficient
+# from run 1, and predicts the rate of run 2 to within 1 %.
+# **That agreement tests the gas film only: in run 2 the gas film holds 99.4 % of
+# the resistance, and without the liquid film the prediction changes by 0.6 %.**
+# The liquid film shows in run 1, where the gas film alone would absorb 2.4 times
+# the measured rate, but run 1 is also the run that fixes the liquid-film
+# coefficient. The page reproduces his worked example from Table 1, rebuilds the
+# films in pymrm, and measures what the three runs can test.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -118,7 +105,7 @@ def brk(row, metric, broken):
 # liquid" and $c_g$ = "the concentration of liquid which would be in equilibrium
 # with the gas" (reprint page 430). **Those two definitions are the whole basis of
 # this page's equilibrium reconstruction**, so they are quoted here rather than
-# paraphrased. Two pages later Whitman writes the same two potentials in the
+# paraphrased. One page later Whitman writes the same two potentials in the
 # station subscripts of his Fig. 1, as $(p_1 - p_3)$ and $(c_1 - c_3)$ in his
 # eqs. (5) and (6), so $p_l = p_3$ and $c_g = c_1$. The rest of this page uses
 # the numbered subscripts throughout; the substitution is his, and it is flagged
@@ -171,8 +158,8 @@ def brk(row, metric, broken):
 # > theory itself has never been adequately checked experimentally.
 #
 # That sentence is editorial commentary about Whitman, not a claim of his, and
-# this page never attributes it to him. It is quoted because it is the question
-# this page can answer quantitatively. The Foreword also notes, correctly, that
+# this page never attributes it to him. It is quoted as a later view of the
+# theory; this page examines only the three runs of 1923. The Foreword also notes, correctly, that
 # Whitman knew the film was a fiction: *"the gas and liquid films at the boundary
 # can be indicated as having a definite thickness, although actually no such sharp
 # demarcation exists"* is Whitman's own sentence, on reprint page 430.
@@ -242,7 +229,8 @@ def brk(row, metric, broken):
 # - $k_p$ and $k_c$ are assumed the same in all three runs. Whitman states the
 #   opposite in general ("the values of $k_p$ and $k_c$ will, of course, be
 #   dependent on experimental conditions") and then assumes constancy for the
-#   worked example. Nothing in three runs can check it, and this page does not.
+#   worked example. Runs 2 and 3 give the same $k_p$ to within 1 %, at one gas
+#   pressure; no run checks $k_p$ at the pressure of run 1, or $k_c$ a second time.
 # - The interface is at equilibrium, and the equilibrium relation is the one
 #   plotted in Figs 2 and 3.
 #
@@ -252,7 +240,7 @@ def brk(row, metric, broken):
 # concentration of liquid which would be in equilibrium with the gas" at $p_1$,
 # and $p_3$ is "the partial pressure of solute exerted by the liquid" at $c_3$.
 # Table 1 therefore prints **four distinct equilibrium points**. Fig. 3 plots a
-# straight dashed line on $\log_{10} p$ against $c$ axes; fitting that form to the
+# straight line on $\log_{10} p$ against $c$ axes; fitting that form to the
 # four printed points gives the curve, with every input traceable to a printed
 # number. Run 3's $(c_3, p_3)$ is not usable: its
 # printed $p_3$ is a zero, a rounding.
@@ -284,7 +272,10 @@ def brk(row, metric, broken):
 #   DIGITISED: the drawn line of Fig. 3 at 180 and 460 g/l, to about 0.03 in the logarithm. Nothing
 #   is fitted to them.
 #
-# **Tier.** Table 1 is a measurement, so it is tier 3, but a very small one:
+# **Tier.** In Table 1 the rate, $p_1$ and $c_3$ describe the runs; $c_1$ and
+# $p_3$ are equilibrium values by definition (Whitman does not say how he
+# obtained them; they lie on the line of his Fig. 3 within reading error), and
+# the last columns are arithmetic. It is tier 3, but a very small set:
 # three runs, no replicates, no error estimate, no apparatus description, and the
 # paper's own subtitle is *"A Preliminary Experimental Confirmation"*. Whitman
 # writes that the data "are insufficient to prove definitely the truth of the
@@ -294,6 +285,8 @@ def brk(row, metric, broken):
 # **What is held out.** The reconstruction below uses only Table 1. Whitman's
 # worked-example numbers ($p_2$ and $c_2$ of run 1, $k_c$, the run-2 interface
 # pair, and the predicted run-2 rate) are **never inputs**. They are targets.
+# The $c_2$ of run 1 and the interface pair of run 2 are his readings of the line
+# of Fig. 3, so their agreement tests the reconstructed line and not the theory.
 #
 # This page loads no other page's dataset.
 
@@ -489,7 +482,7 @@ ax.plot(C_EQ, np.log10(P_EQ), "o", ms=8, mfc="none", mew=1.8, color="C0",
         label="equilibrium pairs printed in Table 1")
 ax.plot([printed("c2_run1"), printed("c2_run2")],
         np.log10([printed("p2_run1"), printed("p2_run2")]), "s", ms=7, color="C3",
-        label="Whitman's own Fig. 3 readings (held out)")
+        label="Whitman's own Fig. 3 readings (not fitted)")
 ax.plot([C_LO, C_HI], [O_LO, O_HI], "x", ms=8, mew=1.8, color="C2",
         label="the line drawn in Fig. 3, read at two ticks (DIGITISED)")
 ax.set_xlabel("c  /  g HCl per litre")
@@ -562,7 +555,7 @@ KC_W = printed("k_c_run1")                 # Whitman's printed k_c, a target onl
 
 
 def worked_kc(eq, kp=KP_R3, runs=R):
-    """Whitman's steps 2 to 4: p2 of run 1 from eq. (4), c2 off the curve, then k_c."""
+    """Whitman's steps 2 to 4: p2 of run 1 from eq. (4), c2 off the curve, then k_c from eq. (4)."""
     p2 = runs[1]["p1_mmHg"] - runs[1]["dW_dtheta_g_per_h"] / kp
     c2 = float(eq.c(p2))
     return p2, c2, runs[1]["dW_dtheta_g_per_h"] / (c2 - runs[1]["c3_g_per_l"])
@@ -628,15 +621,17 @@ claims.bound("grid_spread_rel_n3_to_n600", GRID_SPREAD, max=1e-9, basis="identit
 #
 # 1. Take $k_p = K_p(\text{run 3})$, "where the liquid is so dilute that the back
 #    pressure $p_2$ is practically zero".
-# 2. Use run 1 and eq. (4) to get $p_2$.
+# 2. Use run 1 to get $p_2$. He uses eq. (8) with the printed $K_p$ = 0.24 and
+#    finds 156 mmHg; this page uses eq. (4) with the measured rate. The cell
+#    below prints both.
 # 3. Read the matching $c_2$ off Fig. 3.
-# 4. Hence $k_c$ from eq. (7).
+# 4. Hence $k_c$ from eq. (4), the rate over $c_2-c_3$.
 # 5. Apply eq. (7) to run 2, solving it together with the equilibrium curve, for
 #    run 2's interface pair.
 # 6. Hence the run-2 rate, against the observed one.
 #
 # Step 2 is arithmetic on Table 1 alone, and reproducing it tests only the
-# transcription and eq. (4). **Every later step depends on the equilibrium
+# transcription and the arithmetic of eqs. (4) and (8). **Every later step depends on the equilibrium
 # curve**, which Whitman read by eye off Fig. 3 and which here comes from the
 # reconstruction: step 3 directly, step 4 through $c_2$, steps 5 and 6 through
 # the pymrm solve. The cell counts the printed numbers compared and how many of
@@ -690,12 +685,17 @@ print(f"On his Fig. 3 that is {abs(np.log10(R2['p2'] / printed('p2_run2'))):.3f}
 # ### 2. How much of that prediction is the liquid film?
 #
 # The run-2 check is the only prediction in the paper: $k_p$ comes from run 3,
-# $k_c$ from run 1, and run 2's rate is never used to obtain either. That makes it
-# the right thing to look at, and the wrong thing to be reassured by.
+# $k_c$ from run 1, and run 2's rate is never used to obtain either. Whitman
+# presents it as a check ("to check these figures in a general way by applying
+# them to run 2", p. 432). That makes it the right thing to look at, and the
+# wrong thing to be reassured by.
 #
 # Run 2 is a **dilute** acid, where the back pressure is a fraction of a mmHg
 # against a bulk gas pressure of tens. The interface barely backs up, so almost
-# the whole resistance sits in the gas film. The table below fixes $k_p$ and
+# the whole resistance sits in the gas film. Whitman says as much for dilute
+# acid: below a surface concentration of about 250 g/l "rate of absorption is
+# determined solely by rate of diffusion through the gas film" (p. 431). The
+# table below puts a number on it for run 2. The table below fixes $k_p$ and
 # sweeps $k_c$, ending with $k_c \to \infty$: **deleting the liquid film
 # entirely**.
 #
@@ -743,9 +743,24 @@ print(f"With Whitman's k_c = {KC_1:.3f} it is {R2['N']:.4f} g/h, "
       f"{100 * (R2['N'] / OBS[2] - 1):+.4f} %: the liquid film moves it by "
       f"{100 * LF_EFFECT:.2f} %.")
 print(f"Table 1 prints the rate to 0.1 g/h, +-{100 * RATE_HALF_UNIT / OBS[2]:.2f} %.")
+# change in the observed rate that puts the two predictions at equal distance from it
+RUN2_REVERSAL = abs((R2["N"] + NO_LF["N"]) / 2 / OBS[2] - 1)
+claims.value("run2_order_reversal", RUN2_REVERSAL, rtol=1e-3)
+# with k_p unrounded (24.1 / 41.0) both predictions are low and the liquid film is not what moves it
+NOLF_KPU = abs(no_liquid_film_rate(P1[2], C3[2], float(OBS[3] / R[3]["delta_p_mmHg"]), EQ.p)["N"]
+               / OBS[2] - 1)
+print(f"\nWith k_p unrounded ({OBS[3] / R[3]['delta_p_mmHg']:.4f}) the deleted-film rate is "
+      f"{100 * NOLF_KPU:.2f} % from the observed one.")
+claims.value("run2_rate_reldev_no_liquid_film_kp_unrounded", NOLF_KPU, rtol=0.01)
 print("\nSo the paper's one held-out prediction cannot distinguish a liquid film")
-print("from no liquid film, and of the two the NO-liquid-film answer is closer.")
+print("from no liquid film, and which of the two is closer means nothing: "
+      f"{100 * RUN2_REVERSAL:.2f} % in one rate reverses it.")
 claims.value("run2_rate_reldev_no_liquid_film", NO_LIQUID_RELDEV, rtol=0.01)
+NO_LF1 = no_liquid_film_rate(P1[1], C3[1], KP_R3, EQ.p)       # run 1 with the liquid film deleted
+print(f"Run 1 with the liquid film deleted: {NO_LF1['N']:.1f} g/h against the measured "
+      f"{OBS[1]}, a factor {NO_LF1['N'] / OBS[1]:.2f}.")
+claims.value("run1_nolf_rate_g_per_h", NO_LF1["N"], rtol=1e-3)
+claims.value("run1_nolf_over_observed", NO_LF1["N"] / OBS[1], rtol=1e-3)
 claims.value("run2_liquid_film_effect", LF_EFFECT, rtol=0.01)
 
 # %% [markdown]
@@ -838,7 +853,7 @@ for ax, run in zip(axes, (1, 2)):
     ax.set_xticks([])
     ax.legend(fontsize=8, loc="lower left")
 axes[0].set_ylabel(r"potential  $p\,/\,p_1$")
-fig.suptitle("Where the resistance sits, at Whitman's own two extremes", y=1.02)
+fig.suptitle("Where the resistance sits, for runs 1 and 2, two of Whitman's three runs", y=1.02)
 fig.tight_layout()
 plt.show()
 
@@ -1031,6 +1046,11 @@ claims.value("ratio_nolf_run3_over_run2", RAT["nolf"], rtol=1e-5)
 claims.value("dof_ratio_overpredict_pct", DOF_OVERPRED_PCT, rtol=1e-3)
 claims.value("gasfilm_dof_ratio_dev_pct", GASFILM_DOF_PCT, rtol=1e-3)
 claims.value("dof_gap_fraction", GAP_FRACTION, rtol=1e-3)
+# change in either rate that puts the observed ratio midway between the two models
+ORDER_REVERSAL = (RAT["two"] + RAT["nolf"]) / 2 / RAT["observed"] - 1
+print(f"A change of {100 * ORDER_REVERSAL:.2f} % in one of the two rates puts the observed "
+      "ratio midway between the two models and reverses which is closer.")
+claims.value("ratio_order_reversal", ORDER_REVERSAL, rtol=1e-3)
 claims.bound("kp_disagreement_is_gasfilm_dof", KP_IDENTITY, max=1e-12, basis="identity",
              note="K_p(2)/K_p(3) - 1 and the gas-film ratio deviation "
              "are the same expression")
@@ -1042,14 +1062,16 @@ print(f"     k_c = infinity    run3/run2 = {RAT['nolf']:.5f}")
 # %% [markdown]
 # So the single quantitative test the data offer is **not passed cleanly**: the
 # observed gap between runs 2 and 3 is about a third of the predicted one, a
-# discrepancy of order 1 % against a printed precision of order 0.3 %. It is far
+# discrepancy of order 1 % against a printed precision of order 0.3 % in the rates ($p_1$ is printed only to the nearest
+# mmHg). It is far
 # too small to refute anything (Whitman quotes no experimental error, and 1 % on
 # a 1923 absorption rate is nothing), but it is worth being exact about what it
-# says. On **both** quantities the three runs can actually test (the held-out
-# run-2 rate of section 2, and this ratio) the two-film model is beaten by the
-# same model with the liquid film taken out, which has one parameter fewer. That
-# is the same finding twice, and it points the same way as everything else on
-# this page: **the data show less liquid-film effect than the theory needs.**
+# says. On both quantities the three runs can test (the held-out run-2 rate of
+# section 2, and this ratio, in effect the same comparison of run 3 with run 2)
+# the model without the liquid film has the smaller deviation. That is no
+# evidence against a liquid film: a change of 0.6 % in one of the two rates
+# reverses the order, and Whitman gives no experimental error. Run 1 cannot be
+# described without it: the gas film alone gives 100 g/h, against 41.0 measured.
 #
 # ### 5. What the three runs can say about the liquid-film coefficient, and what they cannot
 #
@@ -1153,20 +1175,24 @@ plt.show()
 # So the liquid-film coefficient of the two-film theory is, in this paper,
 # determined by one observation and corroborated by none.
 #
-# That is a quantitative form of the remark the 1962 Foreword quotes from Sherwood
-# and Pigford. It is not a criticism of Whitman, who says the same thing in
-# plainer words across reprint pages 432–433 (the data "are insufficient to prove
-# definitely the truth of the two-film theory") and calls his own paper "A
-# Preliminary Experimental Confirmation".
+# This concerns Whitman's three runs only; what later experiments tested is
+# outside this page. Whitman is careful too: he writes that the data "are
+# insufficient to prove definitely the truth of the two-film theory" (pp.
+# 432-433) and calls his own paper "A Preliminary Experimental Confirmation".
+# But he does count run 2 as a check, and concludes that the experiments "have
+# afforded checks as to its validity" (p. 433).
 #
 # What the data *do* establish, and it is not nothing: **a single film of either
 # kind cannot describe these three runs**, by tens of per cent, and a two-film
-# description can. The qualitative claim survives; the quantitative liquid-film
+# description can. Whitman concludes that "the concept of a single gas or liquid
+# film is permissible only when the relationship between concentration and
+# pressure is approximately a direct proportion" (p. 433). The qualitative claim
+# survives; the quantitative liquid-film
 # coefficient is untested.
 #
 # ### 6. Where resistance additivity breaks: the textbook formula
 #
-# The form everyone actually uses is not eq. (4) but its linearised child. With
+# A common form is not eq. (4) but its linearised child. With
 # Henry's law $p = m\,c$, eliminating $p_2 = m\,c_2$ from eq. (4) gives
 #
 # $$\frac{1}{K_p} = \frac{1}{k_p} + \frac{m}{k_c},\qquad m = \frac{\mathrm{d}p}{\mathrm{d}c},$$
@@ -1666,6 +1692,15 @@ brk("k_c -> infinity (liquid film deleted)", "ratio_twofilm_run3_over_run2", RAT
 brk("k_c -> infinity (liquid film deleted)", "dof_gap_fraction",
     (RAT["observed"] - 1) / (RAT["nolf"] - 1))
 brk("k_c -> infinity (liquid film deleted)", "run2_liquid_film_effect", 0.0)
+brk("k_c -> infinity (liquid film deleted)", "run2_order_reversal",
+    abs(NO_LF["N"] / OBS[2] - 1))
+brk("k_p rounded to the printed 0.59 (not 24.1 / 41.0)",
+    "run2_rate_reldev_no_liquid_film_kp_unrounded", NO_LIQUID_RELDEV)
+brk("k_c -> infinity (liquid film deleted)", "ratio_order_reversal",
+    (RAT["nolf"] + RAT["nolf"]) / 2 / RAT["observed"] - 1)
+_nl1 = no_liquid_film_rate(P1[1], C3[1], float(R[1]["K_p"]), EQ.p)["N"]
+brk("k_p taken from run 1's K_p instead of run 3's", "run1_nolf_rate_g_per_h", _nl1)
+brk("k_p taken from run 1's K_p instead of run 3's", "run1_nolf_over_observed", _nl1 / OBS[1])
 for run, name in ((2, "run2_gasfilm_resistance_share"), (1, "run1_gasfilm_resistance_share")):
     brk("k_c / 8", name, resistance_share(EQ, KC_1 / 8, run))
 brk("route B without the Richardson step", "no_liquid_film_two_routes",
@@ -1722,8 +1757,6 @@ print("rows that do not fail their claim: "
 # rather than presenting it as validation. A resistance-in-series identity does
 # not need a solver.
 #
-# What it adds is three things the 1923 paper could not do.
-#
 # Two results on this page need no pymrm at all, and the page says so:
 #
 # - **The interface state, solved instead of read off a chart.** Steps 3 and 5
@@ -1748,15 +1781,17 @@ print("rows that do not fail their claim: "
 # 2. **The coupling pattern**: two films on one `BlockLayout`, their interface
 #    values as `shapes_d` unknowns, every block placed by name, and the one
 #    nonlinear row with an exact derivative; it converges in a few Newton
-#    iterations from the deleted-film state and fails without that derivative.
+#    iterations from the deleted-film state, and for run 1 it does not
+#    converge in 50 iterations without that derivative (runs 2 and 3 do, more
+#    slowly).
 #
-# **And one thing that is not pymrm at all.** The most useful output of this page
-# is the power analysis of sections 2 and 5: Whitman's single held-out prediction
-# is almost entirely gas-film controlled, and removing run 1 leaves $k_c$
-# unbounded above. That needed a careful reading of Table 1 and no solver. It is
-# included because it is the answer to the question the 1962 Foreword raises,
-# and because a page about a resistance-in-series identity that reported only
-# identities would be worthless.
+# **And one thing that is not pymrm at all.** Whitman writes that for a surface
+# concentration below about 250 g/l the rate is determined solely by the gas
+# film (p. 431), and that runs 2 and 3 are a limiting case where treatment by
+# the pressure potential alone is permissible (p. 432). He does not draw the
+# consequence for his own check on run 2; sections 2 and 5 do, with numbers: the
+# gas film holds 99.4 % of the resistance of run 2, and without run 1 the data
+# set no upper limit to $k_c$. That needs Table 1 and no solver.
 
 # %% [markdown]
 # ## Reuse
@@ -1767,7 +1802,12 @@ print("rows that do not fail their claim: "
 # shared face, with both interface values carried as external unknowns through
 # `shapes_d` so the operators stay constant, and all of it placed on one
 # `BlockLayout`. Any partition-equilibrium interface has this shape: gas/liquid,
-# membrane/feed, solid/fluid at an adsorption isotherm. Where the jump is linear
+# membrane/feed, solid/fluid at an adsorption isotherm. For a saturating
+# isotherm such as Langmuir's, $p = c/(K(q-c))$, the equilibrium row has a second
+# root above saturation, and from its default start $c_2 = c_3$ `TwoFilm` can
+# converge to that root. Pass `ceq`, the inverse $f^{-1}$, to start from
+# $c_2 = f^{-1}(p_1)$; after the solve `TwoFilm` raises a `ValueError` when $p_2$
+# lies outside the closed range between $f(c_3)$ and $p_1$. Where the jump is linear
 # (a constant partition coefficient), `pymrm.construct_interface_matrices`
 # eliminates the interface values instead.
 #
@@ -1781,8 +1821,8 @@ print("rows that do not fail their claim: "
 #   coefficients. They carry no area and no thickness. Do not
 #   transfer them to another apparatus or other operating conditions: Whitman says that
 #   $k_p$ and $k_c$ depend on the experimental conditions (p. 431), and absorption coefficients
-#   in general on the apparatus and the operating conditions (p. 429). Within his three runs they do carry over: his own
-#   check takes them from runs 3 and 1 to run 2.
+#   in general on the apparatus and the operating conditions (p. 429). Whitman himself takes them from
+#   runs 3 and 1 to run 2; that confirms $k_p$ to within 1 % and says almost nothing about $k_c$.
 # - The reconstructed equilibrium relation
 #   $\log_{10}(p/\mathrm{mmHg}) = A + B\,c$ is fitted to *Whitman's own four
 #   printed points* at 30 °C and is a reconstruction of the curve he drew, not a
@@ -1792,7 +1832,8 @@ print("rows that do not fail their claim: "
 #   data are better and are not here.
 # - $k_c$ should be treated as **fitted, not measured**. Section 5 shows it rests
 #   entirely on run 1: with all three runs the admitted band is narrow, but remove
-#   run 1 and the remaining data admit every value above about 0.4. A tight band
+#   run 1 and the remaining data set no upper limit to it (the lower one is about
+#   0.4 when 2 % rms is accepted, and higher for a stricter limit). A tight band
 #   around a value that one observation sets by itself is identification, not
 #   corroboration. Do not quote Whitman's printed $k_c$ as a measured liquid-film
 #   coefficient.
@@ -1814,7 +1855,7 @@ print("rows that do not fail their claim: "
 # **If you need enhancement by reaction**, go to [`F3.1`](../F3.1-hatta-regimes/);
 # the reaction cell here is a limit check, not a model. $k_p$ and $k_c$ are also
 # assumed equal across all three runs, which Whitman explicitly says need not hold
-# and which three runs cannot check.
+# and which the three runs check for $k_p$ only, between runs 2 and 3.
 #
 # **Related:** [`F3.1`](../F3.1-hatta-regimes/) (reaction in the liquid film),
 # [`F3.5`](../F3.5-co2-amine-absorption/) (a modern two-film absorption model with
@@ -1864,6 +1905,9 @@ print("rows that do not fail their claim: "
 # exception raised when a claim fails its own check or has no break row.
 for _lit, _name in (("99.4 %", "run2_gasfilm_resistance_share"),
                     ("0.6 %", "run2_liquid_film_effect"),
+                    ("2.4", "run1_nolf_over_observed"),
+                    ("100", "run1_nolf_rate_g_per_h"),
+                    ("0.6 %", "ratio_order_reversal"),
                     ("0.4", "kc_band_low_without_run1")):
     claims.says(_lit, _name)
 claims.report();   # the semicolon keeps the notebook from echoing the payload
