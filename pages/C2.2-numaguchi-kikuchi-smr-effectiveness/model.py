@@ -85,6 +85,7 @@ class Config:
     var_cond: float = 0.3  # CHOSEN: W/(m K), the conductivity of study_variants
     var_film: float = 500.0  # CHOSEN: W/(m2 K), the film of study_variants
     fig3_scale: float = 1.0  # factor on the estimates read from Fig. 3
+    fig7_scale: float = 1.0  # factor on the values read from Fig. 7 (approach temperature and extra volume)
     data_SV: float = 1.0  # synthetic Table 1: factor on SVo, outlets from Table 2 times eta
     radau_route: float = 1.0  # factor on the rate in the Radau route only
     xf_lams: tuple = (100.0, 25.0)
@@ -784,20 +785,20 @@ def approach_difference(k, q, eta):
 
 
 class ExcessVolume:
-    """Extra catalyst volume (%) that the NN law needs to leave with a given CH4 %, T_in 823 K, 2 bar, S/C 4.5."""
+    """Extra catalyst volume (%) that the NN law needs to leave with a given CH4 %, T_in 823 K, S/C 4.5, pressure ``P`` (bar)."""
 
-    def __init__(self, k):
+    def __init__(self, k, P=2.0):
         self.k = k
         if k.c.excess_reading == "held":  # the flux stays at its outlet value beyond the outlet
-            b = k.bed(k.nn)
-            tail = k.bed(k.nn, span=(1.0, 1.5), start=b.sol.y[:, -1])
+            b = k.bed(k.nn, P=P)
+            tail = k.bed(k.nn, P=P, span=(1.0, 1.5), start=b.sol.y[:, -1])
             self.e = np.linspace(-0.3, 0.45, 151)
             self.ch4 = np.array([(b if z <= 1 else tail).ch4(z)[0] for z in 1 + self.e])
         else:  # the same flux profile over the length fraction; the NN beds of one configuration are marched once
             self.e = -0.45 + 1.05 * 0.5 * (1 - np.cos(np.pi * np.arange(33) / 32))
-            memo, key = k.d.setdefault("memo", {}), ("excess", k.c)
+            memo, key = k.d.setdefault("memo", {}), ("excess", k.c, P)
             if key not in memo:
-                memo[key] = k.bed(k.nn, sv=5000.0 / (1 + self.e)).ch4()
+                memo[key] = k.bed(k.nn, P=P, sv=5000.0 / (1 + self.e)).ch4()
             self.ch4 = memo[key]
         self.f = CubicSpline(self.e, self.ch4)
 
@@ -934,6 +935,9 @@ def study_sets(k, sets=SETS):
     o["c12_max"] = max(o[f"pellet_{s[0]}_best_rms_NN"] for s in sets)
     at = [o[f"pellet_{s[0]}_best_Lam_NN"] for s in sets]
     o["c12_Lam_min"], o["c12_Lam_max"] = min(at), max(at)
+    # extra volume (823 K, 2 bar, S/C 4.5) at the Lam that brings each set closest to the NN curve
+    ex = ExcessVolume(k)(k.pellet_beds(at, [s[1] for s in sets], g=np.array([s[2] for s in sets])))
+    o["nnfit_excess_min"], o["nnfit_excess_max"] = float(ex.min()), float(ex.max())
     return o
 
 
@@ -1127,6 +1131,7 @@ def study_run1(k, shapes=SHAPES, sets=SETS, parts=("const", "pellet", "nn")):
         e, v, o["run1_residual_NN"] = _root_batch(lambda q: out(q, nn), len(shapes), target, 0.3, 40.0, 16, "run 1, NN")
         o["run1_NN"] = dict(zip(shapes, zip(e, v[:, 1])))
         o["run1_CO2_NN_min"], o["run1_CO2_NN_max"] = float(v[:, 1].min()), float(v[:, 1].max())
+        o["run1_NN_eta_min"], o["run1_NN_eta_max"] = float(np.min(e)), float(np.max(e))
     if "const" in parts:
         e, v, o["run1_residual_const"] = _root_batch(out, len(shapes), target, 0.02, 0.6, 12, "run 1, eta")
         if outer:

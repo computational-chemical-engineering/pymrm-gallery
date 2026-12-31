@@ -24,11 +24,12 @@ reference:
     Read from the page images (journal page = PDF page + 2294): Table 1 and Fig. 2 (p. 2296), Eqs. 1 to 10
     (p. 2297), Eqs. 11 to 14, Table 2 and Fig. 3 (p. 2298), Figs. 5 and 6 and the design case (p. 2299),
     Figs. 7 to 11 (p. 2300). The equilibrium constants, the diffusivity group and the statement that a constant
-    factor needs a diffusivity with the activation energy of the reaction are the page's own. No PDF and no page
+    factor needs a diffusivity with the activation energy of the reaction are the page's own, the last as a remark from the Thiele modulus. No PDF and no page
     image is stored in the repository.
 
 pymrm_min_version: "3.4.1"
 runtime_seconds: 205
+modules: [studies.py]
 datasets:
   - numaguchi1988-fig2.csv
   - numaguchi1988-fig3.csv
@@ -55,7 +56,8 @@ adds: >
 
 agreement: >
   One constant effectiveness factor, fitted, redraws the 2-bar design curves for space velocities from 5,000 to
-  8,500 1/h; below that and above 2 bar the misses are recorded. With the pellet equation and one fitted
+  8,500 1/h. Below 5,000 1/h it misses them by up to 419 <!-- claim: dTap_SV3200_minus_fig_K --> K. Above 2 bar it meets Fig. 8 with mean gaps of
+  3.9 <!-- claim: dTap_4bar_mean_gap_K --> to 7.3 <!-- claim: dTap_11bar_mean_gap_K --> K, but not Fig. 7, where the gap grows to 34.8 <!-- claim: fig7_gap_25bar_K --> K at 25 bar. With the pellet equation and one fitted
   diffusivity the intrinsic law comes close to the drawn apparent curve and not to the drawn intrinsic one. The
   values are printed on the page
   and checked by CI.
