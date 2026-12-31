@@ -77,3 +77,14 @@ def test_stored_claim():
     a = M.eq15_constants(1683.15)[0]
     value = np.log(10) * M.gas_time_constant(0.9114, 85.0, 7e-4, 0.0128, a) / 60
     assert abs(value / load_claims(PAGE)["gas_linear_min"] - 1) < 1e-9
+
+
+def test_node_scheme_of_eq8():
+    """Eq. 8 on nodes with a volume mean nears the finite volumes as the nodes double; a wrong option is refused."""
+    gas = M.LaggedGas(0.0134, 0.00387, 2.3e-3, 0.35)
+    t = M.time_steps(300.0, 0.1, 1.15, 6.0)
+    ref = M.mean_curves(M.LARGE, [M.Law()], 0.0134, gas, t)[-1, 0]
+    a, b = (abs(M.PrintedScheme(M.LARGE, M.Z_PRINTED, n, "Eq. 8", "volume").curve(0.0134, gas, [300.0])[0] / ref - 1) for n in (21, 41))
+    assert b < 0.5 * a and b < 0.01
+    with pytest.raises(ValueError, match="Eq. 8"):
+        M.PrintedScheme(M.LARGE, M.Z_PRINTED, 21, "Eq. 9")

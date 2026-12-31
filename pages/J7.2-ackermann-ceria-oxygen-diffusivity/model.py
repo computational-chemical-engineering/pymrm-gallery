@@ -333,20 +333,28 @@ class PrintedScheme:
     """A Eq. 12 as printed (p. 5218), on ``n`` by ``n`` nodes with the node mean of p. 5219.
 
     The diffusivity stands outside the second differences, ``dC/dt = D(C) lap(C)`` with ``D = Z/C``. The radial
-    nodes run from the axis to the surface, the axial ones over the full length (the ``+-L`` of A Eq. 11), of
-    which one half is computed; the surface nodes hold the gas value. ``half`` puts all ``n`` axial nodes on the
-    half length instead. NumPy and SciPy only.
+    nodes run from the axis to the surface, the axial ones over the full length (as the mesh of A Fig. 7b), of
+    which one half is computed; the surface nodes hold the gas value. NumPy and SciPy only.
+
+    Two options leave the nodes as they are: ``form='Eq. 8'`` puts the diffusivity inside the differences, as the
+    mean of the two nodes, and ``weights='volume'`` weights a node by the volume around it in the mean.
     """
 
-    def __init__(self, piece, z, n=21, half=False):
+    # codehealth: allow params -- the printed scheme and its two options
+    def __init__(self, piece, z, n=21, form="Eq. 12", weights="nodes"):
         if n % 2 == 0:
             raise ValueError("n must be odd: one axial node lies on the mid-plane")
-        self.z = z
-        nr, nx = n - 1, (n - 1 if half else (n - 1) // 2)       # unknown nodes per direction
+        if form not in ("Eq. 12", "Eq. 8") or weights not in ("nodes", "volume"):
+            raise ValueError("form is 'Eq. 12' or 'Eq. 8', weights is 'nodes' or 'volume'")
+        self.z, self.form = z, form
+        nr, nx = n - 1, (n - 1) // 2       # unknown nodes per direction
         self.shape = (nr, nx)
         self.r = np.linspace(0.0, piece.radius, n)
         # over the full length the mid-plane counts once and every other node twice
-        self.x_weight = np.ones(nx + 1) if half else np.r_[1.0, np.full(nx, 2.0)]
+        self.r_weight, self.x_weight = self.r, np.r_[1.0, np.full(nx, 2.0)]
+        if weights == "volume":
+            faces = np.r_[0.0, (self.r[1:] + self.r[:-1]) / 2, piece.radius]
+            self.r_weight, self.x_weight = np.diff(faces ** 2), np.r_[1.0, np.full(nx - 1, 2.0), 1.0]
         dr, dx = self.r[1], piece.length / 2 / nx
         i = np.arange(1, nr)
         up, down = 1 + dr / (2 * self.r[i]), 1 - dr / (2 * self.r[i])
@@ -364,19 +372,28 @@ class PrintedScheme:
         self.edge = edge.ravel()
 
     def mean(self, c, surface):
-        """Mean of p. 5219: every node, weighted by its radius and equally along the axis."""
+        """Mean over the nodes; on p. 5219 each is weighted by its radius and equally along the axis."""
         full = np.full((self.shape[0] + 1, self.shape[1] + 1), surface)
         full[:-1, :-1] = c.reshape(self.shape)
-        return float(self.r @ full @ self.x_weight / (self.r.sum() * self.x_weight.sum()))
+        return float(self.r_weight @ full @ self.x_weight / (self.r_weight.sum() * self.x_weight.sum()))
 
     def curve(self, delta0, gas, times, rtol=1e-7):
         """Mean ``delta`` at ``times`` (s), by the BDF method of ``solve_ivp`` between the knots of the gas."""
         def rate(t, c):
-            return self.z / c * (self.lap @ c + self.edge * gas.delta(t))
+            s, d = self.lap @ c + self.edge * gas.delta(t), self.z / c
+            if self.form == "Eq. 12":
+                return d * s
+            # (D_i + D_j)/2 times (c_j - c_i) summed over the neighbours j; D c is constant, so its Laplacian is zero
+            return (d * s - c * (self.lap @ d + self.edge * self.z / gas.delta(t))) / 2
 
         def jac(t, c):
-            s = self.lap @ c + self.edge * gas.delta(t)
-            return (sp.diags_array(self.z / c) @ self.lap - sp.diags_array(self.z * s / c ** 2)).tocsc()
+            s, d = self.lap @ c + self.edge * gas.delta(t), self.z / c
+            out = sp.diags_array(d, format="csc") @ self.lap - sp.diags_array(d * s / c, format="csc")
+            if self.form == "Eq. 12":
+                return out
+            q = self.lap @ d + self.edge * self.z / gas.delta(t)
+            return (out - sp.diags_array(q, format="csc")
+                    + sp.diags_array(c, format="csc") @ self.lap @ sp.diags_array(d / c, format="csc")) / 2
 
         c, t0, out = np.full(self.edge.size, float(delta0)), 0.0, {0.0: float(delta0)}
         t_end = float(max(times))
@@ -632,7 +649,8 @@ def gas_time(mass_g, flow_sccm, p_in, delta0, delta1, exponent, fraction=0.9):
     The oxygen balance of J Eq. 6: the gas leaves in equilibrium with a uniform solid (perfect contact, no
     resistance in the solid or at its surface), ``n d(delta)/dt = 2 F (p(delta) - p_in)`` with ``n`` the moles
     of ceria and ``F`` the molar flow. The equilibrium is ``p = p_in (delta/delta1)^(-1/exponent)``, so ``delta1``
-    is the value in equilibrium with the entering gas. A real time cannot be shorter; it may be longer.
+    is the value in equilibrium with the entering gas; the function has no temperature and cannot check that. With
+    no other source or sink of oxygen a real time cannot be shorter; it may be longer.
     """
     _check_gas(mass_g, flow_sccm, p_in, delta0, delta1, exponent)
     if not 0 < fraction < 1:

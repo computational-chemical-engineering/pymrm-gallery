@@ -23,30 +23,25 @@
       "basis": "chosen",
       "note": "the same on Fig. S5 up to 10 min"
     },
-    "eq12_half_fig7a": {
+    "eq8_nodes_fig7a": {
       "kind": "value",
-      "value": 0.012050355853008518,
-      "rtol": 0.02
+      "value": 0.0070197946784471,
+      "rtol": 0.01
     },
-    "eq12_half_figs5": {
+    "eq8_nodes_figs5": {
       "kind": "value",
-      "value": 0.004035591786535339,
-      "rtol": 0.02
+      "value": 0.06533994153706874,
+      "rtol": 0.01
+    },
+    "eq12_volume_fig7a": {
+      "kind": "value",
+      "value": 0.021321687950486057,
+      "rtol": 0.01
     },
     "eq8_fig7a": {
       "kind": "value",
       "value": 0.020838933261116212,
       "rtol": 0.01
-    },
-    "eq8_figs5": {
-      "kind": "value",
-      "value": 0.052104425931019153,
-      "rtol": 0.01
-    },
-    "eq8_best_z_ratio": {
-      "kind": "value",
-      "value": 1.1224450512919018,
-      "rtol": 0.003
     },
     "d0_ratio": {
       "kind": "bound",
@@ -62,11 +57,6 @@
       "max": 0.0002,
       "basis": "chosen",
       "note": "7 points read from Fig. 11, in delta"
-    },
-    "fig11_gap_square": {
-      "kind": "value",
-      "value": 0.00017943219262597787,
-      "rtol": 0.02
     },
     "z_exponent": {
       "kind": "value",
@@ -90,10 +80,15 @@
       "value": 0.48834462683930735,
       "rtol": 0.01
     },
-    "k_over_ji": {
+    "z_exponent_less_low95": {
       "kind": "value",
-      "value": 2.1920978741184314,
-      "rtol": 0.001
+      "value": -0.11013519846998243,
+      "rtol": 0.01
+    },
+    "z_exponent_less_high95": {
+      "kind": "value",
+      "value": 0.5256058337909543,
+      "rtol": 0.01
     },
     "joint_steep_max": {
       "kind": "bound",
@@ -192,11 +187,6 @@
       "basis": "theory",
       "note": "lowest joint score of the 10 % neighbours over that of the stored constants; a minimum has no lower neighbour"
     },
-    "b2_margin": {
-      "kind": "value",
-      "value": 0.018710878114444447,
-      "rtol": 0.02
-    },
     "b2_three_min": {
       "kind": "value",
       "value": 0.045028561914062855,
@@ -218,11 +208,6 @@
       "max": 0.05,
       "basis": "chosen",
       "note": "run S, time constant of the gas 0.5 to 7 s; set after the first run"
-    },
-    "lag_score_10s": {
-      "kind": "value",
-      "value": 0.05332349950630058,
-      "rtol": 0.01
     },
     "pellet_measured_min": {
       "kind": "value",
@@ -271,7 +256,37 @@
       "value": 11.8783307570419,
       "min": 8.0,
       "basis": "chosen",
-      "note": "the same over +-25 K, two starts and the other Z"
+      "note": "the same over +-25 K, two starts and the other Z, both faces open"
+    },
+    "pellet_closed_min": {
+      "kind": "value",
+      "value": 2.4514616210949356,
+      "rtol": 0.001
+    },
+    "pellet_closed_ratio": {
+      "kind": "value",
+      "value": 4.715136907453333,
+      "rtol": 0.001
+    },
+    "pellet_closed_laws_max_min": {
+      "kind": "value",
+      "value": 5.36508819098666,
+      "rtol": 0.001
+    },
+    "pellet_ji_min": {
+      "kind": "value",
+      "value": 7.608335275752577,
+      "rtol": 1e-06
+    },
+    "pellet_ji_both_min": {
+      "kind": "value",
+      "value": 8.429513544141917,
+      "rtol": 0.001
+    },
+    "pellet_ji_closed_min": {
+      "kind": "value",
+      "value": 13.405162152516445,
+      "rtol": 1e-06
     },
     "pellet_laws_max_min": {
       "kind": "value",
@@ -400,7 +415,7 @@
     },
     "printed_form_gap": {
       "kind": "bound",
-      "value": 0.0001700332447494013,
+      "value": 0.000170033244747958,
       "max": 0.002,
       "basis": "chosen",
       "note": "Eq. 12 as printed, finite volumes against nodes"
@@ -505,56 +520,50 @@
     "pellet_printed_min": [
       "0.7"
     ],
+    "pellet_closed_min": [
+      "2.5"
+    ],
     "pellet_measured_min": [
       "11.6"
+    ],
+    "pellet_ji_min": [
+      "7.6"
     ],
     "gas_low_min": [
       "3"
     ],
-    "gas_linear_min": [
-      "6"
-    ],
-    "particle_steep_ms": [
-      "0.6"
-    ],
-    "particle_surface_s": [
-      "0.5"
-    ],
-    "particle_both_s": [
-      "0.4"
+    "gas_high_min": [
+      "5"
     ]
   },
   "breaks": {
     "eq12_fig7a": [
-      "Eq. 8 in place of Eq. 12 as printed",
+      "volume mean in place of the node mean",
       "cylinder 1.44 cm long (L read as the half length)"
     ],
     "eq12_figs5": [
-      "Eq. 8 in place of Eq. 12 as printed",
+      "Eq. 8 in place of Eq. 12, same nodes and mean",
+      "volume mean in place of the node mean",
+      "cylinder 1.44 cm long (L read as the half length)"
+    ],
+    "eq8_nodes_fig7a": [
+      "volume mean in place of the node mean",
+      "cylinder 1.44 cm long (L read as the half length)"
+    ],
+    "eq8_nodes_figs5": [
+      "volume mean in place of the node mean",
+      "cylinder 1.44 cm long (L read as the half length)"
+    ],
+    "eq12_volume_fig7a": [
       "cylinder 1.44 cm long (L read as the half length)"
     ],
     "eq8_fig7a": [
       "cylinder 1.44 cm long (L read as the half length)"
     ],
-    "eq8_figs5": [
-      "cylinder 1.44 cm long (L read as the half length)"
-    ],
-    "eq12_half_fig7a": [
-      "cylinder 1.44 cm long (L read as the half length)"
-    ],
-    "eq12_half_figs5": [
-      "cylinder 1.44 cm long (L read as the half length)"
-    ],
-    "eq8_best_z_ratio": [
-      "model points of Fig. 7a read 1e-5 too high"
-    ],
     "d0_ratio": [
       "D0 with the 10^-4 of Table 2"
     ],
     "fig11_gap": [
-      "Z in cm2/min used as cm2/s"
-    ],
-    "fig11_gap_square": [
       "Z in cm2/min used as cm2/s"
     ],
     "particle_printed_ms": [
@@ -579,6 +588,12 @@
       "Fig. 8a: pressures of the highest and lowest step exchanged"
     ],
     "z_exponent_high95": [
+      "Fig. 8a: pressures of the highest and lowest step exchanged"
+    ],
+    "z_exponent_less_low95": [
+      "Fig. 8a: pressures of the highest and lowest step exchanged"
+    ],
+    "z_exponent_less_high95": [
       "Fig. 8a: pressures of the highest and lowest step exchanged"
     ],
     "joint_steep_max": [
@@ -635,9 +650,6 @@
     "b2_three_max": [
       "run B2 computed with the gas of run B1"
     ],
-    "b2_margin": [
-      "run B2 computed with the gas of run B1"
-    ],
     "neighbour_least": [
       "stored constant of the surface rate 30 % too high"
     ],
@@ -645,9 +657,6 @@
       "stored scores of the other gas reading"
     ],
     "lag_score_max": [
-      "gas at 0.35 atm with a time constant of 60 s"
-    ],
-    "lag_score_10s": [
       "gas at 0.35 atm with a time constant of 60 s"
     ],
     "pellet_printed_min": [
@@ -666,6 +675,15 @@
       "pellet 1.05 cm thick instead of 1.05 mm"
     ],
     "pellet_ratio_1355": [
+      "pellet 1.05 cm thick instead of 1.05 mm"
+    ],
+    "pellet_closed_min": [
+      "pellet 1.05 cm thick instead of 1.05 mm"
+    ],
+    "pellet_closed_ratio": [
+      "pellet 1.05 cm thick instead of 1.05 mm"
+    ],
+    "pellet_closed_laws_max_min": [
       "pellet 1.05 cm thick instead of 1.05 mm"
     ],
     "pellet_ratio": [
@@ -725,7 +743,13 @@
     "particle_ji_s": [
       "rate of Ji et al. taken at 1e-2 atm"
     ],
-    "k_over_ji": [
+    "pellet_ji_min": [
+      "rate of Ji et al. taken at 1e-2 atm"
+    ],
+    "pellet_ji_closed_min": [
+      "rate of Ji et al. taken at 1e-2 atm"
+    ],
+    "pellet_ji_both_min": [
       "rate of Ji et al. taken at 1e-2 atm"
     ],
     "jacobian_gap": [

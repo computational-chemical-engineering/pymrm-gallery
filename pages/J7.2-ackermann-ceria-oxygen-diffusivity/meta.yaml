@@ -41,7 +41,7 @@ reference_secondary:
     note: "The oxygen balance of the gas (Eqs. 5 to 9, pp. 21555 and 21556) and a measured surface rate (Eq. 11, p. 21559)."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 180
+runtime_seconds: 170
 datasets:
   - ackermann-2014-fig4-setup1-gas.csv
   - ackermann-2014-fig4-setup1-weight.csv
@@ -60,7 +60,7 @@ datasets:
   - check_values.csv
 
 validation:
-  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result"
+  - "every row of a second calculation (numpy and scipy, not the page's code) agrees within its rtol before the first result"
   - "the model with a constant diffusivity against the Bessel and cosine series, with and without a surface rate"
   - "the steeper diffusivity and the law with both steps against polynomial collocation"
   - "Eq. 12 as printed by finite volumes against its node scheme"
@@ -68,16 +68,16 @@ validation:
   - "each claim has a break row that moves it"
 
 adds: >
-  A score of three laws on four published weight curves, the printed diffusivity set beside a measured 1 mm pellet, and the
+  A score of three laws on four published weight curves, the time that the printed Z/delta gives for the pellet of Knoblauch et al., and the
   comparison of Eq. 12 as printed with Eq. 8. pymrm supplies the cylinder operators, newton with the exact Jacobian and the checks;
   SciPy alone could do the same.
 
 agreement: >
   At 1450 °C a steeper diffusivity, a surface rate that rises with the oxygen pressure, and both together fit the four curves used about
   equally well; the printed form Z/delta with a new Z does not fit the run at 0.35 atm. On a fifth curve, left out of the fit, all score worse.
-  The printed diffusivity gives a much shorter time than the one measured on the pellet. The values are printed on the page and checked by CI.
+  The printed diffusivity gives a much shorter time than the time constant fitted to the weight of the pellet. The values are printed on the page and checked by CI.
 
 caveats: >
   All curves of the paper are digitised figures. Not printed, and CHOSEN here: the gas before the first gas sample, the zero of the time
-  axis of Fig. 4, the time constant of the gas at 0.35 atm, the start of the pellet. Why the pellet is slower is not established: the surface, the gas
-  supply or both can be the reason. The four curves are oxidations, the pellet is a reduction. The constants are fitted by a script in the data folder and stored.
+  axis of Fig. 4, the time constant of the gas at 0.35 atm, the start of the pellet. Both flat faces of the pellet are taken as open, though it lay on a
+  support. Why the pellet is slower is not established: the surface, the supply of gas, a face closed by the support, or several of these can be the reason. The four curves are oxidations, the pellet is a reduction. The constants are fitted by a script in the data folder and stored.

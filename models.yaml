@@ -12251,7 +12251,7 @@ models:
       A transient model of oxygen exchange in a ceria cylinder, with diffusion in the solid and a rate at its surface. The page redraws the
       paper's fit, scores three laws on four weight curves of two cylinders, and finds that these curves do not choose between a steeper diffusivity,
       a surface rate that rises with the oxygen pressure, and both. The printed diffusivity is then set beside a 1 mm pellet that Knoblauch et al. (2015) reduced at 1410 °C:
-      it gives a much shorter time than they measured, part of which the gas may have needed to carry the oxygen away.
+      it gives a much shorter time than their fitted time constant. Why the pellet is slower is not established.
     section: J
     status: planned
     tier: T2
