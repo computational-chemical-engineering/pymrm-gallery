@@ -1,0 +1,12 @@
+table,quantity,step_2011,value,degree_of_rate_control
+Table 1,flux HCOOH* + H* -> CH3O2*,20,0.038,0.28
+Table 1,flux CH3O* + H* -> CH3OH* + *,25,0.038,0.27
+Table 1,flux CO* + H* -> HCO* + *,26,0.018,0.19
+Table 1,flux H* + CO2* -> HCO2* + *,17,0.038,0.09
+Table 2,coverage CO*,,0.15,
+Table 2,coverage HCO2*,,0.21,
+Table 2,coverage CH3O*,,0.002,
+Table 2,coverage H*,,0.25,
+Table 2,coverage OH*,,0.001,
+Table 2,coverage * (free sites),,0.38,
+text p. 25852,methanol turnover frequency 1/s,,0.05,

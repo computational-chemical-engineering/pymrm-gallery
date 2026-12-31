@@ -1,0 +1,24 @@
+dataset_id: c18-profile-sets
+title: Sets of energies of the 49-step model with one share held (computed, not measured)
+status: complete
+source:
+  authors: ['PyMRM Gallery contributors']
+  year: 2026
+  access: Computed for this page; no measurement and no printed table. Two other programs and the page itself return every share and rise.
+  licence: 'computed values'
+acquisition:
+  method: least squares on plain differences of methanol and water rates from those of set 259 of Table S2 of Rangarajan et al. (2017) at 108 conditions, one share held; every transition state energy and binding energy inside the range of the 33 printed sets (at most 0.002 kJ/mol outside)
+  operator: "Claude Opus 5.6 (assisted), the search script absprof_joint.py of the build notes, not in the repository"
+  resolution: 0.001 kJ/mol
+  date: '2026-12-31'
+  estimated_error: energies rounded to 0.001 kJ/mol; shares and rises are those of the rounded sets; a search from several starts gives an upper value of the rise
+conditions: 'industrial: 528 K, 75 atm, CO:CO2:H2 0.1:0.1:0.8, 5 mol feed per mol of sites and second; test: 499.3 K, 29.9 atm, 0.053:0.047:0.90, 0.19'
+columns:
+- {name: held_quantity, unit: '-', description: 'route (through formate or formic acid) or label (carbon from CO2)'}
+- {name: held_condition, unit: '-', description: industrial or test}
+- {name: held_value, unit: '-', description: value held}
+- {name: sum_sq_diff_1e-6_108cond, unit: 1e-6 1/s^2, description: sum of squared differences of methanol and water rates from set 259}
+- {name: rise_percent, unit: '%', description: 'that sum x 75/108 divided by 29e-6 1/s^2: rise of the misfit of the 2017 article, by our estimate'}
+- {name: 'route_*, net_*, label_*', unit: '-', description: the three shares at the two conditions}
+- {name: Ea_Rk, unit: kJ/mol, description: deviation of the barrier of step k from the DFT value, as used}
+- {name: BE_s, unit: kJ/mol, description: deviation of the binding energy of species s from the DFT value}

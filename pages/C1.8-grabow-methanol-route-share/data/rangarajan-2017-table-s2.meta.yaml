@@ -1,0 +1,38 @@
+dataset_id: rangarajan-2017-table-s2
+title: 'Deviations of barriers and binding energies from DFT in the 33 good solutions, as printed'
+status: complete
+source:
+  authors:
+  - Rangarajan, S.
+  - Maravelias, C. T.
+  - Mavrikakis, M.
+  year: 2017
+  title: Sequential-Optimization-Based Framework for Robust Modeling and Design of Heterogeneous Catalytic Systems
+  container: Journal of Physical Chemistry C 121(46), 25847-25863
+  doi: 10.1021/acs.jpcc.7b08089
+  access: Open access article (ACS AuthorChoice) and its Supporting Information, held outside the repository. No PDF and no page image is stored.
+  licence: ACS AuthorChoice License (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  figure: SI Table S2 (pp. S7 to S19)
+  resolution: 300 dpi
+  method_detail: text layer of the PDF; columns 15, 45, 248, 259 and 483 compared digit by digit with the page images (315 values, no difference)
+  operator: Claude Opus 5.6 (planning agent, think), for the gallery maintainers
+  date: '2026-12-31'
+  estimated_error: none beyond the printed digits
+conditions: 'As printed. Sign: negative binds more strongly. The page takes the difference between a column and column 259 in a barrier row as a difference of transition state energy, the quantity that was varied in the fit (SI pp. S4, S5).'
+columns:
+- name: kind
+  unit: '-'
+  description: 'barrier or binding energy'
+- name: step_2011
+  unit: '-'
+  description: 'number of the step in Table 2 of Grabow and Mavrikakis (2011)'
+- name: row_as_printed
+  unit: '-'
+  description: 'HCO2* is HCOO* of 2011, CH2OOCH3* is H2COOCH3* of 2011'
+- name: set_15 to set_499
+  unit: 'kJ/mol'
+  description: 'the printed column of that solution; 259 is the primary solution'
+redistribution_basis: Numerical values are facts and are not protected by copyright. Extraction for scientific research by
+  a research organisation with lawful access is covered by Art. 15n Auteurswet (DSM Directive (EU) 2019/790 Art. 3).

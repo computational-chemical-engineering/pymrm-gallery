@@ -1,0 +1,79 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: C1.8
+slug: grabow-methanol-route-share
+title: "Grabow and Mavrikakis (2011): 49 surface steps to methanol, and why 33 fits that agree do not fix the route"
+section: C
+status: planned
+tier: T2
+priority: P2
+structures: [S1, S10]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Grabow, L. C.", "Mavrikakis, M."]
+  year: 2011
+  title: "Mechanism of methanol synthesis on Cu through CO2 and CO hydrogenation"
+  container: "ACS Catalysis 1(4), 365-384"
+  doi: 10.1021/cs200055d
+  note: >
+    Read on page images (journal page = PDF page + 364), with its Supporting Information: Table 2 (p. 370), Table 5 (p. 375),
+    Table 6 (p. 376), Fig. 9a (p. 380), SI Eqs. 2 and 3 and Tables 2 to 4. No PDF and no page image is stored in the repository.
+
+reference_secondary:
+  - authors: ["Rangarajan, S.", "Maravelias, C. T.", "Mavrikakis, M."]
+    year: 2017
+    title: "Sequential-Optimization-Based Framework for Robust Modeling and Design of Heterogeneous Catalytic Systems"
+    container: "Journal of Physical Chemistry C 121(46), 25847-25863"
+    doi: 10.1021/acs.jpcc.7b08089
+    note: "Read on page images, with its Supporting Information; the 33 sets are Table S2 (SI pp. S7 to S19)."
+  - authors: ["Graaf, G. H.", "Stamhuis, E. J.", "Beenackers, A. A. C. M."]
+    year: 1988
+    container: "Chemical Engineering Science 43(12), 3185-3195"
+    doi: 10.1016/0009-2509(88)85127-3
+    note: "Rate law, conditions and flows from the data of pages C2.4 and C2.21."
+
+origin_not_consulted:
+  - authors: ["Rubert-Nason, P.", "Mavrikakis, M.", "Maravelias, C. T.", "Grabow, L. C.", "Biegler, L. T."]
+    year: 2014
+    container: "AIChE Journal 60(4), 1336-1346"
+    doi: 10.1002/aic.14322
+    note: "Was not read; known here from the 2017 article."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 105
+datasets:
+  - grabow-2011-steps.csv
+  - grabow-2011-si-species.csv
+  - grabow-2011-enthalpy-shifts.csv
+  - grabow-2011-table6.csv
+  - grabow-2011-figs-8-9-10b.csv
+  - rangarajan-2017-table-s2.csv
+  - rangarajan-2017-tables-1-2.csv
+  - c18-profile-sets.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (another program, same equations) agrees within its rtol before the first result"
+  - "the fluxes, coverages and degrees of rate control printed for the best set of 2017, and Table 6 and Fig. 9a of 2011"
+  - "the stored sets with a held share: the page returns the rises of another program"
+  - "carbon balance and CO2 balance, identities of the reactor equations"
+  - "each claim has a break row that moves it"
+
+adds: >
+  The route shares and coverages of the other 32 printed solutions, and the range of the share when it is held and the energies
+  are fitted again, by our estimate of the rise of the misfit. pymrm supplies newton for all reactors of a set in one call and
+  checks.check_jacobian; SciPy in a loop would do the same.
+
+agreement: >
+  The model returns the printed values of both articles closely, except one flux (CH3O* + H*) of the best set of 2017. The
+  numbers are printed on the page and checked by CI.
+
+caveats: >
+  The conditions of the measured runs are not printed, so the rise of the misfit is an estimate: it assumes that the authors' best
+  set is a minimum of their score and that 108 chosen conditions stand for their runs. The industrial condition lies outside
+  the runs. The route share is neither the CO2 used nor the origin of the carbon.
