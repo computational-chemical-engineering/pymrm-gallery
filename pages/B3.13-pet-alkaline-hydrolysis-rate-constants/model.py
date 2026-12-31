@@ -651,6 +651,12 @@ def _gll(p):
     return x, w, G
 
 
+def _require_even_start(case):
+    """Raise ``ValueError`` unless the heap starts with the KOH spread evenly (the only start of the second route)."""
+    if case.start != "even":
+        raise ValueError("the second route starts with the KOH spread evenly")
+
+
 def heap_spectral(case, times=(2.0, 8.0), levels=(), degree=10, rtol=1e-9, t_max=200.0, koh_per_unit=None):
     """The heap by spectral elements (2 in the heap, 3 above) and scipy's BDF.
 
@@ -658,7 +664,13 @@ def heap_spectral(case, times=(2.0, 8.0), levels=(), degree=10, rtol=1e-9, t_max
     -------
     tuple
         conversions at ``times`` (h) and the times (h) at which the conversions ``levels`` are passed.
+
+    Raises
+    ------
+    ValueError
+        If ``case.start`` is not ``"even"``: this route starts with the KOH spread evenly.
     """
+    _require_even_start(case)
     nu = case.koh_per_unit if koh_per_unit is None else koh_per_unit
     x, w, G = _gll(degree)
     h, H = case.height, case.depth

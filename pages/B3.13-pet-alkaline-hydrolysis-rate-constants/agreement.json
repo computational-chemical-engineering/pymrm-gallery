@@ -943,6 +943,12 @@
     "ratio_flake_thin": [
       "5"
     ],
+    "above_ratio_min": [
+      "1.9"
+    ],
+    "heap_ratio_max": [
+      "2.9"
+    ],
     "step_wan_3.3_20": [
       "2.6"
     ],

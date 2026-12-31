@@ -43,6 +43,8 @@ def test_start_with_the_koh_above_the_heap():
     assert above["X"][-1] < even["X"][-1]
     with pytest.raises(ValueError):
         M.HeapCase(start="middle")
+    with pytest.raises(ValueError):
+        M.heap_spectral(M.HeapCase(start="above"))
 
 
 def test_constant_per_unit_against_direct_integration():
