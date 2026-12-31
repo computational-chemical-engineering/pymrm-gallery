@@ -369,6 +369,13 @@
       "basis": "chosen",
       "note": "K4: the same with E_R 140 kJ/mol and k_R at 1000 K kept, rms % CH4"
     },
+    "scale_x01_rms_pct": {
+      "kind": "bound",
+      "value": 0.316922855548482,
+      "min": 0.2,
+      "basis": "chosen",
+      "note": "K4: the same with rate constants of both reactions 10 times smaller (more than the 0.26 % of the wrong E_R), Lam refitted, rms % CH4"
+    },
     "nnfit_excess_min": {
       "kind": "value",
       "value": -2.6135679280094943,
@@ -387,6 +394,11 @@
     "fig7_excess_25bar_pct": {
       "kind": "value",
       "value": 5.182601386237468,
+      "rtol": 0.002
+    },
+    "fig7_excess_25bar_held_pct": {
+      "kind": "value",
+      "value": 3.5944770417393976,
       "rtol": 0.002
     },
     "fig7_drawn_25bar_K": {
@@ -931,6 +943,10 @@
     "fig7_drawn_excess_25bar_pct": [
       "values of Fig. 7 read 10 % high"
     ],
+    "fig7_excess_25bar_held_pct": [
+      "V_N 24.055 (20 C)",
+      "heat flux 3 % low"
+    ],
     "fig9_gap_11bar_K": [
       "V_N 24.055 (20 C)",
       "heat flux 3 % low"
@@ -979,6 +995,9 @@
     ],
     "scale_E140_rms_pct": [
       "test law of the intrinsic-law check with Table 2's E_R"
+    ],
+    "scale_x01_rms_pct": [
+      "test law of the intrinsic-law check with rate constants 10 times larger, not smaller"
     ],
     "pellet_equal_m0.5_best_rms_YY": [
       "diffusivity with E_D = 100 kJ/mol"
@@ -1241,7 +1260,7 @@
     ]
   },
   "rows": {
-    "defined": 39,
-    "recorded": 39
+    "defined": 40,
+    "recorded": 40
   }
 }

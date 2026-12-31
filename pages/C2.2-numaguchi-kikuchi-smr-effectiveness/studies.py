@@ -1,17 +1,19 @@
 """Further studies of page C2.2 (Fig. 7 above 2 bar and Fig. 9 at S/C 4.5, and the test of an intrinsic law), as functions of one
 :class:`model.Case`, so that a break row is a call with one argument changed."""
 
+from dataclasses import replace
+
 import numpy as np
 from scipy.interpolate import CubicSpline
 
-from model import ExcessVolume, ReformingLaw, R, approach_difference, one_minimum, one_root, rms
+from model import Case, ExcessVolume, ReformingLaw, R, approach_difference, one_minimum, one_root, rms
 
 
 def study_fig7(k, detail=False):
     """Fig. 7 above 2 bar (823 K, S/C 4.5, 5,000 1/h) and the curves of Fig. 9 at S/C 4.5 (723 K) scored with one eta.
 
     Per pressure P (bar, rounded in the names): the drawn approach temperature, the model minus the drawn value (K), the eta
-    that the drawn value needs, and the extra volume (%, the same flux profile over the length fraction) of the model and of the
+    that the drawn value needs, and the extra volume (%, the flux profile stretched over the longer bed) of the model and of the
     drawing. Without ``detail`` only 7 and 25 bar for the approach temperature and 25 bar for the volume.
     """
     c, o, sc = k.c, {}, k.c.fig7_scale
@@ -30,6 +32,8 @@ def study_fig7(k, detail=False):
         if P > 2.5 and (n in (7, 11, 15, 25) if detail else n == 25):
             e = k.bed(k.yy, P=P, eta=c.eta, eta_S=c.eta * c.eta_S_ratio).ch4()
             o[f"fig7_excess_{n}bar_pct"], o[f"fig7_drawn_excess_{n}bar_pct"] = float(ExcessVolume(k, P)(e)[0]), float(v / 10 * sc)
+            if n == 25:  # the flux held at its outlet value beyond the outlet, instead of stretched over the longer bed
+                o["fig7_excess_25bar_held_pct"] = float(ExcessVolume(Case(replace(c, excess_reading="held"), k.d), P)(e)[0])
     p9 = [(P, 4.5, 5000.0, 723.0, v, 9) for P, s_ in ((11, "11 bar"), (16, "16 bar"), (25.5, "25.5 bar")) for _, v in k.fig("fig9", s_)]
     p9 = np.array(p9)
     for P, g in zip(p9[:, 0], approach_difference(k, p9, c.eta)[0] - p9[:, 4]):
