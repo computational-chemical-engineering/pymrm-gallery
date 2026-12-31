@@ -12244,6 +12244,31 @@ models:
       Read from the page images (300 ppi), Supporting Information included. The curves follow if RT in the whole exponent of
       SI Eq. 22 is taken at the reduction temperature; the equation is printed with the oxidation temperature.
     related: [J1.12, J1.13, J1.9, I1.8, I1.9, J6.11]
+  - id: J7.2
+    slug: ackermann-ceria-oxygen-diffusivity
+    title: "Ackermann et al. (2014): an oxygen diffusivity of ceria fitted to one cylinder, tested on a 1 mm pellet"
+    description: >
+      A transient model of oxygen exchange in a ceria cylinder, with diffusion in the solid and a rate at its surface. The page redraws the
+      paper's fit, scores three laws on four weight curves of two cylinders, and finds that these curves do not choose between a steeper diffusivity,
+      a surface rate that rises with the oxygen pressure, and both. The printed diffusivity is then set beside a 1 mm pellet that Knoblauch et al. (2015) reduced at 1410 °C:
+      it gives a much shorter time than they measured, part of which the gas may have needed to carry the oxygen away.
+    section: J
+    status: planned
+    tier: T2
+    priority: P1
+    structures: [S6, S4]
+    phases: [gas-solid]
+    reference:
+      authors: ["Ackermann, S.", "Scheffe, J. R.", "Steinfeld, A."]
+      year: 2014
+      container: "The Journal of Physical Chemistry C 118(10), 5216-5225"
+      doi: 10.1021/jp500755t
+    pymrm_api: [construct_grad, construct_div, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 4, method: digitised, status: partial, note: "Figs. 4, 7a, 8a and 11 of the paper and Fig. S5 of its Supporting Information; Tables 1 and 2 and Fig. 8 of Knoblauch et al. (2015)"}
+    note: >
+      Read from the page images, with the Supporting Information. Table 2 prints D0 with 10^-4 where Fig. 8 has 10^4, which its line needs. Second
+      source: Knoblauch et al. (2015), doi 10.1039/C4CP05742B (the pellet). Surface rate: Ji et al. (2016), doi 10.1039/C6CP01935H.
+    related: [J7.1, H1.2, B3.1, B3.10, I1.8, J1.7, I1.24]
   - id: J8.1
     slug: velardi-barresi-vial-freeze-drying
     title: "Velardi and Barresi (2008): vial freeze-drying, and the heat that an effective shelf coefficient leaves out"

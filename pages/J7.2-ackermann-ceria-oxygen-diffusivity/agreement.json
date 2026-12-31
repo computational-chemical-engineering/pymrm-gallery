@@ -1,0 +1,787 @@
+{
+  "page": "J7.2",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "eq12_fig7a": {
+      "kind": "bound",
+      "value": 0.007376558966249398,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "Eq. 12 as printed on the DIGITISED model points of Fig. 7a, over the swing; set with the value known"
+    },
+    "eq12_figs5": {
+      "kind": "bound",
+      "value": 0.0034612498770025505,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "the same on Fig. S5 up to 10 min"
+    },
+    "eq12_half_fig7a": {
+      "kind": "value",
+      "value": 0.012050355853008518,
+      "rtol": 0.02
+    },
+    "eq12_half_figs5": {
+      "kind": "value",
+      "value": 0.004035591786535339,
+      "rtol": 0.02
+    },
+    "eq8_fig7a": {
+      "kind": "value",
+      "value": 0.020838933261116212,
+      "rtol": 0.01
+    },
+    "eq8_figs5": {
+      "kind": "value",
+      "value": 0.052104425931019153,
+      "rtol": 0.01
+    },
+    "eq8_best_z_ratio": {
+      "kind": "value",
+      "value": 1.1224450512919018,
+      "rtol": 0.003
+    },
+    "d0_ratio": {
+      "kind": "bound",
+      "value": 1.034317258952006,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "Eq. 7 over the printed 4e-4 cm2/s at 0.01 and 1823 K"
+    },
+    "fig11_gap": {
+      "kind": "bound",
+      "value": 0.00011122737095291269,
+      "max": 0.0002,
+      "basis": "chosen",
+      "note": "7 points read from Fig. 11, in delta"
+    },
+    "fig11_gap_square": {
+      "kind": "value",
+      "value": 0.00017943219262597787,
+      "rtol": 0.02
+    },
+    "z_exponent": {
+      "kind": "value",
+      "value": 0.2654792615959334,
+      "rtol": 0.01
+    },
+    "z_exponent_se": {
+      "kind": "value",
+      "value": 0.08669841284714691,
+      "rtol": 0.01
+    },
+    "z_exponent_low95": {
+      "kind": "bound",
+      "value": 0.04261389635255944,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "Z of one temperature would not depend on the pressure; ten DIGITISED points, five constants"
+    },
+    "z_exponent_high95": {
+      "kind": "value",
+      "value": 0.48834462683930735,
+      "rtol": 0.01
+    },
+    "k_over_ji": {
+      "kind": "value",
+      "value": 2.1920978741184314,
+      "rtol": 0.001
+    },
+    "joint_steep_max": {
+      "kind": "bound",
+      "value": 0.02870675771494712,
+      "max": 0.045,
+      "basis": "chosen",
+      "note": "two readings of the gas, two shift rules; set with the value known"
+    },
+    "joint_surface_max": {
+      "kind": "bound",
+      "value": 0.034035847218428145,
+      "max": 0.045,
+      "basis": "chosen",
+      "note": "the same"
+    },
+    "joint_both_max": {
+      "kind": "bound",
+      "value": 0.033123447374872335,
+      "max": 0.045,
+      "basis": "chosen",
+      "note": "the same"
+    },
+    "joint_least": {
+      "kind": "value",
+      "value": 0.01981701693905144,
+      "rtol": 0.01
+    },
+    "joint_printed_min": {
+      "kind": "bound",
+      "value": 0.07157614652537847,
+      "min": 0.06,
+      "basis": "chosen",
+      "note": "printed form with a new Z, four runs; set with the value known"
+    },
+    "joint_printed_max": {
+      "kind": "value",
+      "value": 0.08075858062689012,
+      "rtol": 0.01
+    },
+    "joint_constant_rate_min": {
+      "kind": "value",
+      "value": 0.0945515369958951,
+      "rtol": 0.01
+    },
+    "joint3_printed_max": {
+      "kind": "value",
+      "value": 0.024975372991993632,
+      "rtol": 0.01
+    },
+    "joint3_surface_max": {
+      "kind": "value",
+      "value": 0.022195663046632903,
+      "rtol": 0.01
+    },
+    "noshift_b3_steep": {
+      "kind": "value",
+      "value": 0.05529914460822059,
+      "rtol": 0.01
+    },
+    "noshift_b3_surface": {
+      "kind": "value",
+      "value": 0.10712463133064302,
+      "rtol": 0.01
+    },
+    "noshift_b3_both": {
+      "kind": "value",
+      "value": 0.095757853784719,
+      "rtol": 0.01
+    },
+    "noshift_jump_b3_steep": {
+      "kind": "value",
+      "value": 0.06554661348219902,
+      "rtol": 0.01
+    },
+    "noshift_jump_b3_surface": {
+      "kind": "value",
+      "value": 0.030763077166202687,
+      "rtol": 0.01
+    },
+    "noshift_jump_b3_both": {
+      "kind": "value",
+      "value": 0.024506195782366937,
+      "rtol": 0.01
+    },
+    "stored_gap": {
+      "kind": "bound",
+      "value": 0.013096765983494074,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "recomputed joint scores against the stored ones, 30 fits"
+    },
+    "neighbour_least": {
+      "kind": "bound",
+      "value": 1.0054257017760584,
+      "min": 1.0,
+      "basis": "theory",
+      "note": "lowest joint score of the 10 % neighbours over that of the stored constants; a minimum has no lower neighbour"
+    },
+    "b2_margin": {
+      "kind": "value",
+      "value": 0.018710878114444447,
+      "rtol": 0.02
+    },
+    "b2_three_min": {
+      "kind": "value",
+      "value": 0.045028561914062855,
+      "rtol": 0.01
+    },
+    "b2_three_max": {
+      "kind": "value",
+      "value": 0.0637394400285073,
+      "rtol": 0.01
+    },
+    "b2_printed_min": {
+      "kind": "value",
+      "value": 0.10985420667902845,
+      "rtol": 0.01
+    },
+    "lag_score_max": {
+      "kind": "bound",
+      "value": 0.04335551248299692,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "run S, time constant of the gas 0.5 to 7 s; set after the first run"
+    },
+    "lag_score_10s": {
+      "kind": "value",
+      "value": 0.05332349950630058,
+      "rtol": 0.01
+    },
+    "pellet_measured_min": {
+      "kind": "value",
+      "value": 11.55897716683011,
+      "rtol": 1e-06
+    },
+    "pellet_curve_min": {
+      "kind": "value",
+      "value": 11.873874669020305,
+      "rtol": 0.01
+    },
+    "pellet_printed_min": {
+      "kind": "value",
+      "value": 0.6713344610571574,
+      "rtol": 0.001
+    },
+    "pellet_steep_min": {
+      "kind": "value",
+      "value": 0.3662502203598051,
+      "rtol": 0.001
+    },
+    "pellet_surface_min": {
+      "kind": "value",
+      "value": 2.740955824024828,
+      "rtol": 0.001
+    },
+    "pellet_both_min": {
+      "kind": "value",
+      "value": 2.717699582532389,
+      "rtol": 0.001
+    },
+    "pellet_ratio": {
+      "kind": "bound",
+      "value": 17.21791124595044,
+      "min": 8.0,
+      "basis": "chosen",
+      "note": "measured over printed law; set with the value known"
+    },
+    "pellet_ratio_value": {
+      "kind": "value",
+      "value": 17.21791124595044,
+      "rtol": 0.001
+    },
+    "pellet_ratio_least": {
+      "kind": "bound",
+      "value": 11.8783307570419,
+      "min": 8.0,
+      "basis": "chosen",
+      "note": "the same over +-25 K, two starts and the other Z"
+    },
+    "pellet_laws_max_min": {
+      "kind": "value",
+      "value": 2.948788035507882,
+      "rtol": 0.001
+    },
+    "pellet_ratio_1355": {
+      "kind": "value",
+      "value": 10.142393212233689,
+      "rtol": 0.01
+    },
+    "pellet_ratio_1300": {
+      "kind": "value",
+      "value": 5.983025735671822,
+      "rtol": 0.01
+    },
+    "flow_per_gram": {
+      "kind": "value",
+      "value": 93.26311169629142,
+      "rtol": 1e-06
+    },
+    "gas_linear_min": {
+      "kind": "value",
+      "value": 6.2254543921574585,
+      "rtol": 1e-06
+    },
+    "gas_eq15_min": {
+      "kind": "value",
+      "value": 4.025174601169121,
+      "rtol": 1e-06
+    },
+    "gas_low_min": {
+      "kind": "value",
+      "value": 2.9720716832710483,
+      "rtol": 1e-06
+    },
+    "gas_high_min": {
+      "kind": "value",
+      "value": 5.010935268995642,
+      "rtol": 1e-06
+    },
+    "cylinder_curve_min": {
+      "kind": "value",
+      "value": 14.371428571428575,
+      "rtol": 0.01
+    },
+    "particle_printed_ms": {
+      "kind": "value",
+      "value": 0.6009405012916439,
+      "rtol": 0.001
+    },
+    "particle_steep_ms": {
+      "kind": "value",
+      "value": 0.6214715455073256,
+      "rtol": 0.001
+    },
+    "particle_surface_s": {
+      "kind": "value",
+      "value": 0.4515403955355622,
+      "rtol": 0.001
+    },
+    "particle_both_s": {
+      "kind": "value",
+      "value": 0.37763367963655853,
+      "rtol": 0.001
+    },
+    "particle_ji_s": {
+      "kind": "value",
+      "value": 0.9898207411321015,
+      "rtol": 1e-06
+    },
+    "strut_printed_s": {
+      "kind": "value",
+      "value": 1.2578044645731257,
+      "rtol": 0.001
+    },
+    "strut_steep_s": {
+      "kind": "value",
+      "value": 1.2997876924462926,
+      "rtol": 0.001
+    },
+    "strut_surface_s": {
+      "kind": "value",
+      "value": 21.673938985706986,
+      "rtol": 0.001
+    },
+    "strut_both_s": {
+      "kind": "value",
+      "value": 18.31644869046483,
+      "rtol": 0.001
+    },
+    "particle_ratio": {
+      "kind": "bound",
+      "value": 607.644360174664,
+      "min": 300.0,
+      "basis": "chosen",
+      "note": "laws with a surface rate over the steeper diffusivity; set with the value known"
+    },
+    "strut_ratio": {
+      "kind": "bound",
+      "value": 14.091877309587366,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "the same for the strut"
+    },
+    "jacobian_gap": {
+      "kind": "bound",
+      "value": 8.958023387644128e-09,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "exact Jacobian against central differences"
+    },
+    "series_gap": {
+      "kind": "bound",
+      "value": 5.832761166812972e-05,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "pymrm against the series, constant diffusivity"
+    },
+    "collocation_gap": {
+      "kind": "bound",
+      "value": 0.0008222456448824245,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "pymrm against collocation, two laws, runs A and S"
+    },
+    "printed_form_gap": {
+      "kind": "bound",
+      "value": 0.0001700332447494013,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "Eq. 12 as printed, finite volumes against nodes"
+    },
+    "limit_k_gap": {
+      "kind": "bound",
+      "value": 1.4849944980986606e-06,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "k = 1000 cm/s against the surface at equilibrium"
+    },
+    "limit_z_gap": {
+      "kind": "bound",
+      "value": 0.0004943036072458966,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "Z = 0.01 cm2/s against the solution without resistance in the solid"
+    },
+    "order_cells_min": {
+      "kind": "bound",
+      "value": 1.972371158651852,
+      "min": 1.7,
+      "max": 2.3,
+      "basis": "theory",
+      "note": "self-convergence, 6, 12, 24 cells; window set after one run"
+    },
+    "order_cells_max": {
+      "kind": "bound",
+      "value": 1.988512105815268,
+      "min": 1.7,
+      "max": 2.3,
+      "basis": "theory",
+      "note": "the same, largest"
+    },
+    "order_exact_min": {
+      "kind": "bound",
+      "value": 1.9922050479997877,
+      "min": 1.7,
+      "max": 2.3,
+      "basis": "theory",
+      "note": "against the series, constant diffusivity; window set after one run"
+    },
+    "order_exact_max": {
+      "kind": "bound",
+      "value": 1.994600715556132,
+      "min": 1.7,
+      "max": 2.3,
+      "basis": "theory",
+      "note": "the same, largest"
+    },
+    "order_euler_min": {
+      "kind": "bound",
+      "value": 0.9690441149486415,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "implicit Euler in time; window set after one run"
+    },
+    "order_euler_max": {
+      "kind": "bound",
+      "value": 0.9737552536561481,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "the same, largest"
+    },
+    "order_extrapolated_min": {
+      "kind": "bound",
+      "value": 1.9667357811458024,
+      "min": 1.7,
+      "max": 2.3,
+      "basis": "theory",
+      "note": "extrapolated in time; window set after one run"
+    },
+    "order_extrapolated_max": {
+      "kind": "bound",
+      "value": 1.974819169410964,
+      "min": 1.7,
+      "max": 2.3,
+      "basis": "theory",
+      "note": "the same, largest"
+    },
+    "order_finest_difference": {
+      "kind": "bound",
+      "value": 4.181529968949604e-06,
+      "min": 1e-06,
+      "basis": "tolerance",
+      "note": "smallest difference of a ladder over the swing; the Newton step tolerance is 1e-9"
+    },
+    "reuse_gas_min": {
+      "kind": "value",
+      "value": 16.249120275694985,
+      "rtol": 1e-06
+    },
+    "reuse_piece_s": {
+      "kind": "value",
+      "value": 233.3805583531607,
+      "rtol": 0.001
+    }
+  },
+  "quoted": {
+    "pellet_printed_min": [
+      "0.7"
+    ],
+    "pellet_measured_min": [
+      "11.6"
+    ],
+    "gas_low_min": [
+      "3"
+    ],
+    "gas_linear_min": [
+      "6"
+    ],
+    "particle_steep_ms": [
+      "0.6"
+    ],
+    "particle_surface_s": [
+      "0.5"
+    ],
+    "particle_both_s": [
+      "0.4"
+    ]
+  },
+  "breaks": {
+    "eq12_fig7a": [
+      "Eq. 8 in place of Eq. 12 as printed",
+      "cylinder 1.44 cm long (L read as the half length)"
+    ],
+    "eq12_figs5": [
+      "Eq. 8 in place of Eq. 12 as printed",
+      "cylinder 1.44 cm long (L read as the half length)"
+    ],
+    "eq8_fig7a": [
+      "cylinder 1.44 cm long (L read as the half length)"
+    ],
+    "eq8_figs5": [
+      "cylinder 1.44 cm long (L read as the half length)"
+    ],
+    "eq12_half_fig7a": [
+      "cylinder 1.44 cm long (L read as the half length)"
+    ],
+    "eq12_half_figs5": [
+      "cylinder 1.44 cm long (L read as the half length)"
+    ],
+    "eq8_best_z_ratio": [
+      "model points of Fig. 7a read 1e-5 too high"
+    ],
+    "d0_ratio": [
+      "D0 with the 10^-4 of Table 2"
+    ],
+    "fig11_gap": [
+      "Z in cm2/min used as cm2/s"
+    ],
+    "fig11_gap_square": [
+      "Z in cm2/min used as cm2/s"
+    ],
+    "particle_printed_ms": [
+      "Z in cm2/min used as cm2/s"
+    ],
+    "particle_steep_ms": [
+      "Z in cm2/min used as cm2/s"
+    ],
+    "strut_printed_s": [
+      "Z in cm2/min used as cm2/s"
+    ],
+    "strut_steep_s": [
+      "Z in cm2/min used as cm2/s"
+    ],
+    "z_exponent": [
+      "Fig. 8a: pressures of the highest and lowest step exchanged"
+    ],
+    "z_exponent_se": [
+      "Fig. 8a: pressures of the highest and lowest step exchanged"
+    ],
+    "z_exponent_low95": [
+      "Fig. 8a: pressures of the highest and lowest step exchanged"
+    ],
+    "z_exponent_high95": [
+      "Fig. 8a: pressures of the highest and lowest step exchanged"
+    ],
+    "joint_steep_max": [
+      "steeper diffusivity with m = 1, same Z"
+    ],
+    "joint_surface_max": [
+      "surface rate without its pressure exponent"
+    ],
+    "joint_both_max": [
+      "surface rate without its pressure exponent"
+    ],
+    "joint_least": [
+      "surface rate without its pressure exponent"
+    ],
+    "joint_printed_min": [
+      "run at 0.35 atm left out"
+    ],
+    "joint_printed_max": [
+      "run at 0.35 atm left out"
+    ],
+    "joint_constant_rate_min": [
+      "run at 0.35 atm left out"
+    ],
+    "joint3_printed_max": [
+      "run at 0.35 atm added to the three-run fits"
+    ],
+    "joint3_surface_max": [
+      "run at 0.35 atm added to the three-run fits"
+    ],
+    "noshift_b3_steep": [
+      "small cylinder given the size of the large one"
+    ],
+    "noshift_b3_surface": [
+      "small cylinder given the size of the large one"
+    ],
+    "noshift_b3_both": [
+      "small cylinder given the size of the large one"
+    ],
+    "noshift_jump_b3_steep": [
+      "small cylinder given the size of the large one"
+    ],
+    "noshift_jump_b3_surface": [
+      "small cylinder given the size of the large one"
+    ],
+    "noshift_jump_b3_both": [
+      "small cylinder given the size of the large one"
+    ],
+    "b2_printed_min": [
+      "run B2 computed with the gas of run B1"
+    ],
+    "b2_three_min": [
+      "run B2 computed with the gas of run B1"
+    ],
+    "b2_three_max": [
+      "run B2 computed with the gas of run B1"
+    ],
+    "b2_margin": [
+      "run B2 computed with the gas of run B1"
+    ],
+    "neighbour_least": [
+      "stored constant of the surface rate 30 % too high"
+    ],
+    "stored_gap": [
+      "stored scores of the other gas reading"
+    ],
+    "lag_score_max": [
+      "gas at 0.35 atm with a time constant of 60 s"
+    ],
+    "lag_score_10s": [
+      "gas at 0.35 atm with a time constant of 60 s"
+    ],
+    "pellet_printed_min": [
+      "pellet 1.05 cm thick instead of 1.05 mm"
+    ],
+    "pellet_steep_min": [
+      "pellet 1.05 cm thick instead of 1.05 mm"
+    ],
+    "pellet_surface_min": [
+      "pellet 1.05 cm thick instead of 1.05 mm"
+    ],
+    "pellet_both_min": [
+      "pellet 1.05 cm thick instead of 1.05 mm"
+    ],
+    "pellet_ratio_1300": [
+      "pellet 1.05 cm thick instead of 1.05 mm"
+    ],
+    "pellet_ratio_1355": [
+      "pellet 1.05 cm thick instead of 1.05 mm"
+    ],
+    "pellet_ratio": [
+      "pellet 1.05 cm thick instead of 1.05 mm"
+    ],
+    "pellet_ratio_value": [
+      "pellet 1.05 cm thick instead of 1.05 mm"
+    ],
+    "pellet_laws_max_min": [
+      "pellet 1.05 cm thick instead of 1.05 mm"
+    ],
+    "pellet_ratio_least": [
+      "pellet 1.05 cm thick instead of 1.05 mm"
+    ],
+    "pellet_measured_min": [
+      "pellet run at 1300 C in place of 1410 C"
+    ],
+    "pellet_curve_min": [
+      "pellet run at 1300 C in place of 1410 C"
+    ],
+    "gas_linear_min": [
+      "gas flow ten times larger"
+    ],
+    "gas_eq15_min": [
+      "gas flow ten times larger"
+    ],
+    "gas_low_min": [
+      "gas flow ten times larger"
+    ],
+    "gas_high_min": [
+      "gas flow ten times larger"
+    ],
+    "flow_per_gram": [
+      "gas flow ten times larger"
+    ],
+    "cylinder_curve_min": [
+      "80 % instead of 90 % of the measured change of the cylinder"
+    ],
+    "particle_surface_s": [
+      "surface rate of 1 cm/s"
+    ],
+    "particle_both_s": [
+      "surface rate of 1 cm/s"
+    ],
+    "strut_surface_s": [
+      "surface rate of 1 cm/s"
+    ],
+    "strut_both_s": [
+      "surface rate of 1 cm/s"
+    ],
+    "particle_ratio": [
+      "surface rate of 1 cm/s"
+    ],
+    "strut_ratio": [
+      "surface rate of 1 cm/s"
+    ],
+    "particle_ji_s": [
+      "rate of Ji et al. taken at 1e-2 atm"
+    ],
+    "k_over_ji": [
+      "rate of Ji et al. taken at 1e-2 atm"
+    ],
+    "jacobian_gap": [
+      "Jacobian of another time step"
+    ],
+    "series_gap": [
+      "axial operator doubled in the pymrm route only"
+    ],
+    "collocation_gap": [
+      "axial operator doubled in the pymrm route only"
+    ],
+    "printed_form_gap": [
+      "axial operator doubled in the pymrm route only"
+    ],
+    "limit_k_gap": [
+      "limits taken with k = 0.01 cm/s and Z = 1e-5 cm2/s"
+    ],
+    "limit_z_gap": [
+      "limits taken with k = 0.01 cm/s and Z = 1e-5 cm2/s"
+    ],
+    "order_cells_min": [
+      "another stretching on every grid of the ladder"
+    ],
+    "order_cells_max": [
+      "another stretching on every grid of the ladder"
+    ],
+    "order_exact_min": [
+      "another stretching on every grid of the ladder"
+    ],
+    "order_exact_max": [
+      "another stretching on every grid of the ladder"
+    ],
+    "order_euler_min": [
+      "steps divided by 1, 3, 4 instead of 1, 2, 4"
+    ],
+    "order_euler_max": [
+      "steps divided by 1, 3, 4 instead of 1, 2, 4"
+    ],
+    "order_extrapolated_min": [
+      "steps divided by 1, 3, 4 instead of 1, 2, 4"
+    ],
+    "order_extrapolated_max": [
+      "steps divided by 1, 3, 4 instead of 1, 2, 4"
+    ],
+    "order_finest_difference": [
+      "ladder read after 30 min, when the change is over"
+    ],
+    "reuse_gas_min": [
+      "reuse examples with twice the flow and twice the rate"
+    ],
+    "reuse_piece_s": [
+      "reuse examples with twice the flow and twice the rate"
+    ]
+  },
+  "rows": {
+    "defined": 28,
+    "recorded": 28
+  }
+}

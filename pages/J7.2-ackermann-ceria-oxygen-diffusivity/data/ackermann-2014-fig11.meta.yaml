@@ -1,0 +1,46 @@
+dataset_id: ackermann-2014-fig11
+title: 'Fig. 11 of Ackermann et al. (2014): predicted equilibration of a strut and a particle'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Ackermann, S.
+  - Scheffe, J. R.
+  - Steinfeld, A.
+  year: 2014
+  title: Diffusion of Oxygen in Ceria at Elevated Temperatures and Its Application to H2O/CO2 Splitting Thermochemical Redox
+    Cycles
+  container: The Journal of Physical Chemistry C 118(10), 5216-5225
+  doi: 10.1021/jp500755t
+  access: Publisher PDF held outside the repository, lawful access (ACS AuthorChoice). No PDF and no page image is stored
+    in this repository.
+  licence: 'ACS AuthorChoice: copying and redistribution for non-commercial purposes (facts extracted; no figure is reproduced)'
+acquisition:
+  method: digitised
+  resolution: 600 ppi; 99 px per decade of time, 230.6 px per 5e-4
+  figure: Fig. 11, journal page 5223 (PDF page 8)
+  tool: poppler pdfimages + column crossings of the lines (kept in the build notes gallery-p-notes/, not in this repository)
+  procedure: Embedded 600 ppi image; 99 px per decade, 230.6 px per 5e-4.
+  operator: Claude Opus 5.6 (assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-30'
+  estimated_error: +-3e-5 in delta, +-1 % in time
+  completeness: four points of the particle, three of the strut
+conditions: MODEL curves of the paper, T = 1723 K, step 0.69e-3 to 1.31e-3 atm, surface at the final value
+columns:
+- name: d_cm
+  unit: cm
+  description: diameter
+- name: L_cm
+  unit: cm
+  description: length
+- name: t_s
+  unit: s
+  description: time
+- name: delta
+  unit: '-'
+  description: mean nonstoichiometry
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+use: Model lines of the paper for the particle and the strut.

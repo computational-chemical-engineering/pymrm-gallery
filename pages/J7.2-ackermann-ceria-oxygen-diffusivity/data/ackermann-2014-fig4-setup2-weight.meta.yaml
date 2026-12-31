@@ -1,0 +1,42 @@
+dataset_id: ackermann-2014-fig4-setup2-weight
+title: 'Fig. 4 of Ackermann et al. (2014): weight, large cylinder, large crucible'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Ackermann, S.
+  - Scheffe, J. R.
+  - Steinfeld, A.
+  year: 2014
+  title: Diffusion of Oxygen in Ceria at Elevated Temperatures and Its Application to H2O/CO2 Splitting Thermochemical Redox
+    Cycles
+  container: The Journal of Physical Chemistry C 118(10), 5216-5225
+  doi: 10.1021/jp500755t
+  access: Publisher PDF held outside the repository, lawful access (ACS AuthorChoice). No PDF and no page image is stored
+    in this repository.
+  licence: 'ACS AuthorChoice: copying and redistribution for non-commercial purposes (facts extracted; no figure is reproduced)'
+acquisition:
+  method: digitised
+  resolution: 600 ppi; 66.6 px per min, 444.33 px per 1e-3
+  figure: Fig. 4, journal page 5220 (PDF page 5)
+  tool: poppler pdfimages + j72_dig_build.py (numpy; kept in the build notes gallery-p-notes/, not in this repository)
+  procedure: Frame at pixels 181 to 1513 (0 to 20 min) and 111 to 1444 (0 to -3e-3); each square placed by the best match
+    of a square within 12 px of an eye reading.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-31'
+  estimated_error: +-0.01e-3 in delta and +-0.03 min; +-0.03e-3 where squares and circles or triangles overlap (after 12
+    min)
+  completeness: 12 weight squares, 1.4 to 19.7 min
+conditions: T = 1723 K, pO2 1.10e-3 to 2.25e-3 atm; MEASURED
+columns:
+- name: t_min
+  unit: min
+  description: time after the switch
+- name: delta_change_1e-3
+  unit: 1e-3
+  description: delta(t) - delta(0)
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+use: 'Run B2: left out of the fit, scored at the stored constants.'

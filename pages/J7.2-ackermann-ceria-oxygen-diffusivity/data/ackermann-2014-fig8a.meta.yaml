@@ -1,0 +1,49 @@
+dataset_id: ackermann-2014-fig8a
+title: 'Fig. 8a of Ackermann et al. (2014): fitted factor Z of each run against temperature'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Ackermann, S.
+  - Scheffe, J. R.
+  - Steinfeld, A.
+  year: 2014
+  title: Diffusion of Oxygen in Ceria at Elevated Temperatures and Its Application to H2O/CO2 Splitting Thermochemical Redox
+    Cycles
+  container: The Journal of Physical Chemistry C 118(10), 5216-5225
+  doi: 10.1021/jp500755t
+  access: Publisher PDF held outside the repository, lawful access (ACS AuthorChoice). No PDF and no page image is stored
+    in this repository.
+  licence: 'ACS AuthorChoice: copying and redistribution for non-commercial purposes (facts extracted; no figure is reproduced)'
+acquisition:
+  method: digitised
+  resolution: 600 ppi; 337.7 px per unit of ln Z
+  figure: Fig. 8a, journal page 5222 (PDF page 7)
+  tool: poppler pdfimages + j72_dig_build.py (numpy; kept in the build notes gallery-p-notes/, not in this repository)
+  procedure: Axis from the seven printed ticks of the ordinate; each symbol placed by the best match of the outline of an
+    isolated symbol of the same kind at the printed temperature.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-31'
+  estimated_error: +-0.01 in ln Z (3 px); the square at 1723 K reads -13.512, and ln(8.07e-5/60) = -13.519 is printed for
+    it
+  completeness: all ten symbols
+conditions: FITTED values of the paper, one per run, Z in cm2/s; the pressures are those of the legend (low and high level
+  of the step)
+columns:
+- name: T_K
+  unit: K
+  description: temperature
+- name: p_low_atm
+  unit: atm
+  description: lower oxygen pressure of the step
+- name: p_high_atm
+  unit: atm
+  description: higher oxygen pressure of the step
+- name: ln_Z
+  unit: '-'
+  description: natural logarithm of Z in cm2/s
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+use: The change of the fitted Z with the oxygen pressure.

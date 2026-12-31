@@ -1,0 +1,104 @@
+dataset_id: j72-joint-fit-constants
+title: Constants of the joint fit of the laws to the four weight curves (computed, not measured)
+status: complete
+provenance_tier:
+  tier: 6
+  note: Computed by the script make_joint_fit.py in this folder.
+source:
+  authors:
+  - PyMRM Gallery contributors
+  year: 2026
+  title: make_joint_fit.py in this folder
+  container: computed from the digitised curves of this folder
+  doi: null
+  access: this repository
+  licence: computed values
+acquisition:
+  method: computed
+  resolution: five significant digits
+  tool: 'make_joint_fit.py (numpy, scipy): finite-volume cylinder, Nelder-Mead on log constants, shifts in 0.05 min steps;
+    about an hour'
+  operator: Claude Sonnet 5.5 (assisted)
+  date: '2026-12-31'
+  estimated_error: constants of the surface-rate laws ~2 percent; the both-laws fit is a flat valley (Z and k trade off,
+    15 to 20 percent)
+  completeness: 15 fits per reading of the gas (line, jump)
+conditions: 'T = 1723 K; LABEL: computed, not measured. Scores = rms/swing; per-run shift or one common shift for the two
+  Fig. 4 runs; fit_runs lists the runs fitted (S5 is scored in every row). Fit on a 9 x 9 grid, scores on 16 x 16; D = Z
+  0.015^(m-1)/delta^m; k = k1 (p/1.31e-3 atm)^n. Runs: A Fig. 7a, B1 and B3 Fig. 4 (large and small cylinder), S Fig. S5.'
+columns:
+- name: law
+  unit: '-'
+  description: short name of the law
+- name: law_text
+  unit: '-'
+  description: the law in words
+- name: reading
+  unit: '-'
+  description: 'gas between the switch and the first sample: straight line, or jump to the first sample'
+- name: shift_rule
+  unit: '-'
+  description: one time shift per run, or one common shift for B1 and B3
+- name: fit_runs
+  unit: '-'
+  description: runs in the fit (all four are scored in every row)
+- name: Z_over_printed
+  unit: '-'
+  description: Z over the printed 8.07e-5 cm2/min
+- name: Z_cm2_per_s
+  unit: cm2/s
+  description: Z
+- name: k_1p31e-3atm_cm_per_s
+  unit: cm/s
+  description: surface rate at 1.31e-3 atm
+- name: n_pressure
+  unit: '-'
+  description: exponent n of the oxygen pressure in k
+- name: m_delta_exponent
+  unit: '-'
+  description: exponent m of delta in D
+- name: shift_A_min
+  unit: min
+  description: time added to the measured time of run A
+- name: shift_B1_min
+  unit: min
+  description: time added to the measured time of run B1
+- name: shift_B3_min
+  unit: min
+  description: time added to the measured time of run B3
+- name: shift_S_min
+  unit: min
+  description: time added to the measured time of run S
+- name: score_A
+  unit: '-'
+  description: score of run A at that shift
+- name: score_B1
+  unit: '-'
+  description: score of run B1 at that shift
+- name: score_B3
+  unit: '-'
+  description: score of run B3 at that shift
+- name: score_S
+  unit: '-'
+  description: score of run S at that shift
+- name: noshift_score_A
+  unit: '-'
+  description: score of run A without a shift
+- name: noshift_score_B1
+  unit: '-'
+  description: score of run B1 without a shift
+- name: noshift_score_B3
+  unit: '-'
+  description: score of run B3 without a shift
+- name: noshift_score_S
+  unit: '-'
+  description: score of run S without a shift
+- name: joint_score
+  unit: '-'
+  description: root mean square of the scores of the runs in the fit
+- name: label
+  unit: '-'
+  description: computed, not measured
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+use: The page scores these constants and their neighbours at +-10 %; it makes no fit.
