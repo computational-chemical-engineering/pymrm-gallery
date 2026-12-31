@@ -30,13 +30,16 @@ acquisition:
 
 conditions:
   what_these_rows_are: >
-    Rows whose every column holds one value, so that each defines one point of
-    the eq. (1) data (the paper does not say how the values were averaged). They
-    are not on Fig. 1 by name; the table gives the system and the reference
-    only. CGS as printed: k_L cm/sec, D_L cm2/sec, densities g/cm3, viscosity cP.
+    Rows with one k_L, one D_L, one density difference, one continuous-phase
+    density and one viscosity, so that each defines one point of the eq. (1)
+    data. The diameter column is not transcribed: it prints a range for [12]
+    (0.01-0.065 cm), [15] (0.33-0.415 cm) and [17] (0.14-0.47 cm), and 0.075 cm
+    for the ethanol row. The paper does not say how the values were averaged. The
+    Legend column gives the symbol of each row on Fig. 1. CGS as printed: k_L cm/sec, D_L cm2/sec, densities g/cm3, viscosity cP.
   rows_not_transcribed: >
     The table has other rows (ranges, or a single k_L with a range of the other
-    columns); only the four with one value in every column are kept.
+    columns); only the four with one value of these five quantities are
+    kept.
 
 columns:
   - {name: row_id,           unit: "-",    description: stable key}

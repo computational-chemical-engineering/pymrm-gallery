@@ -132,7 +132,8 @@ class BoundaryLayer:
         First-order rate constant of a reaction ``-k1 c`` in the liquid (the
         operator stays linear); zero unless set before ``run``.
     u : ndarray
-        Cell-centre velocity; assign another profile before ``run``.
+        Cell-centre velocity; assign another profile before ``run`` and choose
+        ``y_span`` for it (the domain height comes from ``u_s`` and ``gdot``).
     """
 
     k1 = 0.0

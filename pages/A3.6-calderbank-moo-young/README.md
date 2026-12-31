@@ -21,10 +21,11 @@ doi:[10.1016/0009-2509(61)87005-X](https://doi.org/10.1016/0009-2509(61)87005-X)
 
 ## What the page shows
 
-This page is about the mass-transfer coefficient on the liquid side of bubbles, drops or solid particles that move freely under
+This page is about the mass-transfer coefficient `k_L` in the fluid around bubbles, drops or solid particles that move freely under
 gravity. **Calderbank and Moo-Young (1961) give two equations in which it depends on the physical properties alone, not on size or
-stirrer power: for solids, drops and small bubbles, which behave as rigid spheres, `k_L` goes with `D^(2/3)` (eq. 1, constant
-`0.31`); for bubbles above about `2½ mm` in pure liquids it goes with `D^(1/2)` (eq. 2, constant `0.42`).** A solved boundary
+stirrer power: for solids, small drops and small bubbles, which behave as rigid spheres, `k_L` goes with `D^(2/3)` (eq. 1, constant
+`0.31`); for bubbles above about `2½ mm`, in a shallow pool without surface-active impurities and at a gas rate that is not high, it
+goes with `D^(1/2)` (eq. 2, constant `0.42`).** A solved boundary
 layer along an interface that is held still or allowed to move gives the same two exponents, and shows what lies between them. The
 page also repeats the paper's arithmetic; two results do not follow from the printed numbers: eq. (7) for packed beds, and the
 Reynolds number at which eq. (9) for pipes meets the Chilton-Colburn correlation. It does not test the fitted constants `0.31`,
@@ -40,7 +41,7 @@ Reynolds number at which eq. (9) for pipes meets the Chilton-Colburn correlation
 | eq. (5) + Chu → the printed `P/v`, eq. (10) exponents, page 44's Rayleigh form | three exact identities, each below 1e-12 <!-- claim: chu_identity_resid --> |
 | eq. (6) prefactor `0.13 × 35.4^(1/4)` | 0.317098 <!-- claim: eq6_prefactor_derived --> against `0.318`, -0.28 % <!-- claim: eq6_prefactor_rel_dev --> |
 | eq. (7) from eq. (6) at `Σ = 0.41` | **does not close**: as printed -48.0 % <!-- claim: eq7_from_printed_eq6_rel_dev -->, with `Σ^-1` -5.7 % <!-- claim: eq7_from_sigma_inverse_rel_dev --> |
-| eq. (9) prefactor `0.13 × 0.0396^(1/4)`, a control of the arithmetic | 0.0579919 <!-- claim: eq9_prefactor_derived --> against `0.058`, -0.014 % <!-- claim: eq9_prefactor_rel_dev -->; the printed `0.0396` is 0.25 <!-- claim: blasius_printed_over_group --> of the 0.158 <!-- claim: blasius_group_constant --> the Blasius friction factor gives for that group, and that value gives 0.082 <!-- claim: eq9_constant_blasius_group -->, 20 % <!-- claim: blasius_eq9_over_cc_hi --> to 54 % <!-- claim: blasius_eq9_over_cc_lo --> above Chilton-Colburn over 2000-20,000 |
+| eq. (9) prefactor `0.13 × 0.0396^(1/4)`, a control of the arithmetic | 0.0579919 <!-- claim: eq9_prefactor_derived --> against `0.058`, -0.014 % <!-- claim: eq9_prefactor_rel_dev -->; the printed `0.0396` is 0.25 <!-- claim: blasius_printed_over_group --> of the 0.158 <!-- claim: blasius_group_constant --> the Blasius friction factor gives for that group, and that value gives 0.082 <!-- claim: eq9_constant_blasius_group --> `N_Re^-0.31`, 20 % <!-- claim: blasius_eq9_over_cc_hi --> to 54 % <!-- claim: blasius_eq9_over_cc_lo --> above Chilton-Colburn over 2000-20,000 |
 | eq. (9) against Chilton-Colburn | **does not hold as stated**: crossing at `N_Re` = 4480 <!-- claim: pipe_cross_Re -->, not 10,000; largest deviation over 2000-20,000 is 15.2 % <!-- claim: pipe_maxdev_over_range --> |
 | small-bubble `D_L` printed `× 10^-4` | eq. (1) stands 21.2 <!-- claim: eq1_window_hi_printed_exponent --> times above the row's own `k_L` ceiling; `× 10^-6` gives 0.983 <!-- claim: eq1_window_hi_over_printed --> of it, and 0.64 <!-- claim: eq1_window_lo_over_printed --> of the row's floor |
 | the control: large-bubble row, eq. (2), as printed | 0.818 <!-- claim: eq2_window_lo_over_printed --> and 0.896 <!-- claim: eq2_window_hi_over_printed --> of the printed window ends, no adjustment |
@@ -97,8 +98,8 @@ the crossing of eq. (9) with Chilton-Colburn.
   power 1/3 and with $u_c$ for $\mu_c$; the page uses the form with both, the only one whose units close, and the constant 1/4 as printed.
 - 2026-12-31: gave as the paper's own terms "a deep pool where a large bubble has had time to accumulate a skin" and said of the
   transition "All three say the interface stops moving". The paper (p. 46) says the coefficient of a large bubble falls with height or
-  residence time in deep pools, and that this is probably associated with the properties of the wake behind the bubble; the loss of
-  interface mobility is this page's own picture.
+  residence time in deep pools, and that this is probably associated with the properties of the wake behind the bubble; describing the
+  transition by the interface velocity alone is this page's own model.
 - 2026-12-31: said "This paper contains no individual measurement". The Range of Variables table (p. 43) prints four single
   points of the eq. (1) data; they imply constants of 0.21 <!-- claim: single_point_const_min --> to 0.51 <!-- claim: single_point_const_max --> around the fitted `0.31`.
 - 2026-12-31: said that eqs. (1) and (2) give the same $k_L$ "at exactly one Schmidt number, $N_{Sc}^\star = (0.42/0.31)^{6}$". The
@@ -106,6 +107,8 @@ the crossing of eq. (9) with Chilton-Colburn.
 - 2026-12-31: said that "if the pipe chain reproduces, eq. (4)'s constant, the definition of $j_d$ and the flow-work argument are sound".
   The chain reproduces eq. (9)'s arithmetic, which shows the transcription, not the soundness: the printed Blasius constant
   is 0.25 <!-- claim: blasius_printed_over_group --> of the 0.158 <!-- claim: blasius_group_constant --> the Blasius friction factor gives for that group.
+- 2026-12-31: said that "the packed-bed problem is localised to
+  the voidage". The voidage group accounts for most of the gap; with `Σ^-1` a gap of -5.7 % <!-- claim: eq7_from_sigma_inverse_rel_dev --> remains.
 - 2026-12-27: said that eqs. (1) and (2) differ "only in the" Schmidt exponent. Their constants differ too.
 - 2026-12-27: advised eq. (2) for clean large bubbles in a shallow pool without the paper's third condition, a
   gas rate that is not high (pp. 46 and 47), and eq. (1) for every bubble below about 2½ mm, although `k_L` rises between

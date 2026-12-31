@@ -26,11 +26,11 @@
 #
 # **Catalog ID:** `A3.6` · **Structures:** `S3` (1D steady BVP), `S4` (1D marched PDE) · **Tier:** T0
 #
-# This page is about the mass-transfer coefficient on the liquid side of bubbles, drops or solid particles that move
+# This page is about the mass-transfer coefficient k_L in the fluid around bubbles, drops or solid particles that move
 # freely under gravity. **Calderbank and Moo-Young (1961) give two equations in which it depends on the physical
-# properties alone, not on size or stirrer power: for solids, drops and small bubbles, which behave as rigid spheres,
-# k_L goes with D^(2/3) (eq. 1, constant 0.31); for bubbles above about 2½ mm in pure liquids it goes with D^(1/2)
-# (eq. 2, constant 0.42).** A solved boundary layer along an interface that is held still or allowed to move gives
+# properties alone, not on size or stirrer power: for solids, small drops and small bubbles, which behave as rigid
+# spheres, k_L goes with D^(2/3) (eq. 1, constant 0.31); for bubbles above about 2½ mm, in a shallow pool without
+# surface-active impurities and at a gas rate that is not high, it goes with D^(1/2) (eq. 2, constant 0.42).** A solved boundary layer along an interface that is held still or allowed to move gives
 # the same two exponents, and shows what lies between them. The page also repeats the paper's arithmetic; two results
 # do not follow from the printed numbers: eq. (7) for packed beds, and the Reynolds number at which eq. (9) for pipes
 # meets the Chilton-Colburn correlation. It does not test the fitted constants 0.31, 0.42 and 0.13, because nearly
@@ -286,7 +286,9 @@ D_EXP_SMALL = -6                  # the small-bubble D_L exponent this page show
 # transcription check, not a validation.
 #
 # `calderbank-mooyoung-1961-single-points.csv`: the four rows of the same table with
-# one value in every column; each defines one point of the eq. (1) data.
+# one value of $k_L$, $D_L$, the density difference, the density and the viscosity; each defines one point of the
+# eq. (1) data. Three of them cover a range of particle diameters. The row of reference [12] gives the largest
+# constant in section 2; its symbol on Fig. 1, read by eye, gives about 0.39 where the row gives 0.51.
 #
 # **No dataset from another gallery page is loaded here**, and no number from one
 # is used. `A3.1`, `A3.2`, `A3.3` and `A3.4` are related and cited in *Reuse* as context.
@@ -739,8 +741,8 @@ print("Eq. (7) is close to Fallat, but the printed eq. (6) does not produce it, 
 #
 # The same machinery on the Blasius equation is an **arithmetic control** on the
 # packed-bed result: the paper's own constants reproduce eq. (9), so the step from
-# $P/v$ to $j_d$ is transcribed correctly, and the packed-bed problem lies in the
-# voidage group. It does not show that eq. (9) is sound: the printed Blasius
+# $P/v$ to $j_d$ is transcribed correctly, and most of the packed-bed gap lies in the
+# voidage group; 5.7 % remains with $\Sigma^{-1}$. It does not show that eq. (9) is sound: the printed Blasius
 # constant is not the one the paper's own symbols give (below). The paper then says that the Chilton-Colburn equation "agrees with equation (9) at a
 # value of N_Re = 10,000 and results in a maximum deviation from it of only ± 12 per cent over the
 # Reynolds number range 2000–20,000".
@@ -1338,8 +1340,9 @@ print(f"\nThe large-bubble row of the Range of Variables table starts at d = "
 # pools, surface active agents and high gas rates, which bring large bubbles down
 # towards rigid-sphere values) and models it nowhere. It ends at hindered flow, and
 # the paper says that the decline of large-bubble coefficients is "probably
-# associated with the properties of the wake behind the bubble". The loss of
-# interface mobility below is this page's own, simpler picture. Written as $u(y) = u_s + \dot\gamma y$, one group
+# associated with the properties of the wake behind the bubble". Fig. 1 names the two
+# ends unhindered and hindered interfacial flow; describing what lies between them by one interface velocity,
+# without a wake, is this page's own, simpler model. Written as $u(y) = u_s + \dot\gamma y$, one group
 # $\Lambda = u_s/(\dot\gamma\,\delta_{\rm Lev})$ controls it, the exponent
 # $\mathrm d\ln k_L/\mathrm d\ln D_L$ falls at every step of the scan from $2/3$
 # to $1/2$, and the halfway point is a root. The paper's two correlations are the
@@ -1361,7 +1364,7 @@ print(f"the scan falls at {claims['transition_steps_decreasing']} of {LAMS.size 
 # ## Reuse
 #
 # **Take the correlation.** Eqs. (1) and (2) are two lines of code and need no
-# solver. The rule for choosing between them follows the paper (pp. 41 to 47): bubbles
+# solver. The rule for choosing between them follows the paper (pp. 41 to 47): solid particles, small drops, bubbles
 # below the transition region, or a liquid with surface-active impurities, or a deep
 # pool, where the coefficient of a large bubble falls with height or residence time: eq. (1); clean,
 # freshly formed bubbles above 2½ mm in a shallow pool, at a gas rate that is not high: eq. (2). At the high
@@ -1380,7 +1383,8 @@ print(f"the scan falls at {claims['transition_steps_decreasing']} of {LAMS.size 
 # **Take the boundary-layer solver.** `BoundaryLayer` in `model.py` is the generic
 # convection-diffusion layer over a moving or rigid wall: change `u_s` and `gdot`
 # for a different interface mobility, or give `u` another profile (it is built once
-# with `construct_coefficient_matrix`; assign `layer.u` before `run`). It is `S4` machinery marched in space rather
+# with `construct_coefficient_matrix`; assign `layer.u` before `run`, and choose `y_span` for the new profile: the
+# domain height is `y_span` times a thickness computed from `u_s` and `gdot`, and `u` must stay positive in it). It is `S4` machinery marched in space rather
 # than time, as `S2` does for a plug-flow reactor. A first-order reaction keeps the
 # problem linear: setting the attribute `k1` adds $-k_1 c$ to the operator. A nonlinear rate
 # needs `newton` per step.

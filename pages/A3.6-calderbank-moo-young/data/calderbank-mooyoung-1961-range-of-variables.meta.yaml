@@ -37,8 +37,8 @@ conditions:
     variable across the runs summarised by the row; nothing says the maximum
     viscosity went with the maximum diffusivity. Evaluating a correlation at the
     corners therefore gives a WINDOW that should bracket the printed k_L window,
-    and that is all it can do. Four other rows of the table print one value per
-    column; they are in the single-points CSV.
+    and that is all it can do. Four other rows of the table print one value of
+    k_L, D_L, the densities and the viscosity; they are in the single-points CSV.
   why_only_two_rows: >
     These two are the regime split. `this_work_large` is the unhindered-flow /
     eq. (2) data set, `this_work_small` the hindered-flow / eq. (1) one, and the
