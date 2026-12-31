@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Visan et al. (2019): how diffusion changes the order in light intensity of a photocatalytic film"
-# description: "Light absorption, diffusion and laminar flow in a coated photocatalytic channel: in a 100 µm liquid channel, for a rate of first order in the reactant, the order passes one half and falls from about 3/4 to below 1/3 within one decade of light."
+# description: "Light absorption, diffusion and laminar flow in a coated photocatalytic channel. In 120 computed cases of a liquid channel 100 µm high, with light that decays over 1 µm and a rate proportional to the light and to the reactant concentration, the order in light falls from about 3/4 to below 1/3 over the decade of light around order 1/2."
 # categories: [sec:J, struct:S3, struct:S6, struct:S7, tier:T2, data:tier6]
 # date: 2026-12-23
 # ---
@@ -415,7 +415,7 @@ say("**Saturation makes the fall steeper.** In the channel the order drops over 
     a0=B["ch_low_0"], b0=B["ch_high_0"], a1=B["ch_low_1"], b1=B["ch_high_1"], a2=B["ch_low_2"], b2=B["ch_high_2"])
 say("It also spoils the power law. At $K$ = 10 the best power law misses the channel rate from the conversion by <<m:.0f>> % over the decade, against <<m0:.0f>> % for a first-order rate in the same case. (The 9 % of the opening is for the rate constant.)",
     m=100 * B["sat_misfit"], m0=100 * B["sat_misfit_0"])
-say("The other side of this is that an order near 1 proves little. In the layer-and-film model with $D_{eff}/D$ = 0.45, the rate at an order of 0.9 is <<p0:.0f>> % of the largest rate the film can supply for first order, "
+say("The other side of this is that an order near 1 does not tell how near the limit of transport is. In the layer-and-film model with $D_{eff}/D$ = 0.45, the rate at an order of 0.9 is <<p0:.0f>> % of the largest rate the film can supply for first order, "
     "and <<p1:.0f>> % at $K$ = 10. With $D_{eff}/D$ = 0.045 these are <<q0:.0f>> % and <<q1:.0f>> %.",
     p0=100 * B["f_t1_share_0"], p1=100 * B["f_t1_share_10"], q0=100 * B["f_t10_share_0"], q1=100 * B["f_t10_share_10"])
 
@@ -655,7 +655,8 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # - **Before reading a mechanism from an order in light,** compute what transport alone would give at your light. Take
 #   `F = Film(H=..., decay=..., ratio=..., L=..., X=..., side=...)` (lengths in µm, `ratio` is $D_{eff}/D$, `L` in decay lengths; first order in
 #   the reactant only). `F.order(t)` is the order at `t` $= \ln(k_f\,\ell^2/D_{eff})$, with $k_f$ the rate constant at the lit face and $\ell$ the decay
-#   length. If you know the conversion and not $k_f$, set `rate = -np.log(1 - conversion) / X` and find
+#   length. It is the order of $-\ln(1-\text{conversion})$, so compare it with the slope of that quantity in your data; the order of the
+#   conversion itself is lower (section R4). If you know the conversion and not $k_f$, set `rate = -np.log(1 - conversion) / X` and find
 #   `t = one_root(lambda t: float(F.log_rate(t)) - np.log(rate), *F._range())`; this needs a rate below the plateau of transport from the liquid.
 #   `F.span()` returns the orders at both ends of the decade centred on order 1/2, which need not be your range, and the misfit of the best power
 #   law there.
@@ -664,6 +665,8 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 #   (first-order rate without any transport limit: 1/2 at 72 % conversion); read it as transport only while the conversion is a few per cent. Find the light of order 1/2 with
 #   `c = OrderCurve(rates, -7, 7, 21).at(0.5)` (a wide range of ln(light)), and give it to `local_decade(rates, c)`.
 # - **Your own light profile:** `light=g`, with `g(s)` the light at a distance `s` (µm) from the lit face, relative to that face.
+#   Give `decay=...` too: with your own profile it is only the length $\ell$ in `Lam` $= \sqrt{k_f\,\ell^2/D_{eff}}$, and it is 1 µm if you leave
+#   it out. With your own rate law, $k_f$ is the rate at the lit face and the feed concentration, divided by that concentration.
 # - **Your own channel:** `H`, `thickness`, `ratio` and `velocity=v`, with `v(y)` relative to the mean over $0 \le y \le 1$ and $y = 0$ at the film.
 # - **Refine:** run 40, 80 and 160 cells. If you read an order from a curve through several light levels, add levels until it stops moving;
 #   a saturating rate needs more.

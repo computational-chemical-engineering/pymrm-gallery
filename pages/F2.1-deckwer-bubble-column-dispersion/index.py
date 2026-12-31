@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Axial dispersion and kLa in tall bubble columns (Deckwer, Burckhart and Zoll, 1974)"
-# description: "Deckwer, Burckhart and Zoll fitted a liquid axial dispersion model to oxygen profiles in two tall bubble columns to obtain kLa. At their water run in the 15 cm column with low gas and high liquid flow, a constant gas composition gives a kLa 17 % low and one linear in height 6 % low, against a coupled liquid and gas model solved with pymrm. The page also recomputes the effect of the dispersion coefficient and of a plug-flow evaluation."
+# description: "Deckwer, Burckhart and Zoll fitted a liquid axial dispersion model to oxygen profiles in two tall bubble columns to obtain kLa. At their water run in the 15 cm column (gas 0.53 cm/s, liquid 2.5 m3/h), a constant gas composition gives a kLa 17 % low and one linear in height 6 % low, against a coupled liquid and gas model solved with pymrm. The page also recomputes the effect of the dispersion coefficient and of a plug-flow evaluation."
 # categories: [sec:F, struct:S7, struct:S4, tier:T1, data:tier4, phase:gas-liquid]
 # date: 2026-11-23
 # ---
@@ -28,14 +28,15 @@
 # dispersion and exchange) · **Tier:** T1
 #
 # **Deckwer, Burckhart and Zoll (1974) fitted the volumetric mass-transfer coefficient $k_La$ to
-# oxygen profiles in two tall bubble columns. At their tap-water run in the 15 cm column with low gas
-# and high liquid flow, such a fit returns 0.831 of the $k_La$ put into a coupled liquid and gas model
-# when the gas composition is taken as constant, and 0.943 when it is linear in height.** The paper
-# itself concludes that neglecting the variation of the gas composition "is not justified" at such
-# flows, changes to the linear form and reports that this raises $k_La$ by up to 20 per cent; this
+# oxygen profiles in two tall bubble columns. At their tap-water run in the 15 cm column (gas 0.53 cm/s,
+# liquid 2.5 m3/h), such a fit to 20 evenly spaced points returns 0.831 of the $k_La$ put into a
+# coupled liquid and gas model when the gas composition is taken as constant, and 0.943 when it is
+# linear in height.** At the same gas velocity the constant form is about as low at all liquid flows computed from 0.4 m3/h (16.9 % low)
+# to 6 m3/h (15.2 % low); at three water runs in the 20 cm column the constant form gives 0.931 to 0.987 of the $k_La$ put in, within the
+# scatter of the paper's $k_La$ correlation for that column. The paper itself concludes that at high liquid and low gas flow neglecting the
+# variation of the gas composition "is not justified", changes to the linear form and reports that this raises $k_La$ by up to 20 per cent; this
 # page adds the error that each form leaves against the coupled model, which the paper does not solve.
-# At three water runs in the 20 cm column the constant composition gives 0.931 to 0.987, within the
-# scatter of the paper's $k_La$ correlation for that column. All profiles are computed at the paper's
+# All profiles are computed at the paper's
 # operating points with its correlations; its measured profiles are not refitted.
 
 # %%
@@ -1260,13 +1261,23 @@ print("S3, gas phase, against the coupled model: constant-y St ratios "
 # - To evaluate $k_La$ from another column's liquid profile, use `fit_stanton` with
 #   `adm_profile`: give it the column's Pe, the known feed, and the coefficients of the
 #   equilibrium concentration $\theta^*$ from `cstar_coefficients` (mole fraction constant or
-#   linear in $x$, pressure linear in $x$); the S1 map above shows where Pe matters.
-# - Where the gas composition change matters, solve `CoupledColumn` (or `coupled_bvp`)
-#   instead of prescribing $y$; set $\Lambda$ by `capacity_ratio`. Read outlet values
-#   with `compute_boundary_values`, never from the last cell; the gas outlet is
-#   `{"outflow": True}`.
+#   linear in $x$, pressure linear in $x$). The S1 map above holds for the paper's two
+#   columns only. For another column, fit again with Pe halved and doubled: the change of
+#   St shows how much the dispersion coefficient matters there.
+# - At the paper's four points a constant and a linear gas composition both give a $k_La$
+#   that is too low, and the size of $\Delta y_t$ alone does not tell by how much. To avoid
+#   this error, give `fit_stanton` the coupled model:
+#   `lambda x, St: coupled_bvp(Pe, St, Lam, theta0, psi0, y0, y_ref, h).sol(x)[0]`.
+#   The data are $\theta = c/c_{ref}$ with $c_{ref} = y_{ref}\,p_t/H$, `psi0` is `y0 / y_ref`, and
+#   `h` is the hydrostatic head over $p_t$, the pressure at the top.
+#   Set $\Lambda$ by `capacity_ratio`, with the gas velocity and the pressure at the gas entry.
+# - `fit_stanton` needs a model that accepts a complex St. `CoupledColumn` does not, and the
+#   fit then returns `nan`. Use it to compute profiles, or fit it with
+#   `scipy.optimize.least_squares`. Read $\theta(0)$, $\theta(1)$ and $\psi(1)$ with
+#   `CoupledColumn.boundary()` (`y_over_yref` turns $\psi$ into $y/y_{ref}$): the first cell
+#   is not $\theta(0)$.
 # - The upwind discretisation is first order with a strong second-order term at the
-#   inlet face: extrapolate with both terms, or use a finer grid.
+#   inlet face: extrapolate with both terms (`richardson` in this notebook), or use a finer grid.
 #
 # **Related pages.** [`A2.1`](../A2.1-danckwerts-boundary-conditions/) (the Danckwerts
 # conditions), [`F1.1`](../F1.1-akita-yoshida-bubble-column/) ($k_La$ and holdup

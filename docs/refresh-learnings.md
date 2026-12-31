@@ -1029,3 +1029,6 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 1002 | 2026-12-31 | `D3.12` | A band read by a threshold loses faint traces and traces that run along a thicker curve: count the traces of the bundle at the place that is read, in every panel. |
 | 1003 | 2026-12-31 | `D3.12` | A fitted share that was stable over single changes of the inputs fell from 0.27 to 0.06 once the mixing length was followed to the edge of the printed range of the heat-transfer factor. |
 | 1004 | 2026-12-31 | `D3.12` | A constant that a class binds at import cannot be changed from the notebook through the module: give the reader the name that works, and run the advice once. |
+| 1005 | 2026-12-31 | `F2.1` | Two pieces of advice that are each right can fail together: the page advised one function for the fit and one class for the model, and that class returns `nan` in that function. Run the advice as one recipe. |
+| 1006 | 2026-12-31 | `F2.1` | A map drawn for the paper's columns was offered as a guide for another column. For another case, name a calculation the reader can do (here: fit again with the number halved and doubled). |
+| 1007 | 2026-12-31 | `J6.8` | "Proves little" was corrected to a statement with the wrong evidence behind its colon. After a rewording, check that what follows the colon still shows what stands before it. |
