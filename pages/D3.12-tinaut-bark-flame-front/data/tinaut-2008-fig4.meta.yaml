@@ -1,0 +1,35 @@
+dataset_id: tinaut-2008-fig4
+title: "Fig. 4 of Tinaut et al. (2008): eight thermocouples in a bed of bark, one run"
+status: complete
+provenance_tier:
+  tier: 4
+  note: "DIGITISED readings of a figure, not a data table."
+source:
+  authors: ["Tinaut, F. V.", "Melgar, A.", "Pérez, J. F.", "Horrillo, A."]
+  year: 2008
+  title: "Effect of biomass particle size and air superficial velocity on the gasification process in a downdraft fixed bed gasifier. An experimental and modelling study"
+  container: "Fuel Processing Technology 89, 1076-1089"
+  doi: 10.1016/j.fuproc.2008.04.010
+  access: "Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "200 ppi embedded grey bitmap, 636 x 458 px; 1 px = 4.32 s and 2.67 K"
+  figure: "Fig. 4, journal page 1082"
+  tool: "poppler pdfimages, Pillow and numpy; the scripts d312_dig_fig45.py, d312_dig_look.py and d312_dig_write.py are kept in the build notes, not in the repository"
+  procedure: "Axes from the frame lines. t_400C: centre of the dark run of each trace, linear between the two pixel rows around 400 C. T_at_2690s: centre of each dark run in the pixel column at 2689 s; T1 and T2 are one line there and get the same value. T_highest: by eye on a threefold enlargement; where traces cross at their maxima the assignment to a thermocouple is by eye."
+  operator: "Claude Opus 5.6 (assisted), builder of the page"
+  date: 2026-12-31
+  estimated_error: "4 s in time, 3 K in temperature; 10 K for the highest values"
+conditions: >
+  Air 12 l/min on the right axis of the figure. The caption calls the profiles typical and names no condition; the speed from the arrival times is that of condition C5 in Fig. 7b.
+columns:
+  - {name: thermocouple, unit: "-", description: "T1 is passed first"}
+  - {name: height_below_T1_mm, unit: "mm", description: "from the printed separation of 30 mm (p. 1081)"}
+  - {name: t_400C_s, unit: "s", description: "time at which 400 C is passed"}
+  - {name: T_highest_C, unit: "C", description: "highest value of the trace"}
+  - {name: T_at_2690s_C, unit: "C", description: "value at 2690 s, near the end of the record"}
+use: "Front speed, spread of the maxima, bed temperature against distance behind the front."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
