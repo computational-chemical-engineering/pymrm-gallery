@@ -64,7 +64,8 @@ def capacity_ratio(uL, c_ref, M, y_ref, uG0, p0, R, T):
     """Lambda = u_L0 c_ref / (M y_ref n_G0): liquid oxygen capacity over gas oxygen flow.
 
     ``c_ref`` in mg/l (1e-6 g/cm3), ``M`` in g/mol, ``n_G0 = uG0 p0 / (R T)`` in
-    mol/(cm2 s) with ``R`` in cm3 atm/(mol K).
+    mol/(cm2 s) with ``R`` in cm3 atm/(mol K). ``uG0`` and ``p0`` belong to the same
+    height: with the gas velocity at the entry, ``p0`` is the entry pressure p_t (1 + h).
     """
     n_G0 = uG0 * p0 / (R * T)
     return uL * c_ref * 1e-6 / (M * y_ref * n_G0)
@@ -165,8 +166,10 @@ def fit_stanton(model, x, data, St_guess, n_scan=24):
 
     The minimum is the root of the analytic gradient (complex-step derivative of
     the model), found by ``find_roots`` on [St_guess / 3, 3 St_guess]. Returns
-    ``nan`` unless exactly one root with a positive curvature lies in that bracket
-    (the fit is then not identifiable there).
+    ``nan`` unless exactly one root with a positive curvature lies in that bracket.
+    ``nan`` can mean that the minimum lies outside the bracket (try another ``St_guess``),
+    that ``model`` drops the imaginary part of St (``CoupledColumn`` does), or that the data
+    do not fix St.
     """
     data = np.asarray(data, dtype=float)
 
