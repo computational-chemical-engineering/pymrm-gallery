@@ -80,4 +80,4 @@ agreement: >
 caveats: >
   All curves of the paper are digitised figures. Not printed, and CHOSEN here: the gas before the first gas sample, the zero of the time
   axis of Fig. 4, the time constant of the gas at 0.35 atm, the start of the pellet. Both flat faces of the pellet are taken as open, though it lay on a
-  support. Why the pellet is slower is not established: the surface, the supply of gas, a face closed by the support, or several of these can be the reason. The four curves are oxidations, the pellet is a reduction. The constants are fitted by a script in the data folder and stored.
+  support. Why the pellet is slower is not established: the surface, the supply of gas or both can be the reason, and a face closed by the support can add to it. The four curves are oxidations, the pellet is a reduction. The constants are fitted by a script in the data folder and stored.
