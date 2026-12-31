@@ -9,7 +9,7 @@ oxygen profiles in two tall bubble columns. At their tap-water run in the 15 cm 
 liquid 2.5 m3/h), such a fit to 20 evenly spaced points returns 0.831 <!-- claim: s3_fit_cy_F10BCII --> of the $k_La$ put into a
 coupled liquid and gas model when the gas composition is taken as constant, and 0.943 <!-- claim: s3_fit_e7_F10BCII --> when it is
 linear in height.** At the same gas velocity the constant form is about as low at all liquid flows computed from 0.4 m3/h (16.9 % <!-- claim: s3_BCII_cy_bias_VL0p4 --> low)
-to 6 m3/h (15.2 % <!-- claim: s3_BCII_cy_bias_VL6 --> low); at three water runs in the 20 cm column the fit returns 0.931 <!-- claim: s3_fit_cy_F10BCI3p0 --> to 0.987 <!-- claim: s3_fit_cy_F9BCI -->, within the
+to 6 m3/h (15.2 % <!-- claim: s3_BCII_cy_bias_VL6 --> low); at three water runs in the 20 cm column the constant form gives 0.931 <!-- claim: s3_fit_cy_F10BCI3p0 --> to 0.987 <!-- claim: s3_fit_cy_F9BCI --> of the $k_La$ put in, within the
 scatter of the paper's $k_La$ correlation for that column. The paper itself concludes that at high liquid and low gas flow neglecting the
 variation of the gas composition "is not justified", changes to the linear form and reports that this raises $k_La$ by up to 20 per cent; this
 page adds the error that each form leaves against the coupled model, which the paper does not solve.
