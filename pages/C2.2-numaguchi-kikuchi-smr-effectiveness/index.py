@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Numaguchi and Kikuchi (1988): a steam-reforming rate law tied to one effectiveness factor"
-# description: "The Numaguchi-Kikuchi reforming law rebuilt and tested as an intrinsic law: one constant effectiveness factor redraws the paper's 2-bar design curves, while its own pellet equation, solved for an isothermal pellet without film, gives, for the pore diffusivities scanned here, which rise as T^0.5 to T^1.75, a factor that falls about tenfold or more along that bed."
+# description: "The Numaguchi-Kikuchi reforming law rebuilt and tested as an intrinsic law: one constant effectiveness factor redraws the paper's 2-bar design curves from 5,000 to 8,500 1/h, while its own pellet equation, solved for an isothermal pellet without film, gives, for the pore diffusivities scanned here, which rise as T^0.5 to T^1.75, a factor that falls about tenfold or more along that bed."
 # categories: [sec:C, struct:S2, struct:S3, struct:S8, tier:T2, data:tier4]
 # date: 2026-12-22
 # ---
@@ -293,14 +293,14 @@ assert 0.045 < B["fig11_best_eta"] < 0.06, "stop rule: eta of the YY curve"
 # %%
 OD = [B[f"overdesign_pct_L{L}_m{m}"] for L in (20, 500) for m in ("0.5", "1.75")]
 MESSAGE = (
-    "**One constant effectiveness factor, 0.054, on the intrinsic rates of Table 2 redraws this paper's design curves at 2 bar; use it only for that, not inside a pellet model.** "
-    "This page fitted the factor, inside the range 0.05 to 0.065 that the abstract prints; it meets the methane profile of Fig. 11 within <<c:.3f>> % CH₄ (rms) and the approach temperatures of "
-    "Figs. 7 to 10 within <<k:.2f>> K (rms). "
+    "**One constant effectiveness factor, 0.054, on the intrinsic rates of Table 2 redraws this paper's design curves at 2 bar and space velocities from 5,000 to 8,500 1/h; use it only for that, not inside a pellet model.** "
+    "This page fitted the factor, inside the range 0.05 to 0.065 that the abstract prints; under those conditions it meets the methane profile of Fig. 11 within <<c:.3f>> % CH₄ (rms) and the approach temperatures of "
+    "Figs. 7 to 10 within <<k:.2f>> K (rms), but at 3,200 1/h it misses Fig. 10 by <<miss:.0f>> K. "
     "The paper's own pellet equation does not give a constant factor along that bed: for an isothermal pellet without film, with a pore diffusivity that rises as $T^{0.5}$ to $T^{1.75}$, "
     "the factor falls <<lo:.1f>> to <<hi:.1f>> fold from inlet to outlet. "
     "The size of the pore diffusivity is not printed, and it decides how much extra catalyst the apparent rate law asks for: 11.9 % in the paper, <<a:+.1f>> to <<b:+.1f>> % over the range of diffusivities scanned here. "
-    "How the authors computed their curves is not known.")
-say(MESSAGE, lo=B["c10_const_states_min"], hi=B["c10_const_states_max"], a=min(OD), b=max(OD), c=B["c7_YY_rms"], k=B["dTap_2bar_rms_K"])
+    "The paper says that it designs by \"calculating equations (1) - (6) with YY\" (p. 2299), so with its pellet equation; which diffusivity it used, and why its curves follow a constant factor, is not known.")
+say(MESSAGE, lo=B["c10_const_states_min"], hi=B["c10_const_states_max"], a=min(OD), b=max(OD), c=B["c7_YY_rms"], k=B["dTap_2bar_rms_K"], miss=B["dTap_SV3200_minus_fig_K"])
 say("The diffusivity is given here as Λ, the pore diffusivity of methane at 1000 K times the ratio of bed to pellet density, over the pellet radius squared; the scan covers Λ from 20 to 500 1/h. "
     "Two ways to fix it do not agree. Where the intrinsic law comes closest to the paper's apparent curve (Λ <<L0:.1f>> to <<L1:.1f>> 1/h, within <<n1:.3f>> % CH₄ rms) the extra catalyst is "
     "<<m0:+.1f>> to <<m1:+.1f>> %; where the pellet meets the methane measured in run 1 (Λ <<l0:.1f>> to <<l1:,.0f>> 1/h, taken equal at 1.2 and 2 bar) it is <<e0:+.2f>> to <<e1:+.1f>> %. "
@@ -560,7 +560,7 @@ say("With one fitted diffusivity (Λ <<l0:.0f>> to <<l1:.0f>> 1/h) the YY law in
     "The factor has equal values at both ends of the bed (Λ = 43 1/h) for $E_D$ = <<q:.1f>> kJ/mol. For comparison, a diffusivity in $T^{1.75}$ has the slope of "
     "<<s:.0f>> kJ/mol at 1000 K. Gas diffusion in pores rises as $T^{0.5}$ (Knudsen) to $T^{1.75}$ (molecular); an activation energy near 100 kJ/mol is not a property of gas diffusion.",
     l0=B["c12_Lam_min"], l1=B["c12_Lam_max"], e=ED, L=B["family_best_Lam"], r=B["family_best_rms_YY"], rd=B["family_best_rms_direct"], q=B["family_ED_equal_ends_kJ"], s=1.75 * M.R)
-say("How the authors obtained their design curves is not known to this page. The drawn YY curve coincides with that of a constant factor; it does not coincide with that of any "
+say("The paper solves its pellet equation in the design with YY (p. 2299) and does not print the diffusivity; why its curves follow a constant factor is not known to this page. The drawn YY curve coincides with that of a constant factor; it does not coincide with that of any "
     "$T^{0.5}$ or $T^{1.75}$ diffusivity scanned here.")
 
 # %% [markdown]
