@@ -311,6 +311,43 @@
       "value": 0.0012638710391968955,
       "rtol": 0.0001
     },
+    "w1_eq_lead_count": {
+      "kind": "exact",
+      "value": 44,
+      "margin": 0.00026223252900336427,
+      "min_margin": 0.0001,
+      "note": "equal-order variant: stirred-tank yield above plug-flow yield at the 22 conversions x 2 temperatures (k2 matched at the feed concentration)"
+    },
+    "w1_eq_lead_max150": {
+      "kind": "value",
+      "value": 0.0695370046055751,
+      "rtol": 0.0001,
+      "note": "largest equal-order lead at 150 C (X = 0.80), fraction of the feed"
+    },
+    "m3_tau_lo": {
+      "kind": "value",
+      "value": 21.340869599468324,
+      "rtol": 0.0001,
+      "note": "residence time at which the stirred tank falls behind the plug-flow reactor at equal residence time, 150 C"
+    },
+    "m3_tau_hi": {
+      "kind": "value",
+      "value": 519.4670545884786,
+      "rtol": 0.0001,
+      "note": "residence time beyond which the stirred tank is ahead at equal residence time, 150 C"
+    },
+    "m3_gap_max": {
+      "kind": "value",
+      "value": 0.14606384313534893,
+      "rtol": 0.0001,
+      "note": "largest plug-flow lead at equal residence time, fraction of the feed"
+    },
+    "w1_lead_X80_printed": {
+      "kind": "value",
+      "value": 0.1086208409232875,
+      "rtol": 0.0001,
+      "note": "lead at X = 0.80 and 150 C with the printed orders, fraction of the feed"
+    },
     "r4_sup_150": {
       "kind": "value",
       "value": 0.5984511372216924,
@@ -604,6 +641,21 @@
     "r4_taux_E2H111": [
       "k2RG = 0.0013"
     ],
+    "w1_eq_lead_max150": [
+      "k2RG = 0.0013"
+    ],
+    "w1_lead_X80_printed": [
+      "k2RG = 0.0013"
+    ],
+    "m3_tau_lo": [
+      "k2RG = 0.0013"
+    ],
+    "m3_tau_hi": [
+      "k2RG = 0.0013"
+    ],
+    "m3_gap_max": [
+      "k2RG = 0.0013"
+    ],
     "r3_rank_equal_X": [
       "orders of the glucose and HMF steps swapped"
     ],
@@ -666,10 +718,13 @@
     ],
     "v3_jac_dev": [
       "exact Jacobian only: a_H = 0.89"
+    ],
+    "w1_eq_lead_count": [
+      "equal orders with a_G = 2.0 and a_H = 1.6"
     ]
   },
   "rows": {
-    "defined": 19,
-    "recorded": 19
+    "defined": 20,
+    "recorded": 20
   }
 }
