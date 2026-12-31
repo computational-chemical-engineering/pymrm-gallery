@@ -6,7 +6,7 @@ priority: P1
 tier: T1
 structures:
 - S1
-status: unclaimed
+status: published
 source_decision: 'DECIDED BY THE PLANNER 2026-12-15 FROM THE PAGE IMAGES (300 DPI). THE PAGE IS CARRIED
   BY GIRISUTA, JANSSEN AND HEERES, IND. ENG. CHEM. RES. 46(6) (2007) 1696-1708 [G07; JOURNAL PAGE = PDF
   PAGE + 1694]: SCHEME 3, EQS 9-24 AND TABLES 2-4 (PP. 1701-1702), EQS 28-38 AND THE "~76 MOL %" CISTR
@@ -64,4 +64,4 @@ notes: 'G06 alone (HMF -> LA) cannot carry the catalogue line: it has no glucose
   0.1 M (figure reading). Not stated in either paper: C_H+ against C_H2SO4 (page: C_H+ = C_H2SO4, CHOSEN,
   supported by G06 Fig. 14); numbers for G07 eq 8 (C_CEL,0); the conversion behind "~76 mol %"; T_i. Title
   kept close to the catalogue (the page computes the whole chain).'
-updated: '2026-12-15'
+updated: '2026-12-31'

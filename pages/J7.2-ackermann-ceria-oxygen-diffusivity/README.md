@@ -6,7 +6,7 @@ A transient model of oxygen exchange in a ceria cylinder, with diffusion in the 
 - **Reference:** S. Ackermann, J. R. Scheffe and A. Steinfeld, J. Phys. Chem. C 118(10), 5216-5225 (2014), doi `10.1021/jp500755t`, with its Supporting Information
 - **Second sources:** N. Knoblauch et al., Phys. Chem. Chem. Phys. 17, 5849-5860 (2015), doi `10.1039/c4cp05742b` (the pellet); H.-I. Ji et al., Phys. Chem. Chem. Phys. 18, 21554-21561 (2016), doi `10.1039/c6cp01935h` (the oxygen balance of the gas and a surface rate)
 - **Data:** Figs. 4, 7a, 8a, 11 and S5 of Ackermann et al. and Fig. 8 of Knoblauch et al., DIGITISED (tier 4); Tables 1 and 2 of Knoblauch et al.; stored constants of a joint fit (computed by `data/make_joint_fit.py`); the values of a second calculation. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

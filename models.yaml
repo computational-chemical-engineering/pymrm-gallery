@@ -4088,7 +4088,7 @@ models:
       container: "5th Symposium (International) on Combustion, 231–244"
       doi: 10.1016/s0082-0784(55)80033-1
     data: {tier: 6, method: analytical, status: complete}
-    related: [B3.2, B3.3, I1.8, B1.1, J3.31, B3.14, J1.22, B3.13]
+    related: [B3.2, B3.3, I1.8, B1.1, J3.31, B3.14, J1.22, B3.13, J7.2]
 
   # ---------------------------------------------------------------- section C
   - id: B3.3
@@ -4362,7 +4362,7 @@ models:
       container: "Energy & Fuels 21(4) 1843-1853"
       doi: 10.1021/ef070025k
     data: {tier: 2, method: table, status: complete}
-    related: [B3.1, B3.2, B3.4, B3.5, E2.1, I1.8, I1.17, B3.13]
+    related: [B3.1, B3.2, B3.4, B3.5, E2.1, I1.8, I1.17, B3.13, J7.2]
 
   - id: B3.12
     slug: ranzi-multistep-biomass-pyrolysis
@@ -8129,7 +8129,7 @@ models:
       container: "Journal of Membrane Science 153 211-231"
       doi: 10.1016/S0376-7388(98)00256-7
     data: {tier: 4, method: digitised}
-    related: [H1.1, H1.3, H1.6, H1.7]
+    related: [H1.1, H1.3, H1.6, H1.7, J7.2]
 
   - id: H1.4
     slug: itoh-membrane-dehydrogenation
@@ -8827,7 +8827,7 @@ models:
       and not consulted; Eq. 4 and Table 12 are taken from the review, and the page derives the inventory formula
       and checks the printed split rule. Abad et al., Energy Fuels 21, 1843 (2007), the review's ref. 232, print the
       same inventory relation for one reacting gas (their Eq. 14, p. 1850, citing the review's [124] among others).
-    related: [B3.1, B3.2, J2.1, A2.8, I1.9, I1.22, I1.17]
+    related: [B3.1, B3.2, J2.1, A2.8, I1.9, I1.22, I1.17, J7.2]
 
   # ---------------------------------------------------------------- section J
   - id: J1.1
@@ -9148,7 +9148,7 @@ models:
       container: "Journal of Chemical Physics 20(3) 387-394"
       doi: 10.1063/1.1700431
     data: {tier: 6, method: table, status: complete}
-    related: [J1.5, J1.6, J1.8, J3.48, J1.22]
+    related: [J1.5, J1.6, J1.8, J3.48, J1.22, J7.2]
 
   - id: J1.8
     slug: grm-labelled-protein-breakthrough
@@ -12285,7 +12285,7 @@ models:
     note: >
       Read from the page images (300 ppi), Supporting Information included. The curves follow if RT in the whole exponent of
       SI Eq. 22 is taken at the reduction temperature; the equation is printed with the oxidation temperature.
-    related: [J1.12, J1.13, J1.9, I1.8, I1.9, J6.11]
+    related: [J1.12, J1.13, J1.9, I1.8, I1.9, J6.11, J7.2]
   - id: J7.2
     slug: ackermann-ceria-oxygen-diffusivity
     title: "Ackermann et al. (2014): an oxygen diffusivity of ceria fitted to one cylinder, tested on a 1 mm pellet"
@@ -12295,7 +12295,8 @@ models:
       a surface rate that rises with the oxygen pressure, and both. The printed diffusivity is then set beside a 1 mm pellet that Knoblauch et al. (2015) reduced at 1410 °C:
       it gives a much shorter time than their fitted time constant. Why the pellet is slower is not established.
     section: J
-    status: planned
+    status: published
+    page: pages/J7.2-ackermann-ceria-oxygen-diffusivity/
     tier: T2
     priority: P1
     structures: [S6, S4]
@@ -12645,7 +12646,7 @@ models:
       - oxidation state at which the reductant slip reaches a limit
     pymrm_api: [ConvFluxTVD, construct_div, NumJac, newton, clip_approach, checks.check_jacobian, checks.observed_orders, checks.find_roots]
     data: {tier: 4, method: digitised, status: complete}
-    related: [I1.21, I1.2, I1.3, A2.4, C2.13, G1.11]
+    related: [I1.21, I1.2, I1.3, A2.4, C2.13, G1.11, J7.2]
 
   - id: H1.3
     slug: pd-membrane-concentration-polarisation
