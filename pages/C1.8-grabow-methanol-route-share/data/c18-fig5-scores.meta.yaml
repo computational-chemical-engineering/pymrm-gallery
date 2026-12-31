@@ -1,0 +1,29 @@
+dataset_id: c18-fig5-scores
+title: Objective values of the 33 printed solutions, read from Fig. 5 of Rangarajan et al. (2017), DIGITISED
+status: complete
+source:
+  authors:
+  - Rangarajan, S.
+  - Maravelias, C. T.
+  - Mavrikakis, M.
+  year: 2017
+  title: Sequential-Optimization-Based Framework for Robust Modeling and Design of Heterogeneous Catalytic Systems
+  container: Journal of Physical Chemistry C 121(46), 25847-25863
+  doi: 10.1021/acs.jpcc.7b08089
+  access: Open access article (ACS AuthorChoice), held outside the repository. No PDF and no page image is stored.
+  licence: ACS AuthorChoice License (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 5 (p. 25854), objective against the number of better solutions
+  resolution: the embedded image of the figure, read at 300 to 600 ppi by two readers and the maintainers
+  operator: Claude Opus 5.6 (reviewer) and Claude Sonnet 5.5 (fix round), for the gallery maintainers
+  date: '2026-12-31'
+  estimated_error: 0.002 in the objective (column reading_error); the numbers of sets are ranges, because the figure has no mark per set and its tick labelled 32 stands at about rank 27 on its own axis
+conditions: 'objective of the converged solutions in order of rank; the 33 solutions printed in the Supporting Information are those with an objective below 0.35'
+columns:
+- {name: group, unit: '-', description: 'near: the sets close to the best one, far: the sets of the step near the cut at 0.35; within_95: the sets up to 4.5 % above the first point (0.316), a part of near'}
+- {name: sets_min, unit: '-', description: fewest of the 33 sets that the reading allows in the group}
+- {name: sets_max, unit: '-', description: most of the 33 sets that the reading allows in the group}
+- {name: objective_min, unit: '-', description: lowest objective in the group (the first point of the figure for near)}
+- {name: objective_max, unit: '-', description: highest objective in the group}
+- {name: reading_error, unit: '-', description: error of each objective, from the width of a marker}

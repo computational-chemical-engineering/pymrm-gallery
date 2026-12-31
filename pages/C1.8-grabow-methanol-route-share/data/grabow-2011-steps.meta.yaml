@@ -1,0 +1,87 @@
+dataset_id: grabow-2011-steps
+title: 'The 49 elementary steps: energies, factors, omegas and transition states'
+status: complete
+source:
+  authors:
+  - Grabow, L. C.
+  - Mavrikakis, M.
+  year: 2011
+  title: Mechanism of methanol synthesis on Cu through CO2 and CO hydrogenation
+  container: ACS Catalysis 1(4), 365-384
+  doi: 10.1021/cs200055d
+  access: Publisher PDF and Supporting Information held outside the repository, lawful access. No PDF and no page image is
+    stored.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  figure: Table 2 (p. 370), Table 5 (p. 375), SI Table 4 (p. S5)
+  resolution: 300 dpi
+  method_detail: read on the page images; the transition state columns are the printed row named in si_table4_row_used (rows
+    R36 to R43 take the numbers printed at R37 to R44)
+  operator: Claude Opus 5.6 (planning agent, think), for the gallery maintainers
+  date: '2026-12-31'
+  estimated_error: none beyond the printed digits
+conditions: dE and Ea are electronic energies; the transition state columns hold zero-point and heat-capacity corrections
+columns:
+- name: step
+  unit: '-'
+  description: number
+- name: reactants
+  unit: '-'
+  description: with * for a free site
+- name: products
+  unit: '-'
+  description: ''
+- name: dE_eV
+  unit: eV
+  description: Table 2
+- name: Ea_eV
+  unit: eV
+  description: Table 2
+- name: factor_per_s
+  unit: 1/s
+  description: Table 2, at 499.3 K
+- name: omega_DFT
+  unit: '-'
+  description: Table 2
+- name: omega_fit
+  unit: '-'
+  description: Table 5 where fitted
+- name: note
+  unit: '-'
+  description: ''
+- name: si_table4_row_used
+  unit: '-'
+  description: printed row
+- name: dH0_kJ_mol
+  unit: kJ/mol
+  description: transition state
+- name: S0_J_mol_K
+  unit: J/(mol K)
+  description: transition state
+- name: A
+  unit: as in Eq. 2 of the SI
+  description: Shomate coefficient
+- name: B
+  unit: as in Eq. 2 of the SI
+  description: Shomate coefficient
+- name: C
+  unit: as in Eq. 2 of the SI
+  description: Shomate coefficient
+- name: D
+  unit: as in Eq. 2 of the SI
+  description: Shomate coefficient
+- name: E
+  unit: as in Eq. 2 of the SI
+  description: Shomate coefficient
+- name: F
+  unit: as in Eq. 2 of the SI
+  description: Shomate coefficient
+- name: G
+  unit: as in Eq. 2 of the SI
+  description: Shomate coefficient
+- name: H
+  unit: kJ/mol
+  description: column H of the SI
+redistribution_basis: Numerical values are facts and are not protected by copyright. Extraction for scientific research by
+  a research organisation with lawful access is covered by Art. 15n Auteurswet (DSM Directive (EU) 2019/790 Art. 3).

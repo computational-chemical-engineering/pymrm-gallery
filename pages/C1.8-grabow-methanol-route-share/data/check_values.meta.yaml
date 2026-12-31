@@ -1,0 +1,29 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (rate constants, equilibria, states, shares and rates of the 2011 set, five printed sets of 2017, seven stored sets and Graaf's law)"
+status: complete
+source:
+  authors: ["Grabow, L. C.", "Mavrikakis, M."]
+  year: 2011
+  title: "Mechanism of methanol synthesis on Cu through CO2 and CO hydrogenation"
+  container: "ACS Catalysis 1(4), 365-384"
+  doi: 10.1021/cs200055d
+  access: >
+    The equations and energies are those of the 2011 article and its Supporting Information, and of Rangarajan, Maravelias and
+    Mavrikakis (2017), J. Phys. Chem. C 121(46), 25847-25863, doi 10.1021/acs.jpcc.7b08089, with its Supporting Information. The
+    values are computed from them by a second program, not read from the papers.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script c18_check_values.py (numpy, scipy and mpmath: BDF integration from an empty surface, then Newton in 40-digit arithmetic, and continuation from that state; no pymrm, no page code), 2026-12-31"
+  date: 2026-12-31
+  estimated_error: "none beyond floating point; the two routes at the test condition agree within 1e-7"
+conditions: >
+  TC: 499.3 K, 29.9 atm, CO 0.053, CO2 0.047, H2 0.90, 0.19 mol of feed per mol of sites and second. ind: 528 K, 75 atm, CO 0.1,
+  CO2 0.1, H2 0.8, flow 5. Fig: 528 K, 75 atm, 20 % carbon oxides, flow 4. law_0, set_0 and law_1, set_1: the ninth and the
+  fifty-fourth of the page's 90 conditions.
+notes: "137 rows; the script's output, unchanged. Same equations as the page, so the rows guard solver and transcription, not the physics; the rows of the stored sets guard the storage only."
+columns:
+  - {name: name, unit: "-", description: "quantity; M and W are methanol and water in 1/s, theta a coverage, share the route share, kf in 1/s"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

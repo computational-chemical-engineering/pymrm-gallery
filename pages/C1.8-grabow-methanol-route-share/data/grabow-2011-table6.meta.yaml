@@ -1,0 +1,44 @@
+dataset_id: grabow-2011-table6
+title: Degrees of rate control
+status: complete
+source:
+  authors:
+  - Grabow, L. C.
+  - Mavrikakis, M.
+  year: 2011
+  title: Mechanism of methanol synthesis on Cu through CO2 and CO hydrogenation
+  container: ACS Catalysis 1(4), 365-384
+  doi: 10.1021/cs200055d
+  access: Publisher PDF and Supporting Information held outside the repository, lawful access. No PDF and no page image is
+    stored.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  figure: Table 6, p. 376
+  resolution: 300 dpi
+  method_detail: read on the page image
+  operator: Claude Opus 5.6 (planning agent, think), for the gallery maintainers
+  date: '2026-12-31'
+  estimated_error: half unit 0.005
+conditions: 499.3 K, 29.9 atm, yCO 0.053, yCO2 0.047, yH2 0.90, well-mixed reactor; its flow is not printed
+columns:
+- name: step
+  unit: '-'
+  description: ''
+- name: CH3OH_desorption
+  unit: '-'
+  description: ''
+- name: H2_adsorption
+  unit: '-'
+  description: ''
+- name: CO_adsorption
+  unit: '-'
+  description: ''
+- name: CO2_adsorption
+  unit: '-'
+  description: ''
+- name: H2O_desorption
+  unit: '-'
+  description: ''
+redistribution_basis: Numerical values are facts and are not protected by copyright. Extraction for scientific research by
+  a research organisation with lawful access is covered by Art. 15n Auteurswet (DSM Directive (EU) 2019/790 Art. 3).

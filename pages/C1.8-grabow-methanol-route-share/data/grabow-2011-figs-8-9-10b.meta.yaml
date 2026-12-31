@@ -1,0 +1,40 @@
+dataset_id: grabow-2011-figs-8-9-10b
+title: Curves of Figs. 8a-d, 9a-d and 10b
+status: complete
+source:
+  authors:
+  - Grabow, L. C.
+  - Mavrikakis, M.
+  year: 2011
+  title: Mechanism of methanol synthesis on Cu through CO2 and CO hydrogenation
+  container: ACS Catalysis 1(4), 365-384
+  doi: 10.1021/cs200055d
+  access: Publisher PDF and Supporting Information held outside the repository, lawful access. No PDF and no page image is
+    stored.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Figs. 8 (p. 379), 9 (p. 380), 10b (p. 381)
+  resolution: 300 dpi
+  method_detail: 'digitise_figs.py: colour mask on the embedded 300 ppi raster, column scan, smoothest path through the runs,
+    local straight line at ten abscissae. Not in the file: the curves WGS (8a-d) and H2O of 8b and 8d, whose path
+    jumps to a label or another line'
+  operator: Claude Opus 5.6 (planning agent, think), for the gallery maintainers
+  date: '2026-12-31'
+  estimated_error: 0.0003 1/s in a rate, 0.003 in a coverage (half a line width); used for scores only
+conditions: 528 K, 75 atm; feeds (CO+CO2)/H2(/H2O) a 20/80, b 20/75/5, c 50/50, d 5/95
+columns:
+- name: panel
+  unit: '-'
+  description: figure and panel
+- name: curve
+  unit: '-'
+  description: ''
+- name: x_CO2_over_CO_plus_CO2
+  unit: '-'
+  description: in the feed
+- name: value
+  unit: 1/s or ML
+  description: rate per site, or coverage
+redistribution_basis: Numerical values are facts and are not protected by copyright. Extraction for scientific research by
+  a research organisation with lawful access is covered by Art. 15n Auteurswet (DSM Directive (EU) 2019/790 Art. 3).

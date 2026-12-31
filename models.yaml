@@ -4850,6 +4850,46 @@ models:
     data: {tier: 4, method: table, status: complete}
     related: [C1.1, C1.2, C1.3, C2.8, C2.27, B3.14, B3.12]
 
+  - id: C1.8
+    slug: grabow-methanol-route-share
+    title: "Grabow and Mavrikakis (2011): 49 surface steps to methanol, and how firmly the rates fix the route"
+    description: >
+      A model of methanol synthesis on copper with 49 elementary steps, 22 adsorbed species and energies from quantum
+      chemistry, in a well-mixed reactor. The page puts the 33 sets of energies that Rangarajan et al. (2017) fitted to
+      measured rates back into the reactor and compares the share of methanol that takes the CO2 route, through formate,
+      and the coverage of the surface. It then holds that share at other values, fits the energies again and gives, by our
+      estimate, how much the misfit to the measured rates rises.
+    section: C
+    status: planned
+    tier: T2
+    priority: P2
+    structures: [S1, S10]
+    phases: [gas-solid]
+    reference:
+      authors: ["Grabow, L. C.", "Mavrikakis, M."]
+      year: 2011
+      container: "ACS Catalysis 1(4), 365-384"
+      doi: 10.1021/cs200055d
+    reference_secondary:
+      - authors: ["Rangarajan, S.", "Maravelias, C. T.", "Mavrikakis, M."]
+        year: 2017
+        container: "Journal of Physical Chemistry C 121(46), 25847-25863"
+        doi: 10.1021/acs.jpcc.7b08089
+        note: "Read on page images, with its Supporting Information; the 33 sets are Table S2."
+      - authors: ["Rubert-Nason, P.", "Mavrikakis, M.", "Maravelias, C. T.", "Grabow, L. C.", "Biegler, L. T."]
+        year: 2014
+        container: "AIChE Journal 60(4), 1336-1346"
+        doi: 10.1002/aic.14322
+        note: "Read: earlier fits of a smaller network to the same 75 runs; the unit and the sums of squares of its Table 1."
+      - authors: ["Graaf, G. H.", "Stamhuis, E. J.", "Beenackers, A. A. C. M."]
+        year: 1988
+        container: "Chemical Engineering Science 43(12), 3185-3195"
+        doi: 10.1016/0009-2509(88)85127-3
+        note: "Rate law and runs from the data of pages C2.4 and C2.21."
+    pymrm_api: [newton, checks.check_jacobian]
+    data: {tier: 2, method: table, status: complete, note: "Printed tables of both articles and their SI; Graaf's law and runs from pages C2.4 and C2.21; the sets with a held share are computed"}
+    related: [C2.4, C2.5, C2.21, C2.18, C1.1]
+
   - id: C2.1
     slug: xu-froment-smr
     title: "Steam methane reforming kinetics (Xu & Froment)"
