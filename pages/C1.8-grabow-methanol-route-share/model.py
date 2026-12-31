@@ -53,7 +53,7 @@ GAS_CORRECTION = {"CO": -0.6 * EV, "HCOOH": 0.2 * EV}                # kJ/mol (2
 # steps by which carbon leaves formate or formic acid towards methanol, products CH2O*, CH2OH*, HCO*, HCOH*
 STEPS_CO2 = (22, 23, 36, 28, 34, 35)
 STEPS_CH3O2 = (23, 36)                                               # CH3O2* to CH2O* and to CH2OH*
-NO_TS = (12, 22, 23, 39, 44)                                         # factor 1e13 1/s, no transition state in the SI
+NO_TS = (12, 22, 23, 39, 44)                                         # 2011 Table 2: spontaneous, 1e13 1/s assumed
 
 # where each carbon atom goes: step -> pairs (reactant, product); a methyl formate has a formyl (a) and a methoxy (b) C
 _CARBON = {9: [("CO*", "CO2*")], 10: [("CO*", "COOH*")], 11: [("COOH*", "CO2*")], 12: [("COOH*", "CO2*")],

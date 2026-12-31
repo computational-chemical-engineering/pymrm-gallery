@@ -1,3 +1,4 @@
 group,sets_min,sets_max,objective_min,objective_max,reading_error
 near,22,26,0.302,0.328,0.002
 far,7,11,0.345,0.350,0.002
+within_95,17,23,0.302,0.316,0.002

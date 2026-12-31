@@ -313,12 +313,12 @@
       "value": 49.28999973788321,
       "rtol": 0.001
     },
-    "n_excluded": {
+    "n_within": {
       "kind": "exact",
-      "value": 24,
+      "value": 9,
       "margin": 2.5997113183408134,
       "min_margin": 0.1,
-      "note": "by our estimate, of the 33 sets with a rise above 4.54 %"
+      "note": "by our estimate, of the 33 sets with a rise of at most 4.54 %"
     },
     "y20_low": {
       "kind": "value",
@@ -669,8 +669,14 @@
     "t_259_route": [
       "73"
     ],
-    "n_excluded": [
-      "24"
+    "n_within": [
+      "9"
+    ],
+    "c9_min": [
+      "42"
+    ],
+    "c9_max": [
+      "67"
     ],
     "c10_label_40": [
       "42"
@@ -793,7 +799,7 @@
     "c3_floor": [
       "Table S2: barrier rows added to the DFT barriers directly"
     ],
-    "n_excluded": [
+    "n_within": [
       "Table S2: barrier rows added to the DFT barriers directly"
     ],
     "r2_483_split": [

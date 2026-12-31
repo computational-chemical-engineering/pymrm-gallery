@@ -21,7 +21,7 @@ acquisition:
   estimated_error: 0.002 in the objective (column reading_error); the numbers of sets are ranges, because the figure has no mark per set and its tick labelled 32 stands at about rank 27 on its own axis
 conditions: 'objective of the converged solutions in order of rank; the 33 solutions printed in the Supporting Information are those with an objective below 0.35'
 columns:
-- {name: group, unit: '-', description: 'near: the sets close to the best one, far: the sets of the step near the cut at 0.35'}
+- {name: group, unit: '-', description: 'near: the sets close to the best one, far: the sets of the step near the cut at 0.35; within_95: the sets up to 4.5 % above the first point (0.316), a part of near'}
 - {name: sets_min, unit: '-', description: fewest of the 33 sets that the reading allows in the group}
 - {name: sets_max, unit: '-', description: most of the 33 sets that the reading allows in the group}
 - {name: objective_min, unit: '-', description: lowest objective in the group (the first point of the figure for near)}
