@@ -1,29 +1,48 @@
+
 id: C1.8
 section: C
-title: DFT-based microkinetics of methanol synthesis on Cu
+title: "Grabow and Mavrikakis (2011): 49 surface steps to methanol, and why 33 fits that agree do not fix the route"
 catalog_reference: Grabow & Mavrikakis, ACS Catalysis 1 (2011)
 priority: P2
 tier: T2
-structures: S10+S1+S2
-status: needs-paper
+structures: [S1, S10]
+status: planned
+source_decision: 'DECIDED BY THE PLANNER 2026-12-31 FROM THE PAGE IMAGES (300 DPI), RESCOPED THE SAME DAY AFTER READING RANGARAJAN ET AL. (2017).
+  MECHANISM, ENERGIES AND SHOMATE FITS FROM THE 2011 ARTICLE AND ITS SI. THE 33 SETS OF ENERGIES FROM TABLE S2 OF THE 2017 SI, USED WITH RULE E17 OF THE NOTES.
+  THE 2017 PAPER PRINTS THE FLOW OF ITS INDUSTRIAL CONDITION. NOT PRINTED: THE 75 RUNS OF THE FIT, THE FLOW OF THE 2011 CALCULATIONS. GRAAF 1988 THROUGH PAGES C2.4 AND C2.21.'
 reference:
   authors:
   - Grabow, L. C.
   - Mavrikakis, M.
   year: 2011
   title: Mechanism of methanol synthesis on Cu through CO2 and CO hydrogenation
-  container: ACS Catalysis 1 365-384
+  container: ACS Catalysis 1(4), 365-384
   doi: 10.1021/cs200055d
+reference_secondary:
+- authors:
+  - Rangarajan, S.
+  - Maravelias, C. T.
+  - Mavrikakis, M.
+  year: 2017
+  title: Sequential-Optimization-Based Framework for Robust Modeling and Design of Heterogeneous Catalytic Systems
+  container: Journal of Physical Chemistry C 121(46), 25847-25863
+  doi: 10.1021/acs.jpcc.7b08089
+- authors:
+  - Graaf, G. H.
+  - Stamhuis, E. J.
+  - Beenackers, A. A. C. M.
+  year: 1988
+  title: Kinetics of low-pressure methanol synthesis
+  container: Chemical Engineering Science 43(12), 3185-3195
+  doi: 10.1016/0009-2509(88)85127-3
 paper:
-  on_disk: null
+  on_disk: '/home/eajfpeters/Zotero/data/storage/H5VHCNJA/Grabow - 2011 - Mechanism of Methanol Synthesis on Cu through CO 2 and CO Hydrogenation.pdf'
+  supporting_information: Grabow2011-mechanism-methanol-synthesis-Cu-CO2-CO-ACSCatal1-365-SI.pdf
+  secondary_on_disk: Rangarajan2017-sequential-optimization-framework-catalytic-systems-JPCC121-25847.pdf (and its -SI.pdf)
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-31'
+blocker: null
+notes: 'Read on page images: both articles (the parts used) and their SI. Wanted, not blocking: Rubert-Nason et al. 2014, doi 10.1002/aic.14322 (two credit sentences wait for it).
+  The 2017 article is open access (ACS AuthorChoice). 2011 SI Table 4: row R15 repeats R14, rows R37 to R44 hold the numbers of R36 to R43.'
+correction_search: 'Crossref by doi on 31 December 2026 (updated-by, update-to): none for the four papers. Not found in Crossref is no proof of absence.'
+updated: '2026-12-31'
