@@ -16,7 +16,7 @@ acquisition:
   date: 2026-12-31
   estimated_error: "grid error as on the page; a blank means that the solver found no fit, which is no proof that there is none"
 conditions: >
-  Kinds: closure (one input changed), together (several), lowest (no heat loss, zeta 0.02, the mixing length meets the speed), edge (zeta 0.02, wall and mixing length meet speed and temperature), mean bed (other target temperature), tube (a tube that stores heat), condition (other conditions of the paper).
+  Kinds: closure (one input changed), together (several), lowest (no heat loss, zeta 0.02, the mixing length meets the speed), edge (zeta 0.02, wall and mixing length meet speed and temperature), mean bed (other target temperature), tube (a tube that stores heat), low zeta (zeta 0.02 with other inputs or other target temperatures), distance (fitted to the bed temperature at another distance behind the front, base inputs), condition (other conditions of the paper).
 columns:
   - {name: kind, unit: "-", description: "group of rows"}
   - {name: label, unit: "-", description: "what is changed"}
@@ -38,6 +38,7 @@ columns:
   - {name: speed_wall_removed_mm_min, unit: "mm/min", description: "speed at the same zeta without heat loss"}
   - {name: rms_T145_others_K, unit: "K", description: "rms error of the bed temperature at the other seven conditions"}
   - {name: rms_ln_speed_others, unit: "-", description: "rms error of the logarithm of the speed at the other conditions"}
+  - {name: fit_distance_mm, unit: "mm", description: "distance behind the front of the fitted bed temperature, blank for 145 mm"}
   - {name: others_burning, unit: "-", description: "number of the eight other conditions with a front"}
 use: "Table and figure of the page; three rows are computed again on the page."
 redistribution_basis: >

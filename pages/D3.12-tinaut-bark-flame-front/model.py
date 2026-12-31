@@ -36,6 +36,7 @@ LHV_BARK, LHV_CHAR = 19967.86e3, 31300e3     # J/kg, Tables 8 and 6
 
 C5_AIR = 0.1219                     # kg/m2/s, air flux of condition C5
 RHO_BULK = {4: 217.5, 9: 193.0, 15: 194.0}   # kg/m3, from Fig. 7a over 7b
+TUBE_DIAMETER = 0.05     # m, inner diameter of the tube; sets the wall area per bed volume
 #: condition: particle size (mm), air flux (kg/m2/s)
 CONDITIONS = {"C9": (4, 0.0621), "C2": (4, 0.1197), "C12": (4, 0.1825),
               "C10": (9, 0.0617), "C5": (9, 0.1219), "C11": (9, 0.1813),
@@ -271,10 +272,13 @@ class BarkFront:
         Start value of the front speed in mm/min.
     """
 
-    diameter = 0.05
+    diameter = TUBE_DIAMETER
 
     def __init__(self, size_mm, air, zeta, wall=0.0, closures=None, tube=None,
                  faces=None, speed=13.0):
+        if size_mm not in RHO_BULK:
+            raise ValueError(f"no bulk density for particles of {size_mm} mm: add one to "
+                             f"RHO_BULK (known: {sorted(RHO_BULK)} mm)")
         self.dp, self.air = size_mm * 1e-3, air
         self.closures = closures or Closures()
         self.tube = tube

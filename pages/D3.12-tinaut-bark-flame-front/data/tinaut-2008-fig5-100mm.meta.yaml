@@ -1,0 +1,35 @@
+dataset_id: tinaut-2008-fig5-100mm
+title: "Fig. 5 of Tinaut et al. (2008): bed temperature 100 mm behind the front, eight conditions"
+status: complete
+provenance_tier:
+  tier: 4
+  note: "DIGITISED readings of a figure, not a data table."
+source:
+  authors: ["Tinaut, F. V.", "Melgar, A.", "Pérez, J. F.", "Horrillo, A."]
+  year: 2008
+  title: "Effect of biomass particle size and air superficial velocity on the gasification process in a downdraft fixed bed gasifier. An experimental and modelling study"
+  container: "Fuel Processing Technology 89, 1076-1089"
+  doi: 10.1016/j.fuproc.2008.04.010
+  access: "Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "200 ppi embedded grey bitmap, 1257 x 984 px for nine panels; 1 px = 0.8 mm and 9.1 to 9.4 K"
+  figure: "Fig. 5, journal page 1083"
+  tool: "poppler pdfimages, Pillow and numpy; the scripts d312_dig_fig45.py, d312_dig_look.py and d312_dig_write.py are kept in the build notes, not in the repository"
+  procedure: "Axes from the frame lines of each panel. In a pixel column the uppermost dark run is the computed bed temperature; the band is from the upper edge of the first to the lower edge of the last thin line below it. Median of three columns 2.5 mm apart, at z = 0.25 m, 100 mm behind the front. A single trace that rises above the others in one of the three columns (C11, C4) can lift the upper edge."
+  operator: "Claude Opus 5.6 (assisted), builder of the page"
+  date: 2026-12-31
+  estimated_error: "10 K for each edge of a band, so a fall between 100 and 145 mm read from the middles of two bands carries about 10 K; where one trace spikes (C11, C4) the upper edge is uncertain by 40 K"
+conditions: >
+  Pine bark, front drawn at z = 0.15 m. The panels (b) and (c) are the same picture, both labelled C2; condition C12 is not shown. The paper turned time into distance with the front speed (p. 1083).
+columns:
+  - {name: condition, unit: "-", description: "Table 7"}
+  - {name: z_m, unit: "m", description: "height as drawn, the front at 0.15 m"}
+  - {name: T_low_C, unit: "C", description: "lower edge of the band of the measured traces"}
+  - {name: T_high_C, unit: "C", description: "upper edge of the band"}
+  - {name: Ts_model_C, unit: "C", description: "bed temperature computed in the paper"}
+use: "Bed temperature 100 mm behind the front for eight conditions, to give the fall of the bed temperature from 100 to 145 mm together with the file of Fig. 5 at 0.295 m."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

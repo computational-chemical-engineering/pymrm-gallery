@@ -6432,8 +6432,8 @@ models:
     title: "Flame front in a bed of bark (Tinaut et al. 2008): what the bed behind the flame tells"
     description: >
       A flame front travels down a bed of pine bark that is lit on top and fed with air from below. A one-dimensional model with separate gas and particle
-      temperatures, drying, pyrolysis, burning and two radiation streams has the front speed as an unknown. The measured speed is met with and without heat loss
-      to the tube wall; the measured cooling of the bed behind the flame asks for some loss but does not fix its size.
+      temperatures, drying, pyrolysis, burning and two radiation streams has the front speed as an unknown. The measured speed is met without heat loss to
+      the tube wall; the bed temperature behind the flame together with its fall points to a loss, but not to its size.
     section: D
     status: planned
     tier: T2

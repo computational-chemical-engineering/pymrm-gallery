@@ -3,6 +3,18 @@
 Writes ``data/scan.csv``: per row the fit without heat loss and the fit to the
 front speed and to the bed temperature 145 mm behind the front. Run it with
 ``python make_scan.py`` (about ten minutes). The page repeats three rows.
+
+``python make_scan.py extra`` adds only the rows of the cases tried at a low
+zeta, with other tubes, a second fit at 4.6 particle sizes and other fit
+distances to an existing ``data/scan.csv``.
+
+``python make_scan.py no_loss [--part FILE] [CONDITIONS]`` writes
+``data/no_loss.csv``: fronts without heat loss to the wall at the eight
+conditions with a bed temperature, each fitted to its measured speed, for nine
+sets of the inputs that the paper does not print, with the mixing length raised
+from 0.5 particle sizes until no fit is found (about 8 minutes per condition).
+With ``--part`` the rows go to that file instead; ``python make_scan.py merge
+OUT PART ...`` joins parts.
 """
 import csv
 import sys
@@ -21,7 +33,11 @@ COLUMNS = ["kind", "label", "condition", "mixing_over_dp", "speed_mm_min", "targ
            "zeta_no_wall", "T145_no_wall_K", "Tmax_no_wall_K", "char_gone_no_wall",
            "zeta", "wall_W_m2_K", "outer_W_m2_K", "wall_share", "Tgas145_K",
            "T240_K", "char_gone", "speed_wall_removed_mm_min",
-           "rms_T145_others_K", "rms_ln_speed_others", "others_burning"]
+           "rms_T145_others_K", "rms_ln_speed_others", "others_burning",
+           "fit_distance_mm"]
+NO_LOSS_COLUMNS = ["condition", "inputs", "mixing_over_dp", "zeta", "speed_mm_min",
+                   "T060_K", "T100_K", "T145_K", "T240_K"]
+NO_LOSS_CONDITIONS = ["C9", "C2", "C10", "C5", "C11", "C3", "C6", "C4"]
 
 CO2 = {"char_to_co": 0.0}
 SLOW = {"f_co2": 1 / 3, "f_steam": 1 / 3}
@@ -75,6 +91,15 @@ LOWEST = {
 }
 TUBES = [(40.0, 24e3, True), (50.0, 24e3, False), (60.0, 24e3, False),
          (40.0, 12e3, False), (25.0, 24e3, False), (80.0, 12e3, False)]
+EXTRA_TUBES = [(100.0, 12e3, False), (150.0, 12e3, False), (100.0, 14e3, False)]
+#: inputs of the fronts without heat loss (label: closures)
+NO_LOSS = {
+    "base": {}, "gasification x 3": FAST, "gasification x 10": {"f_co2": 10.0, "f_steam": 10.0},
+    "gasification x 30": {"f_co2": 30.0, "f_steam": 30.0}, "ka dp 0.35": {"ka_dp": 0.35},
+    "ka dp 0.35, gasification x 3": {"ka_dp": 0.35, **FAST},
+    "ka dp 0.35, gasification x 10": {"ka_dp": 0.35, "f_co2": 10.0, "f_steam": 10.0},
+    "char burns to CO2": CO2, "char burns to CO2, gasification x 3": {**CO2, **FAST}}
+FIT_DISTANCES = (60, 80, 100, 120, 170, 200, 240)   # mm behind the front
 SPEED, TARGET = 13.48, 898.0        # C5, Fig. 7b and Fig. 5
 
 
@@ -192,10 +217,10 @@ def tail_fit_at(options, bracket, start, zeta=0.02):
     return state[0]
 
 
-def tube_rows(none0):
+def tube_rows(none0, tubes=TUBES):
     """Fits with a tube that stores heat."""
     rows, last = [], None
-    for wall, capacity, score in TUBES:
+    for wall, capacity, score in tubes:
         starts = (last, None) if last is not None and capacity > 20e3 else (None, last)
         outer = 6.0 if last is None else max(last.outer, 0.5)
         tail = attempt(fit_to_tail, "C5", SPEED, TARGET, starts=starts,
@@ -208,6 +233,145 @@ def tube_rows(none0):
         rows.append(row)
         print(row, flush=True)
     return rows
+
+
+def fig4_curve():
+    """Distance behind the front (mm) and bed temperature (K) of Fig. 4, as the page reads them."""
+    with open(HERE / "data" / "tinaut-2008-fig4.csv", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    t = np.array([float(r["t_400C_s"]) for r in rows])
+    behind = 30.0 * 7 / (t[-1] - t[0]) * (2690 - t)
+    temp = np.array([float(r["T_at_2690s_C"]) for r in rows]) + 273.0
+    return behind, temp
+
+
+def fit_at_low_zeta(options, target, start, zeta=0.02):
+    """Fit to speed and to a bed temperature at a given zeta: mixing length and wall.
+
+    Starts from the front without loss at that zeta and raises the mixing length
+    until the bed temperature 145 mm behind the front falls to the target."""
+    low = lowest_no_wall(options, zeta, start)
+    state = [low]
+
+    def gap(mixing):
+        front = BarkFront(*CONDITIONS["C5"], zeta, state[0].wall,
+                          Closures(**{**options, "mixing": mixing})).solve(state[0])
+        state[0] = front.fit(SPEED, vary=[2])
+        return state[0].behind(0.145) - target
+
+    first, step = low.closures.mixing, 0.1
+    if gap(first) < 0:
+        raise RuntimeError("the front without loss is already below the target")
+    while True:
+        try:
+            below = gap(first + step) < 0
+        except RuntimeError:
+            step /= 2
+            if step < 1e-3:
+                raise
+            continue
+        if below:
+            break
+        first += step
+    gap(brentq(gap, first, first + step, xtol=1e-5))
+    return state[0]
+
+
+def extra_rows(none0, tail0):
+    """Rows for the cases tried at a low zeta, other tubes, the second fit at 4.6 particle sizes and other fit distances."""
+    rows = []
+    cases = (("zeta 0.02, ka dp 0.35, gasification x 3", {"ka_dp": 0.35, **FAST}, TARGET),
+             ("zeta 0.02, mean bed 950 K", {}, 950.0), ("zeta 0.02, mean bed 1000 K", {}, 1000.0))
+    for label, options, target in cases:
+        tail = fit_at_low_zeta(options, target, none0)
+        rows.append(record("low zeta", label, "C5", SPEED, target, None, tail, tail.closures))
+        print(rows[-1], flush=True)
+    rows += tube_rows(none0, TUBES + EXTRA_TUBES)[len(TUBES):]   # the chain of starts runs through the first six
+    front = tail0
+    for mixing in (1.0, 2.0, 3.0, 4.0, 4.4, 4.5, 4.6):
+        front = fit_to_tail("C5", SPEED, TARGET, Closures(mixing=mixing), front)
+    rows.append(record("closure", "mixing length 4.6 dp, second fit", "C5", SPEED, TARGET,
+                       attempt(fit_without_wall, "C5", SPEED, Closures(mixing=4.6), starts=(none0,)),
+                       front, front.closures))
+    print(rows[-1], flush=True)
+    behind, temp = fig4_curve()
+    with open(HERE / "data" / "tinaut-2008-fig5.csv", encoding="utf-8") as f:
+        band = {round(1e3 * (float(r["z_m"]) - 0.15)): 273 + (float(r["T_low_C"]) + float(r["T_high_C"])) / 2
+                for r in csv.DictReader(f) if r["condition"] == "C5"}
+    last = tail0
+    for distance in FIT_DISTANCES:
+        target = band.get(distance, np.interp(distance, behind[::-1], temp[::-1]))
+        tail = fit_to_tail("C5", SPEED, target, start=tail0, distance=distance / 1e3)
+        rows.append(record("distance", f"fit at {distance} mm", "C5", SPEED, target, None, tail))
+        rows[-1]["fit_distance_mm"] = str(distance)
+        last = tail
+        print(rows[-1], flush=True)
+    return rows
+
+
+def no_loss_rows(condition, speed):
+    """Fronts without heat loss at one condition, each fitted to the measured speed.
+
+    For every set of inputs the mixing length starts at 0.5 particle sizes and
+    is raised, in steps that halve, until no fit is found. A front that moves
+    the temperature 145 mm behind it by more than 80 K in one step, or whose zeta
+    leaves 1e-6 to 3, ends the series."""
+    rows, positions = [], np.array([0.06, 0.10, 0.145, 0.24])
+    for label, options in NO_LOSS.items():
+        try:
+            front = fit_without_wall(condition, speed, Closures(**options, mixing=0.5))
+        except RuntimeError:
+            print(condition, label, "no fit", flush=True)
+            continue
+        mixing, step, tries = 0.5, 0.2 if "char_to_co" in options else 0.4, 0
+        while True:
+            rows.append(dict(zip(NO_LOSS_COLUMNS, [
+                condition, label, f"{mixing:.3f}", f"{front.zeta:.6f}", f"{front.speed:.3f}",
+                *[f"{x:.2f}" for x in front.behind(positions)]])))
+            moved = False
+            while step > 1e-2 and tries < 45:
+                tries += 1
+                try:
+                    other = fit_without_wall(condition, speed, Closures(**options, mixing=mixing + step), front)
+                    if 1e-6 < other.zeta < 3 and abs(other.behind(0.145) - front.behind(0.145)) < 80:
+                        moved = True
+                        break
+                except RuntimeError:
+                    pass
+                step /= 2
+            if not moved:
+                break
+            front, mixing = other, mixing + step
+        print(condition, label, "rows", len(rows), "last mixing", f"{mixing:.2f}", flush=True)
+    return rows
+
+
+def write_rows(path, columns, rows):
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, columns, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def no_loss_main(argv):
+    """The fronts without heat loss, for the given conditions or all eight."""
+    part = argv[argv.index("--part") + 1] if "--part" in argv else None
+    names = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] != "--part")]
+    speeds = measured()[0] | {"C5": SPEED}
+    rows = []
+    for name in names or NO_LOSS_CONDITIONS:
+        rows += no_loss_rows(name, speeds[name])
+    write_rows(part or HERE / "data" / "no_loss.csv", NO_LOSS_COLUMNS, rows)
+
+
+def merge_main(argv):
+    """Join part files in the order of the conditions."""
+    rows = []
+    for path in argv[1:]:
+        with open(path, encoding="utf-8") as f:
+            rows += list(csv.DictReader(f))
+    rows.sort(key=lambda r: NO_LOSS_CONDITIONS.index(r["condition"]))
+    write_rows(argv[0], NO_LOSS_COLUMNS, rows)
 
 
 def main():
@@ -243,12 +407,22 @@ def main():
                 "condition", f"condition {name}", name, speeds[name], temp,
                 attempt(fit_without_wall, name, speeds[name], starts=(none0,)),
                 attempt(fit_to_tail, name, speeds[name], temp, starts=(tail0,))))
-    with open(HERE / "data" / "scan.csv", "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, COLUMNS, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
+    rows += extra_rows(none0, tail0)
+    write_rows(HERE / "data" / "scan.csv", COLUMNS, rows)
     print(len(rows), "rows")
 
 
+def extra_main():
+    """Add the extra rows to an existing scan.csv."""
+    none0 = fit_without_wall("C5", SPEED)
+    tail0 = fit_to_tail("C5", SPEED, TARGET)
+    new = extra_rows(none0, tail0)
+    with open(HERE / "data" / "scan.csv", encoding="utf-8") as f:
+        old = [r for r in csv.DictReader(f) if r["label"] not in {n["label"] for n in new}]
+    write_rows(HERE / "data" / "scan.csv", COLUMNS, [dict.fromkeys(COLUMNS, "") | r for r in old] + new)
+
+
 if __name__ == "__main__":
-    main()
+    mode = sys.argv[1] if len(sys.argv) > 1 else "scan"
+    {"scan": main, "extra": extra_main, "no_loss": lambda: no_loss_main(sys.argv[2:]),
+     "merge": lambda: merge_main(sys.argv[2:])}[mode]()

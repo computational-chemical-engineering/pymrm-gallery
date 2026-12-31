@@ -39,3 +39,10 @@ def test_hand_balance():
     for bad in ((-0.1, 0.04, 1100.0), (0.1, 0.04, 400.0), (0.2, 0.02, 1100.0)):
         with pytest.raises(ValueError):
             M.heat_left(*bad)
+
+
+def test_unknown_particle_size_and_tube_constant():
+    """A particle size without a bulk density raises a clear error; the tube diameter is a named constant."""
+    with pytest.raises(ValueError, match="RHO_BULK"):
+        M.BarkFront(6, 0.1, 0.1)
+    assert M.BarkFront.diameter == M.TUBE_DIAMETER == 0.05
