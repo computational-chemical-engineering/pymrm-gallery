@@ -5486,11 +5486,11 @@ models:
     title: "Acid-catalysed cellulose to HMF and levulinic acid (Girisuta et al.): batch yields, and the residence time behind the stirred tank's 76 mol %"
     description: >
       Girisuta, Janssen and Heeres (2007) model cellulose -> glucose -> HMF -> levulinic acid in dilute sulfuric
-      acid with power-law rates and humin side steps, and conclude that "at any conversion level" a stirred tank beats
+      acid with power-law rates and side steps, and conclude that "at any conversion level" a stirred tank beats
       a plug-flow reactor, reaching "~76 mol %". The page rebuilds the network from the three printed parameter
       tables, marches the batch (the plug-flow reactor in residence time) with pymrm and solves the stirred tank with
       newton. It finds the conversion and residence time that the 76 mol % needs, and the residence time beyond which the
-      stirred tank crosses the best a plug-flow reactor can give. It tests what the order differences between the desired and the humin steps contribute to that crossover. The paper calls ~76 mol % the highest obtainable yield in a CISTR and does not state the conversion behind it; in the rebuilt model the CISTR reaches exactly 76 mol % at X = 99.849 % <!-- claim: a_X76 --> and its yield keeps rising along the conversion grid, so on this model 76 mol % is not a maximum.
+      stirred tank crosses the best a plug-flow reactor can give. It tests what the order differences between the desired and the side steps contribute to that crossover, and shows that the stirred tank's lead at equal conversion does not need them. The paper states that the yield increases with the conversion and prints no conversion or residence time for its ~76 mol %, which has no stirred-tank experiment behind it (batch experiments only); in the rebuilt model the CISTR reaches exactly 76 mol % at X = 99.849 % <!-- claim: a_X76 --> and rises on, so in the rebuilt model 76 mol % is a point on a rising curve and not a maximum in the conversion.
     section: C
     status: published
     page: pages/C2.26-girisuta-cellulose-levulinic-acid/

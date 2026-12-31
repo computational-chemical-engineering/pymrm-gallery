@@ -7,7 +7,10 @@ the defects of the break table as keywords, so that a claim and its break row ca
 
 from __future__ import annotations
 
+import warnings
+
 import numpy as np
+from scipy.optimize import minimize_scalar
 from pymrm.checks import find_roots, observed_orders
 
 import closed_form as cf
@@ -102,6 +105,9 @@ def sup_march(P, C0=C0_DEFAULT, TC=150.0, CH=1.0, T=2e4, lam=8.0, levels=(1600, 
     trs = {N: net.march(M.stretched_grid(T, N, lam)) for N in levels}
     fin = trs[levels[-1]]
     left = float((fin.final(1) + fin.final(2) + max(fin.final(0), 0.0)) / C0)
+    if left > 1e-6:
+        warnings.warn(f"sup_march: {left:.2e} of C_CEL,0 is still cellulose, glucose or HMF at T = {T:g} min, "
+                      "so the value is not the supremum; raise T", stacklevel=2)
     out = rich({N: trs[N].final(3) / C0 for N in levels}, levels)
     out.update(left=left, traj=fin, companion=max(t.companion for t in trs.values()), K=K)
     return out
@@ -187,6 +193,71 @@ def ranking_counts(r):
     diff = np.concatenate([r[(TC, "CISTR")] - r[(TC, "PFR")] for TC in (150.0, 200.0)])
     tdiff = np.concatenate([r[(150.0, k)] - r[(200.0, k)] for k in ("PFR", "CISTR")])
     return int(np.sum(diff > 0)), int(np.sum(tdiff > 0)), diff, tdiff
+
+
+def equal_tau_window(P, C0=C0_DEFAULT, TC=150.0, CH=1.0, T=2000.0, N=3200, lam=8.0, **defects):
+    """Residence times at which the PFR yield equals the CISTR yield, and the largest PFR lead between them.
+
+    Both yields are read at equal residence time: the PFR from one march (``N`` stretched steps to ``T`` min, held at its
+    end value beyond it), the CISTR as the parametric curve (tau(X), Psi(X)) in u = ln(1 - X). Returns the two crossing
+    times (roots of the difference in u, raising unless there are two), the largest PFR lead (bounded maximisation refined
+    from a scan of the whole window) and the time of that lead.
+    """
+    net, _ = network(P, TC, CH, C0, jac="exact", **defects)
+    tr = net.march(M.stretched_grid(T, N, lam))
+    Q = cf.modify(P, C0, **defects)
+    K = cf.kvec(Q, TC, CH)
+    cs = M.Cistr(K["a"], K["b"], lambda t: (K["k1"], K["k2"]), C0)
+
+    def at(u):
+        r = cs.solve(float(u_of_X(u)))
+        return r["tau"], r["psi"]
+
+    def gap(u):
+        t, psi = at(u)
+        return tr.at(np.array([min(t, T)]))[0][3] / C0 - psi
+
+    lo, hi = np.log(1e-4), np.log(1.0 - 0.02)
+    r = find_roots(gap, lo, hi, n_scan=128, xtol=1e-13)
+    if len(r["roots"]) != 2:
+        raise RuntimeError(f"{len(r['roots'])} crossings of the equal-residence-time yields")
+    grid = np.linspace(r["roots"][0], r["roots"][1], 129)
+    k = int(np.argmax([gap(x) for x in grid]))
+    m = minimize_scalar(lambda x: -gap(x), bounds=(grid[max(k - 1, 0)], grid[min(k + 1, 128)]), method="bounded", options=dict(xatol=1e-12))
+    ts = sorted(at(u)[0] for u in r["roots"])
+    return dict(t_lo=float(ts[0]), t_hi=float(ts[1]), gap_max=float(-m.fun), t_gap=float(at(m.x)[0]))
+
+
+def lead_at_X(P, Xs, C0=C0_DEFAULT, TC=150.0, CH=1.0, **defects):
+    """CISTR minus PFR yield at equal conversion, with both residence times and the glucose left (fractions of C0)."""
+    T = 400.0 if TC < 175 else 6.0
+    N = 3200 if TC < 175 else 1600
+    net, _ = network(P, TC, CH, C0, jac="exact", **defects)
+    tr = net.march(M.uniform_grid(T, N))
+    pf = [tr.time_at_X(float(X), 1e-3 * T, T - 1e-3 * T) for X in Xs]
+    cs = cistr_curve(P, Xs, C0, TC, CH, **defects)
+    pfr_psi = np.array([p[1][3] / C0 for p in pf])
+    return dict(lead=cs["psi"] - pfr_psi, tau_pfr=np.array([p[0] for p in pf]), tau_cistr=cs["tau"],
+                glc_pfr=np.array([p[1][1] / C0 for p in pf]), glc_cistr=cs["glc"] / C0)
+
+
+def lead_summary(P, C0=C0_DEFAULT, temps=(150.0, 200.0), **defects):
+    """The stirred tank's lead over the PFR at equal conversion on the 22-point grid at 150 and 200 C (defects applied to both).
+
+    Returns the number of the (temperature, conversion) pairs with a positive lead, the largest lead at 150 C and the
+    leads at X = 0.80 at 150 C (``temps`` must contain 150 C). Used with ``equal_orders=True`` and with the printed orders.
+    """
+    out = {}
+    cnt = 0
+    for TC in temps:
+        d = lead_at_X(P, X_GRID, C0, TC, **defects)
+        cnt += int(np.sum(d["lead"] > 0))
+        out[TC] = d
+    i80 = int(np.argmin(np.abs(X_GRID - 0.80)))
+    d = out[150.0]
+    return dict(count=cnt, max150=float(d["lead"].max()), imax150=int(np.argmax(d["lead"])), lead80=float(d["lead"][i80]),
+                tau_pfr80=float(d["tau_pfr"][i80]), tau_cistr80=float(d["tau_cistr"][i80]),
+                glc_pfr80=float(d["glc_pfr"][i80]), glc_cistr80=float(d["glc_cistr"][i80]), by_T=out)
 
 
 def mono_decreases(P, C0=C0_DEFAULT, **defects):

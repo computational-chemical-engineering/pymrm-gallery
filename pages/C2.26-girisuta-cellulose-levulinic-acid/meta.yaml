@@ -41,7 +41,7 @@ origin_not_consulted:
 
 pymrm_min_version: "3.4.0"
 modules: [closed_form.py, studies.py]
-runtime_seconds: 160
+runtime_seconds: 190
 datasets:
   - girisuta-2007-tables-2-4.csv
   - girisuta-2006-table2.csv
@@ -59,7 +59,7 @@ adds: >
   and the crossover; observed_orders reads the ladders. pymrm adds no capability the problem needs: scipy solve_ivp, brentq and fsolve do all of it, and the check values use them.
 
 agreement: >
-  The rebuilt network from the printed tables reproduces the printed ranking of the reactors at every conversion of the grid. The paper calls ~76 mol % the highest obtainable yield in a CISTR and does not state the conversion behind it; in the rebuilt model the CISTR reaches exactly 76 mol % at X = 99.849 % <!-- claim: a_X76 --> and tau = 13779 <!-- claim: a_tau76 --> min, and its yield keeps rising along the 139-point conversion grid from X = 0.05 to 1 - 1e-6 (no decrease) and is 77.18 % <!-- claim: c_psi_X999 --> at X = 0.999, so on this model 76 mol % is not a maximum.
+  The rebuilt network from the printed tables reproduces the printed ranking of the reactors at every conversion of the grid. The paper states that the yield increases with the conversion and calls ~76 mol % the highest obtainable yield in a CISTR; its Fig. 16a runs into the right-hand edge of the axis at 75 to 78 mol % (our reading; the frame hides its end) and it prints no conversion or residence time for it. The 76 mol % has no stirred-tank experiment behind it: the paper reports batch experiments only. In the rebuilt model the CISTR passes 76 mol % at X = 99.849 % <!-- claim: a_X76 --> and tau = 13779 <!-- claim: a_tau76 --> min and rises on along the 139-point conversion grid from X = 0.05 to 1 - 1e-6 (no decrease) to 77.18 % <!-- claim: c_psi_X999 --> at X = 0.999, so in the rebuilt model 76 mol % is a point on a rising curve and not a maximum in the conversion.
   Digitised points of Fig. 16 are within 1.2 <!-- claim: r3_fig16_dev_points --> points of the rebuilt curves (a reading, no verdict).
 
 caveats: >
