@@ -1425,7 +1425,9 @@ say("- **Eq 59 is the peak of the plug-flow model, not of a real bed.** A fixed-
 # - `characteristics.y_minus(z_r, case)` gives the exit peak of this model after a sudden step
 #   down of the feed temperature (eq 59, corrected), from the new steady state alone: an
 #   irreversible first-order reaction in an adiabatic bed, plug flow, gas and solid at one
-#   temperature, no diffusion resistance in the particles. Within this model use it, not eq 34, for a bed of finite length. When the
+#   temperature, no diffusion resistance in the particles. Within this model use it, not eq 34, for a bed of finite length.
+#   Below a critical feed temperature the limiting peak rises to "unrealistically high values" (p. 239),
+#   and in a long bed so does this function. When the
 #   reactant is consumed to machine precision it raises `ValueError`; there the peak is
 #   `characteristics.yp_eq34(case)`.
 # - **Do not read it as the peak of a real bed.** The peak is a thin spike on the front, and
