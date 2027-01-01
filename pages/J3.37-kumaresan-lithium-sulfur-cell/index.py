@@ -28,7 +28,7 @@
 #
 # **To run the lithium-sulfur cell model of Kumaresan, Mikhaylik and White (2008), read the rate constants and
 # solubility products of its four lithium salts (Table V) in mol/L, not in mol/m³, and keep the printed molar volumes.**
-# At 0.394 A/m² solid Li₂S then starts to form at 0.324 Ah per g of sulfur, as the paper prints, and the discharge ends at
+# At 0.394 A/m² solid Li₂S then starts to form at 0.324 Ah per g of solid sulfur, as the paper prints, and the discharge ends at
 # 1.69 Ah/g, against 1.65 in the paper's figure; in the printed units it stops at 0.22 Ah/g. Only to redraw the paper's curves
 # after the voltage dip (the small minimum between the two flat stretches), take a molar volume of Li₂S 2.75 times the printed
 # one and divide the rate constant of Li₂S by the same factor. This factor is fitted here to the paper's figures, while the
@@ -201,7 +201,8 @@ CV0 = replace(CV, deposit="cathode")  # the same for the 0-D route, deposit in t
 LOAD = M.sulfur_load()
 BOUND = M.solid_bound(M.SOL0_CAT[0], M.V_MOL[0], M.V_MOL[4], dissolved=M.dissolved_sulfur())
 say("The cathode holds <<g:.2f>> g of solid sulfur per m²: at 0.394 A/m² and sixteen electrons per S₈ "
-    "<<h:.1f>> h or <<q:.3f>> Ah/g.", g=LOAD["g"], h=LOAD["hours"], q=LOAD["capacity"])
+    "<<h:.1f>> h or <<q:.3f>> Ah/g. A discharge can go about <<x:.1f>> % beyond this, because the sulfur dissolved at the start is discharged too.",
+    x=100 * M.dissolved_sulfur() / (8 * M.SOL0_CAT[0] / M.V_MOL[0]), g=LOAD["g"], h=LOAD["hours"], q=LOAD["capacity"])
 
 # %% [markdown]
 # ## The data
@@ -471,7 +472,7 @@ say("- **Li₂S.** A between 0.3235 and 0.3245 needs <<k0:.3f>> to <<k1:.3f>> ti
 # %% [markdown]
 # **Two later works** list constants for the same law: Ghaznavi (2015) for this model, and Zhang et al. (2015) for a lumped model
 # with one precipitating solid, "obtained from calibrating the model with measured discharge curves" (manuscript p. 6). Zhang et al. also show a run of the Kumaresan model itself (Fig. 1b, p. 15); its parameters
-# "were taken from Ghaznavi and Chen", not from Table V.
+# "were taken from Ghaznavi and Chen", which was not read here.
 
 # %%
 print("rate constants in m6 mol-2 s-1, solubility products in mol3 m-9")
@@ -492,7 +493,7 @@ say("Sources: Ghaznavi, Table 2.7 (p. 25, all marked assumed) and Fig. 3.22 (p. 
     "So they support the mol/L reading of $k$, and that of $K$(Li₂S) only through Zhang's value and the charging runs. Neither text says that a unit was changed "
     "(pp. 11, 12, 16, 25, 37 and 55 to 58 of the thesis read; both text layers searched). "
     "That the printed digits themselves return the printed points was not found in these two "
-    "works; no literature search was made. **Not read:** Ghaznavi and Chen, parts I to III, J. Power Sources.",
+    "works; no literature search was made. **Not read:** Ghaznavi and Chen, parts I to III, J. Power Sources; Marinescu et al. (2016).",
     b=c["z_thesis_constants_B"], lo=_own.min(), hi=_own.max())
 
 # %% [markdown]
@@ -535,13 +536,13 @@ say("**The bound is <<b:.4f>>; Figs. 4 and 7 end at <<f:.4f>>**, <<r:.2f>> times
     "Each of the six reads is returned by a volume between <<lo:.2f>>e-5 and <<hi:.2f>>e-5 m³/mol (0-D, deposit in the cathode), on average "
     "<<m:.2f>> times the printed value; the page uses 7.6e-5. The first four are one volume "
     "balance. The nearest other volume of Table V, 7.415e-5 of Li₂S₄, is excluded: it gives Li⁺ <<l4:.0f>> against <<li:.0f>> ± <<le:.0f>> mol/m³.\n\n"
-    "**The six reads fix the volume, not $k$.** With 0.1 and 10 times $k$ the six volumes move by at most <<km:.2f>>e-5. The product $kV$, kept as printed in all these runs, "
+    "**The six reads fix the volume, not $k$.** With 0.1 and 10 times $k$ the six volumes move by at most <<km:.2f>>e-5. The product $kV$, kept as printed in the fit itself, "
     "is tested by point B and, more weakly, by $U_{6,avg}$ below.\n\n"
     "**Three further reads.** Point B depends on the product $kV$. The larger volume returns the printed 0.409 only if $k$ is lowered so that $kV$ stays as printed "
     "(<<bv:.4f>>, 1-D <<bw:.4f>>); with the printed $k$ it gives <<nk:.3f>>, farther off than the printed volume (<<bp:.3f>>). So B supports the two settings together, "
     "not the volume alone. The lithium potential $U_{1,avg}$ of Fig. 5 at 1.6 Ah/g is the Li⁺ concentration once more (Eq. 41): "
     "<<u:.4f>> V in the figure, <<uv:.4f>> V in the 1-D model with 7.6e-5 and <<up:.4f>> V with the printed volume. "
-    "The potential $U_{6,avg}$ of S₂²⁻/S²⁻ (Eq. 42), which played no part in the choice, contains the other two ions, S₂²⁻ and S²⁻; S²⁻ depends on Li⁺ through the solubility of Li₂S and, by a few mV, on $k$. "
+    "The potential $U_{6,avg}$ of S₂²⁻/S²⁻ (Eq. 42), which played no part in the choice, contains the other two ions, S₂²⁻ and S²⁻; S²⁻ depends on Li⁺ through the solubility of Li₂S and, weakly, on $k$ (a few mV in this potential). "
     "At 1.5 Ah/g it is <<s:.3f>> V in the figure, <<sv:.3f>> V with the two settings, <<sk:.3f>> V with the larger volume and the printed $k$, and <<sp:.3f>> V with the printed volume (1-D).",
     b=BOUND, f=FIG_SOLID, r=FIG_SOLID / BOUND, g=GH323, lo=V6.min() * 1e5, hi=V6.max() * 1e5, m=RATIO, l4=L4[0], li=TARGETS[0], le=ERRORS[0],
     km=K_MOVE * 1e5, nk=BNK, bv=BV0, bw=BV1, bp=B0, u=read("5", "U1avg", 1.6), uv=u1(RV), up=u1(R1),
@@ -872,7 +873,7 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; {len(M._RUN0)} 0-D and {
 #    (`supersaturation`). For a cell that starts at rest a value far above one excludes a unit; a value below one does not
 #    confirm it. Give concentrations always in mol/m³: `ksp_unit` concerns $K$ only.
 # 2. **Compute the volume that the active material can form** (`solid_bound`; molar volumes per mole of S₈ and of product; add
-#    the sulfur already dissolved with `dissolved`, otherwise the number is no bound; it is in mol of product per m³ of electrode, not per m³ of liquid) and compare it with the solid fraction
+#    the sulfur already dissolved with `dissolved`, otherwise the number is no bound; `dissolved` is in mol of product per m³ of electrode, not per m³ of liquid) and compare it with the solid fraction
 #    in the cathode.
 #
 # `Case` holds the current, the temperature, the precipitation constants and the volume of Li₂S. For a cell with another

@@ -303,7 +303,7 @@ MESSAGE = (
 say(MESSAGE, lo=B["c10_const_states_min"], hi=B["c10_const_states_max"], a=min(OD), b=max(OD), c=B["c7_YY_rms"], k=B["dTap_2bar_rms_K"], miss=B["dTap_SV3200_minus_fig_K"])
 say("The diffusivity is given here as Λ, the pore diffusivity of methane at 1000 K times the ratio of bed to pellet density, over the pellet radius squared; the scan covers Λ from 20 to 500 1/h. "
     "Two ways to fix it do not agree. Where the intrinsic law comes closest to the paper's apparent curve (Λ <<L0:.1f>> to <<L1:.1f>> 1/h, within <<n1:.3f>> % CH₄ rms) the extra catalyst is "
-    "<<m0:+.1f>> to <<m1:+.1f>> %; where the pellet meets the methane measured in run 1 (Λ <<l0:.1f>> to <<l1:,.0f>> 1/h, taken equal at 1.2 and 2 bar) it is <<e0:+.2f>> to <<e1:+.1f>> % (for two of the seven temperature profiles tried, because that of run 1 is not printed, Λ lies above the scanned 500 1/h). "
+    "<<m0:+.1f>> to <<m1:+.1f>> %; where the pellet meets the methane measured in run 1 (Λ <<l0:.1f>> to <<l1:,.0f>> 1/h, taken equal at 1.2 and 2 bar) it is <<e0:+.2f>> to <<e1:+.1f>> % (seven temperature profiles were tried, because that of run 1 is not printed; for two of them Λ lies above the scanned 500 1/h). "
     "The abstract does not say whether its range belongs to the runs or to this bed.",
     L0=B["c12_Lam_min"], L1=B["c12_Lam_max"], n1=B["c12_max"], m0=B["nnfit_excess_min"], m1=B["nnfit_excess_max"], l0=B["run1_Lam_min"], l1=B["run1_Lam_max"],
     e0=B["run1_excess_min"], e1=B["run1_excess_max"])
