@@ -3,7 +3,7 @@ section: J
 catalog_reference: AIChE J 36 (1990)
 priority: P2
 tier: T1
-status: unclaimed
+status: published
 title: "Prince and Blanch (1990): bubble coalescence and break-up rates, and the contact time behind them"
 source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (AICHE J
   36(10) 1485-1499, PAGE = PDF + 1484). ALL EQUATIONS PRINTED; RESULTS AS NUMBERS ONLY THE MEAN RADII 0.24/0.23/0.22 CM AND
@@ -27,5 +27,7 @@ notes: 'DOI confirmed on the document stamp. Eq. 19 as printed gives r/4 for equ
   printed (1e-4 m, p. 1488; 1e-3 cm, p. 1489); the critical Weber number 2.3 is on the radius; Eq. 36 has an extra H_T/L_p.
   Fig. 1: the break-up curve follows with one free scale; the coalescence curve does not follow with it, and the factor on
   the drainage-to-contact ratio that would remove this depends on the partner sizes, which are not printed.
+  Audit 2027-01-01: Eq. 20 does print the contact length, as the bubble radius (p. 1488); open is the radius for two unequal bubbles.
   Optional: Prince and Blanch, AIChE J 36, 1425 (1990), for the salt part.'
-updated: '2026-12-22'
+correction_search: 'Crossref by doi on 1 January 2027 (updated-by, relation, filter=updates): none for 10.1002/aic.690361004. Not found in Crossref is no proof of absence.'
+updated: '2027-01-01'
