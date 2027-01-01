@@ -22,7 +22,7 @@ acquisition:
   estimated_error: >
     printed precision (4 or 5 decimals; Da* 2 to 4 significant digits); entries kept as strings. The paper
     does not state its rounding rule: of the 44 numeric cells of the m, s and Da columns, 21 round to the
-    closed-form value, 20 more equal its truncation, 3 match neither (see d24_PLAN.md R4).
+    closed-form value, 20 more equal its truncation, 3 match neither; 39 equal the cut-off value.
 
 conditions: >
   gamma -> infinity (p. 974: "In each of the numerical examples we have solved Eqs. (3) and (4) with

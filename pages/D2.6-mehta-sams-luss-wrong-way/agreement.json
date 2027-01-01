@@ -523,6 +523,64 @@
       "value": -0.18905218107717314,
       "rtol": 0.001
     },
+    "r7_plug_peak": {
+      "kind": "value",
+      "value": 1.3016515865570055,
+      "rtol": 1e-07
+    },
+    "r7_plug_in_err": {
+      "kind": "bound",
+      "value": 0.37715114312340026,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "the peak without front equations within 1 of its own error estimates of eq 59"
+    },
+    "r7_eq34_in_err": {
+      "kind": "value",
+      "value": 8.037865481741232,
+      "rtol": 0.001
+    },
+    "r7_plug_order": {
+      "kind": "bound",
+      "value": 0.8987416390080466,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory"
+    },
+    "r7_peak_500": {
+      "kind": "value",
+      "value": 1.185760258246377,
+      "rtol": 1e-07
+    },
+    "r7_share_500": {
+      "kind": "value",
+      "value": 0.23611635561752475,
+      "rtol": 1e-06
+    },
+    "r7_peak_1600": {
+      "kind": "value",
+      "value": 1.2036566847227297,
+      "rtol": 1e-07
+    },
+    "r7_share_1600": {
+      "kind": "value",
+      "value": 0.35396846909235025,
+      "rtol": 1e-06
+    },
+    "r7_disp_order_min": {
+      "kind": "bound",
+      "value": 1.0208803193192917,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory"
+    },
+    "r7_disp_order_max": {
+      "kind": "bound",
+      "value": 1.0421689365679527,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory"
+    },
     "v1_13b_vs_dop853": {
       "kind": "bound",
       "value": 6.106226635438361e-14,
@@ -899,10 +957,46 @@
     ],
     "r6_order_min": [
       "R6 read at t = 1.6, not the maximum"
+    ],
+    "r7_plug_peak": [
+      "R7 run without dispersion made at Peclet number 1600",
+      "second level of the R7 ladders at 8/5 of the first cell count, read as a doubling"
+    ],
+    "r7_plug_in_err": [
+      "R7 run without dispersion made at Peclet number 1600"
+    ],
+    "r7_eq34_in_err": [
+      "R7 run without dispersion made at Peclet number 1600",
+      "second level of the R7 ladders at 8/5 of the first cell count, read as a doubling"
+    ],
+    "r7_plug_order": [
+      "second level of the R7 ladders at 8/5 of the first cell count, read as a doubling"
+    ],
+    "r7_peak_500": [
+      "R7 dispersion runs at Peclet numbers 200 and 500, not 500 and 1600",
+      "second level of the R7 ladders at 8/5 of the first cell count, read as a doubling"
+    ],
+    "r7_share_500": [
+      "R7 dispersion runs at Peclet numbers 200 and 500, not 500 and 1600",
+      "second level of the R7 ladders at 8/5 of the first cell count, read as a doubling"
+    ],
+    "r7_peak_1600": [
+      "R7 dispersion runs at Peclet numbers 200 and 500, not 500 and 1600",
+      "second level of the R7 ladders at 8/5 of the first cell count, read as a doubling"
+    ],
+    "r7_share_1600": [
+      "R7 dispersion runs at Peclet numbers 200 and 500, not 500 and 1600",
+      "second level of the R7 ladders at 8/5 of the first cell count, read as a doubling"
+    ],
+    "r7_disp_order_min": [
+      "second level of the R7 ladders at 8/5 of the first cell count, read as a doubling"
+    ],
+    "r7_disp_order_max": [
+      "second level of the R7 ladders at 8/5 of the first cell count, read as a doubling"
     ]
   },
   "rows": {
-    "defined": 19,
-    "recorded": 19
+    "defined": 22,
+    "recorded": 22
   }
 }

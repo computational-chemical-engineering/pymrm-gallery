@@ -23,7 +23,7 @@ reference:
 
 pymrm_min_version: "3.4.0"
 modules: [characteristics.py]
-runtime_seconds: 205
+runtime_seconds: 235
 datasets:
   - mehta-sams-luss-1981-printed.csv
   - check_values.csv
@@ -33,6 +33,7 @@ validation:
   - eq 41 and eqs 39, 40 integrated in theta against eqs 34 and 35; eq 13b against DOP853 of the steady balance
   - a second-order box scheme on the characteristic grid against the closed-form temperatures at three interior points and on the front, with one concentration comparison and an eq 46 residual
   - the front-frame pymrm model on h and dt ladders with observed orders, Richardson extrapolation and a round-off companion
+  - the exit peak on a fixed grid without the front equations (temperature moved one cell per step), extrapolated, against corrected eq 59
   - every non-structural registered claim has a break row that fails it
 
 adds: >
@@ -41,5 +42,6 @@ adds: >
   checks: the bed in the frame of the temperature front (construct_convflux_upwind with
   the moving inflow value through shapes_d, construct_div, NumJac, one pymrm.newton per
   implicit Euler step with the three front ODEs in the same system), the lab-frame
-  contrast model, pymrm.checks.find_roots for every root and pymrm.checks.observed_orders
+  contrast model, the bed with axial heat dispersion, which the paper leaves out and which cuts the
+  exit peak strongly at the condition of Fig. 13 (construct_grad, construct_div), pymrm.checks.find_roots for every root and pymrm.checks.observed_orders
   for every ladder.
