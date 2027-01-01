@@ -390,7 +390,7 @@ say("**K4:** the printed pairs at 65.5 and 63.5 µm require secant slopes of at 
 say("**Seven of eight:** at the printed sizes (65.5 and 63.5 µm as printed) and 0.99 and 1.22 m/s, the page's function "
     "gives values within <<m7:.1f>> % of the printed E cal for every entry except the 14.0 at 30 µm and 1.22 m/s, "
     "with the CHOSEN closure and with the alternative gas. Between the printed 65.5 and 63.5 µm rows the printed "
-    "E would have to rise with size faster than the branchwise cap allows (K4). This holds for sand of 2650 kg/m3 in "
+    "E would have to rise with size faster than the branchwise cap allows (K4). The <<m7:.1f>> % holds for sand of 2650 kg/m3 in "
     "air at 300 K, which Table 2 does not state; at 293 K the largest deviation of the seven is <<m293:.1f>> %, at 445 K "
     "<<m445:.1f>> % (air at 101325 Pa, ideal gas, Sutherland viscosity).",
     m7=R2["t2_seven_max_dev_pct"], m293=S.t2_seven_dev_at_air(PR, C0, 293.0), m445=S.t2_seven_dev_at_air(PR, C0, 445.0))
@@ -859,7 +859,7 @@ say("**Within printed rounding, <<n1:d>> of 6 Table 1 averages agree, the crosso
 # underlying experiments used primarily room-temperature air, and the authors advise care with other gases or
 # temperatures. State the TDH fraction whenever a TDH is quoted. $F_0$ (kg/(m2 s)) comes from eq 6 or a measurement.
 # Eq 6 as printed makes $F_0$ proportional to the column area $A$ (and to $D_B$), and its range is narrower: columns of 0.051 to 0.61 m and 0.12 to
-# 0.9 m/s (Fig. 2). Above the TDH $F_0$ matters only within the chosen tolerance, but the TDH itself depends on it, as $\ln(F_0/F_\infty - 1)/a$. For the chosen batch, the fixed-weight approximation has
+# 0.9 m/s (Fig. 2). Above the TDH $F_0$ matters only within the chosen tolerance, but the TDH itself depends on it, through the term $\ln(F_0/F_\infty - 1)/a$. For the chosen batch, the fixed-weight approximation has
 # a larger time error at 50 % fines than at 5 %. Eq 2 with fixed $W$ is the dilute limit of the varying-weight balance.
 # For equal rates $E$ in all fines cuts, a fines fraction $f$ gives the ratio of the fixed-weight to the exact time to
 # lose 90 % of the fines as $\ln 10/(0.9f + (1-f)\ln 10)$, which depends on the initial $f$ alone (the rest of the bed is not elutriated). With unequal rates the ratio is larger.

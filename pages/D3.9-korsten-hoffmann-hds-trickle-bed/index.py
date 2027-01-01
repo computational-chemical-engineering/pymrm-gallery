@@ -528,7 +528,7 @@ say("The fitted $\\nu_4$ = 9 against the sulfur balance <<nb:.3f>>: it releases 
 # markers at the three legend values are the pymrm Richardson values. The squares are the three measured
 # points of Fig. 8 (p. 1357) and the grey line is the authors' curve there, both read from the page image
 # (reading error and calibration in the sidecar). The comparison with Fig. 8 below takes the printed gas
-# velocity of the standard run (Fig. 4 legend, p. 1353) times $\varphi$/1135, so it uses printed numbers only; the
+# velocity of the standard run (Fig. 4 legend, p. 1353) times $\varphi$/1135, so its gas velocities come from printed numbers only; the
 # authors' curve is drawn at $\varphi$ = 1135 $u_G$ / (the printed $u_G$).
 
 # %%
@@ -583,16 +583,18 @@ say("**Against Fig. 8** (read from the page image, reading error about <<err:.0f
     "<<kd3:.0f>> % (a negative number is below). The authors' own curve in the same figure lies lower than the solution "
     "at each of its <<nc:d>> digitised points, at the curve's own gas velocities: the solution is <<cmin:.1f>> to "
     "<<cmax:.1f>> % above it. The page's solution with that choice does not reproduce the authors' curve, and the "
-    "cause is not known. The level depends on that choice: at the standard run the solution gives <<s2:.0f>> ppm, with the "
-    "68.2 cm at which the curves of Fig. 4a end and the same loading <<b1:.0f>>, with G_L/(WHSV L) at that length <<b2:.0f>> "
-    "and with 160 g of catalyst over the tube <<b3:.0f>> ppm, against <<c2:.0f>> ppm on the authors' curve near that gas "
-    "velocity. With the rate constant <<kup:.0f>> % higher the solution gives <<a1:.0f>>, <<a2:.0f>> and "
+    "cause is not known. The level depends on that choice. At the standard run the solution gives <<s2:.0f>> ppm for the "
+    "printed catalyst section of 66.5 cm (p. 1351) with the loading G_L/(WHSV L) = <<g1:.3f>> g/cm3. A bed of 68.2 cm, where the "
+    "curves of Fig. 4a end, gives <<b1:.0f>> ppm with the same <<g1:.3f>> g/cm3 and <<b2:.0f>> ppm with G_L/(WHSV L) for that "
+    "length (<<g2:.3f>> g/cm3, the same mass of catalyst as in the first bed). The 66.5 cm section with the 160 g of catalyst "
+    "printed on p. 1351 (<<g3:.3f>> g/cm3) gives <<b3:.0f>> ppm. The authors' curve is at <<c2:.0f>> ppm near that gas velocity. With the rate constant <<kup:.0f>> % higher the solution gives <<a1:.0f>>, <<a2:.0f>> and "
     "<<a3:.0f>> ppm at <<u1:.4f>>, <<u2:.4f>> and <<u3:.4f>> cm/s against <<c1:.0f>>, <<c2:.0f>> and <<c3:.0f>> ppm on the "
     "curve, so at a conversion of <<v1:.1f>> to <<v3:.1f>> % a few per cent in the rate constant matter as much as this "
     "difference (p. 1358 says that a small overestimate of the wetting efficiency gives a sulfur conversion that is too high). The measured sulfur falls <<fm:.1f>>-fold from 665 to 2305 Nl/kg, the authors' curve <<fa:.1f>>-fold, the "
     "C reading <<fc:.1f>>-fold and the K reading <<fkk:.1f>>-fold. No threshold is applied: the deviations are stated as "
     "they are.",
     b1=R7["chosen_L682_S_out"], b2=R7["chosen_L682rb_S_out"], b3=R7["chosen_rbz160_S_out"],
+    g1=R1["r6_rbz_GL"], g2=R1["r6_rbz_GL"] * M.L_BED / S.L_FIG4, g3=R1["r6_rbz_160g"],
     err=FIG8_ERR, up=float(PR["uG"]), s1=R5["r5_fig8_S_665"], s2=R5["r5_fig8_S_1135"], s3=R5["r5_fig8_S_2305"],
     m1=FIG8_PPM[665.0], m2=FIG8_PPM[1135.0], m3=FIG8_PPM[2305.0], d1=R5["r5_fig8_dev_665"],
     d2=R5["r5_fig8_dev_1135"], d3=R5["r5_fig8_dev_2305"], k1=_ks[665.0], k2=_ks[1135.0], k3=_ks[2305.0],
@@ -938,7 +940,7 @@ say("**In the model at the standard run, with $\\lambda_4$ read with T in C (CHO
 # `q["inf"] = ("gl4",)`. The dictionary holds values, not correlations: `model_params` is for 370 C, 10 MPa and
 # the pilot $G_L$, and it refuses a changed `T` without `kapp`. For another temperature, pressure or flow also
 # give `uL`, `uG`, `kapp`, `H2`, `H4`, `c10` and the five film coefficients, and for another pressure `p20` as well
-# (the inlet hydrogen pressure, 10 MPa if it is not given). `u_gas_ideal` holds for 370 C and 10 MPa only. A product that inhibits can be limited by its own escape from the liquid:
+# (the inlet hydrogen pressure in MPa; 10 if it is not given). `u_gas_ideal` holds for 370 C and 10 MPa only. A product that inhibits can be limited by its own escape from the liquid:
 # test the gas-liquid transfer of the inhibitor, not only of the reactants (Satterfield's criterion
 # cannot see it). The rate law and its constants should not be imported into C2.9, whose H2S inhibition is a different rate
 # form; eq 41 is empirical and is not G1.5's or G1.8's wetting model. Related: G1.9 (this page), C2.9,
