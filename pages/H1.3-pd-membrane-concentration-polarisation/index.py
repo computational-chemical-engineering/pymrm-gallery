@@ -30,13 +30,13 @@
 # own, with developed flow and without axial diffusion. **The test has a feed of equal parts
 # hydrogen and nitrogen, a permeate at 5 % of the feed pressure, strong polarisation (CPC 0.71
 # at the inlet, by the exact film with this average) and a hydrogen partial-pressure depletion
-# of 5.7 % along the tube. There the exact film solution (nitrogen stagnant) gives the hydrogen
+# of 5.7 % along the tube; there the exact film solution (nitrogen stagnant) with this average gives the hydrogen
 # recovery of the whole tube 0.53 % high, but understates the polarisation at the outlet (CPC
 # 0.72 against 0.80). With the film relation as the paper prints it (Eq. 1 with Eq. 7) the
 # recovery is far too low (-31 %) and the outlet CPC nearly right, the latter only near this
 # composition: with 80 % hydrogen in the feed, at the same flow, membrane and pressures, it is
 # 0.14 too high.** This is no verdict on the maps of the paper, which are for higher Re, nor on
-# its one laminar case, where by the page's estimate the flow is not developed.
+# its laminar test case (Re of about 115), where by the page's estimate the flow is not developed.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -112,8 +112,8 @@ def say(text, **v):
 # membrane purifier" (p. 615), with the Sherwood correlations of Eq. (9). In its section on
 # the maps, at Re of about 2100 to 8000 (Table 4), it says of its CPC calculations that "the results are valid in every position of
 # the separation equipment", given the bulk driving forces, the membrane permeance and the
-# flow there (p. 618); above Re 2100 Eq. (9) contains no length. Its one laminar case is the
-# validation against Peters et al. (Re about 115, Table 5, Fig. 10): there the authors note an
+# flow there (p. 618); above Re 2100 Eq. (9) contains no length. Its one case at low Re (about 115) is the
+# validation against Peters et al. (Table 5, Fig. 10): there the authors note an
 # H2 partial pressure depletion along the module, write that "their permeator cannot be
 # fully considered as a concentrated parameters system", and computed "each point of the
 # model ... as arithmetic mean of the two fluxes evaluated at the inlet and outlet of the
@@ -818,7 +818,8 @@ say("R5: at TC the exact film gives CPC <<e:.5f>>, Eq. (1) with Eq. (6) as print
 #
 # Eq. (10) gives the membrane permeance from the model's own flux and CPC, with the bulk
 # driving force at $x = 0.5$ and the permeate H2 pressure of Table 5. With Sieverts' law, one
-# membrane gives one permeance at every feed pressure; the surface steps of the paper's
+# membrane gives one permeance at every feed pressure; for this case the paper used the permeance obtained from pure H2 permeation tests
+# (pp. 621 to 622). The surface steps of the paper's
 # membrane model (Table 2) are another possible cause of a drop, and the cause is not
 # established here. The model points are means of inlet and outlet
 # fluxes and the experiments used a sweep gas (p. 623), so the permeate H2 pressure is not
@@ -915,7 +916,7 @@ register(M)
 #
 # Every non-structural number registered above has a row that moves it. Each row injects
 # one defect through `Cfg` (a printed entry, a figure read, the model, the discretisation, an
-# assumption or a solver setting) and reruns the parts of the study it reaches. Only finite
+# assumption or a solver setting) and reruns one or more of the parts of the study it reaches. Only finite
 # values are recorded; a part that raises is listed and counted. The control fails nothing. Structural,
 # with no row: the Lévêque and Graetz constants and $Gz^*$, Eq. (7)'s 1 % point, the Lévêque crossing $(2/3)^3$ and the N2 identity.
 
@@ -1040,7 +1041,7 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # %%
 say("The verdict holds for a velocity profile that is already developed where the membrane "
     "begins, and for negligible axial diffusion, which the 2-D equation leaves out. The paper's "
-    "laminar case does not meet this, by the page's estimate (the module length is not printed "
+    "laminar case does not meet this, by the page's estimate, unless the flow develops before the membrane, on which the paper says nothing (the module length is not printed "
     "in the paper, so $L/d$ follows from the printed $Re$ and depletion): at its $Re$ of <<re>> a "
     "depletion of <<a>> to <<b>> % needs $L/d$ of <<l1:.2f>> to <<l2:.2f>>, while the profile "
     "needs about $<<ec>>\\,Re$ = <<dv:.1f>> diameters to develop, and the axial Péclet number "

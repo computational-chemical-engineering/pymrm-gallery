@@ -34,7 +34,7 @@
 #
 # **With equal numbers of all sizes, water at `25 °C`, an eddy wave number of one over the eddy diameter and the
 # dissipation rate of their Eq. 6, one fitted number (the bubbles per size) reproduces seven of the eight break-up
-# points within 4.5 %. With that number and the bubble radius as the contact length (for two unequal bubbles their
+# points within 4.5 %. With that number and the bubble radius as the length in the contact time (for two unequal bubbles their
 # equivalent, mean or larger radius), the coalescence equations give at least 2.39 times the drawn rate at all eight
 # points, for every largest partner bubble (`0.15` to `0.31 cm³`) tested.**
 #
@@ -408,7 +408,7 @@ say("**Two readings that come close in shape and level when the calculation uses
 #
 # The paper predicts mean radii of 0.24 cm at 4.4 cm/s and 0.23 cm at 5.2 cm/s, and measured 0.22 cm at both (p. 1494). The radius of
 # the steady balance depends on the hold-up, which is not printed. The page asks which hold-up each reading needs, and compares it with a working band at 5.2 cm/s, inferred from
-# the plotted rates, the mean bubble volume without salt in Fig. 13 (p. 1495) and the page's break-up calculation (the band is given below the figure). The lower end follows from the figures of the paper alone (two model curves and the measured volume of Fig. 13); the upper end uses the
+# the plotted rates, the mean bubble volume without salt in Fig. 13 (p. 1495) and the page's break-up calculation (the band is given below the figure). The lower end follows from the figures of the paper alone (two model curves and the volume of Fig. 13); the upper end uses the
 # page's own break-up rate per bubble. The largest bubble of the paper's simulation is not printed either. The figure and the first
 # two tables continue the classes to 1.2 cm³ (CHOSEN); the eight classes alone follow after them. The hold-ups and factors $c$ with classes up to 1.2 cm³
 # come from classes of 0.005 cm³; finer classes shift the hold-ups by up to about 0.002 and the factors $c$ by up to about 0.006.
@@ -441,8 +441,8 @@ say("The band at 5.2 cm/s is <<bl:.3f>> to <<bh:.3f>> (rounded to 0.001). Its lo
     "Both lie in the interval that $c = 2$ with shear needs with classes up to 1.2 cm³; with the eight classes alone the first lies in the interval of $c = 2$ with shear and the second in that of $c = 1$ without shear.\n\n"
     "**With classes up to 1.2 cm³, of the four cases, <<n:d>> lie outside the band with their whole interval. The fourth, $c = 2$ with laminar shear, needs <<l2:.3f>> to <<h2:.3f>>: its lower end is "
     "within 0.002 (CHOSEN limit) of the lower edge of the band, so the page does not decide whether it lies inside.** The smallest gap or overlap of any case with the band is <<m:.3f>>.\n\n"
-    "**The count depends on the dissipation rate.** For $c = 1$ without shear the interval starts to touch the band at <<f1:.3f>> times Eq. 6, and its central value enters at <<f2:.3f>> times; the number of cases outside, with the band kept as it is, then falls from <<n:d>> to <<n1:d>>. "
-    "The interval of $c = 2$ with shear leaves the upper edge of the band at <<f3:.3f>> times Eq. 6; with the figures of the paper alone the upper edge is <<bf:.3f>>, and the upper end of that interval, <<h2:.3f>>, stays below it. "
+    "**The count depends on the dissipation rate.** For $c = 1$ without shear the interval starts to touch the band at <<f1:.2f>> times Eq. 6, and its central value enters at <<f2:.2f>> times; the number of cases outside, with the band kept as it is, then falls from <<n:d>> to <<n1:d>>. "
+    "The interval of $c = 2$ with shear leaves the upper edge of the band at <<f3:.2f>> times Eq. 6; with the figures of the paper alone the upper edge is <<bf:.3f>>, and the upper end of that interval, <<h2:.3f>>, stays below it. "
     "With half the printed shear constant the interval of $c = 2$ runs up to <<h:.3f>>.",
     bl=BAND[0], bh=BAND[1], v13=_v13, v6=float(DATA["fig567"].V_bottom_cm3.iloc[7]), l6=B["band6"][0], h6=B["band6"][1], i8=B["x8_inside_fig6"], i12=B["c14_inside_fig6"],
     a=B["band_low"], b=B["band_high"], p=B["r3_phi_ay_5.2"], n=B["c14_outside"], n1=B["c14_outside"] - 1, m=B["c14_margin"], f1=B["flip_c1_edge"], f2=B["flip_c1_enters"], h=B["flip_half_shear_high"],
@@ -451,7 +451,7 @@ assert B["band_high_fig"] > B["c14_need_2_high"]
 assert B["c14_need_2_low"] <= min(B["band_meas_13"], B["band_meas_6"]) and max(B["band_meas_13"], B["band_meas_6"]) <= B["c14_need_2_high"]
 assert B["x8_need_2_shear"][0] <= B["band_meas_13"] <= B["x8_need_2_shear"][2] and B["x8_need_1_none"][0] <= B["band_meas_6"] <= B["x8_need_1_none"][2]
 say("**At the hold-up of Akita and Yoshida, with classes up to 1.2 cm³** (<<p1:.4f>> at 4.4 and <<p2:.4f>> at 5.2 cm/s) the printed radii need $c$ = <<a:.2f>> and <<b:.2f>> with shear, <<lo:.2f>> to <<hi:.2f>> with the rounding, inside the CHOSEN window 1.6 to 2.2. "
-    "Without shear they need <<c:.2f>> and <<d:.2f>>. This verdict rests on their correlation, used for a column size they did not test, and on the dissipation rate: the smallest of these values reaches 1.6 at <<f16:.3f>> times Eq. 6. "
+    "Without shear they need <<c:.2f>> and <<d:.2f>>. This verdict rests on their correlation, used for a column size they did not test, and on the dissipation rate: the smallest of these values reaches 1.6 at <<f16:.2f>> times Eq. 6. "
     "At 1.10 times Eq. 6 the printed radii need <<e1:.2f>> and <<e2:.2f>> with shear, at the base-pressure rate <<e3:.2f>> and <<e4:.2f>>. "
     "At Eq. 6 as printed, the level and the radii with shear give factors near 2. At about 6 % higher dissipation the factor from the level leaves its chosen window; of the radii only the upper rounding edge at 5.2 cm/s does, and the printed radii are still inside at 10 % higher. The factor from the level is then down to 1.5.\n\n"
     "| mean radius, cm | 4.4 cm/s | 5.2 cm/s |\n|---|---|---|\n| printed | 0.24 | 0.23 |\n| c = 1, no shear | <<r1:.4f>> | <<r2:.4f>> |\n| c = 1, shear | <<r3:.4f>> | <<r4:.4f>> |\n"
@@ -586,7 +586,8 @@ say("**Identities, true by construction.** The class scheme conserves the gas vo
 # ### Claims and break table
 #
 # The page registers its claims with their checks. The break table then injects one defect, or one competing reading, at a time through
-# the configuration, and shows which claims fail. A row named "sensitivity" swaps a CHOSEN value of the page for an alternative and is no defect.
+# the configuration, and shows which claims fail. A row named "sensitivity" swaps a CHOSEN value of the page for an alternative and is no defect. In the row with the
+# wave number 1/r_e 55 claims have no value, because no factor or dissipation rate brings the level to the drawn one; they are not counted as failed.
 
 # %%
 V = lambda r: dict(rtol=r)   # noqa: E731
