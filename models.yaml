@@ -10732,6 +10732,37 @@ models:
     data: {tier: 4, method: digitised, status: partial, note: "Figs. 3, 8, 11 and 12 taken from the vector paths; Table II as printed."}
     related: [J3.4, J3.5, J3.17, J3.1]
 
+  - id: J3.37
+    slug: kumaresan-lithium-sulfur-cell
+    title: "Kumaresan, Mikhaylik and White (2008): a lithium-sulfur cell and the units of its precipitation constants"
+    description: >-
+      The one-dimensional model of a lithium-sulfur cell in which sulfur dissolves, is reduced in five steps and
+      precipitates as Li2S. The page finds in which unit the printed precipitation constants return the printed start of
+      precipitation and, closely, the printed maximum of the supersaturation, and which solid volume the published curves
+      correspond to from the voltage dip on.
+    section: J
+    status: planned
+    tier: T2
+    priority: P2
+    structures: [S4, S10, S7]
+    phases: [liquid, solid]
+    predicts:
+      - cell voltage with two plateaus and the dip between them
+      - concentrations of dissolved sulfur, five polysulfide ions and lithium over the discharge
+      - volume fractions of the solids and porosity over separator and cathode
+    pymrm_api: [construct_grad, construct_div, construct_coefficient_matrix, NumJac, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    reference:
+      authors: ["Kumaresan, K.", "Mikhaylik, Y.", "White, R. E."]
+      year: 2008
+      container: "Journal of The Electrochemical Society 155(8) A576-A582"
+      doi: 10.1149/1.2937304
+    also:
+      - {authors: ["Ghaznavi, M."], year: 2015, container: "PhD thesis, University of Waterloo: Continuum Modeling of Two Battery Systems"}
+      - {authors: ["Marinescu, M.", "Zhang, T.", "Offer, G. J."], year: 2016, container: "Physical Chemistry Chemical Physics 18, 584-593", doi: 10.1039/C5CP05755H}
+      - {authors: ["Zhang, T.", "Marinescu, M.", "O'Neill, L.", "Wild, M.", "Offer, G."], year: 2015, container: "Physical Chemistry Chemical Physics 17, 22581-22586", doi: 10.1039/C5CP03566J}
+    data: {tier: 4, method: digitised, status: partial, note: "points of the simulated curves of Figs. 3 to 7; Tables I to V as printed"}
+    related: [J3.4, J3.17, J3.31, J3.36]
+
   - id: J3.31
     slug: lifepo4-shrinking-core-electrode
     title: "Srinivasan and Newman (2004): a LiFePO4 electrode with a shrinking core, and which loss to reduce first"

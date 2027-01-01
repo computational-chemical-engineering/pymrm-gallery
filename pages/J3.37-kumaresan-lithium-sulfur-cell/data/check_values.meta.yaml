@@ -1,0 +1,36 @@
+dataset_id: check-values
+title: "Check values for the closed forms, the 0-D route and the 1-D model"
+status: complete
+source:
+  authors: ["Kumaresan, K.", "Mikhaylik, Y.", "White, R. E."]
+  year: 2008
+  title: "A Mathematical Model for a Lithium-Sulfur Cell"
+  container: "Journal of The Electrochemical Society 155(8), A576-A582"
+  doi: 10.1149/1.2937304
+  access: >
+    The equations and constants are those of the paper (Eqs. 2 to 39, Tables I to V). The values are computed from
+    them by other scripts, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by other scripts, not by the page
+  resolution: "12 significant digits (4 to 5 in the c_ rows); each row's rtol is the agreement the page must reach"
+  operator: >
+    Claude Opus 5.6 (assisted): the plan agent's script j337_check_values.py (numpy and scipy, no pymrm, no page
+    code), 2027-01-01; the c_ rows from a third code, the coordinator's 0-D script j337_coord_check.py.
+  date: 2027-01-01
+  estimated_error: >
+    none beyond floating point for the closed forms; the rtol of the other rows covers the time step and the grid
+conditions: >
+  0.394 A/m2, 298.15 K, the constants as printed with Table V in mol/L unless the row name says otherwise; transport
+  exponent 1.5 in the d_ rows.
+notes: >
+  80 rows, the script's output unchanged. ref_, load_, bound_ and sat_ are closed forms; z_ and c_ are 0-D runs; d_ are
+  1-D finite-volume runs with the same kind of scheme as the page. The author of the page had seen the first of these codes before
+  writing the page's model, so the z_ and d_ rows guard the transcription; they are not a blind check. The row
+  bound_eps_Li2S_with_dissolved counts dissolved S8 only. The rows whose names end in _B, _VB or k_factor_B
+  hold the voltage dip (the minimum of the voltage) or are derived from it, not the largest supersaturation that defines
+  point B in the paper.
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
+  - {name: value, unit: "-", description: "value computed by the other script"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
