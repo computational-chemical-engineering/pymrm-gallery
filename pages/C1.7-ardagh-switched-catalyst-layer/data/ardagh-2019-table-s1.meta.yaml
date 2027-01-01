@@ -1,0 +1,41 @@
+dataset_id: ardagh-2019-table-s1
+title: 'Table S1 of Ardagh, Abdelrahman and Dauenhauer (2019): cycle-averaged turnover frequency against frequency and amplitude'
+status: complete
+provenance_tier:
+  tier: 3
+  note: Supporting information of the article. SIMULATED values of the source's authors, not measurements.
+source:
+  authors: ["Ardagh, M. A.", "Abdelrahman, O. A.", "Dauenhauer, P. J."]
+  year: 2019
+  title: "Principles of Dynamic Heterogeneous Catalysis: Surface Resonance and Turnover Frequency Response"
+  container: "ACS Catalysis 9(8), 6929-6937, Supporting Information, Table S1, p. S24"
+  doi: 10.1021/acscatal.9b01606
+  access: "Supporting information (free of charge), held outside the repository. No PDF and no page image is stored here."
+  licence: "CC BY-NC 4.0 (licence field of the publisher's deposit of the supporting information, acs.figshare.com article 8796383, doi 10.1021/acscatal.9b01606.s001, read 2027-01-01)"
+acquisition:
+  method: table
+  resolution: "as printed: three or four significant digits"
+  procedure: "Text layer of the supporting information, checked cell by cell (165 of 165) against the page image at 300 ppi, by two readers independently."
+  tool: "poppler pdftotext and pdftoppm"
+  operator: "planner and plan checker (Claude Opus, assisted); sidecar brought to the repository schema by the builder"
+  date: 2027-01-01
+  estimated_error: "half a unit of the last printed digit"
+  completeness: "all 15 frequencies and 11 amplitudes of the table"
+conditions: "alpha 0.8, E0 102 kJ/mol, 150 C, 100 bar, 1 % yield of B, B* shifts twice as much as A* (table caption)"
+columns:
+  - {name: log10_frequency_hz, unit: "-", description: "base-10 logarithm of the square-wave frequency in Hz"}
+  - {name: tof_0.0eV, unit: 1/s, description: "time-averaged turnover frequency at amplitude 0.0 eV (unswitched)"}
+  - {name: tof_0.1eV, unit: 1/s, description: "the same at total amplitude 0.1 eV of B*"}
+  - {name: tof_0.2eV, unit: 1/s, description: "0.2 eV"}
+  - {name: tof_0.3eV, unit: 1/s, description: "0.3 eV"}
+  - {name: tof_0.4eV, unit: 1/s, description: "0.4 eV"}
+  - {name: tof_0.5eV, unit: 1/s, description: "0.5 eV"}
+  - {name: tof_0.6eV, unit: 1/s, description: "0.6 eV"}
+  - {name: tof_0.7eV, unit: 1/s, description: "0.7 eV"}
+  - {name: tof_0.8eV, unit: 1/s, description: "0.8 eV"}
+  - {name: tof_0.9eV, unit: 1/s, description: "0.9 eV"}
+  - {name: tof_1.0eV, unit: 1/s, description: "1.0 eV"}
+use: "Scores the periodic solution (R1, R2) and the stopped run (R3)."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is covered by
+  Art. 15n Auteurswet (DSM Art. 3). Attributed to the authors. No code, figure or page image is reproduced.

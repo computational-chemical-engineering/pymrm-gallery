@@ -1,0 +1,31 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (kinetics, periodic state, stopped runs, porous layer)"
+status: complete
+source:
+  authors: ["Ardagh, M. A.", "Abdelrahman, O. A.", "Dauenhauer, P. J."]
+  year: 2019
+  title: "Principles of Dynamic Heterogeneous Catalysis: Surface Resonance and Turnover Frequency Response"
+  container: "ACS Catalysis 9(8), 6929-6937"
+  doi: 10.1021/acscatal.9b01606
+  access: >
+    The kinetics are those of the paper (Eqs. 1 to 12, pp. 6930 to 6935) and its supporting information (pp. S2 to S4). The stopped
+    run is a reading and the porous layer is the page's own step, not the paper's. The values are computed from these equations by a
+    second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "up to 12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script c17_check_values.py (numpy and scipy, the place of the static optimum with mpmath at 50 digits: matrix exponentials, closed first integral of the layer, space-time solve with Richardson extrapolation in space; no pymrm, no page code), 2027-01-01"
+  date: 2027-01-01
+  estimated_error: "none beyond floating point for the closed-form rows; the layer at a finite frequency carries a grid error inside its rtol"
+conditions: >
+  alpha 0.8, amplitude 0.6 eV (-0.10 to +0.50 eV), 99 bar A and 1 bar B at 150 C unless the row name says otherwise. Runs start at 0.02 eV.
+  Layer: De 3e-8 m2/s, porosity 0.4, 71.56 mol sites per m3 (chosen values of the page).
+notes: >
+  76 rows; the script's output, unchanged. Rows table_pass10_*, run2e5_* and implied_cycles_* rest on the reading of R3, and the layer rows
+  at a finite frequency use the same equations and time elements as the page: these guard the transcription only. The plateau_alpha1_* rows
+  use end points rounded to 0.01 eV.
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
