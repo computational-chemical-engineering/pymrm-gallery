@@ -5,7 +5,7 @@ The model of Ardagh, Abdelrahman and Dauenhauer (2019) for a catalyst whose bind
 - **Structures:** `S4` (diffusion in a layer over time), `S1` (surface balances)
 - **Reference:** M. A. Ardagh, O. A. Abdelrahman and P. J. Dauenhauer, ACS Catal. 9(8), 6929-6937 (2019), doi `10.1021/acscatal.9b01606` (journal page = PDF page + 6928), with its supporting information. Later work read for credit: Foley and Razdan, manuscript LLNL-JRNL-826507 (2021) and iScience 27, 109543 (2024); Canavan et al., ACS Catal. 15, 17024-17039 (2025), accepted manuscript; Dauenhauer, arXiv `2511.16701` (2025). Herz, Ind. Eng. Chem. Res. 54, 4095-4102 (2015), was read as an abstract only.
 - **Data:** Table S1 of the supporting information (tier 3): simulated values of the authors, not measurements; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
