@@ -23,15 +23,16 @@
 # **Catalog ID:** `G1.5` · **Structures:** `S3` (pellet moment BVP) + algebraic closures · **Tier:** T1
 #
 # In a trickle bed the liquid wets only part of the outer catalyst surface. Al-Dahhan and Dudukovic (1995)
-# measured that wetted fraction in a bed of spheres and a bed of extrudates, with hexane and nitrogen at 0.31 to
-# 4.93 MPa. At the same liquid rate, raising only the pressure from 0.31 to 3.55 MPa at about 1 cm/s of gas changed it
-# little (the paper: "increases only a little", p. 2385; 1.3 to 4.3 % for the extrudates, with a reading error of
-# 0.5 %), whereas raising the gas velocity to 8.5 cm/s as well raised it by 7.2 to 12.3 % (spheres) and 14.0 to
-# 14.4 % (extrudates); the paper ties both to the pressure drop, which its eq. 9 takes as an input. **At the
-# measured pressure gradients, with n-hexane properties and predictions above 1 set to 1, eq. 9 is within 10 % of all
-# 37 values it was fitted to (mean error 3.32 %, on average -4.46 % for the spheres, eq. 9 too low, and +2.11 % for
-# the extrudates, too high); for another bed expect larger errors: on El-Hisnawi's (1981) data the paper reports 20 % without and
-# 13 % with an estimated pressure drop (p. 2387).** Use eq. 9 with the measured pressure gradient of the bed at hand.
+# measured that wetted fraction with hexane and nitrogen in a bed of spheres and a bed of extrudates, and fitted it
+# with their eq. 9, which needs the pressure drop as an input. At the same liquid rate, raising only the pressure,
+# from 0.31 to 3.55 MPa at about 1 cm/s of gas, changed it by -0.4 % to 4.3 %, inside the experimental
+# error of "below 5%" that the paper states (p. 2386); with the gas velocity raised to 8.5 or 8.75 cm/s as well, it was
+# 7.2 % to 12.3 % (spheres) and 14.0 % to 14.4 % (extrudates) higher than at 0.31 MPa and 1 cm/s.
+# **With the measured pressure drops, n-hexane properties and predictions above 1 set to 1, eq. 9 is within 10 % of all
+# 37 values it was fitted to (mean error 3.32 %; on average -4.46 % for the spheres, too low, and
+# +2.11 % for the extrudates, too high). Expect larger errors on data it was not fitted to: for El-Hisnawi's (1981)
+# data, at atmospheric pressure and with a broad range of liquids, the paper reports a mean error of 20 % without and
+# 13 % with an estimated pressure drop (p. 2387).**
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -179,7 +180,7 @@ def above(x, b):
 # printed digit). The beds are those of Table 4: spheres $d_p$ = 0.152 cm,
 # $\varepsilon_B$ = 0.412; extrudates 0.157 cm x 0.43 cm with the printed
 # $(d_p)_{eq}$ = 0.199 cm, which is the surface-volume diameter $6V_p/S_{ex}$ (V2), and
-# $\varepsilon_B$ = 0.355. Eq. 9 does not depend on $d_p$, so only eq. 1 uses it.
+# $\varepsilon_B$ = 0.355. At the measured $\psi_L$ the particle diameter cancels from eq. 9, so its value matters here only in eq. 1.
 #
 # The paper prints no liquid property; its liquid is "commercial grade hexane". The page
 # takes pure n-hexane at 298 K from the NIST Chemistry WebBook (an external input, in
@@ -831,8 +832,8 @@ print(f"{sum(not k.startswith('_') and not k.endswith('__margin') for k in Mv)} 
 # The opening at the top of the page is typed text: every number in it is checked here against the computed value.
 for _lit, _val in (("7.2", 100 * (Mv["r4_gain_sphere_data_min"] - 1)), ("12.3", 100 * (Mv["r4_gain_sphere_data_max"] - 1)),
                    ("14.0", 100 * (Mv["r4_gain_extrudate_data_min"] - 1)), ("14.4", 100 * (Mv["r4_gain_extrudate_data_max"] - 1)),
-                   ("1.3", 100 * Mv["r4_p4_extrudate_min"]), ("4.3", 100 * Mv["r4_p4_extrudate_max"]),
-                   ("0.5", 100 * Mv["r4_p4_extrudate_sd"]), ("3.32", 100 * Mv["r2_mre_capped_exp"]),
+                   ("0.4", -100 * Mv["r4_p4_sphere_min"]), ("4.3", 100 * Mv["r4_p4_extrudate_max"]),
+                   ("3.32", 100 * Mv["r2_mre_capped_exp"]),
                    ("4.46", -100 * Mv["r4_bias_sphere"]), ("2.11", 100 * Mv["r4_bias_extrudate"])):
     if f"{_val:.{len(_lit.split('.')[1])}f}" != _lit:
         raise ValueError(f"the opening says {_lit}, the computation gives {_val}")
@@ -1002,7 +1003,7 @@ say("The paper attributes the gain from case 2 (0.31 MPa, low gas rate) to case 
     "(p. 2385). At matched $L$ the digitised points give <<pa:pct1>> to <<pb:+pct1>> for spheres (<<pn:d>> points) and "
     "<<qa:+pct1>> to <<qb:+pct1>> for extrudates (<<qn:d>>), with a reading error of up to <<ps:pct1>> on each ratio "
     "(from the reading SDs of both cases and the local slope of case 2): for the spheres the change is of the order of "
-    "that error, for the extrudates it is larger.",
+    "that error, for the extrudates it is larger, but still inside the experimental error of \"below 5%\" that the paper states (p. 2386).",
     sa=Mv["r4_gain_sphere_data_min"] - 1, sb=Mv["r4_gain_sphere_data_max"] - 1, ns=Mv["r4_gain_sphere_n"],
     xa=Mv["r4_gain_extrudate_data_min"] - 1, xb=Mv["r4_gain_extrudate_data_max"] - 1, nx=Mv["r4_gain_extrudate_n"],
     ea=Mv["r4_gain_sphere_eq9_min"] - 1, eb=Mv["r4_gain_sphere_eq9_max"] - 1,
@@ -1186,7 +1187,7 @@ say("**G1.** Route A gives <<ma:pct2>> against \"The mean relative error is 3.7%
     "points at 0.31 MPa but within ±10 % at only <<w:d>> of <<n5:d>>, so \"within the error margin of the correlation "
     "(± 10%)\" (p. 2387) does not hold point by point. **G7.** The pellet moment problem converges at second order "
     "onto 1/15, 1/8 and 1/3 (with film terms); the lines for the reduced variance in Tables 1 and 2 "
-    "hold for half of it, as eq. 3 of Mills and Dudukovic (1981), the source of Table 2, prints them, which cancels in "
+    "hold for half of it (for Table 2 this is eq. 3 of Mills and Dudukovic (1981), its source), which cancels in "
     "eq. 8 only when both variances use the same form. Nothing here tests the tracer "
     "data, the holdup or Holub's model.",
     ma=Mv["r2_mre_capped_exp"], dA=Mv["g1_distance"], g1=Mv["g1_verdict"], bl=Mv["g1_band_lo"], bh=Mv["g1_band_hi"],
@@ -1219,13 +1220,14 @@ say("**G1.** Route A gives <<ma:pct2>> against \"The mean relative error is 3.7%
 #   Table 3 (0.31 to 5.0 MPa, $L$ 0.42 to 2.7 kg/(m² s), hexane and nitrogen, these two
 #   beds; the wetting points cover the part of it shown in Figs 4a and 5a) it reproduces
 #   the paper's own data to the R2 error with the bed bias of R4. These are the data eq. 9
-#   was fitted to. On El-Hisnawi's (1981) data the paper itself reports a mean error of 20 % without
-#   the pressure-drop term and 13 % with an estimated one (p. 2387): expect errors of that
-#   size, not the few per cent of R2, in another bed. The particle size enters only through the
-#   pressure drop, so compute $\psi_L$ for each size before comparing sizes.
+#   was fitted to. On El-Hisnawi's (1981) data, at atmospheric pressure and with a broad range of
+#   liquids, the paper itself reports a mean error of 20 % without the pressure-drop term and 13 % with
+#   an estimated one (p. 2387): expect errors of that size, not the few per cent of R2, outside the data
+#   it was fitted to, another liquid included. The particle size enters only through the
+#   pressure drop, so compute $\psi_L$ for each size before comparing sizes. Whether that size effect is right is not tested here.
 # - If you have measured wetting efficiencies for a new bed, at several liquid rates and at
 #   least two gas flows, fit $\ln\eta = a + n\ln L + m\ln\psi_L$ rather than taking 1/3 and
-#   1/9 at face value: `X = np.column_stack([np.ones(len(L)), np.log(L), np.log(model.psi_l(dpz))])`,
+#   1/9 at face value: `X = np.column_stack([np.ones(len(L)), np.log(L), np.log(model.psi_l(dpz))])` (with `dpz` = $(\Delta P/Z)/(\rho_L g)$, dimensionless),
 #   then `beta, se = model.ols(X, np.log(eta))`, without the points at $\eta$ = 1; the prefactor
 #   is `np.exp(beta[0])`. (`model.design_bed` knows only the two beds of this paper.)
 # - `model.pellet_moment_coef(n, nu, bi)` gives the coefficient of a slab, a long cylinder or a

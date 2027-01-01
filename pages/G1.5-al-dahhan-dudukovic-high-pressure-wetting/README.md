@@ -1,15 +1,16 @@
 # G1.5: Al-Dahhan and Dudukovic (1995), catalyst wetting efficiency at high pressure
 
 In a trickle bed the liquid wets only part of the outer catalyst surface. Al-Dahhan and Dudukovic (1995)
-measured that wetted fraction in a bed of spheres and a bed of extrudates, with hexane and nitrogen at 0.31 to
-4.93 MPa. At the same liquid rate, raising only the pressure from 0.31 to 3.55 MPa at about 1 cm/s of gas changed it
-little (the paper: "increases only a little", p. 2385; 1.3 % <!-- claim: r4_p4_extrudate_min --> to 4.3 % <!-- claim: r4_p4_extrudate_max --> for the extrudates, with a reading error of
-0.5 % <!-- claim: r4_p4_extrudate_sd -->), whereas raising the gas velocity to 8.5 cm/s as well raised it by 7.2 % <!-- claim: r4_gain_sphere_rel_min --> to
-12.3 % <!-- claim: r4_gain_sphere_rel_max --> (spheres) and 14.0 % <!-- claim: r4_gain_extrudate_rel_min --> to 14.4 % <!-- claim: r4_gain_extrudate_rel_max --> (extrudates); the paper ties both to the pressure drop, which its eq. 9 takes as an input. **At the
-measured pressure gradients, with n-hexane properties and predictions above 1 set to 1, eq. 9 is within 10 % of all
-37 <!-- claim: r2_inside_capped_exp --> values it was fitted to (mean error 3.32 % <!-- claim: r2_mre_capped_exp -->, on average -4.46 % <!-- claim: r4_bias_sphere --> for the spheres, eq. 9 too low, and +2.11 % <!-- claim: r4_bias_extrudate --> for
-the extrudates, too high); for another bed expect larger errors: on El-Hisnawi's (1981) data the paper reports "20%" without and
-"13%" with an estimated pressure drop (p. 2387).** Use eq. 9 with the measured pressure gradient of the bed at hand.
+measured that wetted fraction with hexane and nitrogen in a bed of spheres and a bed of extrudates, and fitted it
+with their eq. 9, which needs the pressure drop as an input. At the same liquid rate, raising only the pressure,
+from 0.31 to 3.55 MPa at about 1 cm/s of gas, changed it by -0.4 % <!-- claim: r4_p4_sphere_min --> to 4.3 % <!-- claim: r4_p4_extrudate_max -->, inside the experimental
+error of "below 5%" that the paper states (p. 2386); with the gas velocity raised to 8.5 or 8.75 cm/s as well, it was
+7.2 % <!-- claim: r4_gain_sphere_rel_min --> to 12.3 % <!-- claim: r4_gain_sphere_rel_max --> (spheres) and 14.0 % <!-- claim: r4_gain_extrudate_rel_min --> to 14.4 % <!-- claim: r4_gain_extrudate_rel_max --> (extrudates) higher than at 0.31 MPa and 1 cm/s.
+**With the measured pressure drops, n-hexane properties and predictions above 1 set to 1, eq. 9 is within 10 % of all
+37 <!-- claim: r2_inside_capped_exp --> values it was fitted to (mean error 3.32 % <!-- claim: r2_mre_capped_exp -->; on average -4.46 % <!-- claim: r4_bias_sphere --> for the spheres, too low, and
++2.11 % <!-- claim: r4_bias_extrudate --> for the extrudates, too high). Expect larger errors on data it was not fitted to: for El-Hisnawi's (1981)
+data, at atmospheric pressure and with a broad range of liquids, the paper reports a mean error of 20 % without and
+13 % with an estimated pressure drop (p. 2387).**
 
 M. H. Al-Dahhan and M. P. Dudukovic, "Catalyst wetting efficiency in trickle-bed
 reactors at high pressure", *Chem. Eng. Sci.* **50**(15) 2377-2389 (1995),
@@ -52,7 +53,7 @@ Each CSV has a `.meta.yaml` provenance sidecar beside it.
   Whether the authors capped, and which liquid properties they used, is not printed.
   These are the data eq. 9 was fitted to. On El-Hisnawi's (1981) data the paper itself reports "The mean relative
   error of the developed model for El-Hisnawi's (1981) data is 20%" without the pressure-drop term and "13%" with an
-  estimated one (p. 2387): expect errors of that size in another bed.
+  estimated one (p. 2387). Those data are at atmospheric pressure and cover a broad range of liquids, in a bed the paper calls close to its own: expect errors of that size on data eq. 9 was not fitted to, another liquid included.
 - The error of eq. 9, (predicted - measured)/measured, depends on the bed: -4.46 % <!-- claim: r4_bias_sphere --> for
   the spheres (eq. 9 too low) and +2.11 % <!-- claim: r4_bias_extrudate --> for the extrudates (too high), a split of
   5.1 <!-- claim: r4_bias_z_cases --> standard errors with the nine case means as units. The paper states an
@@ -66,7 +67,7 @@ Each CSV has a `.meta.yaml` provenance sidecar beside it.
   17 <!-- claim: r5_n --> points, and "within the error margin of the correlation (± 10%)" at only
   9 <!-- claim: r5_within10 -->.
 - The lines for the dimensionless variance in Tables 1 and 2 hold for $\sigma^2/(2\mu_1^2)$, as in eq. 3 of Mills and
-  Dudukovic (1981), the source of Table 2, not for the printed $\sigma^2/\mu_1^2$. Used as printed they give
+  Dudukovic (1981), the source of Table 2, not for the printed $\sigma^2/\mu_1^2$ (the last line of Table 1 also lacks the square on its denominator). Used as printed they give
   0.5 <!-- claim: r6_de_recovered_over_true --> of the true effective diffusivity; the ratio in eq. 8 is not affected
   when both diffusivities are found in the same way. (Table 1 is checked against the cylinder coefficient only:
   El-Hisnawi 1981 is not on disk.)
@@ -89,9 +90,8 @@ Each CSV has a `.meta.yaml` provenance sidecar beside it.
 - 2027-01-01: wrote that pellet coefficients of a hollow cylinder or a callable area profile "come from `model.pellet_moment_coef`".
   It takes `nu` = 0, 1 or 2 only (slab, long cylinder, sphere).
 - 2027-01-01: wrote "Table 2 and Table 1 of the paper write the tracer variance without the factor 2". Table 2 prints the
-  right-hand side of eq. 3 of Mills and Dudukovic (1981) for half the dimensionless variance; it is not an error in the
-  diffusivities of the paper, and the 0.5 <!-- claim: r6_de_recovered_over_true --> holds for a reader who uses the printed line with $\sigma^2/\mu_1^2$.
-- 2027-01-01: wrote "it is what shows that Tables 1 and 2 carry" the factor 2. The solve confirms the coefficients
+  right-hand side of eq. 3 of Mills and Dudukovic (1981), which is for half the dimensionless variance. The 0.5 <!-- claim: r6_de_recovered_over_true --> holds for a reader who uses the printed line with $\sigma^2/\mu_1^2$; which form the authors used is not stated.
+- 2027-01-01: wrote of the pymrm solve "it is what shows that Tables 1 and 2 carry those coefficients while dropping the factor 2". The solve confirms the coefficients
   1/15, 1/8 and 1/3; the factor 2 comes from the closed-form variance.
 - 2027-01-01: `models.yaml` listed "Δp, holdup, wetting at pressure" as what the page predicts. The page takes the
   pressure drop as an input and does not cover holdup.
