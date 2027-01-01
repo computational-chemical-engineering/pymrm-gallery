@@ -319,13 +319,25 @@ def audit(pr, ls_re_exponent=0.5, ls_sc_exponent=1.0 / 3.0, alpha1=ALPHA1, press
 
 
 # ---------------------------------------------------------------- the model's parameters
+def _require_kapp_with_T(over):
+    """Refuse a changed temperature without the rate constant at that temperature."""
+    if over.get("T", T_K) == T_K:
+        return
+    if "kapp" not in over:
+        raise ValueError("model_params holds the values of 370 C: for another T give kapp at that temperature "
+                         "(and uL, uG, H2, H4, c10 and the film coefficients) with it")
+
+
 def model_params(pr, lambda4_unit="C", **over):
     """The parameter set of the standard run (cgs; p in MPa) from the printed strings.
 
     Table 2 pilot coefficients, the Fig. 4 legend's u_L and u_G, eq 41's k_app at the pilot G_L,
     rho_b zeta = G_L/(WHSV L) (CHOSEN), Henry coefficients of eqs 27-29, c10 of eq 23 with M1 = M.
-    ``over`` replaces entries (``kLa4=...``, ``K4=...``, ``inf=("gl4",)``).
+    ``over`` replaces entries (``kLa4=...``, ``K4=...``, ``inf=("gl4",)``). The values are those of 370 C,
+    10 MPa and the pilot liquid flow: a changed ``T`` is refused without ``kapp``, because ``T`` alone
+    changes only the gas term of the model.
     """
+    _require_kapp_with_T(over)
     P = {k: float(v) for k, v in pr.items()}
     rho = rho_standing_katz(P["d156"])
     q = dict(uL=P["uL"], uG=P["uG"], L=L_BED, rbz=P["GL_p"] / (WHSV * L_BED),

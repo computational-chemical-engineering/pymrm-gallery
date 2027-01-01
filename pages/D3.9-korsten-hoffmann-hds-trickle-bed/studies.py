@@ -10,6 +10,7 @@ import time
 from dataclasses import dataclass, replace
 
 import numpy as np
+from pymrm.checks import find_roots
 
 import model as M
 
@@ -41,6 +42,7 @@ class Cfg:
     kLa4_scale: float = 1.0
     kLa2_scale: float = 1.0
     kSa2_scale: float = 1.0
+    lambda4_unit: str = "C"             # unit of T in eq 29 (a defect when "K": the reading the page does not choose)
     K4_zero: bool = False               # R4 elasticities with K4 = 0
     nu4_compensate: bool = True         # K7: K4 nu4 held when nu4 = 13.10
     # one route or one study only
@@ -65,7 +67,7 @@ def printed(pr, cfg):
 
 def params(pr, cfg, **over):
     """Model parameters of the standard run under ``cfg`` (route-independent defects only)."""
-    q = M.model_params(printed(pr, cfg))
+    q = M.model_params(printed(pr, cfg), lambda4_unit=cfg.lambda4_unit)
     q.update(K4=q["K4"] * cfg.K4_scale, kapp=q["kapp"] * cfg.kapp_scale, kLa4=q["kLa4"] * cfg.kLa4_scale, kLa2=q["kLa2"] * cfg.kLa2_scale,
              kSa2=q["kSa2"] * cfg.kSa2_scale)
     q.update(over)
@@ -311,9 +313,17 @@ def r4_stoichiometry(pr, cfg=Cfg(), base=None):
 
 
 # ---------------------------------------------------------------- R5: gas/oil ratio
-def r5_gas_oil(pr, cfg=Cfg()):
+def r5_gas_oil(pr, cfg=Cfg(), fig8=None, curve=None):
     """Outlet sulfur at the three gas/oil ratios with the printed coefficients, with H2S at gas-liquid
-    equilibrium and with K4 = 0 (u_G of pure H2 as an ideal gas, CHOSEN)."""
+    equilibrium and with K4 = 0 (u_G of pure H2 as an ideal gas, CHOSEN).
+
+    ``fig8`` maps the gas/oil ratio (Nl/kg) of the measured points of Fig. 8 to their outlet sulfur (ppm);
+    given, the result also holds the printed-coefficient outlet sulfur at those ratios and its relative
+    deviation from the measurement. Their gas velocity is the printed one of the standard run times the
+    ratio over PHI[1] (only printed numbers). ``curve`` is a pair (u_G in cm/s, ppm) of the points of the
+    authors' curve in Fig. 8; given, the result holds the smallest and the largest deviation of the
+    printed-coefficient solution from the curve at the curve's own gas velocities, and the fall of the curve.
+    """
     q = params(pr, cfg)
     gl = float(printed(pr, cfg)["GL_p"])
     m, S, gaps, radau = {}, {}, [], {}
@@ -331,6 +341,24 @@ def r5_gas_oil(pr, cfg=Cfg()):
                 S[(lab, phi)] = s_rich(qp)
             m[f"r5_S_{lab}_{phi:.0f}"] = S[(lab, phi)]
         m[f"r5_ratio_{lab}"] = S[(lab, PHI[0])] / S[(lab, PHI[2])]
+    u_print = q["uG"]                      # the printed gas velocity of the standard run (Table 2)
+    for phi, ppm in (fig8 or {}).items():
+        qp = dict(q, uG=u_print * phi / PHI[1], kLa4=q["kLa4"] * cfg.kLa4_scale_r5_printed)
+        m[f"r5_fig8_S_{phi:.0f}"] = s_rich(qp)
+        m[f"r5_fig8_dev_{phi:.0f}"] = 100.0 * (m[f"r5_fig8_S_{phi:.0f}"] / ppm - 1.0)
+    if fig8:
+        qk = kread_params(pr, cfg, q)
+        ks = {phi: M.s_ivp(dict(qk, uG=u_print * phi / PHI[1])) for phi in fig8}
+        lo, hi = min(fig8), max(fig8)
+        m["fig8_fall_kread"] = ks[lo] / ks[hi]
+        m["fig8_fall_printed"] = m[f"r5_fig8_S_{lo:.0f}"] / m[f"r5_fig8_S_{hi:.0f}"]
+        m["_fig8_kread_S"] = ks
+    if curve is not None:
+        uc, pc = np.asarray(curve[0], float), np.asarray(curve[1], float)
+        sc = np.array([M.s_ivp(dict(q, uG=u_, kLa4=q["kLa4"] * cfg.kLa4_scale_r5_printed)) for u_ in uc])
+        dev = 100.0 * (sc / pc - 1.0)
+        m["r5_curve_dev_min"], m["r5_curve_dev_max"] = float(dev.min()), float(dev.max())
+        m["_curve_S"], m["_curve_dev"] = sc, dev
     m["k12_damping"] = m["r5_ratio_eq"] / m["r5_ratio_printed"]
     m["k12_K4zero_ratio"] = m["r5_ratio_K4zero"]
     if cfg.variant_radau:
@@ -348,7 +376,7 @@ def r5_gas_oil(pr, cfg=Cfg()):
 
 # ---------------------------------------------------------------- R7: the other readings of the bed
 def r7_bed(pr, cfg=Cfg()):
-    """Outlet sulfur and the factor by which removing the H2S gas-liquid resistance lowers it, under the
+    """The wetting factor that equals the H2S-film limit, and the outlet sulfur and the factor by which removing the H2S gas-liquid resistance lowers it, under the
     catalyst loading of 160 g over the tube and under the bed length read from Fig. 4a (second route)."""
     q = params(pr, cfg)
     gl_p = float(printed(pr, cfg)["GL_p"])
@@ -359,6 +387,13 @@ def r7_bed(pr, cfg=Cfg()):
         s0 = M.s_ivp(qq)
         m[f"chosen_{lab}_S_out"] = s0
         m[f"chosen_{lab}_gl4_factor"] = s0 / M.s_ivp(dict(qq, inf=("gl4",)))
+    # the wetting factor at which the outlet equals the outlet with the H2S gas-liquid resistance removed
+    s_target = M.s_ivp(dict(q, inf=("gl4",)))
+    fw0 = q["kapp"] / M.K_IN
+    roots = find_roots(lambda fw: M.s_ivp(dict(q, kapp=M.K_IN * fw)) - s_target, fw0, 1.0, n_scan=16, xtol=1e-10)["roots"]
+    if len(roots) != 1:
+        raise RuntimeError(f"{len(roots)} wetting factors give the outlet of the H2S-film limit")
+    m["k3_fw_equal_gl4"] = float(roots[0])
     return m
 
 

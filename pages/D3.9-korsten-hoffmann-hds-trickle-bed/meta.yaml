@@ -3,7 +3,7 @@
 id: D3.9
 covers: [D3.9, G1.9]
 slug: korsten-hoffmann-hds-trickle-bed
-title: "Hydrotreater trickle bed (Korsten & Hoffmann): the printed coefficients make H2S transfer to the gas the dominant film resistance"
+title: "Hydrotreater trickle bed (Korsten & Hoffmann): in the pilot-reactor model, slow escape of H2S from the oil costs more conversion than any other film"
 section: D
 status: published
 tier: T1
@@ -27,6 +27,7 @@ modules: [studies.py]
 runtime_seconds: 85
 datasets:
   - korsten-1996-printed-tables.csv
+  - korsten-1996-fig8-sulfur.csv
   - check_values.csv
 
 validation:
@@ -47,13 +48,17 @@ adds: >
   capability beyond scipy for this case.
 
 agreement: >
-  The reactor conversion and H2S concentration measurements used for model comparison appear in figures. The page
-  tests the printed inputs and model outputs. The transfer-coefficient checks in Table 2 are consistent with a shared
-  viscosity and packing area when the printed diffusivities are used. In the model at the standard run, H2S
-  transfer from the oil to the gas is by far the largest of the five film resistances under the page's reading of
-  eq 29 (T in C).
+  The page compares the model with Fig. 8 (p. 1357), read from the page image: at the page's reading of eq 29 (T in C) the
+  page's solution with the printed constants is 11 %, 1 % and 52 % above the three measured outlet sulfur points at 665, 1135
+  and 2305 Nl/kg and 10 to 32 % above the authors' own curve in that figure; the cause is not known.
+  The other measured conversions and concentrations appear in figures and are
+  not compared. The transfer-coefficient checks in Table 2 are consistent with a shared viscosity and packing area when the
+  printed diffusivities are used. In the model at the standard run, H2S transfer from the oil to the gas is by far the
+  largest of the five film resistances under the page's reading of eq 29 (T in C).
 
 caveats: >
-  The unit of T in eq 29 is not printed; the page reads C (CHOSEN) and discloses the K reading. The
-  catalyst mass per bed volume, the normal molar volume, the density at 20 C and the gas velocity of the
-  gas/oil sweep are page choices. The reactor calculations cover the standard run, its gas/oil sweep, and sensitivity and limit cases. The gas/oil damping verdict does not hold under the K reading.
+  The unit of T in eq 29 is not printed; the page reads C, the reading that comes near Figs 4a and 8 of the paper in the
+  fall of outlet sulfur with the gas/oil ratio, and discloses the K reading. The catalyst mass per bed volume, the
+  normal molar volume, the density at 20 C and the gas velocity of the gas/oil sweep are page choices. The points of
+  Fig. 8 are digitised with a reading error of a few ppm. The reactor calculations cover the standard run, its gas/oil
+  sweep, and sensitivity and limit cases. The gas/oil damping verdict does not hold under the K reading.

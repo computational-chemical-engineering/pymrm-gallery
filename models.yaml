@@ -6374,20 +6374,17 @@ models:
 
   - id: D3.9
     slug: korsten-hoffmann-hds-trickle-bed
-    title: "Hydrotreater trickle bed (Korsten & Hoffmann): the printed coefficients make H2S transfer to the gas the dominant film resistance"
+    title: "Hydrotreater trickle bed (Korsten & Hoffmann): in the pilot-reactor model, slow escape of H2S from the oil costs more conversion than any other film"
     description: >
-      Korsten and Hoffmann model vacuum gas oil hydrodesulfurization in a pilot trickle bed with gas, liquid and
-      catalyst-surface balances, Henry's law, film mass transfer and Langmuir-Hinshelwood kinetics inhibited by H2S,
-      and print the computed mass-transfer coefficients of their standard run. The page audits that table. With the
-      printed diffusivities, the transfer-coefficient checks give overlapping ranges for the inferred industrial mass
-      velocity, packing area and viscosity. The hydrogen concentration implied by Satterfield's criterion is consistent
-      with the solubility calculated from eq 28. In the standard-run model with T read in C in eq 29, H2S leaving the
-      oil is by far the largest of the five film resistances in its effect on outlet sulfur: the liquid holds many
-      times the equilibrium H2S near its peak, and removing that one gas-liquid resistance lowers the outlet sulfur
-      about sevenfold. Removing either hydrogen film changes it by a few percent at most; Satterfield's criterion
-      tests the liquid-solid hydrogen film. The same resistance damps the gas/oil effect; the sulfur predictions
-      depend on the H2S stoichiometry only through K4 times nu4. The reactor conversion and H2S concentration
-      measurements used for model comparison appear in figures. The page tests the printed inputs and model outputs.
+      In the three-phase model of a pilot hydrotreater, taking away the resistance to H2S transfer from oil to gas lowers
+      the outlet sulfur sevenfold; taking away either hydrogen film lowers it by 2 % at most. Korsten and Hoffmann model
+      vacuum gas oil hydrodesulfurization in a pilot trickle bed with gas, liquid and catalyst-surface balances, Henry's
+      law, film mass transfer and Langmuir-Hinshelwood kinetics inhibited by H2S, and print the mass-transfer coefficients
+      for typical conditions of their pilot plant (Table 2, called the standard run here). The page audits that table,
+      solves the model with T in eq 29 read in C, and compares the outlet sulfur with Fig. 8: the page's solution with the
+      printed constants is 11 %, 1 % and 52 % above the three measured points and 10 to 32 % above the authors' own curve
+      in that figure; the cause is not known. The other measured conversions and concentrations appear in figures and are
+      not compared.
     section: D
     status: published
     page: pages/D3.9-korsten-hoffmann-hds-trickle-bed/
@@ -6407,10 +6404,12 @@ models:
       year: 1996
       container: "AIChE Journal 42(5) 1350-1360"
       doi: 10.1002/aic.690420515
-    data: {tier: 6, method: table, status: complete}
+    data: {tier: 4, method: digitised, status: complete}
     note: >
       One page serves D3.9 and G1.9. Table 1, Table 2, the Fig. 4 legend and the printed constants read from the page
-      images; nothing digitised. The correlations are the paper's printed forms of Goto and Smith, van Krevelen and
+      images; the three measured sulfur points and the authors' curve of Fig. 8 digitised from the page image. With the
+      other printed constants only the C reading of T in eq 29 comes near Figs 4a and 8 in the fall of outlet sulfur with the
+      gas/oil ratio; the unit is not printed. Its solution does not reproduce the authors' curve of Fig. 8. The correlations are the paper's printed forms of Goto and Smith, van Krevelen and
       Krekels, Standing and Katz, Glaso, Tyn and Calus and Riazi and Daubert (as the paper cites them; the originals
       were not consulted). scipy's solve_ivp is the second route; pymrm adds no capability beyond it for this
       co-current initial-value problem.
@@ -7993,9 +7992,8 @@ models:
       doi: 10.1002/aic.690420515
     note: >
       Covered by D3.9, which builds the paper's three-phase model at its standard pilot run and audits Table 2. The
-      paper is a pilot-plant study: its only industrial numbers are the industrial column of Table 2 and the
-      Satterfield criterion (eq 38), both audited on the D3.9 page; no industrial reactor is simulated there or in the
-      paper.
+      paper is a pilot-plant study and simulates no industrial reactor. The page uses its industrial column of
+      Table 2, the Satterfield criterion (eq 38) and its range of industrial wetting efficiency (p. 1357).
     related: [D3.9, G1.8, G1.5, G1.7, G1.1, C2.9]
 
   - id: G1.11

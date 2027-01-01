@@ -1,0 +1,46 @@
+dataset_id: korsten-1996-fig8-sulfur
+title: "Korsten and Hoffmann (1996), Fig. 8: outlet sulfur against superficial gas velocity, three measured points and the authors' curve"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads. The squares are measurements, the line is the authors' model calculation.
+source:
+  authors: ["Korsten, H.", "Hoffmann, U."]
+  year: 1996
+  title: "Three-phase reactor model for hydrotreating in pilot trickle-bed reactors"
+  container: "AIChE Journal 42(5) 1350-1360"
+  doi: 10.1002/aic.690420515
+  pages: "Fig. 8, p. 1357 (PDF page 8)"
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "600 ppi; 1 px is 0.98 ppm in sulfur and 0.0002 cm/s in gas velocity"
+  figure: "Fig. 8 (p. 1357), left sulfur axis, squares and the lower curve 'Sulfur concentration'"
+  tool: poppler pdftoppm and numpy; marker boxes located on the rendered page, their centres read as the midpoints of top and bottom edges; curve centre line read at 13 columns
+  procedure: >
+    Page rendered at 600 ppi. The scan is turned by about 0.008 rad: the frame line of 0 ppm stands at pixel row 1306.5 at column 300 and at
+    1318.5 at column 1796, and the line of 1200 ppm turns with it. The sulfur of each point is therefore calibrated with the two frame lines
+    (0 and 1200 ppm, printed ticks) fitted as straight lines over the whole width, the value being 1200 times the distance to the lower line
+    divided by the distance between the lines at the column of the point. The gas velocity is calibrated in the same way with the left
+    axis (0) and the right axis (0.35 cm/s), both fitted as straight lines over the height. The circles (H2S concentration, right axis) are not read.
+    The curve start (0.0947 cm/s) is the centre of the 665 marker: the marker covers the start of the curve, so the curve value there is the marker value.
+  operator: gallery-fixer (Claude Sonnet 5.5), 2027-01-01
+  date: 2027-01-01
+  estimated_error: "about 6 ppm in sulfur for the marker centres (box edges read to 2 px, marker size 24 ppm, frame-line fit about 1 px), 0.001 cm/s in gas velocity; the curve about 5 ppm"
+conditions: >
+  370 C, 10 MPa, WHSV 0.85 1/h, vacuum gas oil with 20000 ppm sulfur in the feed (legend of the figure). The squares are labelled
+  with the gas/oil ratios 665, 1135 and 2305 Nl H2/kg feed.
+columns:
+  - {name: series, unit: "-", description: "measured (square marker) or authors_curve (model line of the paper)"}
+  - {name: phi_Nl_per_kg, unit: "Nl/kg", description: "gas/oil ratio printed beside the marker; empty for the curve"}
+  - {name: u_G_cm_s, unit: "cm/s", description: "superficial gas velocity read on the abscissa"}
+  - {name: sulfur_ppm, unit: "ppm", description: "outlet sulfur read on the left ordinate"}
+  - {name: read_error_ppm, unit: "ppm", description: "reading error of the sulfur value (box edges to 2 px and the calibration; see estimated_error)"}
+  - {name: px_x, unit: "px", description: "position on the 600 ppi crop"}
+  - {name: px_y, unit: "px", description: "position on the 600 ppi crop"}
+use: >
+  R5: the model's outlet sulfur is compared with the three measured points; the authors' curve is drawn beside it.
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.
