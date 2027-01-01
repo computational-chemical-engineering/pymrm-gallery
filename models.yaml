@@ -7889,7 +7889,7 @@ models:
     priority: P1
     structures: [S3]
     phases: [gas-liquid-solid]
-    predicts: ["Δp, holdup, wetting at pressure"]
+    predicts: ["liquid-catalyst wetting efficiency at pressure, from a given pressure drop"]
     pymrm_api: [construct_grad, construct_div, describe_bc, observed_orders]
     reference:
       authors: ["Al-Dahhan, M. H.", "Dudukovic, M. P."]
