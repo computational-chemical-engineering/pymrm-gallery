@@ -12669,14 +12669,14 @@ models:
 
   - id: H1.3
     slug: pd-membrane-concentration-polarisation
-    title: "Caravella, Barbieri and Drioli (2009): concentration polarisation in Pd membranes, and what a film coefficient misses along a laminar tube"
+    title: "Caravella, Barbieri and Drioli (2009): concentration polarisation in Pd membranes, and a film with a length-averaged coefficient tested against a laminar tube"
     description: >
-      Caravella, Barbieri and Drioli compute a concentration polarisation coefficient from a
-      local film model with a length-averaged Sherwood correlation and read it along a
-      module. The page solves a resolved 2-D laminar Pd-membrane tube (radial diffusion,
-      hydrogen suction, a nonlinear Sieverts wall), its own extension, and tests whether the
-      film describes the loss of driving force along the tube, as a module total and as a
-      local coefficient; it also checks the paper's printed numbers and misprints.
+      The laminar Sherwood correlation that Caravella et al. print is, read with the module
+      length, an average over the tube. A resolved 2-D laminar Pd-membrane tube with a Sieverts
+      wall (developed flow, no axial diffusion), the page's own extension, shows what a film
+      with that average gives for the module total and for the local polarisation, with the
+      exact film and with the film relation the paper prints. The paper's printed numbers and
+      misprints are checked.
     section: H
     status: published
     tier: T1
