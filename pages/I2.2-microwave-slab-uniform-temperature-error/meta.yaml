@@ -1,0 +1,83 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: I2.2
+slug: microwave-slab-uniform-temperature-error
+title: "Kriegsmann (1992): thermal runaway of a microwave-heated ceramic slab, and the error of taking its temperature as uniform"
+section: I
+status: planned
+tier: T2
+priority: P2
+structures: [S3]
+phases: [solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Kriegsmann, G. A."]
+  year: 1992
+  title: "Thermal runaway in microwave heated ceramics: A one-dimensional model"
+  container: "Journal of Applied Physics 71(4), 1960-1966"
+  doi: "10.1063/1.351191"
+  note: >
+    Read from the page images (journal page = PDF page + 1958): Eqs. 2 to 5 and the definitions (p. 1962), Eqs. 7 to 14 (p. 1963),
+    Eq. 15 and the critical powers (p. 1964). No constant of its figures is printed. No PDF and no page image is stored in the repository.
+
+second_source:
+  authors: ["Gupta, N.", "Midha, V.", "Balakotaiah, V.", "Economou, D. J."]
+  year: 1999
+  title: "Bifurcation Analysis of Thermal Runaway in Microwave Heating of Ceramics"
+  container: "Journal of The Electrochemical Society 146(12), 4659-4665"
+  doi: "10.1149/1.1392690"
+  note: "Constants (Table I, p. 4661), the applied power, and the computed curves of Figs. 1, 4, 5, 7 and 8."
+
+origin_not_consulted:
+  - authors: ["Spotz, M. S.", "Skamser, D. J.", "Johnson, D. L."]
+    year: 1995
+    container: "Journal of the American Ceramic Society 78, 1041-1048"
+    doi: "10.1111/j.1151-2916.1995.tb08434.x"
+    note: "Abstract only."
+  - authors: ["Kriegsmann, G. A.", "Varatharajah, P."]
+    year: 1993
+    container: "Ceramic Transactions 36, 221"
+    note: "Cited through Gupta et al. (1999)."
+  - authors: ["Thomas, P. H."]
+    year: 1958
+    container: "Transactions of the Faraday Society 54, 60"
+    doi: "10.1039/tf9585400060"
+    note: "Known by its title only: On the thermal conduction equation for self-heating materials with surface cooling."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 200
+datasets:
+  - gupta-1999-turning-points.csv
+  - gupta-1999-fig4-lower.csv
+  - gupta-1999-fig8.csv
+  - gupta-1999-fig7.csv
+  - check_values.csv
+  - check_values_plancheck.csv
+
+validation:
+  - "every row of two check tables (numpy and scipy, not the page's code) agrees within its rtol before the first result"
+  - "both critical powers at 1 cm against scipy solve_bvp with the turning-point condition as added equations"
+  - "the closed slab of Frank-Kamenetskii with a surface resistance against the full solver"
+  - "the absorbed part of the wave against one minus the reflected and transmitted parts"
+  - "second order on four grids, against the check value and from successive grids"
+  - "each claim has a break row that moves it, except the two counts of slabs"
+
+adds: >
+  Little for the steady problem, which solve_bvp solves as well: construct_grad and construct_div with the face values as external
+  unknowns, and newton with the exact Jacobian. The same residual with one more term gives the run in time.
+
+agreement: >
+  The full model lies within half a drawn line width of the nine lower powers read from Fig. 8, of the four read from Fig. 4, and of six of the eight extremes
+  read from Fig. 4 of Gupta et al. (1999); two maxima are drawn higher, for a reason that was not found;
+  the upper power at 3 cm in Fig. 5 is drawn 1 % higher, 1.6 half line widths. Those points are computed curves,
+  not measurements.
+
+caveats: >
+  Plane wave on one face, equal loss at both faces, constant conductivity, heat-transfer coefficient and permittivity, no melting,
+  no cavity. The constants are those of Table I of Gupta et al., which names no material. At the lower power the 1 cm slab is at
+  about 2200 K. The size of the error belongs to these constants; with little or no radiation the page has slabs for which the uniform model puts the
+  lower power too low, and the correction can make a small error larger.
