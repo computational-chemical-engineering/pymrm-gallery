@@ -68,12 +68,12 @@
       "basis": "chosen",
       "note": "1e4 to 1e11 Hz at 0.6 eV"
     },
-    "step_down": {
+    "largest_fall": {
       "kind": "bound",
-      "value": 2.8203424527535893e-06,
+      "value": 6.003223310457884e-06,
       "max": 1e-05,
       "basis": "chosen",
-      "note": "ten amplitudes, 1e-4 to 1e12 Hz, half decades"
+      "note": "below the highest rate at any lower frequency; ten amplitudes, 1e-4 to 1e12 Hz, half decades"
     },
     "fast_limit_gap": {
       "kind": "bound",
@@ -566,7 +566,7 @@
     "flat_spread": [
       "stopped runs, not the periodic state"
     ],
-    "step_down": [
+    "largest_fall": [
       "stopped runs, not the periodic state"
     ],
     "fast_limit_gap": [

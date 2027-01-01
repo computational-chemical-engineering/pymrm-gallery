@@ -27,8 +27,8 @@
 # **Catalog ID:** `C1.7` · **Structures:** `S4`, `S1` · **Tier:** T1
 #
 # **A catalyst whose hold on its molecules (the binding energy) is switched to and fro fast enough can beat the best steady catalyst: in
-# the well-mixed model of Ardagh et al. (2019), the paper's square wave of 0.6 eV (−0.10 to +0.50 eV) at 1000 Hz or faster makes 108 times as much product per site, and
-# the same wave slower than 0.21 Hz makes less than the steady catalyst. In our periodic solution of their equations the high rate stays level however much
+# our solution of the well-mixed model of Ardagh et al. (2019), the paper's square wave of 0.6 eV (−0.10 to +0.50 eV) at 1000 Hz or faster makes 108 times as much product per site
+# (113 times by the rates that the paper prints), and the same wave slower than 0.21 Hz makes less than the steady catalyst. In our periodic solution of their equations the high rate stays level however much
 # faster the switching gets; their table shows a fall above $10^6$ Hz, and we do not know why the two differ. In a porous catalyst the reactant must also diffuse in: in the layer of 0.5 mm computed here about
 # half of the gain is left, and switching at 10 Hz already gives almost two thirds of what faster switching can give. For fast
 # switching, the part that is left can be estimated with the usual test for diffusion in a catalyst pellet, with the cycle-averaged
@@ -334,20 +334,20 @@ def flat(rate, logs=np.arange(4, 11.01, 0.5)):
     return float(np.ptp(v) / v.max())
 
 
-def step_down(curves):
-    """Largest relative fall between neighbouring frequencies."""
-    return float(max(0.0, -(np.diff(curves) / curves[:, :-1]).min()))
+def largest_fall(curves):
+    """Largest relative fall of a rate below its highest value at any lower frequency."""
+    return float((1 - curves / np.maximum.accumulate(curves, axis=1)).max())
 
 
 FLAT = flat(lambda f: M.periodic_mean(K, WAVE, f))
 FAST_GAP = abs(M.periodic_mean(K, WAVE, 1e11) / LEVEL - 1)
-DOWN = step_down(CURVES)
+DOWN = largest_fall(CURVES)
 F_EVEN = [10.0**find_roots(lambda e, w=w: M.periodic_mean(K, w, 10.0**e) / STATIC - 1, -4, 4)["roots"][0] for w in WAVES]
 say("At 0.6 eV the exact periodic rate is <<a:.2f>> 1/s at $10^3$ Hz and <<b:.2f>> from $10^4$ to $10^{11}$ Hz, **<<g:.0f>> times the volcano top** "
-    "(<<s:.4f>> 1/s; their table gives 29.43 against 0.2609, <<pr:.0f>> times). At the ten amplitudes, in half decades from $10^{-4}$ to $10^{12}$ Hz, no step to a higher frequency lowers the rate by more than "
-    "$10^{-5}$ of its value (here <<d:.1e>>). Slow switching is no gain: below <<f:.2f>> Hz at 0.6 eV the average lies under the volcano top. "
+    "(<<s:.4f>> 1/s; their table gives 29.43 against 0.2609, <<pr:.0f>> times). At the ten amplitudes, in half decades from $10^{-4}$ to $10^{12}$ Hz, the rate never falls by more than "
+    "$10^{-5}$ below its highest value at any lower frequency (here <<d:.1e>> in all, at 1.0 eV, from <<pk:.0e>> Hz to the fast limit). Slow switching is no gain: below <<f:.2f>> Hz at 0.6 eV the average lies under the volcano top. "
     "The table prints 3.078 at $10^7$ and 0.2700 at $10^8$ Hz for this wave.",
-    a=M.periodic_mean(K, WAVE, 1e3), b=LEVEL, g=LEVEL / STATIC, pr=FIVE[1] / FIVE[0], s=STATIC, d=DOWN, f=F_EVEN[5])
+    a=M.periodic_mean(K, WAVE, 1e3), b=LEVEL, g=LEVEL / STATIC, pr=FIVE[1] / FIVE[0], s=STATIC, d=DOWN, pk=10.0**SCAN[CURVES[9].argmax()], f=F_EVEN[5])
 
 # %% [markdown]
 # The paper on the fall: "Above the resonance frequency band, the average turnover frequency decreases before
@@ -712,7 +712,7 @@ MID = (LOG_F >= 0) & (LOG_F <= 2)
 PRINT = ceiling_ratio(TAB[MID], LOG_F[MID])
 OVER = [(AMPS[j], 10 ** LOG_F[MID][i]) for i, j in zip(*np.nonzero(PRINT > 1))]
 say("**Grid.** " + ", ".join(f"{v:.4f}" for v in GRID["values"]) + " 1/s on 20, 40, 80 cells; closed form <<f:.5f>>. Order against the closed form <<a:.3f>> and <<b:.3f>>, from the three grids alone <<s:.3f>>. "
-    "Extrapolated, the layer is within $10^{-4}$ of it (here <<l:.1e>>). **Time.** At 1.0 eV and 30 Hz twice the time elements change the rate by less than $10^{-5}$ (here <<t:.1e>>). "
+    "Extrapolated, the layer is within $10^{-4}$ of it (here <<l:.1e>>). **Time (same solver, refined).** At 1.0 eV and 30 Hz twice the time elements change the rate by less than $10^{-5}$ (here <<t:.1e>>). "
     "**Thin layer:** within $10^{-5}$ of the matrix exponentials (here <<h:.1e>>).", f=FAST, a=GRID["exact"][0], b=GRID["exact"][1], s=GRID["self"], l=GRID["limit"], t=TIME_GAP, h=thin_gap())
 say("**Balance.** Our periodic rates reach at most <<m:.3f>> of the ceiling over ten amplitudes and $10^{-4}$ to $10^{12}$ Hz. In Table S1, <<n:d>> of the 30 cells from 1 to 100 Hz lie above it with our end points, all at <<e:.1f>> eV or more, the largest at <<x:.1f>> times; "
     "<<q>> are among the misses of R1. We have no explanation for them.", m=OWN.max(), n=len(OVER), e=min(a for a, _ in OVER), x=PRINT.max(),
@@ -723,7 +723,7 @@ say("**Balance.** Our periodic rates reach at most <<m:.3f>> of the ceiling over
 #
 # The break table injects one defect or one competing reading at a time and counts the claims that fail. **The verdict rules were set with
 # planning values known**, except the 90 of 100 cells of R1, set before the SI was opened and missed. Rows that exchange one reading for
-# another, and the one that widens the counting, show that a count can move, not that the reading behind it is right.
+# another, and the one that widens the counting, show that a result can move, not that the reading behind it is right.
 
 # %%
 EX = dict(rate=5.0, n_sites=20.0, depth=1e-3, de=1e-7, temp=453.15, pressure=20.0)      # made-up numbers, see Reuse
@@ -731,7 +731,7 @@ Q = {
     "level_cells": R1["level"], "all_cells": R1["all"], "level_low": R1["level_low"], "level_high": R1["level_high"],
     "five_rates": R1["n_five"], "symmetric_best": max(SYM.values()),
     "static_optimum": STATIC, "level_rate": LEVEL, "gain_mixed": LEVEL / STATIC, "f_even": F_EVEN[5],
-    "flat_spread": FLAT, "step_down": DOWN, "fast_limit_gap": FAST_GAP,
+    "flat_spread": FLAT, "largest_fall": DOWN, "fast_limit_gap": FAST_GAP,
     "swing_low": CYC10["rate"][0], "swing_high": CYC10["rate"][1],
     "run_cells": near(RUN["cycles"], N_RUN), "run_n": len(CELLS), "run_median": float(np.median(RUN["cycles"])), "run_odd": ODD["cycles"],
     "run_low": REST.min(), "run_high": REST.max(), "run_cells_002": near(STARTS[0.02]["cycles"], N_RUN), "run_cells_004": near(STARTS[0.04]["cycles"], N_RUN),
@@ -764,7 +764,7 @@ SPEC = {
     "level_low": V(), "level_high": V(), "five_rates": EXACT, "symmetric_best": EXACT,
     "static_optimum": V(1e-6), "level_rate": V(1e-6), "gain_mixed": V(1e-6), "f_even": V(),
     "flat_spread": ("bound", dict(max=1e-3, basis=CH, note="1e4 to 1e11 Hz at 0.6 eV")),
-    "step_down": ("bound", dict(max=1e-5, basis=CH, note="ten amplitudes, 1e-4 to 1e12 Hz, half decades")),
+    "largest_fall": ("bound", dict(max=1e-5, basis=CH, note="below the highest rate at any lower frequency; ten amplitudes, 1e-4 to 1e12 Hz, half decades")),
     "fast_limit_gap": ("bound", dict(max=1e-6, basis="theory", note="periodic rate at 1e11 Hz against averaged constants")),
     "swing_low": V(1e-3), "swing_high": V(1e-3),
     "run_cells": ("bound", dict(min=18, basis=CH, note="of 24 within 20 % of 2e5; rule set with the values known")),
@@ -840,7 +840,7 @@ def text_kinetics():
 def stopped_rates():
     """Runs of 2e5 cycles in place of the periodic state."""
     curve = STOP[:, 5][None]
-    return {"periodic_cells": int(STOP_OK.sum()), "flat_spread": float(np.ptp(curve) / curve.max()), "step_down": step_down(curve),
+    return {"periodic_cells": int(STOP_OK.sum()), "flat_spread": float(np.ptp(curve) / curve.max()), "largest_fall": largest_fall(curve),
             "fast_limit_gap": abs(curve[0, -1] / LEVEL - 1)}
 
 
