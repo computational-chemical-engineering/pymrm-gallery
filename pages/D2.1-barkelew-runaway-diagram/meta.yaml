@@ -23,7 +23,9 @@ datasets:
 validation:
   - the tangency hot spot against the 1.275 their Section 5 states for all S, at a step size Richardson-extrapolated to zero and confirmed by a second pair
   - the ordering claim of Section 5, that tau_m/S = 1/S lies right of the tangency, over 13 values of S
-  - Barkelew's critical inlet partial pressure against the criterion-1 back-integration with the true rate law, 600-700 K, decomposed exactly into a rate-law part and a criterion part
+  - Barkelew's critical inlet partial pressure against the criterion-1 back-integration with the true rate law, 600-700 K, split into a rate-law part and a criterion part (the product is exact, the split holds for that order of the two steps)
+  - the same critical pressure against the second criterion, integrated in the simplified form of their Eq. 18, and against the explicit lower and upper limits of the first criterion (their Eqs. 29 and 28), 600-700 K
+  - Morbidelli and Varma's critical S from their definition of runaway, against the two values they print (their p. 710), and its excess over the tangency at the same N
   - the critical N/S read at tau_m = 1.275 for every S against the tangency, at 25 values of S from 3 to 200
   - the pymrm reduced tube against an adaptive phase-plane quadrature that transcribes the reduced model separately, with the observed order of convergence
   - the pymrm dimensional tube against the marched profiles of their Fig. 3, refined to 16000 cells with a Richardson estimate
@@ -56,9 +58,9 @@ agreement: >
   inlet pressure agrees with the criterion-1 back-integration to 1.767 % mean
   and 4.057 % worst over T_w = 600-700 K, crossing at 644.7 K, with nothing
   fitted; at 625 K that back-integration reproduces their printed 0.01651 atm
-  within its rounding (0.005 %). That disagreement factorises exactly: the exponential rate law
+  within its rounding (0.005 %). That disagreement factorises, the product being exact and the split holding for the order rate law first, then criterion: the exponential rate law
   alone is conservative by 5.05-7.70 %, the tangency criterion alone pushes the
-  other way by 2.82-12.73 %, and the two partly cancel. The pymrm reactor and
+  other way by 2.82-12.73 %, and the two partly cancel. That holds for the first criterion only: against the second criterion, in the simplified form the paper uses, the chart is well above it at the high wall temperatures, and it is above the explicit lower limit of the first criterion throughout; the page prints both. The pymrm reactor and
   the phase-plane quadrature agree to 0.260 % mean at n_zeta = 1600, converging
   at order 0.99 as first-order upwind should.
 
@@ -68,8 +70,9 @@ caveats: >
   reprints his diagram and states the one number it prints about it. The
   definition of his dimensionless temperature is not written out in Section 5; it
   is printed in Froment (1967, Ind. Engng Chem. 59(2) 18, p. 19), reference 3 of
-  that paper. The chart holds for one first-order reaction with the feed at the
-  wall temperature and the exponential rate law; other orders, other feed
+  that paper. The chart holds for one first-order reaction in plug flow, with gas and
+  catalyst at the same temperature, the feed at the wall temperature, the exponential
+  rate law and a tube long enough to contain the hot spot; other orders, other feed
   temperatures and the Arrhenius law move the boundary. No figure was digitised
   into the committed data. Four
   positions were measured off their Fig. 10 as a test of the linearisation that is

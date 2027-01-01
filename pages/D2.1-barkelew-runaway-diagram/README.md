@@ -1,16 +1,19 @@
 # D2.1: Barkelew's runaway diagram
 
 A cooled tubular reactor runs away when the heat it makes outruns the heat the
-wall can take. For plug flow with constant properties, one irreversible first-order
-reaction, a feed at the constant wall temperature and a rate that rises exponentially
-with temperature, the balances contain only two dimensionless groups, *N* (cooling) and *S* (adiabatic
-temperature rise). **Under these conditions one chart holds the runaway boundary
-of every tube, and for the base case computed here, at wall temperatures of 600
-to 700 K, its critical inlet partial pressure of the reactant is within
-4.1 <!-- claim: barkelew_vs_vwf_worst_dev_pct --> % of a criterion that keeps
-the Arrhenius law, the net of two larger differences that partly cancel.** The chart is Barkelew's (1959); this page rebuilds it from a
-paper that reprints it, Van Welsenaere and Froment (1970), which also supplies the
-base case and the criterion.
+wall can take. For plug flow with constant properties, gas and catalyst at the same
+temperature, one irreversible first-order reaction, a feed at the constant wall
+temperature and a rate that rises exponentially with temperature, the balances
+contain only two dimensionless groups, *N* (cooling) and *S* (adiabatic temperature
+rise). **Under these conditions one chart holds the runaway boundary of every tube
+that is long enough to contain the hot spot. For the base case computed here, at wall
+temperatures of 600 to 700 K, its critical inlet partial pressure of the reactant is
+within 4.1 <!-- claim: barkelew_vs_vwf_worst_dev_pct --> % of the first of two
+published criteria that keep the Arrhenius law, the net of two larger differences that
+partly cancel, but up to 22 <!-- claim: chart_vs_crit2_max_dev_pct --> % above the
+second in the simplified form that its authors use.** The chart is Barkelew's (1959);
+this page rebuilds it from a paper that reprints it, Van Welsenaere and Froment (1970),
+which also supplies the base case and both criteria.
 
 - **Structures:** `S2` (plug flow with reaction)
 - **Reference (the origin of the result, NOT consulted):** Barkelew (1959),
@@ -88,14 +91,31 @@ would have read the fall from S = 4 to S = 200 as
 **Barkelew's criterion against Van Welsenaere & Froment's.** Their critical
 inlet pressures agree to **1.767 <!-- claim: barkelew_vs_vwf_mean_dev_pct --> %
 mean, 4.057 <!-- claim: barkelew_vs_vwf_worst_dev_pct --> % worst** over
-T_w = 600–700 K, which is what their *"agree extremely well"* is worth. The two
+T_w = 600–700 K, against their first criterion. The two
 cross at **644.67 <!-- claim: tw_cross_K --> K** (a bracketed root-find): Barkelew
 is more conservative below and less above. At 625 K the criterion-1
 back-integration reproduces their printed 0.01651 atm to within its rounding,
 **below 0.0303 <!-- claim: p0_crit_vwf_vs_printed_pct --> %**.
 
+**The chart against the paper's other references.** Their Fig. 8 draws two criteria
+and the explicit limits of the first. Against their second criterion, integrated in the
+simplified form of their Eq. 18 that the paper uses, the critical inlet pressure of
+the chart differs by -2.1 <!-- claim: chart_vs_crit2_min_dev_pct --> % to
++22.2 <!-- claim: chart_vs_crit2_max_dev_pct --> % over T_w = 600–700 K; with the full
+locus of the inflexion points, which `D2.2` computes, that criterion lies above the
+first. Against the explicit lower limit of the first criterion (their Eq. 29), which
+their Example 1 calls "entirely safe" (p. 1512), the chart allows
++11.0 <!-- claim: chart_vs_lower_limit_min_pct --> % to
++53.3 <!-- claim: chart_vs_lower_limit_max_pct --> % more. Their sentence "Barkelew's
+predictions agree extremely well with these based upon the present methods" (p. 1512)
+covers both criteria; the chart is within 4.1 <!-- claim: barkelew_vs_vwf_worst_dev_pct --> %
+of the first and up to 22.2 <!-- claim: chart_vs_crit2_max_dev_pct --> % above the second in its
+simplified form.
+
 **And the disagreement factorises.** §5's comparison mixes two approximations.
-Computing the intermediate case separates them exactly:
+Computing the intermediate case splits the difference in two; the product is exact,
+and the split holds for the order in which the two steps are taken, the rate law
+first and then the criterion:
 
 | T_w | rate law alone | criterion alone | total |
 |---|---|---|---|
@@ -106,7 +126,7 @@ Computing the intermediate case separates them exactly:
 Opposite signs at all 21 <!-- claim: decomposition_opposite_sign_count --> wall
 temperatures, and the total smaller in magnitude than both components at all
 21 <!-- claim: decomposition_total_smaller_count --> of them. The two errors partly cancel, so for
-this tube the methods agree better than either approximation does alone. Section 5
+this tube the chart agrees with the first criterion better than either approximation does alone. Section 5
 states both directions; Froment (1967, Fig. 2) shows the rate-law part as hot spot against inlet temperature for a similar tube; the page adds both sizes in the critical inlet partial pressure and the partial cancellation.
 
 **pymrm against an independent route.** The finite-volume reactor and an
@@ -118,6 +138,16 @@ their Fig. 3 is 0.86 <!-- claim: tube_dev_n2000_worst_pct --> % below the marche
 hot spot in the steepest case on 2000 cells, and converges onto it under
 refinement: the Richardson value from 8000 and 16000 cells lies
 below 0.05 <!-- claim: tube_richardson_vs_march_K --> K from it.
+
+**Morbidelli and Varma's critical curves are another event.** They call a tube
+critical when the temperature against conversion first gets an inflexion before the hot
+spot (their p. 707), a later point than the tangency. The page reproduces their two
+printed critical values, 14.31 <!-- claim: mv_fig4_critical_S --> (Fig. 4) and
+12.49 <!-- claim: mv_fig5_critical_S --> (Fig. 5), on p. 710, to within the rounding
+of their last digit. At the *N* of the tangency their critical *S* is
+44 <!-- claim: mv_excess_S4_pct --> % higher at S = 4 and
+7 <!-- claim: mv_excess_S16_pct --> % higher at S = 16 (first order, exponential rate
+law).
 
 ## Provenance: tier 6, not experimental
 
@@ -169,7 +199,8 @@ headline number:
    reduced system contains no reference temperature.
 2. **It is nearly blind to the reaction order too.** Second order in the
    reactant leaves it better than the baseline. Over orders 0.5 to 2 the
-   tangency hot spot stays within 1.211 <!-- claim: order_tau_min -->–1.315 <!-- claim: order_tau_max -->,
+   tangency hot spot stays within 1.211 <!-- claim: order_tau_min -->–1.315 <!-- claim: order_tau_max -->
+   for S = 4 to 32,
    so their 1.275 characterises the exponential temperature dependence and
    almost nothing else. The abscissa of the tangency does move, by a factor
    2.24 <!-- claim: order_abscissa_factor_S4 --> at S = 4, so the chart itself is
@@ -225,12 +256,42 @@ part of the page build.
 ## See also
 
 [`D2.2`](../D2.2-van-welsenaere-froment-runaway/) is the other half of the same
-paper, the explicit closed-form criteria in dimensional variables. The two
-pages are two answers to one question and disagree by a few percent in a
-direction that depends on the wall temperature.
+paper, the explicit closed-form criteria in dimensional variables. The two pages
+answer the same question. From 600 to 700 K the critical inlet partial pressure of
+the chart differs from their first criterion, taken by integration, by
+-2.4 <!-- claim: barkelew_vs_vwf_min_dev_pct --> % to
++4.1 <!-- claim: barkelew_vs_vwf_worst_dev_pct --> %, and from their second
+criterion, in the simplified form the paper uses, by
+-2.1 <!-- claim: chart_vs_crit2_min_dev_pct --> % to
++22.2 <!-- claim: chart_vs_crit2_max_dev_pct --> %; with the full locus of the
+inflexion points, which `D2.2` computes, that criterion lies above the first. It is
+11.0 <!-- claim: chart_vs_lower_limit_min_pct --> % to
+53.3 <!-- claim: chart_vs_lower_limit_max_pct --> % above the explicit lower limit of the
+first criterion, which their Example 1 calls entirely safe.
 
 ## Corrections
 
+- 2027-01-02: stated that the chart was within 4.1 <!-- claim: barkelew_vs_vwf_worst_dev_pct --> %
+  of "a criterion that keeps the Arrhenius law". The paper has two such criteria and
+  the 4.1 <!-- claim: barkelew_vs_vwf_worst_dev_pct --> % is against the first; against the second, in
+  the simplified form the paper uses, the chart is up to
+  22.2 <!-- claim: chart_vs_crit2_max_dev_pct --> % above.
+- 2027-01-02: stated that the two pages "disagree by a few percent in a direction that
+  depends on the wall temperature". That holds for the first criterion only: against the
+  second criterion the chart differs by -2.1 <!-- claim: chart_vs_crit2_min_dev_pct --> % to
+  +22.2 <!-- claim: chart_vs_crit2_max_dev_pct --> %, and against the explicit lower
+  limit of the first criterion by +11.0 <!-- claim: chart_vs_lower_limit_min_pct --> % to
+  +53.3 <!-- claim: chart_vs_lower_limit_max_pct --> %.
+- 2027-01-02: stated that "one chart holds the runaway boundary of every tube" for
+  "one irreversible first-order reaction, a feed at the constant wall temperature and a
+  rate that rises exponentially with temperature". The paper's model also has gas and
+  catalyst at the same temperature, and the chart holds for a tube long enough to
+  contain the hot spot.
+- 2027-01-02: offered Morbidelli and Varma's curves as "critical curves for other feed
+  temperatures" beside this chart. Their definition of runaway is an inflexion before the
+  hot spot, a later point than the tangency: at the *N* of the tangency their critical
+  *S* is 44 <!-- claim: mv_excess_S4_pct --> % higher at S = 4 and
+  7 <!-- claim: mv_excess_S16_pct --> % higher at S = 16.
 - 2026-12-23: stated that the exponential rate law is wrong in the unsafe direction.
   It overestimates the rate above T_w, so on its own it predicts runaway too early:
   the critical inlet pressure is -5.05 <!-- claim: rate_law_alone_dev_pct_600K --> %
