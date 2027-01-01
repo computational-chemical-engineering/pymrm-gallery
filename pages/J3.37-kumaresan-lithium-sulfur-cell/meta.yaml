@@ -35,7 +35,7 @@ also_read:
     note: "Accepted manuscript: Table 1 (p. 14) and p. 6."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 211
+runtime_seconds: 250
 datasets:
   - kumaresan2008-figs3-7.csv
   - check_values.csv
@@ -63,5 +63,5 @@ agreement: >
 caveats: >
   Everything compared is a simulated curve of the paper (DIGITISED) or a printed number; no measurement is used. Not found in
   the paper and CHOSEN: temperature, electronic conductivity, cut-off voltage, molar mass of S8, grid. The porosity at the
-  separator/cathode interface is not grid converged at the end of the discharge. The cause of the difference in volume is
-  not established. Ghaznavi and Chen, parts I to III, were not read.
+  separator/cathode interface, and S4^2- next to it, are not grid converged at the end of the discharge. The cause of the difference in volume is
+  not established. Ghaznavi and Chen, parts I to III, and Marinescu et al. (2016) were not read.

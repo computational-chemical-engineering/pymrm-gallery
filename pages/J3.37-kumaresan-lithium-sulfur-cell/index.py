@@ -28,12 +28,12 @@
 #
 # **To run the lithium-sulfur cell model of Kumaresan, Mikhaylik and White (2008), read the rate constants and
 # solubility products of its four lithium salts (Table V) in mol/L, not in mol/m³, and keep the printed molar volumes.**
-# At 0.394 A/m² solid Li₂S then starts to form at 0.324 Ah per g of sulfur, as the paper prints; in the printed units the
-# discharge stops at 0.22 Ah/g, against 1.65 in the paper's figure. To redraw the paper's curves after the voltage dip (the
-# small minimum between the two flat stretches), use a molar volume of Li₂S about 2.75 times the printed one (the printed one is that of
-# the solid) and divide its rate constant by the same factor. With both changes the supersaturation with Li₂S is largest at
-# 0.409 Ah/g, as the paper prints; with the larger volume alone it is not. All comparisons are with the paper's
-# simulations, not with a measured cell.
+# At 0.394 A/m² solid Li₂S then starts to form at 0.324 Ah per g of sulfur, as the paper prints, and the discharge ends at
+# 1.69 Ah/g, against 1.65 in the paper's figure; in the printed units it stops at 0.22 Ah/g. Only to redraw the paper's curves
+# after the voltage dip (the small minimum between the two flat stretches), take a molar volume of Li₂S 2.75 times the printed
+# one and divide the rate constant of Li₂S by the same factor. This factor is fitted here to the paper's figures, while the
+# printed volume is that of the solid; with both changes the discharge ends where the paper's does and the supersaturation with
+# Li₂S is largest at 0.409 Ah/g, as the paper prints. All comparisons are with the paper's simulations, not with a measured cell.
 #
 # A lithium-sulfur cell is a battery in which a lithium sheet dissolves as Li⁺ while, in a porous cathode, solid sulfur
 # dissolves, is reduced in steps to ever shorter sulfur chains, and ends as solid lithium sulfide, Li₂S.
@@ -49,7 +49,7 @@
 # | Li₂S | 2.75e-5 m⁶ mol⁻² s⁻¹ | 3.0e4 mol³ m⁻⁹ | 2.768e-5 |
 #
 # Two settings bring the model close to the published voltage and Li₂S curves (Figs. 4 and 5) instead, within 4 mV and
-# 0.009 in volume fraction at the points read: a molar volume of Li₂S of 7.6e-5 m³/mol (**the larger volume** below) and
+# 0.009 in volume fraction at the points read: a molar volume of Li₂S of 7.6e-5 m³/mol (fitted here, R5; **the larger volume** below) and
 # $k$(Li₂S) = 1.0e-5 m⁶ mol⁻² s⁻¹, so that the product of the two stays as printed. Use them to compare with the paper,
 # not to model a cell. Every run here takes the flux proportional to the porosity to the power 1.5, unless stated.
 
@@ -248,6 +248,8 @@ print(f"check_jacobian at a perturbed state: relative mismatch below 1e-3 (here 
 R1 = run1(C0)  # printed volume
 RV = run1(CV)  # the larger volume
 R25 = run1(replace(CV, transport=2.5))  # Eq. 13 read literally
+R25P = run1(replace(C0, transport=2.5))  # the same with the printed volume
+RK = run1(replace(CV, keep_kv=False))  # the larger volume with the printed k
 R7 = run1(replace(CV, k_factor=factors(li2s2=M.K7B_FIT)))  # curve b of Fig. 7
 print("1-D runs, lowest porosity of the grid and largest shift by the floor:")
 for _n, _o in (("printed volume", R1), ("larger volume", RV), ("larger, m = 2.5", R25), ("larger, faster Li2S2", R7)):
@@ -338,7 +340,7 @@ say("In the printed units all four salts are supersaturated at the start, and th
     "Li₂S alone in its printed unit does not stop it early (<<l:.2f>> Ah/g), but then "
     "there is no point A and no dip.\n\n"
     "The paper itself excludes this start: S₈²⁻, S₆²⁻ and S₄²⁻ form in the first 14 h, and \"these sulfide ions do not precipitate\" (p. A579), and \"there is no precipitation reaction during part I of the discharge\" (p. A581). "
-    "It adds that Li₂S₈ and Li₂S₄ are included \"for illustration purposes\", since all lithium sulfides except Li₂S₂ and Li₂S are \"substantially soluble\" (p. A576). "
+    "It adds that Li₂S₈ and Li₂S₄ are included \"for illustration purposes\", and that \"previous experimental studies indicate\" that all lithium sulfides except Li₂S₂ and Li₂S are \"substantially soluble\" (p. A576). "
     "Eq. 41 is printed without the factor 1000 of Eq. 21, "
     "yet Fig. 5 starts at $U_{1,avg}$ = 0: there, too, the concentration is in mol/L. In mol/m³ it would start at <<u:.3f>> V.",
     e=op.q_end, l=SINGLE[3].q_end, u=M.R * 298.15 / M.F * np.log(M.C_REF[0]))
@@ -376,9 +378,16 @@ VD0 = o0.dip()[1]
 BV0, BV1 = oc.point_b()[0], RV.point_b()[0]
 GAPS = [o.dip()[0] - o.point_b()[0] for o in (o0, R1, oc, RV)]
 _h = [(h, o0.state(hours=h)["c"]) for h in (10, 14)]
-_t = np.linspace(0, op.t_end, 4001)
-_s = 2 * op.sol(_t)[0] + op.sol(_t)[6] - np.log(op.ksp[4])  # ln of the supersaturation with Li2S, units as printed
-AGAIN = float(op.capacity(_t[1:][(_s[:-1] < 0) & (_s[1:] >= 0)][-1]))
+
+
+def saturation(o):
+    """Supersaturation with Li2S after the start: the capacities where it rises through one, and its lowest value."""
+    t = np.linspace(0, o.t_end, 4001)
+    s = 2 * o.sol(t)[0] + o.sol(t)[6] - np.log(o.ksp[4])
+    return [float(o.capacity(x)) for x in t[1:][(s[:-1] < 0) & (s[1:] >= 0)]], float(np.exp(s.min()))
+
+
+AGAIN, LOWEST = saturation(op)[0][-1], saturation(run0(RATE_ONLY))[1]
 print("\nbefore the dip, 0-D against the figures (DIGITISED): Li+, S4^2-, S^2- in mol/m3")
 for h, cc in _h:
     print(f"  {h} h: {cc[0]:.0f} ({read('3a', 'C_Li', h):.0f}), {cc[4]:.0f} ({read('3b', f'C_S4 {h} h', 20):.0f}), "
@@ -387,11 +396,11 @@ say("A is <<a:.4f>> in both routes; the paper prints 0.324. \"Returns\" means wi
     "only <<m:.0e>> and falls by <<t:.1e>> Ah/g per K. The supersaturation is largest at <<b:.4f>> (0-D) and <<b1:.4f>> (1-D) with the printed volume of Li₂S, <<bg:.4f>> below the printed 0.409, "
     "and at <<bv:.4f>> and <<bv1:.4f>> with the larger volume of R5 and $k$ lowered so that $kV$ stays as printed. The voltage dip follows <<g0:.4f>> to <<g1:.4f>> Ah/g later. Of the "
     "four readings only the one with both constants in mol/L returns A and comes within 0.002 of B.\n\n"
-    "In the row \"as printed\" A is \"none\" because the start already lies above $K$(Li₂S); the product falls below $K$ and passes it again at <<again:.3f>> Ah/g. "
-    "B and the dip are \"none\" because that discharge ends before the range searched, 0.25 to 0.55 Ah/g.\n\n"
+    "In the two rows with $K$ as printed A is \"none\" because the start already lies above $K$(Li₂S). In the row \"as printed\" the product falls below $K$ and passes it again at <<again:.3f>> Ah/g; in the other row the supersaturation is never below <<low:.1f>>. "
+    "In the row \"as printed\" B and the dip are \"none\" because that discharge ends before the range searched, 0.25 to 0.55 Ah/g.\n\n"
     "A third number, about 1000 mol/m³ of S₄²⁻ at 14 h (p. A579), agrees neither with Fig. 3b (<<r:.0f>>) nor with the model (<<s:.0f>>).",
     a=A0, b=B0, b1=B1, bg=0.409 - B0, bv=BV0, bv1=BV1, g0=min(GAPS), g1=max(GAPS), m=A0 - 0.3235,
-    t=(run0(Case(temperature=293.15)).point_a() - A0) / 5, r=read("3b", "C_S4 14 h", 20), s=_h[1][1][4], again=AGAIN)
+    t=(run0(Case(temperature=293.15)).point_a() - A0) / 5, r=read("3b", "C_S4 14 h", 20), s=_h[1][1][4], again=AGAIN, low=LOWEST)
 
 # %% [markdown]
 # **Main figure.** Left, the voltage; right, the supersaturation. Dotted: the printed 0.324 (A) and 0.409 (B).
@@ -401,7 +410,7 @@ fig, (ax, as_) = plt.subplots(1, 2, figsize=(10.6, 4.5), gridspec_kw=dict(width_
 _q, _v = op.curve()
 ax.plot(_q, _v, color="C3", lw=2, label=f"units as printed: stops at {op.q_end:.2f} Ah/g")
 ax.plot(R1.q, R1.volt, color="C0", lw=2, label="mol/L, printed volume of Li₂S")
-ax.plot(RV.q, RV.volt, color="C2", lw=1.5, ls="--", label="mol/L, larger volume")
+ax.plot(RV.q, RV.volt, color="C2", lw=1.5, ls="--", label="mol/L, larger volume, k·V as printed")
 _x, _y5 = read("5", "V")
 ax.plot(_x, _y5, "ko", ms=5, label="published curve, Fig. 5 (DIGITISED)")
 _xd, _yd = read("5", "V minimum")[:, 0]
@@ -426,7 +435,7 @@ fig.tight_layout()
 plt.show()
 
 # %% [markdown]
-# ### R4. Points A and B test two constants, both of Li₂S
+# ### R4. Points A and B test K(Li₂S) and the product kV of Li₂S
 #
 # A depends on $K$(Li₂S) and B on the product of $k$(Li₂S) and its molar volume. Which constants return the two printed numbers within their rounding?
 
@@ -461,7 +470,8 @@ say("- **Li₂S.** A between 0.3235 and 0.3245 needs <<k0:.3f>> to <<k1:.3f>> ti
 
 # %% [markdown]
 # **Two later works** list constants for the same law: Ghaznavi (2015) for this model, and Zhang et al. (2015) for a lumped model
-# with one precipitating solid, "obtained from calibrating the model with measured discharge curves" (manuscript p. 6).
+# with one precipitating solid, "obtained from calibrating the model with measured discharge curves" (manuscript p. 6). Zhang et al. also show a run of the Kumaresan model itself (Fig. 1b, p. 15); its parameters
+# "were taken from Ghaznavi and Chen", not from Table V.
 
 # %%
 print("rate constants in m6 mol-2 s-1, solubility products in mol3 m-9")
@@ -499,9 +509,9 @@ ERRORS = np.array([10, 0.003, 0.003, 0.003, 0.002, 0.003])
 V6 = M.volumes_from_reads(CV0, TARGETS)
 V6_ERR = np.array([np.ptp([M.volumes_from_reads(CV0, TARGETS + s * ERRORS)[j] for s in (-1, 1)]) / 2 for j in range(6)])
 _p0, _pv = M.six_reads(run0(replace(C0, deposit="cathode"))), M.six_reads(oc)
-print(f"{'read':24s}{'figure':>9s}{'V printed':>11s}{'V larger':>10s}{'V that returns it, m3/mol':>28s}")
+print(f"{'read':24s}{'figure':>9s}{'printed vol.':>13s}{'larger vol.':>12s}{'volume that returns it, m3/mol':>32s}")
 for n, t, a, b, v, e in zip(M.SIX_READS, TARGETS, _p0, _pv, V6, V6_ERR):
-    print(f"{n:24s}{t:9.4g}{a:11.4g}{b:10.4g}{v:18.3e} +- {e:.0e}")
+    print(f"{n:24s}{t:9.4g}{a:13.4g}{b:12.4g}{v:22.3e} +- {e:.0e}")
 
 
 def u1(o):
@@ -526,16 +536,16 @@ say("**The bound is <<b:.4f>>; Figs. 4 and 7 end at <<f:.4f>>**, <<r:.2f>> times
     "<<m:.2f>> times the printed value; the page uses 7.6e-5. The first four are one volume "
     "balance. The nearest other volume of Table V, 7.415e-5 of Li₂S₄, is excluded: it gives Li⁺ <<l4:.0f>> against <<li:.0f>> ± <<le:.0f>> mol/m³.\n\n"
     "**The six reads fix the volume, not $k$.** With 0.1 and 10 times $k$ the six volumes move by at most <<km:.2f>>e-5. The product $kV$, kept as printed in all these runs, "
-    "is tested by point B only.\n\n"
+    "is tested by point B and, more weakly, by $U_{6,avg}$ below.\n\n"
     "**Three further reads.** Point B depends on the product $kV$. The larger volume returns the printed 0.409 only if $k$ is lowered so that $kV$ stays as printed "
     "(<<bv:.4f>>, 1-D <<bw:.4f>>); with the printed $k$ it gives <<nk:.3f>>, farther off than the printed volume (<<bp:.3f>>). So B supports the two settings together, "
     "not the volume alone. The lithium potential $U_{1,avg}$ of Fig. 5 at 1.6 Ah/g is the Li⁺ concentration once more (Eq. 41): "
     "<<u:.4f>> V in the figure, <<uv:.4f>> V in the 1-D model with 7.6e-5 and <<up:.4f>> V with the printed volume. "
-    "The potential $U_{6,avg}$ of S₂²⁻/S²⁻ (Eq. 42), which played no part in the choice, contains the other two ions, but S²⁻ follows Li⁺ through the solubility of Li₂S. "
-    "At 1.5 Ah/g it is <<s:.3f>> V in the figure, <<sv:.3f>> V with the two settings and <<sp:.3f>> V with the printed volume (1-D).",
+    "The potential $U_{6,avg}$ of S₂²⁻/S²⁻ (Eq. 42), which played no part in the choice, contains the other two ions, S₂²⁻ and S²⁻; S²⁻ depends on Li⁺ through the solubility of Li₂S and, by a few mV, on $k$. "
+    "At 1.5 Ah/g it is <<s:.3f>> V in the figure, <<sv:.3f>> V with the two settings, <<sk:.3f>> V with the larger volume and the printed $k$, and <<sp:.3f>> V with the printed volume (1-D).",
     b=BOUND, f=FIG_SOLID, r=FIG_SOLID / BOUND, g=GH323, lo=V6.min() * 1e5, hi=V6.max() * 1e5, m=RATIO, l4=L4[0], li=TARGETS[0], le=ERRORS[0],
     km=K_MOVE * 1e5, nk=BNK, bv=BV0, bw=BV1, bp=B0, u=read("5", "U1avg", 1.6), uv=u1(RV), up=u1(R1),
-    s=read("5", "U6avg", 1.5), sv=u6(RV), sp=u6(R1))
+    s=read("5", "U6avg", 1.5), sv=u6(RV), sk=u6(RK), sp=u6(R1))
 say("**Which volume is physical?** The printed one: with 45.95 g/mol it is <<d:.2f>> g/cm³, close to the density of the solid in handbooks (not in the paper); 7.6e-5 would be "
     "<<e:.2f>> g/cm³. From sulfur to Li₂S the solid expands by <<x0:.0f>> % with the printed volumes and by <<x1:.0f>> % with 7.6e-5; Ghaznavi's thesis has \"∼ 76%\" (p. 12). "
     "Why the published curves correspond to the larger volume is not established here.",
@@ -608,6 +618,7 @@ def s4_fall(e, x=20.0):
     return float(e["s4"](x) / e["s4"](33.0))
 
 
+P15, P25 = (s4_fall(M.end_profile(o, read("3b", "C_S4 57.7 h", 33))) for o in (R1, R25P))  # printed volume
 E15, E25, F20 = END["m = 1.5"], END["m = 2.5"], s4_fall(None)
 say("**The 0-D route needs to be told where the deposit forms.** Spread over both regions, the larger volume overfills the separator "
     "(porosity <<n:.2f>> at the end). Kept in the cathode, it ends at <<q0:.4f>> Ah/g with <<v0:.4f>> V at 1.5 Ah/g; the 1-D "
@@ -615,11 +626,11 @@ say("**The 0-D route needs to be told where the deposit forms.** Spread over bot
     "interface, and <<k:.3f>> of the cathode. The lowest porosity, next to the interface, falls from <<e:.2f>> to <<e4:.2f>> on 40 cells, so it "
     "is no result; the end moves by less than 1e-4 Ah/g (here <<dq:.0e>>).\n\n"
     "**Inside the cathode the end profile of S₄²⁻ tells the two exponents of the flux apart**, with the printed diffusion coefficients and the larger volume. From 20 to 33 µm it falls by a factor "
-    "<<rf:.2f>> in Fig. 3b, <<r1:.2f>> in the model with $\\varepsilon^{1.5}$ (<<r4:.2f>> on 40 cells) and <<r2:.1f>> with $\\varepsilon^{2.5}$. The limits of this check were chosen after the run. "
+    "<<rf:.2f>> in Fig. 3b, <<r1:.2f>> in the model with $\\varepsilon^{1.5}$ (<<r4:.2f>> on 40 cells) and <<r2:.1f>> with $\\varepsilon^{2.5}$. With the printed volume it is <<p1:.2f>> with $\\varepsilon^{1.5}$ and <<p2:.2f>> with $\\varepsilon^{2.5}$, so this profile decides the exponent only once R5 has fixed the volume. The limits of this check were chosen after the run. "
     "The fall across the interface does not converge and decides nothing: from 0.6 to 33 µm it is <<i1:.0f>> and <<i4:.0f>> on 20 and 40 cells, 99 and 230 on 60 and 80 in a run outside this notebook "
     "(Fig. 3b: <<fi:.0f>>). The value at 12 µm still changes on 80 cells and is not scored. A, B and the end of the discharge do not tell the two apart.",
     n=oV.state()["eps_sep"], q0=oc.q_end, v0=oc.state(1.5)["V"], q1=RV.q_end, v1=float(RV.at(RV.volt, 1.5)), s=RV.sol_sep[-1, 4],
-    k=RV.sol_cat[-1, 4], e=RV.eps_min, e4=RV40.eps_min, dq=abs(RV40.q_end - RV.q_end), rf=F20, r1=s4_fall(E15), r2=s4_fall(E25), r4=s4_fall(E40),
+    k=RV.sol_cat[-1, 4], e=RV.eps_min, e4=RV40.eps_min, dq=abs(RV40.q_end - RV.q_end), rf=F20, r1=s4_fall(E15), r2=s4_fall(E25), r4=s4_fall(E40), p1=P15, p2=P25,
     i1=s4_fall(E15, 0.6), i4=s4_fall(E40, 0.6), fi=s4_fall(None, 0.6))
 
 fig, ax = plt.subplots(figsize=(6.8, 4.0))
@@ -630,7 +641,7 @@ ax.semilogy(_xs, _s4, "ko", ms=5, label="Fig. 3b (DIGITISED)")
 ax.axvline(9, color="0.5", ls=":")
 ax.text(1.0, 4e-4, "separator", color="0.4", fontsize=9)
 ax.text(10.0, 4e-4, "cathode", color="0.4", fontsize=9)
-ax.set(xlabel="distance from the lithium, µm", ylabel="S₄²⁻, mol/m³", ylim=(3e-4, 1), title="End of the discharge")
+ax.set(xlabel="distance from the lithium, µm", ylabel="S₄²⁻, mol/m³", ylim=(3e-4, 1), title="End of the discharge, larger volume of Li₂S")
 ax.legend(fontsize=8.5)
 fig.tight_layout()
 plt.show()
@@ -661,7 +672,7 @@ say("**Fig. 7, faster Li₂S₂.** With the larger volume and the printed 0.05 t
 # %% [markdown]
 # ## Validation
 #
-# Two independent discretisations, 0-D and 1-D, agree on A and B within 0.001 Ah/g. The
+# Two routes that share only the constants and the rate laws, 0-D and 1-D, agree on A and B within 0.001 Ah/g. The
 # 80 numbers of `data/check_values.csv` come from other scripts; the author of the page had seen one of them, so they guard
 # the transcription, not the method.
 
@@ -684,7 +695,7 @@ print(f"  0-D route at the dip: {VD0:.5f} V")
 say("**Balances (identities: they test the coding only).** Sulfur, lithium and the net charge close to less than 1e-9 "
     "relative (here <<s:.0e>>, <<l:.0e>>, <<c:.0e>>).", s=BAL["sulfur"], l=BAL["lithium"], c=BAL["charge"])
 say("**Rules that changed.** The first rule for this page, written before any run, asked that the printed volume return the end within 0.02 Ah/g "
-    "and a Li₂S fraction of 0.77 ± 0.02. Both fail: <<q:.3f>> against <<g:.3f>> Ah/g and <<e:.2f>> against <<f:.2f>>. Point B was first scored on the voltage dip; "
+    "and a Li₂S fraction of 0.77 ± 0.02. Both fail: <<q:.3f>> against <<g:.3f>> Ah/g and <<e:.2f>> against <<f:.2f>>. The larger volume was introduced after that and fitted to the six reads of R5; its limits, like those of the profile check in R6 and of the order of the time scheme, were set with the results known. Point B was first scored on the voltage dip; "
     "after the first run this was changed to the paper's definition, the largest supersaturation.",
     q=R1.q_end, g=read("5", "V end")[0, 0], e=R1.sol_cat[-1, 4], f=FIG_SOLID)
 
@@ -731,6 +742,7 @@ SPEC = [  # name, kind, value, options
     ("c3_B_gap", "value", 0.409 - B0, V(0.1)),
     ("c4_end_as_printed", "bound", op.q_end, dict(max=0.3, basis=CH, note="Ah/g; the published end is 1.654")),
     ("c4_end_as_printed_value", "value", op.q_end, V(5e-3)),
+    ("c4_end_taken", "value", o0.q_end, V(2e-3)),
     ("c4_saturation", "bound", SAT["Li2S"][0], dict(min=10.0, basis=CH, note="Li2S at t = 0, K as printed")),
     ("c5_ksp_low", "bound", WIN["ksp"][0], dict(max=1.0, basis=CH, note="factor on K(Li2S) for A = 0.3235")),
     ("c5_ksp_high", "bound", WIN["ksp"][1], dict(min=1.0, basis=CH, note="factor on K(Li2S) for A = 0.3245")),
@@ -787,13 +799,15 @@ ROWS = {
         "c2_A_1d_gap": abs(run1(KSP3, **SHORT).point_a() - 0.324)},
     "k as printed, K in mol/L": lambda: {
         "c3_B": KP0, "c3_B_gap": 0.409 - KP0, "c3_B_larger_0d_gap": abs(KPV - 0.409), "c3_B_larger": KPV},
-    "larger volume with the printed k": lambda: {"c3_B_larger": BNK, "c3_B_larger_0d_gap": abs(BNK - 0.409)},
+    "larger volume with the printed k": lambda: {"c3_B_larger": BNK, "c3_B_larger_0d_gap": abs(BNK - 0.409),
+        "c19_U6_gap_mV": 1e3 * abs(u6(RK) - read("5", "U6avg", 1.5))},
     "k lowered with the larger volume (k V as printed)": lambda: {"c3_B_larger_printed_k": BV0},
     "1-D marched with backward Euler at tolerance 2e-3": lambda: {
         "c3_B_larger_1d_gap": abs(EULER.point_b()[0] - 0.409), "c12_grid": abs(EULER.point_b()[0] - BV1), "c12_step": abs(EULER.point_b()[0] - BV1)},
     "all four salts in mol/L where the printed unit is under test": lambda: {
         "c4_end_as_printed": o0.q_end, "c4_end_as_printed_value": o0.q_end, "c4_saturation": SAT["Li2S"][1],
         "c15_end_Li2S8": o0.q_end, "c15_end_Li2S4": o0.q_end, "c15_end_Li2S2": o0.q_end},
+    "all four salts in the printed unit": lambda: {"c4_end_taken": op.q_end},
     "sensitivity: windows at 303.15 K": lambda: {"c5_ksp_low": M.windows(WARM)["ksp"][0]},
     "sensitivity: windows at 293.15 K": lambda: {"c5_ksp_high": M.windows(COLD)["ksp"][1]},
     "initial Li2S 1e-8": lambda: {"c5_k_low": M.windows(replace(CV0, seed=1e-8))["k"][0]},
@@ -833,7 +847,7 @@ for row, f in ROWS.items():
     hits = [(n, x, claims.breaks(row, n, x)) for n, x in f().items()]
     print(f"{row:62s} " + "; ".join(f"{n}: {x:.4g}{'' if ok else ' (not caught)'}" for n, x, ok in hits))
 # the numbers typed in the opening and the README
-for literal, name in (("0.324", "c2_A"), ("0.409", "c3_B_larger"), ("0.407", "c3_B"), ("0.22", "c4_end_as_printed_value"),
+for literal, name in (("0.324", "c2_A"), ("0.409", "c3_B_larger"), ("0.407", "c3_B"), ("0.22", "c4_end_as_printed_value"), ("1.69", "c4_end_taken"),
                       ("2.75", "c6_volume_ratio"), ("below 4", "c18_V_misfit_mV"), ("below 0.009", "c18_solid_misfit")):
     claims.says(literal, name)
 print(f"\nrun time (here {time.time() - T_START:.0f} s; {len(M._RUN0)} 0-D and {len(M._RUN1)} 1-D runs)")
@@ -848,7 +862,9 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; {len(M._RUN0)} 0-D and {
 # The 1-D model: fifteen coupled fields per cell, migration, five solids that change the porosity, and one Newton system per time
 # step. It calculates **where** the deposit forms and is needed for the profiles of Figs. 3b and 3c. The unit, points A and
 # B, the volume and the end of the discharge also follow from a 0-D scipy script that is told that the deposit forms in the
-# cathode.
+# cathode. That mass transport hardly changes the predictions of this model is in Zhang et al. (2015, manuscript p. 3), who cite
+# Ghaznavi and Chen for it: "mass transport does not have a significant impact on predictions of the Kumaresan model unless ionic
+# diffusion coefficients are reduced by more than an order of magnitude".
 #
 # ## Reuse
 #
@@ -856,7 +872,7 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; {len(M._RUN0)} 0-D and {
 #    (`supersaturation`). For a cell that starts at rest a value far above one excludes a unit; a value below one does not
 #    confirm it. Give concentrations always in mol/m³: `ksp_unit` concerns $K$ only.
 # 2. **Compute the volume that the active material can form** (`solid_bound`; molar volumes per mole of S₈ and of product; add
-#    the sulfur already dissolved with `dissolved`, otherwise the number is no bound) and compare it with the solid fraction
+#    the sulfur already dissolved with `dissolved`, otherwise the number is no bound; it is in mol of product per m³ of electrode, not per m³ of liquid) and compare it with the solid fraction
 #    in the cathode.
 #
 # `Case` holds the current, the temperature, the precipitation constants and the volume of Li₂S. For a cell with another

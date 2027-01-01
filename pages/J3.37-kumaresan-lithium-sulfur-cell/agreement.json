@@ -81,6 +81,11 @@
       "value": 0.21508638710271769,
       "rtol": 0.005
     },
+    "c4_end_taken": {
+      "kind": "value",
+      "value": 1.6913182183959927,
+      "rtol": 0.002
+    },
     "c4_saturation": {
       "kind": "bound",
       "value": 27.614235079458624,
@@ -358,6 +363,9 @@
     "c4_end_as_printed_value": [
       "0.22"
     ],
+    "c4_end_taken": [
+      "1.69"
+    ],
     "c6_volume_ratio": [
       "2.75"
     ],
@@ -395,6 +403,10 @@
       "k as printed, K in mol/L",
       "larger volume with the printed k"
     ],
+    "c19_U6_gap_mV": [
+      "larger volume with the printed k",
+      "sensitivity: the other molar volume"
+    ],
     "c3_B_larger_printed_k": [
       "k lowered with the larger volume (k V as printed)"
     ],
@@ -424,6 +436,9 @@
     ],
     "c15_end_Li2S2": [
       "all four salts in mol/L where the printed unit is under test"
+    ],
+    "c4_end_taken": [
+      "all four salts in the printed unit"
     ],
     "c5_ksp_low": [
       "sensitivity: windows at 303.15 K"
@@ -482,9 +497,6 @@
     "c16_U1_gap_mV": [
       "sensitivity: the other molar volume"
     ],
-    "c19_U6_gap_mV": [
-      "sensitivity: the other molar volume"
-    ],
     "c8_fall_gap_0d_mV": [
       "no loss of area, xi = 0"
     ],
@@ -526,7 +538,7 @@
     ]
   },
   "rows": {
-    "defined": 26,
-    "recorded": 26
+    "defined": 27,
+    "recorded": 27
   }
 }
