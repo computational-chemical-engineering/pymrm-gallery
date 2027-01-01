@@ -1236,7 +1236,7 @@ ROW = "made-up slab: corrected with convection only"
 claims.define_rows([ROW])
 conv_left = [(1 + truth[k].excess) / (1 + float(mine.biot(truth[k].v, "convection")) / 3) - 1 for k in KEYS]
 claims.breaks(ROW, "example_left", max(map(abs, conv_left)))
-claims.breaks(ROW, "example_excess_lower", conv_left[1])
+claims.breaks(ROW, "example_excess_lower", conv_left[1]);
 
 # %%
 every = ([c for k in KEYS for c in scan.known[k].values()] + [pair[k] for pair in solved.values() for k in KEYS])
