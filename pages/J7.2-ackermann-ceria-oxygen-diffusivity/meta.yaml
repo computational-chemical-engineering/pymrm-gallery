@@ -1,0 +1,83 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J7.2
+slug: ackermann-ceria-oxygen-diffusivity
+title: "Ackermann et al. (2014): an oxygen diffusivity of ceria fitted to one cylinder, tested on a 1 mm pellet"
+section: J
+status: published
+tier: T2
+priority: P1
+structures: [S6, S4]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Ackermann, S.", "Scheffe, J. R.", "Steinfeld, A."]
+  year: 2014
+  title: "Diffusion of Oxygen in Ceria at Elevated Temperatures and Its Application to H2O/CO2 Splitting Thermochemical Redox Cycles"
+  container: "The Journal of Physical Chemistry C 118(10), 5216-5225"
+  doi: "10.1021/jp500755t"
+  note: >
+    Read from the page images (journal page = PDF page + 5215), with the Supporting Information: Table 1 (p. 5217),
+    Eqs. 7, 8, 11 and 12 (p. 5218), the node mean, Eqs. 14 and 15 (p. 5219), Fig. 4 (p. 5220), Fig. 7 and Fig. 8 (p. 5222),
+    Fig. 11 and the limits of the model (p. 5223), Figs. S4 and S5 with their text (Supporting Information, pp. 3 and 4). No PDF and no page image is
+    stored in the repository.
+
+reference_secondary:
+  - authors: ["Knoblauch, N.", "Dörrer, L.", "Fielitz, P.", "Schmücker, M.", "Borchardt, G."]
+    year: 2015
+    title: "Surface controlled reduction kinetics of nominally undoped polycrystalline CeO2"
+    container: "Physical Chemistry Chemical Physics 17, 5849-5860"
+    doi: "10.1039/c4cp05742b"
+    note: "The measured pellet: Table 1 (p. 5853), Fig. 8 and the gas flow (p. 5854), Table 2 (p. 5855); the size argument (p. 5852)."
+  - authors: ["Ji, H.-I.", "Davenport, T. C.", "Gopal, C. B.", "Haile, S. M."]
+    year: 2016
+    title: "Extreme high temperature redox kinetics in ceria: exploration of the transition from gas-phase to material-kinetic limitations"
+    container: "Physical Chemistry Chemical Physics 18, 21554-21561"
+    doi: "10.1039/c6cp01935h"
+    note: "The oxygen balance of the gas (Eqs. 5 to 9, pp. 21555 and 21556) and a measured surface rate (Eq. 11, p. 21559)."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 180
+datasets:
+  - ackermann-2014-fig4-setup1-gas.csv
+  - ackermann-2014-fig4-setup1-weight.csv
+  - ackermann-2014-fig4-setup2-gas.csv
+  - ackermann-2014-fig4-setup2-weight.csv
+  - ackermann-2014-fig4-setup3-gas.csv
+  - ackermann-2014-fig4-setup3-weight.csv
+  - ackermann-2014-fig7a.csv
+  - ackermann-2014-fig8a.csv
+  - ackermann-2014-fig11.csv
+  - ackermann-2014-figS5.csv
+  - ackermann-2014-figS5-121.csv
+  - knoblauch-2015-tables-1-2.csv
+  - knoblauch-2015-fig8.csv
+  - j72-joint-fit-constants.csv
+  - check_values.csv
+
+validation:
+  - "every row of a second calculation (numpy and scipy, not the page's code) agrees within its rtol before the first result"
+  - "the model with a constant diffusivity against the Bessel and cosine series, with and without a surface rate"
+  - "the steeper diffusivity and the law with both steps against polynomial collocation"
+  - "Eq. 12 as printed by finite volumes against its node scheme"
+  - "two limits of the law with both steps; observed orders in cells and in time; the Jacobian against central differences"
+  - "each claim has a break row that moves it"
+
+adds: >
+  A score of three laws on four published weight curves, the time that the printed Z/delta gives for the pellet of Knoblauch et al., and the
+  comparison of Eq. 12 as printed with Eq. 8. pymrm supplies the cylinder operators, newton with the exact Jacobian and the checks;
+  SciPy alone could do the same.
+
+agreement: >
+  At 1450 °C a steeper diffusivity, a surface rate that rises with the oxygen pressure, and both together fit the four curves used about
+  equally well; the printed form Z/delta with a new Z does not fit the run at 0.35 atm. On a fifth curve, left out of the fit, all score worse.
+  The printed diffusivity gives a much shorter time than the time constant fitted to the weight of the pellet. The values are printed on the page and checked by CI.
+
+caveats: >
+  All curves of the paper are digitised figures. Not printed, and CHOSEN here: the gas before the first gas sample, the zero of the time
+  axis of Fig. 4, the time constant of the gas at 0.35 atm, the start of the pellet. Both flat faces of the pellet are taken as open, though it lay on a
+  support. Why the pellet is slower is not established: the surface, the supply of gas or both can be the reason, and a face closed by the support can add to it. The four curves are oxidations, the pellet is a reduction. The constants are fitted by a script in the data folder and stored.

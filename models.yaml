@@ -4088,7 +4088,7 @@ models:
       container: "5th Symposium (International) on Combustion, 231–244"
       doi: 10.1016/s0082-0784(55)80033-1
     data: {tier: 6, method: analytical, status: complete}
-    related: [B3.2, B3.3, I1.8, B1.1, J3.31, B3.14, J1.22, B3.13]
+    related: [B3.2, B3.3, I1.8, B1.1, J3.31, B3.14, J1.22, B3.13, J7.2]
 
   # ---------------------------------------------------------------- section C
   - id: B3.3
@@ -4362,7 +4362,7 @@ models:
       container: "Energy & Fuels 21(4) 1843-1853"
       doi: 10.1021/ef070025k
     data: {tier: 2, method: table, status: complete}
-    related: [B3.1, B3.2, B3.4, B3.5, E2.1, I1.8, I1.17, B3.13]
+    related: [B3.1, B3.2, B3.4, B3.5, E2.1, I1.8, I1.17, B3.13, J7.2]
 
   - id: B3.12
     slug: ranzi-multistep-biomass-pyrolysis
@@ -4408,7 +4408,7 @@ models:
       on one count of moles, which removes nearly all of the factor of about 140 between them at 120 °C (Kumar and Guria's constant taken times their surface factor λ), and shows what the
       area given to the pieces leaves open. It then compares what extra KOH and what a higher temperature bring in the two sets of runs, large
       in one and small in the other, and tests with a model of a settled heap of flakes in still liquid, its sizes and diffusivity CHOSEN by the page, whether slow
-      diffusion of KOH could hide a first-order surface reaction: over the step compared, it makes extra KOH count for more.
+      diffusion of KOH could hide a first-order surface reaction: in the heaps computed it does not, whether the KOH starts between the pieces too or only above them.
     section: B
     status: published
     page: pages/B3.13-pet-alkaline-hydrolysis-rate-constants/
@@ -4926,8 +4926,8 @@ models:
       The Numaguchi-Kikuchi rate law for steam reforming and shift, rebuilt from its printed constants and
       tested as an intrinsic law. One constant effectiveness factor redraws the design curves of the paper at
       2 bar for space velocities from 5,000 to 8,500 1/h; its pellet equation, solved for an isothermal pellet
-      without film, gives, for a diffusivity rising as T^0.5 to T^1.75, a factor that falls more than tenfold along
-      that bed and, with one fitted diffusivity, brings the intrinsic law close to the apparent curve. The five measured outlets leave the activation energy open, and the
+      without film, gives, for the pore diffusivities scanned here, which rise as T^0.5 to T^1.75, a factor that falls about tenfold or more along
+      that bed and, with one fitted diffusivity, brings the intrinsic law close to the apparent curve. For a law without effectiveness factor, with E_S/E_R kept at the ratio of Table 2 and two temperature shapes, the five measured outlets leave the activation energy open, and the
       law is compared with Xu and Froment with and without pore diffusion.
     section: C
     status: published
@@ -5486,11 +5486,11 @@ models:
     title: "Acid-catalysed cellulose to HMF and levulinic acid (Girisuta et al.): batch yields, and the residence time behind the stirred tank's 76 mol %"
     description: >
       Girisuta, Janssen and Heeres (2007) model cellulose -> glucose -> HMF -> levulinic acid in dilute sulfuric
-      acid with power-law rates and humin side steps, and conclude that "at any conversion level" a stirred tank beats
+      acid with power-law rates and side steps, and conclude that "at any conversion level" a stirred tank beats
       a plug-flow reactor, reaching "~76 mol %". The page rebuilds the network from the three printed parameter
       tables, marches the batch (the plug-flow reactor in residence time) with pymrm and solves the stirred tank with
       newton. It finds the conversion and residence time that the 76 mol % needs, and the residence time beyond which the
-      stirred tank crosses the best a plug-flow reactor can give. It tests what the order differences between the desired and the humin steps contribute to that crossover. The paper calls ~76 mol % the highest obtainable yield in a CISTR and does not state the conversion behind it; in the rebuilt model the CISTR reaches exactly 76 mol % at X = 99.849 % <!-- claim: a_X76 --> and its yield keeps rising along the conversion grid, so on this model 76 mol % is not a maximum.
+      stirred tank crosses the best a plug-flow reactor can give. It tests what the order differences between the desired and the side steps contribute to that crossover, and shows that the stirred tank's lead at equal conversion does not need them. The paper states that the yield increases with the conversion and prints no conversion or residence time for its ~76 mol %, which has no stirred-tank experiment behind it (batch experiments only); in the rebuilt model the CISTR reaches exactly 76 mol % at X = 99.849 % <!-- claim: a_X76 --> and rises on, so in the rebuilt model 76 mol % is a point on a rising curve and not a maximum in the conversion.
     section: C
     status: published
     page: pages/C2.26-girisuta-cellulose-levulinic-acid/
@@ -8129,7 +8129,7 @@ models:
       container: "Journal of Membrane Science 153 211-231"
       doi: 10.1016/S0376-7388(98)00256-7
     data: {tier: 4, method: digitised}
-    related: [H1.1, H1.3, H1.6, H1.7]
+    related: [H1.1, H1.3, H1.6, H1.7, J7.2]
 
   - id: H1.4
     slug: itoh-membrane-dehydrogenation
@@ -8827,7 +8827,7 @@ models:
       and not consulted; Eq. 4 and Table 12 are taken from the review, and the page derives the inventory formula
       and checks the printed split rule. Abad et al., Energy Fuels 21, 1843 (2007), the review's ref. 232, print the
       same inventory relation for one reacting gas (their Eq. 14, p. 1850, citing the review's [124] among others).
-    related: [B3.1, B3.2, J2.1, A2.8, I1.9, I1.22, I1.17]
+    related: [B3.1, B3.2, J2.1, A2.8, I1.9, I1.22, I1.17, J7.2]
 
   # ---------------------------------------------------------------- section J
   - id: J1.1
@@ -9148,7 +9148,7 @@ models:
       container: "Journal of Chemical Physics 20(3) 387-394"
       doi: 10.1063/1.1700431
     data: {tier: 6, method: table, status: complete}
-    related: [J1.5, J1.6, J1.8, J3.48, J1.22]
+    related: [J1.5, J1.6, J1.8, J3.48, J1.22, J7.2]
 
   - id: J1.8
     slug: grm-labelled-protein-breakthrough
@@ -12285,7 +12285,33 @@ models:
     note: >
       Read from the page images (300 ppi), Supporting Information included. The curves follow if RT in the whole exponent of
       SI Eq. 22 is taken at the reduction temperature; the equation is printed with the oxidation temperature.
-    related: [J1.12, J1.13, J1.9, I1.8, I1.9, J6.11]
+    related: [J1.12, J1.13, J1.9, I1.8, I1.9, J6.11, J7.2]
+  - id: J7.2
+    slug: ackermann-ceria-oxygen-diffusivity
+    title: "Ackermann et al. (2014): an oxygen diffusivity of ceria fitted to one cylinder, tested on a 1 mm pellet"
+    description: >
+      A transient model of oxygen exchange in a ceria cylinder, with diffusion in the solid and a rate at its surface. The page redraws the
+      paper's fit, scores three laws on four weight curves of two cylinders, and finds that these curves do not choose between a steeper diffusivity,
+      a surface rate that rises with the oxygen pressure, and both. The printed diffusivity is then set beside a 1 mm pellet that Knoblauch et al. (2015) reduced at 1410 °C:
+      it gives a much shorter time than their fitted time constant. Why the pellet is slower is not established.
+    section: J
+    status: published
+    page: pages/J7.2-ackermann-ceria-oxygen-diffusivity/
+    tier: T2
+    priority: P1
+    structures: [S6, S4]
+    phases: [gas-solid]
+    reference:
+      authors: ["Ackermann, S.", "Scheffe, J. R.", "Steinfeld, A."]
+      year: 2014
+      container: "The Journal of Physical Chemistry C 118(10), 5216-5225"
+      doi: 10.1021/jp500755t
+    pymrm_api: [construct_grad, construct_div, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 4, method: digitised, status: partial, note: "Figs. 4, 7a, 8a and 11 of the paper and Fig. S5 of its Supporting Information; Tables 1 and 2 and Fig. 8 of Knoblauch et al. (2015)"}
+    note: >
+      Read from the page images, with the Supporting Information. Table 2 prints D0 with 10^-4 where Fig. 8 has 10^4, which its line needs. Second
+      source: Knoblauch et al. (2015), doi 10.1039/C4CP05742B (the pellet). Surface rate: Ji et al. (2016), doi 10.1039/C6CP01935H.
+    related: [J7.1, H1.2, B3.1, B3.10, I1.8, J1.7, I1.24]
   - id: J8.1
     slug: velardi-barresi-vial-freeze-drying
     title: "Velardi and Barresi (2008): vial freeze-drying, and the heat that an effective shelf coefficient leaves out"
@@ -12620,7 +12646,7 @@ models:
       - oxidation state at which the reductant slip reaches a limit
     pymrm_api: [ConvFluxTVD, construct_div, NumJac, newton, clip_approach, checks.check_jacobian, checks.observed_orders, checks.find_roots]
     data: {tier: 4, method: digitised, status: complete}
-    related: [I1.21, I1.2, I1.3, A2.4, C2.13, G1.11]
+    related: [I1.21, I1.2, I1.3, A2.4, C2.13, G1.11, J7.2]
 
   - id: H1.3
     slug: pd-membrane-concentration-polarisation

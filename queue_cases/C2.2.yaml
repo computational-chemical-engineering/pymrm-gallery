@@ -3,7 +3,7 @@ section: C
 catalog_reference: Numaguchi & Kikuchi (1988)
 priority: P2
 tier: T2
-status: unclaimed
+status: published
 title: "Numaguchi and Kikuchi (1988): a steam-reforming rate law tied to one effectiveness factor"
 source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (400 AND 600 PPI; TEXT LAYER NOT USED). ORIGIN ON DISK,
   READ IN FULL: CHEM. ENG. SCI. 43(8) (1988) 2295-2301, PAGE = PDF + 2294. PRINTED: EQS 1-14, TABLE 1 (FIVE MEASURED RUNS), TABLE 2
@@ -27,4 +27,5 @@ blocker: null
 notes: 'Authors printed as Toru Numaguchi and Katsutoshi Kikuchi. E in Table 2 is in J/mol (foot prints kJ/g-mol). R_p is a radius
   (nomenclature: diameter). delta_R = m + beta_R - 1, not m + beta_R. Eq. 5 has a sign conflict with Eqs. 1 and 3. The case file was
   stale: structures an empty string, no reference block.'
-updated: '2026-12-22'
+correction_search: 'Crossref by doi on 31 December 2026 (updated-by, filter=updates): none for 10.1016/0009-2509(88)87118-5. Not found in Crossref is no proof of absence.'
+updated: '2026-12-31'

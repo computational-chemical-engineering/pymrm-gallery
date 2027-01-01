@@ -1,0 +1,69 @@
+dataset_id: knoblauch-2015-tables-1-2
+title: 'Tables 1 and 2 of Knoblauch et al. (2015): CeO2 pellet and time constants of its reduction'
+status: complete
+provenance_tier:
+  tier: 1
+  note: Printed tables, transcribed.
+source:
+  authors:
+  - Knoblauch, N.
+  - Dörrer, L.
+  - Fielitz, P.
+  - Schmücker, M.
+  - Borchardt, G.
+  year: 2015
+  title: Surface controlled reduction kinetics of nominally undoped polycrystalline CeO2
+  container: Physical Chemistry Chemical Physics 17, 5849-5860
+  doi: 10.1039/c4cp05742b
+  access: Publisher PDF held outside the repository (journal page = PDF page + 5848). No PDF and no page image is stored
+    in this repository.
+  licence: CC BY 3.0 (facts extracted; no figure is reproduced)
+acquisition:
+  method: table
+  resolution: printed digits, page images of 300 ppi
+  figure: Table 1 (p. 5853) and Table 2 (p. 5855)
+  tool: pdftoppm 300 ppi, read by eye
+  operator: Claude Sonnet 5.5 (assisted); checked again on the page image by the builder
+  date: '2026-12-31'
+  estimated_error: none expected (printed digits)
+  completeness: all rows of both tables
+conditions: 'Table 2: lambda = xi = 0.5 mm, 7e-4 atm; K = lambda/tau in m/s (printed 2.29e-6 etc.); D range from Fig. 1b
+  of Ackermann et al.; columns not used by a row are empty. Table 1 rows use the columns parameter and value_as_printed.
+  The printed dash of the ranges is written "...".'
+columns:
+- name: table
+  unit: '-'
+  description: 1 or 2
+- name: row
+  unit: '-'
+  description: row number in the table
+- name: T_C
+  unit: degC
+  description: temperature
+- name: pO2_atm
+  unit: atm
+  description: oxygen partial pressure
+- name: delta
+  unit: '-'
+  description: nonstoichiometry (from Fig. 7)
+- name: tau_min
+  unit: min
+  description: time constant
+- name: K_m_per_s
+  unit: m/s
+  description: chemical surface exchange coefficient
+- name: D_m2_per_s
+  unit: m2/s
+  description: expected diffusion coefficient range, as printed
+- name: L_as_printed
+  unit: '-'
+  description: regime parameter, as printed
+- name: parameter
+  unit: '-'
+  description: Table 1 parameter
+- name: value_as_printed
+  unit: '-'
+  description: Table 1 value with unit
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+use: The pellet (Table 1) and its measured time constants (Table 2).

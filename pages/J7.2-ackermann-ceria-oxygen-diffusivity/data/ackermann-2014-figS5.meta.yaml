@@ -1,0 +1,48 @@
+dataset_id: ackermann-2014-figS5
+title: 'Supporting Information Fig. S5 of Ackermann et al. (2014): oxidation of the large cylinder at 1723 K, 0.35 atm'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Ackermann, S.
+  - Scheffe, J. R.
+  - Steinfeld, A.
+  year: 2014
+  title: Diffusion of Oxygen in Ceria at Elevated Temperatures and Its Application to H2O/CO2 Splitting Thermochemical Redox
+    Cycles
+  container: The Journal of Physical Chemistry C 118(10), 5216-5225
+  doi: 10.1021/jp500755t
+  access: Publisher PDF held outside the repository, lawful access (ACS AuthorChoice). No PDF and no page image is stored
+    in this repository.
+  licence: 'ACS AuthorChoice: copying and redistribution for non-commercial purposes (facts extracted; no figure is reproduced)'
+  supporting_information: Supporting Information, Fig. S5, pp. 3 and 4
+acquisition:
+  method: digitised
+  resolution: vector figure; coordinates of the paths
+  figure: SI Fig. S5, vector paths
+  tool: coordinates of the vector paths (s5_tga_035atm.csv, s5_model_sq.csv) (kept in the build notes gallery-p-notes/,
+    not in this repository)
+  procedure: Path vertices converted to data coordinates. Rows with a value in delta_tga_line first (stepped line, equal
+    times occur twice, one vertex out of order), then rows with a value in delta_model_square (markers).
+  operator: Claude Opus 5.6 (assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-30'
+  estimated_error: vector exact up to the axis calibration (1e-5 in delta)
+  completeness: 0 to 40 min; one stray marker at 22.45 min, delta 0.010616 (not on the curve, probably a legend symbol)
+    is left out; no circles (gas value) were extracted from this figure
+conditions: T = 1723 K; step from 2.3e-3 to 0.35 atm; the line is MEASURED, the squares are the 2D diffusion MODEL of the
+  paper (Z = 8.07e-5 cm2/min)
+columns:
+- name: t_min
+  unit: min
+  description: time after the switch
+- name: delta_tga_line
+  unit: '-'
+  description: measured mean nonstoichiometry; empty on marker rows
+- name: delta_model_square
+  unit: '-'
+  description: model marker of the paper; empty on line rows
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+use: Measured curve of run S (0.35 atm) and the model points of the paper for it.

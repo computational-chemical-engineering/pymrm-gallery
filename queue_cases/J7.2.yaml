@@ -1,34 +1,30 @@
 id: J7.2
 section: J
-title: Ceria redox kinetics and oxygen diffusion
 catalog_reference: Bulfin et al., The Journal of Physical Chemistry C 117 (2013)
 priority: P1
 tier: T2
-structures: S1+S3+S4
-status: needs-paper
+status: published
+title: "Ackermann et al. (2014): an oxygen diffusivity of ceria fitted to one cylinder, tested on a 1 mm pellet"
+source_decision: 'DECIDED 2026-12-31 AFTER AN INDEPENDENT PLAN CHECK, FROM THE PAGE IMAGES. TESTED SOURCE: ACKERMANN ET AL. 2014 (JPCC 118, 5216, PAGE = PDF + 5215) WITH ITS
+  SUPPORTING INFORMATION. SECOND: KNOBLAUCH ET AL. 2015 (PCCP 17, 5849, PAGE = PDF + 5848), WHOSE 1 MM PELLET IS THE TEST. SURFACE RATE FOR COMPARISON: JI ET AL. 2016 (PCCP 18, 21554).
+  ALL EQUATIONS AND CONSTANTS PRINTED; THE WEIGHT CURVES ARE FIGURES, READ FROM THE VECTOR DRAWING WHERE THERE IS ONE, DIGITISED OTHERWISE. BULFIN ET AL. 2013, THE CATALOGUE REFERENCE, IS NOT USED. CRITICAL PAGE.'
+structures: [S6, S4]
 reference:
   authors:
-  - Bulfin, B.
-  - Lowe, A. J.
-  - Keogh, K. A.
-  - Murphy, B. E.
-  - Luebben, O.
-  - Krasnikov, S. A.
-  - Shvets, I. V.
-  year: 2013
-  title: Analytical Model of CeO2 Oxidation and Reduction
-  container: The Journal of Physical Chemistry C 117 24129-24137
-  doi: 10.1021/jp406578z
+  - Ackermann, S.
+  - Scheffe, J. R.
+  - Steinfeld, A.
+  year: 2014
+  title: 'Diffusion of Oxygen in Ceria at Elevated Temperatures and Its Application to H2O/CO2 Splitting Thermochemical Redox Cycles'
+  container: The Journal of Physical Chemistry C 118(10) 5216-5225
+  doi: 10.1021/jp500755t
 paper:
-  on_disk: null
-  open_access: true
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Ackermann2014-diffusion-oxygen-ceria-elevated-temperatures-JPCC118-5216.pdf
+  second_on_disk: /home/eajfpeters/papers/pymrm-gallery/Knoblauch2015-surface-controlled-reduction-kinetics-ceria-PCCP17-5849.pdf
+  open_access: true      # Ackermann: ACS AuthorChoice; Knoblauch: CC BY 3.0
+  checked: '2026-12-31'
+blocker: null
+notes: 'Table 2 prints D0 with 10^-4, Fig. 8 with 10^4: its line needs 10^4. Second source: Knoblauch et al. (2015), doi 10.1039/C4CP05742B. Surface rate: Ji et al. (2016), doi 10.1039/C6CP01935H.
+  CRITICAL PAGE.'
+correction_search: 'Crossref by doi on 31 December 2026 (updated-by, filter=updates): none for 10.1021/jp500755t, 10.1039/c4cp05742b and 10.1039/c6cp01935h. Not found in Crossref is no proof of absence.'
+updated: '2026-12-31'

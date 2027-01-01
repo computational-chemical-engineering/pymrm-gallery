@@ -430,6 +430,9 @@ class HeapCase:
         KOH concentration (mol/m3) at which the rates of all powers n are equal.
     koh_per_unit, face_mean, rate_in_jacobian : float, str, bool
         Switches of the break table: 2 mol KOH per unit, 'harmonic' face diffusivity, True.
+    start : str
+        'even': the KOH is spread evenly through all the liquid, also between the pieces; 'above': the same total
+        KOH only in the clear liquid above the heap, so that it has to diffuse into the heap.
     tol : float
         Newton tolerance on the step (KOH in units of ``c_unit``, s in units of one); ten times it on the backward
         error.
@@ -450,9 +453,12 @@ class HeapCase:
     koh_per_unit: float = 2.0
     face_mean: str = "harmonic"
     rate_in_jacobian: bool = True
+    start: str = "even"
     tol: float = 1e-9
 
     def __post_init__(self):
+        if self.start not in ("even", "above"):
+            raise ValueError("start is 'even' (KOH through all the liquid) or 'above' (KOH in the clear liquid only)")
         if not 0 < self.solid < 0.75:
             raise ValueError("solid is the volume fraction of solid in the heap: between 0 and 0.75")
         if not 1e-3 <= self.vessel <= 10:
@@ -570,7 +576,10 @@ class Heap:
             states {t: y} for the times in ``keep``. A step that does not converge raises: nothing is restarted.
         """
         dt = t_end / steps
-        y = np.column_stack([np.full(self.shape[0], self.case.M), np.ones(self.shape[0])])
+        c0 = np.full(self.shape[0], self.case.M)
+        if self.case.start == "above":  # the same total KOH, all of it in the cells above the heap
+            c0 = (1 - self.heap) * self.case.M * self.case.volume / (self.case.area * np.sum(self.dx * (1 - self.heap)))
+        y = np.column_stack([c0, np.ones(self.shape[0])])
         t, X, gap, iters, states = [0.0], [0.0], 0.0, 0, {}
         while len(t) <= steps or (until is not None and X[-1] < until):
             if t[-1] > t_max:
@@ -642,6 +651,12 @@ def _gll(p):
     return x, w, G
 
 
+def _require_even_start(case):
+    """Raise ``ValueError`` unless the heap starts with the KOH spread evenly (the only start of the second route)."""
+    if case.start != "even":
+        raise ValueError("the second route starts with the KOH spread evenly")
+
+
 def heap_spectral(case, times=(2.0, 8.0), levels=(), degree=10, rtol=1e-9, t_max=200.0, koh_per_unit=None):
     """The heap by spectral elements (2 in the heap, 3 above) and scipy's BDF.
 
@@ -649,7 +664,13 @@ def heap_spectral(case, times=(2.0, 8.0), levels=(), degree=10, rtol=1e-9, t_max
     -------
     tuple
         conversions at ``times`` (h) and the times (h) at which the conversions ``levels`` are passed.
+
+    Raises
+    ------
+    ValueError
+        If ``case.start`` is not ``"even"``: this route starts with the KOH spread evenly.
     """
+    _require_even_start(case)
     nu = case.koh_per_unit if koh_per_unit is None else koh_per_unit
     x, w, G = _gll(degree)
     h, H = case.height, case.depth
