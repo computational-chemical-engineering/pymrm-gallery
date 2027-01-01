@@ -3,6 +3,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
@@ -40,3 +42,9 @@ def test_one_march():
     assert abs(h.cpc_local()[-1] / ref - 1) < 2e-4
     stored = load_claims(PAGE)
     assert abs(h.cpc_local()[-1] / stored["r1_cpc_2d"] - 1) < 2e-4
+
+
+def test_unknown_profile_raises():
+    """A profile name the class does not know is refused, not read as plug flow."""
+    with pytest.raises(ValueError):
+        TubeMarch(0.5, THETA, GZ, DA, profile="berman")

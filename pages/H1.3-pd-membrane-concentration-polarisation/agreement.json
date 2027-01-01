@@ -50,6 +50,11 @@
       "margin": 0.019632952813729787,
       "min_margin": 0.01
     },
+    "r2_dev_len_d": {
+      "kind": "value",
+      "value": 5.75,
+      "rtol": 1e-06
+    },
     "r5_phi_1pc": {
       "kind": "value",
       "value": 1.3689755447647598,
@@ -312,6 +317,16 @@
       "value": 0.5343720864378287,
       "rtol": 1e-06
     },
+    "r1_rec_pr": {
+      "kind": "value",
+      "value": 0.07386656767951205,
+      "rtol": 1e-06
+    },
+    "r1_rec_pr_gap_pct": {
+      "kind": "value",
+      "value": -31.249342993975894,
+      "rtol": 1e-06
+    },
     "r1_nu_in_film": {
       "kind": "value",
       "value": 3.522889027556929,
@@ -342,6 +357,16 @@
       "value": 0.8028693508104034,
       "rtol": 1e-06
     },
+    "r1_cpc_pr": {
+      "kind": "value",
+      "value": 0.8077591009190298,
+      "rtol": 1e-06
+    },
+    "r1_cpc_pr_gap": {
+      "kind": "value",
+      "value": 0.006944427868581626,
+      "rtol": 1e-06
+    },
     "r1_cpc_gap_avg": {
       "kind": "value",
       "value": -0.08053082415446378,
@@ -369,6 +394,26 @@
       "basis": "identity",
       "structural": true,
       "note": "N2 identity of the conservative scheme"
+    },
+    "r1_rec_gap_xin08_pct": {
+      "kind": "value",
+      "value": -2.8424093707256293,
+      "rtol": 1e-06
+    },
+    "r1_cpc_pr_gap_xin08_abs": {
+      "kind": "value",
+      "value": 0.13773671587835146,
+      "rtol": 1e-06
+    },
+    "r1_rec_gap_xin02_pct": {
+      "kind": "value",
+      "value": 2.7999421089163645,
+      "rtol": 1e-06
+    },
+    "r1_cpc_pr_gap_xin02_abs": {
+      "kind": "value",
+      "value": -0.03570331790780268,
+      "rtol": 1e-06
     },
     "v5_plug_rec_change_pct": {
       "kind": "value",
@@ -473,6 +518,16 @@
       "value": 0.141576210439111,
       "rtol": 1e-06
     },
+    "r2_pe_min": {
+      "kind": "value",
+      "value": 0.9771761710141336,
+      "rtol": 1e-06
+    },
+    "r2_pe_max": {
+      "kind": "value",
+      "value": 7.326568890223995,
+      "rtol": 1e-06
+    },
     "r2_err_ext_pct": {
       "kind": "value",
       "value": -5.366423209398398,
@@ -508,6 +563,9 @@
   "breaks": {
     "c_eq9_in_print": [
       "printed eq9_lam_const 1.62 -> 1.61"
+    ],
+    "r2_dev_len_d": [
+      "printed t5_re 115 -> 230"
     ],
     "r3_df_ref": [
       "printed f9_pperm_kpa 200 -> 100"
@@ -656,6 +714,19 @@
       "Gz doubled in the axial term only",
       "first-order upwind suction flux"
     ],
+    "r1_rec_pr": [
+      "1-D route with the local Leveque constant",
+      "R1 printed film relation replaced by the exact film",
+      "1-D route with Eq. (9)'s printed 1.62"
+    ],
+    "r1_rec_pr_gap_pct": [
+      "1-D route with the local Leveque constant",
+      "R1 printed film relation replaced by the exact film",
+      "1-D route with Eq. (9)'s printed 1.62",
+      "low-flux wall: no suction, no (1 - x_w)",
+      "Gz doubled in the axial term only",
+      "first-order upwind suction flux"
+    ],
     "r1_nu_in_film": [
       "1-D route with the local Leveque constant",
       "1-D route with Eq. (9)'s printed 1.62"
@@ -681,6 +752,15 @@
       "local film with the averaged constant",
       "Gz doubled in the axial term only"
     ],
+    "r1_cpc_pr": [
+      "R1 printed film relation replaced by the exact film",
+      "Gz doubled in the axial term only"
+    ],
+    "r1_cpc_pr_gap": [
+      "R1 printed film relation replaced by the exact film",
+      "Gz doubled in the axial term only",
+      "first-order upwind suction flux"
+    ],
     "r1_cpc_gap_avg": [
       "Gz doubled in the axial term only",
       "first-order upwind suction flux"
@@ -699,6 +779,18 @@
       "Gz doubled in the axial term only",
       "first-order upwind suction flux",
       "Schmidt range 0.35 to 0.55"
+    ],
+    "r1_rec_gap_xin08_pct": [
+      "1-D route with the local Leveque constant"
+    ],
+    "r1_cpc_pr_gap_xin08_abs": [
+      "R1 printed film relation replaced by the exact film"
+    ],
+    "r1_rec_gap_xin02_pct": [
+      "1-D route with the local Leveque constant"
+    ],
+    "r1_cpc_pr_gap_xin02_abs": [
+      "R1 printed film relation replaced by the exact film"
     ],
     "v5_plug_rec_change_pct": [
       "Gz doubled in the axial term only"
@@ -788,10 +880,12 @@
       "Fig. 10 flux read at 10 bar 0.01 high"
     ],
     "r6_L_mm_lo": [
-      "viscosity assumption doubled"
+      "viscosity assumption doubled",
+      "printed t5_re 115 -> 230"
     ],
     "r6_L_mm_hi": [
       "viscosity assumption doubled",
+      "printed t5_re 115 -> 230",
       "printed depl_hi_pct 7 -> 5"
     ],
     "r2_gz_depl_lo": [
@@ -807,10 +901,18 @@
     "r2_Ld_max": [
       "Schmidt range 0.35 to 0.55",
       "printed depl_hi_pct 7 -> 5"
+    ],
+    "r2_pe_min": [
+      "Schmidt range 0.35 to 0.55",
+      "printed depl_lo_pct 4 -> 5"
+    ],
+    "r2_pe_max": [
+      "Schmidt range 0.35 to 0.55",
+      "printed depl_hi_pct 7 -> 5"
     ]
   },
   "rows": {
-    "defined": 24,
-    "recorded": 24
+    "defined": 26,
+    "recorded": 26
   }
 }
