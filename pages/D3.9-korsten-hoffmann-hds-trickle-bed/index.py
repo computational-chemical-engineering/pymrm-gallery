@@ -26,15 +26,17 @@
 #
 # **Catalog IDs:** `D3.9`, `G1.9` · **Structures:** `S7`, `S2`, `S10` · **Tier:** T1
 #
-# In a trickle-bed hydrotreater the H2S made on the catalyst slows the reaction until it has left the oil.
-# Korsten and Hoffmann (1996) model this for vacuum gas oil in a pilot reactor and call the mass transfer
-# of H2S very important (p. 1352); this page puts a number on it. **In their model at 370 C, 10 MPa, WHSV
-# 0.85 1/h and 1135 Nl H2/kg, taking away only the resistance to H2S transfer from oil to gas lowers the
+# In a trickle-bed hydrotreater the H2S made on the catalyst slows the reaction as long as it is dissolved
+# in the oil; Korsten and Hoffmann (1996) model this for vacuum gas oil in a pilot reactor and call the mass
+# transfer of H2S very important (p. 1352), and this page puts a number on it. **In their model at 370 C,
+# 10 MPa, WHSV 0.85 1/h and 1135 Nl H2/kg, with the temperature in their H2S solubility correlation read in
+# C (the paper prints no unit), taking away only the resistance to H2S transfer from oil to gas lowers the
 # outlet sulfur from 548.4 to 77.2 ppm, while taking away either hydrogen film lowers it by 1.9 % at most.**
-# Incomplete wetting, which the authors give as the reason for the poor conversion of pilot reactors, is
-# part of the rate constant and is not one of the films compared. Against Fig. 8 (p. 1357) the page's
-# solution of the model with the printed constants is 11 %, 1 % and 52 % above the three measured outlet
-# sulfur values and 10 to 32 % above the authors' own curve; the cause is not known.
+# The ranking of the films holds under either reading of that unit; incomplete wetting, which the authors
+# give as the reason for the poor conversion of pilot reactors, is part of the rate constant and is not one
+# of the films compared. Against Fig. 8 (p. 1357) the page's solution of the model with the printed constants
+# and the page's choice of bed length and catalyst loading is 11 %, 1 % and 52 % above the three measured
+# outlet sulfur values and 10 to 32 % above the authors' own curve; the cause is not known.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -122,7 +124,7 @@ def say(text, **v):
 # Satterfield's criterion (Eq. 38) are of the same order of magnitude. Consequently, the assumption
 # that mass transfer in pilot plant reactors could be neglected is very doubtful."
 #
-# The abstract gives a second cause: the poor conversion of pilot reactors "can be explained by incomplete
+# For the poor conversion of pilot reactors the abstract gives another reason than a film: it "can be explained by incomplete
 # catalyst wetting produced by low liquid velocities". In the model that is the wetting factor of eq 41
 # on the rate constant; R3 compares it with the five films.
 #
@@ -181,8 +183,8 @@ def say(text, **v):
 # - R = 8.314 J/(mol K) and $v_N$ = 22.414 L/mol (0 C, 101.325 kPa, the "Nl" of the solubilities);
 # - $\rho_{20}$ of eq 28 by linear interpolation between the printed 15.6 and 50 C densities;
 # - **$\lambda_4$ with T in C** (eq 29 prints no unit; eq 28 in the same paragraph uses C). With the
-#   other printed constants kept, only this reading comes near Figs 4a and 8 in the fall of outlet
-#   sulfur with the gas/oil ratio and in the outlet liquid H2S (R3, R5); the K reading is disclosed in R3;
+#   other printed constants kept, only this reading comes near Fig. 8 in the fall of outlet sulfur with
+#   the gas/oil ratio and near Fig. 4a in the outlet liquid H2S (R3, R5); the K reading is disclosed in R3;
 # - the 15.6 C density as the specific gravity of eqs 31 and 35;
 # - feed saturated with pure hydrogen at 10 MPa (oil vapour neglected);
 # - $\rho_b\zeta = G_L/(\text{WHSV}\,L)$ (no catalyst bulk density is printed; with $G_L=\rho_L u_L$, the
@@ -526,7 +528,7 @@ say("The fitted $\\nu_4$ = 9 against the sulfur balance <<nb:.3f>>: it releases 
 # markers at the three legend values are the pymrm Richardson values. The squares are the three measured
 # points of Fig. 8 (p. 1357) and the grey line is the authors' curve there, both read from the page image
 # (reading error and calibration in the sidecar). The comparison with Fig. 8 below takes the printed gas
-# velocity of the standard run (Table 2) times $\varphi$/1135, so it uses printed numbers only; the
+# velocity of the standard run (Fig. 4 legend, p. 1353) times $\varphi$/1135, so it uses printed numbers only; the
 # authors' curve is drawn at $\varphi$ = 1135 $u_G$ / (the printed $u_G$).
 
 # %%
@@ -549,7 +551,9 @@ plt.tight_layout()
 plt.show()
 
 # %%
-say("From 665 to 2309 Nl/kg the outlet sulfur falls <<rp:.3f>>-fold with the printed coefficients, "
+say("The ideal-gas velocity of the sweep is <<du:.0f>> % below the printed one at 1135 Nl/kg, so the black markers "
+    "lie higher (<<sm:.0f>> ppm there) than the <<sc:.0f>> ppm of the comparison below. "
+    "From 665 to 2309 Nl/kg the outlet sulfur falls <<rp:.3f>>-fold with the printed coefficients, "
     "<<re:.2f>>-fold with H2S at gas-liquid equilibrium (second route) and <<rk:.4f>>-fold with $K_4$ = 0. "
     "Across the three equilibrium runs, the largest Richardson-Radau outlet gap is <<gp:.2f>> of its "
     "tolerance (the verdict needs at most 1). "
@@ -559,6 +563,7 @@ say("From 665 to 2309 Nl/kg the outlet sulfur falls <<rp:.3f>>-fold with the pri
     "affects outlet sulfur through hydrogen availability, leaving a <<rk:.4f>>-fold change (the verdict "
     "needs at most 1.10). H2S inhibition accounts for most of the gas/oil effect in this model, "
     "consistent with the abstract, and the oil-to-gas transfer of H2S damps it.",
+    du=100 * (1 - M.u_gas_ideal(1135.0, gl) / float(PR["uG"])), sm=R5["r5_S_printed_1135"], sc=R5["r5_fig8_S_1135"],
     rp=R5["r5_ratio_printed"], re=R5["r5_ratio_eq_radau"], gp=R5["v2_r5_eq_gap_over_tol"],
     rk=R5["r5_ratio_K4zero"], d=R5["k12_damping"], krp=R5["kread_r5_ratio_printed"],
     kre=R5["kread_r5_ratio_eq"], kd=R5["kread_damping"])
@@ -570,19 +575,24 @@ _kup = 1.05      # the rate constant 5 % higher
 _ic = [0, int(np.argmin(abs(_uc - 0.16))), len(_uc) - 1]
 _sk = [M.s_ivp(dict(q0, uG=_uc[i_], kapp=_kup * q0["kapp"])) for i_ in _ic]
 say("**Against Fig. 8** (read from the page image, reading error about <<err:.0f>> ppm each). The page's solution of the "
-    "model with the printed constants, at the printed gas velocity of the standard run (<<up:.4f>> cm/s at 1135 Nl/kg) "
+    "model "
+    "with the printed constants and the page's choice of bed length and catalyst loading, at the printed gas velocity of the standard run (<<up:.4f>> cm/s at 1135 Nl/kg) "
     "scaled with the gas/oil ratio, gives <<s1:.0f>>, <<s2:.0f>> and <<s3:.0f>> ppm at 665, 1135 and 2305 Nl/kg "
     "against <<m1:.0f>>, <<m2:.0f>> and <<m3:.0f>> ppm measured, that is <<d1:.1f>> %, <<d2:.1f>> % and <<d3:.1f>> % above "
     "the measurement. The K reading gives <<k1:.0f>>, <<k2:.0f>> and <<k3:.0f>> ppm, <<kd1:.0f>> %, <<kd2:.0f>> % and "
     "<<kd3:.0f>> % (a negative number is below). The authors' own curve in the same figure lies lower than the solution "
     "at each of its <<nc:d>> digitised points, at the curve's own gas velocities: the solution is <<cmin:.1f>> to "
-    "<<cmax:.1f>> % above it. The page's solution with the printed constants does not reproduce the authors' curve, and the "
-    "cause is not known. With the rate constant <<kup:.0f>> % higher the solution gives <<a1:.0f>>, <<a2:.0f>> and "
+    "<<cmax:.1f>> % above it. The page's solution with that choice does not reproduce the authors' curve, and the "
+    "cause is not known. The level depends on that choice: at the standard run the solution gives <<s2:.0f>> ppm, with the "
+    "68.2 cm at which the curves of Fig. 4a end and the same loading <<b1:.0f>>, with G_L/(WHSV L) at that length <<b2:.0f>> "
+    "and with 160 g of catalyst over the tube <<b3:.0f>> ppm, against <<c2:.0f>> ppm on the authors' curve near that gas "
+    "velocity. With the rate constant <<kup:.0f>> % higher the solution gives <<a1:.0f>>, <<a2:.0f>> and "
     "<<a3:.0f>> ppm at <<u1:.4f>>, <<u2:.4f>> and <<u3:.4f>> cm/s against <<c1:.0f>>, <<c2:.0f>> and <<c3:.0f>> ppm on the "
     "curve, so at a conversion of <<v1:.1f>> to <<v3:.1f>> % a few per cent in the rate constant matter as much as this "
-    "difference. The measured sulfur falls <<fm:.1f>>-fold from 665 to 2305 Nl/kg, the authors' curve <<fa:.1f>>-fold, the "
+    "difference (p. 1358 says that a small overestimate of the wetting efficiency gives a sulfur conversion that is too high). The measured sulfur falls <<fm:.1f>>-fold from 665 to 2305 Nl/kg, the authors' curve <<fa:.1f>>-fold, the "
     "C reading <<fc:.1f>>-fold and the K reading <<fkk:.1f>>-fold. No threshold is applied: the deviations are stated as "
     "they are.",
+    b1=R7["chosen_L682_S_out"], b2=R7["chosen_L682rb_S_out"], b3=R7["chosen_rbz160_S_out"],
     err=FIG8_ERR, up=float(PR["uG"]), s1=R5["r5_fig8_S_665"], s2=R5["r5_fig8_S_1135"], s3=R5["r5_fig8_S_2305"],
     m1=FIG8_PPM[665.0], m2=FIG8_PPM[1135.0], m3=FIG8_PPM[2305.0], d1=R5["r5_fig8_dev_665"],
     d2=R5["r5_fig8_dev_1135"], d3=R5["r5_fig8_dev_2305"], k1=_ks[665.0], k2=_ks[1135.0], k3=_ks[2305.0],
@@ -865,7 +875,7 @@ say("**In the model at the standard run, with $\\lambda_4$ read with T in C (CHO
     "all five film resistances). Removing the gas-liquid and liquid-solid hydrogen films changes it by <<g2:.1f>> % and "
     "<<l2:.1f>> %, respectively; Satterfield's criterion tests the liquid-solid film. The same resistance damps the "
     "gas/oil effect from <<re:.1f>>-fold to <<rp:.1f>>-fold between 665 and 2309 Nl/kg (under the C reading only). "
-    "Against Fig. 8 the page's solution of the model with the printed constants is <<d1:.1f>> %, <<d2:.1f>> % and "
+    "Against Fig. 8 the page's solution of the model with the printed constants and the page's choice of bed length and catalyst loading is <<d1:.1f>> %, <<d2:.1f>> % and "
     "<<d3:.1f>> % above the three measured points and <<cmin:.1f>> to <<cmax:.1f>> % above the authors' own curve; the "
     "cause is not known. "
     "The sulfur predictions see the H2S stoichiometry only through $K_4\\nu_4$ (exact), and the fitted $\\nu_4$ = 9 "
@@ -927,7 +937,8 @@ say("**In the model at the standard run, with $\\lambda_4$ read with T in C (CHO
 # run): change the coefficients, the kinetics in `model.rate`, or remove a resistance with
 # `q["inf"] = ("gl4",)`. The dictionary holds values, not correlations: `model_params` is for 370 C, 10 MPa and
 # the pilot $G_L$, and it refuses a changed `T` without `kapp`. For another temperature, pressure or flow also
-# give `uL`, `uG`, `kapp`, `H2`, `H4`, `c10` and the five film coefficients. A product that inhibits can be limited by its own escape from the liquid:
+# give `uL`, `uG`, `kapp`, `H2`, `H4`, `c10` and the five film coefficients, and for another pressure `p20` as well
+# (the inlet hydrogen pressure, 10 MPa if it is not given). `u_gas_ideal` holds for 370 C and 10 MPa only. A product that inhibits can be limited by its own escape from the liquid:
 # test the gas-liquid transfer of the inhibitor, not only of the reactants (Satterfield's criterion
 # cannot see it). The rate law and its constants should not be imported into C2.9, whose H2S inhibition is a different rate
 # form; eq 41 is empirical and is not G1.5's or G1.8's wetting model. Related: G1.9 (this page), C2.9,

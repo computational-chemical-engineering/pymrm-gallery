@@ -49,7 +49,7 @@ adds: >
 
 agreement: >
   The page compares the model with Fig. 8 (p. 1357), read from the page image: at the page's reading of eq 29 (T in C) the
-  page's solution with the printed constants is 11 %, 1 % and 52 % above the three measured outlet sulfur points at 665, 1135
+  page's solution with the printed constants and the page's choice of bed length and catalyst loading is 11 %, 1 % and 52 % above the three measured outlet sulfur points at 665, 1135
   and 2305 Nl/kg and 10 to 32 % above the authors' own curve in that figure; the cause is not known.
   The other measured conversions and concentrations appear in figures and are
   not compared. The transfer-coefficient checks in Table 2 are consistent with a shared viscosity and packing area when the
@@ -57,8 +57,8 @@ agreement: >
   largest of the five film resistances under the page's reading of eq 29 (T in C).
 
 caveats: >
-  The unit of T in eq 29 is not printed; the page reads C, the reading that comes near Figs 4a and 8 of the paper in the
-  fall of outlet sulfur with the gas/oil ratio, and discloses the K reading. The catalyst mass per bed volume, the
+  The unit of T in eq 29 is not printed; the page reads C, the reading that comes near Fig. 8 of the paper in the
+  fall of outlet sulfur with the gas/oil ratio and near Fig. 4a in the liquid H2S at the outlet, and discloses the K reading. The catalyst mass per bed volume, the
   normal molar volume, the density at 20 C and the gas velocity of the gas/oil sweep are page choices. The points of
   Fig. 8 are digitised with a reading error of a few ppm. The reactor calculations cover the standard run, its gas/oil
   sweep, and sensitivity and limit cases. The gas/oil damping verdict does not hold under the K reading.

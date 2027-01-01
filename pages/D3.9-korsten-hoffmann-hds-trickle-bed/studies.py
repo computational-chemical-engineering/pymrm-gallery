@@ -341,7 +341,7 @@ def r5_gas_oil(pr, cfg=Cfg(), fig8=None, curve=None):
                 S[(lab, phi)] = s_rich(qp)
             m[f"r5_S_{lab}_{phi:.0f}"] = S[(lab, phi)]
         m[f"r5_ratio_{lab}"] = S[(lab, PHI[0])] / S[(lab, PHI[2])]
-    u_print = q["uG"]                      # the printed gas velocity of the standard run (Table 2)
+    u_print = q["uG"]                      # the printed gas velocity of the standard run (Fig. 4 legend, p. 1353)
     for phi, ppm in (fig8 or {}).items():
         qp = dict(q, uG=u_print * phi / PHI[1], kLa4=q["kLa4"] * cfg.kLa4_scale_r5_printed)
         m[f"r5_fig8_S_{phi:.0f}"] = s_rich(qp)

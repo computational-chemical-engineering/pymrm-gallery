@@ -6381,8 +6381,7 @@ models:
       vacuum gas oil hydrodesulfurization in a pilot trickle bed with gas, liquid and catalyst-surface balances, Henry's
       law, film mass transfer and Langmuir-Hinshelwood kinetics inhibited by H2S, and print the mass-transfer coefficients
       for typical conditions of their pilot plant (Table 2, called the standard run here). The page audits that table,
-      solves the model with T in eq 29 read in C, and compares the outlet sulfur with Fig. 8: the page's solution with the
-      printed constants is 11 %, 1 % and 52 % above the three measured points and 10 to 32 % above the authors' own curve
+      solves the model with T in eq 29 read in C, and compares the outlet sulfur with Fig. 8: the page's solution with the printed constants and the page's choice of bed length and catalyst loading is 11 %, 1 % and 52 % above the three measured points and 10 to 32 % above the authors' own curve
       in that figure; the cause is not known. The other measured conversions and concentrations appear in figures and are
       not compared.
     section: D
@@ -6408,8 +6407,8 @@ models:
     note: >
       One page serves D3.9 and G1.9. Table 1, Table 2, the Fig. 4 legend and the printed constants read from the page
       images; the three measured sulfur points and the authors' curve of Fig. 8 digitised from the page image. With the
-      other printed constants only the C reading of T in eq 29 comes near Figs 4a and 8 in the fall of outlet sulfur with the
-      gas/oil ratio; the unit is not printed. Its solution does not reproduce the authors' curve of Fig. 8. The correlations are the paper's printed forms of Goto and Smith, van Krevelen and
+      other printed constants only the C reading of T in eq 29 comes near Fig. 8 in the fall of outlet sulfur with the
+      gas/oil ratio and near Fig. 4a in the liquid H2S at the outlet; the unit is not printed. Its solution does not reproduce the authors' curve of Fig. 8. The correlations are the paper's printed forms of Goto and Smith, van Krevelen and
       Krekels, Standing and Katz, Glaso, Tyn and Calus and Riazi and Daubert (as the paper cites them; the originals
       were not consulted). scipy's solve_ivp is the second route; pymrm adds no capability beyond it for this
       co-current initial-value problem.
