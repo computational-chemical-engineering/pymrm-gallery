@@ -9738,6 +9738,34 @@ models:
     data: {status: placeholder, note: "no figure points digitised; the page compares models with each other and with the paper's own closed form"}
     related: [J1.1, J1.5, J1.7, J1.8, J1.19, B3.1]
 
+  - id: J1.24
+    slug: tvs-desorption-plateau-dac
+    title: "Wurzbacher et al. (2016): why the middle of a humid bed stays at 42 °C during vacuum desorption"
+    description: >
+      Wurzbacher et al. heated a square bed of amine-functionalised cellulose, loaded with CO2 and water from humid air, from its walls at
+      62 mbar. The middle warmed within minutes and then stood still near 42 °C. The page rebuilds their two-dimensional model from the
+      printed equations and shows that the standstill temperature is an equilibrium with vapour at the pump pressure: a heat balance by hand
+      gives it to within about 1 °C for sorbent loaded at 20 °C, and in the model wall temperature, bed width, conductivity and diffusivity hardly move it. The page also traces the
+      difference between two curves of the supporting information to the density gradient in the printed diffusion law.
+    section: J
+    status: planned
+    tier: T2
+    priority: P2
+    structures: [S4, S6, S10]
+    phases: [gas-solid]
+    predicts:
+      - the temperature at which the middle of a humid bed stands still under vacuum, by hand and from the full model
+      - centre temperature, gas composition and released CO2 and water of a square bed heated from its walls
+      - what diffusion in the gas and the width of the bed do to the desorption time
+    pymrm_api: [construct_grad, construct_div, NumJac, newton, checks.observed_orders, checks.find_roots, checks.check_jacobian]
+    reference:
+      authors: ["Wurzbacher, J. A.", "Gebald, C.", "Brunner, S.", "Steinfeld, A."]
+      year: 2016
+      container: "Chemical Engineering Journal 283, 1329-1338"
+      doi: 10.1016/j.cej.2015.08.035
+    data: {tier: 4, method: digitised, status: planned, note: "wall temperature of Fig. 2 and crossing times of Fig. S7; measured centre curve from page J1.15; constants as printed"}
+    related: [J1.15, J1.12, J1.26, J1.16, J1.21, J8.1]
+
   - id: J2.1
     slug: hulburt-katz-population-balance
     title: "Population balance equation"

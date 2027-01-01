@@ -1,0 +1,31 @@
+dataset_id: wurzbacher2016-fig2-wall
+title: 'Fig. 2 of Wurzbacher et al. (2016): temperature of the reactor wall, with the steep first ten minutes resolved'
+status: complete
+provenance_tier: {tier: 4, note: "DIGITISED figure reads, not data tables."}
+source:
+  authors: [Wurzbacher, J. A., Gebald, C., Brunner, S., Steinfeld, A.]
+  year: 2016
+  title: Heat and mass transfer of temperature-vacuum swing desorption for CO2 capture from air
+  container: Chemical Engineering Journal 283, 1329-1338
+  doi: 10.1016/j.cej.2015.08.035
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 2, journal page 1334 (PDF page 6)
+  tool: poppler pdfimages, numpy
+  procedure: Native 300 ppi image (1008 x 702 px, 4.772 px/min, 6.95 px/K). Axes by least squares over the ticks on all four
+    sides (largest residual 0.07 min, 0.06 K). Up to 82 C the line centre in the pixel row of each temperature, later in the
+    pixel column of each time. First point set to Table 1's 20 C at t = 0.
+  resolution: native raster of the figure, pixel sizes as in the procedure
+  script: digitise_fig2.py and thin_wall_curve.py, kept in the build notes (gallery-p-notes/j124_data/), not in the repository
+  operator: planner (Claude Opus 5.6, assisted)
+  date: '2027-01-01'
+  estimated_error: +-0.3 K, +-0.15 min; +-2 K in the first minute, where the line is steep
+conditions: Oil at 95 C inlet temperature in the jacket; the curve ends at 92.5 C. One wall curve is drawn for all three runs.
+columns:
+- {name: t_min, unit: min, description: time after the start of heating}
+- {name: T_C, unit: degC, description: wall temperature}
+use: Boundary condition (Eq. 23). The comparison with the 24 wall points of wurzbacher2016-fig2.csv on page J1.15 is printed on the page.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

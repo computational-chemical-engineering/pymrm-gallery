@@ -1,0 +1,34 @@
+dataset_id: wurzbacher2016-figS7-crossings
+title: 'Fig. S7 of Wurzbacher et al. (2016), supporting information: times at which the modelled bed centre passes a temperature, for D = 0, D0 and 2 D0'
+status: complete
+provenance_tier: {tier: 4, note: "DIGITISED figure reads, not data tables."}
+source:
+  authors: [Wurzbacher, J. A., Gebald, C., Brunner, S., Steinfeld, A.]
+  year: 2016
+  title: Heat and mass transfer of temperature-vacuum swing desorption for CO2 capture from air
+  container: Chemical Engineering Journal 283, 1329-1338, supporting information p. S11
+  doi: 10.1016/j.cej.2015.08.035
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. S7, page S11 (PDF page 12)
+  tool: poppler pdfimages, numpy
+  procedure: Native lossless raster 735 x 493 px (3.115 px/min, 4.547 px/K). Axes by least squares over ten time ticks and
+    eight temperature ticks (largest residual 0.06 min, 0.08 K). In each image row the edges of the lines at half intensity;
+    the curves for D0 (solid) and D0/2 (dashed) touch, so D0 is the right edge of that pair minus half the width of the
+    D = 0 line. Levels of 52 to 86 C in steps of 1 K; kept are the 17 where all three lines are apart and drawn; 59 C (gap in the
+    dashes) and 74 C (arrow) were struck out after a look at the image.
+  resolution: native raster of the figure, pixel sizes as in the procedure
+  script: digitise_figS7.py, kept in the build notes (gallery-p-notes/j124_data/), not in the repository
+  operator: planner (Claude Opus 5.6, assisted)
+  date: '2027-01-01'
+  estimated_error: +-0.15 min on each time, +-0.2 min on a gap
+conditions: Simulated by the authors; run M3 (loaded at 58.3 % RH), 62 mbar, 72 x 72 mm.
+columns:
+- {name: T_C, unit: degC, description: temperature of the bed centre}
+- {name: t_D0zero_min, unit: min, description: time, no diffusion}
+- {name: t_D0_min, unit: min, description: time, printed D0}
+- {name: t_2D0_min, unit: min, description: time, twice the printed D0}
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

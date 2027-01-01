@@ -1,0 +1,727 @@
+{
+  "page": "J1.24",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_level": {
+      "kind": "bound",
+      "value": 42.45249418146773,
+      "min": 41.0,
+      "max": 43.0,
+      "basis": "chosen",
+      "note": "text of the paper: 42; width set with the value known"
+    },
+    "c1_p_c": {
+      "kind": "bound",
+      "value": 26.203993159364376,
+      "min": 25.0,
+      "max": 27.0,
+      "basis": "chosen",
+      "note": "text of the paper: 26; width set with the value known"
+    },
+    "c1_p_w": {
+      "kind": "bound",
+      "value": 35.796006840635634,
+      "min": 35.0,
+      "max": 37.0,
+      "basis": "chosen",
+      "note": "text of the paper: 36; width set with the value known"
+    },
+    "c1_co2": {
+      "kind": "bound",
+      "value": 1078.3015574458009,
+      "min": 1045.0,
+      "max": 1155.0,
+      "basis": "chosen",
+      "note": "text of the paper: 1100; width set with the value known"
+    },
+    "c1_peak": {
+      "kind": "bound",
+      "value": 365.9456569648454,
+      "min": 342.0,
+      "max": 418.0,
+      "basis": "chosen",
+      "note": "text of the paper: 380; width set with the value known"
+    },
+    "c1_t_peak": {
+      "kind": "bound",
+      "value": 6.979166666666666,
+      "min": 6.0,
+      "max": 8.0,
+      "basis": "chosen",
+      "note": "text of the paper: 7; width set with the value known"
+    },
+    "c1_recovery": {
+      "kind": "bound",
+      "value": 0.9637431792250954,
+      "min": 0.954,
+      "max": 0.994,
+      "basis": "chosen",
+      "note": "text of the paper: 0.974; width set with the value known"
+    },
+    "c1_t_air": {
+      "kind": "bound",
+      "value": 7.332798075407074,
+      "min": 6.0,
+      "max": 8.0,
+      "basis": "chosen",
+      "note": "text of the paper: 7; width set with the value known"
+    },
+    "c2_rule_min": {
+      "kind": "bound",
+      "value": 0.42548208169395707,
+      "min": 0.0,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "hand minus model in nine cases; follows from Eq. 26 when conduction is small"
+    },
+    "c2_rule_max": {
+      "kind": "bound",
+      "value": 1.1058764514547974,
+      "min": 0.0,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "as c2_rule_min"
+    },
+    "c4_spread": {
+      "kind": "bound",
+      "value": 0.08129115387950492,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "K, over twelve runs"
+    },
+    "c4_sooner": {
+      "kind": "bound",
+      "value": 5.066015656845465,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "min; hotter wall, narrower bed, better conductor each end the standstill sooner"
+    },
+    "c5_share": {
+      "kind": "bound",
+      "value": 0.01973410830178632,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "conducted share of the centre's heat up to 7 min"
+    },
+    "c6_model": {
+      "kind": "bound",
+      "value": 1.0066975096266262,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "K, measured points from 10 to 32 min; set with the value known"
+    },
+    "c6_over_min": {
+      "kind": "bound",
+      "value": 1.1631139007575868,
+      "min": -1.5,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "K, hand level minus highest measured point; set with the value known"
+    },
+    "c7_density": {
+      "kind": "bound",
+      "value": 0.09443193226040462,
+      "max": 0.25,
+      "basis": "chosen",
+      "note": "min, rms over 17 levels; set with the value known"
+    },
+    "c7_zero_density": {
+      "kind": "bound",
+      "value": 0.045091400515069754,
+      "max": 0.25,
+      "basis": "chosen",
+      "note": "min, rms over 17 levels"
+    },
+    "c7_fraction": {
+      "kind": "bound",
+      "value": 1.5150532163848198,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "min, rms over 17 levels"
+    },
+    "c7_no_term": {
+      "kind": "bound",
+      "value": 0.04930228380432311,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "min, gap at 80 \u00b0C without the heat term"
+    },
+    "c8_fraction": {
+      "kind": "bound",
+      "value": 0.12830242235079936,
+      "max": 0.3,
+      "basis": "chosen",
+      "note": "min, spread at 80 \u00b0C from D0/2 to 2 D0"
+    },
+    "c9_delay_density": {
+      "kind": "bound",
+      "value": 5.191582613840282,
+      "min": 3.0,
+      "max": 6.0,
+      "basis": "chosen",
+      "note": "min; set with the value known"
+    },
+    "c9_co2_density": {
+      "kind": "bound",
+      "value": 0.0829059184451717,
+      "min": 0.05,
+      "max": 0.11,
+      "basis": "chosen",
+      "note": "extra CO2 at 150 min; set with the value known"
+    },
+    "c9_delay_fraction": {
+      "kind": "bound",
+      "value": 3.4061327954554343,
+      "min": 3.0,
+      "max": 6.0,
+      "basis": "chosen",
+      "note": "min; set with the value known"
+    },
+    "c9_co2_fraction": {
+      "kind": "bound",
+      "value": 0.08371842947417019,
+      "min": 0.05,
+      "max": 0.11,
+      "basis": "chosen",
+      "note": "extra CO2 at 150 min; set with the value known"
+    },
+    "c10_gap": {
+      "kind": "bound",
+      "value": 0.7415128129170228,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "min, each of the four points of Fig. 5-26"
+    },
+    "c10_square": {
+      "kind": "bound",
+      "value": 1.3322676295501878e-14,
+      "max": 0.001,
+      "basis": "identity",
+      "note": "stepped wall: width enters only as its square"
+    },
+    "c11_T": {
+      "kind": "bound",
+      "value": 0.02594727413458031,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "K, against the uniform-gas limit"
+    },
+    "c11_t80": {
+      "kind": "bound",
+      "value": 0.10724641174115845,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "min, against the uniform-gas limit"
+    },
+    "c11_co2": {
+      "kind": "bound",
+      "value": 0.0005574758981379269,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "relative, against the uniform-gas limit"
+    },
+    "c11_inert": {
+      "kind": "bound",
+      "value": 0.10595243734348969,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "K, against the closed form of conduction"
+    },
+    "c12_order": {
+      "kind": "bound",
+      "value": 2.0549119270080443,
+      "min": 1.5,
+      "max": 2.5,
+      "basis": "theory",
+      "note": "self-convergence on 5, 10 and 20 cells"
+    },
+    "c12_limit": {
+      "kind": "bound",
+      "value": 0.18865315956354323,
+      "max": 0.3,
+      "basis": "chosen",
+      "note": "min, extrapolated 80 degC time against the second code"
+    },
+    "c12_change": {
+      "kind": "value",
+      "value": 0.16343134166250195,
+      "rtol": 0.1,
+      "unit": "min",
+      "note": "80 degC time, 10 to 20 cells; misses the rule of 0.1 min set before the run"
+    },
+    "c12_level": {
+      "kind": "bound",
+      "value": 0.002550134197576881,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "K, doubling the time step"
+    },
+    "c13_closure": {
+      "kind": "bound",
+      "value": 8.748693722672498e-14,
+      "max": 1e-09,
+      "basis": "identity",
+      "structural": true,
+      "note": "holds by construction of the scheme"
+    },
+    "c18_same": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "K, the reusable function against the page's hand balance"
+    },
+    "c3_level": {
+      "kind": "value",
+      "value": 42.923113900757585,
+      "rtol": 1e-06,
+      "unit": "degC"
+    },
+    "c2_min": {
+      "kind": "value",
+      "value": 0.42548208169395707,
+      "rtol": 0.06
+    },
+    "c2_max": {
+      "kind": "value",
+      "value": 1.1058764514547974,
+      "rtol": 0.06
+    },
+    "c6_gap_low": {
+      "kind": "value",
+      "value": 1.1631139007575868,
+      "rtol": 0.06
+    },
+    "c6_gap_high": {
+      "kind": "value",
+      "value": 1.6731139007575848,
+      "rtol": 0.06
+    },
+    "c6_low": {
+      "kind": "value",
+      "value": 41.25,
+      "rtol": 0.01
+    },
+    "c6_high": {
+      "kind": "value",
+      "value": 41.76,
+      "rtol": 0.01
+    },
+    "c6_enter": {
+      "kind": "value",
+      "value": 8.913687837152029,
+      "rtol": 0.05
+    },
+    "c6_leave": {
+      "kind": "value",
+      "value": 38.22009810980816,
+      "rtol": 0.02
+    },
+    "c6_band": {
+      "kind": "value",
+      "value": 29.306410272656134,
+      "rtol": 0.02
+    },
+    "c6_t80": {
+      "kind": "value",
+      "value": 92.61924636285472,
+      "rtol": 0.01
+    },
+    "c6_cross": {
+      "kind": "value",
+      "value": 52.53334582138159,
+      "rtol": 0.01
+    },
+    "c6_cross_drawn": {
+      "kind": "value",
+      "value": 54.3345686233236,
+      "rtol": 0.01
+    },
+    "c1_leaves": {
+      "kind": "value",
+      "value": 42.918029190940295,
+      "rtol": 0.02
+    },
+    "c1_band": {
+      "kind": "value",
+      "value": 37.9307988455828,
+      "rtol": 0.02
+    },
+    "c4_low": {
+      "kind": "value",
+      "value": 42.275936072938954,
+      "rtol": 0.002
+    },
+    "c4_high": {
+      "kind": "value",
+      "value": 42.35722722681846,
+      "rtol": 0.002
+    },
+    "c14_cond_30": {
+      "kind": "value",
+      "value": 280.71989596843093,
+      "rtol": 0.1
+    },
+    "c14_cond_40": {
+      "kind": "value",
+      "value": 2268.2295578202466,
+      "rtol": 0.1
+    },
+    "c14_water_7": {
+      "kind": "value",
+      "value": 2605.066952750792,
+      "rtol": 0.02
+    },
+    "c15_cold_max": {
+      "kind": "value",
+      "value": 2.045912321412665,
+      "rtol": 0.05
+    },
+    "c15_cold_min": {
+      "kind": "value",
+      "value": 1.5258112862968076,
+      "rtol": 0.05
+    },
+    "c15_warm": {
+      "kind": "value",
+      "value": 0.3709475447882866,
+      "rtol": 0.1
+    },
+    "c15_high_min": {
+      "kind": "value",
+      "value": 1.5535046677207163,
+      "rtol": 0.05
+    },
+    "c15_high_max": {
+      "kind": "value",
+      "value": 3.0566603817061377,
+      "rtol": 0.03
+    },
+    "c15_rise": {
+      "kind": "value",
+      "value": 5.6253444729987265,
+      "rtol": 0.1
+    },
+    "c16_z_share": {
+      "kind": "value",
+      "value": 0.6167423976110286,
+      "rtol": 0.05
+    },
+    "c10_t18": {
+      "kind": "value",
+      "value": 16.73126138540636,
+      "rtol": 0.02
+    },
+    "c10_t36": {
+      "kind": "value",
+      "value": 26.66860683339517,
+      "rtol": 0.02
+    },
+    "c10_t54": {
+      "kind": "value",
+      "value": 48.63723472133431,
+      "rtol": 0.02
+    },
+    "c10_t72": {
+      "kind": "value",
+      "value": 79.95848718708298,
+      "rtol": 0.02
+    },
+    "c18_dp": {
+      "kind": "value",
+      "value": 0.2723647957442381,
+      "rtol": 0.03
+    },
+    "c18_drh": {
+      "kind": "value",
+      "value": -0.16598738621385678,
+      "rtol": 0.03
+    },
+    "c18_example": {
+      "kind": "value",
+      "value": 0.5036571858167989,
+      "rtol": 0.1
+    }
+  },
+  "quoted": {
+    "c1_level": [
+      "42"
+    ],
+    "c6_high": [
+      "42"
+    ],
+    "c2_max": [
+      "at most 1.2"
+    ],
+    "c6_gap_low": [
+      "between 1 and 2"
+    ],
+    "c6_gap_high": [
+      "between 1 and 2"
+    ]
+  },
+  "breaks": {
+    "c1_level": [
+      "no diffusion",
+      "loaded from air of 40 % humidity"
+    ],
+    "c1_p_c": [
+      "no diffusion",
+      "loaded from air of 40 % humidity"
+    ],
+    "c1_p_w": [
+      "no diffusion",
+      "loaded from air of 40 % humidity"
+    ],
+    "c1_co2": [
+      "no diffusion",
+      "loaded from air of 40 % humidity"
+    ],
+    "c1_peak": [
+      "loaded from air of 40 % humidity"
+    ],
+    "c1_t_peak": [
+      "no diffusion",
+      "loaded from air of 40 % humidity"
+    ],
+    "c1_recovery": [
+      "no diffusion",
+      "loaded from air of 40 % humidity"
+    ],
+    "c1_t_air": [
+      "no diffusion",
+      "loaded from air of 40 % humidity"
+    ],
+    "c5_share": [
+      "no diffusion"
+    ],
+    "c1_leaves": [
+      "no diffusion",
+      "loaded from air of 40 % humidity"
+    ],
+    "c1_band": [
+      "no diffusion",
+      "loaded from air of 40 % humidity"
+    ],
+    "c14_cond_30": [
+      "no diffusion",
+      "loaded from air of 40 % humidity"
+    ],
+    "c14_cond_40": [
+      "no diffusion",
+      "loaded from air of 40 % humidity"
+    ],
+    "c14_water_7": [
+      "no diffusion",
+      "loaded from air of 40 % humidity"
+    ],
+    "c16_z_share": [
+      "no diffusion",
+      "loaded from air of 40 % humidity"
+    ],
+    "c6_model": [
+      "loaded from air of 40 % humidity",
+      "thermometer 1 K high"
+    ],
+    "c6_over_min": [
+      "boiling point of water as the level"
+    ],
+    "c6_gap_low": [
+      "boiling point of water as the level",
+      "thermometer 1 K high"
+    ],
+    "c6_gap_high": [
+      "boiling point of water as the level",
+      "thermometer 1 K high"
+    ],
+    "c6_low": [
+      "thermometer 1 K high"
+    ],
+    "c6_high": [
+      "thermometer 1 K high"
+    ],
+    "c6_enter": [
+      "thermometer 1 K high"
+    ],
+    "c6_leave": [
+      "thermometer 1 K high"
+    ],
+    "c6_band": [
+      "thermometer 1 K high"
+    ],
+    "c6_t80": [
+      "thermometer 1 K high"
+    ],
+    "c6_cross_drawn": [
+      "thermometer 1 K high"
+    ],
+    "c7_density": [
+      "no diffusion, in the curve 'with diffusion'",
+      "the two forms of the diffusion law swapped"
+    ],
+    "c7_zero_density": [
+      "no diffusion, in the curve 'with diffusion'",
+      "the two forms of the diffusion law swapped"
+    ],
+    "c7_fraction": [
+      "the two forms of the diffusion law swapped"
+    ],
+    "c7_no_term": [
+      "the heat term kept in the run without it"
+    ],
+    "c8_fraction": [
+      "no diffusion, in the curve 'with diffusion'",
+      "the two forms of the diffusion law swapped"
+    ],
+    "c9_delay_density": [
+      "no diffusion, in the curve 'with diffusion'"
+    ],
+    "c9_co2_density": [
+      "no diffusion, in the curve 'with diffusion'"
+    ],
+    "c9_delay_fraction": [
+      "no diffusion, in the curve 'with diffusion'"
+    ],
+    "c9_co2_fraction": [
+      "no diffusion, in the curve 'with diffusion'"
+    ],
+    "c2_rule_min": [
+      "heat capacity of the sorbent doubled, by hand only",
+      "heat of adsorption halved, by hand only",
+      "loaded dry, by hand only"
+    ],
+    "c2_rule_max": [
+      "loaded dry, by hand only"
+    ],
+    "c3_level": [
+      "heat capacity of the sorbent doubled, by hand only",
+      "heat of adsorption halved, by hand only",
+      "loaded dry, by hand only"
+    ],
+    "c2_min": [
+      "heat capacity of the sorbent doubled, by hand only",
+      "heat of adsorption halved, by hand only",
+      "loaded dry, by hand only"
+    ],
+    "c2_max": [
+      "heat capacity of the sorbent doubled, by hand only",
+      "heat of adsorption halved, by hand only",
+      "loaded dry, by hand only"
+    ],
+    "c15_cold_max": [
+      "heat capacity of the sorbent doubled, by hand only",
+      "heat of adsorption halved, by hand only",
+      "loaded dry, by hand only"
+    ],
+    "c15_cold_min": [
+      "heat capacity of the sorbent doubled, by hand only",
+      "heat of adsorption halved, by hand only",
+      "loaded dry, by hand only"
+    ],
+    "c15_warm": [
+      "heat capacity of the sorbent doubled, by hand only",
+      "heat of adsorption halved, by hand only",
+      "loaded dry, by hand only"
+    ],
+    "c15_high_min": [
+      "heat capacity of the sorbent doubled, by hand only",
+      "heat of adsorption halved, by hand only",
+      "loaded dry, by hand only"
+    ],
+    "c15_high_max": [
+      "heat capacity of the sorbent doubled, by hand only",
+      "heat of adsorption halved, by hand only",
+      "loaded dry, by hand only"
+    ],
+    "c15_rise": [
+      "air of 58.3 % humidity in the run called 20 %"
+    ],
+    "c18_dp": [
+      "heat of adsorption halved, by hand only",
+      "loaded dry, by hand only"
+    ],
+    "c18_drh": [
+      "heat capacity of the sorbent doubled, by hand only",
+      "heat of adsorption halved, by hand only",
+      "loaded dry, by hand only"
+    ],
+    "c6_cross": [
+      "thermometer 1 K high"
+    ],
+    "c4_spread": [
+      "25 mbar and 40 % humidity among the twelve runs"
+    ],
+    "c4_sooner": [
+      "a cooler wall called hotter"
+    ],
+    "c4_low": [
+      "25 mbar and 40 % humidity among the twelve runs",
+      "loaded at 40 % humidity and held at 100 mbar in all twelve runs"
+    ],
+    "c4_high": [
+      "25 mbar and 40 % humidity among the twelve runs",
+      "loaded at 40 % humidity and held at 100 mbar in all twelve runs"
+    ],
+    "c10_gap": [
+      "wall hot at once in the width study"
+    ],
+    "c10_t18": [
+      "wall hot at once in the width study"
+    ],
+    "c10_t36": [
+      "wall hot at once in the width study"
+    ],
+    "c10_t54": [
+      "wall hot at once in the width study"
+    ],
+    "c10_t72": [
+      "wall hot at once in the width study"
+    ],
+    "c10_square": [
+      "drawn wall in the square law"
+    ],
+    "c11_T": [
+      "CO2 loading 20 % lower in the uniform-gas route"
+    ],
+    "c11_t80": [
+      "conductivity 5 % higher in the uniform-gas route",
+      "CO2 loading 20 % lower in the uniform-gas route",
+      "heat of adsorption 5 % higher in the uniform-gas route"
+    ],
+    "c11_co2": [
+      "CO2 loading 20 % lower in the uniform-gas route"
+    ],
+    "c11_inert": [
+      "closed form with a wall 1 K hotter"
+    ],
+    "c12_order": [
+      "wall a whole cell away on the grid ladder"
+    ],
+    "c12_change": [
+      "wall a whole cell away on the grid ladder"
+    ],
+    "c12_level": [
+      "steps of 60 s"
+    ],
+    "c18_same": [
+      "CO2 loading forgotten in the reusable function"
+    ],
+    "c18_example": [
+      "twice the heat of adsorption in the full model of the example"
+    ],
+    "c12_limit": [
+      "80 \u00b0C time of the uniform-gas limit taken for the limit of the grid"
+    ]
+  },
+  "rows": {
+    "defined": 25,
+    "recorded": 25
+  }
+}
