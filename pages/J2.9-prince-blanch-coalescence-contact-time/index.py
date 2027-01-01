@@ -28,20 +28,19 @@
 #
 # **Catalog ID:** `J2.9` · **Structures:** `S11` · **Tier:** T1
 #
-# Bubbles in a bubble column merge and break up, and Prince and Blanch (1990) compute both rates from formulas for
-# bubble collisions, for the drainage of the liquid film between two bubbles and for hits by turbulent eddies. Their
-# Fig. 1 draws the two rates as they computed them for eight bubble sizes at a gas velocity of 3.5 cm/s; the paper
-# does not print how many bubbles of each size they took.
+# Prince and Blanch (1990) compute how often bubbles in a bubble column merge and how often they break up, and their
+# Fig. 1 draws both rates for eight bubble sizes at a gas velocity of `3.5 cm/s`, without the number of bubbles of each
+# size.
 #
-# **With equal numbers, an eddy wave number of one over the eddy diameter and the dissipation rate of their Eq. 6, the
-# page finds seven of the eight points of the break-up curve back within 4.5 % after one fitted number, but the
-# coalescence equations, with the film thicknesses of p. 1488, then give at least 2.39 times the drawn coalescence rate
-# at every point, for every length rule and partner range tested.**
+# **With equal numbers of all sizes, water at `25 °C`, an eddy wave number of one over the eddy diameter and the
+# dissipation rate of their Eq. 6, one fitted number (the bubbles per size) reproduces seven of the eight break-up
+# points within 4.5 %. With that number the coalescence equations give at least 2.39 times the drawn rate at all eight
+# points, for every rule for the contact length and every largest partner bubble (`0.15` to `0.31 cm³`) tested.**
 #
-# That excess depends on these choices: the smallest ratio of computed to drawn rate falls to one at 1.16 times the
-# dissipation rate of Eq. 6, and a gas rate taken at the pressure of the column base, as in the Notation of the paper,
-# raises the dissipation rate to 1.19 times Eq. 6. Fig. 1 alone does not show which input differs, and it is a curve of
-# the authors, not a measurement.
+# The excess depends on these choices: the smallest ratio of computed to drawn rate falls to one at 1.16 times the
+# dissipation rate of Eq. 6, and if `3.5 cm/s` is the velocity at the pressure of the column base, where the Notation
+# measures the gas rate, the expanding gas delivers 1.19 times the power in Eq. 6. Fig. 1 is a calculation of the
+# authors, not a measurement, and alone it does not show which input differs.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -148,6 +147,8 @@ def say(text, **values):
 #   the inertial subrange "in terms of the inverse radius or wave number" and writes $k_b$ for "the wave number
 #   corresponding to the bubble size"; that passage is about the bubble, not the eddies of Eq. 26. The page takes
 #   $k = 1/d_e$ for the eddies, which the rate per bubble of Fig. 14 supports (R1); the coalescence level in R2 depends on it.
+# - Eq. 6 sets $P_1 = P_2 + \rho_l g H_T$, so $P_2$ is the pressure at the top. The sentence before Eq. 5 lets the bubbles ascend "from pressure $P_2$ to $P_1$" (p. 1486),
+#   so $P_2$ is the pressure at the base, where the Notation measures $Q$ (p. 1496). The page uses Eq. 6 as printed and tests the other reading in R1 and R2.
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -346,8 +347,9 @@ say("The shape verdicts below hold for the eight drawn classes and flip with the
     a=B["wide_dev1_harm"], b=B["wide_dev1_mean"], c=B["wide_dev1_max"], d=B["wide_c_min"], e=B["wide_c_max"])
 say("**Gas fraction implied by equal numbers.** The fitted $n_i$ is the number in every class, partner classes included, so the classes carry a gas fraction of <<a:.2f>> for the eight drawn classes, "
     "<<b:.2f>> with partners up to 0.19 cm³, <<c:.2f>> up to 0.25 cm³ and <<d:.2f>> up to 0.31 cm³, against <<e:.3f>> from the correlation of Akita and Yoshida at 3.5 cm/s. "
-    "The wider ranges, which carry the smaller factors $c$ above, are not on an equal footing with the eight classes.",
-    a=B["k1_phi_8"], b=B["k1_phi_19"], c=B["k1_phi_25"], d=B["k1_phi_31"], e=B["k1_phi_ay"])
+    "So equal numbers give <<x8:.1f>> times the gas fraction of the correlation for the eight classes, and <<x25:.1f>> and <<x31:.1f>> times with partners up to 0.25 and 0.31 cm³: the smaller factors $c$ of the wider ranges go with a hold-up further from it.",
+    a=B["k1_phi_8"], b=B["k1_phi_19"], c=B["k1_phi_25"], d=B["k1_phi_31"], e=B["k1_phi_ay"],
+    x8=B["k1_phi_8"] / B["k1_phi_ay"], x25=B["k1_phi_25"] / B["k1_phi_ay"], x31=B["k1_phi_31"] / B["k1_phi_ay"])
 
 # %%
 say("**Shape, for the eight drawn classes.** The four readings tested are $c$ = 0.094 and 0.125 (Eq. 19 as printed, with either $h_o$), and 0.75 and 1 (the corrected equivalent radius, $r_{ij} = r$ for equal bubbles, with either $h_o$). "
@@ -368,14 +370,15 @@ say("The best factor by shape, for the eight drawn classes:\n\n| length in Eq. 2
 say("**Shape against the dissipation rate.** At <<n:d>> values from 0.85 to 1.25 times Eq. 6 the factor of the eight drawn classes lies between <<a:.2f>> and <<b:.2f>> for the equivalent radius, and between <<c:.2f>> and <<d:.2f>> over the three length rules.",
     n=len(M.EPS_SCAN), a=B["c6_eps_min"], b=B["c6_eps_max"], c=B["c6_eps3_min"], d=B["c6_eps3_max"])
 _l = B["level"]
+_rb = M.fig1(replace(C0, eps_factor=B["r0_pressure_ratio"]), DATA).ratio(1.0)   # eight classes, gas rate at the base pressure
 say("**The factor from the level, for the eight drawn classes.** At $c = 1$ the computed curve is on average <<l1:.2f>> times the drawn one, at $c = 2$ it is <<l2:.2f>> times. The levels agree at $c$ = <<a:.3f>> (equivalent radius) and <<b:.3f>> (mean radius), "
     "at 20 °C <<c:.3f>> and <<d:.3f>>: all four in the CHOSEN window 1.7 to 2.3. With the larger radius it is <<e:.3f>> and <<f:.3f>> (20 °C), and the last lies outside. "
     "The curve of a class is taken as half its pair sum, as Eq. 22 writes for the total; if every event of a class is counted, the level gives <<nh:.2f>>, outside the window.\n\n"
     "**This agreement of level and shape flips.** The level is steep in the dissipation rate, since the scale $n_i$ enters squared. The factor from the level drops to 1.7 at <<x17:.3f>> times Eq. 6 and to 1.5 at <<x15:.3f>> times. "
-    "If the gas rate is taken at the base pressure, as the Notation says, the dissipation rate is <<pr:.3f>> times Eq. 6 and the level gives <<lb:.2f>>. "
+    "If the gas rate is taken at the base pressure, as the Notation says, the dissipation rate is <<pr:.3f>> times Eq. 6, the level gives <<lb:.2f>>, and for the eight classes the computed rate is then <<q0:.2f>> to <<q1:.2f>> times the drawn one at $c = 1$. "
     "The break-up curve itself passes its 8 % threshold from <<y0:.3f>> to <<y1:.3f>> times Eq. 6, so Fig. 1 does not exclude a rate 10 % higher.",
     l1=B["r2_level_1"], l2=B["r2_level_2"], a=_l[25, "harm"], b=_l[25, "mean"], c=_l[20, "harm"], d=_l[20, "mean"], e=_l[25, "max"], f=_l[20, "max"],
-    x17=B["flip_level_17"], x15=B["flip_level_15"], pr=B["r0_pressure_ratio"], lb=B["flip_level_base"], y0=B["flip_dev_low"], y1=B["flip_dev_high"], nh=B["flip_level_all"])
+    x17=B["flip_level_17"], x15=B["flip_level_15"], pr=B["r0_pressure_ratio"], lb=B["flip_level_base"], y0=B["flip_dev_low"], y1=B["flip_dev_high"], nh=B["flip_level_all"], q0=_rb.min(), q1=_rb.max())
 say("**Where the two rates cross, for the eight drawn classes.** The drawn curves cross at <<a:.4f>> cm³. With $c = 2$ the computed ones cross at <<b:.4f>> cm³ (both as straight lines between the nodes, one crossing each), "
     "within the CHOSEN 0.003 cm³. With water at 20 °C they cross at <<b2:.4f>> cm³, a gap of <<g2:.4f>> cm³, which misses that limit. At $c = 1$ (25 °C) the crossing is at <<c1:.4f>> cm³.",
     a=B["c9_drawn"], b=B["c9_model"], b2=B20["c9_model"], g2=B20["c9_gap"], c1=F0.crossing(F0.rate(1.0), F0.n * F0.b))
@@ -404,7 +407,7 @@ say("**Two readings that come close in shape and level when the calculation uses
 #
 # The paper predicts mean radii of 0.24 cm at 4.4 cm/s and 0.23 cm at 5.2 cm/s, and measured 0.22 cm at both (p. 1494). The radius of
 # the steady balance depends on the hold-up, which is not printed. The page asks which hold-up each reading needs, and compares it with a working band at 5.2 cm/s, inferred from
-# the plotted rates, the mean bubble volume without salt in Fig. 13 (p. 1495) and the page's break-up calculation (the band is given below the figure). The lower end follows from the paper's figures alone; the upper end uses the
+# the plotted rates, the mean bubble volume without salt in Fig. 13 (p. 1495) and the page's break-up calculation (the band is given below the figure). The lower end follows from the model curves of the paper alone; the upper end uses the
 # page's own break-up rate per bubble. The largest bubble of the paper's simulation is not printed either. The figure and the first
 # two tables continue the classes to 1.2 cm³ (CHOSEN); the eight classes alone follow after them.
 
@@ -427,20 +430,24 @@ _g = lambda k: "{1:.3f} ({0:.3f} to {2:.3f})".format(*B[k])   # noqa: E731
 display(Markdown("Hold-up at 5.2 cm/s for which the radius of the mean bubble volume is 0.23 cm (0.225 and 0.235 cm in brackets):\n\n| c | no shear | with shear |\n|---|---|---|\n"
                  f"| 1 | {_g('need_1_none')} | {_g('need_1_shear')} |\n| 2 | {_g('need_2_none')} | **{_g('need_2_shear')}** |"))
 _v13 = float(DATA["fig13"].bubble_volume_cm3.iloc[0])
-say("The band at 5.2 cm/s is <<bl:.3f>> to <<bh:.3f>> (rounded to 0.001). Its lower end: the rate per volume of Fig. 5 over the rate per bubble of Fig. 11, times the mean volume without salt of Fig. 13 (<<v13:.4f>> cm³), gives <<a:.3f>>. "
-    "Its upper end: Fig. 7 over the page's rate per bubble, times the same volume, gives <<b:.3f>>. "
-    "With the rate per bubble of Fig. 14 in place of the page's the upper end is <<bf:.3f>>, from the figures alone. The correlation of Akita and Yoshida gives <<p:.3f>>. "
-    "Fig. 6 has a smaller mean volume for the same gas rate, <<v6:.4f>> cm³, and the paper gives no reason for the difference. With it the band would be <<l6:.3f>> to <<h6:.3f>>, and <<i8:d>> of the four cases with the eight classes "
-    "and <<i12:d>> with classes up to 1.2 cm³ would lie inside it with the whole interval.\n\n"
+say("The band at 5.2 cm/s is <<bl:.3f>> to <<bh:.3f>> (rounded to 0.001). Its lower end: the rate per volume of the model curve of Fig. 5 over the rate per bubble of Fig. 11, times the mean volume without salt of Fig. 13 (<<v13:.4f>> cm³), gives <<a:.3f>>. "
+    "Its upper end: the model curve of Fig. 7 over the page's rate per bubble, times the same volume, gives <<b:.3f>>. "
+    "With the rate per bubble of Fig. 14 in place of the page's the upper end is <<bf:.3f>>, from the model curves of the paper alone. The correlation of Akita and Yoshida gives <<p:.3f>>. "
+    "Fig. 6 has a smaller mean volume for the same gas rate, <<v6:.4f>> cm³, from the runs of Figs. 4 to 7; the page takes Fig. 13 because the rates per bubble of Figs. 11 and 14 belong to the salt experiments, and neither choice puts all factors in one run. With it the band would be <<l6:.3f>> to <<h6:.3f>>, and <<i8:d>> of the four cases with the eight classes "
+    "and <<i12:d>> with classes up to 1.2 cm³ would lie inside it with the whole interval. "
+    "With the measured point of Fig. 5 over the measured point of Fig. 12 the same product is <<m13:.3f>> (volume of Fig. 13) or <<m6:.3f>> (volume of Fig. 6). "
+    "Both lie in the interval that $c = 2$ with shear needs with classes up to 1.2 cm³; with the eight classes alone the first lies in the interval of $c = 2$ with shear and the second in that of $c = 1$ without shear.\n\n"
     "**With classes up to 1.2 cm³, of the four cases, <<n:d>> lie outside the band with their whole interval. The fourth, $c = 2$ with laminar shear, needs <<l2:.3f>> to <<h2:.3f>>: its lower end is "
     "<<eg:.4f>> from the lower edge of the band (CHOSEN limit 0.002), so the page does not decide whether it lies inside.** The smallest gap or overlap of any case with the band is <<m:.3f>>.\n\n"
     "**The count depends on the dissipation rate.** For $c = 1$ without shear the interval starts to touch the band at <<f1:.3f>> times Eq. 6, and its central value enters at <<f2:.3f>> times; the number of cases outside, with the band kept as it is, then falls from <<n:d>> to <<n1:d>>. "
-    "The interval of $c = 2$ with shear leaves the upper edge of the band at <<f3:.3f>> times Eq. 6; with the figures alone the upper edge is <<bf:.3f>>, and the upper end of that interval, <<h2:.3f>>, stays below it. "
+    "The interval of $c = 2$ with shear leaves the upper edge of the band at <<f3:.3f>> times Eq. 6; with the model curves of the paper alone the upper edge is <<bf:.3f>>, and the upper end of that interval, <<h2:.3f>>, stays below it. "
     "With half the printed shear constant the interval of $c = 2$ runs up to <<h:.3f>>.",
     bl=BAND[0], bh=BAND[1], v13=_v13, v6=float(DATA["fig567"].V_bottom_cm3.iloc[7]), l6=B["band6"][0], h6=B["band6"][1], i8=B["x8_inside_fig6"], i12=B["c14_inside_fig6"],
     a=B["band_low"], b=B["band_high"], p=B["r3_phi_ay_5.2"], n=B["c14_outside"], n1=B["c14_outside"] - 1, m=B["c14_margin"], eg=B["c14_edge_gap"], f1=B["flip_c1_edge"], f2=B["flip_c1_enters"], h=B["flip_half_shear_high"],
-    bf=B["band_high_fig"], l2=B["c14_need_2_low"], h2=B["c14_need_2_high"], f3=B["flip_c2_leaves"])
+    m13=B["band_meas_13"], m6=B["band_meas_6"], bf=B["band_high_fig"], l2=B["c14_need_2_low"], h2=B["c14_need_2_high"], f3=B["flip_c2_leaves"])
 assert B["band_high_fig"] > B["c14_need_2_high"]
+assert B["c14_need_2_low"] <= min(B["band_meas_13"], B["band_meas_6"]) and max(B["band_meas_13"], B["band_meas_6"]) <= B["c14_need_2_high"]
+assert B["x8_need_2_shear"][0] <= B["band_meas_13"] <= B["x8_need_2_shear"][2] and B["x8_need_1_none"][0] <= B["band_meas_6"] <= B["x8_need_1_none"][2]
 say("**At the hold-up of Akita and Yoshida, with classes up to 1.2 cm³** (<<p1:.4f>> at 4.4 and <<p2:.4f>> at 5.2 cm/s) the printed radii need $c$ = <<a:.2f>> and <<b:.2f>> with shear, <<lo:.2f>> to <<hi:.2f>> with the rounding, inside the CHOSEN window 1.6 to 2.2. "
     "Without shear they need <<c:.2f>> and <<d:.2f>>. This verdict rests on their correlation, used for a column size they did not test, and on the dissipation rate: the smallest of these values reaches 1.6 at <<f16:.3f>> times Eq. 6. "
     "At 1.10 times Eq. 6 the printed radii need <<e1:.2f>> and <<e2:.2f>> with shear, at the base-pressure rate <<e3:.2f>> and <<e4:.2f>>. "
@@ -456,14 +463,15 @@ _x = lambda k: "{1:.3f} ({0:.3f} to {2:.3f})".format(*B[f"x8_need_{k}"])   # noq
 say("**The eight classes alone.** Figs. 2 and 8 of the paper show eight classes. In the solutions with classes up to 1.2 cm³, <<a:.0f>> to <<b:.0f>> % of the gas volume lies in bubbles above 0.16 cm³ "
     "(four cases at 5.2 cm/s, each at the hold-up that gives 0.23 cm). With the eight classes alone ($h$ = 0.02 cm³, no pair merges beyond the last class) the hold-ups for 0.23 cm at 5.2 cm/s, with 0.225 and 0.235 cm in brackets, are:\n\n"
     "| c | no shear | with shear |\n|---|---|---|\n" f"| 1 | {_x('1_none')} | {_x('1_shear')} |\n| 2 | {_x('2_none')} | {_x('2_shear')} |\n\n"
-    "Now $c = 1$ without shear needs <<p:.3f>>, below the band, and the number of the four cases inside <<bl:.3f>> to <<bh:.3f>> with the whole interval is <<n:d>> (<<n20:d>> with water at 20 °C). "
+    "Now $c = 1$ without shear needs <<p:.3f>>, and its interval runs across the lower edge of the band; the number of the four cases inside <<bl:.3f>> to <<bh:.3f>> with the whole interval is <<n:d>> (<<n20:d>> with water at 20 °C). "
     "At the hold-up of Akita and Yoshida, $c = 1$ without shear gives <<r1:.4f>> cm at 4.4 cm/s and <<r2:.4f>> cm at 5.2 cm/s, which round to the printed 0.24 and 0.23. The printed radii then need $c$ = <<c1:.2f>> and <<c2:.2f>> without shear, <<c3:.2f>> and <<c4:.2f>> with it. "
     "**The printed radii alone do not decide the factor.** The paper prints no hold-up and no largest class. With the shear term, which it describes for rates above 4.0 cm/s (p. 1487), $c = 1$ needs a hold-up of <<h1:.3f>> (classes up to 1.2 cm³) or <<h2:.3f>> (eight classes), below the band, "
-    "and at the hold-up of Akita and Yoshida the radii need $c$ = <<lo:.2f>> to <<hi:.2f>>. Only the eight-class calculation without shear returns the printed radii at $c = 1$.",
+    "and at the hold-up of Akita and Yoshida the radii need $c$ = <<lo:.2f>> to <<hi:.2f>>. At that hold-up only the eight-class calculation without shear returns the printed radii at $c = 1$.",
     a=100 * B["x8_above_min"], b=100 * B["x8_above_max"], p=B["x8_hold_none"], n=B["x8_inside"], n20=B20["x8_inside"], r1=B["x8_r_44"], r2=B["x8_r_52"],
     c1=B["x8_c_none_44"], c2=B["x8_c_none_52"], c3=B["x8_c_shear_44"], c4=B["x8_c_shear_52"], bl=BAND[0], bh=BAND[1],
     h1=B["need_1_shear"][1], h2=B["x8_need_1_shear"][1], lo=min(B[k] for k in ("x8_c_shear_44", "x8_c_shear_52", "c15_need_44", "c15_need_52")), hi=max(B[k] for k in ("x8_c_shear_44", "x8_c_shear_52", "c15_need_44", "c15_need_52")))
 assert max(B["need_1_shear"][1], B["x8_need_1_shear"][1], B["x8_hold_none"]) < BAND[0]
+assert B["x8_need_1_none"][0] < BAND[0] < B["x8_need_1_none"][2]
 
 # %%
 print("number fractions at 5.2 cm/s in classes of 0.02 cm3 (last one open), each case at the hold-up that gives 0.23 cm")
@@ -644,7 +652,7 @@ SPEC = [  # (name, kind, options)
     ("c20_volume", "bound", ID("gas volume over turnover, two states")), ("c20_number", "bound", ID("coalescence over break-up at steady state")),
     ("c20_jacobian", "bound", dict(max=1e-5, basis="tolerance", note="check_jacobian, 60 classes, starting state")),
     ("fig8_gap_min", "value", V(1e-4)), ("fig8_gap_max", "value", V(1e-4)), ("fig2_need_1", "value", V(1e-5)), ("fig2_need_2", "value", V(1e-5)), ("fig57_min", "value", V(1e-5)), ("fig57_max", "value", V(1e-5)),
-    ("band_low", "value", V(1e-6)), ("band_high", "value", V(1e-6)),
+    ("band_low", "value", V(1e-6)), ("band_high", "value", V(1e-6)), ("band_meas_13", "value", V(1e-6)), ("band_meas_6", "value", V(1e-6)),
     *[(f"k1_phi_{t_}", "value", V(1e-5)) for t_ in ("8", "19", "25", "31", "ay")], ("read_k_radius_lvl_min", "value", V(1e-5)), ("read_k_radius_lvl_max", "value", V(1e-5)),
     *[(f"flip_{k}", "value", V(1e-5)) for k in ("level_17", "level_15", "level_base", "dev_low", "dev_high", "c1_edge", "c1_enters", "half_shear_high", "c2_leaves", "c15_16", "level_all")],
 ]
@@ -704,6 +712,8 @@ ROWS = [  # (label, configuration, studies rerun)
     ("bottom volume at 0.58 cm/s read as 0.030 cm3", R_(v_bottom=((0, 0.030),)), ("ports",)),
     ("bottom volume at 0.87 cm/s read as 0.030 cm3", R_(v_bottom=((1, 0.030),)), ("ports",)),
     *[(f"mean volume of Fig. 13 times {f_:g} for the band", R_(v_band_factor=f_), ("figures", "holdup", "eight", "mechanisms", "flips")) for f_ in (0.88, 1.12)],
+    ("bottom volume at 5.24 cm/s read as 0.038 cm3", R_(v_bottom=((7, 0.038),)), ("ports", "figures")),
+    ("bottom volume at 5.24 cm/s read as 0.044 cm3", R_(v_bottom=((7, 0.044),)), ("figures",)),
     ("bottom volume at 2.62 cm/s read as 0.040 cm3", R_(v_bottom=((4, 0.040),)), ("ports",)),
     ("bottom volume at 3.49 cm/s read as 0.042 cm3", R_(v_bottom=((5, 0.042),)), ("ports",)),
     ("bottom volume at 1.75 cm/s read as 0.036 cm3", R_(v_bottom=((3, 0.036),)), ("ports",)),
@@ -750,7 +760,7 @@ print(f"run time (here {time.time() - T_START:.1f} s)")
 #   of the break-up curve and Eq. 6 as printed, these readings give rates more than twice the drawn rate at every node for the tested partner ranges and length rules. Fig. 1 does not fix a better value, because the best $c$ depends on the partner range.
 # - **State which sizes take part.** The coalescence sums and the equilibrium radius both change with the largest bubble class.
 # - **State the hold-up.** The equilibrium radius depends on it strongly, and hold-up and $c$ compensate each other.
-# - **Decide on laminar shear knowingly.** With Eqs. 11 to 15 it is about as large as turbulence at 4.4 and 5.2 cm/s. Pass the hold-up `phi` together with `shear=True`: `coalescence_kernel` raises a `ValueError` when `phi` is not above 0.
+# - **Decide on laminar shear knowingly.** With Eqs. 11 to 15 it is about as large as turbulence at 4.4 and 5.2 cm/s with the hold-up of Akita and Yoshida, and almost twice as large at the upper end of the hold-up band of R3. Pass the hold-up `phi` together with `shear=True`: `coalescence_kernel` raises a `ValueError` when `phi` is not above 0.
 # - **Keep the eddy limit of 20 % with the constants.** For large bubbles the rate depends on it.
 # - **Another liquid.** Update `sigma`, `rho`, `nu`, `mu_c` and `mu_d` in `Config`, and set `c_uc` to `sqrt(critical_weber(cfg)/2)`, since 1.52 contains the viscosity ratio of water and air.
 #   The film thicknesses in `log_h` are the paper's for air and water, and the drainage time has no viscosity in it: it assumes mobile, clean surfaces. The page tested water only.

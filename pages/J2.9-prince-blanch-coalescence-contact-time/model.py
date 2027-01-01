@@ -525,6 +525,17 @@ def band_values(cfg, data):
     return low, high, f.breakup_model.iloc[7] / z14 * v
 
 
+def band_measured(cfg, data):
+    """Lower band edge from the measured points: Fig. 5 over Fig. 12, times the volume of Fig. 13 and of Fig. 6.
+
+    The volume of Fig. 13 carries ``cfg.v_band_factor``; the volume of Fig. 6 at 5.24 cm/s carries ``cfg.v_bottom``.
+    """
+    z = data["zero"]
+    z12 = float(z[(z.figure == 12) & (z.kind == "data")].per_bubble_1_s.iloc[0])
+    rate = float(data["fig567"].coalescence_data.iloc[7]) / z12
+    return rate * float(data["fig13"].bubble_volume_cm3.iloc[0]) * cfg.v_band_factor, rate * float(bottom_volumes(cfg, data)[7])
+
+
 def band_fig6(data):
     """The band had the zero-salt mean volume been that of Fig. 6 (lower port, 5.24 cm/s), rounded to 0.001."""
     factor = float(data["fig567"].V_bottom_cm3.iloc[7]) / float(data["fig13"].bubble_volume_cm3.iloc[0])
@@ -873,6 +884,7 @@ def study_figures(cfg, data):
     high = holdup_needed(5.2, 2.0, True, 0.235, cfg)
     out |= dict(band_fig_fits=int(high <= out["band_high_fig"]), band_fig_margin=abs(high - out["band_high_fig"]))
     out |= dict(band_low=band_low, band_high=band_high)
+    out["band_meas_13"], out["band_meas_6"] = band_measured(cfg, data)
     return out
 
 

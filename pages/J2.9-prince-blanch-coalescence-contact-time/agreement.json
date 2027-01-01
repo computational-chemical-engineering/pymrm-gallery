@@ -965,6 +965,16 @@
       "value": 0.18576144903177277,
       "rtol": 1e-06
     },
+    "band_meas_13": {
+      "kind": "value",
+      "value": 0.1356805587698321,
+      "rtol": 1e-06
+    },
+    "band_meas_6": {
+      "kind": "value",
+      "value": 0.11903398776003496,
+      "rtol": 1e-06
+    },
     "k1_phi_8": {
       "kind": "value",
       "value": 0.12876106900540132,
@@ -1884,6 +1894,14 @@
       "mean volume of Fig. 13 times 0.88 for the band",
       "mean volume of Fig. 13 times 1.12 for the band"
     ],
+    "band_meas_13": [
+      "mean volume of Fig. 13 times 0.88 for the band",
+      "mean volume of Fig. 13 times 1.12 for the band"
+    ],
+    "band_meas_6": [
+      "bottom volume at 5.24 cm/s read as 0.038 cm3",
+      "bottom volume at 5.24 cm/s read as 0.044 cm3"
+    ],
     "flip_level_17": [
       "surface tension 71 dyn/cm"
     ],
@@ -1977,8 +1995,8 @@
     ]
   },
   "rows": {
-    "defined": 41,
-    "recorded": 41
+    "defined": 43,
+    "recorded": 43
   },
   "rows_nan": {
     "lvl_min_100": [
