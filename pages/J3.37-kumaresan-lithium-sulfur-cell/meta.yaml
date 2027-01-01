@@ -55,7 +55,8 @@ adds: >
 
 agreement: >
   With Table V in mol/L the model returns the printed start of precipitation within the CHOSEN 0.001 Ah/g, and the printed
-  maximum of the supersaturation within 0.002 (within 0.001 with the larger molar volume). With the printed volume it does
+  maximum of the supersaturation within 0.002 (within 0.001 with the larger
+  molar volume and the rate constant of Li2S divided by the same factor). With the printed volume it does
   not return the published curves from the voltage dip on; with the larger one it comes close. The values are printed on
   the page and checked by CI.
 

@@ -18,9 +18,10 @@ acquisition:
   resolution: "native images of 300 ppi; 423 px per Ah/g, 868 px per V (Fig. 5) and 760 px per V (Fig. 7); 69 px per decade (Fig. 3b), 70 px per decade (Fig. 3c)"
   figure: "Figs. 3a, 3b, 3c and 4 (p. A580), 5 and 6 (p. A581), 7 (p. A582)"
   tool: >
-    Two scripts kept in the build notes, not in the repository: digitise_kumaresan.py of the planner (600 ppi grey
+    Three scripts kept in the build notes, not in the repository: digitise_kumaresan.py of the planner (600 ppi grey
     renders; rows read_by planner) and j337_build_digitise.py of the builder (native images, curves separated by
-    colour; rows read_by builder).
+    colour; rows read_by builder). The point of U6avg was read later with j337_u6_read.py (native image, black curve,
+    the builder's axes; row read_by session).
   procedure: >
     Axes from the frame lines and tick marks. Curve value at a given abscissa: intensity-weighted centre of the line
     over three pixel columns. End of a curve: centre of its vertical part.

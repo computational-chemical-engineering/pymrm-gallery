@@ -54,6 +54,11 @@
       "value": 0.4087073606774224,
       "rtol": 0.001
     },
+    "c3_B_larger_printed_k": {
+      "kind": "value",
+      "value": 0.39681332033316075,
+      "rtol": 0.001
+    },
     "c3_B": {
       "kind": "value",
       "value": 0.40734756408280864,
@@ -102,14 +107,14 @@
       "value": 0.9298201649537264,
       "max": 1.0,
       "basis": "chosen",
-      "note": "factor on k(Li2S) for B = 0.4095, larger volume"
+      "note": "factor on the printed k V of Li2S for B = 0.4095, larger volume"
     },
     "c5_k_high": {
       "kind": "bound",
       "value": 1.0190065172990252,
       "min": 1.0,
       "basis": "chosen",
-      "note": "factor on k(Li2S) for B = 0.4085, larger volume"
+      "note": "factor on the printed k V of Li2S for B = 0.4085, larger volume"
     },
     "c5_k_high_printed": {
       "kind": "bound",
@@ -308,6 +313,13 @@
       "basis": "chosen",
       "note": "DIGITISED U1,avg at 1.6 Ah/g, larger volume"
     },
+    "c19_U6_gap_mV": {
+      "kind": "bound",
+      "value": 0.36877908224486333,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "DIGITISED U6,avg at 1.5 Ah/g, larger volume, k V as printed"
+    },
     "c18_V_misfit_mV": {
       "kind": "bound",
       "value": 3.292249859770724,
@@ -376,10 +388,15 @@
       "k as printed, K in mol/L"
     ],
     "c3_B_larger_0d_gap": [
-      "k as printed, K in mol/L"
+      "k as printed, K in mol/L",
+      "larger volume with the printed k"
     ],
     "c3_B_larger": [
-      "k as printed, K in mol/L"
+      "k as printed, K in mol/L",
+      "larger volume with the printed k"
+    ],
+    "c3_B_larger_printed_k": [
+      "k lowered with the larger volume (k V as printed)"
     ],
     "c3_B_larger_1d_gap": [
       "1-D marched with backward Euler at tolerance 2e-3"
@@ -465,6 +482,9 @@
     "c16_U1_gap_mV": [
       "sensitivity: the other molar volume"
     ],
+    "c19_U6_gap_mV": [
+      "sensitivity: the other molar volume"
+    ],
     "c8_fall_gap_0d_mV": [
       "no loss of area, xi = 0"
     ],
@@ -506,7 +526,7 @@
     ]
   },
   "rows": {
-    "defined": 24,
-    "recorded": 24
+    "defined": 26,
+    "recorded": 26
   }
 }

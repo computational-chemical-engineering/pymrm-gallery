@@ -33,6 +33,7 @@ figure,quantity,x,x_unit,value,unit,read_by
 7,eps_Li2S curve b,1.19,Ah/g,0.407,-,builder
 5,U1avg,1.0,Ah/g,0.0313,V,builder
 5,U1avg,1.6,Ah/g,0.0333,V,builder
+5,U6avg,1.5,Ah/g,2.275,V,session
 3b,C_S4 57.7 h,0.6,um,0.0326,mol m-3,builder
 3b,C_S4 57.7 h,4,um,0.0297,mol m-3,builder
 3b,C_S4 57.7 h,8.7,um,0.0186,mol m-3,builder

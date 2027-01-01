@@ -10756,6 +10756,7 @@ models:
       container: "Journal of The Electrochemical Society 155(8) A576-A582"
       doi: 10.1149/1.2937304
     also:
+      - {authors: ["Ghaznavi, M."], year: 2015, container: "PhD thesis, University of Waterloo: Continuum Modeling of Two Battery Systems"}
       - {authors: ["Marinescu, M.", "Zhang, T.", "Offer, G. J."], year: 2016, container: "Physical Chemistry Chemical Physics 18, 584-593", doi: 10.1039/C5CP05755H}
       - {authors: ["Zhang, T.", "Marinescu, M.", "O'Neill, L.", "Wild, M.", "Offer, G."], year: 2015, container: "Physical Chemistry Chemical Physics 17, 22581-22586", doi: 10.1039/C5CP03566J}
     data: {tier: 4, method: digitised, status: partial, note: "points of the simulated curves of Figs. 3 to 7; Tables I to V as printed"}
