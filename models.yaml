@@ -12669,12 +12669,12 @@ models:
 
   - id: I2.2
     slug: microwave-slab-uniform-temperature-error
-    title: "Kriegsmann (1992): a microwave-heated slab runs away at less power than the uniform-temperature model says"
+    title: "Kriegsmann (1992): thermal runaway of a microwave-heated ceramic slab, and the error of taking its temperature as uniform"
     description: >
       A ceramic slab heated by a plane microwave whose absorption rises with temperature, so that the steady temperature against the
       power is S-shaped. Kriegsmann's model takes the temperature as uniform and leaves the error, of the order of the Biot number, open.
-      The page solves heat conduction and the wave equation together, with the constants of Gupta et al. (1999), and finds both critical powers
-      of the uniform model too high for these constants; where the field is the same at every depth and the Biot number is small, the excess is one third of a Biot number built on the slope of the whole heat loss.
+      The page solves heat conduction and the wave equation together, with the constants of Gupta et al. (1999), and compares both critical powers:
+      the uniform model puts the upper one too high in every slab compared, and the lower one in every slab that also loses heat by radiation.
     section: I
     status: planned
     tier: T2

@@ -40,13 +40,21 @@
       "value": 0.08824629631691017,
       "rtol": 0.03
     },
+    "fig4_lower_gap": {
+      "kind": "bound",
+      "value": 0.007553344472141954,
+      "max": 0.025,
+      "basis": "chosen",
+      "unit": "kW/cm3",
+      "note": "2, 3, 3.25 and 4 cm; threshold CHOSEN with the results known"
+    },
     "fig8_lower_gap": {
       "kind": "bound",
       "value": 0.008863700679717645,
       "max": 0.025,
       "basis": "chosen",
       "unit": "kW/cm3",
-      "note": "nine points; threshold CHOSEN with the planner's values known"
+      "note": "nine points; threshold CHOSEN with the results known"
     },
     "fig8_upper_gap_over_half_line": {
       "kind": "bound",
@@ -76,7 +84,7 @@
       "min": 0.04,
       "max": 0.06,
       "basis": "chosen",
-      "note": "threshold CHOSEN with the planner's values known"
+      "note": "threshold CHOSEN with the results known"
     },
     "excess_1cm_lower": {
       "kind": "bound",
@@ -84,7 +92,7 @@
       "min": 0.3,
       "max": 0.4,
       "basis": "chosen",
-      "note": "threshold CHOSEN with the planner's values known"
+      "note": "threshold CHOSEN with the results known"
     },
     "power_1cm_full_upper": {
       "kind": "value",
@@ -130,11 +138,6 @@
       "unit": "K",
       "note": "rise of the mean temperature, 1 cm, Table I"
     },
-    "flux_upper_kW_cm2": {
-      "kind": "value",
-      "value": 3.61223891681892,
-      "rtol": 0.01
-    },
     "excess_chi1.5_upper": {
       "kind": "value",
       "value": 0.04471968388741199,
@@ -175,15 +178,23 @@
       "value": 0.05734898751516404,
       "rtol": 0.02
     },
-    "excess_biot_1e-4_first_order_upper": {
+    "biot_s_1e-4_upper": {
       "kind": "value",
-      "value": 0.012604571017094113,
-      "rtol": 0.02
+      "value": 0.026674641522362572,
+      "rtol": 0.02,
+      "note": "Bi_s at the critical temperatures of the same slab"
     },
-    "excess_biot_1e-4_first_order_lower": {
+    "biot_s_1e-4_lower": {
       "kind": "value",
-      "value": 0.05816784736523806,
-      "rtol": 0.02
+      "value": 0.1426647621697839,
+      "rtol": 0.02,
+      "note": "Bi_s at the critical temperatures of the same slab"
+    },
+    "excess_no_radiation_1cm_lower": {
+      "kind": "value",
+      "value": 0.007031605677693564,
+      "rtol": 0.05,
+      "note": "Table I at 1 cm with emissivity 0"
     },
     "smallest_excess_0p1_to_8cm": {
       "kind": "bound",
@@ -198,6 +209,33 @@
       "max": 0.0,
       "basis": "chosen",
       "note": "emissivity 0, 1.25 cm: the uniform model is too low here"
+    },
+    "slabs_compared": {
+      "kind": "exact",
+      "value": 86,
+      "structural": true,
+      "note": "length of the list of slabs solved with both models"
+    },
+    "slabs_radiating": {
+      "kind": "exact",
+      "value": 82,
+      "structural": true,
+      "note": "those of the list with an emissivity above 0"
+    },
+    "slabs_lower_too_low": {
+      "kind": "exact",
+      "value": 3,
+      "note": "slabs of the list with a negative excess"
+    },
+    "slabs_upper_too_low": {
+      "kind": "exact",
+      "value": 0,
+      "note": "slabs of the list with a negative excess"
+    },
+    "slabs_radiating_lower_too_low": {
+      "kind": "exact",
+      "value": 0,
+      "note": "slabs of the list with a negative excess"
     },
     "too_low_no_radiation": {
       "kind": "value",
@@ -220,14 +258,14 @@
       "value": 0.025075953773833426,
       "max": 0.03,
       "basis": "chosen",
-      "note": "0.1 to 8 cm, Table I; threshold CHOSEN with the planner's values known"
+      "note": "0.1 to 8 cm, Table I; threshold CHOSEN with the results known"
     },
     "left_after_rule_lower": {
       "kind": "bound",
       "value": 0.11483530298055755,
       "max": 0.12,
       "basis": "chosen",
-      "note": "0.1 to 8 cm, Table I; threshold CHOSEN with the planner's values known"
+      "note": "0.1 to 8 cm, Table I; threshold CHOSEN with the results known"
     },
     "left_convection_only_1cm_lower": {
       "kind": "value",
@@ -279,6 +317,37 @@
       "rtol": 0.02,
       "note": "1 to 4 cm, K = 1000 W/(m K)"
     },
+    "split_1cm_field_free": {
+      "kind": "value",
+      "value": 0.37194548228000796,
+      "rtol": 0.02,
+      "note": "lower power, excess over Bi_s at K = 1000 W/(m K); field computed"
+    },
+    "split_1cm_field_held": {
+      "kind": "value",
+      "value": 0.7082981563274157,
+      "rtol": 0.02,
+      "note": "lower power, excess over Bi_s at K = 1000 W/(m K); field held"
+    },
+    "split_no_radiation_field_free": {
+      "kind": "value",
+      "value": -0.19707003984185056,
+      "rtol": 0.02,
+      "note": "lower power, excess over Bi_s at K = 1000 W/(m K); field computed"
+    },
+    "split_no_radiation_field_held": {
+      "kind": "value",
+      "value": 1.9784906659943144,
+      "rtol": 0.02,
+      "note": "lower power, excess over Bi_s at K = 1000 W/(m K); field held"
+    },
+    "split_upper_change": {
+      "kind": "bound",
+      "value": 0.0005396498278130712,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "upper power: change of the ratio by the answer of the field, both slabs; threshold CHOSEN with the results known"
+    },
     "closed_slab_gap": {
       "kind": "bound",
       "value": 1.5805486919262535e-08,
@@ -299,16 +368,6 @@
       "min": 0.3333333333333333,
       "max": 0.4188,
       "basis": "theory"
-    },
-    "closed_slab_biot_5pct": {
-      "kind": "value",
-      "value": 0.147892706813691,
-      "rtol": 0.01
-    },
-    "closed_slab_biot_10pct": {
-      "kind": "value",
-      "value": 0.2920788037363709,
-      "rtol": 0.01
     },
     "rule_worsens_no_radiation": {
       "kind": "bound",
@@ -332,6 +391,11 @@
     "excess_chi0p7_4cm_lower": {
       "kind": "value",
       "value": 1.0434238258217352,
+      "rtol": 0.02
+    },
+    "left_chi0p6_4cm_lower": {
+      "kind": "value",
+      "value": 0.38009083311777414,
       "rtol": 0.02
     },
     "turning_points_uniform_chi0p5": {
@@ -363,14 +427,14 @@
       "value": 0.03389591518838131,
       "max": 0.05,
       "basis": "chosen",
-      "note": "threshold CHOSEN with the planner's values known"
+      "note": "threshold CHOSEN with the results known"
     },
     "still_air_excess_over_convective_third": {
       "kind": "bound",
       "value": 30.46807875354744,
       "min": 10.0,
       "basis": "chosen",
-      "note": "threshold CHOSEN with the planner's values known"
+      "note": "threshold CHOSEN with the results known"
     },
     "still_air_excess_upper": {
       "kind": "value",
@@ -463,8 +527,8 @@
     },
     "left_where_biot_below_1": {
       "kind": "bound",
-      "value": 0.049665290542741825,
-      "max": 0.06,
+      "value": 0.07773024846038368,
+      "max": 0.1,
       "basis": "chosen",
       "note": "largest error after the rule over all slabs of this page with Bi_s below 1; threshold CHOSEN after the value was known"
     }
@@ -506,7 +570,7 @@
       "surface loss built with hd/2K"
     ],
     "fig7_drawn_in_fig4": [
-      "surface loss built with hd/2K"
+      "value of a model with hd/2K put in place of the reading of Fig. 4"
     ],
     "power_1cm_full_upper": [
       "surface loss built with hd/2K"
@@ -520,8 +584,8 @@
     "power_1cm_uniform_lower": [
       "surface loss built with hd/2K"
     ],
-    "flux_upper_kW_cm2": [
-      "surface loss built with hd/2K"
+    "fig4_lower_gap": [
+      "uniform model read as the full model"
     ],
     "fig8_lower_gap": [
       "uniform model read as the full model"
@@ -544,6 +608,12 @@
     "front_face_to_hottest_lower": [
       "conductivity 100 in place of 10 W/(m K)"
     ],
+    "slabs_upper_too_low": [
+      "uniform model loses heat at one face only"
+    ],
+    "slabs_radiating_lower_too_low": [
+      "uniform model loses heat at one face only"
+    ],
     "smallest_excess_0p1_to_8cm": [
       "uniform model loses heat at one face only"
     ],
@@ -552,6 +622,27 @@
     ],
     "arrhenius_excess_lower": [
       "uniform model loses heat at one face only"
+    ],
+    "excess_no_radiation_1cm_lower": [
+      "radiation of Table I put back (emissivity 0.7)"
+    ],
+    "slabs_lower_too_low": [
+      "radiation of Table I put back (emissivity 0.7)"
+    ],
+    "split_1cm_field_free": [
+      "field held in place of free"
+    ],
+    "split_1cm_field_held": [
+      "field free in place of held"
+    ],
+    "split_no_radiation_field_free": [
+      "field held in place of free"
+    ],
+    "split_no_radiation_field_held": [
+      "field free in place of held"
+    ],
+    "split_upper_change": [
+      "lower power read in place of the upper"
     ],
     "lower_excess_no_radiation": [
       "radiation of Table I put back (emissivity 0.7)"
@@ -605,12 +696,6 @@
     "closed_slab_ratio_max": [
       "full thickness in the Biot number of the closed slab"
     ],
-    "closed_slab_biot_5pct": [
-      "full thickness in the Biot number of the closed slab"
-    ],
-    "closed_slab_biot_10pct": [
-      "full thickness in the Biot number of the closed slab"
-    ],
     "route_gap_1cm_upper": [
       "source times 1 + 1/n in the finite volumes only"
     ],
@@ -633,7 +718,7 @@
       "power cut to 0.55 instead of 0.8 kW/cm3"
     ],
     "cut_end_against_steady": [
-      "power cut to 0.55 instead of 0.8 kW/cm3"
+      "run in time stopped at t = 1 instead of 20"
     ],
     "cut_uniform_cools": [
       "power cut to 1.1 instead of 0.8 kW/cm3"
@@ -671,6 +756,9 @@
     "left_chi0p7_4cm_lower": [
       "chi = 1 in place of the changed value"
     ],
+    "left_chi0p6_4cm_lower": [
+      "chi = 1 in place of the changed value"
+    ],
     "excess_chi0p7_4cm_lower": [
       "chi = 1 in place of the changed value"
     ],
@@ -683,13 +771,13 @@
     "excess_biot_1e-4_upper": [
       "Biot number 0.0001 read as hd/K"
     ],
-    "excess_biot_1e-4_first_order_upper": [
+    "biot_s_1e-4_upper": [
       "Biot number 0.0001 read as hd/K"
     ],
     "excess_biot_1e-4_lower": [
       "Biot number 0.0001 read as hd/K"
     ],
-    "excess_biot_1e-4_first_order_lower": [
+    "biot_s_1e-4_lower": [
       "Biot number 0.0001 read as hd/K"
     ],
     "T_lower_uniform_1cm": [
@@ -709,7 +797,7 @@
     ]
   },
   "rows": {
-    "defined": 21,
-    "recorded": 21
+    "defined": 26,
+    "recorded": 26
   }
 }

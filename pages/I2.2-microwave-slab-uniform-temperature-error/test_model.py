@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from pymrm.checks import check_jacobian
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -59,3 +60,22 @@ def test_critical_powers_refuses_and_warns():
         warnings.simplefilter("error")
         out = M.critical_powers(M.Slab())
     assert out["up"]["corrected"] < out["up"]["uniform"]
+
+
+@pytest.mark.parametrize("chi", [2.0, 3.0])
+def test_default_scan_runs_for_steep_absorption(chi):
+    """``compare`` and ``full_turning_points`` run with their defaults and agree."""
+    slab = M.Slab(chi=chi)
+    pair, rows = M.compare(slab), M.full_turning_points(slab)
+    assert [r["power"] for r in rows] == [pair["up"].full, pair["lo"].full]
+    ref = load_data("check_values_plancheck.csv", page=PAGE).set_index("name").value
+    for key, word in (("up", "upper"), ("lo", "lower")):
+        assert abs(pair[key].full / ref[f"chi{chi:g}_1cm_{word}_full"] - 1) < 3e-4
+
+
+def test_held_field_jacobian():
+    """Exact Jacobian with the field held, against central differences."""
+    m = M.SlabModel(M.Slab(field="held"), 20)
+    x = m.start(2.0)
+    x = x * (1 + 0.1 * np.sin(np.arange(x.size)))
+    assert check_jacobian(lambda y: m.residual(y, mean=2.0), x)["ok"]

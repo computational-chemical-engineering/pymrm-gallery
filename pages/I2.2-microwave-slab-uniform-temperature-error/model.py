@@ -1,4 +1,4 @@
-"""Ceramic slab heated by a plane microwave: uniform-temperature and full model.
+"""Ceramic slab heated by a plane microwave: uniform and full model.
 
 The equations are those of Kriegsmann (1992), J. Appl. Phys. 71, 1960-1966; the
 constants and the applied power are those of Gupta et al. (1999), J. Electrochem.
@@ -26,7 +26,6 @@ from pymrm.checks import find_roots
 
 C_LIGHT = 299792458.0          # m/s (CODATA)
 SIGMA_SB = 5.670374419e-8      # W/(m2 K4) (CODATA)
-EPS_0 = 8.8541878128e-12       # F/m (CODATA)
 
 
 @dataclass(frozen=True)
@@ -48,8 +47,10 @@ class Slab:
         ``exp(chi v)`` or ``1 + sigma1 exp(-chi/v)``.
     sigma1 : float
         Constant of the Arrhenius law.
-    field : {"wave", "even"}
-        Solve the wave equation, or take ``|u| = 1`` at every depth.
+    field : {"wave", "even", "held"}
+        Solve the wave equation with the temperature of the slab, take ``|u| = 1`` at
+        every depth, or hold the field of the full model at that of a slab which has
+        everywhere the mean temperature of its two faces.
     loss_scale : float
         Factor on the surface loss in both models (0.5 is the reading hd/2K).
     faces : float
@@ -99,7 +100,8 @@ class Slab:
 
     @property
     def power_unit(self):
-        """Applied power (kW/cm3) at dimensionless power p = 1."""
+        """Applied power (kW/cm3) at p = 1, with p = sigma0 d E0^2/(2 T0 h), half the
+        p printed by Kriegsmann."""
         return self.h * self.T0 / (self.d * self.tan_d) * 1e-9
 
     @property
@@ -211,7 +213,8 @@ class SlabModel:
     """Heat conduction and the wave equation on n uniform cells.
 
     The unknowns are the cells ``c[n, 3] = (v, Re u, Im u)``, the same three
-    quantities on both faces, and the dimensionless power p. Either the mean
+    quantities on both faces, and the dimensionless power p (half the p printed by
+    Kriegsmann). Either the mean
     temperature is given and p follows, or p is given.
 
     Parameters
@@ -238,7 +241,7 @@ class SlabModel:
         gw = block_array([[left, right]], format="csc")
         # Linear part of the wave equation: k1^2 u (the lossless slab)
         k1sq = construct_coefficient_matrix(np.array([0.0, s.k1**2, s.k1**2]), shape=shape)
-        wave = 1.0 if s.field == "wave" else 0.0
+        wave = 0.0 if s.field == "even" else 1.0
         # Outward normal gradient: -d/dx at x = 0, +d/dx at x = 1
         faces = eye_array(3 * (n + 1), format="csc")[[0, 1, 2, 3 * n, 3 * n + 1, 3 * n + 2]]
         out = construct_coefficient_matrix(np.array([-1.0, -1, -1, 1, 1, 1])) @ faces
@@ -260,21 +263,22 @@ class SlabModel:
         c, w = y[:self.nc].reshape(n, 3), y[self.nc:].reshape(2, 3)
         f, df, _ = s.absorb(c[:, 0])
         ur, ui = c[:, 1], c[:, 2]
-        nu = s.k1**2 * s.tan_d if s.field == "wave" else 0.0
         even = s.field == "even"
+        nu = 0.0 if even else s.k1**2 * s.tan_d
         sq = np.ones(n) if even else ur**2 + ui**2
         heat = self.source * f * sq                    # per unit p
         res = np.zeros(self.nx - 1)
         r = res[:self.nc].reshape(n, 3)
         r[:, 0] = p * heat                             # + a p f |u|^2
-        r[:, 1], r[:, 2] = -nu * f * ui, nu * f * ur    # + i k1^2 nu f u
+        g, dg, to_wall = self._damping(c, w, nu)
+        r[:, 1], r[:, 2] = -nu * g * ui, nu * g * ur    # + i k1^2 nu f u
         blk = np.zeros((n, 3, 3))
         blk[:, 0, 0] = p * self.source * df * sq
         if not even:
             blk[:, 0, 1], blk[:, 0, 2] = (2 * p * self.source * f * ur,
                                           2 * p * self.source * f * ui)
-        blk[:, 1, 0], blk[:, 2, 0] = -nu * df * ui, nu * df * ur
-        blk[:, 1, 2], blk[:, 2, 1] = -nu * f, nu * f
+        blk[:, 1, 0], blk[:, 2, 0] = -nu * dg * ui, nu * dg * ur
+        blk[:, 1, 2], blk[:, 2, 1] = -nu * g, nu * g
         loss, dloss = s.loss(w[:, 0])
         # dv/dn + a L(v) = 0 on both faces: -v' + a L = 0 at x = 0, v' + a L = 0 at x = 1
         res[self.nc::3] = s.a * loss
@@ -283,7 +287,18 @@ class SlabModel:
         jc = construct_coefficient_matrix(blk, shape=((n, 3, 1), (n, 1, 3)))
         dp = np.zeros(self.nx - 1)
         dp[:self.nc:3] = heat
-        return res, block_array([[jc, None], [None, construct_coefficient_matrix(dw)]], format="csc"), dp
+        return res, block_array([[jc, to_wall], [None, construct_coefficient_matrix(dw)]], format="csc"), dp
+
+    def _damping(self, c, w, nu):
+        """Absorption that damps the wave, its derivative in the cell, and the
+        Jacobian block to the faces (only when the field is held)."""
+        if self.slab.field != "held":
+            return *self.slab.absorb(c[:, 0])[:2], None
+        g, dg, _ = self.slab.absorb(w[:, 0].mean())
+        block = np.zeros((self.n, 3, 6))
+        for j in (0, 3):                        # v on the two faces, half each
+            block[:, 1, j], block[:, 2, j] = -nu * dg / 2 * c[:, 2], nu * dg / 2 * c[:, 1]
+        return np.full(self.n, g), np.zeros(self.n), csc_array(block.reshape(self.nc, 6))
 
     # codehealth: allow params -- the state, what is given, and the two of a time step
     def residual(self, x, mean=None, power=None, old=None, dt=None):
@@ -382,8 +397,14 @@ class SlabModel:
         return memo["x"]
 
     def turning_points(self, means=None):
-        """Every turning point on the scan of mean temperatures, as states."""
-        means = scan_means() if means is None else means
+        """Every turning point on the scan of mean temperatures, as states.
+
+        The default scan ends at 9, or at 12/chi for the exponential law when that is
+        lower: a hotter slab lets almost nothing of the wave in.
+        """
+        if means is None:
+            s = self.slab
+            means = scan_means(min(9.0, 12 / s.chi) if s.law == "exponential" else 9.0)
         states, slopes = self.curve(means)
         flips = np.flatnonzero(np.sign(slopes[1:]) != np.sign(slopes[:-1]))
         return [self.refine(means[i], means[i + 1], states[i]) for i in flips]
@@ -736,7 +757,7 @@ def collocation_turning_point(slab, v_guess, p_guess, tol=1e-9):
 #: Ranges covered by the slabs solved with both models on the page. There one or two
 #: constants at a time differ from Table I, so the ranges are no tested box.
 TESTED = {"d": (1e-4, 0.08), "h": (10.0, 170.0), "K": (10.0, 100.0),
-          "emissivity": (0.0, 0.7), "tan_d": (2e-4, 0.03), "chi": (0.7, 3.0),
+          "emissivity": (0.0, 0.7), "tan_d": (2e-4, 0.03), "chi": (0.6, 3.0),
           "eps_r": (10.0, 10.0), "freq": (2.45e9, 2.45e9), "T0": (300.0, 300.0)}
 
 
@@ -812,5 +833,6 @@ def critical_powers(slab, v_max=12.0):
     outside = _untested(slab)
     if outside:
         warnings.warn("outside the cases solved with both models on the page: "
-                      + ", ".join(outside), stacklevel=2)
+                      + ", ".join(outside) + ". For constants outside these cases, "
+                      "check one thickness with `compare`.", stacklevel=2)
     return out

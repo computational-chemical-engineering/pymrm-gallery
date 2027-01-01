@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: I2.2
 slug: microwave-slab-uniform-temperature-error
-title: "Kriegsmann (1992): a microwave-heated slab runs away at less power than the uniform-temperature model says"
+title: "Kriegsmann (1992): thermal runaway of a microwave-heated ceramic slab, and the error of taking its temperature as uniform"
 section: I
 status: planned
 tier: T2
@@ -46,12 +46,13 @@ origin_not_consulted:
     year: 1958
     container: "Transactions of the Faraday Society 54, 60"
     doi: "10.1039/tf9585400060"
-    note: "Self-heating slab with a surface resistance; known by its title only."
+    note: "Known by its title only: On the thermal conduction equation for self-heating materials with surface cooling."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 180
+runtime_seconds: 200
 datasets:
   - gupta-1999-turning-points.csv
+  - gupta-1999-fig4-lower.csv
   - gupta-1999-fig8.csv
   - gupta-1999-fig7.csv
   - check_values.csv
@@ -70,12 +71,12 @@ adds: >
   unknowns, and newton with the exact Jacobian. The same residual with one more term gives the run in time.
 
 agreement: >
-  The full model lies within half a drawn line width of the nine lower powers read from Fig. 8 and of six of the eight extremes
+  The full model lies within half a drawn line width of the nine lower powers read from Fig. 8, of the four read from Fig. 4, and of six of the eight extremes
   read from Fig. 4 of Gupta et al. (1999); two maxima are drawn higher, for a reason that was not found. Those points are computed curves,
   not measurements.
 
 caveats: >
   Plane wave on one face, equal loss at both faces, constant conductivity, heat-transfer coefficient and permittivity, no melting,
   no cavity. The constants are those of Table I of Gupta et al., which names no material. At the lower power the 1 cm slab is at
-  about 2200 K. The size of the error belongs to these constants; the page shows other constants for which the uniform model puts the lower
-  power too low, and for which the correction makes a small error larger.
+  about 2200 K. The size of the error belongs to these constants; without radiation the page has slabs for which the uniform model puts the
+  lower power too low, and the correction can make a small error larger.
