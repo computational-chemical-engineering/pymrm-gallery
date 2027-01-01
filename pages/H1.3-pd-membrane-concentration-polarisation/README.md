@@ -9,11 +9,11 @@ the bulk: concentration polarisation. Caravella, Barbieri and Drioli (2009) calc
 fraction of the driving force that is lost in this way (CPC, their Eq. 13) from a gas film
 with a Sherwood correlation, which for laminar flow is, read with the module length, an
 average over the tube. This page tests such a film against a resolved 2-D laminar tube of
-its own, with developed flow and without axial diffusion. **At a hydrogen partial-pressure
-depletion of 5.7 <!-- claim: r1_depl_pct --> % along the tube, the exact film with this average gives the hydrogen
+its own, with developed flow and without axial diffusion. **For a feed of equal parts hydrogen and nitrogen and a hydrogen partial-pressure depletion of 5.7 <!-- claim: r1_depl_pct --> % along the tube, the exact film solution (nitrogen stagnant) with this average gives the hydrogen
 recovery of the whole tube 0.53 <!-- claim: r1_rec_gap_pct --> % high, but understates the polarisation at the outlet (CPC
-0.72 <!-- claim: r1_cpc_avg_film --> against 0.80 <!-- claim: r1_cpc_2d -->); with the film relation as the paper prints it (Eq. 1 with Eq. 7) it is
-the other way round, the recovery is far too low (-31 <!-- claim: r1_rec_pr_gap_pct --> %) and the outlet CPC nearly right.** This is
+0.72 <!-- claim: r1_cpc_avg_film --> against 0.80 <!-- claim: r1_cpc_2d -->). With the film relation as the paper prints it (Eq. 1 with Eq. 7) the recovery is
+far too low (-31 <!-- claim: r1_rec_pr_gap_pct --> %) and the outlet CPC nearly right, the latter only near this composition: with 80 % hydrogen in the feed it is
+0.14 <!-- claim: r1_cpc_pr_gap_xin08_abs --> too high.** This is
 no verdict on the maps of the paper, which are for higher Re, nor on its one laminar case,
 where by the page's estimate the flow is not developed.
 
@@ -25,7 +25,8 @@ there (p. 618); above the switch of Eq. (9) to its second branch the correlation
 outlet (p. 623). The laminar branch of Eq. (9) contains a length L; read as the module length,
 it is the Lévêque coefficient averaged over the tube. The catalogue also cites an IJHE (2015)
 paper, which was not available: the page is built from the 2009 paper only. Resolved models of
-polarisation at Pd membranes exist, and the paper cites some (its refs. [14], [15] and [26]);
+this polarisation exist: for systems with Pd-based membranes the paper names its refs. [14] and [15] (p. 614),
+and its ref. [26] is a computational fluid dynamics study of H2/CO separation membranes;
 this page's model is kept as simple as the film it tests.
 
 - **Structure:** `S6` (2-D steady, marched along the tube; the catalogue line says S6+S7, but
@@ -51,7 +52,7 @@ this page's model is kept as simple as the film it tests.
   (-31.249 <!-- claim: r1_rec_pr_gap_pct --> %) and its outlet CPC is
   0.80776 <!-- claim: r1_cpc_pr --> (+0.0069444 <!-- claim: r1_cpc_pr_gap -->). At other inlet
   fractions the module total of the exact film is less exact: -2.8424 <!-- claim: r1_rec_gap_xin08_pct --> %
-  at `x_in = 0.8` and +2.7999 <!-- claim: r1_rec_gap_xin02_pct --> % at `x_in = 0.2`. The Richardson error
+  at `x_in = 0.8` and +2.7999 <!-- claim: r1_rec_gap_xin02_pct --> % at `x_in = 0.2`, and the outlet CPC of the printed relation is no longer close: +0.138 <!-- claim: r1_cpc_pr_gap_xin08_abs --> at `x_in = 0.8` and -0.036 <!-- claim: r1_cpc_pr_gap_xin02_abs --> at `x_in = 0.2` (same Gz, Da and theta). The Richardson error
   estimates of the 2-D values are 1e-6 <!-- claim: r1_rec_2d_est --> (recovery) and
   4e-6 <!-- claim: r1_cpc_2d_est --> (outlet CPC), far smaller than the gaps. With a plug
   profile the outlet CPC gap of the averaged film has the other sign,
@@ -112,7 +113,7 @@ this page's model is kept as simple as the film it tests.
 - 2027-01-01: the page stated "Module total right, local CPC wrong." and "The paper's recipe, the
   mean of inlet and outlet film fluxes". Every 1-D number used the exact Stefan film, which is
   not the film relation the paper prints (Eq. 1 with Eq. 7, p. 616). With that relation the
-  module recovers -31.249 <!-- claim: r1_rec_pr_gap_pct --> % against the 2-D solve and its
+  recovery of the module is off by -31.249 <!-- claim: r1_rec_pr_gap_pct --> % from the 2-D solve and its
   outlet CPC is 0.80776 <!-- claim: r1_cpc_pr --> against 0.80081 <!-- claim: r1_cpc_2d -->; the
   exact film gets the module total nearly right and the outlet CPC wrong.
 - 2027-01-01: the page stated "which form the authors coded is not decidable". The paper says
@@ -122,7 +123,7 @@ this page's model is kept as simple as the film it tests.
   the film and that form times the exponential of phi with the composition at its end.
 - 2027-01-01: the page set the paper's sentence "the results are valid in every position of
   the separation equipment" against a laminar tube. The sentence is said of the paper's maps, at
-  Re above the switch of Eq. (9), where the correlation contains no length (p. 618); the page's
+  Re from about the switch of Eq. (9) upwards, above which the correlation contains no length (p. 618); the page's
   test of a length-averaged laminar coefficient is its own and not a test of that sentence.
 - 2027-01-01: the page stated "so the profile is still developing: a judgement, not measured"
   and gave its finding as one for the paper's test. The finding needs developed flow and

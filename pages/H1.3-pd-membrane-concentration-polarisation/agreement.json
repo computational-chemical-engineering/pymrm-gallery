@@ -400,9 +400,19 @@
       "value": -2.8424093707256293,
       "rtol": 1e-06
     },
+    "r1_cpc_pr_gap_xin08_abs": {
+      "kind": "value",
+      "value": 0.13773671587835146,
+      "rtol": 1e-06
+    },
     "r1_rec_gap_xin02_pct": {
       "kind": "value",
       "value": 2.7999421089163645,
+      "rtol": 1e-06
+    },
+    "r1_cpc_pr_gap_xin02_abs": {
+      "kind": "value",
+      "value": -0.03570331790780268,
       "rtol": 1e-06
     },
     "v5_plug_rec_change_pct": {
@@ -773,8 +783,14 @@
     "r1_rec_gap_xin08_pct": [
       "1-D route with the local Leveque constant"
     ],
+    "r1_cpc_pr_gap_xin08_abs": [
+      "R1 printed film relation replaced by the exact film"
+    ],
     "r1_rec_gap_xin02_pct": [
       "1-D route with the local Leveque constant"
+    ],
+    "r1_cpc_pr_gap_xin02_abs": [
+      "R1 printed film relation replaced by the exact film"
     ],
     "v5_plug_rec_change_pct": [
       "Gz doubled in the axial term only"

@@ -27,11 +27,12 @@
 # fraction of the driving force that is lost in this way (CPC, their Eq. 13) from a gas film
 # with a Sherwood correlation, which for laminar flow is, read with the module length, an
 # average over the tube. This page tests such a film against a resolved 2-D laminar tube of
-# its own, with developed flow and without axial diffusion. **At a hydrogen partial-pressure
-# depletion of 5.7 % along the tube, the exact film with this average gives the hydrogen
-# recovery of the whole tube 0.53 % high, but understates the polarisation at the outlet (CPC
-# 0.72 against 0.80); with the film relation as the paper prints it (Eq. 1 with Eq. 7) it is
-# the other way round, the recovery is far too low (-31 %) and the outlet CPC nearly right.** This is
+# its own, with developed flow and without axial diffusion. **For a feed of equal parts hydrogen and nitrogen and a hydrogen partial-pressure depletion
+# of 5.7 % along the tube, the exact film solution (nitrogen stagnant) with this average gives
+# the hydrogen recovery of the whole tube 0.53 % high, but understates the polarisation at the
+# outlet (CPC 0.72 against 0.80). With the film relation as the paper prints it (Eq. 1 with
+# Eq. 7) the recovery is far too low (-31 %) and the outlet CPC nearly right, the latter only
+# near this composition: with 80 % hydrogen in the feed it is 0.14 too high.** This is
 # no verdict on the maps of the paper, which are for higher Re, nor on its one laminar case,
 # where by the page's estimate the flow is not developed.
 
@@ -123,9 +124,9 @@ def say(text, **v):
 # Eq. (9), describes a laminar tube point by point; that needs a resolved solve, which is
 # the page's own extension: a 2-D laminar tube with radial diffusion, the suction of the
 # permeating hydrogen and the nonlinear Sieverts wall flux, marched along the module.
-# Resolved models of polarisation at Pd membranes exist, and the paper cites some (its refs.
-# [14], [15] and [26]: [14] is a two-dimensional reactor model, [26] a computational fluid
-# dynamics study, [15] a simulation study); this page's model is kept as simple as the film
+# Resolved models of this polarisation exist: for systems with Pd-based membranes the paper
+# names its refs. [14] and [15] (p. 614), [14] is a two-dimensional reactor model, and its
+# ref. [26] is a computational fluid dynamics study of H2/CO separation membranes; this page's model is kept as simple as the film
 # it tests. The catalogue also cites a later paper (Int. J.
 # Hydrogen Energy, 2015); it is not available to this page, and nothing here comes from it.
 # The siblings cover the rest: `H1.1` the Sieverts closure and
@@ -510,9 +511,13 @@ def part_tc(c, M):
 def part_k3(c, M):
     """R1 at other inlet fractions: the module-total gap of the exact film with Eq. (9)'s average."""
     for tag, xin in K3:
-        rec2 = extrap([march(c, GZ_TC, DA_TC, n, k, x_in=xin).recovery() for n, k in TC_LEVELS])["extrapolated"]
+        hs = [march(c, GZ_TC, DA_TC, n, k, x_in=xin) for n, k in TC_LEVELS]
+        rec2 = extrap([h.recovery() for h in hs])["extrapolated"]
+        x2 = extrap([h.x_cup[-1] for h in hs])["extrapolated"]
+        cpc2 = extrap([h.cpc_local()[-1] for h in hs])["extrapolated"]
         rec1 = film_module(xin, THETA, GZ_TC, DA_TC, sh_1d(c, GZ_TC))["recovery"]
         M[f"r1_rec_gap_xin{tag}_pct"] = 100.0 * (rec1 / rec2 - 1.0)
+        M[f"r1_cpc_pr_gap_xin{tag}_abs"] = film_cpc(x2, BETA, THETA, c.film_pr) - cpc2
 
 
 def part_sens(c, M):
@@ -689,9 +694,11 @@ say("Outlet CPC (every film value is taken at the 2-D cup-mean fraction at the o
 say("With the film relation as the paper prints it (Eq. 1 with Eq. 7, M5) the same module recovers "
     "<<rp:.5f>> (<<gp:+.2f>> %) and gives an outlet CPC of <<cp:.4f>> (<<gc:+.4f>>). At other inlet "
     "fractions the module total of the exact film with the averaged coefficient is less exact: "
-    "<<a8:+.2f>> % at $x_{in}$ = <<x8>> and <<a2:+.2f>> % at <<x2>> (same $Gz$, $Da$ and $\\theta$).",
+    "<<a8:+.2f>> % at $x_{in}$ = <<x8>> and <<a2:+.2f>> % at <<x2>>, and the outlet CPC of the printed relation is no longer close, "
+    "<<p8:+.3f>> at <<x8>> and <<p2:+.3f>> at <<x2>> (same $Gz$, $Da$ and $\\theta$).",
     rp=M["r1_rec_pr"], gp=M["r1_rec_pr_gap_pct"], cp=M["r1_cpc_pr"], gc=M["r1_cpc_pr_gap"],
-    a8=M["r1_rec_gap_xin08_pct"], x8=K3[0][1], a2=M["r1_rec_gap_xin02_pct"], x2=K3[1][1])
+    a8=M["r1_rec_gap_xin08_pct"], x8=K3[0][1], a2=M["r1_rec_gap_xin02_pct"], x2=K3[1][1],
+    p8=M["r1_cpc_pr_gap_xin08_abs"], p2=M["r1_cpc_pr_gap_xin02_abs"])
 
 # %%
 h = march(C0, GZ_TC, DA_TC, *TC_LEVELS[-1])
@@ -929,7 +936,7 @@ def read_row(label, col, i, delta, parts):
 
 DEFECTS = [
     ("1-D route with the local Leveque constant", replace(C0, sh1d="local"), ("closed", "tc", "k3", "sens")),
-    ("R1 printed film relation replaced by the exact film", replace(C0, film_pr="exact"), ("tc",)),
+    ("R1 printed film relation replaced by the exact film", replace(C0, film_pr="exact"), ("tc", "k3")),
     ("1-D route with Eq. (9)'s printed 1.62", replace(C0, sh1d="printed"), ("tc", "r2ext", "r2err")),
     ("local film with the averaged constant", replace(C0, loc_const=LEVEQUE_AVG), ("tc",)),
     ("low-flux wall: no suction, no (1 - x_w)", replace(C0, stefan=False), ("tc",)),
@@ -1015,9 +1022,10 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # al.'s tests (by the choice of $Gz$ and $Da$), the exact film with Eq. (9)'s averaged
 # coefficient gets the module total nearly right and the local CPC wrong (R1); the averaged
 # coefficient is not a local one, and a local Lévêque coefficient is close. With the film
-# relation as the paper prints it, Eq. (1) with Eq. (7), it is the other way round: the module
+# relation as the paper prints it, Eq. (1) with Eq. (7), the module
 # total is far too low and the outlet CPC close (R1, M5). At other inlet fractions the module
-# total of the exact film is less exact (R1). Over the Graetz
+# total of the exact film is less exact, and the outlet CPC of the printed relation is no
+# longer close (R1). Over the Graetz
 # window the module-total error of the averaged coefficient is not monotone: it peaks at
 # intermediate $Gz$ and returns towards zero where the outlet nears equilibrium (R2), so
 # there is no single Graetz number below which the module total fails. The verdict on the
@@ -1063,10 +1071,10 @@ say("Numerical uncertainty of the finding: the Richardson error estimates of the
 # - `model.film_cpc` and `film_module` use the exact film; `kind="printed_eq7"` gives the
 #   paper's Eq. (1) with Eq. (7). The module is the page's, the paper solves none. For a local
 #   CPC in developed laminar flow use a local coefficient: the local Lévêque value, or
-#   $Sh_\infty$ where that is larger. The page did not test a local coefficient for a flow
+#   $Sh_\infty$ where that is larger; in trials with the page's model expect an outlet CPC that is up to a few hundredths too high, most at low $Da$ or a hydrogen-rich feed. The page did not test a local coefficient for a flow
 #   that is still developing.
 # - The page says nothing about the turbulent branch of Eq. (9), the six-component model,
-#   the surface steps, or conditions outside 400 °C, H2:N2 50:50 and the Table 5 pressures.
+#   the surface steps, or conditions outside 400 °C and the Table 5 pressures; other H2:N2 feeds than 50:50 were tried only in R1.
 # - Related pages: `H1.1` (Sieverts permeation), `H1.4` (membrane reactor), `H1.7`,
 #   `A2.6`, `A2.3` (dispersion).
 

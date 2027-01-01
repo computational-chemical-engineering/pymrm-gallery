@@ -58,7 +58,7 @@ agreement: >
 
 caveats: >
   The 2-D tube is the page's own extension; the paper solves a point model. Developed flow,
-  no axial diffusion: neither holds at the paper's Re of 115 with its depletion. Laminar only;
+  no axial diffusion: by the page's estimate neither holds at the paper's Re of 115 with its depletion. Laminar only;
   the paper's maps (Re of about 2100 to 8000) are out of scope. The parabolic profile is kept although
   the wall Reynolds number is not small; with a plug profile the module-total verdict
   changes (see the page). The Schmidt number and the viscosity are assumptions, not the
