@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Ardagh et al. (2019): how fast is it worth switching a catalyst?"
-# description: "A catalyst whose binding energy is switched by a square wave, rebuilt from the paper: in the well-mixed model the rate levels off with frequency, and in a porous layer diffusion of the reactant leaves about half of the gain."
+# description: "A catalyst whose binding energy is switched by a square wave, rebuilt from the paper: our periodic solution in a well-mixed reactor levels off with frequency, and in the porous layer computed here about half of the gain is left."
 # categories: [sec:C, struct:S4, struct:S1, tier:T1, data:tier3]
 # date: 2027-01-01
 # ---
@@ -26,40 +26,41 @@
 #
 # **Catalog ID:** `C1.7` · **Structures:** `S4`, `S1` · **Tier:** T1
 #
-# **Switching the binding energy of a catalyst to and fro can beat the best steady catalyst: 108 times in the
-# well-mixed model of Ardagh et al. (2019), for a square wave of 0.6 eV. In that model the rate levels off when the
-# switching gets faster and does not fall again; the fall in their table, for this wave near $10^7$ Hz, comes out of
-# the same equations when a run is stopped after about $2\times10^5$ cycles. In a porous catalyst the reactant must
-# also diffuse in. In the layer of 0.5 mm computed here about half of the gain is left, and switching at 10 Hz already
-# gives almost two thirds of what any faster switching can give. How much is left follows from the usual test for
-# diffusion in a catalyst pellet, with the cycle-averaged rate in it.**
+# **A catalyst whose hold on its molecules (the binding energy) is switched to and fro can beat the best steady catalyst: in the
+# well-mixed model of Ardagh et al. (2019), with a square wave of 0.6 eV, it makes 108 times as much product per site. In our periodic
+# solution of their equations that rate stays level however fast the switching gets; their table shows a fall above $10^6$ Hz, and we
+# do not know why the two differ. In a porous catalyst the reactant must also diffuse in: in the layer of 0.5 mm computed here about
+# half of the gain is left, and switching at 10 Hz already gives almost two thirds of what faster switching can give. For fast
+# switching, the part that is left can be estimated with the usual test for diffusion in a catalyst pellet, with the cycle-averaged
+# rate in it.**
+#
+# One reading of the fall: most of it comes back when a run of the same equations is stopped after about
+# $2\times10^5$ cycles. At 0.6 eV the three cells that can tell give 1.8 to $2.0\times10^5$. Over all amplitudes (end points chosen by us except at 0.6 eV) 21 of 24 cells lie
+# within 20 % of $2\times10^5$ when the part of the way from start to level is compared, 9 when the printed rate itself is. This
+# holds for the table only, and it is not a known cause: the paper states that its averages were taken after the
+# oscillation had become stable (pp. 6933 and 6935), and it does not print the number of cycles behind the table.
 #
 # *Conditions.* Model reaction A = B at 150 °C, 100 bar of A and 1 % yield of B; slope of the activation energy
-# $\alpha = 0.8$. The layer is this page's addition: a slab open on one side, effective diffusivity
-# $3\times10^{-8}$ m²/s (chosen), and the site density of the paper's supporting information taken per volume of
-# pellet. The model is a calculation: neither the paper nor this page shows a catalyst that is switched like this.
-#
-# *What the paper says about its runs.* The paper states that its averages were taken after the oscillation had become
-# stable (pp. 6933 and 6935), and it does not print the number of cycles behind the table. So the run length is a
-# reading that gives the printed numbers, not a known cause.
+# $\alpha = 0.8$. The layer is this page's addition: a slab open on one side, with a chosen effective diffusivity of
+# $3\times10^{-8}$ m²/s. Neither the paper nor this page shows a catalyst that is switched like this.
 
 # %% [markdown]
 # ## Background
 #
 # The **binding energy** says how strongly a molecule holds on to the surface. A catalyst that binds weakly makes the
 # product slowly, one that binds strongly lets it go slowly. The rate against the binding energy is therefore a curve with a
-# top, the **volcano curve**, and a steady catalyst can do no better than that top. The rate is counted as **turnover
-# frequency**: molecules of product per active site per second.
+# top, the **volcano curve**, and a steady catalyst can do no better. The rate is counted as **turnover
+# frequency** (TOF): molecules of product per active site per second.
 #
-# Ardagh, Abdelrahman and Dauenhauer (2019) ask what happens when the binding energy itself is switched between a strong and
-# a weak value, by strain or an electric field for instance. In the strong half of the cycle the surface fills with product, in the
-# weak half it lets the product go. The **amplitude** is the distance between the two values. They simulate a well-mixed
-# reactor and find average rates far above the volcano top. They call the range of frequencies with the highest rate the
-# *resonance* band; in a graph it is a flat level between two edges, not a sharp peak. Their advice for a physical system is a frequency
-# "above 10 Hz (and preferably 100−1000 Hz)" (p. 6934).
+# Ardagh et al. (2019) switch the binding energy between a strong and a weak value, the **end points** of
+# the wave; their distance is its **amplitude**. In the strong half of the cycle the surface fills with product, in the weak half it
+# lets the product go, and in a simulated well-mixed reactor the average rate rises far above the volcano top. The authors call the
+# range of frequencies with the highest rate the *resonance* band; in a graph it is a flat level between two edges. We call the rate
+# there the **level rate**, and that of the unswitched catalyst at the volcano top the **start rate**. For a physical system they
+# advise "above 10 Hz (and preferably 100−1000 Hz)" (p. 6934).
 #
-# This page asks how fast it is worth switching. Two things are computed: where the upper edge of the band comes from, and how much
-# of the gain is left when the reactant must diffuse into a porous layer.
+# Two things are computed: whether the periodic solution of the printed equations has the upper edge of the band that the paper
+# shows, and how much of the gain is left when the reactant must diffuse into a porous layer.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -132,29 +133,19 @@ def say(text, **v):
 # E_a = \alpha\,\Delta H_{sr} + E_0,$$
 #
 # so the binding of A\* moves half as much as that of B\*. Adsorption has no barrier and a prefactor of
-# $10^6$ 1/(bar s); the surface step and both desorption steps have $10^{13}$ 1/s. The gas is perfectly mixed
-# (Eqs. 7 and 8): $dp_B/dt = -D\,p_B + n_sRT\,r_3$, with $D$ the flow over the volume and $n_s$ the sites per volume, and the
-# flow is chosen so that the outlet holds 1 % B.
-#
-# | symbol | meaning | in `model.py` |
-# |---|---|---|
-# | $x$, $\alpha$, $E_0$ | relative binding energy, slope and offset of the activation energy | `Kinetics` |
-# | square wave | strong value for half a period, weak value for the other half | `Wave(strong, weak)` |
-# | $k_{1f} \ldots k_{3r}$ | rate constants | `Kinetics.constants(x)` |
-# | TOF | turnover frequency, 1/s per site (Eq. 2) | returned by every route |
-# | $n_s$, $L$, $D_e$, $c$ | sites per pellet volume, depth, effective diffusivity, gas concentration | `LayerData` |
-# | $y$ | mole fraction of B in the gas | `y` |
+# $10^6$ 1/(bar s); the other steps have $10^{13}$ 1/s. The gas is perfectly mixed
+# (Eqs. 7 and 8): $dp_B/dt = -D\,p_B + n_sRT\,r_3$, with $D$ the flow over the volume and $n_s$ the sites per volume, chosen so that the outlet holds 1 % B.
 #
 # **The porous layer (not in the paper).** Open at one face to gas with 1 % B, sealed at the other. A and B diffuse one for
-# one through the pores and every site inside sees the local gas. Adsorption is much faster than the other steps, so empty sites
-# are rare and $\theta_A = 1-\theta_B$:
+# one. Adsorption is much faster than the other steps, so $\theta_A = 1-\theta_B$:
 #
 # $$\frac{1}{\sigma}\frac{\partial y}{\partial t} = \frac{1}{\tau_s}\frac{\partial^2 y}{\partial \xi^2} + r_3,\qquad
 # \frac{\partial\theta_B}{\partial t} = k_{2f}(1-\theta_B) - k_{2r}\theta_B - r_3,\qquad
 # r_3 = (1-y)k_{3f}\theta_B - y\,k_{1r}(1-\theta_B).$$
 #
-# $\tau_s = n_sL^2/(D_e c)$ is the time in which diffusion, at full driving force, supplies one molecule per site;
-# $\sigma$ is the number of sites per gas molecule in the pores.
+# Here $y$ is the mole fraction of B, $\tau_s = n_sL^2/(D_e c)$ the time in which diffusion, at full driving force, supplies one molecule per
+# site ($n_s$ sites per pellet volume, $L$ depth, $D_e$ effective diffusivity, $c$ gas concentration), and $\sigma$ the number of sites per
+# gas molecule in the pores.
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -162,21 +153,19 @@ def say(text, **v):
 # | quantity | value | source |
 # |---|---|---|
 # | temperature, feed | 150 °C, 100 bar A | paper p. 6931 |
-# | $\alpha$; $E_0$; $\Delta H_{ovr}$ | 0.8; 102 kJ/mol; −20 kJ/mol | p. 6935, SI p. S2 |
+# | $\alpha$; $E_0$; $\Delta H_{ovr}$ | 0.8; 102 kJ/mol; −20 kJ/mol | $\alpha$: p. 6931 and the heading of Table S1, p. S24 (the listing on p. S2 has 0.4); the others: p. 6935, SI p. S2 |
 # | sites; catalyst density | 20×10⁻⁶ mol/g; 3.578 g/mL | SI p. S4 |
 # | wave of 0.6 eV | −0.10 to +0.50 eV | p. 6931 |
-# | waves of other amplitudes | the pair with the highest level rate | CHOSEN: the paper says "extrapolated linear fits" (p. 6935) without numbers for the table; this rule returns the printed pair at 0.6 eV within 0.01 eV |
-# | $D_e$ | 3×10⁻⁸ m²/s | CHOSEN: a bulk value of 2 to 3×10⁻⁷ m²/s for a light gas at 100 bar, times porosity 0.4, over tortuosity 3 |
+# | waves of other amplitudes | the pair with the highest level rate | CHOSEN: the paper takes two ends "of equal rate" (p. 6933) on "extrapolated linear fits" of the two sides of the volcano curve (p. 6935) and prints neither the fits nor the ends used for the table; this rule returns the printed pair at 0.6 eV within 0.01 eV |
+# | $D_e$ | 3×10⁻⁸ m²/s | CHOSEN: bulk 2 to 3×10⁻⁷ m²/s (light gas, 100 bar) times porosity 0.4, over tortuosity 3 |
 # | porosity; depth | 0.4; 0.5 mm | CHOSEN; a sphere of 3 mm has the same volume per outer surface |
 #
-# **Assumptions of the layer, one line each.** No film outside the layer, so the rates are upper limits. One temperature
-# throughout. A flat slab; a sphere is a row in the table of R4. A and B change places one for one at constant pressure.
-# The 3.578 g/mL is taken as the density of the porous pellet; the SI prints only "g-cat/mL-cat", and sites counted for 40 %
-# pores are another row of that table.
+# **Assumptions of the layer.** No film outside it, one temperature, a flat slab, and A and B change places one for one. The
+# 3.578 g/mL is taken as the density of the porous pellet; the SI prints only "g-cat/mL-cat". R4 has rows for a sphere and for sites counted for 40 % pores.
 #
 # **Two statements of the paper that we do not use.** The base surface enthalpy of 0 kJ/mol (p. 6935) differs from the
 # value that the printed binding energies and $\Delta H_{ovr}$ give, and which the SI listing computes; both are scored in
-# *The data*. The text gives both 100 and 60 1/s for the same two points of Fig. 2A (pp. 6931 and 6933).
+# *The data*. For the two purple points of Fig. 2A the text gives frequencies of "∼100 s−1" (p. 6931) and rates of 60 1/s (p. 6933).
 
 # %%
 K = M.BASE                                   # alpha 0.8, E0 102 kJ/mol, 150 C (paper p. 6935, SI pp. S2-S4)
@@ -202,9 +191,13 @@ print("free choice against the printed 0.6 eV pair: " + "{0.weak:+.3f} to {0.str
 # ## The data
 #
 # Table S1 of the SI (p. S24): the cycle-averaged turnover frequency at 15 frequencies and 11 amplitudes. These are **simulated
-# values of the authors, not measurements**. The paper's figures show more runs of the same kind (Figs. 3B, 3D, 4B, 4D, 4F, 5D
-# and SI Figs. S2 to S9); they are not used in any score here. For the 0.6 eV wave Fig. 3B and Table S1 differ at low
-# frequency: we read about 2.7 and 11.4 1/s at 1 and 10 Hz from the figure (to about 2 %), where the table prints 1.001 and 8.030.
+# values of the authors, not measurements**. The paper's figures show more runs of the same kind (Figs. 3B, 4B, 4D, 4F, 5D and SI
+# Figs. S2 to S9); they are not used in any score here. The heat map of Fig. 3D is made from the data of this table, as the paper
+# says (p. 6935). Its colours agree with the table from $10^3$ to $10^6$ Hz within about a third (from 0.4 eV), but not at the two
+# ends: at $10^8$ Hz we read from the colours about 7 1/s at 0.6 eV and 60 1/s at 0.8 eV, where the table prints 0.2700 and 0.4478
+# (Fig. 3B has the table's value at 0.6 eV). The paper says that the map is a fit through the tabulated points (p. 6935). We do not
+# know why the two differ, and the number of cycles in R3 holds for the table only. For the 0.6 eV wave Fig. 3B and Table S1 also
+# differ at low frequency: we read about 2.7 and 11.4 1/s at 1 and 10 Hz (to about 2 %), where the table prints 1.001 and 8.030.
 
 # %%
 table = load_data("ardagh-2019-table-s1.csv", page=PAGE)
@@ -246,8 +239,7 @@ def five_rates(kin):
 
 READ = {LISTING: K, "surface enthalpy 0 at the base state (text, p. 6935)": K_TEXT,
         "A* moves twice as much as B*": replace(K, slope_a=2.0), "A* moves as much as B*": replace(K, slope_a=1.0),
-        "opposite sign of BE_A - BE_B": replace(K, sign=-1.0),
-        "E0 = 101.75 kJ/mol (fitted by us, not printed)": replace(K, e0=101.75e3)}
+        "opposite sign of BE_A - BE_B": replace(K, sign=-1.0)}
 print("printed rates, 1/s:" + " " * 35 + "".join(f"{v:>10.4g}" for v in FIVE) + "   within 10 %")
 for name, kin in READ.items():
     v = five_rates(kin)
@@ -257,29 +249,31 @@ print("waves symmetric about a fixed point, level rates within 10 %: "
       + ", ".join(f"{x:.3f} eV {n} of 30" for x, n in SYM.items()))
 
 # %% [markdown]
-# The columns are the volcano top (nan: no top within 0.5 eV of zero) and the level rate at 0.6 eV (Table S1), and the level rates at $\alpha = 1$ for 0.6, 1.0
-# and 1.5 eV (p. 6933); every reading uses the same end points, so one thing changes per row. The SI listing is used from here on.
-# The symmetric waves are scored because p. 6935 describes both symmetric and asymmetric data for the heat maps.
+# The columns are the volcano top (nan: none within 0.5 eV of zero) and the level rate at 0.6 eV (Table S1), then the level rates at
+# $\alpha = 1$ for 0.6, 1.0 and 1.5 eV (p. 6933), all with the same end points. The symmetric waves are
+# scored because p. 6935 says that the heat map data were obtained for symmetric waves around the volcano top, and also for
+# asymmetric ones.
 #
-# Of the rows of `check_values.csv`, the `table_pass10_*`, `run2e5_*` and `implied_cycles_*` rows rest on the reading of R3, and the
-# rows of the layer at a finite frequency use the same equations and the same kind of time elements as the page. Those guard the
-# transcription only. The rows at $\alpha = 1$ use end points rounded to 0.01 eV. The independent checks are in *Validation*.
+# In `check_values.csv` the rows `table_pass10_*`, `run2e5_*` and `implied_cycles_*` rest on the reading of R3, and the layer at a
+# finite frequency shares its equations and time elements with the page: those guard the transcription only. The `plateau_alpha1_*` rows use end points
+# rounded to 0.01 eV.
 
 # %% [markdown]
 # ## PyMRM implementation
 #
-# Four routes; only the third carries pymrm operators.
-#
 # 1. **Exact periodic state at fixed gas** (`periodic_mean`, NumPy). In each half period the surface balance is linear in the two
-#    coverages, so the state after half a period is a matrix exponential. Two of them and one 2×2 solve give the state that
-#    repeats, without a time step. For infinitely fast switching the surface sees the average of the two sets of rate constants (`plateau`).
-# 2. **A run that stops** (`cycles_to_yield`, `stopped_run`, SciPy). Stirred reactor with its gas balance, from the steady state
-#    of the unswitched catalyst, with averaged constants (a cycle is much shorter than the run).
-# 3. **The porous layer** (`SwitchedLayer`, pymrm). The unknown `c[nt, nx, 2]` holds the gas composition and the coverage at all times of one
-#    period and all depths, and one `newton` solve returns the periodic state. `construct_grad` and `construct_div` act on the
-#    depth axis of this array, `NumJac` supplies the Jacobian of the switched surface in every cell, and a periodic collocation
-#    matrix (3-node Radau, SciPy) stands for the time derivative. Boundary conditions with the outward normal: $\partial y/\partial\xi = 0$ at the centre,
-#    $y = 0.01$ at the open face. Newton is kept within `bounds=(-0.1, 1.1)` and its `success` is checked.
+#    coverages, so two matrix exponentials and one 2×2 solve give the state that repeats, without a time step. For infinitely fast
+#    switching the surface sees the average of the two sets of rate constants (`plateau`). This route is not new: Foley and Razdan
+#    give the periodic state of a square wave by linear algebra in a manuscript of 2021 (pp. 12 to 14, eqs. 12 to 17) and, for reactions of any
+#    number of steps, in their article of 2024, and Canavan et al. (2025) use it. The manuscript also gives the averaged rate
+#    constants for fast switching (p. 33).
+# 2. **A run that stops** (`cycles_to_yield`, `stopped_run`, SciPy). Stirred reactor with its gas balance and averaged constants (a cycle
+#    is much shorter than the run), from the steady state of the unswitched catalyst.
+# 3. **The porous layer** (`SwitchedLayer`, pymrm; used in R4 and R5, up to $10^6$ Hz). The unknown `c[nt, nx, 2]` holds the gas
+#    composition and the coverage at all times of one period and all depths. `construct_grad` and `construct_div` act on the depth
+#    axis, `NumJac` supplies the Jacobian of the surface rates, a periodic collocation matrix (3-node Radau, SciPy) stands for the time
+#    derivative, and one bounded `newton` solve returns the periodic state.
+#    Outward normal: $\partial y/\partial\xi = 0$ at the centre, $y = 0.01$ at the open face.
 # 4. **Closed first integral of the layer** for infinitely fast switching (`layer_fast`): one quadrature, no grid.
 
 # %%
@@ -307,16 +301,20 @@ print(f"one periodic solve: {LAY10.c.size} unknowns, TOF {LAY10.rate:.3f} 1/s at
 
 # %%
 R1 = reading(K)
-worst = np.unravel_index(abs(R1["dev"]).argmax(), R1["dev"].shape)
 OFF4 = R1["dev"][LOG_F[LOG_F <= 5] == 4][0]
 CYC10, CYC1000 = M.reactor_cycle(K, WAVE, 10.0), M.reactor_cycle(K, WAVE, 1000.0, 400)
-say("Rows $10^3$ to $10^5$ Hz: **<<n:d>> of 30 cells within 10 %** (<<a:+.1f>> to <<b:+.1f>> %). At $10^4$ Hz every amplitude is low, by "
-    "<<c:.1f>> to <<d:.1f>> %; we did not find the cause. All rows up to $10^5$ Hz: **<<m:d>> of 100**, against 90 that we had asked for before the "
-    "SI was opened, so this check is **missed**. The rows below $10^3$ Hz give <<k:d>> of 70, and the worst cell is <<wa:.1f>> eV at $10^{<<we:.0f>>}$ Hz (<<wd:+.0f>> %).",
-    n=R1["level"], a=100 * R1["level_low"], b=100 * R1["level_high"], c=-100 * OFF4.max(), d=-100 * OFF4.min(), m=R1["all"],
-    k=R1["all"] - R1["level"], wa=AMPS[worst[1]], we=LOG_F[worst[0]], wd=100 * R1["dev"][worst])
-say("Within a cycle at 0.6 eV: at 10 Hz the rate at the reactor outlet swings between <<a:.1f>> and <<b:.1f>> 1/s (paper, p. 6931: 3 to 19); at 1000 Hz the coverage "
-    "of B\\* stays between <<c:.3f>> and <<d:.3f>> (paper, p. 6932: 0.29 to 0.32).",
+OTHER = {"equal": [M.equal_rate_wave(K, a) for a in AMPS], "fit": [M.equal_rate_wave(K, a, (0.2, 0.5)) for a in AMPS]}    # see R3
+LEV = {name: reading(K, w) for name, w in OTHER.items()}
+OVER_10 = [(LOG_F[i], v) for i, v in zip(np.nonzero(abs(R1["dev"]) > 0.10)[0], R1["dev"][abs(R1["dev"]) > 0.10])]
+SLOW, FASTER = np.array([v for e, v in OVER_10 if e < 0]), np.array([v for e, v in OVER_10 if e >= 0])
+say("Rows $10^3$ to $10^5$ Hz: **<<n:d>> of 30 cells within 10 %** (<<a:+.1f>> to <<b:+.1f>> %). The end points of nine of the ten waves are our reading; with two other readings "
+    "<<eq:d>> and <<fi:d>> of 30 come back (R3). At $10^4$ Hz every amplitude is low, by <<c:.1f>> to <<d:.1f>> %; we did not find the cause. All rows up to $10^5$ Hz: **<<m:d>> of 100**, against 90 that we had asked for before the "
+    "SI was opened, so this check is **missed**.", n=R1["level"], a=100 * R1["level_low"], b=100 * R1["level_high"], eq=LEV["equal"]["level"], fi=LEV["fit"]["level"],
+    c=-100 * OFF4.max(), d=-100 * OFF4.min(), m=R1["all"])
+say("The <<k:d>> misses: <<s:d>> at 0.1 Hz and below, all <<sa:.0f>> to <<sb:.0f>> % low, and <<h:d>> at 1 to 100 Hz, <<ha:+.0f>> to <<hb:+.0f>> %.",
+    k=len(OVER_10), s=len(SLOW), sa=-100 * SLOW.max(), sb=-100 * SLOW.min(), h=len(FASTER), ha=100 * FASTER.min(), hb=100 * FASTER.max())
+say("Within a cycle at 0.6 eV the rate at the reactor outlet swings between <<a:.1f>> and <<b:.1f>> 1/s at 10 Hz (p. 6931: 3 to 19); at 1000 Hz the coverage "
+    "of B\\* stays between <<c:.3f>> and <<d:.3f>> (p. 6932: 0.29 to 0.32).",
     a=CYC10["rate"][0], b=CYC10["rate"][1], c=CYC1000["theta_B"][0], d=CYC1000["theta_B"][1])
 
 # %% [markdown]
@@ -343,27 +341,34 @@ FAST_GAP = abs(M.periodic_mean(K, WAVE, 1e11) / LEVEL - 1)
 DOWN = step_down(CURVES)
 F_EVEN = [10.0**find_roots(lambda e, w=w: M.periodic_mean(K, w, 10.0**e) / STATIC - 1, -4, 4)["roots"][0] for w in WAVES]
 say("At 0.6 eV the exact periodic rate is <<a:.2f>> 1/s at $10^3$ Hz and <<b:.2f>> from $10^4$ to $10^{11}$ Hz, **<<g:.0f>> times the volcano top** "
-    "(<<s:.4f>> 1/s). For the ten amplitudes of the table, in steps of half a decade from $10^{-4}$ to $10^{12}$ Hz, no step to a higher frequency lowers the rate by more than "
-    "$10^{-5}$ of its value (here <<d:.1e>>). Slow switching is no gain: below <<f:.2f>> Hz at 0.6 eV (<<f1:.2f>> to <<f2:.2f>> Hz over the amplitudes) the average lies under the volcano top. "
-    "The table prints 29.43 at $10^6$, 3.078 at $10^7$ and 0.2700 at $10^8$ Hz for this wave.",
-    a=M.periodic_mean(K, WAVE, 1e3), b=LEVEL, g=LEVEL / STATIC, s=STATIC, d=DOWN, f=F_EVEN[5], f1=min(F_EVEN), f2=max(F_EVEN))
+    "(<<s:.4f>> 1/s; their table gives 29.43 against 0.2609, <<pr:.0f>> times). At the ten amplitudes, in half decades from $10^{-4}$ to $10^{12}$ Hz, no step to a higher frequency lowers the rate by more than "
+    "$10^{-5}$ of its value (here <<d:.1e>>). Slow switching is no gain: below <<f:.2f>> Hz at 0.6 eV the average lies under the volcano top. "
+    "The table prints 3.078 at $10^7$ and 0.2700 at $10^8$ Hz for this wave.",
+    a=M.periodic_mean(K, WAVE, 1e3), b=LEVEL, g=LEVEL / STATIC, pr=FIVE[1] / FIVE[0], s=STATIC, d=DOWN, f=F_EVEN[5])
 
 # %% [markdown]
-# The paper describes the fall in the text: "Above the resonance frequency band, the average turnover frequency decreases before
+# The paper on the fall: "Above the resonance frequency band, the average turnover frequency decreases before
 # stabilizing at 10⁻¹ s⁻¹ at a waveform frequency of ∼10¹¹ Hz, the TOF_B associated with optimal conditions of the static system at the volcano
-# curve optimum" (p. 6932).
+# curve optimum" (p. 6932). Their explanation of the band is a match of time scales: "catalytic surface resonance occurs when the
+# frequency of the applied surface state-switching waveform matches the natural frequency of the catalytic kinetics" (p. 6933). For
+# the fall above it we found no separate explanation in the article or its SI. Our periodic solution has the lower edge of the
+# band too, but stays level above it; why the two differ we do not know. For $\alpha = 0$ the paper's own curve is level up to
+# $10^{11}$ Hz (Fig. 4F).
 #
-# **Known from later work.** That the rate becomes constant at high frequency is known. Foley and Razdan (2024) call it the quasi-static
-# mechanism, describe it with time-averaged rate constants, and write that "the phenomenon of optimal frequency bands is not a general, or
-# defining, feature of programmable catalysis"; for other scaling relations they do find such a band. So the level rate here holds for the
-# printed relation (A\* moves half as much as B\*), a square wave and 1 % yield. Canavan, Abdelrahman, Foley and Dauenhauer
-# (2025) report "fixed TOF at high applied frequency".
+# **Known from later work.** Foley and Razdan (2024) call the constant rate at high frequency the quasi-static
+# mechanism and write that "the phenomenon of optimal frequency bands is not a general, or
+# defining, feature of programmable catalysis". For other scaling relations they do find such a band: there they report, for
+# a square wave of a second 2019 article of Ardagh et al., "excellent agreement between most data points" (2021, p. 15). The level rate here holds for the
+# printed relation, a square wave and 1 % yield. Canavan et al. (2025) report "fixed TOF at high applied frequency".
 #
-# ### R3. One number of cycles gives the printed fall
+# ### R3. A reading: one number of cycles gives most of the printed fall
 #
 # Start the reactor with the unswitched catalyst at the volcano top, switch, and stop after a number of cycles; the flow is such that
-# the outlet then holds 1 % B. How many cycles give each printed value? An entry can tell only when it lies part-way: at least 0.0005 1/s
-# above the start value and at most 95 % of the way to the level rate. That leaves 24 of the 60 cells from $10^5$ to $10^{10}$ Hz.
+# the outlet then holds 1 % B. How many cycles give each printed entry? Our start and level rates differ by a few per cent from the
+# printed ones (at the start 0.2564 against 0.2609 1/s), which counts heavily for entries close to the start. So we do not compare
+# the rates themselves but the part of the way from the start rate to the level rate, theirs on their scale and ours on ours. An entry
+# can tell only when it lies part-way: at least 0.0005 1/s above the start rate and at most 95 % of the way. That leaves 24 of the 60
+# cells from $10^5$ to $10^{10}$ Hz.
 
 # %%
 def runs(**options):
@@ -377,22 +382,52 @@ def near(v, target, part=0.20):
     return int((abs(v / target - 1) <= part).sum())
 
 
+def best_share(v):
+    """Largest number of values within 20 % of one common value, and the range of that value."""
+    grid = np.geomspace(v.min(), v.max(), 4001)
+    hits = np.array([near(v, t) for t in grid])
+    return int(hits.max()), grid[hits == hits.max()][[0, -1]]
+
+
+def ends_row(name, **options):
+    """The two counts of one reading of the end points, with other options of that reading."""
+    waves = [M.equal_rate_wave(K, a, **options) for a in AMPS]
+    n = np.array([c["cycles"] for c in M.implied_runs(K, waves, LOG_F, TAB, START_PRINTED)])
+    return {f"level_cells_{name}": reading(K, waves)["level"], f"run_cells_{name}": near(n, N_RUN)}
+
+
 CELLS, RUN = runs()
-RUN_LOW, RUN_HIGH, RUN_FIXED = runs(x0=0.02)[1], runs(x0=0.04)[1], runs(fixed_flow=True)[1]
-best_time = max(near(RUN["time"], t) for t in np.geomspace(RUN["time"].min(), RUN["time"].max(), 4001))
-best_drift = max(near(RUN["drift"], t) for t in np.geomspace(RUN["drift"].min(), RUN["drift"].max(), 4001))
+PRINTED = runs(on_rate=True)[1]["cycles"]    # the printed rate itself; infinite when it is never reached
+FINITE = PRINTED[np.isfinite(PRINTED)]
+AT06 = np.array([c["cycles"] for c in CELLS if AMPS[c["column"]] == 0.6])
+STARTS = {x0: runs(x0=x0)[1] for x0 in (-0.05, 0.02, 0.04, 0.05)}
+RUN_FIXED = runs(fixed_flow=True)[1]
+RUN_OTHER = {name: M.implied_runs(K, w, LOG_F, TAB, START_PRINTED) for name, w in OTHER.items()}
+RUN_OTHER = {name: np.array([c["cycles"] for c in cells]) for name, cells in RUN_OTHER.items()}
+best_time, best_drift = best_share(RUN["time"])[0], best_share(RUN["drift"])[0]
 i_odd = int(abs(np.log(RUN["cycles"] / N_RUN)).argmax())
 ODD, REST = CELLS[i_odd], np.delete(RUN["cycles"], i_odd)
+NEVER = [f"{AMPS[c['column']]:.1f} eV at $10^{{{c['log_f']:.0f}}}$ Hz" for c, v in zip(CELLS, PRINTED) if np.isinf(v)]
 say("**<<n:d>> of <<m:d>> cells give a number within 20 % of $2\\times10^5$** (median <<md:T3>>). One cell stands apart, <<oa:.1f>> eV at $10^{<<oe:.0f>>}$ Hz with <<on:T2>>; "
-    "the others span <<a:T3>> to <<b:T3>>, over five decades of frequency and printed rates from <<pa:.4g>> to <<pb:.4g>> 1/s.",
+    "the others span <<a:T3>> to <<b:T3>>. Counted on the printed rates themselves, **<<pn:d>> of <<m:d>>** lie within 20 % (median <<pm:T2>>, from <<pa:T2>> to <<pb:T2>>; <<nv:d>> entry, "
+    + ", ".join(NEVER) + ", lies above our level rate and is never reached; the median counts it as the largest).",
     n=near(RUN["cycles"], N_RUN), m=len(CELLS), md=np.median(RUN["cycles"]), oa=AMPS[ODD["column"]], oe=ODD["log_f"], on=ODD["cycles"],
-    a=REST.min(), b=REST.max(), pa=min(c["printed"] for c in CELLS), pb=max(c["printed"] for c in CELLS))
-say("**Rivals on the same cells.** One fixed time of running: <<t1:T2>> to <<t2:.1f>> s, at most <<tn:d>> cells within 20 % of any one value. One fixed change of the "
-    "reported rate per cycle: <<d1:T2>> to <<d2:T2>>, at most <<dn:d>> cells. One number of cycles with the flow kept at its final value: <<f1:.0f>> to <<f2:T2>> cycles, <<fn:d>> cells within 20 % of $2\\times10^5$. "
-    "**The start state is a reading too.** The count is for the volcano top, <<x0:.4f>> eV. Starting at 0.02 eV gives <<a:d>> of 24 within 20 % (median <<am:T3>>), at 0.04 eV <<b:d>> of 24 (median <<bm:T3>>).",
-    t1=RUN["time"].min(), t2=RUN["time"].max(), tn=best_time, d1=RUN["drift"].min(), d2=RUN["drift"].max(), dn=best_drift, f1=RUN_FIXED["cycles"].min(),
-    f2=RUN_FIXED["cycles"].max(), fn=near(RUN_FIXED["cycles"], N_RUN), x0=X_TOP, a=near(RUN_LOW["cycles"], N_RUN), am=np.median(RUN_LOW["cycles"]),
-    b=near(RUN_HIGH["cycles"], N_RUN), bm=np.median(RUN_HIGH["cycles"]))
+    a=REST.min(), b=REST.max(), pn=near(PRINTED, N_RUN), pm=np.median(PRINTED), pa=FINITE.min(), pb=FINITE.max(), nv=len(NEVER))
+say("**Rivals on the same cells.** One fixed time of running brings at most <<tn:d>> cells within 20 % of one value, one fixed change of the reported rate per cycle at most <<dn:d>>, "
+    "and one number of cycles with the flow kept at its final value brings <<fn:d>> cells near $2\\times10^5$.", tn=best_time, dn=best_drift, fn=near(RUN_FIXED["cycles"], N_RUN))
+say("**The start state is a reading too.** The paper says that the heat map data start \"at the volcano peak (ΔBE ≈ −0.05 to +0.05 eV)\" (p. 6935); the SI listings start at 0.04 eV (square wave, p. S6) and at "
+    "0.02 eV (sine wave, p. S11). The count above is for our volcano top, <<x0:.4f>> eV. Starting at 0.02 eV gives <<a:d>> of 24 within 20 %, at 0.04 eV <<b:d>>, and at the ends of the printed range, −0.05 and +0.05 eV, <<c:d>> and <<d:d>>.",
+    x0=X_TOP, **{k: near(STARTS[x]["cycles"], N_RUN) for k, x in (("a", 0.02), ("b", 0.04), ("c", -0.05), ("d", 0.05))})
+SHARE = {name: best_share(v) for name, v in RUN_OTHER.items()}
+NARROW, WIDE = (ends_row("fit", window=w) for w in ((0.1, 0.3), (0.3, 0.7)))
+say("**The end points are a reading too.** Only the 0.6 eV wave has printed ones; its three cells give <<l:.1f>> to <<h:T2>> cycles. For the other nine we took the pair with the highest level rate. Two other readings, for all ten amplitudes: "
+    "(a) equal rates on the exact straight sides of the volcano curve (equal $k_{2f}$ and $k_{3f}$) bring <<ea:d>> of 30 level rates within 10 % (<<eb:+.0f>> to <<ec:+.0f>> %) and <<ed:d>> of 24 cells near $2\\times10^5$; <<ee:d>> lie near another number, <<ef:.1f>> to <<eg:T2>>. "
+    "(b) Equal rates on straight lines fitted to $\\log_{10}$ of the steady rate from 0.2 to 0.5 eV on each side of the volcano top (our window; the paper does not print its own): <<fa:d>> of 30 and <<fd:d>> of 24; <<fe:d>> lie near <<ff:.1f>> to <<fg:T2>>. "
+    "These counts hang on the window: from 0.1 to 0.3 eV it gives <<na:d>> of 30 and <<nb:d>> of 24, from 0.3 to 0.7 eV <<wa:d>> and <<wb:d>>.",
+    na=NARROW["level_cells_fit"], nb=NARROW["run_cells_fit"], wa=WIDE["level_cells_fit"], wb=WIDE["run_cells_fit"],
+    l=AT06.min() / 1e5, h=AT06.max(), ea=LEV["equal"]["level"], eb=100 * LEV["equal"]["level_low"], ec=100 * LEV["equal"]["level_high"], ed=near(RUN_OTHER["equal"], N_RUN),
+    ee=SHARE["equal"][0], ef=SHARE["equal"][1][0] / 1e5, eg=SHARE["equal"][1][1], fa=LEV["fit"]["level"], fd=near(RUN_OTHER["fit"], N_RUN), fe=SHARE["fit"][0],
+    ff=SHARE["fit"][1][0] / 1e5, fg=SHARE["fit"][1][1])
 
 # %%
 HIGH = LOG_F >= 6
@@ -408,15 +443,14 @@ def stopped(cycles, x0=None, rtol=1e-7):
 STOP, STOP_OK = stopped(N_RUN)
 at_start = int((abs(TAB[HIGH] / START_PRINTED - 1) <= 0.10).sum())
 PER_OK = int((abs(CURVES[:, np.isin(SCAN, LOG_F[HIGH])].T / TAB[HIGH] - 1) <= 0.10).sum())
-MISS = [(AMPS[j], LOG_F[HIGH][i], STOP[i, j], TAB[HIGH][i, j]) for i, j in zip(*np.nonzero(~STOP_OK))]
-say("**Runs of $2\\times10^5$ cycles for all 50 cells from $10^6$ to $10^{10}$ Hz:** <<n:d>> within 10 % of the print. That count says less than it seems, because <<s:d>> of the cells lie within 10 % of the start value in any case; "
-    "the periodic state gives <<p:d>>. The misses, ours against printed: " + "; ".join(f"{a:.1f} eV at $10^{{{e:.0f}}}$ Hz, {v:.3g} against {t:.4g}" for a, e, v, t in MISS) + " 1/s.",
+say("**Runs of $2\\times10^5$ cycles for all 50 cells from $10^6$ to $10^{10}$ Hz:** <<n:d>> within 10 % of the print. But <<s:d>> lie within 10 % of the start rate in any case; "
+    "the periodic state gives <<p:d>>.",
     n=int(STOP_OK.sum()), s=at_start, p=PER_OK)
 SETTLE = {e: M.cycles_to_yield(K, WAVE, 10.0**e, 0.99 * LEVEL, X_TOP)["cycles"] for e in (5, 7)}
 AT = M.cycles_to_yield(K, WAVE, 1e7, STOP[1, 5], X_TOP)
-say("The paper states that \"the average TOF was calculated via integration over a range of time after the system reached stable oscillation\" (p. 6933) and that TOFs were calculated \"when the system "
-    "oscillation was centered on 1.0% yield of B and after the reactor had achieved oscillatory steady state, defined as a steady time-averaged turnover frequency\" (p. 6935). It does not print the number of cycles behind the "
-    "table; the SI listing for the switched catalyst (p. S6) has `Nosc = 11` as an example, with half a period of 5000 s and a fixed flow. So this is a reading that gives the printed numbers, not a known cause. "
+say("The paper says that TOFs were calculated \"after the reactor had achieved oscillatory steady state, defined as a steady time-averaged turnover frequency\" (p. 6935). "
+    "The SI listing for the switched catalyst has `Nosc = 11` as an example (p. S6): a start-up of 50 s and ten half periods of 5000 s, so five cycles, at a fixed flow. "
+    "SI Figs. S2 to S5 show repeating cycles at 0.001, 0.25, 10 and 1000 Hz; we found no such figure above 1000 Hz. "
     "At $10^7$ Hz and 0.6 eV our run needs about <<a:T2>> cycles to come within 1 % of the level rate; at $10^5$ Hz it needs <<b:T2>>. After $2\\times10^5$ cycles at $10^7$ Hz the reported rate still is <<r:.1f>> 1/s, "
     "<<q:.0f>> % of the level, while it changes by only <<d:T2>> of its value per cycle.", a=SETTLE[7], b=SETTLE[5], r=STOP[1, 5], q=100 * STOP[1, 5] / LEVEL, d=AT["drift"])
 
@@ -443,7 +477,7 @@ ax.loglog(10.0**np.array(LOGS), list(THICK.values()), "s", ms=5, color="#2a7f62"
 ax.loglog(10.0**LOG_F, TAB[:, 5], "o", ms=6, mfc="white", mec="black", zorder=5)
 ax.axhline(STATIC, color="0.45", lw=1.2, ls=":")
 ax.text(3e7, 38, "well mixed, periodic state", color="#1f4e8c")
-ax.text(2.2e7, 1.6, "well mixed, stopped after\n$2\\times10^5$ cycles", color="#c2571a")
+ax.text(2.2e7, 1.6, "a reading: stopped after\n$2\\times10^5$ cycles", color="#c2571a")
 ax.text(1.4e2, 7.2, "porous layer of 0.5 mm", color="#2a7f62")
 ax.text(2e-4, 0.3, "best steady catalyst", color="0.35")
 ax.annotate("Table S1 of the paper", (1e-1, 0.1695), xytext=(3, 0.085), arrowprops=dict(arrowstyle="-", color="black"))
@@ -453,8 +487,7 @@ fig.tight_layout()
 plt.show()
 
 # %% [markdown]
-# *Green squares: pymrm solves of the periodic layer. Green line: the estimate at frozen gas (R5) up to $10^4$ Hz, then straight to the closed
-# value for infinitely fast switching.*
+# *Green squares: pymrm solves of the layer. Green line: the estimate at frozen gas (R5) up to $10^4$ Hz, then straight to the closed fast limit.*
 
 # %%
 def layer_row(kin=K, wave=WAVE, layer=LAYER, y=M.Y_OUT, depth=1.0):
@@ -486,7 +519,7 @@ def table_rows(depth=1.0):
         "alpha 0.4": layer_row(low, M.best_wave(low, 0.6), depth=depth),
         "alpha 1.0": layer_row(one, M.best_wave(one, 0.6), depth=depth),
         "amplitude 1.0 eV": layer_row(wave=WAVES[-1], depth=depth),
-        "wave -0.078 to +0.522 eV": layer_row(wave=M.Wave(0.522, -0.078), depth=depth),
+        "ends with equal k2f and k3f": layer_row(wave=OTHER["equal"][5], depth=depth),
         "yield 0.1 %": layer_row(y=1e-3, depth=depth)}
 
 
@@ -496,21 +529,23 @@ print(f"{'fast switching in the layer':<32}{'TOF, 1/s':>10}{'gain':>8}{'part kep
 for name, r in ROWS4.items():
     print(f"{name:<32}{r['rate']:10.3g}{r['gain']:8.3g}{r['kept']:11.2f}")
 L90 = M.depth_kept(K, WAVE, LAYER, 0.9)
-say("**Layer of 0.5 mm, 0.6 eV:** <<r:.1f>> 1/s for fast switching against <<m:.1f>> well mixed, a gain of <<g:.0f>> instead of <<gm:.0f>>, so **<<k:.0f>> % is kept**. (Gain: over the best steady catalyst in the same layer, "
-    "so that one thing changes; over the well-mixed volcano top it is <<g2:.0f>>.) **At 10 Hz the layer gives <<t:.2f>> 1/s, <<s:.0f>> % of its fast limit**; the well-mixed surface is then at <<sm:.0f>> % of its own. "
-    "A layer of <<l:.2f>> mm would keep 90 %, one of 25 µm <<k25:.1f>> %.", r=FAST, m=LEVEL, g=ROWS4["base"]["gain"], gm=LEVEL / STATIC, k=100 * ROWS4["base"]["kept"],
-    g2=FAST / STATIC, t=THICK[1], s=100 * SHARE10, sm=100 * M.periodic_mean(K, WAVE, 10.0) / LEVEL, l=1e3 * L90, k25=100 * ROWS4["depth 25 um"]["kept"])
+say("**Layer of 0.5 mm, 0.6 eV:** <<r:.1f>> 1/s for fast switching against <<m:.1f>> well mixed, so **<<k:.0f>> % is kept**; the gain is <<g:.0f>> instead of <<gm:.0f>> (over the best steady catalyst in the same layer; "
+    "over the well-mixed volcano top <<g2:.0f>>). **At 10 Hz the layer gives <<t:.2f>> 1/s, <<s:.0f>> % of its fast limit** (the well-mixed surface is then at <<sm:.0f>> % of its own), at 100 Hz <<s100:.0f>> %. "
+    "A layer of <<l:.2f>> mm would keep 90 %.", r=FAST, m=LEVEL, g=ROWS4["base"]["gain"], gm=LEVEL / STATIC, k=100 * ROWS4["base"]["kept"],
+    g2=FAST / STATIC, t=THICK[1], s=100 * SHARE10, s100=100 * THICK[2] / FAST, sm=100 * M.periodic_mean(K, WAVE, 10.0) / LEVEL, l=1e3 * L90)
 
 # %% [markdown]
-# "About half" therefore belongs to these numbers, not to porous catalysts in general. With three times the diffusivity three quarters are kept, with a third
-# of it a little over a quarter, and the sphere of 3 mm keeps less than the slab of the same volume per outer surface. What the rows share is one group.
+# "About half" belongs to these numbers, not to porous catalysts in general. The ends with equal $k_{2f}$ and $k_{3f}$ are reading (a) of R3.
+# What the rows share is one group.
 #
 # **The group, in words first:** the turnovers that each site could make while diffusion supplies one molecule per site,
 #
 # $$\Phi = \mathrm{TOF}_{mixed}\,\tau_s = \frac{\mathrm{TOF}_{mixed}\,n_s\,L^2}{D_e\,c}.$$
 #
-# With the well-mixed rate in it, $\Phi$ is a Thiele modulus squared (in its zero-order form). With the rate *observed* on the layer in its place
-# the same expression is the Weisz-Prater number (page `B1.4`). The rate to put in is the average over the cycle.
+# With the well-mixed rate in it, $\Phi$ is a Thiele modulus squared (in its zero-order form). With the rate *observed* on the layer
+# in its place it is a Weisz-Prater number built with the depth, or for other shapes the volume over outer surface. Page `B1.4` uses
+# the radius of a sphere, which makes its number nine times larger for the same pellet: do not mix the two limits. The rate to put
+# in is the average over the cycle.
 
 # %%
 PHIS = np.geomspace(0.05, 140, 60)
@@ -535,7 +570,7 @@ for name, mark in (("base", "o"), ("De x 3", "^"), ("De / 3", "v"), ("sites coun
     lay = {"base": LAYER, "De x 3": replace(LAYER, de=9e-8), "De / 3": replace(LAYER, de=1e-8)}.get(name, replace(LAYER, n_sites=0.6 * M.N_SITES))
     ax.plot(LEVEL * lay.tau_supply, M.layer_rate(K, WAVE, lay, 1e6) / LEVEL, mark, ms=7, mfc="white", mec="black", label=f"pymrm: {name}")
 ax.set(xlabel="$\\Phi$: turnovers per site (well mixed) while diffusion supplies one molecule per site", ylabel="part of the well-mixed rate kept",
-       ylim=(0, 1.04), title="Fast switching: one group decides how much of the rate a layer keeps")
+       ylim=(0, 1.04), title="Fast switching, best end points: one group gives the part kept")
 ax.legend(fontsize=7.5, loc="lower left")
 fig.tight_layout()
 plt.show()
@@ -543,14 +578,16 @@ plt.show()
 AT58, AT07 = nine(5.8), nine(0.7)
 PHI90 = np.array([M.brentq(lambda p, k=k, w=w: M.part_kept(k, w, p) - 0.9, 0.05, 20, xtol=1e-12) for k, w, _, _ in NINE])
 PHI_OBS = FAST * LAYER.tau_supply
+FACE30 = M.part_kept(K, WAVE, 5.8, 0.3)
+MOVED = {shift: M.part_kept(K, M.Wave(WAVE.strong + shift, WAVE.weak + shift), 5.8) for shift in (0.1, -0.1)}
 say("Nine cases ($\\alpha$ 0.4, 0.8, 1.0 with 0.3, 0.6, 1.0 eV; well-mixed rates from <<a:.2g>> to <<b:.4g>> 1/s), fast switching: at $\\Phi = 5.8$, the value of the 0.5 mm layer, they keep <<c:.2f>> to <<d:.2f>> of the rate. "
-    "Ninety per cent is kept up to $\\Phi$ = <<e:.2f>> to <<f:.2f>>; **below about 0.7 the gas keeps up**, with at least <<g:.3f>> kept. The rule (0.45 to 0.55 at 5.8, at least 0.90 at 0.7) was set with these values known.",
-    a=min(M.plateau(k, w) for k, w, _, _ in NINE), b=max(M.plateau(k, w) for k, w, _, _ in NINE), c=AT58.min(), d=AT58.max(), e=PHI90.min(), f=PHI90.max(), g=AT07.min())
-print("part kept against the group with the OBSERVED rate (Weisz-Prater number), nine cases")
-for p in (0.3, 0.5, 0.7, 1.0, 2.0, 2.8, 5.8, 10.0):
+    "Ninety per cent is kept up to $\\Phi$ = <<e:.2f>> to <<f:.2f>>; **below about 0.7 the gas keeps up**, with at least <<g:.3f>> kept. "
+    "This holds for a wave with the best end points for its amplitude, little product at the face, and A and B adsorbing equally fast. At 5.8 the 0.6 eV wave keeps <<h:.2f>> with 30 % product at the face, and <<i:.2f>> or <<j:.2f>> with both end points moved by +0.1 or −0.1 eV.",
+    a=min(M.plateau(k, w) for k, w, _, _ in NINE), b=max(M.plateau(k, w) for k, w, _, _ in NINE), c=AT58.min(), d=AT58.max(), e=PHI90.min(), f=PHI90.max(), g=AT07.min(), h=FACE30, i=MOVED[0.1], j=MOVED[-0.1])
+print("part kept against the group with the OBSERVED rate, nine cases:")
+for p in (0.5, 2.8):
     v = nine(p, observed=True)
-    print(f"  {p:5.1f}   {v.min():.2f} to {v.max():.2f}")
-say("In the 0.5 mm layer the group with the observed rate is <<p:.1f>>.", p=PHI_OBS)
+    print(f"  {p:5.1f}   {v.min():.2f} to {v.max():.2f}" + (f"   (the 0.5 mm layer: {PHI_OBS:.1f})" if p == 2.8 else ""))
 
 # %% [markdown]
 # ### R5. What sets the pace: three ceilings
@@ -572,14 +609,15 @@ for f in (1.0, 3.0, 10.0, 30.0, 100.0, 1000.0):
     for w in (WAVE, TOP):
         row += [M.periodic_mean(K, w, f), M.layer_rate(K, w, LAYER, f), np.sqrt(2 * f / LAYER.tau_supply)]
     CEIL[f] = row
-    print(f"{row[0]:7g} | {row[1]:20.2f}{row[2]:8.2f}{row[3]:12.2f}     |{row[4]:15.2f}{row[5]:8.2f}{row[6]:12.2f}")
+    if f in (1.0, 10.0, 100.0, 1000.0):
+        print(f"{row[0]:7g} | {row[1]:20.2f}{row[2]:8.2f}{row[3]:12.2f}     |{row[4]:15.2f}{row[5]:8.2f}{row[6]:12.2f}")
 ORD_LOW, ORD_HIGH = order(TOP, LAYER, 1.0, 3.0), order(TOP, LAYER, 30.0, 100.0)
 TOP_FAST, TOP_LEVEL = M.layer_fast(K, TOP, LAYER)[0], M.plateau(K, TOP)
-say("The layer rate cannot exceed three things, up to the small terms in the balance of *Validation*: the frequency $f$ (a site turns over about once per cycle at most), $\\sqrt{2f/\\tau_s}$ (what diffusion brings in when every "
-    "site uses $f$ molecules per second), and the well-mixed rate. The first two cross at $2/\\tau_s$ = <<b:.1f>> Hz. They are ceilings, not values. **At 1.0 eV**, where the surface is fast, the layer follows the two in turn: "
-    "order <<o1:.2f>> in $f$ from 1 to 3 Hz, <<o2:.2f>> from 30 to 100 Hz, and a fast limit of <<tf:.0f>> against <<tl:.0f>> 1/s well mixed. **At 0.6 eV** the second ceiling is no estimate: it allows <<c30:.1f>> at 30 Hz and "
-    "<<c100:.1f>> at 100 Hz where the layer gives <<l30:.1f>> and <<l100:.1f>>, because the surface itself is part of the limit above 10 Hz (well mixed <<m30:.1f>> and <<m100:.1f>>).",
-    b=BEND, o1=ORD_LOW, o2=ORD_HIGH, tf=TOP_FAST, tl=TOP_LEVEL, c30=CEIL[30.0][3], c100=CEIL[100.0][3], l30=CEIL[30.0][2], l100=CEIL[100.0][2], m30=CEIL[30.0][1], m100=CEIL[100.0][1])
+say("Up to small terms (see *Validation*) the layer rate cannot exceed three things: the frequency $f$ (a site turns over about once per cycle at most), $\\sqrt{2f/\\tau_s}$ (what diffusion brings in when every "
+    "site uses $f$ molecules per second), and the well-mixed rate. The first two cross at $2/\\tau_s$ = <<b:.1f>> Hz. **At 1.0 eV**, where the surface is fast, the layer follows the two in turn: "
+    "order <<o1:.2f>> in $f$ from 1 to 3 Hz, <<o2:.2f>> from 30 to 100 Hz, and a fast limit of <<tf:.0f>> against <<tl:.0f>> 1/s well mixed. **At 0.6 eV** the surface is part of the limit, "
+    "and the layer stays below the second ceiling.",
+    b=BEND, o1=ORD_LOW, o2=ORD_HIGH, tf=TOP_FAST, tl=TOP_LEVEL)
 
 
 # %%
@@ -591,13 +629,12 @@ def frozen_gap(layer, sigma=1.0, freqs=(1.0, 10.0, 100.0, 1000.0)):
 GAP = np.r_[frozen_gap(LAYER), frozen_gap(THIN)]
 GAP100 = frozen_gap(LAYER, 100.0, (10.0,))[0]
 USED = LAYER.sigma * THICK[1] / 20
-say("**A cheap estimate.** Take the exact periodic rate at a frozen gas composition and put it in a steady layer. From 1 to 1000 Hz and at both depths this is within 1 % of the full solve (here at most <<g:.2f>> %), because the "
-    "pores hold much more gas than half a period uses (at 10 Hz and 0.5 mm <<u:.3f>> of it). With a hundred times less gas per site the full solve at 10 Hz is <<h:.0f>> % below the estimate.", g=100 * abs(GAP).max(), u=USED, h=-100 * GAP100)
+say("**A cheap estimate.** The exact periodic rate at a frozen gas composition, put in a steady layer, is within 1 % of the full solve from 1 to 1000 Hz at both depths (here at most <<g:.2f>> %), because the "
+    "pores hold much more gas than half a period uses (<<u:.3f>> of it at 10 Hz and 0.5 mm). With a hundred times less gas per site the full solve at 10 Hz is <<h:.0f>> % below the estimate.", g=100 * abs(GAP).max(), u=USED, h=-100 * GAP100)
 flux_film = FAST * M.N_SITES * LAYER.depth
 say("**Limits, by hand.** A film of stagnant gas around a 3 mm particle (Sherwood number 2, bulk diffusivity <<d:T3>> m²/s) would need a difference in mole fraction of <<a:.1f>>, which is impossible; at a Sherwood number of 50 it is <<b:.2f>>. "
-    "So the layer numbers are upper limits. The fast limit releases <<q:.0f>> MW/m³; in a slab with 0.3 W/(m K) (chosen) the centre would be about <<t:.0f>> K warmer. One temperature is a simplification, not a result.",
-    d=DE_BULK, a=flux_film * 3e-3 / (2 * DE_BULK * LAYER.gas), b=flux_film * 3e-3 / (50 * DE_BULK * LAYER.gas), q=FAST * M.N_SITES * 20e3 / 1e6,
-    t=FAST * M.N_SITES * 20e3 * LAYER.depth**2 / 0.6)
+    "So the layer numbers are upper limits. With 0.3 W/(m K) (chosen) the centre would be about <<t:.0f>> K warmer.",
+    d=DE_BULK, a=flux_film * 3e-3 / (2 * DE_BULK * LAYER.gas), b=flux_film * 3e-3 / (50 * DE_BULK * LAYER.gas), t=FAST * M.N_SITES * 20e3 * LAYER.depth**2 / 0.6)
 
 # %%
 fig, (ax, bx) = plt.subplots(1, 2, figsize=(9.2, 3.7))
@@ -606,8 +643,8 @@ for c in CELLS:
 ax.axhspan(0.8 * N_RUN, 1.2 * N_RUN, color="0.88", zorder=0)
 ax.text(5.0, 2.6e5, "grey: within 20 % of $2\\times10^5$", fontsize=8.5)
 ax.annotate(f"{AMPS[ODD['column']]:g} eV", (ODD["log_f"] + 0.25, ODD["cycles"]), xytext=(8.7, 7.4e4), fontsize=8.5)
-ax.set(xlabel="$\\log_{10}$ of the frequency (Hz)", ylabel="cycles that give the printed rate", ylim=(3e4, 1e6),
-       title="24 entries of Table S1,\none run length")
+ax.set(xlabel="$\\log_{10}$ of the frequency (Hz)", ylabel="cycles that give the same part of the way", ylim=(3e4, 1e6),
+       title="A reading: cycles that give\n24 entries of Table S1")
 half = len(LAY10.t) // 2
 for i, lab, col in ((half - 1, "end of the strong half", "#1f4e8c"), (half + 8, "early in the weak half", "#c2571a"), (half + 20, "later in the weak half", "#e0a070"),
                     (len(LAY10.t) - 1, "end of the weak half", "#2a7f62")):
@@ -618,19 +655,18 @@ fig.tight_layout()
 plt.show()
 
 # %% [markdown]
-# *Left: colour runs from 0.1 eV (dark) to 1.0 eV (light). Right: B builds up towards the sealed side; A has to come in against it.*
+# *Left: colour runs from 0.1 eV (dark) to 1.0 eV (light).*
 #
-# **Related work on diffusion.** Canavan et al. (2025) leave transport out because "these diffusion and convection limitations are system specific". Herz
-# (2015, read by us as an abstract only) treated diffusion in a porous catalyst with a cycled gas feed and found that one number, diffusion with adsorption on
-# the sites, sets the best frequency. We found no calculation with a switched catalyst in the texts we could read.
+# **Related work on diffusion.** Canavan et al. (2025) leave transport out because "these diffusion and convection limitations are system specific". Dauenhauer
+# (2025, p. 16), on a catalyst driven by light, writes that accelerated rates "will potentially be limited by diffusion or convection in real particles". Herz
+# (2015, read by us as an abstract only) treated diffusion in a porous catalyst with a cycled gas feed. We found no calculation with a
+# switched catalyst in the texts we could read.
 #
 # ## Validation
 #
-# - **Grid against the closed form.** The pymrm layer at $10^6$ Hz on 20, 40 and 80 cells against the first integral, which shares no grid and no time step with it.
-# - **Time elements.** Twice as many of them.
-# - **Thin layer.** With a supply time near zero the pymrm solve must return the matrix exponentials (an identity of the limit).
-# - **A balance that needs no gas composition.** Over each half period the balance of B\* gives at most
-#   $1 + k_{2f,weak}/(2f) + k_{3f,strong}/(2f)$ turnovers per site per cycle.
+# The pymrm layer at $10^6$ Hz is set against the first integral, which shares no grid and no time step with it. With a supply time near
+# zero it must return the matrix exponentials (an identity of the limit). Last, over each half period the balance of B\* allows at most
+# $1 + k_{2f,weak}/(2f) + k_{3f,strong}/(2f)$ turnovers per site per cycle, whatever the gas.
 
 # %%
 def grid_study(tau_factor=1.0, reference=FAST, **options):
@@ -662,27 +698,20 @@ OWN = ceiling_ratio(CURVES.T, SCAN)
 MID = (LOG_F >= 0) & (LOG_F <= 2)
 PRINT = ceiling_ratio(TAB[MID], LOG_F[MID])
 OVER = [(AMPS[j], 10 ** LOG_F[MID][i]) for i, j in zip(*np.nonzero(PRINT > 1))]
-say("**Grid.** " + ", ".join(f"{v:.4f}" for v in GRID["values"]) + " 1/s on 20, 40, 80 cells; closed form <<f:.5f>>. Order against the closed form <<a:.3f>> and <<b:.3f>>, from the three grids alone <<s:.3f>> (window for all: 1.9 to 2.1). "
-    "Extrapolated from 40 and 80 cells the layer is within $10^{-4}$ of the closed form (here <<l:.1e>>). **Time.** At 1.0 eV and 30 Hz 24 elements per half period instead of 12 change the rate by less than $10^{-5}$ (here <<t:.1e>>). "
+say("**Grid.** " + ", ".join(f"{v:.4f}" for v in GRID["values"]) + " 1/s on 20, 40, 80 cells; closed form <<f:.5f>>. Order against the closed form <<a:.3f>> and <<b:.3f>>, from the three grids alone <<s:.3f>>. "
+    "Extrapolated, the layer is within $10^{-4}$ of it (here <<l:.1e>>). **Time.** At 1.0 eV and 30 Hz twice the time elements change the rate by less than $10^{-5}$ (here <<t:.1e>>). "
     "**Thin layer:** within $10^{-5}$ of the matrix exponentials (here <<h:.1e>>).", f=FAST, a=GRID["exact"][0], b=GRID["exact"][1], s=GRID["self"], l=GRID["limit"], t=TIME_GAP, h=thin_gap())
-say("**Balance.** Our periodic rates reach at most <<m:.3f>> of the ceiling over ten amplitudes and $10^{-4}$ to $10^{12}$ Hz. In Table S1, <<n:d>> of the 30 cells from 1 to 100 Hz lie above it, the largest at <<x:.1f>> times: "
-    + ", ".join(f"{a:.1f} eV at {f:.0f} Hz" for a, f in OVER) + ". Our rates differ by more than 10 % from <<q:d>> of the <<n:d>>. We have no explanation for them.", m=OWN.max(), n=len(OVER), x=PRINT.max(),
+say("**Balance.** Our periodic rates reach at most <<m:.3f>> of the ceiling over ten amplitudes and $10^{-4}$ to $10^{12}$ Hz. In Table S1, <<n:d>> of the 30 cells from 1 to 100 Hz lie above it, all at <<e:.1f>> eV or more, the largest at <<x:.1f>> times; "
+    "<<q:d>> of them are among the misses of R1. We have no explanation for them.", m=OWN.max(), n=len(OVER), e=min(a for a, _ in OVER), x=PRINT.max(),
     q=int((abs(R1["dev"][LOG_F[LOG_F <= 5] >= 0][:3][PRINT > 1]) > 0.1).sum()))
 
 # %% [markdown]
 # ### Claims and break table
 #
-# Every number of the opening, the README and the verdicts is registered below with its check. The break table then injects one
-# defect or one competing reading at a time and shows which claims fail. **The verdict rules were set with planning values known**, except
-# the 90 of 100 cells of R1, which was set before the SI was opened and is missed.
+# The break table injects one defect or one competing reading at a time and counts the claims that fail. **The verdict rules were set with
+# planning values known**, except the 90 of 100 cells of R1, set before the SI was opened and missed.
 
 # %%
-def run_half(x0=None):
-    """Frequency at which a run of 2e5 cycles reports half of the level rate (0.6 eV)."""
-    x0 = X_TOP if x0 is None else x0
-    return M.cycles_to_yield(K, WAVE, 1.0, 0.5 * LEVEL, x0)["cycles"]
-
-
 EX = dict(rate=5.0, n_sites=20.0, depth=1e-3, de=1e-7, temp=453.15, pressure=20.0)      # made-up numbers, see Reuse
 Q = {
     "level_cells": R1["level"], "all_cells": R1["all"], "level_low": R1["level_low"], "level_high": R1["level_high"],
@@ -691,15 +720,20 @@ Q = {
     "flat_spread": FLAT, "step_down": DOWN, "fast_limit_gap": FAST_GAP,
     "swing_low": CYC10["rate"][0], "swing_high": CYC10["rate"][1],
     "run_cells": near(RUN["cycles"], N_RUN), "run_n": len(CELLS), "run_median": float(np.median(RUN["cycles"])), "run_odd": ODD["cycles"],
-    "run_low": REST.min(), "run_high": REST.max(), "run_cells_002": near(RUN_LOW["cycles"], N_RUN), "run_cells_004": near(RUN_HIGH["cycles"], N_RUN),
+    "run_low": REST.min(), "run_high": REST.max(), "run_cells_002": near(STARTS[0.02]["cycles"], N_RUN), "run_cells_004": near(STARTS[0.04]["cycles"], N_RUN),
+    "run_cells_m005": near(STARTS[-0.05]["cycles"], N_RUN), "run_cells_005": near(STARTS[0.05]["cycles"], N_RUN),
+    "run06_low": AT06.min(), "run06_high": AT06.max(),
+    "rate_cells": near(PRINTED, N_RUN), "rate_never": len(NEVER), "rate_median": float(np.median(PRINTED)), "rate_low": FINITE.min(), "rate_high": FINITE.max(),
+    "level_cells_equal": LEV["equal"]["level"], "level_cells_fit": LEV["fit"]["level"],
+    "run_cells_equal": near(RUN_OTHER["equal"], N_RUN), "run_cells_fit": near(RUN_OTHER["fit"], N_RUN),
     "rival_time": best_time, "rival_drift": best_drift, "rival_flow": near(RUN_FIXED["cycles"], N_RUN),
-    "stop_cells": int(STOP_OK.sum()), "periodic_cells": PER_OK, "stop_1e7": STOP[1, 5], "stop_odd": STOP[2, 9],
-    "settle_1e7": SETTLE[7], "settle_1e5": SETTLE[5], "drift_1e7": AT["drift"], "f_half": N_RUN / run_half(),
+    "stop_cells": int(STOP_OK.sum()), "periodic_cells": PER_OK, "stop_1e7": STOP[1, 5],
+    "settle_1e7": SETTLE[7], "settle_1e5": SETTLE[5], "drift_1e7": AT["drift"],
     "layer_fast": FAST, "layer_10Hz": THICK[1], "share_10Hz": SHARE10, "gain_layer": ROWS4["base"]["gain"], "kept_layer": ROWS4["base"]["kept"],
     "kept_de3": ROWS4["De x 3"]["kept"], "kept_third": ROWS4["De / 3"]["kept"], "kept_sites": ROWS4["sites counted for 40 % pores"]["kept"],
     "kept_sphere": ROWS4["sphere of 3 mm"]["kept"], "gain_sphere": ROWS4["sphere of 3 mm"]["gain"], "kept_thin": ROWS4["depth 25 um"]["kept"],
     "depth_90_mm": 1e3 * L90, "phi_layer": LEVEL * LAYER.tau_supply, "phi_observed": PHI_OBS,
-    "kept58_low": AT58.min(), "kept58_high": AT58.max(), "kept07_low": AT07.min(), "phi90_low": PHI90.min(), "phi90_high": PHI90.max(),
+    "kept58_low": AT58.min(), "kept58_high": AT58.max(), "kept07_low": AT07.min(), "kept58_face30": FACE30, "kept58_up": MOVED[0.1], "kept58_down": MOVED[-0.1], "phi90_low": PHI90.min(), "phi90_high": PHI90.max(),
     "obs28_low": nine(2.8, observed=True).min(), "obs28_high": nine(2.8, observed=True).max(),
     "obs05_low": nine(0.5, observed=True).min(),
     "bend": BEND, "order_low": ORD_LOW, "order_high": ORD_HIGH, "frozen_gap": abs(GAP).max(),
@@ -721,16 +755,19 @@ SPEC = {
     "swing_low": V(1e-3), "swing_high": V(1e-3),
     "run_cells": ("bound", dict(min=18, basis=CH, note="of 24 within 20 % of 2e5; rule set with the values known")),
     "run_n": EXACT, "run_median": V(1e-3), "run_odd": V(1e-3), "run_low": V(1e-3), "run_high": V(1e-3),
-    "run_cells_002": EXACT, "run_cells_004": EXACT, "rival_time": EXACT, "rival_drift": EXACT, "rival_flow": EXACT,
-    "stop_cells": EXACT, "periodic_cells": EXACT, "stop_1e7": V(1e-3), "stop_odd": V(1e-3), "settle_1e7": V(1e-3), "settle_1e5": V(1e-3),
-    "drift_1e7": V(1e-3), "f_half": V(1e-3),
+    "run_cells_002": EXACT, "run_cells_004": EXACT, "run_cells_m005": EXACT, "run_cells_005": EXACT, "run06_low": V(1e-3), "run06_high": V(1e-3),
+    "rate_cells": EXACT, "rate_never": EXACT, "rate_median": V(1e-3), "rate_low": V(1e-3), "rate_high": V(1e-3),
+    "level_cells_equal": EXACT, "level_cells_fit": EXACT, "run_cells_equal": EXACT, "run_cells_fit": EXACT,
+    "rival_time": EXACT, "rival_drift": EXACT, "rival_flow": EXACT,
+    "stop_cells": EXACT, "periodic_cells": EXACT, "stop_1e7": V(1e-3), "settle_1e7": V(1e-3), "settle_1e5": V(1e-3),
+    "drift_1e7": V(1e-3),
     "layer_fast": V(1e-6), "layer_10Hz": V(1e-5), "share_10Hz": V(1e-5), "gain_layer": V(1e-5), "kept_layer": V(1e-5),
     "kept_de3": V(1e-5), "kept_third": V(1e-5), "kept_sites": V(1e-5), "kept_sphere": V(1e-4), "gain_sphere": V(1e-4), "kept_thin": V(1e-5),
     "depth_90_mm": V(1e-5), "phi_layer": V(1e-6), "phi_observed": V(1e-5),
     "kept58_low": ("bound", dict(min=0.45, basis=CH, note="nine cases at 5.8; rule set with the values known")),
     "kept58_high": ("bound", dict(max=0.55, basis=CH, note="the same, largest")),
     "kept07_low": ("bound", dict(min=0.90, basis=CH, note="nine cases at 0.7; rule set with the values known")),
-    "phi90_low": V(), "phi90_high": V(), "obs28_low": V(), "obs28_high": V(), "obs05_low": V(),
+    "kept58_face30": V(1e-5), "kept58_up": V(1e-5), "kept58_down": V(1e-5), "phi90_low": V(), "phi90_high": V(), "obs28_low": V(), "obs28_high": V(), "obs05_low": V(),
     "bend": V(1e-6),
     "order_low": ("bound", dict(min=0.95, max=1.01, basis=CH, note="1.0 eV, 1 to 3 Hz")),
     "order_high": ("bound", dict(min=0.45, max=0.55, basis=CH, note="1.0 eV, 30 to 100 Hz; square root")),
@@ -750,7 +787,8 @@ assert set(SPEC) == set(Q)
 for name, (kind, opt) in SPEC.items():
     value = int(Q[name]) if kind == "exact" else float(Q[name])
     getattr(claims, kind)(name, value, **opt)
-for literal, name in (("108", "gain_mixed"), ("2e5", "run_median"), ("1e7", "f_half"), ("10", "bend")):
+for literal, name in (("108", "gain_mixed"), ("2e5", "run_median"), ("1.8e5", "run06_low"), ("2.0e5", "run06_high"), ("21", "run_cells"), ("24", "run_n"),
+                      ("9", "rate_cells"), ("0.2564", "static_optimum")):
     claims.says(literal, name)
 assert 0.45 < Q["kept_layer"] < 0.55 and 0.60 < Q["share_10Hz"] < 2 / 3      # "about half", "almost two thirds"
 
@@ -759,9 +797,18 @@ def runs_row(**options):
     """The run-length claims under another reading."""
     cells, q = runs(**options)
     n = q["cycles"]
+    at06 = n[[AMPS[c["column"]] == 0.6 for c in cells]]
     odd = int(abs(np.log(n / N_RUN)).argmax())
     rest = np.delete(n, odd)
-    return {"run_cells": near(n, N_RUN), "run_median": np.median(n), "run_odd": n[odd], "run_low": rest.min(), "run_high": rest.max()}
+    return {"run_cells": near(n, N_RUN), "run_median": np.median(n), "run_odd": n[odd], "run_low": rest.min(), "run_high": rest.max(),
+            "run06_low": at06.min(), "run06_high": at06.max()}
+
+
+def rate_row(**options):
+    """The claims on the printed rates themselves under another reading."""
+    n = runs(**options)[1]["cycles"]
+    there = n[np.isfinite(n)]
+    return {"rate_cells": near(n, N_RUN), "rate_never": int(np.isinf(n).sum()), "rate_median": np.median(n), "rate_low": there.min(), "rate_high": there.max()}
 
 
 def text_kinetics():
@@ -799,6 +846,8 @@ def wrong_length(scale):
     """The group computed with a length ``scale`` times the true depth."""
     a, b, c, d = nine(5.8, scale), nine(0.7, scale), nine(2.8, scale, True), nine(0.5, scale, True)
     return {"kept58_low": a.min(), "kept58_high": a.max(), "kept07_low": b.min(), "phi90_low": PHI90.min() * scale**2,
+            "kept58_face30": M.part_kept(K, WAVE, 5.8 / scale**2, 0.3),
+            **{f"kept58_{n}": M.part_kept(K, M.Wave(WAVE.strong + s, WAVE.weak + s), 5.8 / scale**2) for n, s in (("up", 0.1), ("down", -0.1))},
             "phi90_high": PHI90.max() * scale**2, "obs28_low": c.min(), "obs28_high": c.max(), "obs05_low": d.min()}
 
 
@@ -816,7 +865,7 @@ def grid_row(**options):
 def shorter():
     """Runs of 1e5 cycles in place of 2e5."""
     v, ok = stopped(1e5, rtol=1e-6)
-    return {"stop_cells": int(ok.sum()), "stop_1e7": v[1, 5], "stop_odd": v[2, 9], "f_half": 1e5 / run_half(),
+    return {"stop_cells": int(ok.sum()), "stop_1e7": v[1, 5], 
             "drift_1e7": M.cycles_to_yield(K, WAVE, 1e7, v[1, 5], X_TOP)["drift"]}
 
 
@@ -841,24 +890,29 @@ def wide(limit=0.5):
     """Counts with "within 50 %" in place of 20 %."""
     t, d = (max(near(RUN[q], v, limit) for v in np.geomspace(RUN[q].min(), RUN[q].max(), 401)) for q in ("time", "drift"))
     return {"rival_time": t, "rival_drift": d, "rival_flow": near(RUN_FIXED["cycles"], N_RUN, limit),
-            "run_cells_002": near(RUN_LOW["cycles"], N_RUN, limit), "run_cells_004": near(RUN_HIGH["cycles"], N_RUN, limit)}
+            **{f"run_cells_{n}": near(STARTS[x]["cycles"], N_RUN, limit) for n, x in (("004", 0.04), ("m005", -0.05), ("005", 0.05))}}
 
 
 STUDIES = {
-    "surface enthalpy 0 at the base state (text, p. 6935)": text_kinetics,
-    "symmetric waves replaced by the pair with the highest level": lambda: {"symmetric_best": reading(K)["level"]},
-    "runs of 2e5 cycles in place of the periodic state": stopped_rates,
-    "rate constants at the mean binding energy, not their mean": lambda: {
+    "surface enthalpy 0 at the base state": text_kinetics,
+    "sensitivity: best pair, not symmetric": lambda: {"symmetric_best": reading(K)["level"]},
+    "stopped runs, not the periodic state": stopped_rates,
+    "rate constants at the mean energy": lambda: {
         "fast_limit_gap": abs(M.periodic_mean(K, WAVE, 1e11) / M.steady_rate(WAVE.mean_constants(K, of_energy=True)) - 1)},
-    "one fixed time of 0.2 s in place of a number of cycles": lambda: {
-        "run_cells": near(RUN["time"], 0.2), "run_cells_002": near(RUN_LOW["time"], 0.2)},
+    "one fixed time of 0.2 s": lambda: {
+        "run_cells": near(RUN["time"], 0.2), "run_cells_002": near(STARTS[0.02]["time"], 0.2)},
     "flow kept at its final value during the run": lambda: runs_row(fixed_flow=True),
+    "printed rates, not the part of the way": lambda: runs_row(on_rate=True),
+    "part of the way, not the printed rates": rate_row,
+    "sensitivity: runs start at 0.04 eV": lambda: {**runs_row(x0=0.04), **rate_row(x0=0.04, on_rate=True)},
+    "sensitivity: ends at equal rate (a), both 0.02 eV weaker": lambda: ends_row("equal", shift=-0.02),
+    "sensitivity: lines (b) fitted from 0.1 to 0.3 eV": lambda: ends_row("fit", window=(0.1, 0.3)),
     "entries beyond half of the way left out": fewer_cells,
     "within 50 % in place of within 20 %": wide,
     "runs of 1e5 cycles": shorter,
     "every depth 20 % larger": deeper,
     "depth for 80 % in place of 90 %": lambda: {"depth_90_mm": 1e3 * M.depth_kept(K, WAVE, LAYER, 0.8)},
-    "group with the radius of the sphere in place of its volume per surface": lambda: wrong_length(3.0),
+    "group with the radius of the sphere": lambda: wrong_length(3.0),
     "group with half the depth": lambda: wrong_length(0.5),
     "1 to 3 Hz with a tenth of the diffusivity": lambda: one_order("order_low", 0.1, 1.0, 3.0),
     "30 to 100 Hz without diffusion resistance": lambda: one_order("order_high", 1e6, 30.0, 100.0),
@@ -868,7 +922,7 @@ STUDIES = {
     "closed form only: supply time 0.01 % too long": lambda: grid_row(
         reference=M.layer_fast(K, WAVE, replace(LAYER, n_sites=1.0001 * LAYER.n_sites))[0]),
     "three time elements per half period": coarse_time,
-    "thin layer given a thousandth of the base supply time": lambda: {"thin_gap": thin_gap(1e-3)},
+    "thin layer: 1/1000 of the supply time": lambda: {"thin_gap": thin_gap(1e-3)},
     "ceiling without the surface step of the weak half": no_weak_term,
     "Jacobian of the surface rates 1 % too large": lambda: {"jacobian": jacobian_error(probe, 1.01)},
 }
@@ -876,31 +930,28 @@ claims.define_rows(list(STUDIES))
 BREAK = {}
 for row, study in STUDIES.items():
     BREAK[row] = [(name, v, claims.breaks(row, name, v)) for name, v in study().items()]
-print(f"{'injected defect or competing reading':<72} caught  examples (claim: value with the defect)")
+print(f"{'injected defect, competing reading or sensitivity':<72} claims failed")
 for row, hits in BREAK.items():
-    got = [(n, v) for n, v, c in hits if c]
-    print(f"{row:<72} {len(got):3d}/{len(hits):<3d} " + "; ".join(f"{n}: {v:.4g}" for n, v in got[:3]))
+    print(f"{row:<72} {sum(c for _, _, c in hits):3d}/{len(hits):<3d}")
 caught = {n for hits in BREAK.values() for n, _, c in hits if c}
 print(f"{len(caught)} of {len(Q)} claims are failed by at least one row; open: {', '.join(sorted(set(Q) - caught)) or 'none'}")
 
 # %% [markdown]
-# **What the page does not claim.** That a catalyst can be switched like this, or that 10 Hz is a general number. Why the printed
-# table falls: the stopped run is one reading that fits, and the paper says that its runs were settled. Why the level rates are a few per cent lower here.
-# That the level rate holds for every scaling relation or waveform. Anything on heat, film resistance, selectivity, the energy to switch or reaction beyond equilibrium.
+# **Not claimed.** That a catalyst can be switched like this; why the printed table falls, or why the level rates are a few per cent lower
+# here; that the level rate holds for every scaling relation or waveform; anything on heat, film resistance or the energy to switch.
 
 # %% [markdown]
 # ## What pymrm adds
 #
 # The porous layer of R4 and R5: `construct_grad` and `construct_div` on the depth axis of a space-time array, `NumJac` for the
-# switched surface, and one bounded `newton` solve that returns the periodic state directly, without marching through cycles. The time
-# matrix is a few lines of SciPy. R1 to R3, and the closed limits, need no pymrm operator; `find_roots` locates the crossings.
-# The paper has no transport in the pores; that the rate levels off was known (R2).
+# switched surface, and one bounded `newton` solve that returns the periodic state directly, without marching through cycles (Foley and
+# Razdan, 2021, solve a well-mixed non-linear surface in the same spirit, with Newton's method on the periodic condition). R1 to R3 and the closed limits need no pymrm operator; `find_roots` locates the crossings.
 
 # %% [markdown]
 # ## Reuse
 #
 # **1. Does diffusion keep up?** `supply_check` takes a cycle-averaged rate (well mixed, or observed on the layer with `observed=True`), the
-# sites per volume, depth, effective diffusivity, temperature and pressure. It returns the group and the part of the rate that is kept. The example has
+# sites per volume, depth, effective diffusivity, temperature and pressure. It returns the group and the part of the rate that is kept for fast switching. The example has
 # **made-up numbers**: 5 1/s well mixed, 20 mol sites/m³, 1 mm deep, $10^{-7}$ m²/s, 180 °C, 20 bar, switched at 50 Hz.
 
 # %%
@@ -916,46 +967,41 @@ back = M.supply_check(**{**EX, "rate": EX["rate"] * full_ex}, observed=True)
 say("Group <<g:.2f>>; kept with fast switching: <<a:.2f>> to <<b:.2f>>. A full pymrm solve with other kinetics at the same group keeps <<c:.2f>>. From the observed rate alone the function gives <<d:.2f>> to <<e:.2f>>. "
     "With slower switching the part kept is larger, up to the ceiling of <<h:.2f>> here.", g=ans["group"], a=ans["kept_fast"][0], b=ans["kept_fast"][1], c=full_ex, d=back["kept_fast"][0], e=back["kept_fast"][1], h=ans["kept_ceiling"])
 assert ans["kept_fast"][0] - 0.005 < full_ex < ans["kept_fast"][1] + 0.005
-print("slower switching, 0.5 mm layer: part kept by the full solve, between the smallest of the nine cases and the ceiling")
-for j, u in ((1, 0.6), (4, 1.0)):
+BETWEEN = []
+for j in (1, 4):                              # mixed rate and layer rate at 0.6 and at 1.0 eV
     for f, row in CEIL.items():
-        mixed, layer = row[j], row[j + 1]
-        q = M.supply_check(mixed, LAYER.n_sites, LAYER.depth, LAYER.de, LAYER.temp, LAYER.pressure, frequency=max(f, 10.0))
-        assert q["kept_fast"][0] - 1e-3 <= layer / mixed <= q["kept_ceiling"] + 1e-3
-        print(f"  {u:g} eV {f:6g} Hz: {layer / mixed:.3f} in {q['kept_fast'][0]:.3f} to {q['kept_ceiling']:.3f}")
-for bad in ({"depth": -1e-3}, {"rate": 0.0}):
-    try:
-        M.supply_check(**{**EX, **bad})
-    except ValueError as err:
-        print("refused:", err)
+        q = M.supply_check(row[j], LAYER.n_sites, LAYER.depth, LAYER.de, LAYER.temp, LAYER.pressure, frequency=max(f, 10.0))
+        BETWEEN.append(q["kept_fast"][0] - 1e-3 <= row[j + 1] / row[j] <= q["kept_ceiling"] + 1e-3)
+assert all(BETWEEN)
+print(f"slower switching: {sum(BETWEEN)} of {len(BETWEEN)} layer solves of R5 (1 to 1000 Hz) lie between the smallest of the nine cases and the ceiling")
 with warnings.catch_warnings(record=True) as seen:
     warnings.simplefilter("always")
-    M.supply_check(**{**EX, "depth": 2e-2, "temp": 700.0}, frequency=0.05)
+    M.supply_check(**{**EX, "depth": 2e-2}, frequency=0.05, face=0.3)
 print("warned: " + "; ".join(str(w.message) for w in seen))
 
 # %% [markdown]
-# The answer was tested for a slab with 1 % product at its face, 100 to 200 °C, groups from 0.05 to 140 and kinetics of this type with $\alpha$ from 0.4 to 1. For a sphere use volume
-# over outer surface as the depth; the table of R4 shows that it then keeps somewhat less. Pressure must be scaled with the diffusivity: bulk diffusion
-# makes $D_e c$ independent of pressure, and in narrow pores at low pressure it is not.
+# The answer holds for fast switching, the two end points with the highest level rate at the amplitude, little product at the face, and A
+# and B that adsorb equally fast; R4 shows what is kept otherwise. It was tested for a slab with 1 % product at its face, 100 to 200 °C,
+# groups from 0.05 to 140 and kinetics of this type with $\alpha$ from 0.4 to 1. For a sphere use volume over outer surface as the depth; it
+# then keeps somewhat less (R4).
 #
 # **2. Has a simulated periodic run settled?** Compare its mean with the exact periodic state at the same gas composition, `periodic_mean(kin, wave, f, y)`, which costs two
-# matrix exponentials. A small change per cycle is no proof when the cycles are short:
+# matrix exponentials. A small change per cycle is no proof when the cycles are short (R3):
 
 # %%
-print("0.6 eV, run started at the volcano top: cycles to come within 1 % of the level rate")
-for e in range(3, 9):
-    r = M.cycles_to_yield(K, WAVE, 10.0**e, 0.99 * LEVEL, X_TOP)
-    print(f"  1e{e} Hz: {r['cycles']:9.3g} cycles, {r['time']:.3f} s, change per cycle there {r['drift']:.1e}")
-print(f"  at 1e7 Hz after 2e5 cycles: change per cycle {AT['drift']:.1e}, reported rate {STOP[1, 5] / M.periodic_mean(K, WAVE, 1e7):.2f} of the periodic one")
+r3, r7 = (M.cycles_to_yield(K, WAVE, f, 0.99 * LEVEL, X_TOP) for f in (1e3, 1e7))
+print(f"to within 1 % of the level rate: {r3['time']:.3f} s at 1e3 Hz, {r7['time']:.3f} s at 1e7 Hz; change per cycle there {r3['drift']:.1e} and {r7['drift']:.1e}")
 
 # %% [markdown]
-# The time to settle is the same at every frequency here. So the number of cycles to wait grows in proportion to the frequency, and the change per cycle that is
-# small enough shrinks in proportion.
+# The time to settle is the same here at every frequency. So the number of cycles to wait grows in proportion to the frequency. That faster switching needs more cycles before a run repeats itself is also noted by
+# Foley and Razdan (2021, p. 26).
 #
-# **Related pages.** `C1.1` and `C1.8` (surface mechanisms), `B1.4` (the observed-rate criterion in a pellet), `B1.2` (other shapes), `J6.8` (diffusion inside a layer driven by
-# light), `I1.7` and `G1.11` (reactors in which the feed is switched, not the catalyst).
+# **Related pages.** `C1.1` and `C1.8` (surface mechanisms), `B1.4` (the observed-rate criterion), `B1.2` (other shapes), `J6.8` (diffusion in a
+# layer driven by light), `I1.7` and `G1.11` (switched feeds).
 #
-# **References.** Ardagh, Abdelrahman, Dauenhauer, ACS Catal. 9 (2019) 6929-6937, doi 10.1021/acscatal.9b01606. Foley, Razdan, iScience 27 (2024) 109543, doi 10.1016/j.isci.2024.109543. Canavan, Abdelrahman, Foley,
+# **References.** Ardagh, Abdelrahman, Dauenhauer, ACS Catal. 9 (2019) 6929-6937, doi 10.1021/acscatal.9b01606. Foley, Razdan, iScience 27 (2024) 109543, doi 10.1016/j.isci.2024.109543. Foley, Razdan,
+# Dynamic Catalysis Fundamentals: I. Fast calculation of limit cycles in dynamic catalysis, manuscript LLNL-JRNL-826507 (8 September 2021), read; posted on ChemRxiv,
+# doi 10.26434/chemrxiv-2021-10hk4, that version not compared. Dauenhauer, arXiv 2511.16701 (2025). Canavan, Abdelrahman, Foley,
 # Dauenhauer, ACS Catal. 15 (2025) 17024-17039, doi 10.1021/acscatal.5c03878 (accepted manuscript read). Herz, Ind. Eng. Chem. Res. 54 (2015) 4095-4102, doi 10.1021/ie503860w (abstract only).
 
 # %%

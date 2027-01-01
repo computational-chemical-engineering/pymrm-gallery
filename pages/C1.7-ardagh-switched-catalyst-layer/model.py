@@ -153,6 +153,28 @@ def best_wave(kin, amplitude, printed=True):
     return Wave(w + amplitude, w)
 
 
+def equal_rate_wave(kin, amplitude, window=None, shift=0.0):
+    """Wave of a given amplitude whose two ends lie at equal rate on straight lines through the sides of the volcano curve.
+
+    Parameters
+    ----------
+    window : (float, float), optional
+        Distances (eV) from the volcano top between which a line is fitted to log10 of the steady rate, on each
+        side. By default the exact straight sides are used: log10 of ``k2f`` (strong end) and of ``k3f`` (weak end).
+    shift : float
+        Moves both ends, eV.
+    """
+    if window is None:
+        x = np.array([0.0, 1.0])
+        rising, falling = (np.polyfit(x, np.log10([kin.constants(z)[j] for z in x]), 1) for j in (2, 4))
+    else:
+        top, away = static_optimum(kin)[0], np.linspace(*window, 31)
+        rising, falling = (np.polyfit(x, np.log10([static_tof(kin, z) for z in x]), 1)
+                           for x in (top - away, top + away))
+    weak = (falling[1] - rising[1] - rising[0] * amplitude) / (rising[0] - falling[0]) + shift
+    return Wave(float(weak + amplitude), float(weak))
+
+
 # --------------------------------------------------------------------------- well mixed, exact periodic state
 def _half(k, t, y, p=P_TOTAL):
     """Linear surface balance of one half period: ``A``, ``b``, ``P = int exp(A s) ds`` and the steady state."""
@@ -287,7 +309,7 @@ def stopped_run(kin, wave, f, cycles, x0=X_START, y=Y_OUT, rtol=1e-9):
 
 
 # codehealth: allow params -- kinetics, the printed table and the two limits of the selection
-def implied_runs(kin, waves, log_f, table, start, x0=None, fixed_flow=False, rise=4.5e-4, top=0.95):
+def implied_runs(kin, waves, log_f, table, start, x0=None, fixed_flow=False, on_rate=False, rise=4.5e-4, top=0.95):
     """Number of cycles after which a run gives each printed entry that lies part-way between start and level rate.
 
     An entry counts when it is printed at 1e5 Hz or faster, lies at least ``rise`` above ``start`` (the printed
@@ -301,9 +323,12 @@ def implied_runs(kin, waves, log_f, table, start, x0=None, fixed_flow=False, ris
     log_f, table : array_like
         Logarithm of the frequency (Hz) per row; printed turnover frequencies.
     x0 : float, optional
-        Binding energy of the start state (default: the volcano peak).
+        Binding energy of the start state (default: the volcano top).
     fixed_flow : bool
         Competing reading: the flow that belongs to the level rate, kept during the run.
+    on_rate : bool
+        Look up the printed rate itself instead of the part of the way. An entry at or above the computed level
+        rate is never reached: its ``cycles`` and ``time`` are infinite.
 
     Returns
     -------
@@ -322,8 +347,10 @@ def implied_runs(kin, waves, log_f, table, start, x0=None, fixed_flow=False, ris
             if fixed_flow:            # the start state at that flow holds less B and reports a little more
                 g = sites_pressure(kin) / P_TOTAL
                 low = reactor_start(kin, level * g / Y_OUT, x0)[0] / Y_OUT * level
-            run = cycles_to_yield(kin, wave, 10.0**log_f[i], low + phi * (level - low), x0,
-                                  flow_tof=level if fixed_flow else None)
+            asked = table[i, j] if on_rate else low + phi * (level - low)
+            run = {"cycles": np.inf, "time": np.inf, "drift": np.nan}
+            if asked < level:
+                run = cycles_to_yield(kin, wave, 10.0**log_f[i], asked, x0, flow_tof=level if fixed_flow else None)
             out.append({"column": j, "log_f": float(log_f[i]), "printed": float(table[i, j]), "phi": phi, **run})
     return out
 
@@ -619,11 +646,11 @@ def part_kept(kin, wave, phi, y_b=Y_OUT):
     return layer_quadrature(lambda y: q / (s - t * y), p / q, phi / mixed, y_b)[0] / mixed
 
 
-def part_kept_observed(kin, wave, phi_observed):
+def part_kept_observed(kin, wave, phi_observed, y_b=Y_OUT):
     """The same part, looked up with the group that holds the OBSERVED rate (the Weisz-Prater form)."""
-    miss = lambda ln_phi: np.exp(ln_phi) * part_kept(kin, wave, np.exp(ln_phi)) / phi_observed - 1
-    return part_kept(kin, wave, np.exp(brentq(miss, np.log(phi_observed),
-                                              np.log(2 * phi_observed + 1.2 * phi_observed**2), xtol=1e-12)))
+    miss = lambda ln_phi: np.exp(ln_phi) * part_kept(kin, wave, np.exp(ln_phi), y_b) / phi_observed - 1
+    top = 2 * phi_observed + 1.2 * phi_observed**2 / (1 - y_b)
+    return part_kept(kin, wave, np.exp(brentq(miss, np.log(phi_observed), np.log(top), xtol=1e-12)), y_b)
 
 
 def _need_positive(**values):
@@ -633,8 +660,11 @@ def _need_positive(**values):
 
 
 # codehealth: allow params -- the measured quantities of one layer, each with its own unit
-def supply_check(rate, n_sites, depth, de, temp, pressure, observed=False, frequency=None, porosity=0.4):
+def supply_check(rate, n_sites, depth, de, temp, pressure, observed=False, frequency=None, porosity=0.4, face=Y_OUT):
     """Does diffusion keep up with a switched catalyst in a slab? An estimate from a cycle-averaged rate.
+
+    It holds for fast switching, a wave with the best end points for its amplitude, little product at the open
+    face, and A and B adsorbing equally fast.
 
     Parameters
     ----------
@@ -646,6 +676,8 @@ def supply_check(rate, n_sites, depth, de, temp, pressure, observed=False, frequ
         temperature (K) and total pressure (bar).
     frequency, porosity : float
         With a frequency (Hz) the gas in the pores is checked too: it must hold much more than half a period uses.
+    face : float
+        Mole fraction of the product at the open face, used in the estimate; a warning above 0.05.
 
     Returns
     -------
@@ -658,6 +690,10 @@ def supply_check(rate, n_sites, depth, de, temp, pressure, observed=False, frequ
                    frequency=1.0 if frequency is None else frequency)
     if not 0 < porosity < 1:
         raise ValueError("porosity must lie between 0 and 1")
+    if not 0 <= face < 0.9:
+        raise ValueError("face must lie between 0 and 0.9")
+    if face > 0.05:
+        warnings.warn(f"product fraction {face:g} at the face: the part kept was tested at 0.01 only", stacklevel=2)
     layer = LayerData(depth, de, porosity, n_sites, temp, pressure)
     group = rate * layer.tau_supply
     if group > (50.0 if observed else 5000.0):
@@ -667,7 +703,7 @@ def supply_check(rate, n_sites, depth, de, temp, pressure, observed=False, frequ
     if abs(temp - 423.15) > 50:
         warnings.warn("the part kept was tested from 100 to 200 C only", stacklevel=2)
     look = part_kept_observed if observed else part_kept
-    kept = [look(Kinetics(alpha=a), best_wave(Kinetics(alpha=a), u), group) for a, u in NINE_CASES]
+    kept = [look(Kinetics(alpha=a), best_wave(Kinetics(alpha=a), u), group, face) for a, u in NINE_CASES]
     ceiling = min(1.0, 2 / group if observed else np.sqrt(2 / group))
     if frequency is not None:
         used = layer.sigma * rate * (1.0 if observed else min(kept)) / (2 * frequency)

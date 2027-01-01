@@ -32,6 +32,15 @@ consulted:
     container: "iScience 27, 109543"
     doi: 10.1016/j.isci.2024.109543
     note: "Main text read, its supporting information not. Constant rate at high frequency, time-averaged rate constants."
+  - authors: ["Foley, B. L.", "Razdan, N. K."]
+    year: 2021
+    container: "manuscript LLNL-JRNL-826507 (8 September 2021)"
+    doi: 10.26434/chemrxiv-2021-10hk4
+    note: "Manuscript read; the version posted on ChemRxiv under this doi not compared. Periodic state of a square wave by linear algebra, averaged rate constants."
+  - authors: ["Dauenhauer, P. J."]
+    year: 2025
+    container: "arXiv 2511.16701"
+    note: "One remark on diffusion and convection in real particles (p. 16)."
   - authors: ["Canavan, J. R.", "Abdelrahman, O. A.", "Foley, B. L.", "Dauenhauer, P. J."]
     year: 2025
     container: "ACS Catalysis 15, 17024-17039"
@@ -44,7 +53,7 @@ consulted:
     note: "Read as an abstract only. Diffusion in a porous catalyst with a cycled gas feed."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 65
+runtime_seconds: 68
 datasets:
   - ardagh-2019-table-s1.csv
   - check_values.csv
@@ -61,12 +70,14 @@ adds: >
   surface and one bounded newton solve for the periodic state. The well-mixed results and the closed limits are NumPy and SciPy.
 
 agreement: >
-  The printed level rates (1e3 to 1e5 Hz) come back within 10 %; over all rows up to 1e5 Hz the chosen rule is missed. The fall
-  at the highest frequencies is not in the periodic solution; runs that stop after one common number of cycles give it at most
-  of the cells that can tell. The values are printed on the page and checked by CI.
+  With our end points the printed level rates (1e3 to 1e5 Hz) come back within 10 %; over all rows up to 1e5 Hz the chosen rule is
+  missed. The fall at the highest frequencies is not in the periodic solution, and we do not know why the two differ. One reading,
+  for the table only: runs that stop after one common number of cycles give it at most of the cells that can tell, on the part of the
+  way from start to level. The values are printed on the page and checked by CI.
 
 caveats: >
   The paper states that its averages were taken after the oscillation had become stable and does not print the number of cycles
-  behind the table, so the run length is a reading. End points of the wave other than at 0.6 eV, the effective diffusivity, the porosity
-  and the depth are chosen. The layer has no film, one temperature, equimolar counter-diffusion, and takes the printed catalyst
+  behind the table, so the run length is a reading. The end points of the wave are chosen by us except at 0.6 eV: the
+  paper takes two ends "of equal rate" (p. 6933) on "extrapolated linear fits" (p. 6935) and prints neither the fits nor the ends
+  used for the table. The effective diffusivity, the porosity and the depth are chosen. The layer has no film, one temperature, equimolar counter-diffusion, and takes the printed catalyst
   density as that of the porous pellet.

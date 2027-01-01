@@ -55,8 +55,27 @@ def test_supply_check():
             M.supply_check(**{**ok, name: -1.0})
     with pytest.warns(UserWarning, match="outside the tested range"):
         M.supply_check(**{**ok, "depth": 0.02})
+    with pytest.warns(UserWarning, match="product fraction"):
+        assert M.supply_check(**ok, face=0.3)["kept_fast"][1] < high
+    with pytest.raises(ValueError, match="face"):
+        M.supply_check(**ok, face=1.2)
     with pytest.raises(ValueError, match="without reactant"):
         M.supply_check(**{**ok, "depth": 0.2})
+
+
+def test_equal_rate_wave():
+    """Equal rate constants at the two ends, and the amplitude asked for."""
+    wave = M.equal_rate_wave(M.BASE, 0.6)
+    strong, weak = wave.constants(M.BASE)
+    assert np.isclose(strong[2], weak[4], rtol=1e-9) and np.isclose(wave.strong - wave.weak, 0.6)
+
+
+def test_entry_above_level_is_never_reached():
+    """A printed rate above the level rate gets an infinite number of cycles on the printed-rate count."""
+    level = M.plateau(M.BASE, M.Wave())
+    table = np.array([[1.1 * level], [1.01 * level]])
+    run = M.implied_runs(M.BASE, [M.Wave()], [3.0, 5.0], table, 0.2609, on_rate=True)
+    assert len(run) == 1 and np.isinf(run[0]["cycles"])
 
 
 def test_stored_claim():

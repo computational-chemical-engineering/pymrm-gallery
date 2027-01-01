@@ -131,6 +131,63 @@
       "kind": "exact",
       "value": 13
     },
+    "run_cells_m005": {
+      "kind": "exact",
+      "value": 6
+    },
+    "run_cells_005": {
+      "kind": "exact",
+      "value": 10
+    },
+    "run06_low": {
+      "kind": "value",
+      "value": 179830.0922946064,
+      "rtol": 0.001
+    },
+    "run06_high": {
+      "kind": "value",
+      "value": 198358.8794339467,
+      "rtol": 0.001
+    },
+    "rate_cells": {
+      "kind": "exact",
+      "value": 9
+    },
+    "rate_never": {
+      "kind": "exact",
+      "value": 1
+    },
+    "rate_median": {
+      "kind": "value",
+      "value": 251899.97210685126,
+      "rtol": 0.001
+    },
+    "rate_low": {
+      "kind": "value",
+      "value": 87972.15485998243,
+      "rtol": 0.001
+    },
+    "rate_high": {
+      "kind": "value",
+      "value": 1306382.253550689,
+      "rtol": 0.001
+    },
+    "level_cells_equal": {
+      "kind": "exact",
+      "value": 1
+    },
+    "level_cells_fit": {
+      "kind": "exact",
+      "value": 24
+    },
+    "run_cells_equal": {
+      "kind": "exact",
+      "value": 5
+    },
+    "run_cells_fit": {
+      "kind": "exact",
+      "value": 20
+    },
     "rival_time": {
       "kind": "exact",
       "value": 5
@@ -156,11 +213,6 @@
       "value": 3.1064944159361403,
       "rtol": 0.001
     },
-    "stop_odd": {
-      "kind": "value",
-      "value": 593.4801601909353,
-      "rtol": 0.001
-    },
     "settle_1e7": {
       "kind": "value",
       "value": 757098.1651515572,
@@ -174,11 +226,6 @@
     "drift_1e7": {
       "kind": "value",
       "value": 5.7960130062430265e-06,
-      "rtol": 0.001
-    },
-    "f_half": {
-      "kind": "value",
-      "value": 7542643.473491117,
       "rtol": 0.001
     },
     "layer_fast": {
@@ -272,6 +319,21 @@
       "basis": "chosen",
       "note": "nine cases at 0.7; rule set with the values known"
     },
+    "kept58_face30": {
+      "kind": "value",
+      "value": 0.3957174327599792,
+      "rtol": 1e-05
+    },
+    "kept58_up": {
+      "kind": "value",
+      "value": 0.4102475861297047,
+      "rtol": 1e-05
+    },
+    "kept58_down": {
+      "kind": "value",
+      "value": 0.5717374496884763,
+      "rtol": 1e-05
+    },
     "phi90_low": {
       "kind": "value",
       "value": 0.7438901168538891,
@@ -284,7 +346,7 @@
     },
     "obs28_low": {
       "kind": "value",
-      "value": 0.4613021499805007,
+      "value": 0.46130214998050073,
       "rtol": 0.0001
     },
     "obs28_high": {
@@ -404,91 +466,153 @@
     "run_median": [
       "2e5"
     ],
-    "f_half": [
-      "1e7"
+    "run06_low": [
+      "1.8e5"
     ],
-    "bend": [
-      "10"
+    "run06_high": [
+      "2.0e5"
+    ],
+    "run_cells": [
+      "21"
+    ],
+    "run_n": [
+      "24"
+    ],
+    "rate_cells": [
+      "9"
+    ],
+    "static_optimum": [
+      "0.2564"
     ]
   },
   "breaks": {
     "level_cells": [
-      "surface enthalpy 0 at the base state (text, p. 6935)"
+      "surface enthalpy 0 at the base state"
     ],
     "all_cells": [
-      "surface enthalpy 0 at the base state (text, p. 6935)"
+      "surface enthalpy 0 at the base state"
     ],
     "level_low": [
-      "surface enthalpy 0 at the base state (text, p. 6935)"
+      "surface enthalpy 0 at the base state"
     ],
     "level_high": [
-      "surface enthalpy 0 at the base state (text, p. 6935)"
+      "surface enthalpy 0 at the base state"
     ],
     "five_rates": [
-      "surface enthalpy 0 at the base state (text, p. 6935)"
+      "surface enthalpy 0 at the base state"
     ],
     "static_optimum": [
-      "surface enthalpy 0 at the base state (text, p. 6935)"
+      "surface enthalpy 0 at the base state"
     ],
     "level_rate": [
-      "surface enthalpy 0 at the base state (text, p. 6935)"
+      "surface enthalpy 0 at the base state"
     ],
     "gain_mixed": [
-      "surface enthalpy 0 at the base state (text, p. 6935)"
+      "surface enthalpy 0 at the base state"
     ],
     "settle_1e7": [
-      "surface enthalpy 0 at the base state (text, p. 6935)"
+      "surface enthalpy 0 at the base state"
     ],
     "settle_1e5": [
-      "surface enthalpy 0 at the base state (text, p. 6935)"
+      "surface enthalpy 0 at the base state"
     ],
     "f_even": [
-      "surface enthalpy 0 at the base state (text, p. 6935)"
+      "surface enthalpy 0 at the base state"
     ],
     "swing_low": [
-      "surface enthalpy 0 at the base state (text, p. 6935)"
+      "surface enthalpy 0 at the base state"
     ],
     "swing_high": [
-      "surface enthalpy 0 at the base state (text, p. 6935)"
+      "surface enthalpy 0 at the base state"
     ],
     "phi_layer": [
-      "surface enthalpy 0 at the base state (text, p. 6935)",
+      "surface enthalpy 0 at the base state",
       "every depth 20 % larger"
     ],
     "symmetric_best": [
-      "symmetric waves replaced by the pair with the highest level"
+      "sensitivity: best pair, not symmetric"
     ],
     "periodic_cells": [
-      "runs of 2e5 cycles in place of the periodic state"
+      "stopped runs, not the periodic state"
     ],
     "flat_spread": [
-      "runs of 2e5 cycles in place of the periodic state"
+      "stopped runs, not the periodic state"
     ],
     "step_down": [
-      "runs of 2e5 cycles in place of the periodic state"
+      "stopped runs, not the periodic state"
     ],
     "fast_limit_gap": [
-      "runs of 2e5 cycles in place of the periodic state",
-      "rate constants at the mean binding energy, not their mean"
+      "stopped runs, not the periodic state",
+      "rate constants at the mean energy"
     ],
     "run_cells": [
-      "one fixed time of 0.2 s in place of a number of cycles",
-      "flow kept at its final value during the run"
+      "one fixed time of 0.2 s",
+      "flow kept at its final value during the run",
+      "printed rates, not the part of the way",
+      "sensitivity: runs start at 0.04 eV"
     ],
     "run_cells_002": [
-      "one fixed time of 0.2 s in place of a number of cycles"
+      "one fixed time of 0.2 s"
     ],
     "run_median": [
-      "flow kept at its final value during the run"
+      "flow kept at its final value during the run",
+      "printed rates, not the part of the way",
+      "sensitivity: runs start at 0.04 eV"
     ],
     "run_odd": [
-      "flow kept at its final value during the run"
+      "flow kept at its final value during the run",
+      "sensitivity: runs start at 0.04 eV"
     ],
     "run_low": [
-      "flow kept at its final value during the run"
+      "flow kept at its final value during the run",
+      "printed rates, not the part of the way",
+      "sensitivity: runs start at 0.04 eV"
     ],
     "run_high": [
-      "flow kept at its final value during the run"
+      "flow kept at its final value during the run",
+      "printed rates, not the part of the way",
+      "sensitivity: runs start at 0.04 eV"
+    ],
+    "run06_low": [
+      "flow kept at its final value during the run",
+      "printed rates, not the part of the way",
+      "sensitivity: runs start at 0.04 eV"
+    ],
+    "run06_high": [
+      "flow kept at its final value during the run",
+      "printed rates, not the part of the way",
+      "sensitivity: runs start at 0.04 eV"
+    ],
+    "rate_cells": [
+      "part of the way, not the printed rates",
+      "sensitivity: runs start at 0.04 eV"
+    ],
+    "rate_never": [
+      "part of the way, not the printed rates"
+    ],
+    "rate_median": [
+      "part of the way, not the printed rates",
+      "sensitivity: runs start at 0.04 eV"
+    ],
+    "rate_low": [
+      "part of the way, not the printed rates",
+      "sensitivity: runs start at 0.04 eV"
+    ],
+    "rate_high": [
+      "part of the way, not the printed rates",
+      "sensitivity: runs start at 0.04 eV"
+    ],
+    "level_cells_equal": [
+      "sensitivity: ends at equal rate (a), both 0.02 eV weaker"
+    ],
+    "run_cells_equal": [
+      "sensitivity: ends at equal rate (a), both 0.02 eV weaker"
+    ],
+    "level_cells_fit": [
+      "sensitivity: lines (b) fitted from 0.1 to 0.3 eV"
+    ],
+    "run_cells_fit": [
+      "sensitivity: lines (b) fitted from 0.1 to 0.3 eV"
     ],
     "run_n": [
       "entries beyond half of the way left out"
@@ -505,16 +629,16 @@
     "run_cells_004": [
       "within 50 % in place of within 20 %"
     ],
+    "run_cells_m005": [
+      "within 50 % in place of within 20 %"
+    ],
+    "run_cells_005": [
+      "within 50 % in place of within 20 %"
+    ],
     "stop_cells": [
       "runs of 1e5 cycles"
     ],
     "stop_1e7": [
-      "runs of 1e5 cycles"
-    ],
-    "stop_odd": [
-      "runs of 1e5 cycles"
-    ],
-    "f_half": [
       "runs of 1e5 cycles"
     ],
     "drift_1e7": [
@@ -572,29 +696,41 @@
       "group with half the depth"
     ],
     "kept58_high": [
-      "group with the radius of the sphere in place of its volume per surface"
+      "group with the radius of the sphere"
     ],
     "kept07_low": [
       "group with half the depth"
     ],
     "phi90_low": [
-      "group with the radius of the sphere in place of its volume per surface",
+      "group with the radius of the sphere",
+      "group with half the depth"
+    ],
+    "kept58_face30": [
+      "group with the radius of the sphere",
+      "group with half the depth"
+    ],
+    "kept58_up": [
+      "group with the radius of the sphere",
+      "group with half the depth"
+    ],
+    "kept58_down": [
+      "group with the radius of the sphere",
       "group with half the depth"
     ],
     "phi90_high": [
-      "group with the radius of the sphere in place of its volume per surface",
+      "group with the radius of the sphere",
       "group with half the depth"
     ],
     "obs28_low": [
-      "group with the radius of the sphere in place of its volume per surface",
+      "group with the radius of the sphere",
       "group with half the depth"
     ],
     "obs28_high": [
-      "group with the radius of the sphere in place of its volume per surface",
+      "group with the radius of the sphere",
       "group with half the depth"
     ],
     "obs05_low": [
-      "group with the radius of the sphere in place of its volume per surface",
+      "group with the radius of the sphere",
       "group with half the depth"
     ],
     "order_low": [
@@ -621,7 +757,7 @@
       "three time elements per half period"
     ],
     "thin_gap": [
-      "thin layer given a thousandth of the base supply time"
+      "thin layer: 1/1000 of the supply time"
     ],
     "balance_ratio": [
       "ceiling without the surface step of the weak half"
@@ -637,7 +773,12 @@
     ]
   },
   "rows": {
-    "defined": 23,
-    "recorded": 23
+    "defined": 28,
+    "recorded": 28
+  },
+  "rows_nan": {
+    "run_odd": [
+      "printed rates, not the part of the way"
+    ]
   }
 }
