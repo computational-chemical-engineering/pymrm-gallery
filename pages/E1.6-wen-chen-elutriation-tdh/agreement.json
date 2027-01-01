@@ -605,6 +605,13 @@
       "basis": "chosen",
       "note": "printed 14.0 lower corner over the supremum; holds for every state in the range of applicability and any U_ts law"
     },
+    "t2_seven_max_dev_pct": {
+      "kind": "bound",
+      "value": 11.771025289142301,
+      "max": 12.0,
+      "basis": "chosen",
+      "note": "largest |E/printed - 1| over the seven entries other than the 14.0, at the printed sizes, both gases; verdict threshold fixed before the run (CHOSEN)"
+    },
     "t2_dev_ratio_122_099": {
       "kind": "bound",
       "value": 1.704615608641208,
@@ -1437,6 +1444,15 @@
       "eq 14 exponent -1.0",
       "Table 2 cal(30 um, 1.22 m/s) read 9.40",
       "D_c 0.52 m in the supremum"
+    ],
+    "t2_seven_max_dev_pct": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "alternative gas density 1.30 kg/m3",
+      "eq 14 exponent -2.5"
     ],
     "t2_dev_ratio_122_099": [
       "exp entries of 63.5 and 89.5 um exchanged between the blocks",

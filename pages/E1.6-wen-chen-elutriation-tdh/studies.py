@@ -302,6 +302,14 @@ def r2_table2(PR, cfg=C0):
             out[f"t2_eps_{tag}"], out[f"t2_rep_{tag}"] = r["eps"], r["rep"]
             eps.append(r["eps"])
     out["t2_eps_min"], out["t2_eps_max"] = min(eps), max(eps)
+    # the seven entries other than the 14.0 at 30 um and 1.22 m/s, at the printed sizes, for both gases
+    dev7 = []
+    for g_ in ("chosen", "alt"):
+        sg = state(pr, cfg, g_)
+        for (u, i), v in T2.items():
+            if (u, i) != ("1.22", 0):
+                dev7.append(abs(M.E_of(M.num(v[0]) * 1e-6, float(u), sg) / cal[(u, i)] - 1.0))
+    out["t2_seven_max_dev_pct"] = 100.0 * max(dev7)
     out["t2_E655_literal_0p99"] = M.E_of(M.num(d1) * 1e-6, 0.99, st)
     out["t2_ratio_455_30_model_0p99"] = M.E_of(dps[1], 0.99, st) / M.E_of(dps[0], 0.99, st)
     out["t2_ratio_455_30_printed_0p99"] = cal[("0.99", 1)] / cal[("0.99", 0)]
