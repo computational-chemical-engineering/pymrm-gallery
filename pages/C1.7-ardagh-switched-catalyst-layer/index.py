@@ -26,17 +26,18 @@
 #
 # **Catalog ID:** `C1.7` · **Structures:** `S4`, `S1` · **Tier:** T1
 #
-# **A catalyst whose hold on its molecules (the binding energy) is switched to and fro can beat the best steady catalyst: in the
-# well-mixed model of Ardagh et al. (2019), with a square wave of 0.6 eV, it makes 108 times as much product per site. In our periodic
-# solution of their equations that rate stays level however fast the switching gets; their table shows a fall above $10^6$ Hz, and we
-# do not know why the two differ. In a porous catalyst the reactant must also diffuse in: in the layer of 0.5 mm computed here about
+# **A catalyst whose hold on its molecules (the binding energy) is switched to and fro fast enough can beat the best steady catalyst: in
+# the well-mixed model of Ardagh et al. (2019), a square wave of 0.6 eV at 1000 Hz or faster makes 108 times as much product per site, and
+# one slower than 0.21 Hz makes less than the steady catalyst. In our periodic solution of their equations the high rate stays level however much
+# faster the switching gets; their table shows a fall above $10^6$ Hz, and we do not know why the two differ. In a porous catalyst the reactant must also diffuse in: in the layer of 0.5 mm computed here about
 # half of the gain is left, and switching at 10 Hz already gives almost two thirds of what faster switching can give. For fast
 # switching, the part that is left can be estimated with the usual test for diffusion in a catalyst pellet, with the cycle-averaged
 # rate in it.**
 #
 # One reading of the fall: most of it comes back when a run of the same equations is stopped after about
 # $2\times10^5$ cycles. At 0.6 eV the three cells that can tell give 1.8 to $2.0\times10^5$. Over all amplitudes (end points chosen by us except at 0.6 eV) 21 of 24 cells lie
-# within 20 % of $2\times10^5$ when the part of the way from start to level is compared, 9 when the printed rate itself is. We
+# within 20 % of $2\times10^5$ when the part of the way from start to level is compared, 9 when the printed rate itself is.
+# With other start states or other end points the first count runs from 5 to 23 (R3). We
 # tested this on the table only, and it is not a known cause: the paper states that its averages were taken after the
 # oscillation had become stable (pp. 6933 and 6935), and it does not print the number of cycles behind the table.
 #
@@ -193,12 +194,12 @@ print("free choice against the printed 0.6 eV pair: " + "{0.weak:+.3f} to {0.str
 # Table S1 of the SI (p. S24): the cycle-averaged turnover frequency at 15 frequencies and 11 amplitudes. These are **simulated
 # values of the authors, not measurements**. The paper's figures show more runs of the same kind (Figs. 3B, 4B, 4D, 4F, 5D and SI
 # Figs. S2 to S9); they are not used in any score here. The heat map of Fig. 3D is made from the data of this table, as the paper
-# says (p. 6935). Its colours agree with the table from $10^3$ to $10^6$ Hz within about a third (from 0.4 eV), but not at the two
-# ends: at $10^8$ Hz we read from the colours about 7 1/s at 0.6 eV and 60 1/s at 0.8 eV, where the table prints 0.2700 and 0.4478
+# says (p. 6935). Its colours agree with the table from $10^3$ to $10^6$ Hz within about a third (from 0.4 eV), but not at slower or
+# faster switching: at 1 Hz and 0.6 eV we read about 6 1/s, where the table prints 1.001, and at $10^8$ Hz we read from the colours about 7 1/s at 0.6 eV and 60 1/s at 0.8 eV, where the table prints 0.2700 and 0.4478
 # (Fig. 3B has the table's value at 0.6 eV). The paper says that the map is a fit through the tabulated points (p. 6935). We do not
 # know why the two differ, and the number of cycles in R3 was tested on the table only. For the 0.6 eV wave Fig. 3B and Table S1 also
-# differ at some frequencies: we read about 2.7, 11.4 and 3.8 1/s at 1, 10 and $10^7$ Hz (to about 2 %), where the table prints
-# 1.001, 8.030 and 3.078.
+# differ at some frequencies: we read about 0.23, 2.7, 11.4 and 3.8 1/s at 0.1, 1, 10 and $10^7$ Hz, where the table prints
+# 0.1695, 1.001, 8.030 and 3.078.
 
 # %%
 table = load_data("ardagh-2019-table-s1.csv", page=PAGE)
@@ -251,7 +252,8 @@ print("waves symmetric about a fixed point, level rates within 10 %: "
 
 # %% [markdown]
 # The columns are the volcano top (nan: none within 0.5 eV of zero) and the level rate at 0.6 eV (Table S1), then the level rates at
-# $\alpha = 1$ for 0.6, 1.0 and 1.5 eV (p. 6933), all with the same end points. The symmetric waves are
+# $\alpha = 1$ for 0.6, 1.0 and 1.5 eV (p. 6933), with $-0.10$ to $+0.50$, $-0.25$ to $+0.75$ and $-0.42$ to $+1.08$ eV
+# (the last is the wave of the SI listing, p. S6; the others are our choice at $\alpha = 1$). The symmetric waves are
 # scored because p. 6935 says that the heat map data were obtained for symmetric waves around the volcano top, and also for
 # asymmetric ones.
 #
@@ -365,7 +367,7 @@ say("At 0.6 eV the exact periodic rate is <<a:.2f>> 1/s at $10^3$ Hz and <<b:.2f
 # ### R3. A reading: one number of cycles gives most of the printed fall
 #
 # Start the reactor with the unswitched catalyst at the volcano top, switch, and stop after a number of cycles; each run has one
-# constant flow, set so that the outlet holds 1 % B when it stops. How many cycles give each printed entry? Our start and level rates differ by a few per cent from the
+# constant flow, set so that the outlet holds 1 % B when it stops (the paper reports rates with the oscillation "centered on 1.0% yield of B", p. 6935). How many cycles give each printed entry? Our start and level rates differ by a few per cent from the
 # printed ones (at the start 0.2564 against 0.2609 1/s), which counts heavily for entries close to the start. So we do not compare
 # the rates themselves but the part of the way from the start rate to the level rate, theirs on their scale and ours on ours. An entry
 # can tell only when it lies part-way: at least 0.0005 1/s above the start rate and at most 95 % of the way. That leaves 24 of the 60
@@ -417,8 +419,8 @@ say("**<<n:d>> of <<m:d>> cells give a number within 20 % of $2\\times10^5$** (m
 say("**Rivals on the same cells.** One fixed time of running brings at most <<tn:d>> cells within 20 % of one value, one fixed change of the reported rate per cycle at most <<dn:d>>, "
     "and one number of cycles with the flow set for 1 % B at the level rate (so that the outlet holds less when the run stops) brings <<fn:d>> cells near $2\\times10^5$.", tn=best_time, dn=best_drift, fn=near(RUN_FIXED["cycles"], N_RUN))
 say("**The start state is a reading too.** The paper says of its symmetric waves that the data were obtained \"starting at the volcano peak (ΔBE ≈ −0.05 to +0.05 eV) and oscillating the same amplitude in each direction (from 0 to 0.75 eV)\" (p. 6935); this can mean the start of the run or the middle of the wave. The SI listings start at 0.04 eV (square wave, p. S6) and at "
-    "0.02 eV (sine wave, p. S11). The count above is for our volcano top, <<x0:.4f>> eV. Starting at 0.02 eV gives <<a:d>> of 24 within 20 %, at 0.04 eV <<b:d>>, and at the ends of the printed range, −0.05 and +0.05 eV, <<c:d>> and <<d:d>>.",
-    x0=X_TOP, **{k: near(STARTS[x]["cycles"], N_RUN) for k, x in (("a", 0.02), ("b", 0.04), ("c", -0.05), ("d", 0.05))})
+    "0.02 eV (sine wave, p. S11). In Fig. 3C (p. 6932) the runs, up to 1000 Hz, start from about 0.28 1/s as we read it; our steady rate is <<s0:.3f>> 1/s at the volcano top, <<s1:.3f>> at 0.04 eV and <<s2:.3f>> at −0.05 eV. The count above is for our volcano top, <<x0:.4f>> eV. Starting at 0.02 eV gives <<a:d>> of 24 within 20 %, at 0.04 eV <<b:d>>, and at the ends of the printed range, −0.05 and +0.05 eV, <<c:d>> and <<d:d>>.",
+    x0=X_TOP, s0=STATIC, s1=M.static_tof(K, 0.04), s2=M.static_tof(K, -0.05), **{k: near(STARTS[x]["cycles"], N_RUN) for k, x in (("a", 0.02), ("b", 0.04), ("c", -0.05), ("d", 0.05))})
 SHARE = {name: best_share(v) for name, v in RUN_OTHER.items()}
 NARROW, WIDE = (ends_row("fit", window=w) for w in ((0.1, 0.3), (0.3, 0.7)))
 say("**The end points are a reading too.** Only the 0.6 eV wave has printed ones; its three cells give <<l:.1f>> to <<h:T2>> cycles. For the other nine we took the pair with the highest level rate. Two other readings, for all ten amplitudes: "
@@ -641,7 +643,7 @@ GAP = np.r_[frozen_gap(LAYER), frozen_gap(THIN)]
 GAP100 = frozen_gap(LAYER, 100.0, (10.0,))[0]
 USED = LAYER.sigma * THICK[1] / 20
 say("**A cheap estimate.** The exact periodic rate at a frozen gas composition, put in a steady layer, is within 1 % of the full solve from 1 to 1000 Hz at both depths (here at most <<g:.2f>> %), because the "
-    "pores hold much more gas than half a period uses (<<u:.3f>> of it at 10 Hz and 0.5 mm). With a hundred times less gas per site the full solve at 10 Hz is <<h:.0f>> % below the estimate.", g=100 * abs(GAP).max(), u=USED, h=-100 * GAP100)
+    "pores hold much more gas than half a period uses (<<u:.3f>> of it at 10 Hz and 0.5 mm). With a hundred times less gas stored in the pores, all else equal, the full solve at 10 Hz is <<h:.0f>> % below the estimate.", g=100 * abs(GAP).max(), u=USED, h=-100 * GAP100)
 flux_film = FAST * M.N_SITES * LAYER.depth
 say("**Limits, by hand.** A film of stagnant gas around a 3 mm particle (Sherwood number 2, bulk diffusivity <<d:T3>> m²/s) would need a difference in mole fraction of <<a:.1f>>, more than there is; at a Sherwood number of 50 it is <<b:.2f>>. "
     "So a film makes the layer give less than computed here. Heat works the other way: with 0.3 W/(m K) (chosen) the centre would be about <<t:.0f>> K warmer, and the rate somewhat higher.",
@@ -666,7 +668,7 @@ fig.tight_layout()
 plt.show()
 
 # %% [markdown]
-# *Left: colour runs from 0.1 eV (dark) to 1.0 eV (light).*
+# *Left: colour runs from 0.1 eV (dark) to 1.0 eV (light); the points of one frequency are set side by side.*
 #
 # **Related work on diffusion.** Canavan et al. (2025) leave transport out because "these diffusion and convection limitations are system specific". Dauenhauer
 # (2025, p. 16), on a catalyst driven by light, writes that accelerated rates "will potentially be limited by diffusion or convection in real particles". Herz
@@ -712,15 +714,16 @@ OVER = [(AMPS[j], 10 ** LOG_F[MID][i]) for i, j in zip(*np.nonzero(PRINT > 1))]
 say("**Grid.** " + ", ".join(f"{v:.4f}" for v in GRID["values"]) + " 1/s on 20, 40, 80 cells; closed form <<f:.5f>>. Order against the closed form <<a:.3f>> and <<b:.3f>>, from the three grids alone <<s:.3f>>. "
     "Extrapolated, the layer is within $10^{-4}$ of it (here <<l:.1e>>). **Time.** At 1.0 eV and 30 Hz twice the time elements change the rate by less than $10^{-5}$ (here <<t:.1e>>). "
     "**Thin layer:** within $10^{-5}$ of the matrix exponentials (here <<h:.1e>>).", f=FAST, a=GRID["exact"][0], b=GRID["exact"][1], s=GRID["self"], l=GRID["limit"], t=TIME_GAP, h=thin_gap())
-say("**Balance.** Our periodic rates reach at most <<m:.3f>> of the ceiling over ten amplitudes and $10^{-4}$ to $10^{12}$ Hz. In Table S1, <<n:d>> of the 30 cells from 1 to 100 Hz lie above it, all at <<e:.1f>> eV or more, the largest at <<x:.1f>> times; "
-    "<<q:d>> of them are among the misses of R1. We have no explanation for them.", m=OWN.max(), n=len(OVER), e=min(a for a, _ in OVER), x=PRINT.max(),
-    q=int((abs(R1["dev"][LOG_F[LOG_F <= 5] >= 0][:3][PRINT > 1]) > 0.1).sum()))
+say("**Balance.** Our periodic rates reach at most <<m:.3f>> of the ceiling over ten amplitudes and $10^{-4}$ to $10^{12}$ Hz. In Table S1, <<n:d>> of the 30 cells from 1 to 100 Hz lie above it with our end points, all at <<e:.1f>> eV or more, the largest at <<x:.1f>> times; "
+    "<<q>> are among the misses of R1. We have no explanation for them.", m=OWN.max(), n=len(OVER), e=min(a for a, _ in OVER), x=PRINT.max(),
+    q="all" if (abs(R1["dev"][LOG_F[LOG_F <= 5] >= 0][:3][PRINT > 1]) > 0.1).all() else "not all")
 
 # %% [markdown]
 # ### Claims and break table
 #
 # The break table injects one defect or one competing reading at a time and counts the claims that fail. **The verdict rules were set with
-# planning values known**, except the 90 of 100 cells of R1, set before the SI was opened and missed.
+# planning values known**, except the 90 of 100 cells of R1, set before the SI was opened and missed. Four rows exchange one reading for the
+# other and one only widens the counting: they show that a count can move, not that the reading behind it is right.
 
 # %%
 EX = dict(rate=5.0, n_sites=20.0, depth=1e-3, de=1e-7, temp=453.15, pressure=20.0)      # made-up numbers, see Reuse
@@ -799,7 +802,7 @@ assert set(SPEC) == set(Q)
 for name, (kind, opt) in SPEC.items():
     value = int(Q[name]) if kind == "exact" else float(Q[name])
     getattr(claims, kind)(name, value, **opt)
-for literal, name in (("108", "gain_mixed"), ("2e5", "run_median"), ("1.8e5", "run06_low"), ("2.0e5", "run06_high"), ("21", "run_cells"), ("24", "run_n"),
+for literal, name in (("108", "gain_mixed"), ("0.21", "f_even"), ("5", "run_cells_equal"), ("23", "run_cells_002"), ("2e5", "run_median"), ("1.8e5", "run06_low"), ("2.0e5", "run06_high"), ("21", "run_cells"), ("24", "run_n"),
                       ("9", "rate_cells"), ("0.2564", "static_optimum"), ("0.83", "sphere07_low"), ("0.89", "sphere07_high"), ("0.42", "kept_sphere")):
     claims.says(literal, name)
 assert 0.45 < Q["kept_layer"] < 0.55 and 0.60 < Q["share_10Hz"] < 2 / 3      # "about half", "almost two thirds"
@@ -994,7 +997,7 @@ print("warned: " + "; ".join(str(w.message) for w in seen))
 
 # %% [markdown]
 # The answer holds for fast switching, the two end points with the highest level rate at the amplitude, little product at the face, and A
-# and B that adsorb equally fast; R4 shows what is kept otherwise. It was tested for a slab with 1 % product at its face, 100 to 200 °C,
+# and B that adsorb equally fast; R4 shows what is kept otherwise. It was tested for a slab with 1 % product at its face, 100 to 200 °C (on this page 150 °C, and one case at 180 °C),
 # groups from 0.05 to 140 and kinetics of this type with $\alpha$ from 0.4 to 1. For a sphere use volume over outer surface as the depth; it
 # then keeps less: 0.83 to 0.89 at a group of 0.7, where the slab keeps at least 0.9, and 0.42 at 5.8 (R4). A rate measured on the
 # layer but given without `observed=True` returns a part kept that is too high, and no warning.
