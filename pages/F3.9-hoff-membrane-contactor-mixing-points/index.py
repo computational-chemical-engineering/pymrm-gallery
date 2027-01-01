@@ -124,7 +124,7 @@ def timed(name, f, *args, **kw):
 # of bound CO2, can be measured (pp. 168-171). This page shows that one line of these tables also answers the question of the mixing points.
 #
 # **What other pages have.** `A3.15` solves the tube without a reaction, `F3.1` and `F3.5` the reaction in a film of fixed thickness,
-# `C2.24` the reaction rate of MEA, and `H1.3` shows what a film coefficient misses along a laminar tube. This page puts the reaction in the tube
+# `C2.24` the reaction rate of MEA, and `H1.3` shows what a length-averaged film coefficient misses along a laminar tube. This page puts the reaction in the tube
 # and asks what remixing the liquid is worth.
 
 # %% [markdown]
