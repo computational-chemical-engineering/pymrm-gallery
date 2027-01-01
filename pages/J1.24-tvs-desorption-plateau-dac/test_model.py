@@ -45,11 +45,17 @@ def test_standstill_refuses_and_warns():
     """Impossible inputs raise; a case outside the tested range warns."""
     s = M.Sorbent()
     arg = dict(p=62.0, T_load=20.0, p_w_load=13.5, water_loading=s.water, dh_w=s.dh_w, c_s=s.c_s)
-    for bad in (dict(p=10.0), dict(p_w_load=30.0), dict(c_s=-1.0), dict(T_load=293.15)):
+    for bad in (dict(p=10.0), dict(p_w_load=30.0), dict(c_s=-1.0), dict(dh_w=-1.0), dict(T_load=293.15)):
         with pytest.raises(ValueError):
             M.standstill(**{**arg, **bad})
+    with pytest.raises(ValueError, match="J/mol"):                      # kJ/mol given
+        M.standstill(**{**arg, "dh_w": 49.0})
+    with pytest.raises(ValueError, match="J/kg/K"):                     # kJ/kg/K given
+        M.standstill(**{**arg, "c_s": 2.07})
     with pytest.warns(UserWarning, match="tested range"):
         M.standstill(**{**arg, "p": 150.0})
+    with pytest.warns(UserWarning, match="tested range"):
+        M.standstill(**{**arg, "T_load": 19.0})
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         M.standstill(**arg)

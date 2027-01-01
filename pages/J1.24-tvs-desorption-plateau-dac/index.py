@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Wurzbacher et al. (2016): why the middle of a humid bed stays at 42 °C during vacuum desorption"
-# description: "A square bed of CO2 sorbent loaded from humid air is heated from its walls under vacuum. Its middle warms within minutes and then stands still near 42 °C. The page rebuilds the published two-dimensional model and shows that a heat balance by hand gives that temperature to within about 1 °C."
+# description: "A square bed of CO2 sorbent that has taken up CO2 and water from humid air is heated from its walls under vacuum. Its middle warms within minutes and then stands still between 41 and 43 °C. A heat balance by hand puts that temperature 1 to 2 °C above the measured one."
 # categories: [sec:J, struct:S4, struct:S6, struct:S10, tier:T2, data:tier4]
 # date: 2027-01-01
 # ---
@@ -26,7 +26,7 @@
 #
 # **Catalog ID:** `J1.24` · **Structures:** `S4`, `S6`, `S10` · **Tier:** T2
 #
-# **When a bed of this sorbent, loaded with CO2 and water from humid air at 20 °C, is heated from its walls under vacuum, its middle warms within minutes and then stands still: near 42 °C for about half an hour in the run of Wurzbacher et al. (2016) at 62 mbar.** Read that temperature as a sign of pressure and moisture, not of good or bad heating: vapour driven off elsewhere in the bed is taken up in the cold middle and warms it until the sorbent is in equilibrium with vapour at the pump pressure. A heat balance by hand puts the level 1 to 2 °C above the measured one, and at most 1.2 °C above the start of the standstill in the paper's model, for 25 to 100 mbar and air of 40 to 80 % humidity. In that model a hotter wall, a narrower bed or a better conductor ends the standstill sooner but hardly moves its level. So watch for its end, not for its level: the middle warms further only when heat from the walls has driven off enough of its water.
+# **When a bed of this sorbent, a porous solid that has taken up CO2 and water from humid air at 20 °C, is pumped down and heated from its walls, its middle warms within minutes and then stands still: between 41 and 43 °C for about half an hour in the run of Wurzbacher et al. (2016) at 62 mbar.** The authors measured and modelled this, and explain it by water that the cold middle first takes up and later gives off. The page adds why it stops there: the uptake warms the sorbent until it is in equilibrium with vapour at the pump pressure, and a heat balance by hand puts that temperature 1 to 2 °C above the measured one. In the model it follows the pump pressure and the humidity and temperature of the loading air; at the conditions of that run a hotter wall, a narrower bed or a better conductor hardly changes where the standstill starts, but ends it sooner. So watch for its end, not for its level: the middle warms further only when heat from the walls has driven off enough of its water.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -72,11 +72,11 @@ say = lambda text: display(Markdown(text))    # prose whose numbers are written 
 # %% [markdown]
 # ## Background
 #
-# CO2 can be taken out of ordinary air with a **sorbent**, a porous solid that binds it; here the solid is cellulose fibre with amine groups. Air is blown through a bed of it until the sorbent holds its share of CO2, and, if the air is humid, several times more water. The amount held, in mol per kg of dry sorbent, is the **loading**. To get the CO2 back, the bed is closed, pumped down and heated from its walls: a **temperature-vacuum swing**. The bed conducts heat poorly, so its middle lags behind.
+# CO2 can be taken out of ordinary air with a **sorbent**, a porous solid that binds it; here cellulose fibre with amine groups. Air is blown through a bed of it until the sorbent holds its share of CO2 and, if the air is humid, several times more water. The amount held, in mol per kg of dry sorbent, is the **loading**; sorbent that took it up from air of 20 °C is *loaded at 20 °C*. To get the CO2 back, the bed is closed, pumped down and heated from its walls: a **temperature-vacuum swing**. The bed conducts heat poorly, so its middle lags behind.
 #
-# Wurzbacher, Gebald, Brunner and Steinfeld (2016) put a thermocouple in the middle of such a bed, 72 mm square, and wrote a model of it. In dry runs the middle warms smoothly. After loading from humid air (their run M3, at 58.3 % relative humidity, the water pressure in the air over the vapour pressure of water at that temperature) it does something odd: it jumps to about 42 °C in minutes, long before heat from the wall can have got there, and then it stays there.
+# Wurzbacher, Gebald, Brunner and Steinfeld (2016) put a thermocouple in the middle of such a bed, 72 mm square, and wrote a model of it. In dry runs the middle warms smoothly. After loading from humid air (their run M3, at 58.3 % relative humidity) it does something odd: it reaches 40 °C after 7 min, almost twice as fast as in the inert heating run (13 min; thesis, p. 100), and then it stands still between 41 and 43 °C.
 #
-# The authors explain the standstill: the run "exhibits a pronounced 25 min plateau around 42 °C due to the heat sink caused by the enthalpy of H2O desorption and evaporation" (p. 1334). They also explain the jump: "re-adsorption, mainly of H2O, releases heat and causes the initial, counterintuitive, steep temperature increase" (p. 1336). The question of this page is the one left: why 42 °C, and not 30 or 60? Someone who reads a thermocouple in such a bed wants to know what that number says.
+# The authors explain both the standstill and the jump (R2). The question of this page is the one left: why that temperature, and not 30 or 60?
 
 # %% [markdown]
 # ## The published model
@@ -95,21 +95,14 @@ say = lambda text: display(Markdown(text))    # prose whose numbers are written 
 #
 # $$C\,\frac{\partial T}{\partial t} = k\,\nabla^2 T + \rho_s\sum_i \Delta h_i\,\frac{\partial q_i}{\partial t} + \sum_i c_{p,i} M_i\,D\,\nabla (V_g c_i)\cdot\nabla T$$
 #
-# $C$ is the heat capacity of sorbent, adsorbed species and gas together. The flux is written as the paper prints it (Eqs. 17 and 20), with the gradient of a density; the author's thesis defines that density as mass per control volume (p. 87) and prints the last term of the heat balance in discretised form (Eq. 4.47, p. 94). The page also solves the model with a second form of the flux, $J_i = -D\,c\,\nabla(p_i/p)$, the gradient of the mole fraction.
+# $C$ is the heat capacity of sorbent, adsorbed species and gas together. The flux is written as the paper prints it (Eqs. 17 and 20), with the gradient of a density. That density is the gas mass per volume of bed, not per volume of gas: the thesis writes the law with the gas mass per control volume, "slightly different from" the density of the gas itself (p. 87), and Eq. S1 of the supporting information implies the same for the article. The thesis prints the last term of the heat balance in discretised form (Eq. 4.47, p. 94). The page also solves the model with a second form of the flux, $J_i = -D\,c\,\nabla(p_i/p)$, the gradient of the mole fraction.
 #
 # **At the edges.** At the walls $T = T_{wall}(t)$ and no gas passes; at the two symmetry planes nothing passes. At the start the bed is uniform.
-#
-# | symbol | meaning | in `model.py` |
-# |---|---|---|
-# | $T$, $p_w$, $p_c$, $V$ | unknowns of a cell | `BedModel.unpack` |
-# | $q_w$, $q_c$ | loadings | `Sorbent.water`, `Sorbent.co2` |
-# | $D_0$, $D$ | diffusivity at 310 K and 1 bar, and at the state (Eq. 11) | `Case.D0` |
-# | $V_g$, $C$ | gas volume fraction (Eq. 12), heat capacity | `contents`, `heat_capacity` |
 
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# Everything is printed in Table 1 (p. 1334) and in Tables S1 and S2, except three things marked CHOSEN below. The heat capacity of the sorbent was fitted by the authors to a run with inert gas, not to the run studied here, and the isotherms come from separate measurements: nothing in this page is fitted to run M3.
+# Everything is printed in Table 1 (p. 1334) and in Tables S1 and S2, except the wall temperature, read from Fig. 2, and three things marked CHOSEN below. The conductivity was measured on a hot plate (thesis, p. 74). The heat capacity of the sorbent was fitted by the authors to a run with inert gas, not to the run studied here, and the isotherms come from separate measurements: nothing in this page is fitted to run M3.
 
 # %%
 BASE = M.Case()              # run M3, all values from Table 1 of the paper
@@ -121,25 +114,24 @@ print(f"sorbent: {S.rho_s:g} kg/m3, {S.c_s:g} J/kg/K, conductivity {1e3 * S.k:g}
 print(f"diffusivity {1e4 * BASE.D0:g} cm2/s at 310 K and ambient pressure")
 say(f"""**CHOSEN by the page.** (1) The vapour pressure of water: the paper prints no formula; Wagner and Pruss (1993) is used. (2) The start at a water pressure of {BASE.p_w0:g} mbar, as in Table 1; the humidity of 58.3 % in the text gives {M.humid(0.583):.2f} mbar. (3) "Start of the standstill" is the moment at which the air in the middle is down to 1 % of the pump pressure. Molar masses are standard values.
 
-**Assumptions of the paper** (p. 1332 and 1333): uniform and constant pressure, flow only along the bed, equilibrium at once, one conductivity, no change along the bed. Gas that enters a cold cell from the length direction ($V<0$) has that cell's own composition.
+**Assumptions of the paper** (p. 1332 and 1333): uniform and constant pressure, flow only along the bed, equilibrium at once, one conductivity, no change along the bed. **Read by the page from Eq. 18:** gas that enters a cell from the length direction ($V<0$) has that cell's own composition; the paper describes the flow that leaves a cell (p. 1333).
 
 **A limit of the water isotherm.** It has a pole at $x=1$: at {BASE.p:g} mbar of vapour it gives no loading below {M.pole(S, BASE.p) - M.ZERO_C:.1f} °C. The start state has less vapour and lies clear of it.""")
 
 # %% [markdown]
 # ## The data
 #
-# All data are curves or markers read from figures; each file has a provenance sidecar. Four files belong to this page: the wall temperature of Fig. 2 (the boundary condition), the times at which the modelled centre passes 17 temperatures in Fig. S7, two water loadings of Fig. 4(b), and the four markers of Fig. 5-26 of the thesis of Wurzbacher (2015).
+# All data are curves or markers read from figures; each file has a provenance sidecar. Three files belong to this page: the wall temperature of Fig. 2 (the boundary condition), the times at which the modelled centre passes 17 temperatures in Fig. S7, and the four markers of Fig. 5-26 of the thesis of Wurzbacher (2015).
 #
-# **Borrowed from `J1.15`:** the measured and the simulated centre temperature of run M3, in `wurzbacher2016-fig2.csv`. What `J1.15` says about those rows: it does not use the humid curves and does not score that run; the reading error is 0.4 K, and 1 K where the line is steep or touches another; the inert and dry lines touch in places, which does not affect the humid ones. Its wall points are used here only as a comparison.
+# **Borrowed from `J1.15`:** the measured and the simulated centre temperature of run M3, in `wurzbacher2016-fig2.csv`. What `J1.15` says about those rows: it does not use the humid curves and does not score that run; the reading error is 0.4 K, and 1 K where the line is steep or touches another; the inert and dry lines touch in places, which does not affect the humid ones. The measured and the simulated humid lines touch between about 12 and 29 min, so the measured standstill is read there to 1 K at worst. Its wall points are used here only as a comparison.
 
 # %%
 J115 = "J1.15-dac-steam-purge-hot-loading"
 wall_tab = load_data("wurzbacher2016-fig2-wall.csv", page=PAGE)
 s7 = load_data("wurzbacher2016-figS7-crossings.csv", page=PAGE)
-fig4 = load_data("wurzbacher2016-fig4b-water.csv", page=PAGE).set_index("state").q_w_mol_kg
 widths = load_data("wurzbacher2015-fig526-width.csv", page=PAGE)
 fig2 = load_data("wurzbacher2016-fig2.csv", page=J115)
-for name in ("wurzbacher2016-fig2-wall.csv", "wurzbacher2016-figS7-crossings.csv", "wurzbacher2016-fig4b-water.csv", "wurzbacher2015-fig526-width.csv"):
+for name in ("wurzbacher2016-fig2-wall.csv", "wurzbacher2016-figS7-crossings.csv", "wurzbacher2015-fig526-width.csv"):
     print(cite_data(load_meta(name, page=PAGE)))
 WALL = (wall_tab.t_min.to_numpy(float), wall_tab.T_C.to_numpy(float))
 curve = lambda k: tuple(fig2[fig2.curve == k][c].to_numpy(float) for c in ("t_min", "T_C"))
@@ -150,12 +142,12 @@ print(f"wall curve here minus the wall points of J1.15: rms {np.sqrt(np.mean(_d*
 # %% [markdown]
 # ## PyMRM implementation
 #
-# Each cell has four unknowns, in this order on the last axis after the two space axes: temperature, water pressure, CO2 pressure (all scaled) and the outflow $V$. The three species balances and the heat balance are solved together by `newton` with implicit Euler steps: 2.5 s up to 15 min and 7.5 s afterwards, on 10 by 10 cells for a quarter of the square (the paper's grid).
+# Each cell has four unknowns, on the last axis after the two space axes: temperature, water pressure, CO2 pressure (all scaled) and the outflow $V$. The balances are solved together by `newton` with implicit Euler steps (2.5 s up to 15 min, 7.5 s afterwards) on 10 by 10 cells for a quarter of the square, the paper's grid.
 #
-# - **Operators once.** `construct_grad` and `construct_div` per axis, Cartesian (`nu = 0`), for all four fields together: three gas quantities and $T$. At the walls the gas has zero gradient and $T$ equals the wall temperature; that value changes every step, so it enters through `shapes_d`.
-# - **Jacobian.** `NumJac` differentiates only what happens inside a cell (isotherms, storage, outflow). The fluxes are differentiated by hand, the temperature dependence of $D$ and the last term of the heat balance included. Its perturbation is 1e-8, because the unknowns come close to a pole of the water isotherm.
-# - **The last term of the heat balance** is averaged over the two faces of a cell as the mean of the products. The thesis, whose Eq. 4.47 shows the term in the discretised model, averages otherwise: it multiplies two means. The heat is carried through the faces, both averages are of second order, and the one used here lies closer to the limit on 10 by 10 cells (at four times the diffusivity the time to reach 80 °C is 0.29 against 0.56 % off the check value).
-# - **The pole.** A trial state beyond the pole has no loading; the residual is then not a number and `newton` shortens the step. Each step starts from a straight-line prediction.
+# - **Operators once.** `construct_grad` and `construct_div` per axis, Cartesian (`nu = 0`), for all four fields. At the walls the gas has zero gradient and $T$ equals the wall temperature; it changes every step, so it enters through `shapes_d`.
+# - **Jacobian.** `NumJac` differentiates what happens inside a cell (isotherms, storage, outflow), with a perturbation of 1e-8 because the unknowns come close to a pole of the water isotherm. The fluxes, with the temperature dependence of $D$ and the last term of the heat balance, are differentiated by hand.
+# - **The last term of the heat balance** is averaged over the two faces of a cell as the mean of the products. The thesis (Eq. 4.47) multiplies two means instead; both averages are of second order, and the one used here lies closer to the limit on 10 by 10 cells.
+# - **The pole.** A trial state beyond the pole has no loading; `newton` then shortens the step. Each step starts from a straight-line prediction.
 
 # %%
 _m = M.BedModel(BASE, WALL)
@@ -195,7 +187,7 @@ for f in (1.0, 2.0):
     R["no term", f] = hot(with_(heat_term=False, D0=f * BASE.D0), WALL, 80.5, dt=(5.0, 15.0))
 # (pump pressure in mbar, humidity of the loading air, loading temperature in degC): the nine cases, one step beyond, other loading temperatures
 SCAN = [(p, rh, 20.0) for p, rh in M.NINE] + [(20.0, 0.4, 20.0), (20.0, 0.583, 20.0), (20.0, 0.8, 20.0), (25.0, 0.9, 20.0), (62.0, 0.9, 20.0), (62.0, 0.3, 20.0),
-        (100.0, 0.3, 20.0), (150.0, 0.4, 20.0), (150.0, 0.583, 20.0), (200.0, 0.4, 20.0), (200.0, 0.583, 20.0), (62.0, 0.583, 10.0), (62.0, 0.4, 10.0), (62.0, 0.583, 30.0)]
+        (100.0, 0.3, 20.0), (150.0, 0.4, 20.0), (150.0, 0.583, 20.0), (200.0, 0.4, 20.0), (200.0, 0.583, 20.0), (62.0, 0.583, 10.0), (62.0, 0.4, 10.0), (100.0, 0.4, 10.0), (62.0, 0.583, 30.0)]
 for p, rh, T in SCAN + [(100.0, 0.2, 20.0)]:
     R["air", (p, rh, T)] = air(M.Case(p=p, T0=T + M.ZERO_C, p_w0=M.humid(rh, T + M.ZERO_C)), WALL, n=10 if (p, rh) in M.NINE else 5,
                                minutes_after=10.5 if rh == 0.2 else 0.1)
@@ -210,7 +202,9 @@ BEYOND = {"an eighth of the diffusivity": (with_(D0=BASE.D0 / 8), WALL), "eight 
           "width 288 mm": (with_(width=0.288), WALL), "wall to 60 °C": (BASE, M.scaled_wall(WALL, 60.0)), "wall to 130 °C": (BASE, M.scaled_wall(WALL, 130.0))}
 R["vary"] = {k: air(c, w, n=5) for k, (c, w) in VARY.items()}
 R["beyond"] = {k: air(c, w, n=5) for k, (c, w) in BEYOND.items()}
-R["end"] = {k: hot(*VARY[k], 43.5, dt=(5.0, 15.0)) for k in ("as printed", "wall to 110 °C", "width 36 mm", "conductivity 89 mW/m/K")}
+R["end"] = {k: hot(*VARY[k], 43.5, dt=(5.0, 15.0)) for k in ("as printed", "wall to 75 °C", "wall to 110 °C", "width 36 mm", "conductivity 89 mW/m/K")}
+COOL = M.Case(p=100.0, p_w0=M.humid(0.4))            # inside the tested range, with a wall to 60 °C
+R["cool"] = M.BedModel(COOL, M.scaled_wall(WALL, 60.0), n=5, dt=(5.0, 15.0)).run(80.0)
 R["width", 72.0] = R["M3"]
 for w, t_end, dt in ((18.0, 60.0, (5.0, 15.0)), (36.0, 90.0, (2.5, 7.5)), (54.0, 130.0, (5.0, 15.0))):     # until nothing more leaves
     R["width", w] = M.BedModel(with_(width=1e-3 * w), WALL, dt=dt).run(t_end)
@@ -258,7 +252,7 @@ def check_rows():
 
 
 CHECK = assert_check_values(check_rows(), page=PAGE)
-say("The closed-form rows (isotherms, hand balance, boiling point, conduction) and the uniform-gas rows come from other equations or another formula than the two-dimensional model. "
+say("The closed-form rows and the uniform-gas rows come from other equations or another formula than the two-dimensional model. "
     "The rows of the full model come from a second code for the **same** equations, extrapolated from 5, 10 and 20 cells a side to zero cell size: they guard the transcription and the grid, not the physics.")
 
 # %%
@@ -280,18 +274,18 @@ for g in GROUPS:
 #
 # ### R1. The run comes back
 #
-# The pass rules below were fixed before the page was run, from the numbers in the paper's text. The widths of these rules, and those of the rules on the hand balance, the measured plateau, Fig. S7 and the effect of diffusion, were set by someone who already knew the computed values.
+# The bands below were fixed before the page was run, from the numbers in the paper's text. Their widths, and those of the bands on the hand balance, the measured standstill, Fig. S7 and the effect of diffusion, were set with the computed values known.
 
 # %%
-TEXT = [("c1_level", "plateau level (°C)", 42, 41, 43), ("c1_p_c", "CO2 pressure at the end (mbar)", 26, 25, 27), ("c1_p_w", "water pressure at the end (mbar)", 36, 35, 37),
+TEXT = [("c1_level", "level of the standstill (°C)", 42, 41, 43), ("c1_p_c", "CO2 pressure at the end (mbar)", 26, 25, 27), ("c1_p_w", "water pressure at the end (mbar)", 36, 35, 37),
         ("c1_co2", "CO2 released (ml, normal)", 1100, 1045, 1155), ("c1_peak", "largest water flow (ml/min, normal)", 380, 342, 418), ("c1_t_peak", "time of that flow (min)", 7, 6, 8),
         ("c1_recovery", "share of the CO2 above 99 % purity", 0.974, 0.954, 0.994), ("c1_t_air", "air below 0.001 mbar after (min)", 7, 6, 8)]
-print(f"{'quantity (run M3)':<42}{'text':>8}{'page':>9}   rule")
+print(f"{'quantity (run M3)':<42}{'text':>8}{'page':>9}   band")
 for n, what, printed, lo, hi in TEXT:
     print(f"{what:<42}{printed:>8g}{B[n]:>9.4g}   {lo:g} to {hi:g}: {'met' if lo <= B[n] <= hi else 'missed'}")
 say(f"""The page's curve follows the authors' drawn one to {B['c6_drawn_rms']:.1f} K (rms, 8 to 170 min).
 
-**Against the thermometer.** The measured middle stands between {B['c6_low']:.1f} and {B['c6_high']:.1f} °C from 10 to 32 min, the model within {B['c6_model']:.1f} K of it. Counted as the time between 41 and 43 °C, the measured standstill lasts from {B['c6_enter']:.0f} to {B['c6_leave']:.0f} min and the modelled one from {B['c1_enters']:.0f} to {B['c1_leaves']:.0f} min; the paper's "25 min" comes without a definition. The model's waiting time is off in both directions: the measured centre leaves the standstill about {B['c1_leaves'] - B['c6_leave']:.0f} min earlier than the model, the measured curve crosses this page's model near {B['c6_cross']:.0f} °C (and the authors' curve as drawn in Fig. 2 near {B['c6_cross_drawn']:.0f} °C), and the measured one reaches 80 °C about {B['c6_t80'] - R['M3'].passes(80.0):.0f} min later. The authors write that towards the end "the modeled temperature is overestimated presumably due to the inaccuracy of the binary adsorption capacities and neglected kinetics" (p. 1335). The page does not test that.""")
+**Against the thermometer.** The measured middle stands between {B['c6_low']:.1f} and {B['c6_high']:.1f} °C from 10 to 32 min, the model within {B['c6_model']:.1f} K of it. Counted as the time between 41 and 43 °C, the measured standstill lasts from {B['c6_enter']:.0f} to {B['c6_leave']:.0f} min and the modelled one from {B['c1_enters']:.0f} to {B['c1_leaves']:.0f} min; the paper's "25 min" comes without a definition. The model's waiting time is off in both directions: the measured centre leaves the standstill about {B['c1_leaves'] - B['c6_leave']:.0f} min earlier than the model, the measured curve crosses this page's model near {B['c6_cross']:.0f} °C, and the measured one reaches 80 °C about {B['c6_t80'] - R['M3'].passes(80.0):.0f} min later. The authors write of this run that "the temperature level of the plateau is precisely predicted, but towards the end of the process, the modeled temperature is overestimated presumably due to the inaccuracy of the binary adsorption capacities and neglected kinetics" (p. 1335). The page does not test that explanation.""")
 
 # %%
 M3, UNI = R["M3"], R["uniform"]
@@ -311,14 +305,19 @@ plt.show()
 # %% [markdown]
 # ### R2. Why it stands still, and why there
 #
-# **What the authors say.** The plateau is "due to the heat sink caused by the enthalpy of H2O desorption and evaporation" (p. 1334). The jump before it is re-adsorption, which "releases heat and causes the initial, counterintuitive, steep temperature increase, as seen in Fig. 2 for M3" (p. 1336). The thesis adds: "It can be interpreted as heat transport by desorbed and re-adsorbed species from the reactor walls to its center", and, on the slow fall, "The temperature stagnation and even marginal, temporary decrease in the center of the bed during this phase is thereby explained by the heat of H2O desorption that is withdrawn from the sorbent material, since desorption during this phase is not induced by heating but rather by the partial pressure decrease" (p. 107).
+# **What the authors say.** The standstill is "due to the heat sink caused by the enthalpy of H2O desorption and evaporation" (p. 1334). The jump before it is re-adsorption, which "releases heat and causes the initial, counterintuitive, steep temperature increase, as seen in Fig. 2 for M3" (p. 1336). The thesis adds: "It can be interpreted as heat transport by desorbed and re-adsorbed species from the reactor walls to its center", and, on the slow fall, "The temperature stagnation and even marginal, temporary decrease in the center of the bed during this phase is thereby explained by the heat of H2O desorption that is withdrawn from the sorbent material, since desorption during this phase is not induced by heating but rather by the partial pressure decrease" (p. 107).
 #
-# **What the page adds** is at which temperature this happens. Desorption as a heat sink says why the middle does not warm further; the balance of uptake and heat says where it stops. Both are needed.
+# **What the page adds** is a reason for the level. The level itself is in the paper, measured and modelled. Desorption as a heat sink says why the middle does not warm further; the balance of uptake and heat says where it stops. Both are needed.
 
 # %%
-say(f"""In the first 7 min adsorption brings {100 * (1 - B['c5_share']):.0f} % of the heat that reaches the centre cell, conduction {100 * B['c5_share']:.0f} %. So the centre moves along a straight line in the plane of temperature and water loading, the heat line, until it meets the line of sorbent in equilibrium with vapour at 62 mbar. The hand balance puts that crossing at **{B['c3_level']:.1f} °C**; the modelled centre tops out at {B['c1_level']:.1f} °C.
+_lv = lambda c=BASE, **k: M.hand_level(c, **k) - M.ZERO_C
+_inputs = [_lv(replace(BASE, p=p)) for p in (60.0, 64.0)] + [_lv(replace(BASE, sorbent=replace(S, Cm0=f * S.Cm0))) for f in (0.8, 1.2)] + [_lv(dh_w=45e3), _lv(dh_w=53e3)]
+_q30 = [float(S.water(303.15, M.humid(rh, 303.15))) for rh in (0.48, 0.73)]
+say(f"""In the first 7 min adsorption brings {100 * (1 - B['c5_share']):.0f} % of the heat that reaches the centre cell, conduction {100 * B['c5_share']:.0f} %. So the centre moves along a straight line in the plane of temperature and water loading, the heat line, until it meets the equilibrium line of sorbent with vapour at 62 mbar. The hand balance puts that crossing at **{B['c3_level']:.1f} °C**; the modelled centre tops out at {B['c1_level']:.1f} °C.
 
-Two simpler guesses miss. The boiling point of pure water at 62 mbar, {T_boil:.1f} °C, is too low, because the sorbent holds its water more tightly. The temperature at which sorbent with its *start* loading would be in equilibrium with that vapour, {T_loaded:.1f} °C, is too high, because the middle takes up water on the way.""")
+Two simpler guesses miss. The boiling point of pure water at 62 mbar, {T_boil:.1f} °C, is too low, because the sorbent holds its water more tightly. The temperature at which sorbent with its *start* loading would be in equilibrium with that vapour, {T_loaded:.1f} °C, is too high, because the middle takes up water on the way. The thesis ties water desorption to vapour pressure too: "water desorption is therefore approximatively determined by the vapor pressure of the water" (p. 62, of runs at other pressures).
+
+Inputs move the level by at most {max(abs(x - B['c3_level']) for x in _inputs):.1f} K: 2 mbar more or less (the paper's bound on the pressure drop, p. 1332), 20 % more or less water capacity, or a heat of adsorption of 45 or 53 instead of 49 kJ/mol keep it between {min(_inputs):.1f} and {max(_inputs):.1f} °C. The supporting information lists two loadings measured at 30 °C, 3.0 and 5.4 mol/kg at 48 and 73 % humidity (Table S3), for comparison with the isotherm that the authors took from a cited paper; the isotherm as printed gives {_q30[0]:.1f} and {_q30[1]:.1f}.""")
 
 # %%
 fig, (ax, bx) = plt.subplots(1, 2, figsize=(11.5, 4.6))
@@ -333,9 +332,9 @@ _i = M3.t <= 45
 ax.plot(M3.T_C[_i], M3.q_w[_i], "C0", lw=2, label="centre in the model, 0 to 45 min")
 for t in (7, 30, 45):
     ax.plot(M3.at("T_C", t), M3.at("q_w", t), "C0o", ms=5)
-    ax.annotate(f"{t} min", (M3.at("T_C", t), M3.at("q_w", t)), (6, -3), textcoords="offset points", fontsize=8)
+    ax.annotate(f"{t} min", (M3.at("T_C", t), M3.at("q_w", t)), (-34, 5) if t == 7 else (6, -3), textcoords="offset points", fontsize=8)
 ax.set(xlim=(18, 60), ylim=(1.5, 6.5), xlabel="temperature (°C)", ylabel="water loading (mol/kg)", title="Uptake ends where the heat line meets the equilibrium")
-ax.legend(fontsize=7.5, loc="lower right")
+ax.legend(fontsize=7.5, loc="upper right")
 _i = M3.t <= 50
 for key, lab, c in (("heat", "released by adsorption (negative: used by desorption)", "C2"), ("cond", "conducted from the walls", "C1"), ("stored", "stored in the cell", "0.4")):
     bx.plot(M3.t[_i], np.cumsum(getattr(M3, key))[_i] / 1e3, c, lw=2, label=lab)
@@ -347,13 +346,11 @@ print("heat since the start, kJ per m3 of bed, centre cell")
 print(f"{'time (min)':>10}{'T (°C)':>9}{'conducted':>11}{'water uptake':>14}{'all uptake':>12}{'stored':>9}")
 for t in (7, 20, 25, 28, 30, 35, 40, 45):
     print(f"{t:>10}{M3.at('T_C', t):>9.1f}" + "".join(f"{np.interp(t, M3.t, np.cumsum(getattr(M3, k))) / 1e3:>{w}.0f}" for k, w in (("cond", 11), ("water", 14), ("heat", 12), ("stored", 9))))
-say(f"""**The middle stands still for three reasons in turn.** First no heat arrives and the uptake is over, so the temperature only sags with the falling vapour pressure, as the authors say; the hand balance with the model's gas at 20 and 30 min gives {M.hand_level(BASE, M3.at('p_w', 20), M3.at('p_c', 20)) - M.ZERO_C:.1f} and {M.hand_level(BASE, M3.at('p_w', 30), M3.at('p_c', 30)) - M.ZERO_C:.1f} °C. Then, from a little before 30 min, conducted heat does arrive and drives water off instead of warming the sorbent: {B['c14_cond_40'] - B['c14_cond_30']:.0f} kJ/m³ between 30 and 40 min, while the centre goes from {M3.at('T_C', 30):.1f} to {M3.at('T_C', 40):.1f} °C.
+say(f"""**The middle stands still for two reasons in turn.** First no heat arrives and the uptake is over, so the temperature only sags with the falling vapour pressure, as the authors say; the hand balance with the model's gas at 20 and 30 min gives {M.hand_level(BASE, M3.at('p_w', 20), M3.at('p_c', 20)) - M.ZERO_C:.1f} and {M.hand_level(BASE, M3.at('p_w', 30), M3.at('p_c', 30)) - M.ZERO_C:.1f} °C. Then, from a little before 30 min, conducted heat does arrive and drives water off instead of warming the sorbent: about {round(B['c14_cond_40'] - B['c14_cond_30'], -2):.0f} kJ/m³ between 30 and 40 min in the centre cell of the 10 by 10 grid, while the centre goes from {M3.at('T_C', 30):.1f} to {M3.at('T_C', 40):.1f} °C.
 
-**Without diffusion it stands still too, but higher.** Then no vapour reaches the middle, and it waits for conduction: {R['D zero'].at('T_C', 7):.0f} °C at 7 min, {R['D zero'].at('T_C', 30):.1f} °C at 30 min, close to the {T_loaded:.1f} °C of sorbent that kept its start loading.
+**Without diffusion it stands still too, but higher.** No vapour reaches the middle, which waits for conduction: {R['D zero'].at('T_C', 7):.0f} °C at 7 min, {R['D zero'].at('T_C', 30):.1f} °C at 30 min, close to the {T_loaded:.1f} °C of sorbent that kept its start loading (Fig. S7 draws the same).
 
-**Where the early water comes from.** Of the water that the centre cell gains up to 7 min, {100 * B['c16_z_share']:.0f} % comes along the bed and the rest by diffusion in the cross section. That follows from the model's assumption that a cell with a deficit of gas draws it from the length direction, with its own composition. The uniform-gas limit says nothing about where gas enters or leaves and gives {UNI(7.0)[0]:.2f} °C at 7 min, against {M3.at('T_C', 7):.2f} °C; that limit also covers gas that flows within the cross section instead.
-
-**A figure not used above.** Fig. 4(b) draws the water loading of the centre at {fig4['start']:.2f} mol/kg at the start and {fig4['peak']:.2f} at the peak (read to 0.02). The page has {M3.q_w[0]:.2f} and {M3.q_w.max():.2f}; starting from 58.3 % humidity instead of the 13.5 mbar of Table 1 it has {R['air', (62.0, 0.583, 20.0)].q_w[0]:.2f} at the start, and the hand level moves by {M.hand_level(BASE) - M.hand_level(R['air', (62.0, 0.583, 20.0)].case):.1f} K.""")
+**Where the early water comes from.** Of the water that the centre cell gains up to 7 min, {100 * B['c16_z_share']:.0f} % comes along the bed and the rest by diffusion in the cross section, on this reading of Eq. 18: a cell with a deficit of gas draws it from the length direction, with its own composition. The uniform-gas limit, which does not say where gas enters, gives {UNI(7.0)[0]:.2f} °C at 7 min, against {M3.at('T_C', 7):.2f} °C.""")
 
 # %% [markdown]
 # ### R3. Where the hand balance holds
@@ -367,9 +364,9 @@ for k in SCAN:
     c = R["air", k].case
     print(f"{k[0]:>5.0f}{100 * k[1]:>9.1f}%{k[2]:>9.0f}°C{M.hand_level(c) - M.ZERO_C:>8.1f}{M.air_out(R['air', k])[1]:>8.1f}{B['gaps'][k]:>14.2f}   "
           f"{M.boiling_point(c.p) - M.ZERO_C:.1f}, {M.loaded_boiling_point(c) - M.ZERO_C:.1f}")
-say(f"""**In the nine cases** of 25, 62 and 100 mbar and 40, 58.3 and 80 % humidity, for sorbent loaded at 20 °C, the hand value lies {B['c2_min']:.1f} to {B['c2_max']:.1f} K above the start of the standstill. The authors call pressures up to 100 mbar and humidities from 40 % typical (p. 1337). In the model, deeper vacuum and more humid air both lower the level; no measurement here tests that.
+say(f"""**In the nine cases** of 25, 62 and 100 mbar and 40, 58.3 and 80 % humidity, for sorbent loaded at 20 °C, the hand value lies {B['c2_min']:.1f} to {B['c2_max']:.1f} K above the start of the standstill. The authors call pressures up to 100 mbar and humidities from 40 % typical (p. 1337). Deeper vacuum and more humid air both lower the level in the model; no measurement here tests that.
 
-**Beyond that range.** At 20 mbar, and at 90 % humidity, the gap stays inside the same range; at 100 mbar and 30 % it is {B['gaps'][100.0, 0.3, 20.0]:.1f} K. At 150 and 200 mbar it grows to about {B['c15_high_min']:.0f} to {B['c15_high_max']:.0f} K. Sorbent loaded at 10 °C lies {min(B['c15_cold']):.1f} to {max(B['c15_cold']):.1f} K off, sorbent loaded at 30 °C {B['c15_warm']:.1f} K (the wall curve is the same in all runs). At 100 mbar and 20 % humidity the middle does not stand still: it warms by another {B['c15_rise']:.1f} K in the 10 min after the air has gone. By then conduction has brought {100 * M.conduction_share(R['air', (100.0, 0.2, 20.0)], M.air_out(R['air', (100.0, 0.2, 20.0)])[0]):.0f} % of its heat, against {100 * M.conduction_share(R['air', (100.0, 0.583, 20.0)], M.air_out(R['air', (100.0, 0.583, 20.0)])[0]):.0f} % at 58.3 % humidity: heat from the walls comes before vapour has filled the bed.""")
+**Beyond that range.** At 20 mbar, and at 90 % humidity, the gap stays inside the same range; at 100 mbar and 30 % it is {B['gaps'][100.0, 0.3, 20.0]:.1f} K. At 150 and 200 mbar it grows to about {B['c15_high_min']:.0f} to {B['c15_high_max']:.0f} K. Sorbent loaded at 10 °C lies {min(B['c15_cold']):.1f} to {max(B['c15_cold']):.1f} K off in the two runs at 62 mbar and {B['c15_cold_100']:.1f} K at 100 mbar and 40 % humidity, sorbent loaded at 30 °C {B['c15_warm']:.1f} K (62 mbar; the wall curve is the same in all runs). At 100 mbar and 20 % humidity the middle does not stand still either: it warms by another {B['c15_rise']:.1f} K in the 10 min after the air has gone. Conduction has brought {100 * M.conduction_share(R['air', (100.0, 0.2, 20.0)], M.air_out(R['air', (100.0, 0.2, 20.0)])[0]):.0f} % of its heat by then, against {100 * M.conduction_share(R['air', (100.0, 0.583, 20.0)], M.air_out(R['air', (100.0, 0.583, 20.0)])[0]):.0f} % at 58.3 % humidity: heat comes before vapour has filled the bed.""")
 
 # %%
 fig, ax = plt.subplots(figsize=(7.6, 4.6))
@@ -384,7 +381,7 @@ ax.legend(fontsize=7.5, ncol=2)
 plt.show()
 
 # %% [markdown]
-# **What hardly moves it.** Twelve runs change the wall temperature, the width, the conductivity and the diffusivity one at a time. In the model the conductivity and the width mostly stretch time, so for them a fixed level is close to an identity; the wall temperature is the real variation.
+# **What hardly moves its start.** Eleven runs, besides the printed one, change the wall temperature, the width, the conductivity and the diffusivity one at a time. In the model the conductivity and the width mostly stretch time, so for them a fixed start is close to an identity; the wall temperature is the real variation.
 
 # %%
 print("run (5 x 5 cells)                level (°C)   air down to 1 % after about (min)")
@@ -394,9 +391,11 @@ print("one step beyond:")
 for name, h in R["beyond"].items():
     print(f"{name:<32}{M.air_out(h)[1]:>9.2f}{M.air_out(h)[0]:>14.0f}")
 _b = [M.air_out(h)[1] for h in R["beyond"].values()]
-say(f"""The level stays between {B['c4_low']:.2f} and {B['c4_high']:.2f} °C in the twelve runs and between {min(_b):.2f} and {max(_b):.2f} °C one step further out, while the moment itself moves from about {min(v[0] for v in B['at'].values()):.0f} to about {max(v[0] for v in B['at'].values()):.0f} min. What changes is the **end**. The centre passes 43 °C after {B['end']['as printed']:.0f} min as printed, {B['end']['wall to 110 °C']:.0f} min with the wall at 110 °C, {B['end']['conductivity 89 mW/m/K']:.0f} min with twice the conductivity and {B['end']['width 36 mm']:.0f} min at half the width.
+say(f"""The start stays between {B['c4_low']:.2f} and {B['c4_high']:.2f} °C in the twelve runs and between {min(_b):.2f} and {max(_b):.2f} °C one step further out. What changes is the **end**. The centre passes 43 °C after {B['end']['as printed']:.0f} min as printed, {B['end']['wall to 75 °C']:.0f} min with the wall at 75 °C, {B['end']['wall to 110 °C']:.0f} min with the wall at 110 °C, {B['end']['conductivity 89 mW/m/K']:.0f} min with twice the conductivity and {B['end']['width 36 mm']:.0f} min at half the width.
 
-The moment at which the air is gone depends on the grid: in run M3 it is about {M.air_out(R['ladder'][10])[0]:.0f} min with 10 and with 20 cells a side ({M.air_out(R['ladder'][10])[0]:.1f} and {M.air_out(R['ladder'][20])[0]:.1f}), and at 25 mbar it is one to two minutes at best. The level there is flat, so it does not feel this.""")
+The later part does move: until that moment the middle sags to {B['low']['as printed']:.1f} °C as printed, {B['low']['wall to 75 °C']:.1f} °C with the wall at 75 °C and {B['low']['wall to 110 °C']:.1f} °C at 110 °C ({B['low']['conductivity 89 mW/m/K']:.1f} °C with twice the conductivity, {B['low']['width 36 mm']:.1f} °C at half the width). At 18 mm it does not stand still: it goes from 41 to 43 °C in {R['width', 18.0].passes(43.0) - R['width', 18.0].passes(41.0):.1f} min.
+
+The moment at which the air is gone is the same on 10 and 20 cells in run M3 ({M.air_out(R['ladder'][10])[0]:.1f} and {M.air_out(R['ladder'][20])[0]:.1f} min); at 25 mbar it depends on the grid and carries no claim. The start is flat there.""")
 
 # %% [markdown]
 # ### R4. What diffusion does in the model
@@ -412,18 +411,20 @@ for (k, off, lab), c in zip((((1, 0), 0, "no diffusion to $D_0$"), ((2, 1), 1, "
 ax.set(xlabel="temperature passed by the centre (°C)", ylabel="extra time (min)", title="The printed law gives the gaps of Fig. S7", ylim=(-0.4, 7.4))
 ax.legend(fontsize=7.5, ncol=2, loc="upper center")
 plt.show()
-say(f"""**The drawn curves correspond to the printed law.** Over the 17 temperatures read from the figure the gap between $D_0$ and $2D_0$ differs by {B['c7_density']:.2f} min (rms) with the density form and by {B['c7_fraction']:.1f} min with the mole fraction form; the gap between no diffusion and $D_0$ by {B['c7_zero_density']:.2f} and {B['c7_zero_fraction']:.1f} min. The reading error of a gap is 0.2 min. On 20 by 20 cells, in a run outside this notebook (`j124_build_s7_n20.py` in the build notes), the gaps of the first comparison are as good: 0.11 and 1.5 min. The fourth curve, $D_0/2$, touches the one for $D_0$ over most of its length and is not scored.
+say(rf"""**The drawn curves correspond to the printed law.** Over the 17 temperatures read from the figure the gap between $D_0$ and $2D_0$ differs by {B['c7_density']:.2f} min (rms) with the density form and by {B['c7_fraction']:.1f} min with the mole fraction form; the gap between no diffusion and $D_0$ by {B['c7_zero_density']:.2f} and {B['c7_zero_fraction']:.1f} min. The reading error of a gap is 0.2 min. On 20 by 20 cells, in one run outside this notebook, the two numbers are 0.11 and 1.5 min. The fourth curve, $D_0/2$, touches the one for $D_0$ over most of its length and is not scored.
 
-**Which term makes the gap.** In vapour of one species at one pressure the density falls where the temperature rises, so the printed law has a flux in it, and the last term of the heat balance is then a heat sink that grows with $D$. With that term left out, $D_0$ and $2D_0$ pass 80 °C within {B['c7_no_term']:.2f} min of each other, against {R['density', 2.0].passes(80.0) - R['density', 1.0].passes(80.0):.1f} min with it. The sink exists because the model has no flow within the cross section that balances the density-driven flux (its assumption 1); with such a flow the vapour of one species would have no such flux left, and both forms coincide (an argument, not computed here).
+**Which term makes the gap.** In vapour of one species at one pressure the density falls where the temperature rises, so the printed law has a flux in it, and the last term of the heat balance is then a heat sink that grows with $D$. With that term left out, $D_0$ and $2D_0$ pass 80 °C within {B['c7_no_term']:.2f} min of each other.
 
-**It does not touch the message.** The level at 7 min is {R['density', 1.0].at('T_C', 7):.2f} °C in one form and {R['fraction', 1.0].at('T_C', 7):.2f} °C in the other. And with mole fractions the curves for half, once and twice $D_0$ pass 80 °C within {B['c8_fraction']:.2f} min, which supports the authors' statement that the exact value of $D_0$ matters little. The heat capacity of the sorbent was fitted by the authors to the inert run with their own model; the page did not refit it for the other form.
+The two forms differ by a flux of the gas as a whole: $D\,\nabla(c\,y_i) = D\,c\,\nabla y_i + y_i\,D\,\nabla c$, with $c = p/(RT)$ and $y_i = p_i/p$ (the gas volume fraction left aside). In the model gas moves within the cross section by diffusion only (assumption 1, p. 1332), so in the printed law this part stays; a free flow there would take it up, and both forms would then give the same fluxes. The page does not compute that case. The effect is small beside the run: {R['density', 2.0].passes(80.0) - R['density', 1.0].passes(80.0):.1f} of {R['density', 1.0].passes(80.0):.0f} min between $D_0$ and $2D_0$.
 
-**What the vapour is worth.** With diffusion the middle is warm early but passes 80 °C {B['c9_delay_fraction']:.1f} min (mole fractions) to {B['c9_delay_density']:.1f} min (printed law) *later* than without: the early warmth is water that must be driven off again. In return {100 * B['c9_co2_fraction']:.1f} % (mole fractions) or {100 * B['c9_co2_density']:.1f} % (printed law) more CO2 has left after 150 min, and the air is purged within minutes.""")
+**It does not touch the message.** The level at 7 min is {R['density', 1.0].at('T_C', 7):.2f} °C in one form and {R['fraction', 1.0].at('T_C', 7):.2f} °C in the other. With mole fractions the curves for half, once and twice $D_0$ pass 80 °C within {B['c8_fraction']:.2f} min, which supports the authors' statement that the exact value of $D_0$ matters little; with the printed law they are {B['c8_density']:.1f} min apart.
+
+**What the vapour is worth.** With diffusion the middle is warm early but passes 80 °C {B['c9_delay_fraction']:.1f} min (mole fractions) to {B['c9_delay_density']:.1f} min (printed law) *later* than without, which Fig. S7 draws too: the early warmth is no gain. Up to 80 °C the centre takes the same conducted heat with and without diffusion ({B['c9_cond_80']:.1f} MJ per m³ of bed), since what the uptake released is taken back when the water leaves; but with diffusion that heat arrives later, {B['c9_cond_30']:.1f} against {B['c9_cond_30_zero']:.1f} MJ/m³ by 30 min. So diffusion "strongly" controls the heat transfer (p. 1335), as the authors write: at 7 min the middle is at {R['M3'].at('T_C', 7):.0f} °C with it and {R['D zero'].at('T_C', 7):.0f} °C without, but the gain turns into a delay. In return {100 * B['c9_co2_fraction']:.1f} % (mole fractions) or {100 * B['c9_co2_density']:.1f} % (printed law) more CO2 has left after 150 min, and the air is purged within minutes.""")
 
 # %% [markdown]
 # ### R5. The waiting time
 #
-# How long the whole desorption takes for other widths is in the thesis (section 5.3.4, p. 120 and Fig. 5-26), from the same model: the time to release 95 % of the CO2 "increases from 16 minutes for a side length of 18 mm to 81 minutes for a side length of 72 mm". The page finds the four points again. Here 95 % is taken of the CO2 that has left at the end of each run, when the release has died out.
+# How long the whole desorption takes for other widths is in the thesis (section 5.3.4, p. 120 and Fig. 5-26), from the same model: the time after which "95% of the total CO2 desorption capacity was reached", which "increases from 16 minutes for a side length of 18 mm to 81 minutes for a side length of 72 mm". The page finds the four points again. Here 95 % is taken of the CO2 that has left at the end of each run, when the release has died out.
 
 # %%
 print("side (mm)   thesis, Fig. 5-26 (min)   this page (min)")
@@ -435,9 +436,8 @@ say(f"""The largest difference is {B['c10_gap']:.1f} min. From 18 to 72 mm the t
 # ## Validation
 #
 # 1. **Conduction alone.** Sorbent that holds nothing, with a wall that is hot at once, has a closed form: the product of two slab solutions.
-# 2. **Another set of equations.** With mole fractions and four times the diffusivity the model should approach the uniform-gas limit, which has no diffusivity and no outflow per cell.
-# 3. **Grid and time step.** Orders are from three levels (self-convergence); the limit is compared in item 2, not by the order.
-# 4. **Amounts.** What leaves equals what was there minus what is left. That holds by construction of the scheme: an identity, not a test.
+# 2. **Another set of equations.** With mole fractions and four times the diffusivity the model should approach the uniform-gas limit, which has no diffusivity and no outflow per cell. Both routes use the same functions for the isotherms and the heat capacity; only the check values guard those.
+# 3. **Grid, time step and amounts.** Orders are from three levels (self-convergence). What leaves equals what was there minus what is left: an identity of the scheme, not a test.
 
 # %%
 CV80 = float(load_data("check_values.csv", page=PAGE).set_index("name").value["printed_t80_min"])
@@ -446,7 +446,7 @@ print("grid ladder, run M3, steps of 5 and 15 s")
 print(f"{'cells a side':>12}{'T at 7 min':>12}{'T at 30 min':>13}{'80 °C after':>13}{'CO2 at 75 min':>15}")
 for n, v in B["ladder"].items():
     print(f"{n:>12}{v[0]:>12.3f}{v[1]:>13.3f}{v[2]:>13.1f}{v[3]:>15.1f}")
-say(f"""Conduction alone: within {B['c11_inert']:.2f} K of the closed form at 10, 20 and 30 min. Uniform-gas limit: within {B['c11_T']:.3f} K at 7, 20 and 30 min and {B['c11_t80']:.2f} min at 80 °C; released CO2 within {100 * B['c11_co2']:.2f} % (mole fractions at $D_0$). Observed order of the 80 °C time: {B['c12_order']:.1f}; from 10 to 20 cells it changes by {B['c12_change']:.2f} min. The rule set for that change before the run was 0.1 min: **{'met' if B['c12_change'] < 0.1 else 'missed'}**. The limit for zero cell size is {B['limit_t80']:.1f} min; the second code gives {CV80:.1f} min. So the 80 °C time on 10 by 10 cells is known to about 0.3 min, and no sentence on this page hangs on less than 0.5 min, except differences between two runs on the same grid. The level at 7 min moves by less than 0.01 K. Steps of 5 and 15 s instead of 2.5 and 7.5 s change the top of the standstill by {B['c12_level']:.3f} K and the 80 °C time by {abs(R['M3'].passes(80.0) - R['ladder'][10].passes(80.0)):.2f} min. Amounts close to round-off (below 1e-10 of the content).""")
+say(f"""Conduction alone: within {B['c11_inert']:.2f} K of the closed form at 10, 20 and 30 min. Uniform-gas limit: within {B['c11_T']:.3f} K at 7, 20 and 30 min and {B['c11_t80']:.2f} min at 80 °C; released CO2 within {100 * B['c11_co2']:.2f} % (mole fractions at $D_0$). Observed order of the 80 °C time: {B['c12_order']:.1f}; from 10 to 20 cells it changes by {B['c12_change']:.2f} min. The change allowed before the run was 0.1 min: **{'met' if B['c12_change'] < 0.1 else 'missed'}**. Extrapolated to zero cell size and zero time step the time is {B['limit_t80']:.1f} min; the second code gives {CV80:.1f} min (a difference of {B['c12_limit']:.2f} min; the limit of 0.1 min was chosen after the run). The run used on this page gives {R['M3'].passes(80.0):.1f} min, so its times to 80 °C are good to about {abs(R['M3'].passes(80.0) - B['limit_t80']):.1f} min, and no sentence on this page hangs on less than 0.5 min, except differences between two runs on the same grid. Steps of 5 and 15 s instead of 2.5 and 7.5 s change the top of the standstill by {B['c12_level']:.3f} K and the 80 °C time by {abs(R['M3'].passes(80.0) - R['ladder'][10].passes(80.0)):.2f} min. Amounts close to round-off (below 1e-10 of the content).""")
 
 # %%
 # Reuse: another sorbent, with MADE-UP constants, first by hand and then in the full model.
@@ -471,6 +471,7 @@ for n, what, printed, lo, hi in TEXT:
 claims.bound("c2_rule_min", B["c2_min"], min=0.0, max=1.5, **chosen("hand minus model in nine cases; follows from Eq. 26 when conduction is small"))
 claims.bound("c2_rule_max", B["c2_max"], min=0.0, max=1.5, **chosen("as c2_rule_min"))
 claims.bound("c4_spread", B["c4_spread"], max=0.2, **chosen("K, over twelve runs"))
+claims.bound("c4_sag", B["c4_sag"], min=0.5, **chosen("K, lowest temperature of the middle with the wall at 75 minus with the wall at 110 °C"))
 claims.bound("c4_sooner", B["c4_sooner"], min=1.0, **chosen("min; hotter wall, narrower bed, better conductor each end the standstill sooner"))
 claims.bound("c5_share", B["c5_share"], max=0.05, **chosen("conducted share of the centre's heat up to 7 min"))
 claims.bound("c6_model", B["c6_model"], max=1.5, **chosen("K, measured points from 10 to 32 min; set with the value known"))
@@ -483,6 +484,7 @@ claims.bound("c8_fraction", B["c8_fraction"], max=0.3, **chosen("min, spread at 
 for f in ("density", "fraction"):
     claims.bound(f"c9_delay_{f}", B[f"c9_delay_{f}"], min=3.0, max=6.0, **chosen("min; set with the value known"))
     claims.bound(f"c9_co2_{f}", B[f"c9_co2_{f}"], min=0.05, max=0.11, **chosen("extra CO2 at 150 min; set with the value known"))
+claims.bound("c9_cond_80_gap", B["c9_cond_80_gap"], max=0.03, **chosen("relative, conducted heat up to 80 °C with and without diffusion"))
 claims.bound("c10_gap", B["c10_gap"], max=2.0, **chosen("min, each of the four points of Fig. 5-26"))
 claims.bound("c10_square", B["c10_square"], max=1e-3, basis="identity", note="stepped wall: width enters only as its square")
 claims.bound("c11_T", B["c11_T"], max=0.1, **chosen("K, against the uniform-gas limit"))
@@ -490,23 +492,23 @@ claims.bound("c11_t80", B["c11_t80"], max=0.2, **chosen("min, against the unifor
 claims.bound("c11_co2", B["c11_co2"], max=0.01, **chosen("relative, against the uniform-gas limit"))
 claims.bound("c11_inert", B["c11_inert"], max=0.2, **chosen("K, against the closed form of conduction"))
 claims.bound("c12_order", B["c12_order"], min=1.5, max=2.5, basis="theory", note="self-convergence on 5, 10 and 20 cells")
-claims.bound("c12_limit", B["c12_limit"], max=0.3, **chosen("min, extrapolated 80 degC time against the second code"))
-claims.value("c12_change", B["c12_change"], rtol=0.1, unit="min", note="80 degC time, 10 to 20 cells; misses the rule of 0.1 min set before the run")
+claims.bound("c12_limit", B["c12_limit"], max=0.1, **chosen("min, 80 degC time extrapolated to zero cell size and zero step against the second code; set after the run"))
+claims.value("c12_change", B["c12_change"], rtol=0.1, unit="min", note="80 degC time, 10 to 20 cells")
 claims.bound("c12_level", B["c12_level"], max=0.03, **chosen("K, doubling the time step"))
 claims.bound("c13_closure", B["c13_closure"], max=1e-9, basis="identity", structural=True, note="holds by construction of the scheme")
 claims.bound("c18_same", B["c18_same"], max=1e-6, basis="tolerance", note="K, the reusable function against the page's hand balance")
 claims.value("c3_level", B["c3_level"], rtol=1e-6, unit="degC")
 for n, x, tol in (("c2_min", B["c2_min"], 0.06), ("c2_max", B["c2_max"], 0.06), ("c6_gap_low", B["c6_over_min"], 0.06), ("c6_gap_high", B["c6_over_max"], 0.06), ("c6_low", B["c6_low"], 0.01),
                   ("c6_high", B["c6_high"], 0.01), ("c6_enter", B["c6_enter"], 0.05), ("c6_leave", B["c6_leave"], 0.02), ("c6_band", B["c6_band"], 0.02), ("c6_t80", B["c6_t80"], 0.01),
-                  ("c6_cross", B["c6_cross"], 0.01), ("c6_cross_drawn", B["c6_cross_drawn"], 0.01), ("c1_leaves", B["c1_leaves"], 0.02), ("c1_band", B["c1_band"], 0.02), ("c4_low", B["c4_low"], 0.002), ("c4_high", B["c4_high"], 0.002),
+                  ("c6_cross", B["c6_cross"], 0.01), ("c1_leaves", B["c1_leaves"], 0.02), ("c1_band", B["c1_band"], 0.02), ("c4_low", B["c4_low"], 0.002), ("c4_high", B["c4_high"], 0.002),
                   ("c14_cond_30", B["c14_cond_30"], 0.1), ("c14_cond_40", B["c14_cond_40"], 0.1), ("c14_water_7", B["c14_water_7"], 0.02), ("c15_cold_max", max(B["c15_cold"]), 0.05),
-                  ("c15_cold_min", min(B["c15_cold"]), 0.05), ("c15_warm", B["c15_warm"], 0.1), ("c15_high_min", B["c15_high_min"], 0.05), ("c15_high_max", B["c15_high_max"], 0.03),
+                  ("c15_cold_min", min(B["c15_cold"]), 0.05), ("c15_cold_100", B["c15_cold_100"], 0.05), ("c19_pass", B["c19_pass"], 0.05), ("c19_after", B["c19_after"], 0.1),
+                  ("c9_cond_80", B["c9_cond_80"], 0.03), ("c9_cond_30", B["c9_cond_30"], 0.1), ("c9_cond_30_zero", B["c9_cond_30_zero"], 0.03), ("c15_warm", B["c15_warm"], 0.1), ("c15_high_min", B["c15_high_min"], 0.05), ("c15_high_max", B["c15_high_max"], 0.03),
                   ("c15_rise", B["c15_rise"], 0.1), ("c16_z_share", B["c16_z_share"], 0.05), ("c10_t18", B["c10_t18"], 0.02), ("c10_t36", B["c10_t36"], 0.02), ("c10_t54", B["c10_t54"], 0.02),
                   ("c10_t72", B["c10_t72"], 0.02), ("c18_dp", B["c18_dp"], 0.03), ("c18_drh", B["c18_drh"], 0.03), ("c18_example", B["c18_example"], 0.1)):
     claims.value(n, x, rtol=tol)
 # numbers typed in the opening
-claims.says("42", "c1_level"), claims.says("42", "c6_high"), claims.says("at most 1.2", "c2_max")
-claims.says("between 1 and 2", "c6_gap_low"), claims.says("between 1 and 2", "c6_gap_high")
+claims.says("between 1 and 2", "c6_gap_low"), claims.says("between 1 and 2", "c6_gap_high"), claims.says("30", "c6_band")
 
 # %% [markdown]
 # **Break table.** Each row puts one defect or one rival reading into the runs or the balance and recomputes the claims. Claims marked structural hold by construction.
@@ -519,6 +521,7 @@ _swap = {**R, **{("density", f): R["fraction", f] for f in (0.5, 1.0, 2.0)}, **{
 _boil = T_boil - B["c3_level"]
 ROWS = [
     ("no diffusion", ["run"], spoil(M3=ZERO), {}),
+    ("diffusion in the run called no diffusion", ["run"], {**R, "D zero": R["M3"]}, {}),
     ("loaded from air of 40 % humidity", ["run", "measured"], spoil(M3=RH40), {}),
     ("no diffusion, in the curve 'with diffusion'", ["diffusion"], {**R, ("density", 1.0): ZERO, ("fraction", 1.0): ZERO}, {}),
     ("the two forms of the diffusion law swapped", ["diffusion"], _swap, {}),
@@ -539,7 +542,8 @@ ROWS = [
     ("heat of adsorption 5 % higher in the uniform-gas route", ["numerics"], spoil(uniform=M.uniform_gas(sorb(dh_w=1.05 * S.dh_w), WALL, 150.0)), {}),
     ("closed form with a wall 1 K hotter", ["numerics"], spoil(T_step=93.46), {}),
     ("wall a whole cell away on the grid ladder", ["numerics"], spoil(ladder={n: hot(with_(half_wall=False), WALL, 80.5, n=n, dt=(5.0, 15.0)) for n in (5, 10, 20)}), {}),
-    ("steps of 60 s", ["numerics"], {**R, "coarse step": M.BedModel(BASE, WALL, dt=(60.0, 60.0)).run(21.0)}, {}),
+    ("steps of 60 s", ["numerics"], {**R, "coarse step": M.BedModel(BASE, WALL, dt=(60.0, 60.0)).run(80.5)}, {}),
+    ("the printed wall in the run with a wall to 60 °C", ["hand"], spoil(cool=M.BedModel(COOL, WALL, n=5, dt=(5.0, 15.0)).run(80.0)), {}),
 ]
 EXTRA = ("CO2 loading forgotten in the reusable function", "twice the heat of adsorption in the full model of the example",
          "80 °C time of the uniform-gas limit taken for the limit of the grid")
@@ -554,6 +558,8 @@ for label, groups, runs, kw in ROWS:
             new = {f"c10_t{w:.0f}": x for w, x in zip(W_MM, t)} | {"c10_gap": float(np.abs(t - W_T95).max())}
         else:
             new.update(GROUPS[g](runs, **kw))
+    if "limit_t80" in new:
+        new["c12_limit"] = abs(new["limit_t80"] - CV80)
     if "c15_cold" in new:
         new["c15_cold_min"], new["c15_cold_max"] = min(new["c15_cold"]), max(new["c15_cold"])
     for name in claims.metrics:
@@ -574,16 +580,16 @@ print(f"\n{len(ROWS) + len(EXTRA)} rows; claims that no row fails: {', '.join(_o
 print(f"run time (here {time.time() - T_START:.0f} s, of which runs {T_RUNS:.0f} s and break table {time.time() - t_:.0f} s)")
 
 # %% [markdown]
-# **What the page does not claim.** That other sorbents stand still at 42 °C. That the level is measured at any other pressure or humidity than those of run M3. That the waiting times of the model are right: in the one run they are not. Why they are off. That vapour does no good: more CO2 leaves with it, and the air is purged. Anything about cost or the ageing of the sorbent. Figures of the paper that show the same run and are not scored here: Figs. 3(b), S6, S8, S9 and S10; Fig. 5 gives released CO2 and recovery for other pressures and humidities, but no temperature.
+# **What the page does not claim.** That other sorbents stand still at 42 °C. That the level is measured at any other pressure or humidity than those of run M3. That the waiting times of the model are right: in the one run they are not, and why is not known. That vapour does no good: more CO2 leaves with it. Anything about cost or ageing. Figs. 3(b), 4(b), S6, S8, S9 and S10 show the same run and are not scored here; Fig. 5 gives no temperature.
 #
-# **Sources read.** The article and its supporting information in full; of the thesis, pages 62, 87, 94, 107, 120 and 121. A calculation of the level was looked for in these and not found; no wider search is claimed.
+# **Sources read.** The article and its supporting information in full; of the thesis, pages 62, 74, 87, 94, 100, 107, 120 and 121. The text of the whole thesis was searched for "plateau", "stagnation" and "standstill": none of the passages calculates the level.
 
 # %% [markdown]
 # ## What pymrm adds
 #
-# The coupled model: four fields in two space directions, with isotherms that couple all fields in every cell, an outflow that is fixed only by the constant pressure, and a wall temperature that changes every step, solved as one Newton system. That replaces a rearrangement of the balances by hand. What does not need pymrm is the message: the hand balance is one root, and the uniform-gas limit is a short `scipy` function.
+# The coupled model: four fields in two space directions, isotherms that couple all fields in every cell, an outflow fixed only by the constant pressure and a wall temperature that changes every step, in one Newton system. What does not need pymrm is the message: the hand balance is one root, and the uniform-gas limit is a short `scipy` function.
 #
-# New compared with the paper and the thesis pages read: the level of the standstill from a balance by hand, the range in which it holds, and the term behind the gap between two curves of Fig. S7. `J1.21` uses the same kind of heat balance for a bed that takes up CO2 from a feed at pressure; here the vapour comes from the bed itself, under vacuum, and the balance explains a temperature reading during desorption. `J1.15`, on the same sorbent, does not score this run.
+# New compared with the paper and the thesis pages read: the level of the standstill from a balance by hand, the range in which it holds, and the term behind the gap between two curves of Fig. S7. `J1.21` uses the same kind of heat balance for a bed that takes up CO2 at pressure; here the vapour comes from the bed itself. `J1.15`, on the same sorbent, does not score this run.
 
 # %% [markdown]
 # ## Reuse
@@ -595,18 +601,24 @@ print(f"run time (here {time.time() - T_START:.0f} s, of which runs {T_RUNS:.0f}
 # T = standstill(p=40, T_load=20, p_w_load=humid(0.6), water_loading=my_isotherm, dh_w=46e3, c_s=1500, q_co2=1.0)
 # ```
 #
-# It refuses impossible inputs and a pump pressure at or below the water pressure of the loading air, and it warns outside 25 to 100 mbar, loading at 20 °C and 40 to 80 % humidity. It does not know whether your bed fills with vapour before heat arrives; the range is where that was checked, for one sorbent.
+# It refuses a heat of adsorption or a heat capacity in the wrong unit (the message names the unit), a pump pressure not above the water pressure of the loading air and other impossible inputs, and it warns outside 25 to 100 mbar, loading between 19.5 and 21 °C and 40 to 80 % humidity. The loading `q_co2` must be in mol/kg of dry sorbent. It does not know whether your bed fills with vapour before heat arrives.
 
 # %%
 _c = lambda **k: M.hand_level(BASE, **k) - B["c3_level"] - M.ZERO_C
 q_iso = [M.isosteric_heat(S, q, 315.0) / 1e3 for q in (3.9, 5.0)]
-say(f"""Tried above on a sorbent with made-up constants: {T_hand:.1f} °C by hand against {T_full:.1f} °C in the full model. Around run M3 one mbar more moves the level by {B['c18_dp']:+.2f} K and one point of humidity by {B['c18_drh']:+.2f} K. A heat capacity 10 % higher moves it by {_c(c_s=1.1 * S.c_s):+.2f} K, a heat of adsorption of 45 or 53 instead of 49 kJ/mol by {_c(dh_w=45e3):+.2f} or {_c(dh_w=53e3):+.2f} K. (The printed isotherm itself implies {min(q_iso):.0f} to {max(q_iso):.0f} kJ/mol at 42 °C and these loadings.)
+_T_meas = 0.5 * (B['c6_low'] + B['c6_high'])                  # the measured middle, to read the hand balance backwards
+_p_back = M.one_root(lambda p: _lv(replace(BASE, p=p)) - _T_meas, 30.0, 100.0)
+_rh_back = M.one_root(lambda rh: _lv(replace(BASE, p_w0=M.humid(rh))) - _T_meas, 0.3, 0.85)
+_warm = M.air_out(R['air', (62.0, 0.583, 30.0)])[1] - M.air_out(R['air', (62.0, 0.583, 10.0)])[1]
+say(f"""Tried above on a sorbent with made-up constants: {T_hand:.1f} °C by hand against {T_full:.1f} °C in the full model. Around run M3 one mbar more moves the level by {B['c18_dp']:+.2f} K, one point of humidity by {B['c18_drh']:+.2f} K and a heat capacity 10 % higher by {_c(c_s=1.1 * S.c_s):+.2f} K. (The printed isotherm itself implies about {np.mean(q_iso):.0f} kJ/mol at 42 °C and these loadings.)
+
+The range was checked with one wall curve (to {WALL[1].max():.1f} °C) and one width ({1e3 * BASE.width:.0f} mm); the function knows neither. At {COOL.p:.0f} mbar and 40 % humidity with the wall scaled to 60 °C the middle never stands still in the model: it passes the hand value of {B['c19_hand']:.0f} °C after {B['c19_pass']:.0f} min and is {B['c19_after']:.1f} K above it at {R['cool'].t[-1]:.0f} min.
 
 **2. Reading a thermocouple in the middle of such a bed.**
 
-- *Its level* tells pressure and moisture. In the model a level some degrees higher than expected points to a higher pressure in the bed or to sorbent loaded from drier air, not to better heating.
-- *Its end* tells that heat from the walls has driven off enough of the water in the middle. Conducted heat arrives some time before that and is used up by desorption, so a flat reading does not mean that nothing happens.
-- *What this page does not know.* One run with one sorbent loaded at 20 °C is all the measurement there is. The model's waiting times are off, about {B['c1_leaves'] - B['c6_leave']:.0f} min too long at the end of the standstill and {B['c6_t80'] - R['M3'].passes(80.0):.0f} min too short at 80 °C.""")
+- *Its level* depends on the pressure in the bed and on the humidity **and temperature** of the air the bed was loaded from. In the model the level is {_warm:.1f} K higher after loading at 30 than at 10 °C, at the same humidity. One reading cannot tell these causes apart, and the hand balance read backwards is biased: the measured {_T_meas:.1f} °C of run M3 would give about {_p_back:.0f} mbar instead of 62, or about {100 * _rh_back:.0f} % humidity instead of 58.3. In the model of that run a hotter wall hardly changes where the standstill starts.
+- *Its end* tells that heat from the walls has driven off enough of the water in the middle. Conducted heat arrives before that and is used up by desorption, so a flat reading does not mean that nothing happens.
+- *What this page does not know.* One run with one sorbent loaded at 20 °C is all the measurement there is, and the model's waiting times are off in it.""")
 
 # %% [markdown]
 # **Related pages:** `J1.15` (steam purge on the same sorbent), `J1.21` (a bed that keeps its heat), `J1.12`, `J1.16` and `J1.26` (columns in thermal and vacuum swing), `J8.1` (drying under vacuum).

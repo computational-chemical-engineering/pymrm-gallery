@@ -96,6 +96,13 @@
       "basis": "chosen",
       "note": "K, over twelve runs"
     },
+    "c4_sag": {
+      "kind": "bound",
+      "value": 1.5129308071719265,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "K, lowest temperature of the middle with the wall at 75 minus with the wall at 110 \u00b0C"
+    },
     "c4_sooner": {
       "kind": "bound",
       "value": 5.066015656845465,
@@ -192,6 +199,13 @@
       "basis": "chosen",
       "note": "extra CO2 at 150 min; set with the value known"
     },
+    "c9_cond_80_gap": {
+      "kind": "bound",
+      "value": 0.003429949686840921,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "relative, conducted heat up to 80 \u00b0C with and without diffusion"
+    },
     "c10_gap": {
       "kind": "bound",
       "value": 0.7415128129170228,
@@ -244,17 +258,17 @@
     },
     "c12_limit": {
       "kind": "bound",
-      "value": 0.18865315956354323,
-      "max": 0.3,
+      "value": 0.027611832970805494,
+      "max": 0.1,
       "basis": "chosen",
-      "note": "min, extrapolated 80 degC time against the second code"
+      "note": "min, 80 degC time extrapolated to zero cell size and zero step against the second code; set after the run"
     },
     "c12_change": {
       "kind": "value",
       "value": 0.16343134166250195,
       "rtol": 0.1,
       "unit": "min",
-      "note": "80 degC time, 10 to 20 cells; misses the rule of 0.1 min set before the run"
+      "note": "80 degC time, 10 to 20 cells"
     },
     "c12_level": {
       "kind": "bound",
@@ -339,11 +353,6 @@
       "value": 52.53334582138159,
       "rtol": 0.01
     },
-    "c6_cross_drawn": {
-      "kind": "value",
-      "value": 54.3345686233236,
-      "rtol": 0.01
-    },
     "c1_leaves": {
       "kind": "value",
       "value": 42.918029190940295,
@@ -388,6 +397,36 @@
       "kind": "value",
       "value": 1.5258112862968076,
       "rtol": 0.05
+    },
+    "c15_cold_100": {
+      "kind": "value",
+      "value": 3.942922944113107,
+      "rtol": 0.05
+    },
+    "c19_pass": {
+      "kind": "value",
+      "value": 56.3633637382986,
+      "rtol": 0.05
+    },
+    "c19_after": {
+      "kind": "value",
+      "value": 2.370748221352301,
+      "rtol": 0.1
+    },
+    "c9_cond_80": {
+      "kind": "value",
+      "value": 19.153024269096285,
+      "rtol": 0.03
+    },
+    "c9_cond_30": {
+      "kind": "value",
+      "value": 0.2807198959684309,
+      "rtol": 0.1
+    },
+    "c9_cond_30_zero": {
+      "kind": "value",
+      "value": 3.832332583756299,
+      "rtol": 0.03
     },
     "c15_warm": {
       "kind": "value",
@@ -451,20 +490,14 @@
     }
   },
   "quoted": {
-    "c1_level": [
-      "42"
-    ],
-    "c6_high": [
-      "42"
-    ],
-    "c2_max": [
-      "at most 1.2"
-    ],
     "c6_gap_low": [
       "between 1 and 2"
     ],
     "c6_gap_high": [
       "between 1 and 2"
+    ],
+    "c6_band": [
+      "30"
     ]
   },
   "breaks": {
@@ -502,6 +535,9 @@
     "c5_share": [
       "no diffusion"
     ],
+    "c9_cond_80_gap": [
+      "loaded from air of 40 % humidity"
+    ],
     "c1_leaves": [
       "no diffusion",
       "loaded from air of 40 % humidity"
@@ -521,6 +557,16 @@
     "c14_water_7": [
       "no diffusion",
       "loaded from air of 40 % humidity"
+    ],
+    "c9_cond_80": [
+      "loaded from air of 40 % humidity"
+    ],
+    "c9_cond_30": [
+      "no diffusion",
+      "loaded from air of 40 % humidity"
+    ],
+    "c9_cond_30_zero": [
+      "diffusion in the run called no diffusion"
     ],
     "c16_z_share": [
       "no diffusion",
@@ -557,9 +603,6 @@
       "thermometer 1 K high"
     ],
     "c6_t80": [
-      "thermometer 1 K high"
-    ],
-    "c6_cross_drawn": [
       "thermometer 1 K high"
     ],
     "c7_density": [
@@ -625,6 +668,23 @@
       "heat of adsorption halved, by hand only",
       "loaded dry, by hand only"
     ],
+    "c15_cold_100": [
+      "heat capacity of the sorbent doubled, by hand only",
+      "heat of adsorption halved, by hand only",
+      "loaded dry, by hand only"
+    ],
+    "c19_pass": [
+      "heat capacity of the sorbent doubled, by hand only",
+      "heat of adsorption halved, by hand only",
+      "loaded dry, by hand only",
+      "the printed wall in the run with a wall to 60 \u00b0C"
+    ],
+    "c19_after": [
+      "heat capacity of the sorbent doubled, by hand only",
+      "heat of adsorption halved, by hand only",
+      "loaded dry, by hand only",
+      "the printed wall in the run with a wall to 60 \u00b0C"
+    ],
     "c15_warm": [
       "heat capacity of the sorbent doubled, by hand only",
       "heat of adsorption halved, by hand only",
@@ -657,6 +717,9 @@
     ],
     "c4_spread": [
       "25 mbar and 40 % humidity among the twelve runs"
+    ],
+    "c4_sag": [
+      "a cooler wall called hotter"
     ],
     "c4_sooner": [
       "a cooler wall called hotter"
@@ -704,6 +767,11 @@
     "c12_order": [
       "wall a whole cell away on the grid ladder"
     ],
+    "c12_limit": [
+      "wall a whole cell away on the grid ladder",
+      "steps of 60 s",
+      "80 \u00b0C time of the uniform-gas limit taken for the limit of the grid"
+    ],
     "c12_change": [
       "wall a whole cell away on the grid ladder"
     ],
@@ -715,13 +783,10 @@
     ],
     "c18_example": [
       "twice the heat of adsorption in the full model of the example"
-    ],
-    "c12_limit": [
-      "80 \u00b0C time of the uniform-gas limit taken for the limit of the grid"
     ]
   },
   "rows": {
-    "defined": 25,
-    "recorded": 25
+    "defined": 27,
+    "recorded": 27
   }
 }

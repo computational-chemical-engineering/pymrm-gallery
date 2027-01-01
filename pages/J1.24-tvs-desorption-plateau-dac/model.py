@@ -581,6 +581,11 @@ def numbers_run(R):
         for t in (7, 20, 30, 40):
             b[f"c14_{what}_{t}"] = float(np.interp(t, h.t, total))
     i = h.t <= 7.0 + 1e-9
+    zero = R["D zero"]
+    cum = lambda g, t: float(np.interp(t, g.t, np.cumsum(g.cond))) / 1e6                   # conducted heat, MJ per m3 of bed
+    b["c9_cond_80"], b["c9_cond_80_zero"] = cum(h, h.passes(80.0)), cum(zero, zero.passes(80.0))
+    b["c9_cond_30"], b["c9_cond_30_zero"] = cum(h, 30.0), cum(zero, 30.0)
+    b["c9_cond_80_gap"] = abs(b["c9_cond_80"] - b["c9_cond_80_zero"]) / b["c9_cond_80"]
     b["c16_z_share"] = float(h.gas_z[i].sum() / (h.case.sorbent.rho_s * (h.q_w[i][-1] - h.q_w[0])))
     b["c1_leaves"] = h.passes(43.0)
     b["c1_enters"] = h.passes(41.0)
@@ -600,24 +605,39 @@ def numbers_hand(R, **hand):
     nine = [gap[(p, rh, 20.0)] for p, rh in NINE]
     b["c2_min"], b["c2_max"] = min(nine), max(nine)
     b["c15_cold"] = [gap[62.0, 0.583, 10.0], gap[62.0, 0.4, 10.0]]
+    b["c15_cold_100"] = gap[100.0, 0.4, 10.0]
     b["c15_warm"] = gap[62.0, 0.583, 30.0]
     high = [gap[k] for k in gap if k[0] > 100.0]
     b["c15_high_min"], b["c15_high_max"] = min(high), max(high)
     h = R["air", (100.0, 0.2, 20.0)]
     t, T = air_out(h)
     b["c15_rise"] = h.at("T_C", t + 10.0) - T
+    cool = R["cool"]                                  # 100 mbar, 40 %, wall to 60 degC: the hand level against the middle
+    b["c19_hand"] = lev(cool.case)
+    r = find_roots(lambda t: cool.at("T_C", t) - b["c19_hand"], 0.0, cool.t[-1], n_scan=len(cool.t))["roots"]
+    b["c19_pass"] = float(r[0]) if len(r) == 1 else float(cool.t[-1])                        # not within the run
+    b["c19_after"] = cool.at("T_C", cool.t[-1]) - b["c19_hand"]                            # at the end of the run, 80 min
     b["c18_dp"] = (lev(replace(base, p=63.0)) - lev(replace(base, p=61.0))) / 2
     b["c18_drh"] = (lev(replace(base, p_w0=humid(0.593))) - lev(replace(base, p_w0=humid(0.573)))) / 2
     return b
 
 
+def sag(h, T_C=43.0):
+    """Lowest centre temperature (degC) from 10 min until the centre passes ``T_C``."""
+    i = (h.t >= 10.0) & (h.t <= h.passes(T_C))
+    return float(h.T_C[i].min())
+
+
 def numbers_level(R):
-    """Spread of the level and the moment of comparison over the runs of ``R["vary"]``; end of the standstill."""
+    """Spread of the start of the standstill over the runs of ``R["vary"]``; its end and its sag over ``R["end"]``."""
     at = {k: air_out(h) for k, h in R["vary"].items()}
     T = [v[1] for v in at.values()]
     end = {k: h.passes(43.0) for k, h in R["end"].items()}
-    first = end.pop("as printed")
-    return dict(at=at, end={"as printed": first, **end}, c4_spread=max(T) - min(T), c4_low=min(T), c4_high=max(T), c4_sooner=first - max(end.values()))
+    low = {k: sag(h) for k, h in R["end"].items()}
+    first = end["as printed"]
+    sooner = first - max(end[k] for k in ("wall to 110 °C", "width 36 mm", "conductivity 89 mW/m/K"))
+    return dict(at=at, end=end, low=low, c4_spread=max(T) - min(T), c4_low=min(T), c4_high=max(T), c4_sooner=sooner,
+                c4_sag=low["wall to 75 °C"] - low["wall to 110 °C"])
 
 
 def numbers_measured(R, meas, drawn, level, shift=0.0):
@@ -635,8 +655,6 @@ def numbers_measured(R, meas, drawn, level, shift=0.0):
     meet = find_roots(lambda x: h.at("T_C", x) - float(f(x)), 45.0, 70.0)["roots"]
     if len(meet) == 1:
         b["c6_cross"] = float(f(meet[0]))
-    meet = one_root(lambda x: float(g(x)) - float(f(x)), 45.0, 70.0)                     # the authors' drawn curve
-    b["c6_cross_drawn"] = float(f(meet))
     b["c6_drawn_rms"] = float(np.sqrt(np.mean([(h.at("T_C", a) - float(g(a))) ** 2 for a in range(8, 171, 2)])))
     return b
 
@@ -684,7 +702,9 @@ def numbers_numerics(R):
     b["ladder"] = {n: (h.at("T_C", 7.0), h.at("T_C", 30.0), h.passes(80.0), h.released(1, 75.0)) for n, h in R["ladder"].items()}
     t80 = [v[2] for v in b["ladder"].values()]
     study = observed_orders(lambda n: b["ladder"][n][2], tuple(b["ladder"]))
-    b["c12_order"], b["limit_t80"] = float(study["orders"][0]), float(study["extrapolated"])
+    b["c12_order"], b["limit_cells"] = float(study["orders"][0]), float(study["extrapolated"])
+    # implicit Euler is first order in the step: the run on half the step gives the shift to zero step
+    b["limit_t80"] = b["limit_cells"] - 2.0 * (R["coarse step"].passes(80.0) - R["M3"].passes(80.0))
     b["c12_change"] = abs(t80[2] - t80[1])
     top = lambda h: float(h.T_C[h.t <= 20.0].max())
     b["c12_level"] = abs(top(R["M3"]) - top(R["coarse step"]))
@@ -704,9 +724,9 @@ def standstill(p, T_load, p_w_load, water_loading, dh_w, c_s, q_co2=0.0, C_w=419
     water_loading : callable
         ``water_loading(T, p_w)`` in mol/kg, ``T`` in K and ``p_w`` in mbar; nan where the isotherm has no value.
     dh_w, c_s : float
-        Heat of adsorption of water (J/mol, positive) and heat capacity of the dry sorbent (J/kg/K).
+        Heat of adsorption of water (J/mol, positive; 2e4 to 2e5) and heat capacity of the dry sorbent (J/kg/K; 300 to 1e4).
     q_co2 : float, optional
-        CO2 loading (mol/kg), taken as unchanged; ``C_w`` and ``C_c`` are heat capacities of adsorbed water and CO2 (J/kg/K).
+        CO2 loading, taken as unchanged; the loading must be in mol/kg of dry sorbent (not g/g); ``C_w`` and ``C_c`` are heat capacities of adsorbed water and CO2 (J/kg/K).
 
     Raises
     ------
@@ -714,15 +734,19 @@ def standstill(p, T_load, p_w_load, water_loading, dh_w, c_s, q_co2=0.0, C_w=419
         For impossible inputs, and when the vapour at ``p`` would not be taken up by the loaded sorbent.
     """
     T0 = T_load + ZERO_C
-    if min(p, p_w_load, dh_w, c_s) <= 0 or q_co2 < 0 or not 250.0 < T0 < 373.0:
-        raise ValueError("pressures, heat and heat capacity must be positive, q_co2 not negative, T_load a loading temperature in degC")
+    if min(p, p_w_load) <= 0 or q_co2 < 0 or not 250.0 < T0 < 373.0:
+        raise ValueError("pressures must be positive, q_co2 (mol/kg of dry sorbent) not negative, T_load a loading temperature in degC")
+    if not 2e4 < dh_w < 2e5:
+        raise ValueError(f"dh_w = {dh_w:g} is not a heat of adsorption in J/mol (expected 2e4 to 2e5; kJ/mol must be multiplied by 1000)")
+    if not 300.0 < c_s < 1e4:
+        raise ValueError(f"c_s = {c_s:g} is not a heat capacity in J/kg/K (expected 300 to 1e4; kJ/kg/K must be multiplied by 1000)")
     if p_w_load >= p_vap(T0):
         raise ValueError("the loading air cannot hold that much water: p_w_load is at or above the vapour pressure at T_load")
     if p <= p_w_load:
         raise ValueError("no standstill of this kind: the pump pressure is not above the water pressure of the loading air, so the "
                          "loaded sorbent takes up no vapour")
-    if not (25.0 <= p <= 100.0 and 19.0 <= T_load <= 21.0 and 0.4 <= p_w_load / p_vap(T0) <= 0.8):
-        warnings.warn("outside the tested range (25 to 100 mbar, loaded at 20 degC from air of 40 to 80 % humidity)", stacklevel=2)
+    if not (25.0 <= p <= 100.0 and 19.5 <= T_load <= 21.0 and 0.4 <= p_w_load / p_vap(T0) <= 0.8):
+        warnings.warn("outside the tested range (25 to 100 mbar, loaded at 19.5 to 21 degC from air of 40 to 80 % humidity)", stacklevel=2)
     q0 = float(water_loading(T0, p_w_load))
     if not np.isfinite(q0):
         raise ValueError("the isotherm has no value at the loading state")

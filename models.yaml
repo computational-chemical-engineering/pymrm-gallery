@@ -9742,11 +9742,12 @@ models:
     slug: tvs-desorption-plateau-dac
     title: "Wurzbacher et al. (2016): why the middle of a humid bed stays at 42 °C during vacuum desorption"
     description: >
-      Wurzbacher et al. heated a square bed of amine-functionalised cellulose, loaded with CO2 and water from humid air, from its walls at
-      62 mbar. The middle warmed within minutes and then stood still near 42 °C. The page rebuilds their two-dimensional model from the
-      printed equations and shows that the standstill temperature is an equilibrium with vapour at the pump pressure: a heat balance by hand
-      gives it to within about 1 °C for sorbent loaded at 20 °C, and in the model wall temperature, bed width, conductivity and diffusivity hardly move it. The page also traces the
-      difference between two curves of the supporting information to the density gradient in the printed diffusion law.
+      Wurzbacher et al. heated a square bed of amine-functionalised cellulose, which had taken up CO2 and water from humid air, from its
+      walls at 62 mbar. The middle warmed within minutes and then stood still between 41 and 43 °C. The page rebuilds their two-dimensional
+      model from the printed equations and shows that a heat balance by hand puts the temperature of the standstill 1 to 2 °C above the
+      measured one, and that in the model of that run a change of wall temperature, bed width, conductivity or diffusivity (not to zero)
+      hardly moves the temperature at which it starts. The page also traces the difference between two curves of the supporting information to
+      the density gradient in the printed diffusion law.
     section: J
     status: planned
     tier: T2
