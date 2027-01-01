@@ -1,0 +1,818 @@
+{
+  "page": "C1.7",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "level_cells": {
+      "kind": "bound",
+      "value": 30.0,
+      "min": 27.0,
+      "basis": "chosen",
+      "note": "of 30 cells within 10 %, rows 1e3 to 1e5 Hz; rule set with the values known"
+    },
+    "all_cells": {
+      "kind": "exact",
+      "value": 74,
+      "margin": 0.004246134259919571,
+      "min_margin": 1e-05,
+      "note": "of 100; the rule of 90, set before the SI was opened, is missed"
+    },
+    "level_low": {
+      "kind": "value",
+      "value": -0.06354821617461892,
+      "rtol": 0.0001
+    },
+    "level_high": {
+      "kind": "value",
+      "value": 0.02998674636373755,
+      "rtol": 0.0001
+    },
+    "five_rates": {
+      "kind": "exact",
+      "value": 5
+    },
+    "symmetric_best": {
+      "kind": "exact",
+      "value": 3
+    },
+    "static_optimum": {
+      "kind": "value",
+      "value": 0.2564413114350961,
+      "rtol": 1e-06
+    },
+    "level_rate": {
+      "kind": "value",
+      "value": 27.659858285850753,
+      "rtol": 1e-06
+    },
+    "gain_mixed": {
+      "kind": "value",
+      "value": 107.86038384790945,
+      "rtol": 1e-06
+    },
+    "f_even": {
+      "kind": "value",
+      "value": 0.21109677229069215,
+      "rtol": 0.0001
+    },
+    "flat_spread": {
+      "kind": "bound",
+      "value": 3.3117209407733806e-06,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "1e4 to 1e11 Hz at 0.6 eV"
+    },
+    "largest_fall": {
+      "kind": "bound",
+      "value": 6.003223310457884e-06,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "below the highest rate at any lower frequency; ten amplitudes, 1e-4 to 1e12 Hz, half decades"
+    },
+    "fast_limit_gap": {
+      "kind": "bound",
+      "value": 1.2778667013435552e-12,
+      "max": 1e-06,
+      "basis": "theory",
+      "note": "periodic rate at 1e11 Hz against averaged constants"
+    },
+    "swing_low": {
+      "kind": "value",
+      "value": 2.6231764211461464,
+      "rtol": 0.001
+    },
+    "swing_high": {
+      "kind": "value",
+      "value": 18.709612066907255,
+      "rtol": 0.001
+    },
+    "run_cells": {
+      "kind": "bound",
+      "value": 21.0,
+      "min": 18.0,
+      "basis": "chosen",
+      "note": "of 24 within 20 % of 2e5; rule set with the values known"
+    },
+    "run_n": {
+      "kind": "exact",
+      "value": 24
+    },
+    "run_median": {
+      "kind": "value",
+      "value": 191833.27138526458,
+      "rtol": 0.001
+    },
+    "run_odd": {
+      "kind": "value",
+      "value": 87784.69357904418,
+      "rtol": 0.001
+    },
+    "run_low": {
+      "kind": "value",
+      "value": 138067.47936216762,
+      "rtol": 0.001
+    },
+    "run_high": {
+      "kind": "value",
+      "value": 222189.9309671851,
+      "rtol": 0.001
+    },
+    "run_cells_002": {
+      "kind": "exact",
+      "value": 23
+    },
+    "run_cells_004": {
+      "kind": "exact",
+      "value": 13
+    },
+    "run_cells_m005": {
+      "kind": "exact",
+      "value": 6
+    },
+    "run_cells_005": {
+      "kind": "exact",
+      "value": 10
+    },
+    "run06_low": {
+      "kind": "value",
+      "value": 179830.0922946064,
+      "rtol": 0.001
+    },
+    "run06_high": {
+      "kind": "value",
+      "value": 198358.8794339467,
+      "rtol": 0.001
+    },
+    "rate_cells": {
+      "kind": "exact",
+      "value": 9
+    },
+    "rate_never": {
+      "kind": "exact",
+      "value": 1
+    },
+    "rate_median": {
+      "kind": "value",
+      "value": 251899.97210685126,
+      "rtol": 0.001
+    },
+    "rate_low": {
+      "kind": "value",
+      "value": 87972.15485998243,
+      "rtol": 0.001
+    },
+    "rate_high": {
+      "kind": "value",
+      "value": 1306382.253550689,
+      "rtol": 0.001
+    },
+    "level_cells_equal": {
+      "kind": "exact",
+      "value": 1
+    },
+    "level_cells_fit": {
+      "kind": "exact",
+      "value": 24
+    },
+    "run_cells_equal": {
+      "kind": "exact",
+      "value": 5
+    },
+    "run_cells_fit": {
+      "kind": "exact",
+      "value": 20
+    },
+    "rival_time": {
+      "kind": "exact",
+      "value": 5
+    },
+    "rival_drift": {
+      "kind": "exact",
+      "value": 3
+    },
+    "rival_flow": {
+      "kind": "exact",
+      "value": 4
+    },
+    "stop_cells": {
+      "kind": "exact",
+      "value": 46
+    },
+    "periodic_cells": {
+      "kind": "exact",
+      "value": 11
+    },
+    "stop_1e7": {
+      "kind": "value",
+      "value": 3.1064944159361403,
+      "rtol": 0.001
+    },
+    "settle_1e7": {
+      "kind": "value",
+      "value": 757098.1651515572,
+      "rtol": 0.001
+    },
+    "settle_1e5": {
+      "kind": "value",
+      "value": 7570.981651515573,
+      "rtol": 0.001
+    },
+    "drift_1e7": {
+      "kind": "value",
+      "value": 5.7960130062430265e-06,
+      "rtol": 0.001
+    },
+    "layer_fast": {
+      "kind": "value",
+      "value": 13.319715529582334,
+      "rtol": 1e-06
+    },
+    "layer_10Hz": {
+      "kind": "value",
+      "value": 8.426825011517334,
+      "rtol": 1e-05
+    },
+    "share_10Hz": {
+      "kind": "value",
+      "value": 0.6326580318327244,
+      "rtol": 1e-05
+    },
+    "gain_layer": {
+      "kind": "value",
+      "value": 52.34459753306292,
+      "rtol": 1e-05
+    },
+    "kept_layer": {
+      "kind": "value",
+      "value": 0.48155400479386984,
+      "rtol": 1e-05
+    },
+    "kept_de3": {
+      "kind": "value",
+      "value": 0.7626330858989077,
+      "rtol": 1e-05
+    },
+    "kept_third": {
+      "kind": "value",
+      "value": 0.27880386537523255,
+      "rtol": 1e-05
+    },
+    "kept_sites": {
+      "kind": "value",
+      "value": 0.6116726414154878,
+      "rtol": 1e-05
+    },
+    "kept_sphere": {
+      "kind": "value",
+      "value": 0.4186783848642028,
+      "rtol": 0.0001
+    },
+    "gain_sphere": {
+      "kind": "value",
+      "value": 45.79722688576534,
+      "rtol": 0.0001
+    },
+    "kept_thin": {
+      "kind": "value",
+      "value": 0.9984489983128226,
+      "rtol": 1e-05
+    },
+    "depth_90_mm": {
+      "kind": "value",
+      "value": 0.1908674667673504,
+      "rtol": 1e-05
+    },
+    "phi_layer": {
+      "kind": "value",
+      "value": 5.803198448357695,
+      "rtol": 1e-06
+    },
+    "phi_observed": {
+      "kind": "value",
+      "value": 2.7945534534202197,
+      "rtol": 1e-05
+    },
+    "kept58_low": {
+      "kind": "bound",
+      "value": 0.471601714697281,
+      "min": 0.45,
+      "basis": "chosen",
+      "note": "nine cases at 5.8; rule set with the values known"
+    },
+    "kept58_high": {
+      "kind": "bound",
+      "value": 0.5072586466008576,
+      "max": 0.55,
+      "basis": "chosen",
+      "note": "the same, largest"
+    },
+    "kept07_low": {
+      "kind": "bound",
+      "value": 0.9060635780293624,
+      "min": 0.9,
+      "basis": "chosen",
+      "note": "nine cases at 0.7; rule set with the values known"
+    },
+    "sphere07_low": {
+      "kind": "value",
+      "value": 0.8310880389178819,
+      "rtol": 0.0001
+    },
+    "sphere07_high": {
+      "kind": "value",
+      "value": 0.8850959537437322,
+      "rtol": 0.0001
+    },
+    "kept58_face30": {
+      "kind": "value",
+      "value": 0.3957174327599792,
+      "rtol": 1e-05
+    },
+    "kept58_up": {
+      "kind": "value",
+      "value": 0.4102475861297047,
+      "rtol": 1e-05
+    },
+    "kept58_down": {
+      "kind": "value",
+      "value": 0.5717374496884763,
+      "rtol": 1e-05
+    },
+    "phi90_low": {
+      "kind": "value",
+      "value": 0.7438901168538891,
+      "rtol": 0.0001
+    },
+    "phi90_high": {
+      "kind": "value",
+      "value": 1.1767515664817685,
+      "rtol": 0.0001
+    },
+    "obs28_low": {
+      "kind": "value",
+      "value": 0.46130214998050073,
+      "rtol": 0.0001
+    },
+    "obs28_high": {
+      "kind": "value",
+      "value": 0.5323616580565174,
+      "rtol": 0.0001
+    },
+    "obs05_low": {
+      "kind": "value",
+      "value": 0.9282865642076411,
+      "rtol": 0.0001
+    },
+    "bend": {
+      "kind": "value",
+      "value": 9.532625338248941,
+      "rtol": 1e-06
+    },
+    "order_low": {
+      "kind": "bound",
+      "value": 0.9902615108274124,
+      "min": 0.95,
+      "max": 1.01,
+      "basis": "chosen",
+      "note": "1.0 eV, 1 to 3 Hz"
+    },
+    "order_high": {
+      "kind": "bound",
+      "value": 0.4878247229417887,
+      "min": 0.45,
+      "max": 0.55,
+      "basis": "chosen",
+      "note": "1.0 eV, 30 to 100 Hz; square root"
+    },
+    "frozen_gap": {
+      "kind": "bound",
+      "value": 0.0012815864378072916,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "0.6 eV, 1 to 1000 Hz, both depths, 40 cells"
+    },
+    "grid_order_low": {
+      "kind": "bound",
+      "value": 1.9940575158912537,
+      "min": 1.9,
+      "basis": "theory",
+      "note": "second order; both definitions"
+    },
+    "grid_order_high": {
+      "kind": "bound",
+      "value": 1.9981907799119467,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order; both definitions"
+    },
+    "grid_limit": {
+      "kind": "bound",
+      "value": 1.7011243214852721e-07,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "extrapolated from 40 and 80 cells against the first integral"
+    },
+    "time_gap": {
+      "kind": "bound",
+      "value": 9.443009711951333e-07,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "12 against 24 elements per half, 1.0 eV, 30 Hz"
+    },
+    "thin_gap": {
+      "kind": "bound",
+      "value": 2.880995829679378e-07,
+      "max": 1e-05,
+      "basis": "identity",
+      "note": "supply time near zero against the matrix exponentials"
+    },
+    "balance_ratio": {
+      "kind": "bound",
+      "value": 0.9982691666319771,
+      "max": 1.0,
+      "basis": "theory",
+      "note": "turnovers per cycle over the ceiling"
+    },
+    "over_balance": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.052102330089430327,
+      "min_margin": 0.01,
+      "note": "of 30 printed cells, 1 to 100 Hz"
+    },
+    "over_largest": {
+      "kind": "value",
+      "value": 2.7956176958805754,
+      "rtol": 0.0001
+    },
+    "jacobian": {
+      "kind": "bound",
+      "value": 1.720449153528812e-08,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "against central differences at a random state"
+    },
+    "example_low": {
+      "kind": "value",
+      "value": 0.7501387639923284,
+      "rtol": 0.0001
+    },
+    "example_high": {
+      "kind": "value",
+      "value": 0.8178597381690753,
+      "rtol": 0.0001
+    }
+  },
+  "quoted": {
+    "gain_mixed": [
+      "108"
+    ],
+    "f_even": [
+      "0.21"
+    ],
+    "run_cells_equal": [
+      "5"
+    ],
+    "run_cells_002": [
+      "23"
+    ],
+    "run_median": [
+      "2e5"
+    ],
+    "run06_low": [
+      "1.8e5"
+    ],
+    "run06_high": [
+      "2.0e5"
+    ],
+    "run_cells": [
+      "21"
+    ],
+    "run_n": [
+      "24"
+    ],
+    "rate_cells": [
+      "9"
+    ],
+    "static_optimum": [
+      "0.2564"
+    ],
+    "sphere07_low": [
+      "0.83"
+    ],
+    "sphere07_high": [
+      "0.89"
+    ],
+    "kept_sphere": [
+      "0.42"
+    ]
+  },
+  "breaks": {
+    "level_cells": [
+      "surface enthalpy 0 at the base state"
+    ],
+    "all_cells": [
+      "surface enthalpy 0 at the base state"
+    ],
+    "level_low": [
+      "surface enthalpy 0 at the base state"
+    ],
+    "level_high": [
+      "surface enthalpy 0 at the base state"
+    ],
+    "five_rates": [
+      "surface enthalpy 0 at the base state"
+    ],
+    "static_optimum": [
+      "surface enthalpy 0 at the base state"
+    ],
+    "level_rate": [
+      "surface enthalpy 0 at the base state"
+    ],
+    "gain_mixed": [
+      "surface enthalpy 0 at the base state"
+    ],
+    "settle_1e7": [
+      "surface enthalpy 0 at the base state"
+    ],
+    "settle_1e5": [
+      "surface enthalpy 0 at the base state"
+    ],
+    "f_even": [
+      "surface enthalpy 0 at the base state"
+    ],
+    "swing_low": [
+      "surface enthalpy 0 at the base state"
+    ],
+    "swing_high": [
+      "surface enthalpy 0 at the base state"
+    ],
+    "phi_layer": [
+      "surface enthalpy 0 at the base state",
+      "every depth 20 % larger"
+    ],
+    "symmetric_best": [
+      "sensitivity: best pair, not symmetric"
+    ],
+    "periodic_cells": [
+      "stopped runs, not the periodic state"
+    ],
+    "flat_spread": [
+      "stopped runs, not the periodic state"
+    ],
+    "largest_fall": [
+      "stopped runs, not the periodic state"
+    ],
+    "fast_limit_gap": [
+      "stopped runs, not the periodic state",
+      "rate constants at the mean energy"
+    ],
+    "run_cells": [
+      "one fixed time of 0.2 s",
+      "flow of the level rate during the run",
+      "printed rates, not the part of the way",
+      "sensitivity: runs start at 0.04 eV"
+    ],
+    "run_cells_002": [
+      "one fixed time of 0.2 s"
+    ],
+    "run_median": [
+      "flow of the level rate during the run",
+      "printed rates, not the part of the way",
+      "sensitivity: runs start at 0.04 eV"
+    ],
+    "run_odd": [
+      "flow of the level rate during the run",
+      "sensitivity: runs start at 0.04 eV"
+    ],
+    "run_low": [
+      "flow of the level rate during the run",
+      "printed rates, not the part of the way",
+      "sensitivity: runs start at 0.04 eV"
+    ],
+    "run_high": [
+      "flow of the level rate during the run",
+      "printed rates, not the part of the way",
+      "sensitivity: runs start at 0.04 eV"
+    ],
+    "run06_low": [
+      "flow of the level rate during the run",
+      "printed rates, not the part of the way",
+      "sensitivity: runs start at 0.04 eV"
+    ],
+    "run06_high": [
+      "flow of the level rate during the run",
+      "printed rates, not the part of the way",
+      "sensitivity: runs start at 0.04 eV"
+    ],
+    "rate_cells": [
+      "part of the way, not the printed rates",
+      "sensitivity: runs start at 0.04 eV"
+    ],
+    "rate_never": [
+      "part of the way, not the printed rates"
+    ],
+    "rate_median": [
+      "part of the way, not the printed rates",
+      "sensitivity: runs start at 0.04 eV"
+    ],
+    "rate_low": [
+      "part of the way, not the printed rates",
+      "sensitivity: runs start at 0.04 eV"
+    ],
+    "rate_high": [
+      "part of the way, not the printed rates",
+      "sensitivity: runs start at 0.04 eV"
+    ],
+    "level_cells_equal": [
+      "sensitivity: ends at equal rate (a), both 0.02 eV weaker"
+    ],
+    "run_cells_equal": [
+      "sensitivity: ends at equal rate (a), both 0.02 eV weaker"
+    ],
+    "level_cells_fit": [
+      "sensitivity: lines (b) fitted from 0.1 to 0.3 eV"
+    ],
+    "run_cells_fit": [
+      "sensitivity: lines (b) fitted from 0.1 to 0.3 eV"
+    ],
+    "run_n": [
+      "entries beyond half of the way left out"
+    ],
+    "rival_time": [
+      "within 50 % in place of within 20 %"
+    ],
+    "rival_drift": [
+      "within 50 % in place of within 20 %"
+    ],
+    "rival_flow": [
+      "within 50 % in place of within 20 %"
+    ],
+    "run_cells_004": [
+      "within 50 % in place of within 20 %"
+    ],
+    "run_cells_m005": [
+      "within 50 % in place of within 20 %"
+    ],
+    "run_cells_005": [
+      "within 50 % in place of within 20 %"
+    ],
+    "stop_cells": [
+      "runs of 1e5 cycles"
+    ],
+    "stop_1e7": [
+      "runs of 1e5 cycles"
+    ],
+    "drift_1e7": [
+      "runs of 1e5 cycles"
+    ],
+    "sphere07_low": [
+      "every depth 20 % larger"
+    ],
+    "sphere07_high": [
+      "every depth 20 % larger"
+    ],
+    "layer_fast": [
+      "every depth 20 % larger"
+    ],
+    "layer_10Hz": [
+      "every depth 20 % larger"
+    ],
+    "share_10Hz": [
+      "every depth 20 % larger"
+    ],
+    "gain_layer": [
+      "every depth 20 % larger"
+    ],
+    "kept_layer": [
+      "every depth 20 % larger"
+    ],
+    "kept_de3": [
+      "every depth 20 % larger"
+    ],
+    "kept_third": [
+      "every depth 20 % larger"
+    ],
+    "kept_sites": [
+      "every depth 20 % larger"
+    ],
+    "kept_sphere": [
+      "every depth 20 % larger"
+    ],
+    "gain_sphere": [
+      "every depth 20 % larger"
+    ],
+    "kept_thin": [
+      "every depth 20 % larger"
+    ],
+    "phi_observed": [
+      "every depth 20 % larger"
+    ],
+    "bend": [
+      "every depth 20 % larger"
+    ],
+    "example_low": [
+      "every depth 20 % larger"
+    ],
+    "example_high": [
+      "every depth 20 % larger"
+    ],
+    "depth_90_mm": [
+      "depth for 80 % in place of 90 %"
+    ],
+    "kept58_low": [
+      "group with half the depth"
+    ],
+    "kept58_high": [
+      "group with the radius of the sphere"
+    ],
+    "kept07_low": [
+      "group with half the depth"
+    ],
+    "phi90_low": [
+      "group with the radius of the sphere",
+      "group with half the depth"
+    ],
+    "kept58_face30": [
+      "group with the radius of the sphere",
+      "group with half the depth"
+    ],
+    "kept58_up": [
+      "group with the radius of the sphere",
+      "group with half the depth"
+    ],
+    "kept58_down": [
+      "group with the radius of the sphere",
+      "group with half the depth"
+    ],
+    "phi90_high": [
+      "group with the radius of the sphere",
+      "group with half the depth"
+    ],
+    "obs28_low": [
+      "group with the radius of the sphere",
+      "group with half the depth"
+    ],
+    "obs28_high": [
+      "group with the radius of the sphere",
+      "group with half the depth"
+    ],
+    "obs05_low": [
+      "group with the radius of the sphere",
+      "group with half the depth"
+    ],
+    "order_low": [
+      "1 to 3 Hz with a tenth of the diffusivity"
+    ],
+    "order_high": [
+      "30 to 100 Hz without diffusion resistance"
+    ],
+    "frozen_gap": [
+      "a hundred times less gas in the pores"
+    ],
+    "grid_order_low": [
+      "pymrm layer only: outer gradient over a full cell",
+      "pymrm layer only: supply time doubled"
+    ],
+    "grid_order_high": [
+      "closed form only: supply time 0.01 % too long"
+    ],
+    "grid_limit": [
+      "pymrm layer only: outer gradient over a full cell",
+      "pymrm layer only: supply time doubled"
+    ],
+    "time_gap": [
+      "three time elements per half period"
+    ],
+    "thin_gap": [
+      "thin layer: 1/1000 of the supply time"
+    ],
+    "balance_ratio": [
+      "ceiling without the surface step of the weak half"
+    ],
+    "over_balance": [
+      "ceiling without the surface step of the weak half"
+    ],
+    "over_largest": [
+      "ceiling without the surface step of the weak half"
+    ],
+    "jacobian": [
+      "Jacobian of the surface rates 1 % too large"
+    ]
+  },
+  "rows": {
+    "defined": 28,
+    "recorded": 28
+  },
+  "rows_nan": {
+    "run_odd": [
+      "printed rates, not the part of the way"
+    ]
+  }
+}

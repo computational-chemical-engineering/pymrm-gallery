@@ -1,0 +1,83 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: C1.7
+slug: ardagh-switched-catalyst-layer
+title: "Ardagh et al. (2019): how fast is it worth switching a catalyst?"
+section: C
+status: published
+tier: T1
+priority: P1
+structures: [S4, S1]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Ardagh, M. A.", "Abdelrahman, O. A.", "Dauenhauer, P. J."]
+  year: 2019
+  title: "Principles of Dynamic Heterogeneous Catalysis: Surface Resonance and Turnover Frequency Response"
+  container: "ACS Catalysis 9(8), 6929-6937"
+  doi: 10.1021/acscatal.9b01606
+  note: >
+    Read from the page images (journal page = PDF page + 6928): Eqs. 1 and 2 (pp. 6930, 6931), Eqs. 3 to 12 and the
+    constants (p. 6935), Figs. 3 and 4 and the text on them (pp. 6931 to 6933). Supporting information: listing
+    (pp. S2 to S8) and Table S1 (p. S24). No PDF and no page image is stored in the repository. The porous layer, the
+    stopped-run reading and the group are worked out on this page.
+
+consulted:
+  - authors: ["Foley, B. L.", "Razdan, N. K."]
+    year: 2024
+    container: "iScience 27, 109543"
+    doi: 10.1016/j.isci.2024.109543
+    note: "Main text read, its supporting information not. Constant rate at high frequency, time-averaged rate constants."
+  - authors: ["Foley, B. L.", "Razdan, N. K."]
+    year: 2021
+    container: "manuscript LLNL-JRNL-826507 (8 September 2021)"
+    doi: 10.26434/chemrxiv-2021-10hk4
+    note: "Manuscript read; the version posted on ChemRxiv under this doi not compared. Periodic state of a square wave by linear algebra, averaged rate constants."
+  - authors: ["Dauenhauer, P. J."]
+    year: 2025
+    container: "arXiv 2511.16701"
+    note: "One remark on diffusion and convection in real particles (p. 16)."
+  - authors: ["Canavan, J. R.", "Abdelrahman, O. A.", "Foley, B. L.", "Dauenhauer, P. J."]
+    year: 2025
+    container: "ACS Catalysis 15, 17024-17039"
+    doi: 10.1021/acscatal.5c03878
+    note: "Accepted manuscript read. Constant rate at high frequency; transport left out."
+  - authors: ["Herz, R. K."]
+    year: 2015
+    container: "Industrial & Engineering Chemistry Research 54, 4095-4102"
+    doi: 10.1021/ie503860w
+    note: "Read as an abstract only. Diffusion in a porous catalyst with a cycled gas feed."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 68
+datasets:
+  - ardagh-2019-table-s1.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (another script, no pymrm) agrees within its rtol before the first result; rows that rest on the page's reading or share its time elements are named on the page"
+  - "the pymrm layer against the closed first integral for fast switching: order and extrapolated limit"
+  - "the thin layer against matrix exponentials, and twice the number of time elements"
+  - "turnovers per cycle against a ceiling from the balance of the product on the surface"
+  - "each claim has a break row that moves it"
+
+adds: >
+  The porous layer: construct_grad and construct_div on the depth axis of a space-time array, NumJac for the switched
+  surface and one bounded newton solve for the periodic state. The well-mixed results and the closed limits are NumPy and SciPy.
+
+agreement: >
+  With our end points the printed level rates (1e3 to 1e5 Hz) come back within 10 %; over all rows up to 1e5 Hz the chosen rule is
+  missed. The fall at the highest frequencies is not in the periodic solution, and we do not know why the two differ. One reading,
+  tested on the table only: runs that stop after one common number of cycles give it at most of the cells that can tell, on the part of the
+  way from start to level. The values are printed on the page and checked by CI.
+
+caveats: >
+  The paper states that its averages were taken after the oscillation had become stable and does not print the number of cycles
+  behind the table, so the run length is a reading. The end points of the wave are chosen by us except at 0.6 eV: the
+  paper takes two ends "of equal rate" (p. 6933) on "extrapolated linear fits" (p. 6935) and prints neither the fits nor the ends
+  used for the table. The effective diffusivity, the porosity and the depth are chosen. The layer has no film, one temperature, equimolar counter-diffusion, and takes the printed catalyst
+  density as that of the porous pellet.
