@@ -16,26 +16,26 @@
 
 # %% [markdown]
 # ---
-# title: "Elutriation and TDH (Wen & Chen): the TDH is a convention, the correlation vanishes for the finest fines, and Table 2 is not what it gives"
-# description: "Checks selected printed numbers of Wen and Chen's freeboard paper, checks selected Table 2 entries at the printed column diameter using the paper's gas-property and particle-density limits, works out the shape of the elutriation correlation and derives the TDH rules from the decay law, and solves the batch elutriation of a chosen 50 % fines bed in pymrm against its exact solution. No measured data are judged."
+# title: "Elutriation and freeboard height (Wen and Chen, 1982): state the tolerance of a TDH, and do not extend the correlation below 37 µm"
+# description: "Wen and Chen let the entrainment flux above a fluidized bed decay exponentially with height from its value at the bed surface to the elutriation flux, and correlate the elutriation rate constant per particle size. The page recomputes selected printed numbers, compares Table 2 with the correlation at the printed sizes, shows how the freeboard height depends on the tolerance chosen for it and how the correlation behaves for fine particles, and solves the batch elutriation of a chosen bed in pymrm against its exact solution. No measured data are judged."
 # categories: [sec:E, struct:S1, tier:T1, data:tier6]
 # date: 2026-12-17
 # ---
 #
-# # Elutriation and TDH (Wen & Chen)
+# # Elutriation and freeboard height (Wen and Chen)
 #
 # **Catalog ID:** `E1.6` · **Structures:** `S1` · **Tier:** T1
 #
-# Wen and Chen (1982) let the solids flux above a bubbling fluidized bed decay exponentially from the surface flux
-# $F_0$ to the elutriation flux $F_\infty$ (eq 18), tabulate and average the decay constant $a$ (Table 1), and
-# correlate an elutriation rate constant $E$ per particle size from a wall-friction force balance (eqs 10-17). They
-# use TDH "in the loose sense" (p. 120) and illustrate its estimation with a 1 % excess over the elutriation flux
-# (p. 121). They use published measurements from other investigators. Table 2 gives the numerical comparison with
-# George and Grace's (1980) values, while the other experimental comparison points appear as figure symbols. This page
-# checks selected printed numbers, checks selected Table 2 entries at the printed column diameter using the paper's
-# gas-property and particle-density limits, works out what the correlation and the TDH rules imply, and solves the
-# batch elutriation of a size distribution in pymrm. It never claims that the correlation fits measurements beyond
-# what Table 2 prints.
+# **Wen and Chen (1982) estimate how fast a gas carries solids out of a bubbling bed: the upward flux of solids falls
+# exponentially with height to an elutriation flux that a correlation gives per particle size, and 80 % of their
+# elutriation data lie within 50 % of it (pp. 120, 124), for sizes of 37 to 3400 µm and columns of 0.034 to 2.06 m. A
+# freeboard height (the TDH) means something only with its tolerance, because the flux only approaches its final value:
+# at their recommended decay constant of 4.0 1/m each factor of ten in the tolerance adds 0.58 m. Below about 44 µm (sand, 0.99 m/s,
+# the column of Table 2) the printed equations give less elutriation for finer particles, and the authors' range stops at
+# 37 µm, so do not extend the correlation to finer fines. Seven of the eight calculated values of their Table 2 are
+# within 12 % of what the printed equations give at the printed sizes for sand of 2650 kg/m3 in air at 300 K (Table 2 states neither); the
+# eighth, 14.0 kg/(m2 s) at 30 µm and 1.22 m/s, is about 1.3 times the largest value the equations allow within the
+# authors' gas limits.**
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -113,8 +113,8 @@ def say(text, **v):
 # the comparison is fair; however, it is not satisfactory at the low gas velocity." (pp. 124-125).
 #
 # The question of this page: what do the printed numbers decide? Wen and Chen's data are those of the investigators
-# listed in Appendix 1 (pp. 125-127), shown in figures. The page uses printed figure labels and digitises no plotted
-# points. George and Grace (1980), Geldart et al. (1979), Tanaka and Shinohara (1978) and Leva (1951) are cited as Wen
+# listed in Appendix 1 (pp. 125-127), shown in figures. The page uses printed figure labels, reads a few curve values of Figs 6 and 12 by eye (R3,
+# R4) and digitises no plotted points. George and Grace (1980), Geldart et al. (1979), Tanaka and Shinohara (1978) and Leva (1951) are cited as Wen
 # and Chen cite them; the originals were not consulted.
 
 # %% [markdown]
@@ -162,7 +162,7 @@ def say(text, **v):
 # Table 2's second size read as 45.5 µm (printed 65.5) for the levels and the batch; $\rho_e = \rho_g$ in Geldart's
 # form; the batch bed (four equal fines cuts at the Table 2 sizes, 12.5 % each, and 50 % coarse with $E = 0$, freeboard
 # above the TDH, $U_0$ = 0.99 m/s, $W_0/A$ = 500 kg/m$^2$ only for a seconds axis); $F_0/F_\infty$ = 1000 for the TDH
-# illustration (the paper gives no worked example with a stated $F_0/F_\infty$, so the page chooses $r$ = 1000); the 90 % of the fines of the batch criterion; every verdict threshold of K1-K15 (in the claims below); the step ladder;
+# illustration (no number is printed; Fig. 6 shows eleven curves with a plateau, ten of them at about 13 to 90, read by eye, and the page chooses $r$ = 1000 to show both rules); the 90 % of the fines of the batch criterion; every verdict threshold of K1-K15 (in the claims below); the step ladder;
 # the 1 µm slope point; "elasticity" = $d\ln E/d\ln d_p$.
 
 # %%
@@ -294,8 +294,9 @@ say("**Table 1:** <<n:d>> of 6 recomputed means overlap the printed averages at 
 # %% [markdown]
 # ### R2: Table 2 against the paper's own correlation
 #
-# Table 2 does not print the gas state, the particle density or the terminal-velocity method behind its E cal. The
-# page therefore compares K4 with a branchwise cap and a scan, and makes K7 a **bound at the printed diameter** using the
+# Table 2 does not print the gas state, the particle density or the terminal-velocity method behind its E cal.
+# Appendix 1 (p. 127) gives the gas of George and Grace's experiments as air at 300 to 445 K, which at atmospheric
+# pressure lies inside the gas limits below; it does not say that Table 2 used that state. The page therefore compares K4 with a branchwise cap and a scan, and makes K7 a **bound at the printed diameter** using the
 # paper's gas-property and particle-density limits (p. 124: 0.1 < $U_0$ < 10 m/s, 860 < $\rho_s$ < 7850 kg/m$^3$,
 # 1.64e-1 < $\rho_g$ < 1.18 kg/m$^3$, 1.75e-5 < $\mu$ < 4.5e-5 kg/(m s), at $D_c$ = 0.374 m), for any terminal velocity
 # that does not fall with size. The 30 µm row is below the stated size range (floor 37 µm), and the bound does not
@@ -316,7 +317,8 @@ say("**Table 1:** <<n:d>> of 6 recomputed means overlap the printed averages at 
 # - **K8, the text against the table**, by the paper's own deviation measure (p. 124). The printed radical ends before
 #   "/N", so read literally it is $\sqrt{\Sigma}/N$; the RMS reading is $\sqrt{\Sigma/N}$. Both blocks have $N$ = 4, so
 #   their ratio does not depend on the reading. The gap nearly disappears when the 89.5 µm row at 1.22 m/s is omitted,
-#   and the ordering depends on the measure.
+#   and the ordering depends on the measure. The authors' own reservation is "This may be due to the non-circular bed"
+#   (p. 125).
 
 # %%
 rows = [("K4 slope 65.5/63.5 um, 0.99 m/s (nominal; lower corner)", f"{R2['t2_elast_655_635_0p99']:.4f}; {R2['t2_elast_655_635_lo_0p99']:.4f}", "branchwise cap 0.5"),
@@ -324,6 +326,7 @@ rows = [("K4 slope 65.5/63.5 um, 0.99 m/s (nominal; lower corner)", f"{R2['t2_el
         ("model slope between 65.5 and 63.5 um, max over a 9x7x7x2 scan", f"{R2['t2_model_elast_max_scan']:.4f}", "branchwise cap 0.5 (V5)"),
         ("K6 printed R(30)/R(89.5), lower corner", f"{R2['t2_R30_over_R895_lo']:.4f}", f"model max {R2['t2_model_R30_over_R895_max_scan']:.5f} + 0.05"),
         ("K7 printed 14.0, lower corner", "13.95", f"dilute bound {R2['t2_sup_E30_122']:.4f} (ratio {R2['k7_ratio']:.4f})"),
+        ("seven entries at the printed sizes (all but 14.0), largest |E/printed - 1| in %, both gases", f"{R2['t2_seven_max_dev_pct']:.2f}", "CHOSEN threshold 12"),
         ("K8 deviation 0.99 m/s (RMS; literal)", f"{R2['t2_dev_rms_0p99']:.4f}; {R2['t2_dev_literal_0p99']:.4f}", ""),
         ("K8 deviation 1.22 m/s (RMS; literal)", f"{R2['t2_dev_rms_1p22']:.4f}; {R2['t2_dev_literal_1p22']:.4f}", f"ratio {R2['t2_dev_ratio_122_099']:.4f}"),
         ("K8 ratio without 89.5 um at 1.22 m/s (RMS, N = 3 and 4)", f"{R2['t2_dev_ratio_drop_895']:.4f}", "leave-one-row-out"),
@@ -384,6 +387,15 @@ say("**K4:** the printed pairs at 65.5 and 63.5 µm require secant slopes of at 
     k8l=R2["t2_devlog_ratio_122_099"])
 
 # %%
+say("**Seven of eight:** at the printed sizes (65.5 and 63.5 µm as printed) and 0.99 and 1.22 m/s, the page's function "
+    "gives values within <<m7:.1f>> % of the printed E cal for every entry except the 14.0 at 30 µm and 1.22 m/s, "
+    "with the CHOSEN closure and with the alternative gas. Between the printed 65.5 and 63.5 µm rows the printed "
+    "E would have to rise with size faster than the branchwise cap allows (K4). The <<m7:.1f>> % holds for sand of 2650 kg/m3 in "
+    "air at 300 K, which Table 2 does not state; at 293 K the largest deviation of the seven is <<m293:.1f>> %, at 445 K "
+    "<<m445:.1f>> % (air at 101325 Pa, ideal gas, Sutherland viscosity).",
+    m7=R2["t2_seven_max_dev_pct"], m293=S.t2_seven_dev_at_air(PR, C0, 293.0), m445=S.t2_seven_dev_at_air(PR, C0, 445.0))
+
+# %%
 st0 = S.state(S.printed(PR, C0), C0)
 dgrid = np.geomspace(5e-6, 200e-6, 300)
 fig, ax = plt.subplots(figsize=(7.5, 4.4))
@@ -407,21 +419,37 @@ plt.show()
 #
 # Below the size where $Re_p$ reaches $Re_{pc}$, branch 14 applies, and as $d_p \to 0$ with $U_{ts} \to 0$ the slope
 # tends to $\frac12$: E vanishes as $d_p^{1/2}$ (an identity of the class, from K4's form with $e \to 1$, $s \to 0$).
-# By eqs 14-17 as printed, E vanishes for the finest fines; the text, describing Fig. 12's calculated curves (10 to
-# 1000 µm), says "the elutriation rate constant will reach a constant value for small particles" (p. 123); the page
-# digitises no plotted points. Between the two limits E has a maximum in $d_p$. For the illustrated conditions the
-# calculation locates the peak by a bracketed root of `slope_dp`.
+# By eqs 14-17 as printed, E falls as $d_p^{1/2}$ in the limit of vanishing size. The authors' range stops at 37 µm
+# (p. 124), so that limit is an extrapolation, not a prediction of theirs; inside the range, for sand at 0.99 m/s in the column of Table 2, only the stretch from 37 µm
+# to the peak falls. The text, describing Fig. 12 (p. 123), says "the elutriation rate constant will reach a constant
+# value for small particles". The drawn curves of Fig. 12 (p. 124; sand, $D_c$ read as 1.01 m, axis 10 to 1000 µm,
+# curves ending near 200 to 400 µm) do neither: read by eye at 300 ppi (error about 5 %), they rise down to 10 µm, to
+# about 47, 55 and 65 kg/(m2 s) at 1.52, 2.13 and 2.74 m/s. Between the two limits of eqs 14-17 E has a maximum in
+# $d_p$. For the illustrated conditions the calculation locates the peak by a bracketed root of `slope_dp`.
 # At fixed $U_{ts}$ the velocity exponent is $n = d\ln E/d\ln U_0 = \frac{U_0}{U_0-U_{ts}}(1 \pm \frac12 e)$ (+ on
 # branch 14, - on 15), so in the dilute limit $n$ = 6 at $U_0 = \frac43 U_{ts}$ and $n$ = 4 at $1.6U_{ts}$. The paper:
 # "could be as high as the 6th power of the gas velocity for lower gas velocities. At higher gas velocities, the power
 # diminishes to less than one." (p. 123).
 
 # %%
+# Fig. 12's three velocities at 10 µm: eqs 14-17 as printed, and eq 15 alone (c16 = 0 puts the switch of eq 16 at
+# zero, so branch 15 applies at every size), sand, D_c = 1.01 m, the CHOSEN gas.
+_st12 = dict(st0, Dc=1.01)
+F12 = {U: (M.E_of(10e-6, U, _st12), M.E_of(10e-6, U, dict(_st12, c16=0.0))) for U in (1.52, 2.13, 2.74)}
+say("Fig. 12 at 10 µm (sand, $D_c$ = 1.01 m, 1.52, 2.13 and 2.74 m/s): eqs 14-17 as printed give <<a1:.1f>>, <<a2:.1f>> and "
+    "<<a3:.1f>> kg/(m2 s) (CHOSEN closure), against about 47, 55 and 65 read by eye. The curves are close to eq 15 continued "
+    "below the switch of eq 16, which gives <<b1:.1f>>, <<b2:.1f>> and <<b3:.1f>>. All of this is below the 37 µm floor.",
+    a1=F12[1.52][0], a2=F12[2.13][0], a3=F12[2.74][0], b1=F12[1.52][1], b2=F12[2.13][1], b3=F12[2.74][1])
+
+# %%
 say("At 1 µm and 0.99 m/s the slope is <<s:.4f>> (finite-difference second route within <<g:.1e>>), and E is <<e1:.4f>> "
     "kg/(m2 s) at 1 µm and <<e10:.4f>> at 10 µm (CHOSEN closure). E peaks at <<d1:.2f>> µm (<<m1:.4f>> kg/(m2 s), "
     "$U_{ts}/U_0$ = <<u1:.4f>>) at 0.99 m/s and at <<d2:.2f>> µm (<<m2:.4f>>, $U_{ts}/U_0$ = <<u2:.4f>>) at 1.22 m/s, "
     "both on branch 14. For 30 µm the exponent is 6 at $U_0$ = <<n6:.6f>> m/s, i.e. <<r6:.5f>> $U_{ts}$ (below the "
-    "range's 0.1 m/s), and 4 at <<n4:.6f>> m/s (<<r4:.5f>> $U_{ts}$). Where $Re_p$ crosses $Re_{pc}$ (at $U_0$ = "
+    "range's 0.1 m/s; this size is itself below the 37 µm floor). For sand of 37 and 89.5 µm it is 6 (in the dilute "
+    "limit) at $U_0 = \\frac43 U_{ts}$ = <<u37:.2f>> and <<u90:.2f>> m/s, inside the stated velocity range, in line with the "
+    "paper's \"as high as the 6th power\". "
+    "For 30 µm the exponent is 4 at <<n4:.6f>> m/s (<<r4:.5f>> $U_{ts}$). Where $Re_p$ crosses $Re_{pc}$ (at $U_0$ = "
     "<<ur:.5f>> m/s), the exponent drops from <<nb:.5f>> to <<na:.5f>>, a factor <<nj:.4f>>. Up to 10 m/s, the "
     "branch-14 minimum and branch-15 supremum are approximately <<nmin:.4f>> and <<nmax:.4f>>, respectively (the "
     "exponent at 10 m/s is <<n10:.5f>>). With the alternative gas the peak at 0.99 m/s is at <<da:.3f>> µm, the "
@@ -440,6 +468,7 @@ say("At 1 µm and 0.99 m/s the slope is <<s:.4f>> (finite-difference second rout
     nmax=R3["C_n_max_branch15_30um"], n10=R3["C_n_at_10_m_s_30um"], gl=R3["C_geldart_limit_dp0_0p99"],
     g0=R3["C_geldart_0p99_row0"], g1=R3["C_geldart_0p99_row1"], g2=R3["C_geldart_0p99_row2"],
     g3=R3["C_geldart_0p99_row3"], gs=R3["C_geldart_ratio_rho_e_singular_fines"], da=R3["C_dpmax_um_0p99_alt"],
+    u37=4 / 3 * M.terminal_velocity(37e-6, st0), u90=4 / 3 * M.terminal_velocity(89.5e-6, st0),
     nja=R3["C_n_jump_ratio_30um_alt"], nmina=R3["C_n_min_branch14_30um_alt"], nmaxa=R3["C_n_max_branch15_30um_alt"])
 if R3["_n_decreasing"] != 399:
     raise RuntimeError("n is not monotone on branch 14: its minimum is not the end value")
@@ -464,13 +493,25 @@ plt.show()
 # %% [markdown]
 # ### R4: the freeboard profile and the TDH
 #
-# With a common $a$ for all cuts, eqs 7, 8 and 18 summed over the cuts give the mixture the same decay law with
+# Wen and Chen use TDH "in the loose sense as conventionally used: 'the height of freeboard above which rate of solids
+# entrainment does not change appreciably'" (p. 120), and give the formula for an excess of one per cent as an example
+# (p. 121). With a common $a$ for all cuts, eqs 7, 8 and 18 summed over the cuts give the mixture the same decay law with
 # $F_\infty = \sum_i E_iX_i$ (an identity, since $\sum X_i = 1$). With $r = F_0/F_\infty$, Wen and Chen's rule gives
 # $\mathrm{TDH}_{WC} = \ln((r-1)/f)/a$ with $f$ = 0.01, and Tanaka and Shinohara's as quoted gives $\mathrm{TDH}_{TS} =
 # \ln((r-1)/(fr-1))/a$, which exists only for $r > 100$. Hence, from eq 18 alone: each decade of $f$ adds $\ln 10/a$;
 # $\mathrm{TDH}_{TS} < \mathrm{TDH}_{WC}$ exactly when $r > 101$; $\mathrm{TDH}_{WC} - \mathrm{TDH}_{TS} = \ln(r-100)/a$.
-# These are identities of the decay law, not findings about data, and no TDH of a real bed is computed (no $F_0/F_\infty$
-# is printed). $r$ = 1000 is CHOSEN for illustration.
+# These are identities of the decay law, not findings about data, and no TDH of a real bed is computed. No
+# $F_0/F_\infty$ is printed as a number. Read by eye from Fig. 6 (p. 121; error about 15 %), ten of its eleven curves
+# with a plateau start about 13 to 90 times above it. For nine of these ten (up to about 60) the flux never falls to
+# 0.01 $F_0$ and Tanaka and Shinohara's rule has no solution; the tenth, about 90, reaches 100 within its error. The heights
+# below are at the common $a$ recommended on p. 122, not those of the beds: the $a$ of Table 1 differs from bed to bed and a
+# height is inversely proportional to it. $r$ = 1000 is CHOSEN to show both rules.
+
+# %%
+FIG6_R = (13.0, 90.0)   # ends of the readings by eye of Fig. 6 (ratio of the first point of a curve to its plateau)
+say("At the decay constant $a$ = <<a:.1f>> m$^{-1}$ the one per cent rule gives <<h1:.2f>> m at r = <<r1:.0f>> and <<h2:.2f>> m "
+    "at r = <<r2:.0f>>, the ends of the readings of Fig. 6; Tanaka and Shinohara's rule exists only for r > 100.",
+    a=R4["_a4"], h1=M.tdh_wen_chen(FIG6_R[0], R4["_a4"]), h2=M.tdh_wen_chen(FIG6_R[1], R4["_a4"]), r1=FIG6_R[0], r2=FIG6_R[1])
 
 # %%
 say("Each decade of the chosen fraction adds <<pd:.4f>> m at the recommended $a$ = <<a:.1f>> m$^{-1}$ (f = 0.1, 0.01, "
@@ -624,6 +665,7 @@ BOUNDS = [  # name, min, max, basis, note, structural
     ("t2_model_elast_max_scan", None, 0.5, "theory", "branchwise cap: d ln E/d ln d_p <= 1/2 within a branch (V5)", False),
     ("k6_margin", 0.0, None, "chosen", "printed R(30)/R(89.5) lower corner >= model max + 0.05; hypothesis: one gas state, Grace's U_ts", False),
     ("k7_ratio", 1.2, None, "chosen", "printed 14.0 lower corner over the supremum; " + BOX, False),
+    ("t2_seven_max_dev_pct", None, 12.0, "chosen", "largest |E/printed - 1| over the seven entries other than the 14.0, at the printed sizes, both gases; " + CH, False),
     ("t2_dev_ratio_122_099", 1.2, None, "chosen", "paper's deviation measure, 1.22 over 0.99 block (same in both readings); " + CH, False),
     ("C_slope_dp_1um", 0.49, 0.51, "theory", "slope at 1 um near the d_p^(1/2) limit (identity of the class)", False),
     ("k10_n6_dev", None, 0.005, "theory", "|U0/U_ts at n = 6 - 4/3| for 30 um (dilute identity)", False),
@@ -750,25 +792,29 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 
 # %%
 say("**Within printed rounding, <<n1:d>> of 6 Table 1 averages agree, the crossover from eqs 14-15 agrees with eq 16 "
-    "and Fig. 3's locus, and the area-equivalent diameter agrees with 0.374 m. Table 2 is their only printed point-by-point "
-    "comparison of the elutriation correlation with data. The row printed 65.5 µm needs a secant slope at least <<k4:.2f>> times the "
-    "branchwise cap (read as 45.5 µm it is within <<f455:.2f>> % of both printed entries, and the computed <<wl:.1f>> % "
-    "fit window runs from about <<wlo:.1f>> to <<whi:.1f>> µm under the chosen closure). The 30 µm value at 1.22 m/s "
-    "(14.0) exceeds the fixed-diameter bound using the paper's gas-property and particle-density limits (<<sup:.2f>>). "
-    "By the paper's own deviation measure the 1.22 m/s block has <<k8:.2f>> times the deviation of the 0.99 m/s block, "
-    "the reverse of the text by that measure. Omitting the 89.5 µm row at 1.22 m/s nearly closes the gap (RMS ratio "
-    "<<k8d:.4f>>), and the root mean square of ln(cal/exp) reverses the order (<<k8l:.4f>>). Under the chosen closure "
-    "the correlation vanishes as $d_p^{1/2}$ for the finest fines and peaks near <<dm:.0f>> µm at 0.99 m/s. The text "
-    "describes a constant value for small particles in Fig. 12. For 30 µm, extrapolating below the stated velocity "
-    "range gives an exponent of six at $U_0=<<r6:.3f>>U_{ts}$. The exponent first falls below one at the branch switch "
-    "in this case, dropping <<nj:.2f>>-fold. The TDH is a convention: each decade of the chosen fraction adds "
-    "ln 10/a = <<pd:.2f>> m at the recommended a = 4.0 m$^{-1}$, and Tanaka and Shinohara's rule is the shorter "
-    "whenever $F_0 > 101F_\\infty$, an identity of eq 18, not a finding about data. For the chosen 50 % fines bed, the "
-    "pymrm comparison gives a fixed-weight eq 2 time <<k12:.2f>> times the varying-weight time to lose 90 % of the "
-    "fines, and the 45.5 µm cut reaches 90 % loss before the 30 µm cut.** The page uses Table 2's experimental entries "
-    "to compare deviations, to compare the two velocities and to test a possible exchange of entries. It makes no "
-    "verdict on an individual measurement.",
-    n1=R1["k1_t1_overlap"], k4=R2["k4_elast_lo_min"] / 0.5, sup=R2["t2_sup_E30_122"], k8=R2["t2_dev_ratio_122_099"],
+    "and Fig. 3's locus, and the area-equivalent diameter agrees with 0.374 m. Table 2 is their only comparison of the "
+    "elutriation correlation with data that prints the single values; Figs 4 and 9-13 show points as symbols, and the text "
+    "gives two summary numbers (80 % of the data within 50 %, p. 120; a mean deviation of 20 % for 170 points, p. 124). At the printed "
+    "sizes seven of its eight calculated values are within <<m7:.1f>> % of what the correlation gives for sand of 2650 kg/m3 "
+    "in air at 300 K; the 14.0 at 30 µm "
+    "and 1.22 m/s exceeds the fixed-diameter bound using the paper's gas-property and particle-density limits (ratio "
+    "<<k7:.2f>>). The row printed 65.5 µm needs a secant slope at least <<k4:.2f>> times the branchwise cap (read as "
+    "45.5 µm it is within <<f455:.2f>> % of both printed entries, and the computed <<wl:.1f>> % fit window runs from "
+    "about <<wlo:.1f>> to <<whi:.1f>> µm under the chosen closure). By the paper's own deviation measure the 1.22 m/s "
+    "block has <<k8:.2f>> times the deviation of the 0.99 m/s block, the reverse of the text by that measure. Omitting "
+    "the 89.5 µm row at 1.22 m/s nearly closes the gap (RMS ratio <<k8d:.4f>>), and the root mean square of ln(cal/exp) "
+    "reverses the order (<<k8l:.4f>>). The authors call the low-velocity comparison \"not satisfactory\" and write "
+    "\"This may be due to the non-circular bed\" (p. 125). Under the chosen closure the correlation falls as $d_p^{1/2}$ for the finest fines, below the authors' "
+    "37 µm floor, and peaks near <<dm:.0f>> µm at 0.99 m/s; Fig. 12 shows neither that nor the constant value of the "
+    "text. The exponent of the velocity is six at $U_0=<<r6:.3f>>U_{ts}$ for 30 µm, falling <<nj:.2f>>-fold at the "
+    "branch switch. A TDH needs its tolerance: each decade of the chosen fraction adds ln 10/a = <<pd:.2f>> m at the "
+    "recommended a = 4.0 m$^{-1}$, and Tanaka and Shinohara's rule is the shorter whenever $F_0 > 101F_\\infty$, an "
+    "identity of eq 18, not a finding about data. For the chosen 50 % fines bed, the pymrm comparison gives a "
+    "fixed-weight eq 2 time <<k12:.2f>> times the varying-weight time to lose 90 % of the fines, and the 45.5 µm cut "
+    "reaches 90 % loss before the 30 µm cut.** The page uses Table 2's experimental entries to compare deviations, to "
+    "compare the two velocities and to test a possible exchange of entries. It makes no verdict on an individual "
+    "measurement.",
+    m7=R2["t2_seven_max_dev_pct"],     n1=R1["k1_t1_overlap"], k4=R2["k4_elast_lo_min"] / 0.5, sup=R2["t2_sup_E30_122"], k7=R2["k7_ratio"], k8=R2["t2_dev_ratio_122_099"],
     dm=R3["C_dpmax_um_0p99"], r6=R3["C_U0_over_ut_n6_30um"], nj=R3["C_n_jump_ratio_30um"], pd=R4["H_per_decade_a4"],
     k12=R5["B_ratio_fines90_eq2_over_exact"], f455=R2["t2_misfit_455_pct"], wlo=R2["t2_window_lo_um"],
     whi=R2["t2_window_hi_um"], wl=R2["t2_window_misfit_pct"], k8d=R2["t2_dev_ratio_drop_895"],
@@ -781,8 +827,8 @@ say("**Within printed rounding, <<n1:d>> of 6 Table 1 averages agree, the crosso
 # and Grace's data were consulted or are wrong. That the CHOSEN gas, $\rho_s$ or $U_{ts}$ are what Wen and Chen used
 # (only that the gas pair reproduces Fig. 2's coefficient and that the CHOSEN closure comes close to some Table 2
 # entries, R2). That the correlation is wrong for fine particles in reality: its $d_p^{1/2}$ limit lies below the printed
-# 37 µm floor. That Tanaka and Shinohara's rule is wrong (only the identity), that $a$ = 4.0 is the median by design,
-# anything about Figs 2-13 beyond their printed labels, that pymrm adds capability beyond the exact solution or scipy, or
+# 37 µm floor, and Fig. 12's curves below it are not compared with data. That Tanaka and Shinohara's rule is wrong (only the identity), that $a$ = 4.0 is the median by design,
+# anything about Figs 2-13 beyond their printed labels and three readings of Fig. 12 and two of Fig. 6, read by eye, that pymrm adds capability beyond the exact solution or scipy, or
 # that a TDH of any real bed was computed. Misprints, inconsistencies and a formula ambiguity recorded from the page images: "0.254 × 0.632 m"
 # on p. 125 against 0.432 elsewhere (R1); the Notation's "W = weight fraction of the bed, kg" where eq 2 needs the bed
 # weight; Table 1's header "a (L/m)" for m$^{-1}$; the mean-deviation radical ending before "/N" allows a literal reading alongside the RMS reading (K8); "chanelling" (p. 124).
@@ -811,8 +857,18 @@ say("**Within printed rounding, <<n1:d>> of 6 Table 1 averages agree, the crosso
 # it); `model.BatchElutriation(E, w0)` marches any number of cuts, and a freeboard of height H is $K_i = E_i + (F_0 -
 # E_i)e^{-aH}$ in place of $E_i$. Use the correlation within its printed range (37 µm to 3400 µm, with the other limits on p. 124). The
 # underlying experiments used primarily room-temperature air, and the authors advise care with other gases or
-# temperatures. State the TDH fraction whenever a TDH is quoted. For the chosen batch, the fixed-weight approximation has
-# a larger time error at 50 % fines than at 5 %. Eq 2 with fixed $W$ is the dilute limit of the varying-weight balance. Related: E2.3 (Grace's terminal velocity, the same Table 2), A1.7, E2.1, E1.2, E1.1, E1.4.
+# temperatures. State the TDH fraction whenever a TDH is quoted. $F_0$ (kg/(m2 s)) comes from eq 6 or a measurement.
+# Eq 6 as printed makes $F_0$ proportional to the column area $A$ (and to $D_B$), and its range is narrower: columns of 0.051 to 0.61 m and 0.12 to
+# 0.9 m/s (Fig. 2). Above the TDH $F_0$ matters only within the chosen tolerance, but the TDH itself depends on it, through the term $\ln(F_0/F_\infty - 1)/a$. For the chosen batch, the fixed-weight approximation has
+# a larger time error at 50 % fines than at 5 %. Eq 2 with fixed $W$ is the dilute limit of the varying-weight balance.
+# For equal rates $E$ in all fines cuts, a fines fraction $f$ gives the ratio of the fixed-weight to the exact time to
+# lose 90 % of the fines as $\ln 10/(0.9f + (1-f)\ln 10)$, which depends on the initial $f$ alone (the rest of the bed is not elutriated). With unequal rates the ratio is larger.
+# The batch uses 30 µm as its smallest cut, below the 37 µm floor advised above. Related: E2.3 (Grace's terminal velocity, the same Table 2), A1.7, E2.1, E1.2, E1.1, E1.4.
+
+# %%
+# The opening at the top is typed text: each computed number in it is checked here against its computed value.
+assert f"{R4['H_per_decade_a4']:.2f}" == "0.58" and f"{R3['C_dpmax_um_0p99']:.0f}" == "44"
+assert f"{R2['t2_seven_max_dev_pct']:.0f}" == "12" and f"{R2['k7_ratio']:.1f}" == "1.3"
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

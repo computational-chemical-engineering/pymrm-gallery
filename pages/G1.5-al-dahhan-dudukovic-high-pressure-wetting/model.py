@@ -127,7 +127,11 @@ def design_eq6(L, dpz, d_p, eps_B, rho, mu, g=G_GRAV):
 
 
 def design_bed(L, dpz, bed):
-    """Columns of the bed-offset form: one intercept per bed, ln L, ln psi_L."""
+    """Columns of the bed-offset form: one intercept per bed, ln L, ln psi_L.
+
+    It knows only the two beds of this paper ("sphere" and "extrudate"); for another bed
+    build the columns directly.
+    """
     bed = np.asarray(bed)
     return np.column_stack([(bed == "sphere").astype(float), (bed == "extrudate").astype(float),
                             np.log(L), np.log(psi_l(dpz))])

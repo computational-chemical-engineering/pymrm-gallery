@@ -118,7 +118,7 @@ def say(text, **v):
 #
 # The paper gives the first, "about 172 bar" (p. 891), and no number for the second. Comments in the authors' file `ammonia.m` (R5) give
 # "p=165: unstable with eigenvalues 0.0007 +- 0.0143i" and, for 160 bar, "Does seem to have any upper steady-state" (a "not" seems
-# to be missing: R6 finds that the upper state of the ten-cell scheme disappears at 160.4 bar).
+# to be missing: R6 finds that the upper state of the ten-cell scheme with $c_{j-1}$, as in this program, disappears at 160.4 bar).
 
 # %% [markdown]
 # ## The published model
@@ -902,8 +902,8 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 #
 # - **For a reactor with feed-effluent heat exchange, compute both limits.** `Converter(data, n).limits()` returns them with the angular
 #   frequency `omega` (period $2\pi$/`omega`). Put your flows, volumes, kinetics, efficiency and dispersion in `Data` and `rate`,
-#   and adapt the $T_i$ search span in `fold` and `limits` (650 to 698 K, set for this converter). The printed `gamma`, in (bed lengths)²/s,
-#   belongs to these beds and flows: the margins for all flows at 0.8 times are printed below.
+#   and adapt the $T_i$ search spans in `fold` and `limits` (650 to 698 K) and in `upper` (676 to 698 K, used by `swing`), all set for this
+#   converter. The printed `gamma`, in (bed lengths)²/s, belongs to these beds and flows: the margins for all flows at 0.8 times are printed below.
 # - **The first limit is the limit for small disturbances only;** test a larger one with a simulation (R7, `swing(p, cold, d=data)` in `model.py`)
 #   before you operate close to it.
 # - **State the thermal dispersion of a stability calculation**, modelled or numerical, and vary it. If the first limit moves, the dispersion must be known as

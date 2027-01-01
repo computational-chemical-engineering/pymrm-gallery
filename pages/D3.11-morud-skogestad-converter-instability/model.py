@@ -941,7 +941,8 @@ def swing(p, cold, grid=(20, 5.0), march=(9000.0, 1500.0), d=Data()):
     -------
     tuple of float
         Maximum minus minimum of the outlet temperature (K) over the last window of the
-        march, and the same over the window before it.
+        march, and the same over the window before it. A ratio of the two just below one
+        can still be a slow decay: then lengthen ``march``.
     """
     (n, dt), (t_end, window) = grid, march
     reactor = Converter(d, n, limiter=central)

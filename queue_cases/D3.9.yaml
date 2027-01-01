@@ -38,6 +38,8 @@ notes: 'Not stated (ledger X1-X21): the unit of T in eq 29 (page: C), rho_20, v_
   catalyst density, phi and WHSV of Fig. 4, the viscosity pressure correction, v_c of H2 and H2S, R. Misprints: Table 2
   "nu2 r" printed positive (nu2 = -15); Fig. 6 phi 2309 against Fig. 8 phi 2305; "two-film" (abstract) against
   "three-film" (p. 1353). The fitted nu4 = 9 releases 69 % of the removed sulfur as H2S (eq 23: 420/32.06 = 13.10 S per
-  c1 mole). Title narrowed to what the page tests. G1.9 is served by this page.'
-updated: '2026-12-17'
+  c1 mole). Title narrowed to what the page tests. G1.9 is served by this page.
+
+  2027-01-01: Crossref has no update for the DOI. Critical page: separate code, two text checks, neutral wording. The three measured points of Fig. 8 and the authors'' curve are now read from the image and compared.'
+updated: '2027-01-01'
 doi_source: crossref-auto
