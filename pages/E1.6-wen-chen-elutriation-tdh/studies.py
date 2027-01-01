@@ -191,6 +191,16 @@ def r1_audit(PR, cfg=C0):
 
 
 # ---------------------------------------------------------------- R2 Table 2 audit
+def t2_seven_dev_at_air(PR, cfg, T_K):
+    """Largest |E/printed - 1| in % over the seven Table 2 entries other than the 14.0, at the printed sizes, for air
+    at T_K and 101325 Pa (ideal gas, M = 28.97 g/mol; Sutherland viscosity 1.458e-6 T^1.5/(T + 110.4))."""
+    pr = printed(PR, cfg)
+    st = dict(state(pr, cfg), rho_g=101325.0 * 0.02897 / (8.314462 * T_K),
+              mu=1.458e-6 * T_K ** 1.5 / (T_K + 110.4))
+    return 100.0 * max(abs(M.E_of(M.num(v[0]) * 1e-6, float(u), st) / M.num(v[2]) - 1.0)
+                       for (u, i), v in pr["T2"].items() if (u, i) != ("1.22", 0))
+
+
 def r2_table2(PR, cfg=C0):
     """Bounds on Table 2 over the range of applicability, the paper's deviation measure, CHOSEN-closure levels."""
     pr = printed(PR, cfg)
@@ -302,6 +312,14 @@ def r2_table2(PR, cfg=C0):
             out[f"t2_eps_{tag}"], out[f"t2_rep_{tag}"] = r["eps"], r["rep"]
             eps.append(r["eps"])
     out["t2_eps_min"], out["t2_eps_max"] = min(eps), max(eps)
+    # the seven entries other than the 14.0 at 30 um and 1.22 m/s, at the printed sizes, for both gases
+    dev7 = []
+    for g_ in ("chosen", "alt"):
+        sg = state(pr, cfg, g_)
+        for (u, i), v in T2.items():
+            if (u, i) != ("1.22", 0):
+                dev7.append(abs(M.E_of(M.num(v[0]) * 1e-6, float(u), sg) / cal[(u, i)] - 1.0))
+    out["t2_seven_max_dev_pct"] = 100.0 * max(dev7)
     out["t2_E655_literal_0p99"] = M.E_of(M.num(d1) * 1e-6, 0.99, st)
     out["t2_ratio_455_30_model_0p99"] = M.E_of(dps[1], 0.99, st) / M.E_of(dps[0], 0.99, st)
     out["t2_ratio_455_30_printed_0p99"] = cal[("0.99", 1)] / cal[("0.99", 0)]
