@@ -2,8 +2,8 @@
 
 One interface, two discretisations. A discretisation supplies the residual and the exact
 Jacobian of the reactor that is open at the preheater; :class:`OpenReactor` closes the loop,
-follows the upper steady state and finds the pressure at which it starts to oscillate and the
-pressure at which it disappears. :class:`Converter` is the finite-volume model with pymrm,
+follows the upper steady state and finds the pressure below which it is unstable to small
+disturbances and the pressure at which it disappears. :class:`Converter` is the finite-volume model with pymrm,
 :class:`Collocation` a spectral second route. :func:`march_limits` treats zero dispersion with
 an initial value solver.
 
@@ -920,7 +920,7 @@ def central(c_c, x_c, x_d):
     return (x_d - x_c) / (1.0 - x_c) * (1.0 - c_c)
 
 
-def swing(p, cold, grid=(20, 5.0), march=(9000.0, 1500.0)):
+def swing(p, cold, grid=(20, 5.0), march=(9000.0, 1500.0), d=Data()):
     """Outlet swing of the resolved model after a start ``cold`` K below its ignited steady state.
 
     The model has the printed dispersion and the ``central`` scheme. The bed temperatures
@@ -934,6 +934,8 @@ def swing(p, cold, grid=(20, 5.0), march=(9000.0, 1500.0)):
         Cells per bed and time step (s).
     march : tuple of float
         Duration of the march and length of the window (s).
+    d : Data
+        Inputs.
 
     Returns
     -------
@@ -942,7 +944,7 @@ def swing(p, cold, grid=(20, 5.0), march=(9000.0, 1500.0)):
         march, and the same over the window before it.
     """
     (n, dt), (t_end, window) = grid, march
-    reactor = Converter(Data(), n, limiter=central)
+    reactor = Converter(d, n, limiter=central)
     y = reactor.upper(p)[0].copy()
     y[..., 0] -= cold / TS
     t, to = reactor.simulate(y, [(t_end, p)], dt)
@@ -950,7 +952,7 @@ def swing(p, cold, grid=(20, 5.0), march=(9000.0, 1500.0)):
     return float(np.ptp(to[last])), float(np.ptp(to[before]))
 
 
-def scaled_margin(flow_factor, gamma_factor, d=Data()):
+def scaled_margin(flow_factor, gamma_factor, d=Data(), keep_ua=False):
     """Margin (bar) between the two limits of the resolved model with scaled flows and dispersion.
 
     Parameters
@@ -961,8 +963,13 @@ def scaled_margin(flow_factor, gamma_factor, d=Data()):
         Multiplier of the three dispersion coefficients.
     d : Data
         Inputs.
+    keep_ua : bool
+        True: the preheater keeps its printed U and A, so its efficiency follows the flows;
+        False: the efficiency stays as it is in ``d``.
     """
     scaled = replace(d, flows=tuple(flow_factor * f for f in d.flows), gamma=tuple(gamma_factor * g for g in d.gamma))
+    if keep_ua:
+        scaled = replace(scaled, eps=scaled.eps_from_ntu)
     return resolved(scaled)["gap"]
 
 

@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Morud and Skogestad (1998): an ammonia converter that oscillates before it goes out"
-# description: "A three-bed quench converter with a feed-effluent preheater: the pressure at which the ignited state starts to oscillate, the pressure at which it disappears, and how the distance between them depends on the thermal dispersion of the model."
+# description: "A three-bed quench converter with a feed-effluent preheater: the pressure below which the ignited state is unstable to small disturbances, the pressure at which it disappears, and how the distance between them depends on the thermal dispersion of the model."
 # categories: [sec:D, struct:S4, struct:S10, tier:T1, data:tier6]
 # date: 2026-12-22
 # ---
@@ -117,7 +117,8 @@ def say(text, **v):
 # - the **extinction limit** (second limit, fold): below it the ignited steady state does not exist.
 #
 # The paper gives the first, "about 172 bar" (p. 891), and no number for the second. Comments in the authors' file `ammonia.m` (R5) give
-# "p=165: unstable with eigenvalues 0.0007 +- 0.0143i" and, for 160 bar, "Does seem to have any upper steady-state".
+# "p=165: unstable with eigenvalues 0.0007 +- 0.0143i" and, for 160 bar, "Does seem to have any upper steady-state" (a "not" seems
+# to be missing: R6 finds that the upper state of the ten-cell scheme disappears at 160.4 bar).
 
 # %% [markdown]
 # ## The published model
@@ -295,11 +296,11 @@ SW = dict(p=174.0, p_high=176.5, cold=(10.0, 30.0), n=20, dt=5.0, fine=(30, 5.0)
 say("**An ammonia converter that preheats its feed with its own effluent can oscillate in temperature while its hot steady state still exists, "
     "because hotter feed first cools the outlet and the preheater feeds this back (Morud and Skogestad, 1998). For their converter small "
     "disturbances grow into a cycle at pressures lower than <<h:.1f>> bar (the paper: \"about 172 bar\"), and a larger one can start a swing above it: at <<p:.0f>> bar "
-    "a start <<c:.0f>> K colder ends in a lasting swing. The hot steady state itself disappears only at <<f:.1f>> bar, a value computed here, so finding "
+    "with the beds <<c:.0f>> K colder at the start, the swing lasts; at <<ph:.1f>> bar it dies out. The hot steady state itself disappears only at <<f:.1f>> bar, a value computed here, so finding "
     "that state does not prove stable operation. The gap of <<g:.1f>> bar between the two pressures depends strongly on the heat dispersion along "
     "the beds in the model: without dispersion it is <<g0:.1f>> bar. So compute the oscillation limit itself, state the dispersion with it, and "
     "test a larger disturbance by simulation.**",
-    h=BASE["hopf"], f=BASE["fold"], g=BASE["gap"], g0=MARCH["gap"], p=SW["p"], c=SW["cold"][1])
+    h=BASE["hopf"], f=BASE["fold"], g=BASE["gap"], g0=MARCH["gap"], p=SW["p"], c=SW["cold"][1], ph=SW["p_high"])
 
 # %% [markdown]
 # ### R1. Steady states: three at the nominal pressure
@@ -418,7 +419,7 @@ SHIFT_H = LIM[0.0, 80]["hopf"] - BASE["hopf"]
 SHIFT_F = LIM[0.0, 80]["fold"] - BASE["fold"]
 fig, ax = plt.subplots(1, 2, figsize=(10.4, 4.1))
 x = [q[0] for q in XS]
-for k, c, lab in (("hopf", "C3", "starts to oscillate"), ("fold", "C0", "ignited state disappears")):
+for k, c, lab in (("hopf", "C3", "unstable to small disturbances below"), ("fold", "C0", "ignited state disappears")):
     ax[0].plot(x, [LIM[q][k] for q in XS], "o-", color=c, label=lab)
     ax[1].plot([10, 20, 40, 80], [CELL[n][k] for n in (10, 20, 40, 80)], "s-", color=c, label=lab)
 ax[0].plot(CV["gam_mult_gap_zero"], M.Collocation(D, 28, CV["gam_mult_gap_zero"]).fold()[0], "k*", ms=11, label="limits coincide")
@@ -658,7 +659,8 @@ def margin_claims(lim):
 
 
 with timed("reuse margins"):
-    REUSE = dict(kept=M.scaled_margin(0.8, 1.0), same_pe=M.scaled_margin(0.8, 0.8))   # all flows x 0.8; dispersion kept, dispersion x 0.8
+    REUSE = dict(kept=M.scaled_margin(0.8, 1.0), same_pe=M.scaled_margin(0.8, 0.8),   # all flows x 0.8; dispersion kept, dispersion x 0.8
+                 same_ua=M.scaled_margin(0.8, 0.8, keep_ua=True))   # the last one with the efficiency that follows from U and A
 VAL = {**margin_claims({x: LIM[x, n] for x, n in XS}), **limit_claims("cells10", CELL[10]), **limit_claims("cells80", CELL[80]),
        **limit_claims("closing", CLOSELIM), **cycle_claims(CYC, CYC1)}
 for tag, k in (("cj", "$c_j$, as printed"), ("mean", "mean of $c_{j-1}$ and $c_j$"), ("up", "$c_{j-1}$"),
@@ -682,7 +684,7 @@ VAL.update(
     ti_low=POINTS[200.0][0], ti_mid=POINTS[200.0][1], ti_high=POINTS[200.0][2],
     fig5_rms_resolved=RMS5["resolved"], fig5_rms_cells=RMS5["cells"], bvp_gap=BVPGAP, id_heat=BAL,
     swing_cold30=S30[0], swing_cold30_fine=S30F[0], swing_cold10=S10[0], swing_ratio30=S30[0] / S30[1],
-    reuse_gap_kept=REUSE["kept"], reuse_gap_same_pe=REUSE["same_pe"])
+    reuse_gap_kept=REUSE["kept"], reuse_gap_same_pe=REUSE["same_pe"], reuse_gap_same_ua=REUSE["same_ua"])
 
 CHO = "chosen"
 SPEC = {
@@ -860,7 +862,8 @@ ROWS = {
                                                         "swing_ratio30": np.divide(*swing_run(SW["p_high"], 30.0))},
     "swing: start 10 K colder in place of 30 K": lambda: {"swing_cold30": swing_run(SW["p"], 10.0)[0], "swing_ratio30": np.divide(*swing_run(SW["p"], 10.0))},
     "swing: start 30 K colder in place of 10 K": lambda: {"swing_cold10": swing_run(SW["p"], 30.0)[0]},
-    "reuse margins: flows x 0.9 instead of x 0.8": lambda: {"reuse_gap_kept": M.scaled_margin(0.9, 1.0), "reuse_gap_same_pe": M.scaled_margin(0.9, 0.9)},
+    "reuse margins: flows x 0.9 instead of x 0.8": lambda: {"reuse_gap_kept": M.scaled_margin(0.9, 1.0), "reuse_gap_same_pe": M.scaled_margin(0.9, 0.9),
+                                                            "reuse_gap_same_ua": M.scaled_margin(0.9, 0.9, keep_ua=True)},
     "reuse margins: dispersion factors interchanged": lambda: {"reuse_gap_kept": M.scaled_margin(0.8, 0.8), "reuse_gap_same_pe": M.scaled_margin(0.8, 0.64)},
     "outlet read from the last cell": lambda: {"id_heat": FV.heat_balance(Y200, 200.0, TI200, read="cell")},
 }
@@ -901,12 +904,13 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 #   frequency `omega` (period $2\pi$/`omega`). Put your flows, volumes, kinetics, efficiency and dispersion in `Data` and `rate`,
 #   and adapt the $T_i$ search span in `fold` and `limits` (650 to 698 K, set for this converter). The printed `gamma`, in (bed lengths)²/s,
 #   belongs to these beds and flows: the margins for all flows at 0.8 times are printed below.
-# - **The first limit is the limit for small disturbances only;** test a larger one with a simulation (R7, `swing` in `model.py`) before you
-#   operate close to it.
+# - **The first limit is the limit for small disturbances only;** test a larger one with a simulation (R7, `swing(p, cold, d=data)` in `model.py`)
+#   before you operate close to it.
 # - **State the thermal dispersion of a stability calculation**, modelled or numerical, and vary it. If the first limit moves, the dispersion must be known as
 #   well as the kinetics.
 # - **Do not refine a cell model that relies on its own numerical dispersion** without adding the dispersion back as a term.
-# - **Another quench policy:** change `flows` in `Data`, and `gamma` with it. The number of beds is fixed at three in `model.py`.
+# - **Another quench policy:** change `flows` in `Data`, and with it `gamma` (in proportion to the flow of each bed keeps $u/\Gamma$) and
+#   `eps`: `replace(data, eps=data.eps_from_ntu)` gives the efficiency for the printed $U$ and $A$. The number of beds is fixed at three in `model.py`.
 # - **The limits are those of the uncontrolled converter.** The paper states (pp. 893-894, without a simulation of it) that even a very simple controller may stabilize the reactor
 #   system and eliminate the possibility of extinction and limit-cycle behavior, for example a PI controller that holds the first-bed inlet temperature
 #   with the quench valve before the first bed, and that the valve must not saturate. This page does not test it.
@@ -914,8 +918,9 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 #   oscillation in a stirred tank).
 
 # %%
-say("With all four flows at 0.8 times, the margin between the two limits of the resolved model is <<a:.1f>> bar when `gamma` is left as printed and <<b:.1f>> bar when `gamma` "
-    "is also multiplied by 0.8, which keeps the Péclet number $u/\\Gamma$.", a=REUSE["kept"], b=REUSE["same_pe"])
+say("With all four flows at 0.8 times and the preheater efficiency left at <<e:.3f>>, the margin between the two limits of the resolved model is <<a:.1f>> bar when `gamma` is left "
+    "as printed and <<b:.1f>> bar when `gamma` is also multiplied by 0.8, which keeps the Péclet number $u/\\Gamma$. When the efficiency also follows the flows, with the printed "
+    "$U$ and $A$, the last margin is <<c:.1f>> bar.", e=D.eps, a=REUSE["kept"], b=REUSE["same_pe"], c=REUSE["same_ua"])
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
