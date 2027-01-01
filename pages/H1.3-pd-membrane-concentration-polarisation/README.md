@@ -76,10 +76,10 @@ this page's model is kept as simple as the film it tests.
   (the module length is not printed in the paper, so L/d follows from the printed Re and
   depletion, with the assumed Schmidt range): a depletion in the paper's "(4–7%)" needs L/d of
   0.033989 <!-- claim: r2_Ld_min --> to 0.14158 <!-- claim: r2_Ld_max -->, while the profile
-  needs about 5.75 <!-- claim: r2_dev_len_d --> diameters to develop (a rule of thumb, `0.05 Re d`: textbooks give `0.035`, Bird, Stewart and Lightfoot, 2002, p. 52, to `0.05`, as Ray, Durst and Ray report, arXiv:1707.04947; the conclusion holds for `0.03` to `0.06`), and the axial
+  needs about 5.75 <!-- claim: r2_dev_len_d --> diameters to develop (`0.05 Re d`), and the axial
   Péclet number (Re Sc)^2/Gz is only 0.97718 <!-- claim: r2_pe_min --> to
   7.3266 <!-- claim: r2_pe_max -->. The first finding is therefore not a verdict on the module
-  of Peters et al.
+  of Peters et al. The factor in the entrance length is a rule of thumb: Bird, Stewart and Lightfoot (2002) give `0.030` (p. 181) and `0.035` (p. 52), and `0.05` is often used (Ray, Durst and Ray, arXiv:1707.04947). With any value from `0.03` to `0.06` the flow stays undeveloped.
 - **Printed numbers.** Fig. 9's reference fluxes give a membrane permeance times thickness
   that spreads by 1.0638 <!-- claim: r3_spread_pct --> %; of the pairs of each thinner panel
   with the 100 micrometre panel, 1 <!-- claim: r3_n_exceed --> of the three pairs differs by more than the

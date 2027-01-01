@@ -410,7 +410,7 @@ say("**Two readings that come close in shape and level when the calculation uses
 # the steady balance depends on the hold-up, which is not printed. The page asks which hold-up each reading needs, and compares it with a working band at 5.2 cm/s, inferred from
 # the plotted rates, the mean bubble volume without salt in Fig. 13 (p. 1495) and the page's break-up calculation (the band is given below the figure). The lower end follows from the figures of the paper alone (two model curves and the measured volume of Fig. 13); the upper end uses the
 # page's own break-up rate per bubble. The largest bubble of the paper's simulation is not printed either. The figure and the first
-# two tables continue the classes to 1.2 cm³ (CHOSEN); the eight classes alone follow after them. The values with classes up to 1.2 cm³
+# two tables continue the classes to 1.2 cm³ (CHOSEN); the eight classes alone follow after them. The hold-ups and factors $c$ with classes up to 1.2 cm³
 # come from classes of 0.005 cm³; finer classes shift the hold-ups by up to about 0.002 and the factors $c$ by up to about 0.006.
 
 # %%

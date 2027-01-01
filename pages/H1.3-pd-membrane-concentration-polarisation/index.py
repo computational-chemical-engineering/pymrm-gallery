@@ -1043,10 +1043,11 @@ say("The verdict holds for a velocity profile that is already developed where th
     "laminar case does not meet this, by the page's estimate (the module length is not printed "
     "in the paper, so $L/d$ follows from the printed $Re$ and depletion): at its $Re$ of <<re>> a "
     "depletion of <<a>> to <<b>> % needs $L/d$ of <<l1:.2f>> to <<l2:.2f>>, while the profile "
-    "needs about $<<ec>>\\,Re$ = <<dv:.1f>> diameters to develop (a rule of thumb: textbooks give 0.035, Bird, Stewart and "
-    "Lightfoot, 2002, p. 52, to 0.05, as Ray, Durst and Ray report, arXiv:1707.04947; the conclusion holds for 0.03 to 0.06), and the axial Péclet number "
+    "needs about $<<ec>>\\,Re$ = <<dv:.1f>> diameters to develop, and the axial Péclet number "
     "$(Re\\,Sc)^2/Gz$ is only <<p1:.2f>> to <<p2:.1f>>. R1 is therefore not a verdict on the "
-    "module of Peters et al. With a plug profile, the limit of an undeveloped flow, the "
+    "module of Peters et al. The factor in the entrance length is a rule of thumb: Bird, Stewart and Lightfoot (2002) give "
+    "0.030 (p. 181) and 0.035 (p. 52), and 0.05 is often used (Ray, Durst and Ray, arXiv:1707.04947). With any value from "
+    "0.03 to 0.06 the flow stays undeveloped. With a plug profile, the limit of an undeveloped flow, the "
     "averaged coefficient misses the module total (V5: <<v:+.1f>> %).",
     re=printed(PN, "t5_re"), a=printed(PN, "depl_lo_pct"), b=printed(PN, "depl_hi_pct"),
     l1=M["r2_Ld_min"], l2=M["r2_Ld_max"], ec=ENTRY_COEFF, dv=M["r2_dev_len_d"], p1=M["r2_pe_min"],
