@@ -297,13 +297,13 @@ MESSAGE = (
     "This page fitted the factor, inside the range 0.05 to 0.065 that the abstract prints; under those conditions it meets the methane profile of Fig. 11 within <<c:.3f>> % CH₄ (rms) and the approach temperatures of "
     "Figs. 7 to 10 within <<k:.2f>> K (rms), but at 3,200 1/h it misses Fig. 10 by <<miss:.0f>> K. "
     "The paper's own pellet equation does not give a constant factor along that bed: for an isothermal pellet without film, with a pore diffusivity that rises as $T^{0.5}$ to $T^{1.75}$, "
-    "the factor falls <<lo:.1f>> to <<hi:.1f>> fold from inlet to outlet. "
-    "The size of the pore diffusivity is not printed, and it decides how much extra catalyst the apparent rate law asks for: 11.9 % in the paper, <<a:+.1f>> to <<b:+.1f>> % over the range of diffusivities scanned here. "
-    "The paper says that it designs by \"calculating equations (1) - (6) with YY\" (p. 2299), so with its pellet equation; which diffusivity it used, and why its curves follow a constant factor, is not known.")
+    "the factor falls <<lo:.1f>> to <<hi:.1f>> fold from inlet to outlet over the diffusivities scanned here (723 K at the inlet). "
+    "The size of the pore diffusivity is not printed, and it decides how much extra catalyst the apparent rate law asks for: 11.9 % in the paper (823 K at the inlet), <<a:+.1f>> to <<b:+.1f>> % over the range of diffusivities scanned here. "
+    "The paper says that it designs by \"calculating equations (1) - (6) with YY\" (p. 2299), so with its film and pellet equations; which diffusivity it used, and why its curves at 2 bar and 5,000 to 8,500 1/h follow a constant factor, is not known.")
 say(MESSAGE, lo=B["c10_const_states_min"], hi=B["c10_const_states_max"], a=min(OD), b=max(OD), c=B["c7_YY_rms"], k=B["dTap_2bar_rms_K"], miss=B["dTap_SV3200_minus_fig_K"])
 say("The diffusivity is given here as Λ, the pore diffusivity of methane at 1000 K times the ratio of bed to pellet density, over the pellet radius squared; the scan covers Λ from 20 to 500 1/h. "
     "Two ways to fix it do not agree. Where the intrinsic law comes closest to the paper's apparent curve (Λ <<L0:.1f>> to <<L1:.1f>> 1/h, within <<n1:.3f>> % CH₄ rms) the extra catalyst is "
-    "<<m0:+.1f>> to <<m1:+.1f>> %; where the pellet meets the methane measured in run 1 (Λ <<l0:.1f>> to <<l1:,.0f>> 1/h, taken equal at 1.2 and 2 bar) it is <<e0:+.2f>> to <<e1:+.1f>> %. "
+    "<<m0:+.1f>> to <<m1:+.1f>> %; where the pellet meets the methane measured in run 1 (Λ <<l0:.1f>> to <<l1:,.0f>> 1/h, taken equal at 1.2 and 2 bar) it is <<e0:+.2f>> to <<e1:+.1f>> % (two of the seven temperature profiles ask for a Λ above the scanned 500 1/h). "
     "The abstract does not say whether its range belongs to the runs or to this bed.",
     L0=B["c12_Lam_min"], L1=B["c12_Lam_max"], n1=B["c12_max"], m0=B["nnfit_excess_min"], m1=B["nnfit_excess_max"], l0=B["run1_Lam_min"], l1=B["run1_Lam_max"],
     e0=B["run1_excess_min"], e1=B["run1_excess_max"])
@@ -560,7 +560,7 @@ say("With one fitted diffusivity (Λ <<l0:.0f>> to <<l1:.0f>> 1/h) the YY law in
     "The factor has equal values at both ends of the bed (Λ = 43 1/h) for $E_D$ = <<q:.1f>> kJ/mol. For comparison, a diffusivity in $T^{1.75}$ has the slope of "
     "<<s:.0f>> kJ/mol at 1000 K. Gas diffusion in pores rises as $T^{0.5}$ (Knudsen) to $T^{1.75}$ (molecular); an activation energy near 100 kJ/mol is not a property of gas diffusion.",
     l0=B["c12_Lam_min"], l1=B["c12_Lam_max"], e=ED, L=B["family_best_Lam"], r=B["family_best_rms_YY"], rd=B["family_best_rms_direct"], q=B["family_ED_equal_ends_kJ"], s=1.75 * M.R)
-say("The paper solves its pellet equation in the design with YY (p. 2299) and does not print the diffusivity; why its curves follow a constant factor is not known to this page. The drawn YY curve coincides with that of a constant factor; it does not coincide with that of any "
+say("The paper says that its design with YY calculates equations (1) - (6) (p. 2299), film and pellet equations included, and does not print the diffusivity; why its curves at 2 bar and 5,000 to 8,500 1/h follow a constant factor is not known to this page. The drawn YY curve coincides with that of a constant factor; it does not coincide with that of any "
     "$T^{0.5}$ or $T^{1.75}$ diffusivity scanned here.")
 
 # %% [markdown]
@@ -895,7 +895,7 @@ print(f"\n{len(ROWS) + 3} rows; {len(_caught)} of {len(claims.metrics)} claims f
 print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{a} {b:.1f}" for a, b in TIMES.items()) + ")")
 
 # %% [markdown]
-# **What the page does not claim.** How the authors computed their curves, or that they made an error: the drawn
+# **What the page does not claim.** How the authors computed their curves beyond what p. 2299 says (equations (1) - (6) with YY), or that they made an error: the drawn
 # curves at 2 bar, for 5,000 to 8,500 1/h, coincide with a constant factor, and that is all the figures can show. That Table 2 is wrong as an apparent
 # law, or that the true factor is 0.054. That any diffusivity here is the paper's. That the over-design is absent.
 # That Xu and Froment's law is the referee. Anything about the shift factor from Figs. 7 to 10. That Table 1 favours
@@ -929,6 +929,7 @@ say("- **Table 2 times 0.054, without a pellet model (`march(..., eta=0.054)`): 
 #   constants get a trailing axis for the radial cells, see `XuFromentLaw`). `FVPellet(n, m).solve(p, T, Lam, g, law)` solves m pellets on n radial cells:
 #   `p` (bar) has shape (m, 5) in the order CH₄, H₂O, H₂, CO, CO₂, `T` and the values `Lam = diffusivity(L, 0.5)(T)` have shape (m,), and `g`, the diffusivities relative to CH₄,
 #   has shape (m, 5), `np.ones((m, 5))` for equal ones. `march(C0, thermo, law, Lam=diffusivity(L, 0.5), pel=FVPellet(n, 1))` marches one bed with it and takes the function, not its values.
+#   Give the law no attribute `k` unless it is a tuple: `march` reads `law.k` to count the beds.
 
 # %%
 say("- **To test the activation energy of a law fitted on pellets,** put it back in the pellet with a physical temperature dependence of the diffusivity, refit the diffusivity, and compare with a measured profile along the bed, not only with the outlet. "
