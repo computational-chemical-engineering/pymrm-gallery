@@ -12,32 +12,31 @@
 
 # %% [markdown]
 # ---
-# title: "Caravella, Barbieri and Drioli (2009): concentration polarisation in Pd membranes, and what a film coefficient misses along a laminar tube"
-# description: "The paper's concentration polarisation coefficient comes from a local film model with a length-averaged Sherwood correlation; a resolved 2-D laminar tube with a Sieverts wall tests whether that film describes the loss of driving force along a module, and the paper's printed numbers are checked."
+# title: "Caravella, Barbieri and Drioli (2009): concentration polarisation in Pd membranes, and a film with a length-averaged coefficient tested against a laminar tube"
+# description: "The laminar Sherwood correlation that Caravella et al. print is, read with the module length, an average over the tube; a resolved 2-D laminar tube with a Sieverts wall (developed flow, no axial diffusion) shows what a film with that average gives for the module total and for the local polarisation, with the exact film and with the film relation the paper prints. The paper's printed numbers are checked."
 # categories: [sec:H, struct:S6, tier:T1, data:tier6, phase:gas]
 # date: 2026-11-27
 # ---
 #
-# # Caravella, Barbieri and Drioli (2009): concentration polarisation along a laminar Pd-membrane tube
+# # Caravella, Barbieri and Drioli (2009): concentration polarisation in Pd membranes, and a film with a length-averaged coefficient tested against a laminar tube
 #
 # **Catalog ID:** `H1.3` · **Structures:** `S6` (2-D steady, marched along the tube) · **Tier:** T1
 #
-# A Pd membrane passes only hydrogen. From an H2/N2 mixture the hydrogen that permeates
-# leaves the nitrogen behind at the wall, so the H2 partial pressure the membrane sees is
-# lower than in the bulk: concentration polarisation. Caravella, Barbieri and Drioli
-# (2009) measure it by a coefficient, CPC (Eq. 13), the fraction of the bulk Sieverts
-# driving force lost in the gas film, computed from a film model at "a generic point of the
-# tube-in-tube membrane purifier" (p. 615) with a Sherwood number from Eq. (9). They then
-# read their maps along a module: "the results are valid in every position of the
-# separation equipment" (p. 618). In the laminar branch, Eq. (9) is a Lévêque coefficient
-# averaged over the module length. This page solves the problem the paper does not: a
-# resolved 2-D laminar tube with radial diffusion, the suction of the permeating hydrogen
-# and the nonlinear Sieverts wall flux, marched along the module. It asks whether the
-# film with the averaged coefficient describes the loss of driving force along the tube
-# (the module total and the local CPC), and checks the paper's printed numbers.
-#
-# The catalogue also cites a later paper (Int. J. Hydrogen Energy, 2015); it is not
-# available to this page, and nothing here comes from it.
+# A Pd membrane lets only hydrogen through, so the gas at the wall is poorer in hydrogen than
+# the bulk: concentration polarisation. Caravella, Barbieri and Drioli (2009) calculate the
+# fraction of the driving force that is lost in this way (CPC, their Eq. 13) from a gas film
+# with a Sherwood correlation, which for laminar flow is, read with the module length, an
+# average over the tube; this page tests such a film against a resolved 2-D laminar tube of its
+# own, with developed flow and without axial diffusion. **The test has a feed of equal parts
+# hydrogen and nitrogen, a permeate at 5 % of the feed pressure, strong polarisation (CPC 0.71
+# at the inlet, by the exact film with this average) and a hydrogen partial-pressure depletion
+# of 5.7 % along the tube. There the exact film solution (nitrogen stagnant) gives the hydrogen
+# recovery of the whole tube 0.53 % high, but understates the polarisation at the outlet (CPC
+# 0.72 against 0.80). With the film relation as the paper prints it (Eq. 1 with Eq. 7) the
+# recovery is far too low (-31 %) and the outlet CPC nearly right, the latter only near this
+# composition: with 80 % hydrogen in the feed, at the same flow, membrane and pressures, it is
+# 0.14 too high.** This is no verdict on the maps of the paper, which are for higher Re, nor on
+# its one laminar case, where by the page's estimate the flow is not developed.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -106,18 +105,33 @@ def say(text, **v):
 # permeance is high enough that the gas side, not the metal, limits the flux. The paper
 # combines a six-component Stefan-Maxwell film (Eqs. 1 to 9) with a multi-step membrane
 # model (Table 2, parameters in the authors' Ref. [9]) and maps CPC over temperature,
-# thickness, the two pressures, the H2 fraction and the Reynolds number (Figs. 3 to 9).
-# The maps are in the turbulent branch of Eq. (9) (Table 4); the one laminar case is the
-# validation against Peters et al. (Table 5, Fig. 10), where the authors note an H2 partial
-# pressure depletion along the module and computed "each point of the model ... as
-# arithmetic mean of the two fluxes evaluated at the inlet and outlet of the membrane
-# module" (p. 623).
+# thickness, the two pressures, the H2 fraction and the Reynolds number (Figs. 4 to 8), and shows the
+# flux and the permeances (Figs. 3 and 9).
+#
+# The paper computes CPC from the film model at "a generic point of the tube-in-tube
+# membrane purifier" (p. 615), with the Sherwood correlations of Eq. (9). In its section on
+# the maps, at Re of about 2100 to 8000 (Table 4), it says of its CPC calculations that "the results are valid in every position of
+# the separation equipment", given the bulk driving forces, the membrane permeance and the
+# flow there (p. 618); above Re 2100 Eq. (9) contains no length. Its one laminar case is the
+# validation against Peters et al. (Re about 115, Table 5, Fig. 10): there the authors note an
+# H2 partial pressure depletion along the module, write that "their permeator cannot be
+# fully considered as a concentrated parameters system", and computed "each point of the
+# model ... as arithmetic mean of the two fluxes evaluated at the inlet and outlet of the
+# membrane module" (p. 623). The laminar branch of Eq. (9) contains a length L; read as the
+# module length, it is the Lévêque coefficient averaged over the tube.
 #
 # What the page can decide. The paper does not print its diffusivities, viscosity or module
 # length (searched: text, tables, captions, nomenclature; viscosity and hydraulic diameter
 # appear as symbols only), so its maps cannot be re-solved, and they are out of scope here. What can be decided is whether its film relation, with the coefficient of
 # Eq. (9), describes a laminar tube point by point; that needs a resolved solve, which is
-# the page's own extension. The siblings cover the rest: `H1.1` the Sieverts closure and
+# the page's own extension: a 2-D laminar tube with radial diffusion, the suction of the
+# permeating hydrogen and the nonlinear Sieverts wall flux, marched along the module.
+# Resolved models of this polarisation exist: for systems with Pd-based membranes the paper
+# names its refs. [14] and [15] as "complex 3D" models (p. 614; [14] is a two-dimensional
+# reactor model), and its ref. [26] is a computational fluid dynamics study of H2/CO separation membranes; this page's model is kept as simple as the film
+# it tests. The catalogue also cites a later paper (Int. J.
+# Hydrogen Energy, 2015); it is not available to this page, and nothing here comes from it.
+# The siblings cover the rest: `H1.1` the Sieverts closure and
 # the permeator, `H1.4` the membrane reactor; this page owns the gas-side boundary layer.
 
 # %% [markdown]
@@ -130,7 +144,7 @@ def say(text, **v):
 # | (1) | $\vec N = \frac{1}{RT}\{Kc\}\cdot\{Z\}\cdot(\vec P^{Bulk}\vec P^{Surface}) + \frac{N_{Total}}{P_{Total}}\vec P^{Surface}$ | the minus sign is missing (M1); Table 2 prints $(P^{Bulk} - P^{Surface})$ |
 # | (5) | $B_{ij} = -x(1/D_{ij} - 1/D_{in})$ | $x_i$ (M2); not needed for a binary |
 # | (6) | $\{Z\} = \{\varphi\}(e^{\{\varphi\}} = \{I\})^{-1}$, $\{\varphi\} = \frac{RT N_{Total}}{P_{Total}}\{Kc\}^{-1}$ | "=" for "−" (M3), confirmed by Eq. (7) |
-# | (7) | $\{Z\} \cong \{I\} - \frac12\{\varphi\} + \frac1{12}\{\varphi\}^2$ | the series of Eq. (6) |
+# | (7) | $\{Z\} \cong \{I\} - \frac12\{\varphi\} + \frac1{12}\{\varphi\}^2$ | the series of Eq. (6); p. 616 states that the paper's calculations truncate $\{Z\}$ at second order, Eq. (7) |
 # | (3), (8) | $Sh = g(Re)Sc^q$, $Kc = \nu^r g(Re) D^{1-q}/d_h$ | $q$, $r$ not given (M4); $q = r = 1/3$, as both branches of Eq. (9) are standard forms with $Sc^{1/3}$ |
 # | (9) | $g(Re) = 1.62\,(d_{Equivalent}Re/L)^{1/3}$ for $Re \le 2100$; $0.026\,Re^{0.80}$ above | the laminar branch is the Lévêque coefficient averaged over $0..L$; the paper defines neither $L$ nor $d_{Equivalent}$, the module length is the page's reading |
 # | (13) | $CPC = 1 - \frac{H_2flux}{\pi^{Membrane}\,\Delta\sqrt{P_{H_2}}\big|^{Bulk}}$ | with Sieverts' law, $CPC = 1 - \frac{\sqrt{x_s} - \sqrt\theta}{\sqrt{x_b} - \sqrt\theta}$ |
@@ -138,9 +152,14 @@ def say(text, **v):
 # **M5, the reference state of Eq. (6).** Film theory gives $Z = \varphi(e^\varphi - 1)^{-1}$
 # when the convective term carries the starting (bulk) composition and
 # $\varphi(1 - e^{-\varphi})^{-1}$ when it carries the end (surface) composition. Eq. (1) puts
-# the surface fraction in the convective term and Eq. (6) is the bulk form. The page cannot
-# tell which the authors coded: R5 measures the difference and the page builds on the exact
-# film, $n = \ln\frac{1 - x_s}{1 - x_b}$.
+# the surface fraction in the convective term and Eq. (6) is the bulk form. The paper says that
+# in its calculations $\{Z\}$ was truncated at second order, Eq. (7) (p. 616), the series of the
+# bulk form, and Table 2 repeats the surface composition in the convective term. Taken as
+# printed, the pair is not the film solution for stagnant N2. Taylor and Krishna (1993,
+# p. 165; the paper's ref. [18]) pair Eq. 8.3.20, $[\Xi_0] = [\Phi][\exp[\Phi] - [I]]^{-1}$,
+# with the quantities at the start of the film (subscript 0) and Eq. 8.3.23,
+# $[\Xi_\delta] = [\Xi_0]\exp[\Phi]$, with those at its end (subscript $\delta$). R5 measures the
+# difference, and the page builds on the exact film, $n = \ln\frac{1 - x_s}{1 - x_b}$.
 #
 # **The reduced model** (binary H2/N2, N2 inert, isothermal and isobaric, Sieverts at the
 # wall, the paper's ideal-membrane limit). In units of $c k$:
@@ -159,8 +178,9 @@ def say(text, **v):
 # $a = 2(1 - \xi^2)$, $w = 2\xi - \xi^3$, $f(0) = 1$, $x(\xi, 0) = x_{in}$; at the wall
 # $-\partial x/\partial\xi = \nu_w(1 - x_w)$ (no N2 flux) with
 # $\nu_w = Da(\sqrt{x_w} - \sqrt\theta)$; $Gz = \bar u d^2/(DL) = Re\,Sc\,d/L$. The local 2-D
-# CPC uses the cup-mean fraction as the bulk. **The 1-D route** is the paper's film made into
-# a module: plug flow, the film at the local bulk fraction with a Sherwood number $Sh$,
+# CPC uses the cup-mean fraction as the bulk. Axial diffusion is left out; that is
+# justified only for $(Re\,Sc)^2/Gz$ much larger than one. **The 1-D route** is the page's module, built on the
+# exact film (not on Eq. (1) with Eq. (7), see M5): plug flow, the film at the local bulk fraction with a Sherwood number $Sh$,
 # $dx_b/d\zeta = -8\nu(1 - x_b)^2/((1 - x_{in})Gz)$. With $\beta = 2Da/Sh$ both routes are
 # defined by $(x_{in}, \theta, Gz, Da)$. Three film coefficients are compared: (a) Eq. (9)'s
 # average $C_{avg}Gz^{1/3}$, (b) the local Lévêque value $C_{loc}(Gz/\zeta)^{1/3}$ and
@@ -222,6 +242,8 @@ SC_RANGE = (0.25, 0.45)                           # assumption, see the text
 MU_ASSUMED = 3.0e-5                               # Pa s, assumed mixture viscosity (tube-length question only)
 M_MIX = 0.5 * 2.016e-3 + 0.5 * 28.013e-3          # kg/mol, H2:N2 50:50
 TC_LEVELS = ((50, 100), (100, 200), (200, 400))   # (radial cells, axial steps), both refined by 2
+ENTRY_COEFF = 0.05                                 # rule of thumb for the entrance length of a laminar profile, ENTRY_COEFF Re d
+K3 = (("08", 0.8), ("02", 0.2))                    # other inlet fractions of the module-total check
 SW_LEVELS = ((25, 50), (50, 100), (100, 200))     # the same for the Gz sweep
 GZ_WIN = (1.0, 3000.0)                            # Graetz window of R2
 say("TC: $x_{in}$ = <<x>>, $\\theta$ = <<t>>/<<p:g>> = <<th:.5f>>, $Gz$ = <<g:g>>, $Da$ = <<d:g>>, "
@@ -282,6 +304,7 @@ class Cfg:
     conv: str = "central"        # face value of the suction flux
     gz_ax: float = 1.0           # factor on Gz in the axial term only (a defect when not 1)
     film_r5: str = "printed"     # R5: Eq. (1) with Eq. (6) as printed
+    film_pr: str = "printed_eq7" # R1: the film relation as the paper prints it, Eq. (1) with Eq. (7)
     g_stefan: bool = True        # zero-flux closed form with (1 - theta)
     f10_pperm: float = 101.0     # kPa, permeate H2 partial pressure of the Fig. 10 consistency check
     mu: float = MU_ASSUMED       # Pa s, assumed viscosity (tube-length question)
@@ -297,12 +320,13 @@ C0 = Cfg()
 CACHE = {}
 
 
-def march(c, gz, da, n, k, profile=None, wall="sieverts", tol=None, stefan=None):
+def march(c, gz, da, n, k, profile=None, wall="sieverts", tol=None, stefan=None, x_in=None):
     """One 2-D march, cached on everything that defines it."""
+    xin = X_IN if x_in is None else x_in
     key = (gz, da, n, k, profile or c.profile, wall, tol or c.tol, c.stefan if stefan is None else stefan,
-           c.conv, c.gz_ax, c.scheme)
+           c.conv, c.gz_ax, c.scheme, xin)
     if key not in CACHE:
-        CACHE[key] = TubeMarch(X_IN, THETA, gz, da, n=n, k=k, profile=profile or c.profile, wall=wall,
+        CACHE[key] = TubeMarch(xin, THETA, gz, da, n=n, k=k, profile=profile or c.profile, wall=wall,
                                stefan=c.stefan if stefan is None else stefan, conv=c.conv,
                                gz_axial=gz * c.gz_ax, scheme=c.scheme, tol=tol or c.tol).run()
     return CACHE[key]
@@ -372,6 +396,7 @@ def part_closed(c, M):
     s = printed(c.pn, "eq9_lam_const")
     g = abs(float(s) - LEVEQUE_AVG) / half_unit(s)
     M["c_eq9_in_print"], M["c_eq9_in_print__margin"] = bool(g <= 1.0), abs(1.0 - g)
+    M["r2_dev_len_d"] = ENTRY_COEFF * num(c.pn, "t5_re")   # developing length of the profile, in diameters
     M["r5_phi_1pc"] = unique_root(lambda p: z_bernoulli(p, "eq7") / z_bernoulli(p) - 1.01, 0.05, 3.0)
 
 
@@ -464,6 +489,9 @@ def part_tc(c, M):
     m1 = film_module(X_IN, THETA, GZ_TC, DA_TC, sh_1d(c, GZ_TC))
     M["r1_rec_1d"], M["r1_cpc_out_1d"], M["r1_x_out_1d"] = m1["recovery"], m1["cpc_out"], m1["x_out"]
     M["r1_rec_gap_pct"] = 100.0 * (M["r1_rec_1d"] / M["r1_rec_2d"] - 1.0)
+    mp = film_module(X_IN, THETA, GZ_TC, DA_TC, sh_1d(c, GZ_TC), kind=c.film_pr)
+    M["r1_rec_pr"] = mp["recovery"]
+    M["r1_rec_pr_gap_pct"] = 100.0 * (M["r1_rec_pr"] / M["r1_rec_2d"] - 1.0)
     md = film_module(X_IN, THETA, GZ_TC, DA_TC, graetz_lambda0() ** 2 / 2)
     M["_r1_rec_1d_dev"] = md["recovery"]
     b = 2.0 * DA_TC / sh_1d(c, GZ_TC)
@@ -474,10 +502,24 @@ def part_tc(c, M):
     M["r1_cpc_avg_film"] = film_cpc(x2, BETA, THETA)
     M["r1_sh_local_out"] = c.loc_const * GZ_TC ** (1.0 / 3.0)
     M["r1_cpc_local_film"] = film_cpc(x2, 2.0 * DA_TC / M["r1_sh_local_out"], THETA)
+    M["r1_cpc_pr"] = film_cpc(x2, BETA, THETA, c.film_pr)
+    M["r1_cpc_pr_gap"] = M["r1_cpc_pr"] - M["r1_cpc_2d"]
     M["r1_cpc_gap_avg"] = M["r1_cpc_avg_film"] - M["r1_cpc_2d"]
     M["r1_cpc_gap_local"] = M["r1_cpc_local_film"] - M["r1_cpc_2d"]
     M["r1_rewall_lo"], M["r1_rewall_hi"] = M["r1_nu_mean_2d"] / c.sc[1], M["r1_nu_mean_2d"] / c.sc[0]
     M["v2_n2_balance"] = max(march(c, GZ_TC, DA_TC, n, k).n2_balance() for n, k in TC_LEVELS)
+
+
+def part_k3(c, M):
+    """R1 at other inlet fractions: the module-total gap of the exact film with Eq. (9)'s average."""
+    for tag, xin in K3:
+        hs = [march(c, GZ_TC, DA_TC, n, k, x_in=xin) for n, k in TC_LEVELS]
+        rec2 = extrap([h.recovery() for h in hs])["extrapolated"]
+        x2 = extrap([h.x_cup[-1] for h in hs])["extrapolated"]
+        cpc2 = extrap([h.cpc_local()[-1] for h in hs])["extrapolated"]
+        rec1 = film_module(xin, THETA, GZ_TC, DA_TC, sh_1d(c, GZ_TC))["recovery"]
+        M[f"r1_rec_gap_xin{tag}_pct"] = 100.0 * (rec1 / rec2 - 1.0)
+        M[f"r1_cpc_pr_gap_xin{tag}_abs"] = film_cpc(x2, BETA, THETA, c.film_pr) - cpc2
 
 
 def part_sens(c, M):
@@ -540,6 +582,9 @@ def part_r2dep(c, M):
         M[f"r2_gz_depl_{tag}"], M[f"_r2_gz_depl_{tag}_est"] = g, e
     M["r2_Ld_min"] = num(c.pn, "t5_re") * c.sc[0] / M["r2_gz_depl_lo"]
     M["r2_Ld_max"] = num(c.pn, "t5_re") * c.sc[1] / M["r2_gz_depl_hi"]
+    re = num(c.pn, "t5_re")
+    M["r2_pe_min"] = (re * c.sc[0]) ** 2 / M["r2_gz_depl_lo"]      # axial Peclet number on the tube length
+    M["r2_pe_max"] = (re * c.sc[1]) ** 2 / M["r2_gz_depl_hi"]
 
 
 def part_r2ext(c, M):
@@ -568,7 +613,7 @@ def part_r2err(c, M):
 
 
 PARTS = {"closed": part_closed, "r3": part_r3, "r4": part_r4, "r5": part_r5, "r6": part_r6,
-         "tc": part_tc, "sens": part_sens, "v": part_v, "r2dep": part_r2dep, "r2ext": part_r2ext,
+         "tc": part_tc, "k3": part_k3, "sens": part_sens, "v": part_v, "r2dep": part_r2dep, "r2ext": part_r2ext,
          "r2err": part_r2err}
 
 
@@ -632,14 +677,15 @@ say("Check values: <<n:d>> of <<t:d>> rows agree, each inside its own tolerance;
 
 # %%
 say("2-D partial pressure depletion <<d:.3f>> %, inside the paper's <<a>> to <<b>> % "
-    "(<<i>>). Recovery: 2-D <<r2:.5f>>, 1-D with the averaged coefficient <<r1:.5f>> "
+    "(Gz and Da were chosen to put it there). Recovery: 2-D <<r2:.5f>>, 1-D with the averaged coefficient <<r1:.5f>> "
     "(<<g:+.3f>> %). Module-mean flux "
-    "$\\bar\\nu$: 2-D <<n2:.4f>>; the paper's recipe, the mean of the film flux at inlet and "
-    "outlet, <<nr:.4f>> (<<ng:+.3f>> %).",
+    "$\\bar\\nu$: 2-D <<n2:.4f>>; the averaging of p. 623, here with the exact film, the mean of "
+    "the film flux at inlet and outlet, <<nr:.4f>> (<<ng:+.3f>> %).",
     d=M["r1_depl_pct"], a=printed(PN, "depl_lo_pct"), b=printed(PN, "depl_hi_pct"),
-    i=M["r1_depl_inside"], r2=M["r1_rec_2d"], r1=M["r1_rec_1d"], g=M["r1_rec_gap_pct"],
+    r2=M["r1_rec_2d"], r1=M["r1_rec_1d"], g=M["r1_rec_gap_pct"],
     n2=M["r1_nu_mean_2d"], nr=M["r1_nu_recipe"], ng=M["r1_recipe_gap_pct"])
-say("Outlet CPC: 2-D <<c2:.4f>>; film with the averaged coefficient <<ca:.4f>> (<<ga:+.4f>>), "
+say("Outlet CPC (every film value is taken at the 2-D cup-mean fraction at the outlet): 2-D "
+    "<<c2:.4f>>; film with the averaged coefficient <<ca:.4f>> (<<ga:+.4f>>), "
     "with the local Lévêque coefficient ($Sh$ = <<sl:.3f>>) <<cl:.4f>> (<<gl:+.4f>>). The 2-D "
     "local CPC equals the averaged-coefficient film at $\\zeta$ = <<z:.4f>> (Richardson error "
     "estimate <<ze:.1e>>); pure Lévêque theory puts it at $(C_{loc}/C_{avg})^3$ = <<zl:.4f>>. "
@@ -647,6 +693,14 @@ say("Outlet CPC: 2-D <<c2:.4f>>; film with the averaged coefficient <<ca:.4f>> (
     c2=M["r1_cpc_2d"], ca=M["r1_cpc_avg_film"], ga=M["r1_cpc_gap_avg"], sl=M["r1_sh_local_out"],
     cl=M["r1_cpc_local_film"], gl=M["r1_cpc_gap_local"], z=M["r1_cross_zeta"],
     ze=M["r1_cross_est"], zl=M["r1_cross_leveque"])
+say("With the film relation as the paper prints it (Eq. 1 with Eq. 7, M5) the same module recovers "
+    "<<rp:.5f>> (<<gp:+.2f>> %) and gives an outlet CPC of <<cp:.4f>> (<<gc:+.4f>>). At other inlet "
+    "fractions the module total of the exact film with the averaged coefficient is less exact: "
+    "<<a8:+.2f>> % at $x_{in}$ = <<x8>> and <<a2:+.2f>> % at <<x2>>, and the outlet CPC of the printed relation is no longer close, "
+    "<<p8:+.3f>> at <<x8>> and <<p2:+.3f>> at <<x2>> (same $Gz$, $Da$ and $\\theta$).",
+    rp=M["r1_rec_pr"], gp=M["r1_rec_pr_gap_pct"], cp=M["r1_cpc_pr"], gc=M["r1_cpc_pr_gap"],
+    a8=M["r1_rec_gap_xin08_pct"], x8=K3[0][1], a2=M["r1_rec_gap_xin02_pct"], x2=K3[1][1],
+    p8=M["r1_cpc_pr_gap_xin08_abs"], p2=M["r1_cpc_pr_gap_xin02_abs"])
 
 # %%
 h = march(C0, GZ_TC, DA_TC, *TC_LEVELS[-1])
@@ -664,7 +718,7 @@ fig.tight_layout(); plt.show()
 
 # %% [markdown]
 # The wall Reynolds number $v_wR/\nu = \nu_w/Sc$ is well above one here, outside the
-# small-suction range in which the parabolic profile is exact; the plug-flow profile is the
+# limit of zero suction in which the parabolic profile is exact; the plug-flow profile is the
 # other extreme. V5 swaps it in and says whether the R1 finding survives.
 
 # %%
@@ -763,8 +817,10 @@ say("R5: at TC the exact film gives CPC <<e:.5f>>, Eq. (1) with Eq. (6) as print
 # ### R6. Questions Fig. 10 raises (figure reads)
 #
 # Eq. (10) gives the membrane permeance from the model's own flux and CPC, with the bulk
-# driving force at $x = 0.5$ and the permeate H2 pressure of Table 5. One membrane should
-# give one permeance at every feed pressure. The model points are means of inlet and outlet
+# driving force at $x = 0.5$ and the permeate H2 pressure of Table 5. With Sieverts' law, one
+# membrane gives one permeance at every feed pressure; the surface steps of the paper's
+# membrane model (Table 2) are another possible cause of a drop, and the cause is not
+# established here. The model points are means of inlet and outlet
 # fluxes and the experiments used a sweep gas (p. 623), so the permeate H2 pressure is not
 # known: the page also asks whether any constant permeate H2 pressure equalises the two
 # ends. The tube-length question: with a removed H2 fraction $r$, a tube needs $L = r\,Re\,\mu\,x_{in}/(4NM)$,
@@ -881,7 +937,8 @@ def read_row(label, col, i, delta, parts):
 
 
 DEFECTS = [
-    ("1-D route with the local Leveque constant", replace(C0, sh1d="local"), ("closed", "tc", "sens")),
+    ("1-D route with the local Leveque constant", replace(C0, sh1d="local"), ("closed", "tc", "k3", "sens")),
+    ("R1 printed film relation replaced by the exact film", replace(C0, film_pr="exact"), ("tc", "k3")),
     ("1-D route with Eq. (9)'s printed 1.62", replace(C0, sh1d="printed"), ("tc", "r2ext", "r2err")),
     ("local film with the averaged constant", replace(C0, loc_const=LEVEQUE_AVG), ("tc",)),
     ("low-flux wall: no suction, no (1 - x_w)", replace(C0, stefan=False), ("tc",)),
@@ -899,6 +956,7 @@ DEFECTS = [
     ("Schmidt range 0.35 to 0.55", replace(C0, sc=(0.35, 0.55)), ("closed", "tc", "r2dep")),
     ("companion run with Da 1e-6 high", replace(C0, comp_da=1 + 1e-6), ("v",)),
     printed_row("eq9_lam_const", "1.61", ("closed",)),
+    printed_row("t5_re", "230", ("closed", "r6")),
     printed_row("f9_pperm_kpa", "100", ("r3",)),
     printed_row("f9_flux_1", "1900", ("r3",)),
     printed_row("t5_pperm_bar", "1.10", ("r4", "r5")),
@@ -937,7 +995,7 @@ for r_, cs in by_row.items():
 for r_, e_ in CRASH.items():
     print(f"crashed part: {r_}: {e_}")
 print(f"{len(CRASH)} of {sum(len(p_) for _, _, p_ in CONTROLS + DEFECTS)} row parts raised "
-      f"(each row still records the claims of its other parts)")
+      f"(a row keeps the claims of its other parts and those set before the error)")
 _caught = {m_ for r_, m_, c_ in BREAK if c_}
 _open = sorted(k_ for k_ in claims.metrics if k_ not in _caught
                and not claims.metrics[k_].get("structural"))
@@ -948,7 +1006,7 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # %% [markdown]
 # ## What pymrm adds
 #
-# The resolved boundary layer the paper's film coefficient averages away. pymrm solves the
+# The resolved boundary layer that a length-averaged film coefficient replaces. pymrm solves the
 # laminar tube with a Sieverts wall in 2-D: `construct_grad` and `construct_div(nu=1)` for
 # radial diffusion, two `construct_convflux_upwind` operators averaged into a central
 # suction flux, assembled once; the wall value as an external unknown through `shapes_d`,
@@ -963,9 +1021,13 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # ### The finding
 #
 # At a test condition whose depletion lies inside the 4 to 7 % the paper reports for Peters et
-# al.'s tests, the film with Eq. (9)'s averaged coefficient
-# gets the module total nearly right and the local CPC wrong (R1): it is not "valid in every
-# position" of a laminar tube, while a local Lévêque coefficient is close. Over the Graetz
+# al.'s tests (by the choice of $Gz$ and $Da$), the exact film with Eq. (9)'s averaged
+# coefficient gets the module total nearly right and the local CPC wrong (R1); the averaged
+# coefficient is not a local one, and a local Lévêque coefficient is close. With the film
+# relation as the paper prints it, Eq. (1) with Eq. (7), the module
+# total is far too low and the outlet CPC close (R1, M5). At other inlet fractions the module
+# total of the exact film is less exact, and the outlet CPC of the printed relation is no
+# longer close (R1). Over the Graetz
 # window the module-total error of the averaged coefficient is not monotone: it peaks at
 # intermediate $Gz$ and returns towards zero where the outlet nears equilibrium (R2), so
 # there is no single Graetz number below which the module total fails. The verdict on the
@@ -973,10 +1035,26 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # from small, and with a plug profile (V5, beside R1) the averaged coefficient misses the
 # module total too. A plug profile drops the no-slip wall, so it brackets the hydrodynamics
 # rather than modelling them; a Berman-type suction profile is not solved here. Nothing
-# here transfers to the paper's turbulent maps (Table 4), which are out of scope.
+# here transfers to the paper's maps at Re of about 2100 to 8000 (Table 4), which are out of scope.
 
 # %%
-say("Uncertainty of the finding: the Richardson error estimates of the 2-D values at TC are "
+say("The verdict holds for a velocity profile that is already developed where the membrane "
+    "begins, and for negligible axial diffusion, which the 2-D equation leaves out. The paper's "
+    "laminar case does not meet this, by the page's estimate (the module length is not printed "
+    "in the paper, so $L/d$ follows from the printed $Re$ and depletion): at its $Re$ of <<re>> a "
+    "depletion of <<a>> to <<b>> % needs $L/d$ of <<l1:.2f>> to <<l2:.2f>>, while the profile "
+    "needs about $<<ec>>\\,Re$ = <<dv:.1f>> diameters to develop, and the axial Péclet number "
+    "$(Re\\,Sc)^2/Gz$ is only <<p1:.2f>> to <<p2:.1f>>. R1 is therefore not a verdict on the "
+    "module of Peters et al. The factor in the entrance length is a rule of thumb: Bird, Stewart and Lightfoot (2002) give "
+    "0.03 (p. 181) and 0.035 (p. 52), and 0.05 is often used (Ray, Durst and Ray, arXiv:1707.04947). With any value from "
+    "0.03 to 0.06 the flow stays undeveloped. With a plug profile, the limit of an undeveloped flow, the "
+    "averaged coefficient misses the module total (V5: <<v:+.1f>> %).",
+    re=printed(PN, "t5_re"), a=printed(PN, "depl_lo_pct"), b=printed(PN, "depl_hi_pct"),
+    l1=M["r2_Ld_min"], l2=M["r2_Ld_max"], ec=ENTRY_COEFF, dv=M["r2_dev_len_d"], p1=M["r2_pe_min"],
+    p2=M["r2_pe_max"], v=M["v5_plug_rec_gap_pct"])
+
+# %%
+say("Numerical uncertainty of the finding: the Richardson error estimates of the 2-D values at TC are "
     "<<e1:.4e>> (recovery) and <<e2:.4e>> (outlet CPC), far smaller than the gaps they are set "
     "against, the recovery gap <<g1:+.5f>> % and the outlet CPC gap <<g2:+.6f>> of the averaged "
     "film. With a plug profile the outlet CPC gap is <<g3:+.6f>>: it remains, with the other "
@@ -989,12 +1067,21 @@ say("Uncertainty of the finding: the Richardson error estimates of the 2-D value
 #
 # - `model.TubeMarch(x_in, theta, Gz, Da).run()` gives the cup-mean, wall value, wall flux
 #   and flow at every step of a Pd-membrane tube; `recovery()`, `cpc_local()` and
-#   `sherwood_local()` read them. Change `nu` for another wall law (a surface-step membrane,
-#   a reaction) and `profile` for another velocity profile.
-# - `model.film_cpc` and `film_module` are the paper's binary film and its module; use the
-#   film only with a local coefficient when a local CPC is wanted.
+#   `sherwood_local()` read them. Override `nu` for another law of a membrane that passes H2
+#   only; `cpc_local()` then still uses Sieverts' driving force, so compute the loss from
+#   `x_cup` and `x_w` with your own law. For a surface reaction without a net molar flux (A to
+#   B) also pass `stefan=False`. `profile` knows 'parabolic' and 'plug'; any other name raises
+#   a ValueError.
+# - `model.film_cpc` and `film_module` use the exact film; `kind="printed_eq7"` gives the
+#   paper's Eq. (1) with Eq. (7). The module is the page's, the paper solves none. For a local
+#   CPC in developed laminar flow use a local coefficient: the local Lévêque value, or
+#   $Sh_\infty$ where that is larger; in trials ($\theta$ 0.01 to 0.15, $Da$ 0.5 to 100, $Gz$ 5 to 5000) this gave an
+#   outlet CPC that was at most about 0.07 too high for feeds of 20 to 80 % hydrogen and about
+#   0.15 too high in the worst case at 98 %. The page did not test a local coefficient for a flow
+#   that is still developing.
 # - The page says nothing about the turbulent branch of Eq. (9), the six-component model,
-#   the surface steps, or conditions outside 400 °C, H2:N2 50:50 and the Table 5 pressures.
+#   the surface steps, or conditions outside 400 °C and the Table 5 pressures; other H2:N2 feeds than
+#   50:50 were tried only in R1 and in the trials of the local coefficient above.
 # - Related pages: `H1.1` (Sieverts permeation), `H1.4` (membrane reactor), `H1.7`,
 #   `A2.6`, `A2.3` (dispersion).
 

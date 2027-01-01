@@ -9976,14 +9976,15 @@ models:
     slug: prince-blanch-coalescence-contact-time
     title: "Prince and Blanch (1990): bubble coalescence and break-up rates, and the contact time behind them"
     description: >
-      The Prince-Blanch rates of bubble coalescence (turbulent, buoyant and shear collisions times a
-      film-drainage efficiency) and of break-up by turbulent eddies, rebuilt from the paper. The page
-      finds that, with the reconstructed kernel and equal class numbers, the break-up calculation matches
-      seven of eight drawn nodes with one fitted scale; that with that scale and the baseline dissipation the
-      computed coalescence rates exceed the drawn values for the tested closures and partner ranges; and that
-      the factor on the drainage-to-contact ratio that would remove this depends on the bubble sizes that
-      take part, which the paper does not print. A steady population balance in the bubble volume
-      shows that the printed mean radii do not decide that factor.
+      Prince and Blanch (1990) compute the rates of bubble coalescence (turbulent, buoyant and shear collisions
+      times a film-drainage efficiency) and of break-up by turbulent eddies, and draw both in their Fig. 1 for
+      eight bubble sizes. With equal numbers of bubbles, an eddy wave number of one over the eddy diameter and the
+      dissipation rate of their Eq. 6, the page reproduces seven of the eight break-up points after one
+      fitted number, but the coalescence equations, with the equivalent, mean or larger bubble radius as the
+      contact length, then give more than twice the drawn coalescence rate at every point.
+      That excess depends on these choices, and Fig. 1 alone does not show which input differs. A steady
+      population balance in the bubble volume shows that the printed mean radii alone do not decide which factor
+      on the drainage-to-contact ratio would remove it.
     section: J
     status: published
     page: pages/J2.9-prince-blanch-coalescence-contact-time/
@@ -9997,10 +9998,10 @@ models:
       container: "AIChE Journal 36(10), 1485-1499"
       doi: 10.1002/aic.690361004
     pymrm_api: [newton, checks.check_jacobian, checks.find_roots, checks.observed_orders]
-    data: {tier: 4, method: digitised, status: partial, note: "Figs. 1, 2, 5-8 and the zero-salt points of Figs. 11, 12, 14 digitised from the page images; Fig. 1 is a computed curve"}
+    data: {tier: 4, method: digitised, status: partial, note: "Figs. 1, 2, 5-8, the zero-salt points of Figs. 11, 12, 14 and the zero-salt volume of Fig. 13 digitised from the page images; Fig. 1 is a computed curve"}
     note: >
       Read in full from the page images (300 ppi). Gas hold-up, water properties, the class fractions of
-      Fig. 1 and the characteristic length of the contact time are not printed; the hold-up is taken from
+      Fig. 1 and the radius that Eq. 20 takes for two unequal bubbles are not printed; the hold-up is taken from
       Akita and Yoshida (1973), page F1.1. The salt solutions of the paper are not modelled.
     related: [F1.1, J2.1, J2.4, J2.5, J2.6, J2.7, J2.8]
 
@@ -12669,14 +12670,14 @@ models:
 
   - id: H1.3
     slug: pd-membrane-concentration-polarisation
-    title: "Caravella, Barbieri and Drioli (2009): concentration polarisation in Pd membranes, and what a film coefficient misses along a laminar tube"
+    title: "Caravella, Barbieri and Drioli (2009): concentration polarisation in Pd membranes, and a film with a length-averaged coefficient tested against a laminar tube"
     description: >
-      Caravella, Barbieri and Drioli compute a concentration polarisation coefficient from a
-      local film model with a length-averaged Sherwood correlation and read it along a
-      module. The page solves a resolved 2-D laminar Pd-membrane tube (radial diffusion,
-      hydrogen suction, a nonlinear Sieverts wall), its own extension, and tests whether the
-      film describes the loss of driving force along the tube, as a module total and as a
-      local coefficient; it also checks the paper's printed numbers and misprints.
+      The laminar Sherwood correlation that Caravella et al. print is, read with the module
+      length, an average over the tube. A resolved 2-D laminar Pd-membrane tube with a Sieverts
+      wall (developed flow, no axial diffusion), the page's own extension, shows what a film
+      with that average gives for the module total and for the local polarisation, with the
+      exact film and with the film relation the paper prints. The paper's printed numbers and
+      misprints are checked.
     section: H
     status: published
     tier: T1

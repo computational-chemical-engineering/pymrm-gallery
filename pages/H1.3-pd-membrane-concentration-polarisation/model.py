@@ -172,6 +172,8 @@ class TubeMarch:
     def __init__(self, x_in, theta, gz, da, n=100, k=200, p=3.0, clus=0.8, profile="parabolic",
                  wall="sieverts", stefan=True, gz_axial=None, conv="central", scheme="bdf2", tol=1e-11):
         self.x_in, self.theta, self.gz, self.da = x_in, theta, gz, da
+        if profile not in ("parabolic", "plug"):
+            raise ValueError(f"unknown velocity profile {profile!r}: use 'parabolic' or 'plug'")
         self.gz_ax = gz if gz_axial is None else gz_axial
         self.n, self.k, self.wall, self.tol, self.conv, self.scheme = n, k, wall, tol, conv, scheme
         self.stefan = stefan and wall == "sieverts"

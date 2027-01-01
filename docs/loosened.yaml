@@ -2275,3 +2275,51 @@
   metric: c4_max
   date: 2026-12-31
   reason: "the opening said a factor of about 1 to 4 was left, which holds for the three readings of the area only; with Kumar and Guria's pieces at 0.25 mm the factor is 4.9, so the opening now says 1 to 5 (claims ratio_radius and ratio_flake_thin) and the bound on the three readings stays as a check of the table"
+- page: J2.9
+  metric: c14_inside
+  date: 2027-01-01
+  reason: "replaced by c14_outside and c14_edge_gap: with the band from Fig. 13 the case of c = 2 with shear lies on the lower band edge (gap 0.0002 to 0.0007), too close for a count of cases inside"
+- page: J2.9
+  metric: c14_touching
+  date: 2027-01-01
+  reason: "replaced by c14_outside (touching is its complement, with a margin that is not a near tie)"
+- page: J2.9
+  metric: lvl_min_110
+  date: 2027-01-01
+  reason: "the literal in the page prose is replaced by the computed value of the same claim (index.py f-string), so the number cannot drift"
+- page: J2.9
+  metric: wide_c_min
+  date: 2027-01-01
+  reason: "the literal in the page prose is replaced by the computed value of the same claim (index.py f-string), so the number cannot drift"
+- page: J2.9
+  metric: wide_c_max
+  date: 2027-01-01
+  reason: "the literal in the page prose is replaced by the computed value of the same claim (index.py f-string), so the number cannot drift"
+- page: J2.9
+  metric: c6_min
+  date: 2027-01-01
+  reason: "the literal in the page prose is replaced by the computed value of the same claim (index.py f-string), so the number cannot drift"
+- page: J2.9
+  metric: c6_max
+  date: 2027-01-01
+  reason: "the literal in the page prose is replaced by the computed value of the same claim (index.py f-string), so the number cannot drift"
+- page: J2.9
+  metric: x8_inside
+  date: 2027-01-01
+  reason: "the band now takes the mean volume of Fig. 13, so the rows on the bottom volume of Fig. 6 at 5.24 cm/s no longer move it; the rows on the volume of Fig. 13 times 0.88 and 1.12 replace them"
+- page: J2.9
+  metric: band_high_fig
+  date: 2027-01-01
+  reason: "the band now takes the mean volume of Fig. 13, so the rows on the bottom volume of Fig. 6 at 5.24 cm/s no longer move it; the rows on the volume of Fig. 13 times 0.88 and 1.12 replace them"
+- page: J2.9
+  metric: band_fig_fits
+  date: 2027-01-01
+  reason: "the band now takes the mean volume of Fig. 13, so the rows on the bottom volume of Fig. 6 at 5.24 cm/s no longer move it; the rows on the volume of Fig. 13 times 0.88 and 1.12 replace them"
+- page: J2.9
+  metric: band_low
+  date: 2027-01-01
+  reason: "the band now takes the mean volume of Fig. 13, so the rows on the bottom volume of Fig. 6 at 5.24 cm/s no longer move it; the rows on the volume of Fig. 13 times 0.88 and 1.12 replace them"
+- page: J2.9
+  metric: band_high
+  date: 2027-01-01
+  reason: "the band now takes the mean volume of Fig. 13, so the rows on the bottom volume of Fig. 6 at 5.24 cm/s no longer move it; the rows on the volume of Fig. 13 times 0.88 and 1.12 replace them"
