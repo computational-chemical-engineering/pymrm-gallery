@@ -3,6 +3,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
@@ -24,6 +26,7 @@ def test_kernels():
     assert abs(float(M.breakup_frequency(0.05, 5.2)) / ref - 1) <= rtol
     ref, rtol = _check("ratio_01_05")
     assert abs(float(M.time_ratio(0.01, 0.05, 5.2)) / ref - 1) <= rtol
+    pytest.raises(ValueError, M.coalescence_kernel, 0.05, 0.08, 7.0, 1.0, shear=True)   # shear needs phi > 0
 
 
 def test_steady_balance():

@@ -69,6 +69,8 @@ class Config:
     c_level: float = 1.0                    # factor c of the level bound: the largest printed closure
     drop_node: int = 0                      # node of the coalescence curve left out in the repeated shape score
     v_top: float = 0.16                     # cm3, upper end of the class range of the figures
+    v_band_factor: float = 1.0              # factor on the zero-salt mean volume of Fig. 13 that sets the hold-up band
+    band: tuple | None = None               # hold-up band (low, high); set by ``with_band`` from the figures
     # class balance
     daughters: str = "uniform"              # or "halves"
     edge_split: bool = True                 # the 1/4 share of the edge cell of the daughters
@@ -135,7 +137,9 @@ def time_ratio(v1, v2, U, cfg=WATER_25):
 
 
 def coalescence_kernel(v1, v2, U, c, phi=0.0, shear=False, cfg=WATER_25):
-    """Collision rate times the efficiency ``exp(-c t/tau)``, cm3/s."""
+    """Collision rate times the efficiency ``exp(-c t/tau)``, cm3/s. ``shear=True`` needs ``phi > 0``."""
+    if shear and not phi > 0:
+        raise ValueError("shear=True needs the gas hold-up phi > 0")
     turb, buoy, lam = collision_kernels(v1, v2, U, phi, cfg)
     return (turb + buoy + (lam if shear else 0.0)) * np.exp(-c * time_ratio(v1, v2, U, cfg))
 
@@ -229,6 +233,7 @@ class Fig1:
         self.w = np.ones(8) if weights is None else np.asarray(weights) * 8 / np.sum(weights)
         vp = 0.01 + 0.02 * np.arange(int(round((cfg.partners - 0.01) / 0.02)) + 1)
         self.wp = np.concatenate([self.w, np.ones(len(vp) - 8)])
+        self.vp = vp
         vi, vj = VC[:, None], vp[None, :]
         turb, buoy, _ = collision_kernels(vi, vj, self.U, 0.0, cfg)
         self.K0, self.X = turb + buoy, time_ratio(vi, vj, self.U, cfg)
@@ -246,6 +251,10 @@ class Fig1:
     def rate(self, c):
         """Coalescence rate per class with the number of the break-up curve, 1/(cm3 s)."""
         return self.cfg.half * self.n**2 * self.sums(c)
+
+    def gas_fraction(self):
+        """Gas volume fraction of the classes that carry the number ``n_i`` (partner classes included)."""
+        return float(self.n * (self.wp @ self.vp))
 
     def dev(self, c):
         """Shape deviation at the factor ``c``."""
@@ -495,11 +504,51 @@ def factor_needed(U, shear, r_target, phi, cfg, h=0.005, v_max=1.2):
 # ---- studies: each returns the claim values of one configuration ---------------------------
 CASES = ((1.0, False), (1.0, True), (2.0, False), (2.0, True))
 PRINTED_R = {4.4: 0.24, 5.2: 0.23}          # cm, predicted mean radii (p. 1494)
-BAND = (0.100, 0.163)                       # hold-ups: lower end from the figures, upper end with the page's b; rounded
 PARTNERS = (0.15, 0.19, 0.25, 0.31)         # cm3, largest partner classes of the scan
 RULES = ("harm", "mean", "max")             # radius in Eq. 20: equivalent, mean, larger
 EPS_SCAN = tuple(np.round(np.arange(0.85, 1.2501, 0.05), 2))
 CLASS_ONLY = dict(daughters="uniform", edge_split=True, jac_factor=1.0)
+
+
+def band_values(cfg, data):
+    """Hold-up band of R3 at 5.2 cm/s: (low, high with the page's break-up rate, high from the figures alone).
+
+    The rates per volume of Figs. 5 and 7 and the rates per bubble of Figs. 11 and 14 are divided into one
+    another and multiplied by the zero-salt mean volume of Fig. 13 (times ``cfg.v_band_factor``).
+    """
+    f, z = data["fig567"], data["zero"]
+    v = float(data["fig13"].bubble_volume_cm3.iloc[0]) * cfg.v_band_factor
+    z11 = float(z[z.figure == 11].per_bubble_1_s.iloc[0])
+    z14 = float(z[(z.figure == 14) & (z.kind == "model")].per_bubble_1_s.iloc[0])
+    low = f.coalescence_model.iloc[7] / z11 * v
+    high = f.breakup_model.iloc[7] / (bars(data["fig8"]["data"]) @ breakup_frequency(VC, 5.2, cfg)) * v
+    return low, high, f.breakup_model.iloc[7] / z14 * v
+
+
+def band_measured(cfg, data):
+    """Lower band edge from the measured points: Fig. 5 over Fig. 12, times the volume of Fig. 13 and of Fig. 6.
+
+    The volume of Fig. 13 carries ``cfg.v_band_factor``; the volume of Fig. 6 at 5.24 cm/s carries ``cfg.v_bottom``.
+    """
+    z = data["zero"]
+    z12 = float(z[(z.figure == 12) & (z.kind == "data")].per_bubble_1_s.iloc[0])
+    rate = float(data["fig567"].coalescence_data.iloc[7]) / z12
+    return rate * float(data["fig13"].bubble_volume_cm3.iloc[0]) * cfg.v_band_factor, rate * float(bottom_volumes(cfg, data)[7])
+
+
+def band_fig6(data):
+    """The band had the zero-salt mean volume been that of Fig. 6 (lower port, 5.24 cm/s), rounded to 0.001."""
+    factor = float(data["fig567"].V_bottom_cm3.iloc[7]) / float(data["fig13"].bubble_volume_cm3.iloc[0])
+    low, high, _ = band_values(replace(WATER_25, v_band_factor=factor), data)
+    return round(low, 3), round(high, 3)
+
+
+def with_band(cfg, data):
+    """``cfg`` with its hold-up band filled in (rounded to 0.001), from the baseline water properties."""
+    if cfg.band is not None:
+        return cfg
+    low, high, _ = band_values(replace(WATER_25, v_band_factor=cfg.v_band_factor), data)
+    return replace(cfg, band=(round(low, 3), round(high, 3)))
 
 
 def at_20C(cfg):
@@ -580,6 +629,9 @@ def study_readings(cfg, data):
     out["read_eps_base"] = dev(eps_factor=pressure_ratio(cfg))
     out["read_fig2_weights"] = fig1(cfg, data, data["fig2"].fraction).dev_break
     out["read_k_radius"] = x @ breakup_frequency(VC, 5.2, replace(cfg, k_de=2 * cfg.k_de))
+    kr = replace(cfg, k_de=2 * cfg.k_de)                       # k = 1/r_e: the scale n_i is refitted to the break-up curve
+    out["read_k_radius_lvl_min"] = level_min(kr, data, cfg.c_level)
+    out["read_k_radius_lvl_max"] = max(float(fig1(replace(kr, length=q, partners=p), data).ratio(cfg.c_level).max()) for q in RULES for p in PARTNERS)
     s = fig1(replace(cfg, length="min"), data).shape_fit()
     larger = fig1(replace(cfg, length="max"), data).dev(1.0)
     return out | dict(read_min_radius_c=s[0], read_min_radius_dev=s[1], read_max_radius_dev_c1=larger)
@@ -635,6 +687,8 @@ def study_partners(cfg, data):
     out["lvl_smallest_100"] = out["lvl_min_100"]     # quoted as a value beside the bound
     out["lvl_max_100"] = max(x[4] for x in table.values())
     out["lvl_min_110"] = level_min(k(1.10), data, cfg.c_level)
+    out |= {f"k1_phi_{t}": fig1(replace(cfg, partners=p), data).gas_fraction() for p, t in zip(PARTNERS, ("8", "19", "25", "31"))}
+    out["k1_phi_ay"] = holdup_akita(3.5, cfg)
     for t, base in ((25, cfg), (20, at_20C(cfg))):
         out[f"lvl_eps_one_{t}"] = one_root(lambda e: math.log(level_min(k(e, base), data, cfg.c_level)), 0.9, 1.4, 8, 1e-10)
     wide = {q: fig1(replace(cfg, length=q, partners=cfg.partners_wide), data) for q in RULES}
@@ -716,16 +770,17 @@ def study_balance(cfg, data):
 
 
 def study_holdup(cfg, data):
-    """R3: hold-up that each reading needs for the printed radii."""
-    out, inside, touching, gaps = {}, 0, 0, []
+    """R3: hold-up that each reading needs for the printed radii, against the band."""
+    out, outside, depths, b6, inside6 = {}, 0, [], band_fig6(data), 0
     for c, shear in CASES:
         lo, mid, hi = (holdup_needed(5.2, c, shear, r, cfg) for r in (0.225, 0.23, 0.235))
         out[f"need_{c:g}_{'shear' if shear else 'none'}"] = (lo, mid, hi)
-        inside += BAND[0] <= lo and hi <= BAND[1]
-        touching += lo <= BAND[1] and hi >= BAND[0]
-        gaps += [abs(a - b) for a in (lo, hi) for b in BAND if math.isfinite(a)]
+        inside6 += b6[0] <= lo and hi <= b6[1]
+        depth = min(hi, cfg.band[1]) - max(lo, cfg.band[0])      # overlap of the interval with the band, negative: a gap
+        outside += depth < 0
+        depths.append(abs(depth))
     lo, mid, hi = out["need_2_shear"]
-    return out | dict(c14_inside=int(inside), c14_touching=int(touching), c14_margin=min(gaps, default=math.inf),
+    return out | dict(c14_inside_fig6=int(inside6), band6=b6, c14_outside=int(outside), c14_margin=min(depths), c14_edge_gap=abs(lo - cfg.band[0]),
                       c14_need_2_shear=mid, c14_need_2_low=lo, c14_need_2_high=hi, c14_need_1_none=out["need_1_none"][1],
                       c14_need_1_none_high=out["need_1_none"][2])
 
@@ -747,12 +802,13 @@ def study_radii(cfg, data):
 def study_eight(cfg, data):
     """R3: the class balance on the classes of the figures alone (``v_top``, width 0.02 cm3)."""
     phi = {U: holdup_akita(U, cfg) for U in PRINTED_R}
-    out, inside, gaps = {}, 0, []
+    out, inside, gaps, b6, inside6 = {}, 0, [], band_fig6(data), 0
     for c, shear in CASES:
         need = tuple(holdup_needed(5.2, c, shear, r, cfg, 0.02, cfg.v_top) for r in (0.225, 0.23, 0.235))
         out[f"x8_need_{c:g}_{'shear' if shear else 'none'}"] = need
-        inside += BAND[0] <= need[0] and need[2] <= BAND[1]
-        gaps += [abs(a - b) for a in (need[0], need[2]) for b in BAND if math.isfinite(a)]
+        inside6 += b6[0] <= need[0] and need[2] <= b6[1]
+        inside += cfg.band[0] <= need[0] and need[2] <= cfg.band[1]
+        gaps += [abs(a - b) for a in (need[0], need[2]) for b in cfg.band if math.isfinite(a)]
     for U, r in PRINTED_R.items():
         x = steady(U, 1.0, False, phi[U], 0.02, cfg, cfg.v_top)["r"]
         t = f"{10 * U:.0f}"
@@ -764,7 +820,7 @@ def study_eight(cfg, data):
         s = steady(5.2, c, shear, holdup_needed(5.2, c, shear, 0.23, cfg), 0.005, cfg)
         v = balance(5.2, c, shear, 0.005, cfg).v
         share.append(float((s["n_i"] * v)[v > 0.16].sum() / (s["n_i"] @ v)))
-    return out | dict(x8_inside=int(inside), x8_gap=min(gaps, default=math.inf), x8_hold_none=out["x8_need_1_none"][1],
+    return out | dict(x8_inside_fig6=int(inside6), x8_inside=int(inside), x8_gap=min(gaps, default=math.inf), x8_hold_none=out["x8_need_1_none"][1],
                       x8_hold_shear=out["x8_need_2_shear"][1], x8_above_min=min(share), x8_above_max=max(share))
 
 
@@ -773,7 +829,7 @@ def study_mechanisms(cfg, data):
     x = bars(data["fig8"]["data"])
     share, over = {}, {}
     for U in (4.4, 5.2):
-        for phi in (holdup_akita(4.4, cfg), holdup_akita(U, cfg), BAND[1]):
+        for phi in (holdup_akita(4.4, cfg), holdup_akita(U, cfg), cfg.band[1]):
             t, b, s = (x @ k @ x for k in collision_kernels(VC[:, None], VC[None, :], U, phi, cfg))
             share[U, phi], over[U, phi] = s / (t + b + s), s / t
     out = dict(share=share, over=over, c16_share_min=min(share.values()), c16_share_max=max(share.values()),
@@ -816,7 +872,7 @@ def study_figures(cfg, data):
     r2, phi35 = float(radius(v2)), holdup_akita(3.5, cfg)
     out["fig2_c_ay"] = factor_needed(3.5, False, r2, phi35, cfg)
     out["need_2_shear_44"] = holdup_needed(4.4, 2.0, True, PRINTED_R[4.4], cfg)
-    f, z, fits = data["fig567"], data["zero"], {}
+    f, fits = data["fig567"], {}
     for U, row, name, x in ((3.5, 5, "Fig. 2 bars", x2 / x2.sum()), (3.5, 5, "Fig. 8 data bars", bars(data["fig8"]["data"])),
                             (5.2, 7, "Fig. 8 data bars", bars(data["fig8"]["data"])), (5.2, 7, "Fig. 8 model bars", model)):
         n = f.breakup_model.iloc[row] / (x @ breakup_frequency(VC, U, cfg))
@@ -824,21 +880,18 @@ def study_figures(cfg, data):
             fits[U, name, shear] = one_root(lambda c: math.log(0.5 * n**2 * (x @ coalescence_kernel(
                 VC[:, None], VC[None, :], U, c, n * (x @ VC), shear, cfg) @ x) / f.coalescence_model.iloc[row]), 0.0, 6.0)
     out |= dict(fig57_factors=fits, fig57_min=min(fits.values()), fig57_max=max(fits.values()))
-    z11 = float(z[z.figure == 11].per_bubble_1_s.iloc[0])
-    v7 = bottom_volumes(cfg, data)[7]
-    z14 = float(z[(z.figure == 14) & (z.kind == "model")].per_bubble_1_s.iloc[0])
-    out["band_high_fig"] = f.breakup_model.iloc[7] / z14 * v7              # figures alone
+    band_low, band_high, out["band_high_fig"] = band_values(cfg, data)        # the last from the figures alone
     high = holdup_needed(5.2, 2.0, True, 0.235, cfg)
     out |= dict(band_fig_fits=int(high <= out["band_high_fig"]), band_fig_margin=abs(high - out["band_high_fig"]))
-    out["band_low"] = f.coalescence_model.iloc[7] / z11 * v7
-    out["band_high"] = f.breakup_model.iloc[7] / (bars(data["fig8"]["data"]) @ breakup_frequency(VC, 5.2, cfg)) * v7
+    out |= dict(band_low=band_low, band_high=band_high)
+    out["band_meas_13"], out["band_meas_6"] = band_measured(cfg, data)
     return out
 
 
 def study_flips(cfg, data):
     """Factors on Eq. 6 at which the supporting verdicts change."""
     k = lambda e: replace(cfg, eps_factor=cfg.eps_factor * float(e))                 # noqa: E731
-    r1 = lambda e: steady(5.2, 1.0, False, BAND[0], 0.005, k(e))["r"]                # noqa: E731
+    r1 = lambda e: steady(5.2, 1.0, False, cfg.band[0], 0.005, k(e))["r"]                # noqa: E731
     out = dict(flip_level_15=one_root(lambda e: fig1(k(e), data).level_fit() - 1.5, 0.9, 1.25, 8, 1e-10),
                flip_level_17=one_root(lambda e: fig1(k(e), data).level_fit() - 1.7, 0.9, 1.25, 8, 1e-10),
                flip_level_base=fig1(k(pressure_ratio(cfg)), data).level_fit(),
@@ -847,7 +900,7 @@ def study_flips(cfg, data):
                flip_dev_high=one_root(lambda e: fig1(k(e), data).dev_break - 0.08, 1.05, 1.25, 8, 1e-10),
                flip_agree=one_root(lambda e: fig1(k(e), data).level_fit() - fig1(k(e), data).shape_fit()[0], 0.9, 1.1, 8, 1e-10),
                flip_c1_enters=one_root(lambda e: r1(e) - 0.23, 0.95, 1.25, 7, 1e-9),
-               flip_c2_leaves=one_root(lambda e: steady(5.2, 2.0, True, BAND[1], 0.005, k(e))["r"] - 0.235, 0.8, 1.3, 7, 1e-9),
+               flip_c2_leaves=one_root(lambda e: steady(5.2, 2.0, True, cfg.band[1], 0.005, k(e))["r"] - 0.235, 0.8, 1.3, 7, 1e-9),
                flip_c15_16=min(one_root(lambda e: steady(U, 1.6, True, holdup_akita(U, cfg), 0.005, k(e))["r"] - r - 0.005, 0.8, 1.3, 7, 1e-9)
                                for U, r in PRINTED_R.items()),
                flip_c1_edge=one_root(lambda e: r1(e) - 0.235, 0.95, 1.25, 7, 1e-9))
@@ -865,18 +918,32 @@ STUDIES = dict(constants=study_constants, breakup=study_breakup, readings=study_
                mechanisms=study_mechanisms, ports=study_ports, figures=study_figures, flips=study_flips)
 
 
+_KEYS = {}                                   # claim names of each study, learnt from its first successful run
+
+
 def run(cfg, only, data):
-    """Values of the studies named in ``only`` (all when ``None``) for one configuration."""
-    out = {}
+    """Values of the studies named in ``only`` (all when ``None``) for one configuration.
+
+    A study whose root search finds no root (a defect that leaves no solution) returns nan for all its keys.
+    """
+    out, cfg = {}, with_band(cfg, data)
     for name in only or STUDIES:
-        out |= STUDIES[name](cfg, data)
+        try:
+            got = STUDIES[name](cfg, data)
+        except RuntimeError:                  # no root for this configuration: the claims of the study are nan
+            if name not in _KEYS:
+                raise
+            got = dict.fromkeys(_KEYS[name], math.nan)
+        else:
+            _KEYS.setdefault(name, tuple(got))
+        out |= got
     return out
 
 
 # ---- check values --------------------------------------------------------------------------
 def check_values(data, cfg=WATER_25):
     """The page's value for every row of ``data/check_values.csv``."""
-    out, m2 = {}, 1e-4
+    out, m2, cfg = {}, 1e-4, with_band(cfg, data)
     for U in (0.58, 3.5, 4.4, 5.2):
         out[f"eps_{U}_W_kg"] = dissipation(U, cfg) * m2
         out[f"microscale_{U}_cm"] = 2 * cfg.nu**0.75 / dissipation(U, cfg) ** 0.25
