@@ -1,0 +1,27 @@
+dataset_id: check-values-plancheck
+title: "Independent check values for changed constants: both critical powers at other temperature exponents, without radiation, and the thin slab"
+status: complete
+source:
+  authors: ["Kriegsmann, G. A."]
+  year: 1992
+  title: "Thermal runaway in microwave heated ceramics: A one-dimensional model"
+  container: "Journal of Applied Physics 71(4), 1960-1966"
+  doi: 10.1063/1.351191
+  access: >
+    The equations are Eqs. 4, 5, 9, 10, 13, 14 and 15 of Kriegsmann (1992), pp. 1962-1964; the constants are those of Table I of
+    Gupta et al. (1999), J. Electrochem. Soc. 146, 4659-4665, doi 10.1149/1.1392690, p. 4661. The values are computed, not read from the papers.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "4 to 7 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): an independent checker (shooting from the back face, one root, scipy), and a third separate code for the rows named e0 and for both lower powers and both upper powers at chi = 2, 2027-01-01; no pymrm, no page code"
+  date: 2027-01-01
+  estimated_error: "half a unit of the last digit given"
+conditions: >
+  Table I of Gupta et al. (1999) with one constant changed: emissivity 0 at 1.25 cm, the temperature exponent chi at 1 cm; the
+  rows named thin are Table I at 0.1 mm, excess of the uniform model over its Biot number Bi_s.
+notes: "18 rows."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

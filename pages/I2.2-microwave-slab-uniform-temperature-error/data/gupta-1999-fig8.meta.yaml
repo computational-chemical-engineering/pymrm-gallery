@@ -1,0 +1,30 @@
+dataset_id: gupta-1999-fig8
+title: 'Fig. 8 of Gupta et al. (1999): both critical powers of a 1 cm slab against the loss tangent (computed curves)'
+status: complete
+source:
+  authors: ["Gupta, N.", "Midha, V.", "Balakotaiah, V.", "Economou, D. J."]
+  year: 1999
+  title: Bifurcation Analysis of Thermal Runaway in Microwave Heating of Ceramics
+  container: Journal of The Electrochemical Society 146(12), 4659-4665
+  doi: 10.1149/1.1392690
+  access: Read from a filed copy of the article, 2027-01-01; no PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 8 (p. 4663)
+  tool: pdftoppm -r 300 and the script digitise_gupta_fig8.py (numpy, Pillow), kept outside the repository
+  procedure: Linear power axis and decimal logarithmic loss-tangent axis from the centres of the frame lines. On the pixel row of
+    each loss tangent the centre of the drawn line, mean of three rows.
+  resolution: 300 ppi; 0.0063 kW/cm3 per pixel
+  operator: Claude Opus 5.6 (assisted)
+  date: '2027-01-01'
+  estimated_error: half the drawn line width, column half_line_width_kW_cm3
+  completeness: nine loss tangents on the lower-power curve, 0.0002 to 0.03, and four on the upper-power curve, 0.005 to 0.03.
+    A second reader took the nine lower-power points independently; the two readings differ by at most 0.011 kW/cm3.
+conditions: 1 cm slab, Table I of the paper except the loss tangent. COMPUTED curves of the paper, not measurements.
+columns:
+- {name: figure, unit: '-', description: figure number}
+- {name: point, unit: '-', description: 'upper or lower power of the slab of 1 cm'}
+- {name: tan_d0, unit: '-', description: loss tangent at the ambient temperature}
+- {name: power_kW_cm3, unit: kW/cm3, description: 'applied power (1/2) omega eps1 E0^2, axis value times 10'}
+- {name: half_line_width_kW_cm3, unit: kW/cm3, description: half the width of the drawn line at the point}

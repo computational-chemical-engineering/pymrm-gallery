@@ -1,0 +1,13 @@
+figure,point,power_kW_cm3,ordinate,half_line_width_kW_cm3
+1,ignition d=4 cm,1.5246,1.195,0.0123
+1,extinction d=4 cm,0.6268,5.112,0.0123
+5,ignition d=2 cm,3.0405,1.127,0.0375
+5,ignition d=3 cm,5.7994,1.089,0.0375
+4,ignition extreme 1,16.7514,0.426,0.1156
+4,ignition extreme 2,18.9133,0.875,0.1040
+4,ignition extreme 3,3.0405,2.026,0.0925
+4,ignition extreme 4,6.0231,2.858,0.0925
+4,ignition extreme 5,1.4682,3.916,0.0925
+4,ignition extreme 6,3.5260,4.814,0.0925
+4,ignition extreme 7,0.9364,5.825,0.0925
+4,ignition extreme 8,2.4740,6.742,0.0809

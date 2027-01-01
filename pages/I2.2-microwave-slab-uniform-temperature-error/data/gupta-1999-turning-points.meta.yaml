@@ -1,0 +1,30 @@
+dataset_id: gupta-1999-turning-points
+title: 'Figs. 1, 4 and 5 of Gupta et al. (1999): turning points of the computed power-temperature curves of a microwave-heated slab'
+status: complete
+source:
+  authors: ["Gupta, N.", "Midha, V.", "Balakotaiah, V.", "Economou, D. J."]
+  year: 1999
+  title: Bifurcation Analysis of Thermal Runaway in Microwave Heating of Ceramics
+  container: Journal of The Electrochemical Society 146(12), 4659-4665
+  doi: 10.1149/1.1392690
+  access: Read from a filed copy of the article, 2027-01-01; no PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Figs. 1 (p. 4661), 4 and 5 (p. 4662)
+  tool: pdftoppm -r 300 and the script digitise_gupta.py (numpy, Pillow), kept outside the repository
+  procedure: Linear axes from the centres of the four frame lines. A turning point is the outermost column of the drawn line in a
+    window around it, minus half the local line width (centre of the line).
+  resolution: 300 ppi; 0.0035 (Fig. 1), 0.0094 (Fig. 5) and 0.023 kW/cm3 (Fig. 4) per pixel
+  operator: Claude Opus 5.6 (assisted)
+  date: '2027-01-01'
+  estimated_error: half the drawn line width, column half_line_width_kW_cm3
+  completeness: both turning points at 4 cm (Fig. 1), the upper power at 2 and 3 cm (Fig. 5), the eight local extremes of the upper power
+    between 0.3 and 7.1 cm (Fig. 4). The lower-power curve of Fig. 4 and Figs. 2, 3, 6, 7 and 9 to 13 are not digitised.
+conditions: Table I of the paper. COMPUTED curves of the paper, not measurements.
+columns:
+- {name: figure, unit: '-', description: figure number}
+- {name: point, unit: '-', description: 'which turning point (ignition is the upper power, extinction the lower) or local extreme'}
+- {name: power_kW_cm3, unit: kW/cm3, description: 'applied power (1/2) omega eps1 E0^2, axis value times 10'}
+- {name: ordinate, unit: '- or cm', description: 'centre temperature theta (Figs. 1, 5) or slab thickness in cm (Fig. 4)'}
+- {name: half_line_width_kW_cm3, unit: kW/cm3, description: half the width of the drawn line at the point}
