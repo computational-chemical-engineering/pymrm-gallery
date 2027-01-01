@@ -1,0 +1,70 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J1.24
+slug: tvs-desorption-plateau-dac
+title: "Wurzbacher et al. (2016): why the middle of a humid bed stays at 42 °C during vacuum desorption"
+section: J
+status: planned
+tier: T2
+priority: P2
+structures: [S4, S6, S10]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Wurzbacher, J. A.", "Gebald, C.", "Brunner, S.", "Steinfeld, A."]
+  year: 2016
+  title: "Heat and mass transfer of temperature-vacuum swing desorption for CO2 capture from air"
+  container: "Chemical Engineering Journal 283, 1329-1338"
+  doi: "10.1016/j.cej.2015.08.035"
+  note: >
+    Read from the page images (journal page = PDF page + 1328): Eqs. 1-11 (p. 1332), Eqs. 12-26 (p. 1333), Table 1,
+    Eqs. 27-29 and Fig. 2 (p. 1334), Figs. 3 and 4 (p. 1335), text values (p. 1336), typical conditions (p. 1337); supporting
+    information: Tables S1 and S2 (p. S3), Eq. S1 (p. S4), Table S3 (p. S8), Fig. S7 (p. S11). No PDF and no page image is stored in the repository.
+
+also_read:
+  - authors: ["Wurzbacher, J. A."]
+    year: 2015
+    title: "Development of a temperature-vacuum swing process for CO2 capture from ambient air"
+    container: "PhD thesis, Diss. ETH No. 22172, ETH Zurich"
+    doi: "10.3929/ethz-a-010432423"
+    note: "Pages 15, 16, 38, 39, 43, 44, 62, 74, 86, 87, 94, 100, 107, 120 and 121 read from the page images: sorbent and cylinder of another sorbent (pp. 15 and 16), centre temperature at five pressures on that sorbent (pp. 38 and 39, Fig. 3-11), heat of adsorption and heat capacity assumed for it (pp. 43 and 44, Table 3-5), water desorption and vapour pressure (p. 62), hot plate (p. 74), diffusion law and gas mass per control volume (Eq. 4.20, p. 86; p. 87), discretised heat balance (Eq. 4.47, p. 94), warming of the middle (p. 100), standstill (p. 107), width study (p. 120, Fig. 5-26)."
+
+origin_not_consulted:
+  - authors: ["Wagner, W.", "Pruss, A."]
+    year: 1993
+    container: "Journal of Physical and Chemical Reference Data 22, 783-787"
+    note: "Vapour pressure of water, CHOSEN; the formula as commonly used, checked against an independent implementation."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 228
+datasets:
+  - wurzbacher2016-fig2-wall.csv
+  - wurzbacher2016-figS7-crossings.csv
+  - wurzbacher2015-fig526-width.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; the model rows solve the same equations by a second code, the hand balance, conduction and uniform-gas rows use others"
+  - "the two-dimensional model against its uniform-gas limit, other equations solved with scipy"
+  - "conduction alone against the closed form for a square with a stepped wall"
+  - "grid ladder with observed order, and a doubled time step"
+  - "each claim that is not an identity of the scheme has a break row that moves it"
+
+adds: >
+  The coupled model of four fields in two space directions in one Newton system. The heat balance by hand, which carries the message, is
+  one root and needs no pymrm. New compared with the sources read: the temperature at which the standstill starts, from that balance, the range in
+  which it holds (that the middle stops warming fast at a higher temperature when the pressure is higher is measured in the thesis, on another sorbent, pp. 38 and 39), and the term behind the gap between two curves of Fig. S7.
+
+agreement: >
+  The values printed in the text of the paper for the humid run come back within tolerances that were set with the values known. The
+  hand balance lies above the start of the standstill in the model in all nine cases of pressure and humidity, by little more than one kelvin
+  at most, for sorbent loaded at 20 C. The values are printed on the page and checked by CI.
+
+caveats: >
+  One thermocouple curve of one run is the only test of the hand balance against a measurement; the thesis has centre temperatures at five pressures on another sorbent, which the page does not compute. The waiting times of the model differ from the measured
+  ones in both directions, cause not established. The vapour pressure formula is CHOSEN; the wall temperature and the other figure
+  data are digitised. Sorbent loaded colder than 20 C and pressures above 100 mbar lie further off.

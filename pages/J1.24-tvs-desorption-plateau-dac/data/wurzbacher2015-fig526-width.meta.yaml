@@ -1,0 +1,27 @@
+dataset_id: wurzbacher2015-fig526-width
+title: 'Fig. 5-26 of the thesis of Wurzbacher (2015): time to release 95 % of the CO2 for four side lengths of the bed'
+status: complete
+provenance_tier: {tier: 4, note: "DIGITISED figure reads, not data tables."}
+source:
+  authors: [Wurzbacher, J. A.]
+  year: 2015
+  title: Development of a temperature-vacuum swing process for CO2 capture from ambient air
+  container: PhD thesis, Diss. ETH No. 22172, ETH Zurich
+  doi: 10.3929/ethz-a-010432423
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 5-26, thesis page 121 (PDF page 146); two of the four values are also printed in the text of p. 120 (16 and 81 min)
+  tool: poppler pdfimages, numpy, scipy.ndimage
+  resolution: embedded raster, 7.74 px/min and 18.3 px/mm, markers of 24 x 24 px
+  procedure: Centre of mass of each marker; time axis by least squares over its six ticks (largest residual 0.05 min).
+  operator: builder (Claude Opus 5.6, assisted)
+  date: '2027-01-01'
+  estimated_error: +-0.3 min
+conditions: Simulated by the author; conditions and parameters of run M3, side length varied.
+columns:
+- {name: width_mm, unit: mm, description: side length of the square cross section}
+- {name: t95_min, unit: min, description: time after which 95 % of the CO2 has been released}
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
