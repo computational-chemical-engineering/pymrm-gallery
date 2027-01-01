@@ -10737,7 +10737,8 @@ models:
     description: >-
       The one-dimensional model of a lithium-sulfur cell in which sulfur dissolves, is reduced in five steps and
       precipitates as Li2S. The page finds in which unit the printed precipitation constants return the printed start of
-      precipitation and the printed voltage minimum, and which solid volume the published curves correspond to after it.
+      precipitation and, closely, the printed maximum of the supersaturation, and which solid volume the published curves
+      correspond to from the voltage dip on.
     section: J
     status: planned
     tier: T2

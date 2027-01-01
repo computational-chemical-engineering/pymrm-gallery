@@ -59,6 +59,7 @@ GAMMA = np.array([[0, 1, 0, 0, 0, 0, 0, 0],
 S_ATOMS = np.array([0, 8, 8, 6, 4, 2, 1, 0.0])  # sulfur atoms per species
 S_ATOMS_SOLID = np.array([8, 8, 4, 2, 1.0])  # sulfur atoms per formula unit of a solid
 
+V_MAX = 1e-2  # m3/mol; a larger molar volume is refused (a value in cm3/mol would pass otherwise)
 MOLAR_K = 1e-6  # (L/mol)^2 to (m3/mol)^2
 MOLAR_KSP = 1e9  # (mol/L)^3 to (mol/m3)^3
 
@@ -188,8 +189,10 @@ def solid_bound(eps_sulfur, v_sulfur, v_product, per_sulfur=8.0, dissolved=0.0):
     dissolved : float
         Further product from dissolved sulfur, mol per m3 of electrode.
     """
-    if not (0 < eps_sulfur < 1 and v_sulfur > 0 and v_product > 0 and per_sulfur > 0 and dissolved >= 0):
-        raise ValueError("volume fraction in (0, 1), positive molar volumes, dissolved amount not negative")
+    if not (0 < eps_sulfur < 1 and 0 < v_sulfur <= V_MAX and 0 < v_product <= V_MAX and per_sulfur > 0
+            and 0 <= dissolved < np.inf):
+        raise ValueError("volume fraction in (0, 1), molar volumes in m3/mol (positive, at most 1e-2), "
+                         "dissolved amount not negative")
     return (per_sulfur * eps_sulfur / v_sulfur + dissolved) * v_product
 
 
@@ -211,8 +214,9 @@ def supersaturation(c_cation, c_anion, ksp, nu_cation=2, nu_anion=1, ksp_unit="m
     ksp_unit : {"mol/m3", "mol/L"}
         Concentration unit in which ``ksp`` is given.
     """
-    if min(c_cation, c_anion) < 0 or ksp <= 0 or nu_cation < 1 or nu_anion < 1:
-        raise ValueError("concentrations not negative, solubility product positive, stoichiometry at least 1")
+    if not (0 <= c_cation < np.inf and 0 <= c_anion < np.inf and 0 < ksp < np.inf
+            and nu_cation >= 1 and nu_anion >= 1):
+        raise ValueError("finite numbers only: concentrations not negative, solubility product positive, stoichiometry at least 1")
     if ksp_unit not in ("mol/m3", "mol/L"):
         raise ValueError("ksp_unit is 'mol/m3' or 'mol/L'")
     scale = 1.0 if ksp_unit == "mol/m3" else 1000.0 ** (nu_cation + nu_anion)
@@ -239,9 +243,11 @@ def interior_minimum(fun, lo, hi, n=400):
     Raises
     ------
     ValueError
-        When the scan does not show exactly one change from falling to rising.
+        When the interval is empty or the scan does not show exactly one change from falling to rising.
     """
     from scipy.optimize import minimize_scalar
+    if not lo < hi:
+        raise ValueError("the discharge ends before the interval")
     x = np.linspace(lo, hi, n)
     y = np.array([fun(v) for v in x])
     s = np.sign(np.diff(y))
@@ -375,7 +381,15 @@ class Cell0D:
         return r[0] if r else None  # the first crossing: precipitation starts there
 
     def point_b(self, lo=0.25, hi=0.55):
-        """Capacity and voltage of the minimum between the two plateaus."""
+        """Capacity of the largest supersaturation [Li+]^2 [S2-] / K(Li2S), and its value."""
+        def f(q):
+            y = self.sol(self.time(q))
+            return np.log(self.ksp[4]) - 2 * y[0] - y[6]
+        q, v = interior_minimum(f, lo, min(hi, 0.99 * self.q_end))
+        return q, float(np.exp(-v))
+
+    def dip(self, lo=0.25, hi=0.55):
+        """Capacity and voltage of the voltage dip, the minimum between the two plateaus."""
         return interior_minimum(lambda q: self.voltage(self.sol(self.time(q))), lo, min(hi, 0.99 * self.q_end))
 
     def curve(self, n=600):
@@ -649,7 +663,13 @@ class Cell1D:
         return r[0]
 
     def point_b(self, lo=0.25, hi=0.55):
-        """Capacity and voltage of the minimum between the plateaus (cubic spline through the steps)."""
+        """Capacity of the largest supersaturation of the cathode averages (cubic spline), and its value."""
+        f = CubicSpline(self.q, np.log(self.ksp[4]) - 2 * np.log(self.c_cat[:, 0]) - np.log(self.c_cat[:, 6]))
+        q, v = interior_minimum(f, lo, hi)
+        return q, float(np.exp(-v))
+
+    def dip(self, lo=0.25, hi=0.55):
+        """Capacity and voltage of the voltage dip between the plateaus (cubic spline through the steps)."""
         return interior_minimum(CubicSpline(self.q, self.volt), lo, hi)
 
     def balances(self):
@@ -710,10 +730,12 @@ def spread(temperature):
     return float(np.ptp(reference_potentials(temperature)))
 
 
-def windows(case, a=(0.3235, 0.3245), b=(0.4085, 0.4095), nodes_k=(0.6, 0.9, 1.0, 1.1), nodes_ksp=(0.9, 1.0, 1.1)):
+def windows(case, a=(0.3235, 0.3245), b=(0.4085, 0.4095), nodes_k=(0.6, 0.9, 1.0, 1.1), nodes_ksp=(0.9, 1.0, 1.1),
+            feature="point_b"):
     """Factors on K(Li2S) and k(Li2S) that return the rounding intervals of points A and B.
 
-    Inverse interpolation (a polynomial in the logarithm of the factor) through one 0-D run per node.
+    ``feature="dip"`` takes the voltage dip in the place of point B. Inverse interpolation (a
+    polynomial in the logarithm of the factor) through one 0-D run per node.
     """
     from dataclasses import replace
 
@@ -722,7 +744,7 @@ def windows(case, a=(0.3235, 0.3245), b=(0.4085, 0.4095), nodes_k=(0.6, 0.9, 1.0
         p = np.polyfit(np.array(y) - y[-2], np.log(nodes), len(nodes) - 1)
         return sorted(float(np.exp(np.polyval(p, t - y[-2]))) for t in targets)
     return dict(ksp=invert("ksp_factor", nodes_ksp, lambda o: o.point_a(), a),
-                k=invert("k_factor", nodes_k, lambda o: o.point_b()[0], b))
+                k=invert("k_factor", nodes_k, lambda o: getattr(o, feature)()[0], b))
 
 
 SIX_READS = ("Li+ at the end", "Li2S at the end", "Li2S at 1.0 Ah/g", "Li2S at 1.5 Ah/g", "V at 1.5 Ah/g",

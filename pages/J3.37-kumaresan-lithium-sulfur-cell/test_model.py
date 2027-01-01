@@ -29,12 +29,13 @@ def test_closed_forms():
 
 
 def test_zero_d_points():
-    """One 0-D discharge: points A and B, and the stored claim."""
+    """One 0-D discharge: point A and the voltage dip (row z_B), and the stored claims."""
     o = M.run0(M.Case())
-    for name, x in (("z_A", o.point_a()), ("z_B", o.point_b()[0])):
+    for name, x in (("z_A", o.point_a()), ("z_B", o.dip()[0])):
         ref, rtol = _check(name)
         assert abs(x / ref - 1) <= rtol
     assert abs(o.point_a() / load_claims(PAGE)["c2_A"] - 1) < 1e-3
+    assert abs(o.point_b()[0] / load_claims(PAGE)["c3_B"] - 1) < 1e-3
 
 
 def test_one_d_start():
@@ -50,4 +51,11 @@ def test_refused_inputs():
         M.supersaturation(1.0, 1.0, 1.0, ksp_unit="g/L")
     with pytest.raises(ValueError):
         M.solid_bound(0.0, 1e-4, 1e-5)
+    with pytest.raises(ValueError):  # cm3/mol
+        M.solid_bound(0.16, 123.9, 27.68)
+    with pytest.raises(ValueError):
+        M.solid_bound(0.16, 1.239e-4, float("nan"))
+    for bad in ((float("nan"), 1.0, 1.0), (1.0, float("nan"), 1.0), (1.0, 1.0, float("nan"))):
+        with pytest.raises(ValueError):
+            M.supersaturation(*bad)
     assert np.isclose(M.supersaturation(1000.0, 1000.0, 1.0, ksp_unit="mol/L"), 1.0)

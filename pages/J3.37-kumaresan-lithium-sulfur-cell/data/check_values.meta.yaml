@@ -25,9 +25,11 @@ conditions: >
   exponent 1.5 in the d_ rows.
 notes: >
   80 rows, the script's output unchanged. ref_, load_, bound_ and sat_ are closed forms; z_ and c_ are 0-D runs; d_ are
-  1-D finite-volume runs with the same kind of scheme as the page. The builder had seen the planner's codes before
+  1-D finite-volume runs with the same kind of scheme as the page. The author of the page had seen the first of these codes before
   writing the page's model, so the z_ and d_ rows guard the transcription; they are not a blind check. The row
-  bound_eps_Li2S_with_dissolved counts dissolved S8 only.
+  bound_eps_Li2S_with_dissolved counts dissolved S8 only. The rows whose names end in _B, _VB or k_factor_B
+  hold the voltage dip (the minimum of the voltage) or are derived from it, not the largest supersaturation that defines
+  point B in the paper.
 columns:
   - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
   - {name: value, unit: "-", description: "value computed by the other script"}
