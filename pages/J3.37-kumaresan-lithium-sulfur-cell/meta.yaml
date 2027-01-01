@@ -1,0 +1,65 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J3.37
+slug: kumaresan-lithium-sulfur-cell
+title: "Kumaresan, Mikhaylik and White (2008): a lithium-sulfur cell and the units of its precipitation constants"
+section: J
+status: planned
+tier: T2
+priority: P2
+structures: [S4, S10, S7]
+phases: [liquid, solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Kumaresan, K.", "Mikhaylik, Y.", "White, R. E."]
+  year: 2008
+  title: "A Mathematical Model for a Lithium-Sulfur Cell"
+  container: "Journal of The Electrochemical Society 155(8) A576-A582"
+  doi: "10.1149/1.2937304"
+  note: >
+    Equations 1 to 42, Tables I to V and Figs. 3 to 7 read on page images. No PDF and no page image is stored in the repository.
+
+also_read:
+  - authors: ["Ghaznavi, M."]
+    year: 2015
+    container: "PhD thesis, University of Waterloo: Continuum Modeling of Two Battery Systems"
+    note: "Table 2.7 (p. 25) and pp. 11, 37, 55 and 58."
+  - authors: ["Zhang, T.", "Marinescu, M.", "O'Neill, L.", "Wild, M.", "Offer, G."]
+    year: 2015
+    container: "Physical Chemistry Chemical Physics 17, 22581-22586"
+    doi: "10.1039/C5CP03566J"
+    note: "Accepted manuscript: Table 1 (p. 14) and p. 6."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 240
+datasets:
+  - kumaresan2008-figs3-7.csv
+  - check_values.csv
+
+validation:
+  - "80 check values from other scripts agree within their rtol before the first claim"
+  - "a 0-D scipy route and the 1-D pymrm model give the same two printed points"
+  - "twice the cells, a quarter of the tolerance, and the observed order of the time scheme at the voltage dip"
+  - "sulfur, lithium and charge balances (identities of the scheme)"
+  - "the bound that the sulfur of the cathode sets on the solid, without any rate law"
+  - "each claim has a break row that moves it"
+
+adds: >
+  The 1-D model: fifteen coupled fields per cell with migration, five solids that change the porosity, and the two
+  potentials in one Newton system. The unit, the two printed points, the volume and the end of the discharge also follow
+  from a 0-D scipy script that is told that the deposit forms in the cathode. The 1-D model calculates where it forms.
+
+agreement: >
+  With Table V in mol/L the model returns the two printed points within the CHOSEN 0.001 Ah/g. With the printed molar
+  volume it does not return the published curves after the voltage dip; with a larger one it does. The values are printed
+  on the page and checked by CI.
+
+caveats: >
+  Everything compared is a simulated curve of the paper (DIGITISED) or a printed number; no measurement is used. Not found in
+  the paper and CHOSEN: temperature, electronic conductivity, cut-off voltage, molar mass of S8, grid. The porosity at the
+  separator/cathode interface is not grid converged at the end of the discharge. The cause of the difference in volume is
+  not established. Ghaznavi and Chen, parts I to III, were not read.

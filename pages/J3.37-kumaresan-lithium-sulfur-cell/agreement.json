@@ -1,0 +1,463 @@
+{
+  "page": "J3.37",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_spread_mV": {
+      "kind": "bound",
+      "value": 0.5506781993362964,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "five reference potentials equal at 298.15 K"
+    },
+    "c2_A_0d_gap": {
+      "kind": "bound",
+      "value": 0.00045741861508874493,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "Ah/g, printed 0.324"
+    },
+    "c2_A_1d_gap": {
+      "kind": "bound",
+      "value": 0.00045619853196948723,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "Ah/g, printed 0.324"
+    },
+    "c2_A": {
+      "kind": "value",
+      "value": 0.32354258138491127,
+      "rtol": 0.001
+    },
+    "c3_B_0d_gap": {
+      "kind": "bound",
+      "value": 0.00031077662304945797,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "Ah/g, printed 0.409; printed volume"
+    },
+    "c3_B_1d_gap": {
+      "kind": "bound",
+      "value": 0.0004472543129127593,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "Ah/g, printed 0.409; printed volume"
+    },
+    "c3_B": {
+      "kind": "value",
+      "value": 0.4086892233769505,
+      "rtol": 0.001
+    },
+    "c4_end_as_printed": {
+      "kind": "bound",
+      "value": 0.21508638710271769,
+      "max": 0.3,
+      "basis": "chosen",
+      "note": "Ah/g; the published end is 1.654"
+    },
+    "c4_end_as_printed_value": {
+      "kind": "value",
+      "value": 0.21508638710271769,
+      "rtol": 0.005
+    },
+    "c4_saturation": {
+      "kind": "bound",
+      "value": 27.614235079458624,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "Li2S at t = 0, K as printed"
+    },
+    "c5_ksp_low": {
+      "kind": "bound",
+      "value": 0.9971413653619283,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "factor on K(Li2S) for A = 0.3235"
+    },
+    "c5_ksp_high": {
+      "kind": "bound",
+      "value": 1.0661887422234089,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "factor on K(Li2S) for A = 0.3245"
+    },
+    "c5_k_low": {
+      "kind": "bound",
+      "value": 0.9222005868051588,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "factor on k(Li2S) for B = 0.4095"
+    },
+    "c5_k_high": {
+      "kind": "bound",
+      "value": 1.0189130327593343,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "factor on k(Li2S) for B = 0.4085"
+    },
+    "c5_width": {
+      "kind": "bound",
+      "value": 0.0967124459541755,
+      "max": 0.15,
+      "basis": "chosen",
+      "note": "widest of the two windows"
+    },
+    "c5_li2s8_shift": {
+      "kind": "bound",
+      "value": 1.8241641067229253e-05,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "Ah/g; k of Li2S8 x 0 and x 1000, K x 0.01"
+    },
+    "c6_solid_over_bound": {
+      "kind": "bound",
+      "value": 2.663497902424876,
+      "min": 2.5,
+      "basis": "chosen",
+      "note": "DIGITISED 0.7715 over the sulfur bound"
+    },
+    "c6_bound": {
+      "kind": "value",
+      "value": 0.28965669516676484,
+      "rtol": 1e-06
+    },
+    "c6_volume_ratio": {
+      "kind": "value",
+      "value": 2.7456647398843934,
+      "rtol": 0.005
+    },
+    "c7_six_reads": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.04576587757170142,
+      "min_margin": 0.01,
+      "note": "reads inside 7.5e-5 to 7.75e-5 m3/mol; margin in 1e-5 m3/mol"
+    },
+    "c8_fall_printed_mV": {
+      "kind": "bound",
+      "value": 3.433542229016151,
+      "max": 6.0,
+      "basis": "chosen",
+      "note": "1-D, printed volume"
+    },
+    "c8_fall_gap_1d_mV": {
+      "kind": "bound",
+      "value": 0.29572406594846257,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "against the DIGITISED fall, 7.6e-5"
+    },
+    "c8_fall_gap_0d_mV": {
+      "kind": "bound",
+      "value": 0.6275208141621746,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "the same, 0-D route"
+    },
+    "c9_separator_0d": {
+      "kind": "bound",
+      "value": -0.26732620947757135,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "porosity at the end, deposit in both regions"
+    },
+    "c9_end_gap": {
+      "kind": "bound",
+      "value": 3.966853752213062e-05,
+      "max": 0.003,
+      "basis": "chosen",
+      "note": "Ah/g, 0-D cathode deposit against 1-D"
+    },
+    "c9_V_gap_mV": {
+      "kind": "bound",
+      "value": 1.318974371076198,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "at 1.5 Ah/g, 0-D cathode deposit against 1-D"
+    },
+    "c10_seed_mV": {
+      "kind": "bound",
+      "value": 5.473687118175974,
+      "max": 7.0,
+      "basis": "chosen",
+      "note": "V at B per decade of the initial Li2S"
+    },
+    "c11_balances": {
+      "kind": "bound",
+      "value": 1.6369869701386227e-13,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "sulfur, lithium, net charge"
+    },
+    "c12_grid": {
+      "kind": "bound",
+      "value": 2.3402567817520925e-06,
+      "max": 0.0005,
+      "basis": "chosen",
+      "note": "B, 40 against 20 cells, Ah/g"
+    },
+    "c12_step": {
+      "kind": "bound",
+      "value": 0.00019079730354054636,
+      "max": 0.0005,
+      "basis": "chosen",
+      "note": "B, tolerance / 4, Ah/g"
+    },
+    "c12_order": {
+      "kind": "bound",
+      "value": 1.8899364067585471,
+      "min": 1.7,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "BDF2, finest three levels; window set after the run"
+    },
+    "c13_profile": {
+      "kind": "bound",
+      "value": 1.1214332222180499,
+      "min": 0.6666666666666666,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "S4(0.6 um)/S4(33 um), model over DIGITISED Fig. 3b"
+    },
+    "c13_profile_40": {
+      "kind": "bound",
+      "value": 1.4138240204093218,
+      "min": 0.6666666666666666,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "the same on 40 cells; not grid converged"
+    },
+    "c14_end_gap_0d": {
+      "kind": "bound",
+      "value": 0.004537670929766424,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "Ah/g, k(Li2S2) fitted 0.0575"
+    },
+    "c14_V_gap_0d_mV": {
+      "kind": "bound",
+      "value": 0.302499676615664,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "at 1.0 Ah/g"
+    },
+    "c14_end_gap_1d": {
+      "kind": "bound",
+      "value": 0.0019281234166204086,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "Ah/g, k(Li2S2) fitted 0.0575"
+    },
+    "c14_V_gap_1d_mV": {
+      "kind": "bound",
+      "value": 0.3449615937185513,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "at 1.0 Ah/g"
+    },
+    "c14_end_printed_k": {
+      "kind": "value",
+      "value": 1.386030037247875,
+      "rtol": 0.005
+    },
+    "c15_end_Li2S8": {
+      "kind": "bound",
+      "value": 0.21688880206879174,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "Ah/g, this salt alone in the printed unit"
+    },
+    "c15_end_Li2S4": {
+      "kind": "bound",
+      "value": 0.42393774257944344,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "Ah/g, this salt alone in the printed unit"
+    },
+    "c15_end_Li2S2": {
+      "kind": "bound",
+      "value": 0.8465861722906058,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "Ah/g, this salt alone in the printed unit"
+    },
+    "c16_U1_gap_mV": {
+      "kind": "bound",
+      "value": 0.25999895172555687,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "DIGITISED U1,avg at 1.6 Ah/g, 7.6e-5"
+    },
+    "c17_half_K_li2s4": {
+      "kind": "value",
+      "value": 1.5684937358507827,
+      "rtol": 0.005
+    },
+    "c17_fifth_K_li2s4": {
+      "kind": "value",
+      "value": 1.3097079647289678,
+      "rtol": 0.005
+    }
+  },
+  "quoted": {
+    "c2_A": [
+      "0.324"
+    ],
+    "c3_B": [
+      "0.409"
+    ],
+    "c4_end_as_printed_value": [
+      "0.22"
+    ],
+    "c6_volume_ratio": [
+      "2.75"
+    ],
+    "c8_fall_printed_mV": [
+      "3.4"
+    ]
+  },
+  "breaks": {
+    "c1_spread_mV": [
+      "303.15 K in Eq. 21"
+    ],
+    "c2_A_0d_gap": [
+      "K(Li2S) three times as large"
+    ],
+    "c2_A": [
+      "K(Li2S) three times as large"
+    ],
+    "c2_A_1d_gap": [
+      "K(Li2S) three times as large"
+    ],
+    "c3_B_0d_gap": [
+      "k as printed, K in mol/L"
+    ],
+    "c3_B": [
+      "k as printed, K in mol/L"
+    ],
+    "c3_B_1d_gap": [
+      "1-D marched with backward Euler at tolerance 2e-3"
+    ],
+    "c4_end_as_printed": [
+      "all four salts in mol/L where the printed unit is under test"
+    ],
+    "c4_end_as_printed_value": [
+      "all four salts in mol/L where the printed unit is under test"
+    ],
+    "c4_saturation": [
+      "all four salts in mol/L where the printed unit is under test"
+    ],
+    "c15_end_Li2S8": [
+      "all four salts in mol/L where the printed unit is under test"
+    ],
+    "c15_end_Li2S4": [
+      "all four salts in mol/L where the printed unit is under test"
+    ],
+    "c15_end_Li2S2": [
+      "all four salts in mol/L where the printed unit is under test"
+    ],
+    "c5_ksp_low": [
+      "windows at 303.15 K"
+    ],
+    "c5_ksp_high": [
+      "windows at 293.15 K"
+    ],
+    "c5_k_low": [
+      "initial Li2S 1e-8"
+    ],
+    "c5_k_high": [
+      "initial Li2S 1e-5"
+    ],
+    "c5_width": [
+      "A and B known to 0.002 only"
+    ],
+    "c5_li2s8_shift": [
+      "k of Li2S2 instead of Li2S8 times 1000"
+    ],
+    "c6_solid_over_bound": [
+      "bound with 7.6e-5 m3/mol"
+    ],
+    "c6_bound": [
+      "bound without the dissolved sulfur"
+    ],
+    "c6_volume_ratio": [
+      "molar volume of Li2S4 for Li2S"
+    ],
+    "c7_six_reads": [
+      "deposit in both regions"
+    ],
+    "c9_V_gap_mV": [
+      "deposit in both regions"
+    ],
+    "c8_fall_printed_mV": [
+      "the other molar volume"
+    ],
+    "c8_fall_gap_1d_mV": [
+      "the other molar volume"
+    ],
+    "c9_separator_0d": [
+      "the other molar volume"
+    ],
+    "c9_end_gap": [
+      "the other molar volume"
+    ],
+    "c16_U1_gap_mV": [
+      "the other molar volume"
+    ],
+    "c8_fall_gap_0d_mV": [
+      "no loss of area, xi = 0"
+    ],
+    "c10_seed_mV": [
+      "decades of k instead of the initial Li2S"
+    ],
+    "c11_balances": [
+      "one Li+ per Li2S in Eq. 26"
+    ],
+    "c12_grid": [
+      "refined run replaced by backward Euler at tolerance 2e-3"
+    ],
+    "c12_step": [
+      "refined run replaced by backward Euler at tolerance 2e-3"
+    ],
+    "c12_order": [
+      "equal steps with backward Euler"
+    ],
+    "c13_profile": [
+      "flux with the porosity to the power 2.5"
+    ],
+    "c13_profile_40": [
+      "flux with the porosity to the power 2.5"
+    ],
+    "c14_end_gap_0d": [
+      "k(Li2S2) at the printed 0.05"
+    ],
+    "c14_V_gap_0d_mV": [
+      "k(Li2S2) at the printed 0.05"
+    ],
+    "c14_end_gap_1d": [
+      "k(Li2S2) of curve a"
+    ],
+    "c14_V_gap_1d_mV": [
+      "k(Li2S2) of curve a"
+    ],
+    "c14_end_printed_k": [
+      "k(Li2S2) of curve a"
+    ],
+    "c17_half_K_li2s4": [
+      "K(Li2S4) as printed in mol/L"
+    ],
+    "c17_fifth_K_li2s4": [
+      "K(Li2S4) as printed in mol/L"
+    ]
+  },
+  "rows": {
+    "defined": 25,
+    "recorded": 25
+  }
+}

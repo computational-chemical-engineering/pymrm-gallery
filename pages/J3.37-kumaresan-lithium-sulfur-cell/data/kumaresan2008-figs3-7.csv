@@ -1,0 +1,56 @@
+figure,quantity,x,x_unit,value,unit,read_by
+3a,C_Li,10.0,h,4362.0,mol m-3,planner
+3a,C_Li,14.0,h,5770.0,mol m-3,planner
+3a,C_Li,57.7,h,3556.0,mol m-3,planner
+3a,C_Li,0.5,h,1201.0,mol m-3,planner
+5,V,0.2,Ah/g,2.304,V,planner
+5,V,0.35,Ah/g,2.174,V,planner
+5,V,0.6,Ah/g,2.151,V,planner
+5,V,0.65,Ah/g,2.153,V,planner
+5,V,0.8,Ah/g,2.146,V,planner
+5,V,1.0,Ah/g,2.138,V,planner
+5,V,1.25,Ah/g,2.126,V,planner
+5,V,1.4,Ah/g,2.115,V,planner
+5,V,1.5,Ah/g,2.106,V,planner
+4,eps_Li2S,0.6,Ah/g,0.1333,-,planner
+4,eps_Li2S,0.8,Ah/g,0.2411,-,planner
+4,eps_Li2S,1.0,Ah/g,0.365,-,planner
+4,eps_Li2S,1.2,Ah/g,0.4898,-,planner
+4,eps_Li2S,1.4,Ah/g,0.6147,-,planner
+4,eps_Li2S,1.5,Ah/g,0.6771,-,planner
+4,eps_Li2S,1.6,Ah/g,0.7395,-,planner
+5,V minimum,0.4096,Ah/g,2.111,V,planner
+5,V end,1.6536,Ah/g,2.025,V,planner
+6,V minimum curve c,0.3733,Ah/g,2.113,V,planner
+6,V minimum curves a b,0.4096,Ah/g,2.11,V,planner
+7,V end curve a,1.654,Ah/g,2.02,V,builder
+7,eps_Li2S end curve a,1.654,Ah/g,0.7715,-,builder
+7,V end curve b,1.3355,Ah/g,2.049,V,builder
+7,eps_Li2S end curve b,1.3355,Ah/g,0.468,-,builder
+7,V curve b,1.0,Ah/g,2.1474,V,builder
+7,eps_Li2S curve b,1.0,Ah/g,0.331,-,builder
+7,V curve b,1.19,Ah/g,2.1449,V,builder
+7,eps_Li2S curve b,1.19,Ah/g,0.407,-,builder
+5,U1avg,1.0,Ah/g,0.0313,V,builder
+5,U1avg,1.6,Ah/g,0.0333,V,builder
+3b,C_S4 57.7 h,0.6,um,0.0326,mol m-3,builder
+3b,C_S4 57.7 h,4,um,0.0297,mol m-3,builder
+3b,C_S4 57.7 h,8.7,um,0.0186,mol m-3,builder
+3b,C_S4 57.7 h,9.6,um,0.0141,mol m-3,builder
+3b,C_S4 57.7 h,12,um,0.00504,mol m-3,builder
+3b,C_S4 57.7 h,20,um,0.00134,mol m-3,builder
+3b,C_S4 57.7 h,33,um,0.000806,mol m-3,builder
+3b,C_S4 57.7 h,49.3,um,0.000654,mol m-3,builder
+3b,C_S4 14 h,20,um,2200,mol m-3,builder
+3b,C_S4 10 h,20,um,316,mol m-3,builder
+3c,C_S 57.7 h,0.6,um,0.00274,mol m-3,builder
+3c,C_S 57.7 h,4,um,0.0028,mol m-3,builder
+3c,C_S 57.7 h,8.7,um,0.00379,mol m-3,builder
+3c,C_S 57.7 h,9.1,um,0.00407,mol m-3,builder
+3c,C_S 57.7 h,9.6,um,0.00394,mol m-3,builder
+3c,C_S 57.7 h,12,um,0.00359,mol m-3,builder
+3c,C_S 57.7 h,20,um,0.00335,mol m-3,builder
+3c,C_S 57.7 h,33,um,0.00313,mol m-3,builder
+3c,C_S 57.7 h,49.3,um,0.00299,mol m-3,builder
+3c,C_S 14 h,20,um,0.194,mol m-3,builder
+3c,C_S 10 h,20,um,0.000105,mol m-3,builder

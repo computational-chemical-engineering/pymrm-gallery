@@ -1,0 +1,50 @@
+dataset_id: kumaresan2008-figs3-7
+title: "Points of the simulated curves in Figs. 3 to 7 of Kumaresan, Mikhaylik and White (2008)"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors: ["Kumaresan, K.", "Mikhaylik, Y.", "White, R. E."]
+  year: 2008
+  title: "A Mathematical Model for a Lithium-Sulfur Cell"
+  container: "Journal of The Electrochemical Society 155(8), A576-A582"
+  doi: 10.1149/1.2937304
+  access: >
+    PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "native images of 300 ppi; 423 px per Ah/g, 868 px per V (Fig. 5) and 760 px per V (Fig. 7); 69 px per decade (Fig. 3b), 70 px per decade (Fig. 3c)"
+  figure: "Figs. 3a, 3b, 3c and 4 (p. A580), 5 and 6 (p. A581), 7 (p. A582)"
+  tool: >
+    Two scripts kept in the build notes, not in the repository: digitise_kumaresan.py of the planner (600 ppi grey
+    renders; rows read_by planner) and j337_build_digitise.py of the builder (native images, curves separated by
+    colour; rows read_by builder).
+  procedure: >
+    Axes from the frame lines and tick marks. Curve value at a given abscissa: intensity-weighted centre of the line
+    over three pixel columns. End of a curve: centre of its vertical part.
+  operator: "Claude Opus 5.6 (assisted), planner and builder"
+  date: '2027-01-01'
+  estimated_error: >
+    0.002 V (0.001 V for U1avg), 0.003 in volume fraction (0.005 at the end of curve b of Fig. 7), 10 mol/m3 in Li+,
+    0.003 Ah/g in capacity, 5 % in the concentrations of Figs. 3b and 3c (one line width on the logarithmic axis)
+conditions: >
+  SIMULATED curves of the authors at 0.394 A/m2, not measurements. Fig. 6: k of S8(s) 1.0, 0.075 and 0.025 s-1 for
+  curves a, b and c. Fig. 7: k of Li2S2 printed as 9.98e-4 (a) and 0.05 (b).
+columns:
+  - {name: figure, unit: "-", description: "figure number"}
+  - {name: quantity, unit: "-", description: "curve or feature; C_ are concentrations, eps_ a volume fraction"}
+  - {name: x, unit: "see x_unit", description: "abscissa: time, discharge capacity per g of S8(s), or position"}
+  - {name: x_unit, unit: "-", description: "unit of x"}
+  - {name: value, unit: "see unit", description: "value on the axis of the curve"}
+  - {name: unit, unit: "-", description: "unit of value"}
+  - {name: read_by, unit: "-", description: "which script read the point"}
+notes: >
+  The ends of curves a and b of Fig. 7 were read by the two scripts: 1.6513 and 1.3266 Ah/g on the grey render
+  (the second averages curve b between 2.03 and 2.08 V), 1.654 and 1.3355 Ah/g on the vertical part in the native
+  image. The file holds the second pair. The time label 57.7 h of Fig. 3 is the last state of the discharge.
+use: "DIGITISED READING of model curves: scores the readings of Table V and of the molar volume."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
