@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -90,6 +90,21 @@
     "onset_per_decade_theta_t": {
       "kind": "value",
       "value": -0.21734734069200448,
+      "rtol": 0.05
+    },
+    "onset_other_theta_t_min": {
+      "kind": "value",
+      "value": 0.04139121329007764,
+      "rtol": 0.05
+    },
+    "onset_other_theta_t_max": {
+      "kind": "value",
+      "value": 0.053501700646480355,
+      "rtol": 0.05
+    },
+    "onset_theta_p_x10_max": {
+      "kind": "value",
+      "value": 0.008876964565246226,
       "rtol": 0.05
     },
     "qss_start_max_rel": {
@@ -476,6 +491,9 @@
     ],
     "onset_compressed_shift_max": [
       "0.01633"
+    ],
+    "onset_theta_p_x10_max": [
+      "0.008877"
     ],
     "onset_compressed_over_max_dev": [
       "1.691"
@@ -871,7 +889,7 @@
       "eq. 31/32's printed 2.3 read as 2.35 instead of ln(10)"
     ],
     "onset_two_route_max_rel": [
-      "second route run at rtol 1e-6 on 801 points"
+      "second route run at rtol 1e-6"
     ],
     "qss_start_max_rel": [
       "start-up check run against a lambda_0 that is 3 % wrong"
@@ -958,6 +976,15 @@
     "onset_compressed_shift_max": [
       "compressed A perturbed by 1 % before the onset is recomputed"
     ],
+    "onset_other_theta_t_min": [
+      "theta_t of the own loading instead of the other loading's"
+    ],
+    "onset_other_theta_t_max": [
+      "theta_t of the own loading instead of the other loading's"
+    ],
+    "onset_theta_p_x10_max": [
+      "theta_t changed by the factor 10 instead of theta_p"
+    ],
     "Tgp_band_width_C": [
       "T_gp band computed at +-0.001 in A instead of +-0.0005"
     ],
@@ -997,8 +1024,8 @@
     ]
   },
   "rows": {
-    "defined": 59,
-    "recorded": 59
+    "defined": 61,
+    "recorded": 61
   },
   "rows_nan": {
     "A_exponent_implied": [
