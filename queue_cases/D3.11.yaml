@@ -23,5 +23,7 @@ paper:
   checked: '2026-12-22'
 blocker: null
 notes: 'rho_cat is divided out twice in print (Eq. 7 and the text below Eq. 9); once is right. The printed eigenvalues and gains follow
-  from the rate at the upstream composition, not from Eq. 3 as printed (inference). Images of Figs. 9 and 10 are exchanged.'
-updated: '2026-12-22'
+  from the rate at the upstream composition (so does the authors'' program), not from Eq. 3 as printed. Images of Figs. 9 and 10 are exchanged.
+
+  2027-01-01: Crossref has no update for the DOI. Critical page: separate code, two text checks, neutral wording.'
+updated: '2027-01-01'
