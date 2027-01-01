@@ -17,7 +17,7 @@ A ceramic slab heated by a plane microwave absorbs more as it gets hotter, so it
 - **Biot number:** slope of the whole heat loss at the critical temperature, times half the thickness `d`, over `K`.
 - **Small Biot numbers.** With `hd/2K` and its radiation counterpart at Kriegsmann's typical `0.0001` (p. 1962) the excess is still 1.2 % <!-- claim: excess_biot_1e-4_upper --> and 5.7 % <!-- claim: excess_biot_1e-4_lower -->.
 - **Against Gupta et al.** The lower powers read from Figs. 4 and 8 agree within half a line width, as do 6 <!-- claim: fig4_within_half_line --> of eight extremes of the upper power; two maxima are drawn 5 % <!-- claim: fig4_drawn_high_4p8cm --> and 9 % <!-- claim: fig4_drawn_high_6p7cm --> higher, reason not found. Fig. 5 has the upper power at `3 cm` `1 %` higher.
-- **Factor of 2.** Kriegsmann's Eqs. 3b and 3c give `hd/K`, his definition is `hd/2K`; which was meant is not said. The page uses `hd/K`, as Gupta et al. do.
+- **Factor of 2.** Kriegsmann's Eqs. 3b and 3c give `hd/K`, his definition is `hd/2K`; which was meant is not said in his 1992 paper, and the two papers of 1991 that he cites there were not read. The page uses `hd/K`, as Gupta et al. do.
 - **Limits.** Plane wave on one face, equal loss at both faces, no melting, no cavity.
 
 ## Who did what
