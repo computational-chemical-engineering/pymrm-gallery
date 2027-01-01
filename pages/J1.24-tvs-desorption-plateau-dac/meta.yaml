@@ -23,7 +23,7 @@ reference:
   note: >
     Read from the page images (journal page = PDF page + 1328): Eqs. 1-11 (p. 1332), Eqs. 12-26 (p. 1333), Table 1,
     Eqs. 27-29 and Fig. 2 (p. 1334), Figs. 3 and 4 (p. 1335), text values (p. 1336), typical conditions (p. 1337); supporting
-    information: Tables S1 and S2 (p. S3), Fig. S7 (p. S11). No PDF and no page image is stored in the repository.
+    information: Tables S1 and S2 (p. S3), Eq. S1 (p. S4), Table S3 (p. S8), Fig. S7 (p. S11). No PDF and no page image is stored in the repository.
 
 also_read:
   - authors: ["Wurzbacher, J. A."]
@@ -57,7 +57,7 @@ validation:
 adds: >
   The coupled model of four fields in two space directions in one Newton system. The heat balance by hand, which carries the message, is
   one root and needs no pymrm. New compared with the sources read: the temperature at which the standstill starts, from that balance, the range in
-  which it holds (that it rises with the pressure is measured in the thesis, on another sorbent, p. 38), and the term behind the gap between two curves of Fig. S7.
+  which it holds (that the middle stops warming fast at a higher temperature when the pressure is higher is measured in the thesis, on another sorbent, pp. 38 and 39), and the term behind the gap between two curves of Fig. S7.
 
 agreement: >
   The values printed in the text of the paper for the humid run come back within tolerances that were set with the values known. The

@@ -743,7 +743,7 @@
       "thermometer 1 K high"
     ],
     "c4_spread": [
-      "25 mbar and 40 % humidity among the twelve runs"
+      "runs at 25 mbar and at 40 % humidity among the twelve"
     ],
     "c4_sag": [
       "a cooler wall called hotter"
@@ -752,11 +752,11 @@
       "a cooler wall called hotter"
     ],
     "c4_low": [
-      "25 mbar and 40 % humidity among the twelve runs",
+      "runs at 25 mbar and at 40 % humidity among the twelve",
       "loaded at 40 % humidity and held at 100 mbar in all twelve runs"
     ],
     "c4_high": [
-      "25 mbar and 40 % humidity among the twelve runs",
+      "runs at 25 mbar and at 40 % humidity among the twelve",
       "loaded at 40 % humidity and held at 100 mbar in all twelve runs"
     ],
     "c10_gap": [
