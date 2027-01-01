@@ -28,5 +28,7 @@ blocker: null
 notes: 'Eq. 20 (gradient of partial density) was what the authors solved: it makes the gap between D0 and 2 D0 in Fig. S7. J1.15 already uses
   run M2 and holds wurzbacher2016-fig2.csv (measured and simulated humid curve): load it from there. The thesis of Wurzbacher (Diss. ETH 22172, 2015,
   doi 10.3929/ethz-a-010432423), on disk as Wurzbacher2015-development-temperature-vacuum-swing-process-CO2-capture-air-PhD-thesis-ETH.pdf, chapters 4 and 5
-  read in part (pp. 62, 79 to 94, 105, 107, 120, 121): same model, Eq. 20 confirmed in discretised form (Eq. 4.47), width study (Fig. 5-26).'
+  read in part (pp. 15, 16, 38, 39, 62, 79 to 94, 100, 105, 107, 120, 121): same model, Eq. 20 confirmed in discretised form (Eq. 4.47), width study (Fig. 5-26).
+  Fig. 3-11 (p. 39) has centre temperatures at 50 to 150 mbar on another sorbent (silica gel); no water isotherm of that sorbent found in the thesis, so not computed.
+  Crossref look 2027-01-01: no update notice registered for the article.'
 updated: '2027-01-01'
