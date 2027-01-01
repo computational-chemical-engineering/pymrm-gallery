@@ -9744,10 +9744,9 @@ models:
     description: >
       Wurzbacher et al. heated a square bed of amine-functionalised cellulose, which had taken up CO2 and water from humid air, from its
       walls at 62 mbar. The middle warmed within minutes and then stood still between 41 and 43 °C. The page rebuilds their two-dimensional
-      model from the printed equations and shows that a heat balance by hand puts the temperature of the standstill 1 to 2 °C above the
-      measured one, and that in the model of that run a change of wall temperature, bed width, conductivity or diffusivity (not to zero)
-      hardly moves the temperature at which it starts. The page also traces the difference between two curves of the supporting information to
-      the density gradient in the printed diffusion law.
+      model from the printed equations and shows that a heat balance by hand puts the temperature at which the standstill starts 1 to 2 °C
+      above the measured one, and that in the model of that run a hotter wall, a narrower bed or a better conductor hardly moves it but
+      ends the standstill sooner.
     section: J
     status: planned
     tier: T2

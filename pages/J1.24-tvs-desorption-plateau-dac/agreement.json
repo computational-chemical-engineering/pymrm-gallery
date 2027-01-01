@@ -487,6 +487,21 @@
       "kind": "value",
       "value": 0.5036571858167989,
       "rtol": 0.1
+    },
+    "c20_released": {
+      "kind": "value",
+      "value": 0.6917476115600268,
+      "rtol": 0.03
+    },
+    "c20_co2": {
+      "kind": "value",
+      "value": 1.2911383362840974,
+      "rtol": 0.03
+    },
+    "c20_water": {
+      "kind": "value",
+      "value": 0.8351230843032247,
+      "rtol": 0.03
     }
   },
   "quoted": {
@@ -569,6 +584,18 @@
       "diffusion in the run called no diffusion"
     ],
     "c16_z_share": [
+      "no diffusion",
+      "loaded from air of 40 % humidity"
+    ],
+    "c20_released": [
+      "no diffusion",
+      "loaded from air of 40 % humidity"
+    ],
+    "c20_co2": [
+      "no diffusion",
+      "loaded from air of 40 % humidity"
+    ],
+    "c20_water": [
       "no diffusion",
       "loaded from air of 40 % humidity"
     ],

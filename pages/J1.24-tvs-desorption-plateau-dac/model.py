@@ -556,17 +556,6 @@ def scaled_wall(wall, T_end):
     return wall[0], T[0] + (T - T[0]) * (T_end - T[0]) / (T[-1] - T[0])
 
 
-def isosteric_heat(sb, q, T, dT=0.01):
-    """Heat (J/mol) that the printed water isotherm itself implies at loading ``q`` and ``T``, by Clausius and Clapeyron."""
-    ln_p = [np.log(one_root(lambda p: float(sb.water(Ti, p)) - q, 1e-6, 0.999 * p_pole(sb, Ti))) for Ti in (T - dT, T + dT)]
-    return R * T**2 * (ln_p[1] - ln_p[0]) / (2 * dT)
-
-
-def p_pole(sb, T):
-    """Vapour pressure (mbar) at which the water isotherm has its pole."""
-    return p_vap(T) / (sb.K0 * np.exp(sb.dHK / (R * T)))
-
-
 # ------------------------------------------------------------------------ the numbers of the page, as functions of the runs
 NINE = [(p, rh) for p in (25.0, 62.0, 100.0) for rh in (0.4, 0.583, 0.8)]
 
@@ -590,6 +579,9 @@ def numbers_run(R):
     b["c1_leaves"] = h.passes(43.0)
     b["c1_enters"] = h.passes(41.0)
     b["c1_band"] = b["c1_leaves"] - b["c1_enters"]
+    b["c20_released"] = h.released(1, b["c1_leaves"]) / h.released(1, h.t[-1])             # share of the CO2 of the run that has left when the centre passes 43 degC
+    b["c20_co2"] = h.at("q_c", b["c1_leaves"]) / h.q_c[0]                                  # CO2 loading of the centre then, over its start loading
+    b["c20_water"] = h.at("q_w", b["c1_leaves"]) / h.q_w[0]                                # water loading of the centre then, over its start loading
     b["c13_closure"] = float(np.abs(h.out.sum(0) - (h.held[0] - h.held[-1])).max() / h.held[0].max())
     b["q_leaves"] = h.at("q_w", b["c1_leaves"])
     return b
@@ -732,6 +724,11 @@ def standstill(p, T_load, p_w_load, water_loading, dh_w, c_s, q_co2=0.0, C_w=419
     ------
     ValueError
         For impossible inputs, and when the vapour at ``p`` would not be taken up by the loaded sorbent.
+
+    Warns
+    -----
+    UserWarning
+        Outside the tested range, and when ``water_loading`` at the loading state is outside 0.5 to 30 (a unit other than mol/kg).
     """
     T0 = T_load + ZERO_C
     if min(p, p_w_load) <= 0 or q_co2 < 0 or not 250.0 < T0 < 373.0:
@@ -750,6 +747,9 @@ def standstill(p, T_load, p_w_load, water_loading, dh_w, c_s, q_co2=0.0, C_w=419
     q0 = float(water_loading(T0, p_w_load))
     if not np.isfinite(q0):
         raise ValueError("the isotherm has no value at the loading state")
+    if not 0.5 <= q0 <= 30.0:
+        warnings.warn(f"the isotherm gives {q0:g} at the loading state; mol per kg of dry sorbent is expected, and most sorbents lie between 0.5 and 30 "
+                      "(an isotherm in kg/kg or g/kg does not)", stacklevel=2)
 
     def gap(T):
         q = float(water_loading(T, p))

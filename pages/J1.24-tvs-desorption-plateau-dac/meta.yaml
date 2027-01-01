@@ -31,7 +31,7 @@ also_read:
     title: "Development of a temperature-vacuum swing process for CO2 capture from ambient air"
     container: "PhD thesis, Diss. ETH No. 22172, ETH Zurich"
     doi: "10.3929/ethz-a-010432423"
-    note: "Pages 62, 74, 87, 94, 100, 107, 120 and 121 read from the page images: water desorption and vapour pressure (p. 62), hot plate (p. 74), gas mass per control volume (p. 87), discretised heat balance (Eq. 4.47, p. 94), warming of the middle (p. 100), standstill (p. 107), width study (p. 120, Fig. 5-26)."
+    note: "Pages 15, 16, 38, 39, 62, 74, 87, 94, 100, 107, 120 and 121 read from the page images: sorbent and cylinder of another sorbent (pp. 15 and 16), centre temperature at five pressures on that sorbent (pp. 38 and 39, Fig. 3-11), water desorption and vapour pressure (p. 62), hot plate (p. 74), gas mass per control volume (p. 87), discretised heat balance (Eq. 4.47, p. 94), warming of the middle (p. 100), standstill (p. 107), width study (p. 120, Fig. 5-26)."
 
 origin_not_consulted:
   - authors: ["Wagner, W.", "Pruss, A."]
@@ -56,8 +56,8 @@ validation:
 
 adds: >
   The coupled model of four fields in two space directions in one Newton system. The heat balance by hand, which carries the message, is
-  one root and needs no pymrm. New compared with the sources read: the level of the standstill from that balance, the range in
-  which it holds, and the term behind the gap between two curves of Fig. S7.
+  one root and needs no pymrm. New compared with the sources read: the temperature at which the standstill starts, from that balance, the range in
+  which it holds (that it rises with the pressure is measured in the thesis, on another sorbent, p. 38), and the term behind the gap between two curves of Fig. S7.
 
 agreement: >
   The values printed in the text of the paper for the humid run come back within tolerances that were set with the values known. The
@@ -65,6 +65,6 @@ agreement: >
   at most, for sorbent loaded at 20 C. The values are printed on the page and checked by CI.
 
 caveats: >
-  One thermocouple curve of one run is the only test against a measurement. The waiting times of the model differ from the measured
+  One thermocouple curve of one run is the only test of the hand balance against a measurement; the thesis has centre temperatures at five pressures on another sorbent, which the page does not compute. The waiting times of the model differ from the measured
   ones in both directions, cause not established. The vapour pressure formula is CHOSEN; the wall temperature and the other figure
   data are digitised. Sorbent loaded colder than 20 C and pressures above 100 mbar lie further off.

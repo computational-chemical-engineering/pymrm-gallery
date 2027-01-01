@@ -56,6 +56,9 @@ def test_standstill_refuses_and_warns():
         M.standstill(**{**arg, "p": 150.0})
     with pytest.warns(UserWarning, match="tested range"):
         M.standstill(**{**arg, "T_load": 19.0})
+    for factor in (0.018015, 18.015):                                   # an isotherm in kg/kg or g/kg of dry sorbent
+        with pytest.warns(UserWarning, match="mol per kg"):
+            M.standstill(**{**arg, "water_loading": lambda T, p, f=factor: f * s.water(T, p)})
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         M.standstill(**arg)
