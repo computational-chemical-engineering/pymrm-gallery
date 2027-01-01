@@ -6449,7 +6449,7 @@ models:
     title: "Morud and Skogestad (1998): an ammonia converter that oscillates before it goes out"
     description: >
       A three-bed quench converter with a feed-effluent preheater, from the paper's own equations and constants. The page computes
-      the pressure at which the upper steady state starts to oscillate and the pressure at which it disappears, and how the
+      the pressure below which the upper steady state is unstable to small disturbances and the pressure at which it disappears, and how the
       distance between them depends on the thermal dispersion of the beds, whether that is modelled or supplied by the grid.
     section: D
     status: published
@@ -6465,9 +6465,9 @@ models:
       doi: 10.1002/aic.690440414
     predicts: [oscillation limit and extinction limit in pressure, margin against thermal dispersion, period and amplitude of the limit cycle]
     pymrm_api: [ConvFluxTVD, construct_convflux_upwind, construct_grad, construct_div, newton, checks.find_roots]
-    data: {tier: 6, method: digitised, status: placeholder}
+    data: {tier: 6, method: digitised, status: complete}
     note: >
-      Digitised points are the authors' own simulations. The plant recording of Fig. 1 is not used.
+      Digitised points are the authors' own simulations. The plant recording of Fig. 1 is not used. The authors' program (announced on p. 888, now at skoge.folk.ntnu.no/ammonia) is cited for the composition its rate uses; none of its code is copied.
     related: [D3.2, D2.6, D2.4, I1.21, J3.28]
 
   - id: D3.12

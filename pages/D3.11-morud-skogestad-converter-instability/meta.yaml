@@ -36,7 +36,7 @@ origin_not_consulted:
     note: "Not consulted; the steady-state criterion is described as the paper describes it."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 112
+runtime_seconds: 136
 datasets:
   - morud1998-fig3-extrema.csv
   - morud1998-fig5.csv
@@ -56,9 +56,9 @@ adds: >
   serves the steady state and both limits, and in the upwind cell scheme also the time step, with newton and checks.find_roots. A second code (numpy and scipy) reproduces the check values.
 
 agreement: >
-  With the printed dispersion the oscillation limit is 172.8 <!-- claim: x1_hopf --> bar against "about 172"; the rounding of the printed
+  With the printed dispersion the oscillation limit for small disturbances is 172.8 <!-- claim: x1_hopf --> bar against "about 172"; the rounding of the printed
   inputs covers the difference. The seven printed numbers of the linear analysis follow within 1.43 <!-- claim: c8_units --> units of their
-  last digit from the ten-cell scheme with the upstream composition in the rate and three constants picked to reproduce them (R, 0 °C, preheater efficiency), an inference. All
+  last digit from the ten-cell scheme with the upstream composition in the rate and the three constants (R, 0 °C, preheater efficiency) of the authors' program. All
   5 <!-- claim: c9_troughs_inside --> digitised late troughs of Fig. 3 meet the 3 K rule. The values are printed on the page and checked by CI.
 
 caveats: >

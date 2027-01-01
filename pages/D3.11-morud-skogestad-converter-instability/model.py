@@ -471,7 +471,8 @@ class Converter(OpenReactor):
     def simulate(self, y, schedule, dt=2.0):
         """March in time with the two-step backward formula; the composition stays algebraic.
 
-        Used and tested with first-order upwind; with the van Leer limiter newton can fail.
+        Used with first-order upwind (the ten-cell scheme) and with ``central`` (the
+        resolved model); with the van Leer limiter newton can fail in a time step.
 
         Parameters
         ----------
@@ -906,6 +907,63 @@ def cycle(d, theta=1.0, p=150.0, dt=2.0, back=False):
     schedule = [(1200.0, 170.0), (7200.0, p)] + ([(9000.0, 200.0)] if back else [])
     t, to = reactor.simulate(reactor.upper(200.0)[0], schedule, dt)
     return t, to - d.zero_c
+
+
+def central(c_c, x_c, x_d):
+    """Limiter of ``ConvFluxTVD`` that gives the linear central face value of a uniform grid.
+
+    In normalized variables the face value is ``c_c + (x_d - x_c) / (1 - x_c) * (1 - c_c)``.
+    It is second order and not monotone, so it suits the smooth profiles of the cycle
+    runs; the van Leer limiter switches between two formulas, which can stop newton in
+    a time step.
+    """
+    return (x_d - x_c) / (1.0 - x_c) * (1.0 - c_c)
+
+
+def swing(p, cold, grid=(20, 5.0), march=(9000.0, 1500.0)):
+    """Outlet swing of the resolved model after a start ``cold`` K below its ignited steady state.
+
+    The model has the printed dispersion and the ``central`` scheme. The bed temperatures
+    start ``cold`` K below the steady state at ``p`` bar and the pressure stays at ``p``.
+
+    Parameters
+    ----------
+    p, cold : float
+        Pressure (bar) and size of the starting disturbance (K).
+    grid : tuple of (int, float)
+        Cells per bed and time step (s).
+    march : tuple of float
+        Duration of the march and length of the window (s).
+
+    Returns
+    -------
+    tuple of float
+        Maximum minus minimum of the outlet temperature (K) over the last window of the
+        march, and the same over the window before it.
+    """
+    (n, dt), (t_end, window) = grid, march
+    reactor = Converter(Data(), n, limiter=central)
+    y = reactor.upper(p)[0].copy()
+    y[..., 0] -= cold / TS
+    t, to = reactor.simulate(y, [(t_end, p)], dt)
+    last, before = ((t >= t_end - k * window) & (t <= t_end - (k - 1) * window) for k in (1, 2))
+    return float(np.ptp(to[last])), float(np.ptp(to[before]))
+
+
+def scaled_margin(flow_factor, gamma_factor, d=Data()):
+    """Margin (bar) between the two limits of the resolved model with scaled flows and dispersion.
+
+    Parameters
+    ----------
+    flow_factor : float
+        Multiplier of all four flows.
+    gamma_factor : float
+        Multiplier of the three dispersion coefficients.
+    d : Data
+        Inputs.
+    """
+    scaled = replace(d, flows=tuple(flow_factor * f for f in d.flows), gamma=tuple(gamma_factor * g for g in d.gamma))
+    return resolved(scaled)["gap"]
 
 
 def cycle_features(t, to, window=(5000.0, 7200.0)):

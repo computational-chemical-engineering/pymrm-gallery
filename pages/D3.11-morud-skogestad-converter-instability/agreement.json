@@ -658,6 +658,44 @@
       "max": 1e-08,
       "basis": "identity",
       "note": "K, flux balance over a bed"
+    },
+    "swing_cold30": {
+      "kind": "bound",
+      "value": 122.49534571094159,
+      "min": 110.0,
+      "basis": "chosen",
+      "note": "K, outlet swing over the last 1500 s of 9000 s, start 30 K colder, 174 bar, 20 cells, steps of 5 s"
+    },
+    "swing_cold30_fine": {
+      "kind": "bound",
+      "value": 124.87799324227854,
+      "min": 110.0,
+      "basis": "chosen",
+      "note": "K, the same on 30 cells"
+    },
+    "swing_cold10": {
+      "kind": "bound",
+      "value": 8.967844193045039,
+      "max": 15.0,
+      "basis": "chosen",
+      "note": "K, the same after a start 10 K colder"
+    },
+    "swing_ratio30": {
+      "kind": "bound",
+      "value": 0.9938023550977754,
+      "min": 0.97,
+      "basis": "chosen",
+      "note": "swing of the last window over that of the window before, start 30 K colder"
+    },
+    "reuse_gap_kept": {
+      "kind": "value",
+      "value": 4.116976845925905,
+      "rtol": 0.0001
+    },
+    "reuse_gap_same_pe": {
+      "kind": "value",
+      "value": 7.525981251287817,
+      "rtol": 0.0001
     }
   },
   "quoted": {},
@@ -1047,12 +1085,35 @@
     "bvp_gap": [
       "solve_bvp only: preheater efficiency 0.6291"
     ],
+    "swing_cold30": [
+      "swing: no colder start",
+      "swing: pressure 176.5 bar instead of 174",
+      "swing: start 10 K colder in place of 30 K"
+    ],
+    "swing_cold30_fine": [
+      "swing: no colder start"
+    ],
+    "swing_ratio30": [
+      "swing: pressure 176.5 bar instead of 174",
+      "swing: start 10 K colder in place of 30 K"
+    ],
+    "swing_cold10": [
+      "swing: start 30 K colder in place of 10 K"
+    ],
+    "reuse_gap_kept": [
+      "reuse margins: flows x 0.9 instead of x 0.8",
+      "reuse margins: dispersion factors interchanged"
+    ],
+    "reuse_gap_same_pe": [
+      "reuse margins: flows x 0.9 instead of x 0.8",
+      "reuse margins: dispersion factors interchanged"
+    ],
     "id_heat": [
       "outlet read from the last cell"
     ]
   },
   "rows": {
-    "defined": 27,
-    "recorded": 27
+    "defined": 33,
+    "recorded": 33
   }
 }
