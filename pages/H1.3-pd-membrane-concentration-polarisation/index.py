@@ -242,7 +242,7 @@ SC_RANGE = (0.25, 0.45)                           # assumption, see the text
 MU_ASSUMED = 3.0e-5                               # Pa s, assumed mixture viscosity (tube-length question only)
 M_MIX = 0.5 * 2.016e-3 + 0.5 * 28.013e-3          # kg/mol, H2:N2 50:50
 TC_LEVELS = ((50, 100), (100, 200), (200, 400))   # (radial cells, axial steps), both refined by 2
-ENTRY_COEFF = 0.05                                 # usual entrance length of a laminar profile, ENTRY_COEFF Re d
+ENTRY_COEFF = 0.05                                 # rule of thumb for the entrance length of a laminar profile, ENTRY_COEFF Re d
 K3 = (("08", 0.8), ("02", 0.2))                    # other inlet fractions of the module-total check
 SW_LEVELS = ((25, 50), (50, 100), (100, 200))     # the same for the Gz sweep
 GZ_WIN = (1.0, 3000.0)                            # Graetz window of R2
@@ -995,7 +995,7 @@ for r_, cs in by_row.items():
 for r_, e_ in CRASH.items():
     print(f"crashed part: {r_}: {e_}")
 print(f"{len(CRASH)} of {sum(len(p_) for _, _, p_ in CONTROLS + DEFECTS)} row parts raised "
-      f"(each row still records the claims of its other parts)")
+      f"(a row keeps the claims of its other parts and those set before the error)")
 _caught = {m_ for r_, m_, c_ in BREAK if c_}
 _open = sorted(k_ for k_ in claims.metrics if k_ not in _caught
                and not claims.metrics[k_].get("structural"))
@@ -1043,7 +1043,8 @@ say("The verdict holds for a velocity profile that is already developed where th
     "laminar case does not meet this, by the page's estimate (the module length is not printed "
     "in the paper, so $L/d$ follows from the printed $Re$ and depletion): at its $Re$ of <<re>> a "
     "depletion of <<a>> to <<b>> % needs $L/d$ of <<l1:.2f>> to <<l2:.2f>>, while the profile "
-    "needs about $<<ec>>\\,Re$ = <<dv:.1f>> diameters to develop, and the axial Péclet number "
+    "needs about $<<ec>>\\,Re$ = <<dv:.1f>> diameters to develop (a rule of thumb: textbooks give 0.035, Bird, Stewart and "
+    "Lightfoot, 2002, p. 52, to 0.05, as Ray, Durst and Ray report, arXiv:1707.04947; the conclusion holds for 0.03 to 0.06), and the axial Péclet number "
     "$(Re\\,Sc)^2/Gz$ is only <<p1:.2f>> to <<p2:.1f>>. R1 is therefore not a verdict on the "
     "module of Peters et al. With a plug profile, the limit of an undeveloped flow, the "
     "averaged coefficient misses the module total (V5: <<v:+.1f>> %).",
