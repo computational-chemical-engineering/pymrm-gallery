@@ -27,8 +27,8 @@
 # **Catalog ID:** `C1.7` · **Structures:** `S4`, `S1` · **Tier:** T1
 #
 # **A catalyst whose hold on its molecules (the binding energy) is switched to and fro fast enough can beat the best steady catalyst: in
-# the well-mixed model of Ardagh et al. (2019), a square wave of 0.6 eV at 1000 Hz or faster makes 108 times as much product per site, and
-# one slower than 0.21 Hz makes less than the steady catalyst. In our periodic solution of their equations the high rate stays level however much
+# the well-mixed model of Ardagh et al. (2019), the paper's square wave of 0.6 eV (−0.10 to +0.50 eV) at 1000 Hz or faster makes 108 times as much product per site, and
+# the same wave slower than 0.21 Hz makes less than the steady catalyst. In our periodic solution of their equations the high rate stays level however much
 # faster the switching gets; their table shows a fall above $10^6$ Hz, and we do not know why the two differ. In a porous catalyst the reactant must also diffuse in: in the layer of 0.5 mm computed here about
 # half of the gain is left, and switching at 10 Hz already gives almost two thirds of what faster switching can give. For fast
 # switching, the part that is left can be estimated with the usual test for diffusion in a catalyst pellet, with the cycle-averaged
@@ -722,8 +722,8 @@ say("**Balance.** Our periodic rates reach at most <<m:.3f>> of the ceiling over
 # ### Claims and break table
 #
 # The break table injects one defect or one competing reading at a time and counts the claims that fail. **The verdict rules were set with
-# planning values known**, except the 90 of 100 cells of R1, set before the SI was opened and missed. Four rows exchange one reading for the
-# other and one only widens the counting: they show that a count can move, not that the reading behind it is right.
+# planning values known**, except the 90 of 100 cells of R1, set before the SI was opened and missed. Rows that exchange one reading for
+# another, and the one that widens the counting, show that a count can move, not that the reading behind it is right.
 
 # %%
 EX = dict(rate=5.0, n_sites=20.0, depth=1e-3, de=1e-7, temp=453.15, pressure=20.0)      # made-up numbers, see Reuse
