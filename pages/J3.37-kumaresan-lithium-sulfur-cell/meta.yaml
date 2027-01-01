@@ -32,7 +32,7 @@ also_read:
     year: 2015
     container: "Physical Chemistry Chemical Physics 17, 22581-22586"
     doi: "10.1039/C5CP03566J"
-    note: "Accepted manuscript: Table 1 (p. 14) and p. 6."
+    note: "Accepted manuscript: Table 1 (p. 14), Fig. 1b (p. 15) and pp. 3 and 6."
 
 pymrm_min_version: "3.4.1"
 runtime_seconds: 250
