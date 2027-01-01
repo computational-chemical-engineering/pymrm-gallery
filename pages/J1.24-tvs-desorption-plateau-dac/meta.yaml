@@ -31,7 +31,7 @@ also_read:
     title: "Development of a temperature-vacuum swing process for CO2 capture from ambient air"
     container: "PhD thesis, Diss. ETH No. 22172, ETH Zurich"
     doi: "10.3929/ethz-a-010432423"
-    note: "Pages 15, 16, 38, 39, 62, 74, 87, 94, 100, 107, 120 and 121 read from the page images: sorbent and cylinder of another sorbent (pp. 15 and 16), centre temperature at five pressures on that sorbent (pp. 38 and 39, Fig. 3-11), water desorption and vapour pressure (p. 62), hot plate (p. 74), gas mass per control volume (p. 87), discretised heat balance (Eq. 4.47, p. 94), warming of the middle (p. 100), standstill (p. 107), width study (p. 120, Fig. 5-26)."
+    note: "Pages 15, 16, 38, 39, 43, 44, 62, 74, 86, 87, 94, 100, 107, 120 and 121 read from the page images: sorbent and cylinder of another sorbent (pp. 15 and 16), centre temperature at five pressures on that sorbent (pp. 38 and 39, Fig. 3-11), heat of adsorption and heat capacity assumed for it (pp. 43 and 44, Table 3-5), water desorption and vapour pressure (p. 62), hot plate (p. 74), diffusion law and gas mass per control volume (Eq. 4.20, p. 86; p. 87), discretised heat balance (Eq. 4.47, p. 94), warming of the middle (p. 100), standstill (p. 107), width study (p. 120, Fig. 5-26)."
 
 origin_not_consulted:
   - authors: ["Wagner, W.", "Pruss, A."]

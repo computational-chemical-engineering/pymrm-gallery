@@ -31,7 +31,8 @@ conditions: >
   width, and 25, 62 and 100 mbar with 40, 58.3 and 80 % humidity.
 notes: >
   84 rows; the script's output, unchanged. Three times were left out because they do not converge on these grids: the moment at which
-  the air is down to 1 % at 25 mbar with 58.3 and 80 % humidity and at 62 mbar with 80 %.
+  the air is down to 1 % at 25 mbar with 58.3 and 80 % humidity and at 62 mbar with 80 %. In a row name "printed" means: with the
+  form of the diffusion law that the paper prints. No value in this file is printed in the paper.
 columns:
   - {name: name, unit: "-", description: "quantity; units as in the row name"}
   - {name: value, unit: "-", description: "value computed by the second route"}

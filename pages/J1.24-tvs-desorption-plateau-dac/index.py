@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Wurzbacher et al. (2016): why the middle of a humid bed stays at 42 °C during vacuum desorption"
-# description: "A square bed of CO2 sorbent that has taken up CO2 and water from humid air is heated from its walls under vacuum. Its middle warms within minutes and then stands still between 41 and 43 °C. A heat balance by hand puts that temperature 1 to 2 °C above the measured one."
+# description: "A square bed of CO2 sorbent that has taken up CO2 and water from humid air is heated from its walls at 62 mbar. Its middle warms within minutes and then stands still between 41 and 43 °C. A heat balance by hand puts that temperature 1 to 2 °C above the measured one."
 # categories: [sec:J, struct:S4, struct:S6, struct:S10, tier:T2, data:tier4]
 # date: 2027-01-01
 # ---
@@ -26,7 +26,7 @@
 #
 # **Catalog ID:** `J1.24` · **Structures:** `S4`, `S6`, `S10` · **Tier:** T2
 #
-# **When a bed of this sorbent, a porous solid loaded with CO2 and water from humid air at 20 °C, is pumped down and heated from its walls, its middle warms within minutes and then stands still: between 41 and 43 °C for about half an hour in the run of Wurzbacher et al. (2016) at 62 mbar.** The authors measured and modelled this, and explain it by water that the cold middle first takes up and later gives off. The page adds why it stops there: the uptake warms the sorbent until it is in equilibrium with vapour at the pump pressure, and a heat balance by hand puts that temperature 1 to 2 °C above the measured one. In the model the pump pressure and the loading air set the temperature at which the standstill starts; at the conditions of that run a hotter wall, a narrower bed or a better conductor hardly changes it, but ends the standstill sooner. That end is not the end of the desorption: in the model about a third of the CO2 that the run releases is then still in the bed.
+# **In the run of Wurzbacher et al. (2016) a 72 mm square bed of a porous sorbent, loaded with CO2 and water from humid air at 20 °C, was pumped down to 62 mbar and heated from its walls: its middle warmed within minutes and then stood still between 41 and 43 °C for about half an hour.** The authors measured and modelled this, and explain it by water that the cold middle first takes up and later gives off. The page adds why it stops there: the uptake warms the sorbent until it is in equilibrium with vapour at the pump pressure, and a heat balance by hand puts that temperature 1 to 2 °C above the measured one. In the model the pump pressure and the loading air set the temperature at which the standstill starts; at the conditions of that run a hotter wall, a narrower bed or a better conductor hardly changes it, but ends the standstill sooner. That end is not the end of the desorption: in the model about a third of the CO2 that the run releases is then still in the bed.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -96,7 +96,7 @@ say = lambda text: display(Markdown(text))    # prose whose numbers are written 
 #
 # $$C\,\frac{\partial T}{\partial t} = k\,\nabla^2 T + \rho_s\sum_i \Delta h_i\,\frac{\partial q_i}{\partial t} + \sum_i c_{p,i} M_i\,D\,\nabla (V_g c_i)\cdot\nabla T$$
 #
-# $C$ is the heat capacity of sorbent, adsorbed species and gas together. The flux is written as the paper prints it (Eqs. 17 and 20), with the gradient of a density. That density is the gas mass per volume of bed, not per volume of gas: the thesis writes the law with the gas mass per control volume, "slightly different from" the density of the gas itself (p. 87), and Eq. S1 of the supporting information implies the same for the article. The thesis prints the last term of the heat balance in discretised form (Eq. 4.47, p. 94). The page also solves the model with a second form of the flux, $J_i = -D\,c\,\nabla(p_i/p)$, the gradient of the mole fraction.
+# $C$ is the heat capacity of sorbent, adsorbed species and gas together. The flux is written as the paper prints it (Eqs. 17 and 20), with the gradient of a density. That density is the gas mass per volume of bed, not per volume of gas: the thesis writes the law with the gas mass per control volume (Eq. 4.20, p. 86), "slightly different from" the density of the gas itself (p. 87), and Eq. S1 of the supporting information implies the same for the article. The thesis prints the last term of the heat balance in discretised form (Eq. 4.47, p. 94). The page also solves the model with a second form of the flux, $J_i = -D\,c\,\nabla(p_i/p)$, the gradient of the mole fraction.
 #
 # **At the edges.** At the walls $T = T_{wall}(t)$ and no gas passes; at the two symmetry planes nothing passes. At the start the bed is uniform.
 
@@ -168,7 +168,7 @@ for form, t in (("density", 5.0), ("density", 40.0), ("fraction", 5.0), ("fracti
 #
 # $$\bigl(c_s + M_w c_w\,q_w^* + M_c c_c\,q_{c,0}\bigr)\,(T^*-T_0) = \Delta h_w\,(q_w^*-q_{w,0}), \qquad q_w^* = q_w(T^*, p)$$
 #
-# One unknown, one root. It is the heat balance of the model without conduction, added up over time, with two simplifications CHOSEN here: no CO2 in the gas, and an unchanged CO2 loading.
+# One unknown, one root. It is the heat balance of the model without conduction, added up over time, with three simplifications CHOSEN here: no CO2 in the gas, an unchanged CO2 loading, and the heat capacity at the final loading for the whole rise.
 #
 # **The uniform-gas limit.** A second route in `scipy`: one gas composition for the whole cross section, only conduction between the cells. It contains no diffusivity and does not say where the gas leaves.
 
@@ -206,6 +206,7 @@ R["beyond"] = {k: air(c, w, n=5) for k, (c, w) in BEYOND.items()}
 R["end"] = {k: hot(*VARY[k], 43.5, dt=(5.0, 15.0)) for k in ("as printed", "wall to 75 °C", "wall to 110 °C", "width 36 mm", "conductivity 89 mW/m/K")}
 COOL = M.Case(p=100.0, p_w0=M.humid(0.4))            # inside the tested range, with a wall to 60 °C
 R["cool"] = M.BedModel(COOL, M.scaled_wall(WALL, 60.0), n=5, dt=(5.0, 15.0)).run(80.0)
+R["narrow"] = M.BedModel(replace(COOL, width=0.036), WALL, n=10, dt=(2.5, 7.5)).run(20.0)      # the same pressure and air, half the width, the printed wall
 R["width", 72.0] = R["M3"]
 for w, t_end, dt in ((18.0, 60.0, (5.0, 15.0)), (36.0, 90.0, (2.5, 7.5)), (54.0, 130.0, (5.0, 15.0))):     # until nothing more leaves
     R["width", w] = M.BedModel(with_(width=1e-3 * w), WALL, dt=dt).run(t_end)
@@ -313,11 +314,12 @@ plt.show()
 # %%
 _lv = lambda c=BASE, **k: M.hand_level(c, **k) - M.ZERO_C
 _inputs = [_lv(replace(BASE, p=p)) for p in (60.0, 64.0)] + [_lv(replace(BASE, sorbent=replace(S, Cm0=f * S.Cm0))) for f in (0.8, 1.2)] + [_lv(dh_w=45e3), _lv(dh_w=53e3)]
-say(f"""In the first 7 min adsorption brings {100 * (1 - B['c5_share']):.0f} % of the heat that reaches the centre cell, conduction {100 * B['c5_share']:.0f} %. So the centre moves along a straight line in the plane of temperature and water loading, the heat line, until it meets the equilibrium line of sorbent with vapour at 62 mbar. The hand balance puts that crossing at **{B['c3_level']:.1f} °C**; the modelled centre tops out at {B['c1_level']:.1f} °C.
+_q30 = [float(S.water(303.15, M.humid(rh, 303.15))) for rh in (0.48, 0.73)]
+say(f"""In the first 7 min adsorption brings {100 * (1 - B['c5_share']):.0f} % of the heat that reaches the centre cell, conduction {100 * B['c5_share']:.0f} %. So the centre moves along a straight line in the plane of temperature and water loading, the heat line, until it meets the equilibrium line of sorbent with vapour at 62 mbar. The hand balance puts that crossing at **{B['c3_level']:.1f} °C**; the modelled centre tops out at {B['c1_level']:.1f} °C, and its water loading peaks at {R['M3'].q_w.max():.1f} mol/kg (about 5.0 in Fig. 4(b)).
 
-Two simpler guesses miss. The boiling point of pure water at 62 mbar, {T_boil:.1f} °C, is too low, because the sorbent holds its water more tightly (of runs at other pressures the thesis writes that "water desorption is therefore approximatively determined by the vapor pressure of the water", p. 62). The temperature at which sorbent with its *start* loading would be in equilibrium with that vapour, {T_loaded:.1f} °C, is too high, because the middle takes up water on the way.
+Two simpler guesses miss. The boiling point of pure water at 62 mbar, {T_boil:.1f} °C, is too low, because the sorbent holds its water more tightly (the thesis uses this approximation for another question, why substantially all water leaves at 95 °C at every pressure from 10 to 150 mbar: "water desorption is therefore approximatively determined by the vapor pressure of the water", p. 62). The temperature at which sorbent with its *start* loading would be in equilibrium with that vapour, {T_loaded:.1f} °C, is too high, because the middle takes up water on the way.
 
-Inputs move the hand value by at most {max(abs(x - B['c3_level']) for x in _inputs):.1f} K: 2 mbar more or less (the paper's bound on the pressure drop, p. 1332), 20 % more or less water capacity, or a heat of adsorption of 45 or 53 instead of 49 kJ/mol keep it between {min(_inputs):.1f} and {max(_inputs):.1f} °C.""")
+Inputs move the hand value by at most {max(abs(x - B['c3_level']) for x in _inputs):.1f} K: 2 mbar more or less (the paper's bound on the pressure drop, p. 1332), 20 % more or less water capacity, or a heat of adsorption of 45 or 53 instead of 49 kJ/mol keep it between {min(_inputs):.1f} and {max(_inputs):.1f} °C. The water isotherm was fitted to an earlier batch of the sorbent (supporting information, p. S3). For the batch of this study Table S3 lists 3.0 and 5.4 mol/kg at 30 °C with 48 and 73 % humidity; the isotherm gives {_q30[0]:.1f} and {_q30[1]:.1f}, inside those 20 %.""")
 
 # %%
 fig, (ax, bx) = plt.subplots(1, 2, figsize=(11.5, 4.6))
@@ -367,9 +369,9 @@ for k in SCAN:
     c = R["air", k].case
     print(f"{k[0]:>5.0f}{100 * k[1]:>9.1f}%{k[2]:>9.0f}°C{M.hand_level(c) - M.ZERO_C:>8.1f}{M.air_out(R['air', k])[1]:>8.1f}{B['gaps'][k]:>14.2f}   "
           f"{M.boiling_point(c.p) - M.ZERO_C:.1f}, {M.loaded_boiling_point(c) - M.ZERO_C:.1f}")
-say(f"""**In the nine cases** of 25, 62 and 100 mbar and 40, 58.3 and 80 % humidity, for sorbent loaded at 20 °C, the hand value lies {B['c2_min']:.1f} to {B['c2_max']:.1f} K above the start of the standstill. The authors call pressures up to 100 mbar and humidities from 40 % typical (p. 1337). Deeper vacuum and more humid air both lower the temperature of the standstill in the model; the page tests neither against a measurement. For the pressure the thesis has one, on another sorbent (a diaminosilane-grafted silica gel, loaded from air of 40 % humidity at 25 °C, in a steel cylinder 40 mm wide and high; pp. 15 and 16): "at a temperature between 40 and 60 °C, depending on desorption pressure, the profiles in the humid case flatten dramatically until the temperature reaches approximately 75 °C" (p. 38; Fig. 3-11, 50 to 150 mbar). The curves bend at a higher temperature for a higher pressure and go on rising. The page does not test the hand balance on them: it searched the text of the thesis for "SI-AEATPMS", "isotherm", "GAB" and "water adsorption" and found no water isotherm for that sorbent.
+say(f"""**In the nine cases** of 25, 62 and 100 mbar and 40, 58.3 and 80 % humidity, for sorbent loaded at 20 °C, the hand value lies {B['c2_min']:.1f} to {B['c2_max']:.1f} K above the start of the standstill. The authors call pressures up to 100 mbar and humidities from 40 % typical (p. 1337). Deeper vacuum and more humid air both lower the temperature of the standstill in the model; the page tests neither against a measurement. For the pressure the thesis has one, on another sorbent (a diaminosilane-grafted silica gel, loaded from air of 40 % humidity at 25 °C, in a steel cylinder 40 mm wide and high; pp. 15 and 16): "at a temperature between 40 and 60 °C, depending on desorption pressure, the profiles in the humid case flatten dramatically until the temperature reaches approximately 75 °C" (p. 38; Fig. 3-11, 50 to 150 mbar). The curves bend at a higher temperature for a higher pressure and go on rising. The page does not test the hand balance on them: it searched the text of the thesis for "SI-AEATPMS", "isotherm", "GAB" and "water adsorption" and found no water isotherm for that sorbent. A heat of adsorption of water (47 kJ/mol) and a heat capacity (0.9 kJ/kg/K) are there, as assumptions of an energy estimate (Table 3-5, pp. 43 and 44).
 
-**Beyond that range.** At 20 mbar, and at 90 % humidity, the gap stays inside the same range; at 100 mbar and 30 % it is {B['gaps'][100.0, 0.3, 20.0]:.1f} K. At 150 and 200 mbar it grows to about {B['c15_high_min']:.0f} to {B['c15_high_max']:.0f} K. Sorbent loaded at 10 °C lies {min(B['c15_cold']):.1f} to {max(B['c15_cold']):.1f} K off in the two runs at 62 mbar and {B['c15_cold_100']:.1f} K at 100 mbar and 40 % humidity, sorbent loaded at 30 °C {B['c15_warm']:.1f} K (62 mbar). At 100 mbar and 20 % humidity the middle does not stand still either: it warms by another {B['c15_rise']:.1f} K in the 10 min after the air has gone; by then conduction has brought {100 * M.conduction_share(R['air', (100.0, 0.2, 20.0)], M.air_out(R['air', (100.0, 0.2, 20.0)])[0]):.0f} % of its heat.""")
+**Beyond that range.** At 20 mbar, and at 90 % humidity, the gap stays inside the same range; at 100 mbar and 30 % it is {B['gaps'][100.0, 0.3, 20.0]:.1f} K. At 150 and 200 mbar it grows to {B['c15_high_min']:.1f} to {B['c15_high_max']:.1f} K. Sorbent loaded at 10 °C lies {min(B['c15_cold']):.1f} to {max(B['c15_cold']):.1f} K off in the two runs at 62 mbar and {B['c15_cold_100']:.1f} K at 100 mbar and 40 % humidity, sorbent loaded at 30 °C {B['c15_warm']:.1f} K (62 mbar). At 100 mbar and 20 % humidity the middle does not stand still: it warms by another {B['c15_rise']:.1f} K in the 10 min after the air has gone; by then conduction has brought {100 * M.conduction_share(R['air', (100.0, 0.2, 20.0)], M.air_out(R['air', (100.0, 0.2, 20.0)])[0]):.0f} % of its heat.""")
 
 # %%
 fig, ax = plt.subplots(figsize=(7.6, 4.6))
@@ -583,9 +585,9 @@ print(f"\n{len(ROWS) + len(EXTRA)} rows; claims that no row fails: {', '.join(_o
 print(f"run time (here {time.time() - T_START:.0f} s, of which runs {T_RUNS:.0f} s and break table {time.time() - t_:.0f} s)")
 
 # %% [markdown]
-# **What the page does not claim.** That other sorbents stand still at 42 °C. That the temperature of the standstill of this sorbent is measured at any other pressure or humidity than those of run M3. That the waiting times of the model are right: in the one run they are not, and why is not known. That vapour does no good: more CO2 leaves with it. Anything about cost or ageing. Figs. 3(b), 4(b), S6 and S8 to S10 show the same run and are not scored; Fig. 5 gives no temperature.
+# **What the page does not claim.** That other sorbents stand still at 42 °C. That the temperature of the standstill of this sorbent is measured at any other pressure or humidity than those of run M3. That the waiting times of the model are right: in the one run they are not, and why is not known. That vapour does no good: more CO2 leaves with it. Anything about cost or ageing. Figs. 3(b), 4(b) (but for its peak in R2), S6 and S8 to S10 show the same run and are not scored; Fig. 5 gives no temperature.
 #
-# **Sources read.** The article and its supporting information in full; of the thesis, pages 15, 16, 38, 39, 62, 74, 87, 94, 100, 107, 120 and 121. The text of the whole thesis was searched for "plateau", "stagnation", "standstill" and "flatten": none of the passages calculates that temperature.
+# **Sources read.** The article and its supporting information in full; of the thesis, pages 15, 16, 38, 39, 43, 44, 62, 74, 86, 87, 94, 100, 107, 120 and 121. The text of the whole thesis was searched for "plateau", "stagnation", "standstill" and "flatten": none of the passages calculates that temperature.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -616,11 +618,12 @@ with warnings.catch_warnings():
     warnings.simplefilter("ignore")
     _kg, _g = (_sl(lambda T, p, f=f: f * S.water(T, p)) for f in (M.M_W, 1e3 * M.M_W))
     _co2_g = _sl(S.water, q_co2=1e3 * M.M_C * float(S.co2(BASE.T0, BASE.p_w0, BASE.p_c0)))
-say(f"""A wrong unit gives a plausible temperature, not an error. For run M3 ({B['c3_level']:.1f} °C): an isotherm in kg/kg gives {_kg:.1f} °C and one in g/kg {_g:.1f} °C, both warned about; `q_co2` in g/kg gives {_co2_g:.1f} °C, unwarned.
+_pass = R["narrow"].passes(B["c19_hand"])
+say(f"""A wrong unit of the isotherm or of `q_co2` gives a plausible temperature, not an error. For run M3 ({B['c3_level']:.1f} °C): an isotherm in kg/kg gives {_kg:.1f} °C and one in g/kg {_g:.1f} °C, both warned about; `q_co2` in g/kg gives {_co2_g:.1f} °C, unwarned.
 
 Tried above on a sorbent with made-up constants: {T_hand:.1f} °C by hand against {T_full:.1f} °C in the full model. Around run M3 one mbar more moves the temperature by {B['c18_dp']:+.2f} K, one point of humidity by {B['c18_drh']:+.2f} K and a heat capacity 10 % higher by {_c(c_s=1.1 * S.c_s):+.2f} K.
 
-The range was checked with one wall curve (to {WALL[1].max():.1f} °C) and one width ({1e3 * BASE.width:.0f} mm); the function knows neither. At {COOL.p:.0f} mbar and 40 % humidity with the wall scaled to 60 °C the middle never stands still in the model: it passes the hand value of {B['c19_hand']:.0f} °C after {B['c19_pass']:.0f} min and is {B['c19_after']:.1f} K above it at {R['cool'].t[-1]:.0f} min.
+The range was checked with one wall curve (to {WALL[1].max():.1f} °C) and one width ({1e3 * BASE.width:.0f} mm); the function knows neither. At {COOL.p:.0f} mbar and 40 % humidity with the wall scaled to 60 °C the middle never stands still in the model: it passes the hand value of {B['c19_hand']:.0f} °C after {B['c19_pass']:.0f} min and is {B['c19_after']:.1f} K above it at {R['cool'].t[-1]:.0f} min. In a narrow bed the value is passed at once: with the same pressure and humidity and the printed wall a bed of 36 mm passes it after about {_pass:.0f} min and is at {R['narrow'].at('T_C', _pass + 5.0):.0f} °C 5 min later.
 
 **2. Reading a thermocouple in the middle of such a bed.**
 
