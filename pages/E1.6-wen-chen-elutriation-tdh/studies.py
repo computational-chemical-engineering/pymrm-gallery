@@ -191,6 +191,16 @@ def r1_audit(PR, cfg=C0):
 
 
 # ---------------------------------------------------------------- R2 Table 2 audit
+def t2_seven_dev_at_air(PR, cfg, T_K):
+    """Largest |E/printed - 1| in % over the seven Table 2 entries other than the 14.0, at the printed sizes, for air
+    at T_K and 101325 Pa (ideal gas, M = 28.97 g/mol; Sutherland viscosity 1.458e-6 T^1.5/(T + 110.4))."""
+    pr = printed(PR, cfg)
+    st = dict(state(pr, cfg), rho_g=101325.0 * 0.02897 / (8.314462 * T_K),
+              mu=1.458e-6 * T_K ** 1.5 / (T_K + 110.4))
+    return 100.0 * max(abs(M.E_of(M.num(v[0]) * 1e-6, float(u), st) / M.num(v[2]) - 1.0)
+                       for (u, i), v in pr["T2"].items() if (u, i) != ("1.22", 0))
+
+
 def r2_table2(PR, cfg=C0):
     """Bounds on Table 2 over the range of applicability, the paper's deviation measure, CHOSEN-closure levels."""
     pr = printed(PR, cfg)

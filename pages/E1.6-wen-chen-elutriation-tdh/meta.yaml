@@ -61,8 +61,8 @@ adds: >
 
 agreement: >
   No measured data are judged. The audited Table 1 averages, eqs 14-16 and equivalent diameter agree within rounding.
-  Seven of the eight calculated values of Table 2 agree with the correlation at the printed sizes within the
-  tolerance stated on the page; the 65.5 um row needs a steeper rise of E with size between the printed rows than the
+  Seven of the eight calculated values of Table 2 agree with the correlation at the printed sizes within 12 % for
+  sand of 2650 kg/m3 in air at 300 K; the 65.5 um row needs a steeper rise of E with size between the printed rows than the
   correlation allows, and the 30 um value at 1.22 m/s exceeds the bound at the printed column diameter using the
   paper's gas-property and particle-density limits. The paper's
   deviation measure ranks the velocity blocks in the reverse order from the text. Omitting the 89.5 um row at 1.22 m/s

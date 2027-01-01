@@ -30,10 +30,10 @@
 # exponentially with height to an elutriation flux that a correlation gives per particle size, and 80 % of their
 # elutriation data lie within 50 % of it (pp. 120, 124), for sizes of 37 to 3400 µm and columns of 0.034 to 2.06 m. A
 # freeboard height (the TDH) means something only with its tolerance, because the flux only approaches its final value:
-# at their recommended decay constant of 4.0 1/m each factor of ten in the tolerance adds 0.58 m. Below about 44 µm (0.99 m/s,
+# at their recommended decay constant of 4.0 1/m each factor of ten in the tolerance adds 0.58 m. Below about 44 µm (sand, 0.99 m/s,
 # the column of Table 2) the printed equations give less elutriation for finer particles, and the authors' range stops at
 # 37 µm, so do not extend the correlation to finer fines. Seven of the eight calculated values of their Table 2 are
-# within 12 % of what the printed equations give at the printed sizes for sand in air near room temperature; the
+# within 12 % of what the printed equations give at the printed sizes for sand of 2650 kg/m3 in air at 300 K (Table 2 states neither); the
 # eighth, 14.0 kg/(m2 s) at 30 µm and 1.22 m/s, is about 1.3 times the largest value the equations allow within the
 # authors' gas limits.**
 
@@ -162,7 +162,7 @@ def say(text, **v):
 # Table 2's second size read as 45.5 µm (printed 65.5) for the levels and the batch; $\rho_e = \rho_g$ in Geldart's
 # form; the batch bed (four equal fines cuts at the Table 2 sizes, 12.5 % each, and 50 % coarse with $E = 0$, freeboard
 # above the TDH, $U_0$ = 0.99 m/s, $W_0/A$ = 500 kg/m$^2$ only for a seconds axis); $F_0/F_\infty$ = 1000 for the TDH
-# illustration (no number is printed; Fig. 6 shows ten of eleven curves at about 13 to 90, read by eye, and the page chooses $r$ = 1000 to show both rules); the 90 % of the fines of the batch criterion; every verdict threshold of K1-K15 (in the claims below); the step ladder;
+# illustration (no number is printed; Fig. 6 shows eleven curves with a plateau, ten of them at about 13 to 90, read by eye, and the page chooses $r$ = 1000 to show both rules); the 90 % of the fines of the batch criterion; every verdict threshold of K1-K15 (in the claims below); the step ladder;
 # the 1 µm slope point; "elasticity" = $d\ln E/d\ln d_p$.
 
 # %%
@@ -390,8 +390,10 @@ say("**K4:** the printed pairs at 65.5 and 63.5 µm require secant slopes of at 
 say("**Seven of eight:** at the printed sizes (65.5 and 63.5 µm as printed) and 0.99 and 1.22 m/s, the page's function "
     "gives values within <<m7:.1f>> % of the printed E cal for every entry except the 14.0 at 30 µm and 1.22 m/s, "
     "with the CHOSEN closure and with the alternative gas. Between the printed 65.5 and 63.5 µm rows the printed "
-    "E would have to rise with size faster than the branchwise cap allows (K4).",
-    m7=R2["t2_seven_max_dev_pct"])
+    "E would have to rise with size faster than the branchwise cap allows (K4). This holds for sand of 2650 kg/m3 in "
+    "air at 300 K, which Table 2 does not state; at 293 K the largest deviation of the seven is <<m293:.1f>> %, at 445 K "
+    "<<m445:.1f>> % (air at 101325 Pa, ideal gas, Sutherland viscosity).",
+    m7=R2["t2_seven_max_dev_pct"], m293=S.t2_seven_dev_at_air(PR, C0, 293.0), m445=S.t2_seven_dev_at_air(PR, C0, 445.0))
 
 # %%
 st0 = S.state(S.printed(PR, C0), C0)
@@ -418,7 +420,7 @@ plt.show()
 # Below the size where $Re_p$ reaches $Re_{pc}$, branch 14 applies, and as $d_p \to 0$ with $U_{ts} \to 0$ the slope
 # tends to $\frac12$: E vanishes as $d_p^{1/2}$ (an identity of the class, from K4's form with $e \to 1$, $s \to 0$).
 # By eqs 14-17 as printed, E falls as $d_p^{1/2}$ in the limit of vanishing size. The authors' range stops at 37 µm
-# (p. 124), so that limit is an extrapolation, not a prediction of theirs; inside the range only the stretch from 37 µm
+# (p. 124), so that limit is an extrapolation, not a prediction of theirs; inside the range, for sand at 0.99 m/s in the column of Table 2, only the stretch from 37 µm
 # to the peak falls. The text, describing Fig. 12 (p. 123), says "the elutriation rate constant will reach a constant
 # value for small particles". The drawn curves of Fig. 12 (p. 124; sand, $D_c$ read as 1.01 m, axis 10 to 1000 µm,
 # curves ending near 200 to 400 µm) do neither: read by eye at 300 ppi (error about 5 %), they rise down to 10 µm, to
@@ -500,8 +502,10 @@ plt.show()
 # $\mathrm{TDH}_{TS} < \mathrm{TDH}_{WC}$ exactly when $r > 101$; $\mathrm{TDH}_{WC} - \mathrm{TDH}_{TS} = \ln(r-100)/a$.
 # These are identities of the decay law, not findings about data, and no TDH of a real bed is computed. No
 # $F_0/F_\infty$ is printed as a number. Read by eye from Fig. 6 (p. 121; error about 15 %), ten of its eleven curves
-# with a plateau start about 13 to 90 times above it: there the flux never falls to 0.01 $F_0$, so Tanaka and Shinohara's
-# rule has no solution, and the one per cent rule gives the heights below. $r$ = 1000 is CHOSEN to show both rules.
+# with a plateau start about 13 to 90 times above it. For nine of these ten (up to about 60) the flux never falls to
+# 0.01 $F_0$ and Tanaka and Shinohara's rule has no solution; the tenth, about 90, reaches 100 within its error. The heights
+# below are at the common $a$ recommended on p. 122, not those of the beds: the $a$ of Table 1 differs from bed to bed and a
+# height is inversely proportional to it. $r$ = 1000 is CHOSEN to show both rules.
 
 # %%
 FIG6_R = (13.0, 90.0)   # ends of the readings by eye of Fig. 6 (ratio of the first point of a curve to its plateau)
@@ -789,8 +793,10 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # %%
 say("**Within printed rounding, <<n1:d>> of 6 Table 1 averages agree, the crossover from eqs 14-15 agrees with eq 16 "
     "and Fig. 3's locus, and the area-equivalent diameter agrees with 0.374 m. Table 2 is their only comparison of the "
-    "elutriation correlation with data that prints numbers; Figs 4 and 9-13 show the others as symbols. At the printed "
-    "sizes seven of its eight calculated values are within <<m7:.1f>> % of what the correlation gives; the 14.0 at 30 µm "
+    "elutriation correlation with data that prints the single values; Figs 4 and 9-13 show points as symbols, and the text "
+    "gives two summary numbers (80 % of the data within 50 %, p. 120; a mean deviation of 20 % for 170 points, p. 124). At the printed "
+    "sizes seven of its eight calculated values are within <<m7:.1f>> % of what the correlation gives for sand of 2650 kg/m3 "
+    "in air at 300 K; the 14.0 at 30 µm "
     "and 1.22 m/s exceeds the fixed-diameter bound using the paper's gas-property and particle-density limits (ratio "
     "<<k7:.2f>>). The row printed 65.5 µm needs a secant slope at least <<k4:.2f>> times the branchwise cap (read as "
     "45.5 µm it is within <<f455:.2f>> % of both printed entries, and the computed <<wl:.1f>> % fit window runs from "
@@ -853,10 +859,10 @@ say("**Within printed rounding, <<n1:d>> of 6 Table 1 averages agree, the crosso
 # underlying experiments used primarily room-temperature air, and the authors advise care with other gases or
 # temperatures. State the TDH fraction whenever a TDH is quoted. $F_0$ (kg/(m2 s)) comes from eq 6 or a measurement.
 # Eq 6 as printed makes $F_0$ proportional to the column area $A$ (and to $D_B$), and its range is narrower: columns of 0.051 to 0.61 m and 0.12 to
-# 0.9 m/s (Fig. 2). Above the TDH $F_0$ no longer matters. For the chosen batch, the fixed-weight approximation has
+# 0.9 m/s (Fig. 2). Above the TDH $F_0$ matters only within the chosen tolerance, but the TDH itself depends on it, as $\ln(F_0/F_\infty - 1)/a$. For the chosen batch, the fixed-weight approximation has
 # a larger time error at 50 % fines than at 5 %. Eq 2 with fixed $W$ is the dilute limit of the varying-weight balance.
 # For equal rates $E$ in all fines cuts, a fines fraction $f$ gives the ratio of the fixed-weight to the exact time to
-# lose 90 % of the fines as $\ln 10/(0.9f + (1-f)\ln 10)$, so the ratio is nearly independent of $E$ and is set by $f$.
+# lose 90 % of the fines as $\ln 10/(0.9f + (1-f)\ln 10)$, which depends on the initial $f$ alone (the rest of the bed is not elutriated). With unequal rates the ratio is larger.
 # The batch uses 30 µm as its smallest cut, below the 37 µm floor advised above. Related: E2.3 (Grace's terminal velocity, the same Table 2), A1.7, E2.1, E1.2, E1.1, E1.4.
 
 # %%
