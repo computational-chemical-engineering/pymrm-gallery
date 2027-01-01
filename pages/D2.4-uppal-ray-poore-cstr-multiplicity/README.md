@@ -31,7 +31,7 @@ entries compared in Table 1 agree to within one unit of the last digit.
 - At a test condition of the page (gamma = 20 and x2c = -2 as in the paper's Fig. 2(e); beta = 3 and B = 18.5 are inputs chosen by the page) the folds lie
   at Da = 0.480168 <!-- claim: r2_P_Da_ignition --> (m1) and 0.452146 <!-- claim: r2_P_Da_extinction --> (m2), 0.028022 <!-- claim: r2_P_hysteresis_width --> apart. This is not the
   hysteresis of this tank: the cold state loses stability at 0.479089 <!-- claim: r2_P_Da3 -->, before its fold, and the hot state is unstable from
-  0.784743 <!-- claim: r2_P_Da4 --> down to its fold. When Da falls past this value the tank oscillates, and the oscillation can end, with a fall to the cold state,
+  0.784743 <!-- claim: r2_P_Da4 --> down to its fold. When Da falls past 0.784743 <!-- claim: r2_P_Da4 --> the tank oscillates, and the oscillation can end, with a fall to the cold state,
   before the fold at m2 is reached. The page does not compute where it ends; the lines M, S and SM agree with the second route to at most 1e-9 <!-- claim: r3_P_M_gap --> <!-- claim: r3_P_S_gap --> <!-- claim: r3_P_SM_gap -->.
 - Every relative gap between the two computational routes in R1 to R5 is at most 1e-9 <!-- claim: r3_P_S_gap --> (here 5.7e-14 at worst, line S at the test condition).
 - Of the 44 <!-- claim: r4_cells_total --> numeric fold and Hopf-point cells tested in Table 1, 39 <!-- claim: r4_cells_trunc --> equal the computed value cut off after the last printed digit,

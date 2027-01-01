@@ -1225,7 +1225,7 @@ say("**The paper's analytic criteria agree with the independent computation to a
 # Use the real $\gamma$ when it is known. `gamma = np.inf` gives the large-activation-energy limit, in which $x_{2c}$ moves the $Da$ of every fold and Hopf point, but neither their conversions nor the region.
 # The limit is not always on the safe side: with a coolant colder than the feed the lines can lie lower ($\beta = 3$, $\gamma = 20$, $x_{2c} = -4$: line M 13 % and line S 14 % lower than in the limit),
 # so that a tank in region I of the limit can oscillate ($B = 10$ is an example, checked in `test_model.py`).
-# The direction is the paper's (p. 972), which expects the effect to be small in practice; $x_{2c} = -4$ at $\gamma = 20$ is a coolant 20 % below the feed in absolute temperature.
+# The direction is the paper's (p. 972), which adds that the effect "would not be overly large for a physically realistic range of" $x_{2c}$; $x_{2c} = -4$ at $\gamma = 20$ is a coolant 20 % below the feed in absolute temperature.
 #
 # Related pages: `D2.1` to `D2.3` (runaway and sensitivity of tubular reactors), `D2.6` (the packed-bed wrong-way effect), `I1.2` (monolith light-off), `B1.1` and `B1.4` (multiplicity in a pellet) and
 # `J4.2` (hysteresis of a chemostat).
