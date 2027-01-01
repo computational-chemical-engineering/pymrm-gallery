@@ -344,6 +344,41 @@
       "value": 1.2493989007213588,
       "rtol": 1e-06
     },
+    "r5_fig8_dev_665": {
+      "kind": "value",
+      "value": 10.648967691091116,
+      "rtol": 1e-06
+    },
+    "r5_fig8_dev_1135": {
+      "kind": "value",
+      "value": 0.8090322567828157,
+      "rtol": 1e-06
+    },
+    "r5_fig8_dev_2305": {
+      "kind": "value",
+      "value": 51.66408051913092,
+      "rtol": 1e-06
+    },
+    "r5_curve_dev_min": {
+      "kind": "value",
+      "value": 9.979535837875142,
+      "rtol": 1e-06
+    },
+    "r5_curve_dev_max": {
+      "kind": "value",
+      "value": 32.16210615807511,
+      "rtol": 1e-06
+    },
+    "k3_fw_equal_gl4": {
+      "kind": "value",
+      "value": 0.17706821589849034,
+      "rtol": 1e-06
+    },
+    "r3_h2films_max_pct": {
+      "kind": "value",
+      "value": 1.8772121087327842,
+      "rtol": 1e-06
+    },
     "chosen_rbz160_S_out": {
       "kind": "value",
       "value": 686.1671392546946,
@@ -1185,6 +1220,48 @@
       "K4 5 % high",
       "k_app 2 % high"
     ],
+    "r5_fig8_dev_665": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 100 in R5's printed-coefficient route only",
+      "eq 29 read with T in K (R5)"
+    ],
+    "r5_fig8_dev_1135": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 100 in R5's printed-coefficient route only",
+      "eq 29 read with T in K (R5)"
+    ],
+    "r5_fig8_dev_2305": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 100 in R5's printed-coefficient route only",
+      "eq 29 read with T in K (R5)"
+    ],
+    "r5_curve_dev_min": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 100 in R5's printed-coefficient route only",
+      "eq 29 read with T in K (R5)"
+    ],
+    "r5_curve_dev_max": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 100 in R5's printed-coefficient route only",
+      "eq 29 read with T in K (R5)"
+    ],
+    "k3_fw_equal_gl4": [
+      "K4 5 % high",
+      "k_app 2 % high"
+    ],
+    "r3_h2films_max_pct": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "kLa2 x 0.05",
+      "kSa2 x 0.01",
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
+    ],
     "chosen_rbz160_S_out": [
       "K4 5 % high",
       "k_app 2 % high"
@@ -1289,31 +1366,37 @@
     "r5_S_printed_665": [
       "K4 5 % high",
       "k_app 2 % high",
-      "kLa4 x 100 in R5's printed-coefficient route only"
+      "kLa4 x 100 in R5's printed-coefficient route only",
+      "eq 29 read with T in K (R5)"
     ],
     "r5_S_printed_1135": [
       "K4 5 % high",
       "k_app 2 % high",
-      "kLa4 x 100 in R5's printed-coefficient route only"
+      "kLa4 x 100 in R5's printed-coefficient route only",
+      "eq 29 read with T in K (R5)"
     ],
     "r5_S_printed_2309": [
       "K4 5 % high",
       "k_app 2 % high",
-      "kLa4 x 100 in R5's printed-coefficient route only"
+      "kLa4 x 100 in R5's printed-coefficient route only",
+      "eq 29 read with T in K (R5)"
     ],
     "r5_S_eq_665": [
       "K4 5 % high",
       "k_app 2 % high",
+      "eq 29 read with T in K (R5)",
       "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "r5_S_eq_1135": [
       "K4 5 % high",
       "k_app 2 % high",
+      "eq 29 read with T in K (R5)",
       "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "r5_S_eq_2309": [
       "K4 5 % high",
       "k_app 2 % high",
+      "eq 29 read with T in K (R5)",
       "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "r5_S_K4zero_665": [
@@ -1331,11 +1414,13 @@
     "r5_ratio_printed": [
       "K4 5 % high",
       "k_app 2 % high",
-      "kLa4 x 100 in R5's printed-coefficient route only"
+      "kLa4 x 100 in R5's printed-coefficient route only",
+      "eq 29 read with T in K (R5)"
     ],
     "r5_ratio_eq": [
       "K4 5 % high",
       "k_app 2 % high",
+      "eq 29 read with T in K (R5)",
       "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "r5_ratio_K4zero": [
@@ -1373,7 +1458,8 @@
       "kLa4 x 10"
     ],
     "k12_damping": [
-      "kLa4 x 100 in R5's printed-coefficient route only"
+      "kLa4 x 100 in R5's printed-coefficient route only",
+      "eq 29 read with T in K (R5)"
     ],
     "k12_K4zero_ratio": [
       "K4 = 7e4 in R5's K4 = 0 route"
@@ -1464,7 +1550,7 @@
     ]
   },
   "rows": {
-    "defined": 33,
-    "recorded": 33
+    "defined": 34,
+    "recorded": 34
   }
 }

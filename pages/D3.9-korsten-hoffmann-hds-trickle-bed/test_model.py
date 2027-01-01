@@ -48,3 +48,14 @@ def test_second_route_and_stored_claim():
     assert abs(M.s_ivp(q) / ref - 1.0) <= rtol
     stored = load_claims(PAGE)
     assert abs(stored["r2_S_out"] - ref) < 0.05
+
+
+def test_model_params_refuses_temperature_without_kapp():
+    """A changed T alone would change only the gas term: it is refused; with kapp it is accepted."""
+    import pytest
+    pr = _printed()
+    with pytest.raises(ValueError, match="kapp"):
+        M.model_params(pr, T=663.15)
+    q = M.model_params(pr, T=663.15, kapp=M.model_params(pr)["kapp"])
+    assert q["T"] == 663.15
+    assert M.model_params(pr, T=M.T_K)["T"] == M.T_K
