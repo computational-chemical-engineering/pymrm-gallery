@@ -1046,7 +1046,7 @@ say("The verdict holds for a velocity profile that is already developed where th
     "needs about $<<ec>>\\,Re$ = <<dv:.1f>> diameters to develop, and the axial Péclet number "
     "$(Re\\,Sc)^2/Gz$ is only <<p1:.2f>> to <<p2:.1f>>. R1 is therefore not a verdict on the "
     "module of Peters et al. The factor in the entrance length is a rule of thumb: Bird, Stewart and Lightfoot (2002) give "
-    "0.030 (p. 181) and 0.035 (p. 52), and 0.05 is often used (Ray, Durst and Ray, arXiv:1707.04947). With any value from "
+    "0.03 (p. 181) and 0.035 (p. 52), and 0.05 is often used (Ray, Durst and Ray, arXiv:1707.04947). With any value from "
     "0.03 to 0.06 the flow stays undeveloped. With a plug profile, the limit of an undeveloped flow, the "
     "averaged coefficient misses the module total (V5: <<v:+.1f>> %).",
     re=printed(PN, "t5_re"), a=printed(PN, "depl_lo_pct"), b=printed(PN, "depl_hi_pct"),
