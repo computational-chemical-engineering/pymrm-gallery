@@ -19,7 +19,7 @@
 # %% [markdown]
 # ---
 # title: "Prince and Blanch (1990): bubble coalescence and break-up rates, and the contact time behind them"
-# description: "Prince and Blanch (1990) compute bubble coalescence and break-up rates from collision, film-drainage and turbulent-eddy formulas and draw both in their Fig. 1 for eight bubble sizes. With equal numbers of bubbles, an eddy wave number of one over the eddy diameter and the dissipation rate of their Eq. 6, the page finds seven of the eight break-up points back after one fitted number, but the coalescence equations then give more than twice the drawn coalescence rate at every point. That excess depends on these choices, and Fig. 1 alone does not show which input differs."
+# description: "Prince and Blanch (1990) compute bubble coalescence and break-up rates from collision, film-drainage and turbulent-eddy formulas and draw both in their Fig. 1 for eight bubble sizes. With equal numbers of bubbles, an eddy wave number of one over the eddy diameter and the dissipation rate of their Eq. 6, the page reproduces seven of the eight break-up points after one fitted number, but the coalescence equations, with the equivalent, mean or larger bubble radius as the contact length, then give more than twice the drawn coalescence rate at every point. That excess depends on these choices, and Fig. 1 alone does not show which input differs."
 # categories: [sec:J, struct:S11, tier:T1, data:tier4]
 # date: 2026-12-22
 # ---
@@ -34,12 +34,13 @@
 #
 # **With equal numbers of all sizes, water at `25 °C`, an eddy wave number of one over the eddy diameter and the
 # dissipation rate of their Eq. 6, one fitted number (the bubbles per size) reproduces seven of the eight break-up
-# points within 4.5 %. With that number the coalescence equations give at least 2.39 times the drawn rate at all eight
-# points, for every rule for the contact length and every largest partner bubble (`0.15` to `0.31 cm³`) tested.**
+# points within 4.5 %. With that number and the bubble radius as the contact length (for two unequal bubbles their
+# equivalent, mean or larger radius), the coalescence equations give at least 2.39 times the drawn rate at all eight
+# points, for every largest partner bubble (`0.15` to `0.31 cm³`) tested.**
 #
 # The excess depends on these choices: the smallest ratio of computed to drawn rate falls to one at 1.16 times the
 # dissipation rate of Eq. 6, and if `3.5 cm/s` is the velocity at the pressure of the column base, where the Notation
-# measures the gas rate, the expanding gas delivers 1.19 times the power in Eq. 6. Fig. 1 is a calculation of the
+# measures the gas rate, the power of the expanding gas, and with it the dissipation rate, is 1.19 times that of Eq. 6. Fig. 1 is a calculation of the
 # authors, not a measurement, and alone it does not show which input differs.
 
 # %%
@@ -407,7 +408,7 @@ say("**Two readings that come close in shape and level when the calculation uses
 #
 # The paper predicts mean radii of 0.24 cm at 4.4 cm/s and 0.23 cm at 5.2 cm/s, and measured 0.22 cm at both (p. 1494). The radius of
 # the steady balance depends on the hold-up, which is not printed. The page asks which hold-up each reading needs, and compares it with a working band at 5.2 cm/s, inferred from
-# the plotted rates, the mean bubble volume without salt in Fig. 13 (p. 1495) and the page's break-up calculation (the band is given below the figure). The lower end follows from the model curves of the paper alone; the upper end uses the
+# the plotted rates, the mean bubble volume without salt in Fig. 13 (p. 1495) and the page's break-up calculation (the band is given below the figure). The lower end follows from the figures of the paper alone (two model curves and the measured volume of Fig. 13); the upper end uses the
 # page's own break-up rate per bubble. The largest bubble of the paper's simulation is not printed either. The figure and the first
 # two tables continue the classes to 1.2 cm³ (CHOSEN); the eight classes alone follow after them.
 
@@ -432,7 +433,7 @@ display(Markdown("Hold-up at 5.2 cm/s for which the radius of the mean bubble vo
 _v13 = float(DATA["fig13"].bubble_volume_cm3.iloc[0])
 say("The band at 5.2 cm/s is <<bl:.3f>> to <<bh:.3f>> (rounded to 0.001). Its lower end: the rate per volume of the model curve of Fig. 5 over the rate per bubble of Fig. 11, times the mean volume without salt of Fig. 13 (<<v13:.4f>> cm³), gives <<a:.3f>>. "
     "Its upper end: the model curve of Fig. 7 over the page's rate per bubble, times the same volume, gives <<b:.3f>>. "
-    "With the rate per bubble of Fig. 14 in place of the page's the upper end is <<bf:.3f>>, from the model curves of the paper alone. The correlation of Akita and Yoshida gives <<p:.3f>>. "
+    "With the rate per bubble of Fig. 14 in place of the page's the upper end is <<bf:.3f>>, from the figures of the paper alone (two model curves and the same measured volume). The correlation of Akita and Yoshida gives <<p:.3f>>. "
     "Fig. 6 has a smaller mean volume for the same gas rate, <<v6:.4f>> cm³, from the runs of Figs. 4 to 7; the page takes Fig. 13 because the rates per bubble of Figs. 11 and 14 belong to the salt experiments, and neither choice puts all factors in one run. With it the band would be <<l6:.3f>> to <<h6:.3f>>, and <<i8:d>> of the four cases with the eight classes "
     "and <<i12:d>> with classes up to 1.2 cm³ would lie inside it with the whole interval. "
     "With the measured point of Fig. 5 over the measured point of Fig. 12 the same product is <<m13:.3f>> (volume of Fig. 13) or <<m6:.3f>> (volume of Fig. 6). "
@@ -440,7 +441,7 @@ say("The band at 5.2 cm/s is <<bl:.3f>> to <<bh:.3f>> (rounded to 0.001). Its lo
     "**With classes up to 1.2 cm³, of the four cases, <<n:d>> lie outside the band with their whole interval. The fourth, $c = 2$ with laminar shear, needs <<l2:.3f>> to <<h2:.3f>>: its lower end is "
     "<<eg:.4f>> from the lower edge of the band (CHOSEN limit 0.002), so the page does not decide whether it lies inside.** The smallest gap or overlap of any case with the band is <<m:.3f>>.\n\n"
     "**The count depends on the dissipation rate.** For $c = 1$ without shear the interval starts to touch the band at <<f1:.3f>> times Eq. 6, and its central value enters at <<f2:.3f>> times; the number of cases outside, with the band kept as it is, then falls from <<n:d>> to <<n1:d>>. "
-    "The interval of $c = 2$ with shear leaves the upper edge of the band at <<f3:.3f>> times Eq. 6; with the model curves of the paper alone the upper edge is <<bf:.3f>>, and the upper end of that interval, <<h2:.3f>>, stays below it. "
+    "The interval of $c = 2$ with shear leaves the upper edge of the band at <<f3:.3f>> times Eq. 6; with the figures of the paper alone the upper edge is <<bf:.3f>>, and the upper end of that interval, <<h2:.3f>>, stays below it. "
     "With half the printed shear constant the interval of $c = 2$ runs up to <<h:.3f>>.",
     bl=BAND[0], bh=BAND[1], v13=_v13, v6=float(DATA["fig567"].V_bottom_cm3.iloc[7]), l6=B["band6"][0], h6=B["band6"][1], i8=B["x8_inside_fig6"], i12=B["c14_inside_fig6"],
     a=B["band_low"], b=B["band_high"], p=B["r3_phi_ay_5.2"], n=B["c14_outside"], n1=B["c14_outside"] - 1, m=B["c14_margin"], eg=B["c14_edge_gap"], f1=B["flip_c1_edge"], f2=B["flip_c1_enters"], h=B["flip_half_shear_high"],
@@ -757,7 +758,7 @@ print(f"run time (here {time.time() - T_START:.1f} s)")
 # ## Reuse
 #
 # - **Treat $c$ as a parameter and report it.** `coalescence_kernel(v1, v2, U, c, ...)` takes it as an argument. With the corrected equivalent radius, the baseline is $c = 1$ (or 0.75 with the smaller film thickness). On Fig. 1, with the scale
-#   of the break-up curve and Eq. 6 as printed, these readings give rates more than twice the drawn rate at every node for the tested partner ranges and length rules. Fig. 1 does not fix a better value, because the best $c$ depends on the partner range.
+#   of the break-up curve and Eq. 6 as printed, these readings give rates more than twice the drawn rate at every node for the tested partner ranges, with the equivalent, mean or larger radius in Eq. 20. Fig. 1 does not fix a better value, because the best $c$ depends on the partner range.
 # - **State which sizes take part.** The coalescence sums and the equilibrium radius both change with the largest bubble class.
 # - **State the hold-up.** The equilibrium radius depends on it strongly, and hold-up and $c$ compensate each other.
 # - **Decide on laminar shear knowingly.** With Eqs. 11 to 15 it is about as large as turbulence at 4.4 and 5.2 cm/s with the hold-up of Akita and Yoshida, and almost twice as large at the upper end of the hold-up band of R3. Pass the hold-up `phi` together with `shear=True`: `coalescence_kernel` raises a `ValueError` when `phi` is not above 0.

@@ -79,8 +79,8 @@ agreement: >
   With equal numbers of bubbles, an eddy wave number of one over the eddy diameter and the dissipation rate of
   Eq. 6, the break-up calculation matches seven of the eight drawn nodes of Fig. 1 within the chosen tolerance
   after one fitted scale. With that scale and the film thicknesses of p. 1488, the computed coalescence rate is
-  more than twice the drawn rate at every node, for the length rules and partner ranges tested. The excess
-  depends on these inputs, and Fig. 1 alone does not show which one differs; the printed mean radii alone do not
+  more than twice the drawn rate at every node, with the equivalent, mean or larger bubble radius as the
+  contact length and for the partner ranges tested. The excess depends on these inputs, and Fig. 1 alone does not show which one differs; the printed mean radii alone do not
   decide the factor on the ratio of drainage to contact time. The values are printed on the page and checked by CI.
 
 caveats: >

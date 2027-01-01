@@ -9979,8 +9979,9 @@ models:
       Prince and Blanch (1990) compute the rates of bubble coalescence (turbulent, buoyant and shear collisions
       times a film-drainage efficiency) and of break-up by turbulent eddies, and draw both in their Fig. 1 for
       eight bubble sizes. With equal numbers of bubbles, an eddy wave number of one over the eddy diameter and the
-      dissipation rate of their Eq. 6, the page finds seven of the eight break-up points back after one fitted
-      number, but the coalescence equations then give more than twice the drawn coalescence rate at every point.
+      dissipation rate of their Eq. 6, the page reproduces seven of the eight break-up points after one
+      fitted number, but the coalescence equations, with the equivalent, mean or larger bubble radius as the
+      contact length, then give more than twice the drawn coalescence rate at every point.
       That excess depends on these choices, and Fig. 1 alone does not show which input differs. A steady
       population balance in the bubble volume shows that the printed mean radii alone do not decide which factor
       on the drainage-to-contact ratio would remove it.
