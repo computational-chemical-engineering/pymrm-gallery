@@ -5,7 +5,7 @@ A ceramic slab heated by a plane microwave absorbs more as it gets hotter, so it
 - **Structures:** `S3` (steady boundary value problem with several steady states)
 - **Reference:** G. A. Kriegsmann, J. Appl. Phys. 71(4), 1960-1966 (1992), doi `10.1063/1.351191` (journal page = PDF page + 1958). Constants and the curves compared with: N. Gupta, V. Midha, V. Balakotaiah and D. J. Economou, J. Electrochem. Soc. 146(12), 4659-4665 (1999), doi `10.1149/1.1392690`.
 - **Data:** points DIGITISED from Figs. 1, 4, 5, 7 and 8 of Gupta et al. (tier 6): computed curves of that paper, not measurements. Kriegsmann's own figures are not reproduced: their constants are not printed. Two tables of independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

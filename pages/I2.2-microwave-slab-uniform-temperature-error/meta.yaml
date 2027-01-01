@@ -4,7 +4,7 @@ id: I2.2
 slug: microwave-slab-uniform-temperature-error
 title: "Kriegsmann (1992): thermal runaway of a microwave-heated ceramic slab, and the error of taking its temperature as uniform"
 section: I
-status: planned
+status: published
 tier: T2
 priority: P2
 structures: [S3]
