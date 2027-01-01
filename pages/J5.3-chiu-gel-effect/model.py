@@ -306,7 +306,16 @@ def march(model, nt, t_end, y0=None, scale=None, tol=1e-12):
     y0 : ndarray, optional
         Start state; ``model.y0()`` when omitted.
     scale : ndarray, optional
-        Scale of each field; the start state when omitted.
+        Scale of each field; the start state when omitted. Through the gel
+        effect the radical fields grow by orders of magnitude, and with that
+        scale ``newton`` may not reach ``tol``, also with more steps. Start past
+        the radical build-up and give the state at the end of the interval:
+        ``y0 = model.solve(t1).y[:, -1]``,
+        ``scale = model.solve(t1 + t_end).y[:, -1]``.
+        From ``model.y0()`` the default scale fails at the first step, and
+        another scale can lead to a wrong root. A root with a negative field
+        raises (take more steps); a wrong root with positive fields does not.
+        Repeat with twice the steps before you use a result.
     tol : float, optional
         ``newton`` step tolerance on the scaled fields.
 
@@ -318,7 +327,8 @@ def march(model, nt, t_end, y0=None, scale=None, tol=1e-12):
     Raises
     ------
     RuntimeError
-        When a step's ``newton`` solve does not succeed.
+        When a step's ``newton`` solve does not succeed, or ends at a state with a
+        negative field.
     """
     dt = t_end / nt
     nf = len(model.FIELDS)
@@ -346,6 +356,8 @@ def march(model, nt, t_end, y0=None, scale=None, tol=1e-12):
         if not sol.success:
             raise RuntimeError(f"backward-Euler step {step} did not converge: {sol.message}")
         u = sol.x.reshape(1, -1)
+        if (u < -1e-9).any():
+            raise RuntimeError(f"backward-Euler step {step} found a root with a negative field")
     return (u * sc).ravel()
 
 

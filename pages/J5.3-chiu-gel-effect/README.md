@@ -9,8 +9,10 @@ methacrylate at the higher of the two initiator loadings, the model gives onsets
 values (*"around"*) that the paper reads on its own curves; at the lower loading the same construction misses them
 by up to 0.03 <!-- claim: onset_dev_other_loading_max -->.** The authors call the construction *"a qualitative impression"* of
 the onset, and seven ways to draw its line spread the answer by up to 0.09 <!-- claim: onset_definition_band_max -->. This
-checks the transcription and the code, not the model against measurements, which the
-paper gives only in figures.
+checks the code for `k_t` against conversion, and would show a factor of two in most of
+the printed constants, but not in `theta_p`, to which the onsets hardly respond. It does
+not check the times, nor the model against measurements, which the paper gives only in
+figures.
 
 ```
 1/k_t = 1/k_t^0 + theta_t * P / exp[2.3 phi_m/(A + B phi_m)]        (eq. 31)
@@ -41,10 +43,10 @@ up to 0.03126 <!-- claim: onset_dev_other_loading_max -->.
 defensible readings of *"the sloped region"* and *"the initial value"* that the
 notebook lists spread the answer by 0.09009 <!-- claim: onset_definition_band_max -->, while the resampling grid moves it by
 1.311e-05 <!-- claim: onset_resample_floor_max_rel --> relative (so five
-decimals are quoted, not six) and a completely independent integration
+decimals are quoted, not six) and a second integration, in conversion instead of time and from the same state at `x = 0.02`,
 reproduces it to below 1e-10 <!-- claim: onset_two_route_max_rel -->
-relative, a number that prices the attracting manifold `lambda_0(x)`, not the
-accuracy of either integration. The notebook prints the one reading the band
+relative. That number is the error of the integrations. It does not contain the error of the resampling grid, because both routes are read on the same grid,
+nor an error in the start state or the rate functions, which both share. The notebook prints the one reading the band
 does not cover, the steepest-slope tangent. It is left out because its tangent point
 lies in the glass-effect region, where `k_p` has fallen to 0.0485 <!-- claim: steepest_kp_ratio_max --> of its initial
 value or less, and not on the slope behind the bend. With it the spread would be
@@ -77,7 +79,7 @@ as a procedure and lossy as an identity.
 **"In a somewhat ad hoc fashion".** Eq. 31 and 32 carry no branch, but the model
 still has a parameter that sets where the gel effect appears: halving and doubling
 the fitted `theta_t` at 50 °C moves the reconstructed onset by -0.21735 <!-- claim: onset_per_decade_theta_t --> per
-decade. What the model removes is the switch, not the fitted parameter.
+decade. What the model removes is the switch, not the fitted parameter. A factor 10 in `theta_p`, up or down, moves an onset at the higher loading by 0.008877 <!-- claim: onset_theta_p_x10_max --> in the largest case, so the onsets say little about `theta_p`.
 
 **The curvature argument of p. 353 holds at 50 °C; at 90 °C it holds only for a switch
 later than about `x = 0.31`.** At
@@ -159,3 +161,7 @@ here was read on a page whose running head names *this* article.
 - 2026-12-23: the page said that the variant with a switch "settles the paper's own argument" of p. 353. It was run at 50 °C only; at 90 °C the published curve is concave down up to `x = 0.31` too, and only a later switch shows in the curvature.
 - 2026-12-23: the Reuse section said "PMMA with AIBN". The paper does not name the initiator.
 - 2026-12-23: the page left out the steepest-slope tangent because its tangent point lies at the edge of the page's conversion window. On a longer window the steepest point lies inside the curve; the reading is left out because it lies in the glass-effect region.
+- 2027-01-01: the page called the second integration "a completely independent integration" and its onset residual a number that "prices the attracting manifold". The two routes start from the same state at `x = 0.02` and use the same rate functions, and the residual is the error of the integrations: it does not move with the resampling grid and it grows when one route runs at a tolerance of 1e-6.
+- 2027-01-01: the Reuse section described `J4.2` as "fitted to a source's own printed tables" and `A3.2` as concerned with "which resistance is rate-controlling". `J4.2` runs the constants the paper prints and fits nothing; `A3.2` is penetration theory, the unsteady uptake during a fixed contact time.
+- 2027-01-01: the opening said "checks the transcription and the code". The onsets check `k_t` against conversion and would show a factor of two in most of the printed constants. A factor 10 in `theta_p` moves them by less than 0.01, `k_d`, `k_t^0` and `k_p^0` times two with `theta_t` and `theta_p` halved change the times but not the onsets, and the molecular-weight equations do not enter at all.
+- 2027-01-01: the Reuse section gave 3.5347x as the gain "at the other end of the interval", as if 17.4057x belonged to the first end. 17.4057x belongs to the printed `T_gp` of 114 °C, inside the interval; the two ends give 3.6124x and 3.5347x.
