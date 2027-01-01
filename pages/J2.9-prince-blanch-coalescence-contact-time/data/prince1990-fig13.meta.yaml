@@ -1,0 +1,31 @@
+dataset_id: prince1990-fig13
+title: 'Fig. 13 of Prince and Blanch (1990): average bubble volume without salt'
+status: complete
+source:
+  authors:
+  - Prince, M. J.
+  - Blanch, H. W.
+  year: 1990
+  title: Bubble coalescence and break-up in air-sparged bubble columns
+  container: AIChE Journal 36(10), 1485-1499
+  doi: 10.1002/aic.690361004
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 13, journal page 1495 (PDF page 11)
+  tool: poppler pdftoppm 600 ppi + numpy, pillow
+  procedure: 'The scan is turned by about 0.2 degrees. The four sides of the frame were fitted by straight lines (top, bottom, left, right), the ticks of the left axis confirm 0.05 cm3 on the top line and 0 on the bottom line. The zero-salt marker is a filled square on the left axis; its centre row was read and converted with the frame lines interpolated at the marker column. No model value was used.'
+  resolution: '600 ppi; 1 px = 0.000043 cm3'
+  operator: 'Claude Sonnet 5.5 (assisted), fix agent'
+  date: '2027-01-01'
+  estimated_error: '+-0.0003 cm3 (marker centre +-2 px, frame fit +-1 px)'
+  completeness: 'the zero-salt point only; the salt points of the figure are not used'
+conditions: 'Average bubble volume in distilled water, from Fig. 13, in the section on electrolyte solutions, where a superficial velocity of 5.2 cm/s was used (p. 1494). The figure does not say which port.'
+columns:
+- name: salt_molar
+  unit: mol/l
+  description: 'salt concentration of the point (zero)'
+- name: bubble_volume_cm3
+  unit: cm3
+  description: 'average bubble volume'

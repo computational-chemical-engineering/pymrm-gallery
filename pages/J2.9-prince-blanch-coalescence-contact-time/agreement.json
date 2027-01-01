@@ -601,19 +601,19 @@
       "basis": "chosen",
       "note": "the same, largest"
     },
-    "c14_inside": {
+    "c14_outside": {
       "kind": "exact",
-      "value": 1,
-      "margin": 0.007978637202307862,
+      "value": 3,
+      "margin": 0.02197863720230786,
       "min_margin": 0.002,
-      "note": "of 4 cases with the whole rounding interval inside 0.100 to 0.163, classes up to 1.2 cm3"
+      "note": "of 4 cases with the whole rounding interval outside the hold-up band, classes up to 1.2 cm3"
     },
-    "c14_touching": {
-      "kind": "exact",
-      "value": 1,
-      "margin": 0.007978637202307862,
-      "min_margin": 0.002,
-      "note": "of 4 cases whose interval touches the band"
+    "c14_edge_gap": {
+      "kind": "bound",
+      "value": 0.00020079080689221207,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "hold-up, lower end of the interval of c = 2 with shear against the lower edge of the band, classes up to 1.2 cm3"
     },
     "c14_need_2_shear": {
       "kind": "value",
@@ -712,10 +712,10 @@
     },
     "x8_inside": {
       "kind": "exact",
-      "value": 0,
-      "margin": 0.0021319730300809747,
+      "value": 1,
+      "margin": 0.013736303039748779,
       "min_margin": 0.002,
-      "note": "of 4 cases with the whole rounding interval inside 0.100 to 0.163, eight classes alone"
+      "note": "of 4 cases with the whole rounding interval inside the hold-up band, eight classes alone"
     },
     "x8_r_44": {
       "kind": "value",
@@ -769,13 +769,13 @@
     },
     "band_high_fig": {
       "kind": "value",
-      "value": 0.13593082714304075,
+      "value": 0.1549403739879193,
       "rtol": 1e-06
     },
     "band_fig_fits": {
       "kind": "exact",
-      "value": 0,
-      "margin": 0.0017815054913524753,
+      "value": 1,
+      "margin": 0.01722804135352607,
       "min_margin": 0.001,
       "note": "1 if the interval of c = 2 with shear ends inside the band of the figures alone"
     },
@@ -844,11 +844,11 @@
       "value": 0.47416774187609423,
       "min": 0.4,
       "basis": "chosen",
-      "note": "shear over all collisions, 4.4 and 5.2 cm/s, hold-up 0.0997 to 0.163"
+      "note": "shear over all collisions, 4.4 and 5.2 cm/s, hold-up from that of Akita and Yoshida at 4.4 cm/s to the upper edge of the band"
     },
     "c16_share_max": {
       "kind": "value",
-      "value": 0.6133713653821843,
+      "value": 0.6460035044115501,
       "rtol": 1e-06
     },
     "c16_over_turb_52": {
@@ -957,13 +957,48 @@
     },
     "band_low": {
       "kind": "value",
-      "value": 0.10042955225372704,
+      "value": 0.11447434487584819,
       "rtol": 1e-06
     },
     "band_high": {
       "kind": "value",
-      "value": 0.1629704819232428,
+      "value": 0.18576144903177277,
       "rtol": 1e-06
+    },
+    "k1_phi_8": {
+      "kind": "value",
+      "value": 0.12876106900540132,
+      "rtol": 1e-05
+    },
+    "k1_phi_19": {
+      "kind": "value",
+      "value": 0.20118917032093958,
+      "rtol": 1e-05
+    },
+    "k1_phi_25": {
+      "kind": "value",
+      "value": 0.3400096978423879,
+      "rtol": 1e-05
+    },
+    "k1_phi_31": {
+      "kind": "value",
+      "value": 0.5150442760216053,
+      "rtol": 1e-05
+    },
+    "k1_phi_ay": {
+      "kind": "value",
+      "value": 0.08471330131373252,
+      "rtol": 1e-05
+    },
+    "read_k_radius_lvl_min": {
+      "kind": "value",
+      "value": 0.03745093043858272,
+      "rtol": 1e-05
+    },
+    "read_k_radius_lvl_max": {
+      "kind": "value",
+      "value": 0.15419605202127226,
+      "rtol": 1e-05
     },
     "flip_level_17": {
       "kind": "value",
@@ -992,12 +1027,12 @@
     },
     "flip_c1_edge": {
       "kind": "value",
-      "value": 1.0358726017078348,
+      "value": 1.0959525984608873,
       "rtol": 1e-05
     },
     "flip_c1_enters": {
       "kind": "value",
-      "value": 1.094135631515252,
+      "value": 1.1575861585705194,
       "rtol": 1e-05
     },
     "flip_half_shear_high": {
@@ -1007,7 +1042,7 @@
     },
     "flip_c2_leaves": {
       "kind": "value",
-      "value": 1.095567204805509,
+      "value": 1.1800858708456348,
       "rtol": 1e-05
     },
     "flip_c15_16": {
@@ -1022,26 +1057,17 @@
     }
   },
   "quoted": {
-    "c6_max": [
-      "2.04"
-    ],
-    "c6_min": [
-      "1.69"
+    "c2_dev_25": [
+      "4.5 %"
     ],
     "lvl_smallest_100": [
       "at least 2.39"
     ],
-    "lvl_min_110": [
-      "1.36"
-    ],
     "lvl_eps_one_25": [
       "1.16"
     ],
-    "wide_c_min": [
-      "1.16"
-    ],
-    "wide_c_max": [
-      "1.61"
+    "r0_pressure_ratio": [
+      "1.19"
     ]
   },
   "breaks": {
@@ -1110,7 +1136,9 @@
       "surface tension 71 dyn/cm",
       "half the shear constant",
       "collision cross-section 4 times larger (geometric)",
-      "buoyant cross-section 4 times larger"
+      "buoyant cross-section 4 times larger",
+      "mean volume of Fig. 13 times 0.88 for the band",
+      "mean volume of Fig. 13 times 1.12 for the band"
     ],
     "c16_over_turb_52": [
       "5.4 for the 5.3 of Eq. 13",
@@ -1313,41 +1341,6 @@
       "surface tension 71 dyn/cm",
       "half the hold-up"
     ],
-    "c14_inside": [
-      "wave number 1/r_e",
-      "dissipation rate 10 % higher",
-      "half the shear constant"
-    ],
-    "c14_touching": [
-      "wave number 1/r_e",
-      "dissipation rate 10 % higher"
-    ],
-    "c14_need_2_shear": [
-      "wave number 1/r_e",
-      "surface tension 71 dyn/cm",
-      "dissipation rate 10 % higher",
-      "half the shear constant"
-    ],
-    "c14_need_2_low": [
-      "wave number 1/r_e",
-      "surface tension 71 dyn/cm",
-      "dissipation rate 10 % higher",
-      "half the shear constant"
-    ],
-    "c14_need_2_high": [
-      "wave number 1/r_e",
-      "surface tension 71 dyn/cm",
-      "dissipation rate 10 % higher",
-      "half the shear constant"
-    ],
-    "c14_need_1_none": [
-      "surface tension 71 dyn/cm",
-      "dissipation rate 10 % higher"
-    ],
-    "c14_need_1_none_high": [
-      "surface tension 71 dyn/cm",
-      "dissipation rate 10 % higher"
-    ],
     "read_we_diameter": [
       "surface tension 71 dyn/cm"
     ],
@@ -1370,6 +1363,7 @@
       "surface tension 71 dyn/cm"
     ],
     "read_k_radius": [
+      "wave number 1/r_e",
       "surface tension 71 dyn/cm"
     ],
     "read_min_radius_c": [
@@ -1556,12 +1550,6 @@
       "coalescence curve read 0.002 too high",
       "dissipation rate 10 % higher"
     ],
-    "c6_corner_min": [
-      "surface tension 71 dyn/cm"
-    ],
-    "c6_corner_max": [
-      "surface tension 71 dyn/cm"
-    ],
     "c7_min": [
       "Eq. 22 without its 1/2",
       "film thickness 1e-3 cm in Eq. 18",
@@ -1685,6 +1673,94 @@
       "pair length in Eq. 20: mean radius",
       "dissipation rate 10 % higher"
     ],
+    "c9_drawn": [
+      "coalescence curve read 0.002 too high"
+    ],
+    "c9_model": [
+      "surface tension 71 dyn/cm",
+      "Eq. 22 without its 1/2",
+      "crossing computed at c = 1",
+      "film thickness 1e-3 cm in Eq. 18",
+      "pair length in Eq. 20: mean radius",
+      "dissipation rate 10 % higher"
+    ],
+    "c9_gap": [
+      "Eq. 22 without its 1/2",
+      "crossing computed at c = 1",
+      "film thickness 1e-3 cm in Eq. 18",
+      "dissipation rate 10 % higher"
+    ],
+    "c14_outside": [
+      "wave number 1/r_e",
+      "dissipation rate 10 % higher"
+    ],
+    "c14_edge_gap": [
+      "wave number 1/r_e",
+      "surface tension 71 dyn/cm",
+      "dissipation rate 10 % higher",
+      "half the shear constant",
+      "mean volume of Fig. 13 times 0.88 for the band",
+      "mean volume of Fig. 13 times 1.12 for the band"
+    ],
+    "c14_need_2_shear": [
+      "wave number 1/r_e",
+      "surface tension 71 dyn/cm",
+      "dissipation rate 10 % higher",
+      "half the shear constant"
+    ],
+    "c14_need_2_low": [
+      "wave number 1/r_e",
+      "surface tension 71 dyn/cm",
+      "dissipation rate 10 % higher",
+      "half the shear constant"
+    ],
+    "c14_need_2_high": [
+      "wave number 1/r_e",
+      "surface tension 71 dyn/cm",
+      "dissipation rate 10 % higher",
+      "half the shear constant"
+    ],
+    "c14_need_1_none": [
+      "surface tension 71 dyn/cm",
+      "dissipation rate 10 % higher"
+    ],
+    "c14_need_1_none_high": [
+      "surface tension 71 dyn/cm",
+      "dissipation rate 10 % higher"
+    ],
+    "k1_phi_8": [
+      "surface tension 71 dyn/cm",
+      "dissipation rate 10 % higher"
+    ],
+    "k1_phi_19": [
+      "surface tension 71 dyn/cm",
+      "dissipation rate 10 % higher"
+    ],
+    "k1_phi_25": [
+      "surface tension 71 dyn/cm",
+      "dissipation rate 10 % higher"
+    ],
+    "k1_phi_31": [
+      "surface tension 71 dyn/cm",
+      "dissipation rate 10 % higher"
+    ],
+    "k1_phi_ay": [
+      "surface tension 71 dyn/cm"
+    ],
+    "read_k_radius_lvl_min": [
+      "wave number 1/r_e",
+      "surface tension 71 dyn/cm"
+    ],
+    "read_k_radius_lvl_max": [
+      "wave number 1/r_e",
+      "surface tension 71 dyn/cm"
+    ],
+    "c6_corner_min": [
+      "surface tension 71 dyn/cm"
+    ],
+    "c6_corner_max": [
+      "surface tension 71 dyn/cm"
+    ],
     "c8_min": [
       "contact length r/4"
     ],
@@ -1702,23 +1778,6 @@
     ],
     "c8_eps_10ms": [
       "contact length r/4",
-      "dissipation rate 10 % higher"
-    ],
-    "c9_drawn": [
-      "coalescence curve read 0.002 too high"
-    ],
-    "c9_model": [
-      "surface tension 71 dyn/cm",
-      "Eq. 22 without its 1/2",
-      "crossing computed at c = 1",
-      "film thickness 1e-3 cm in Eq. 18",
-      "pair length in Eq. 20: mean radius",
-      "dissipation rate 10 % higher"
-    ],
-    "c9_gap": [
-      "Eq. 22 without its 1/2",
-      "crossing computed at c = 1",
-      "film thickness 1e-3 cm in Eq. 18",
       "dissipation rate 10 % higher"
     ],
     "c15_110_44": [
@@ -1742,7 +1801,8 @@
       "film thickness 1e-3 cm in Eq. 18"
     ],
     "x8_inside": [
-      "sensitivity: classes to 0.24, not 0.16 cm3"
+      "film thickness 1e-3 cm in Eq. 18",
+      "mean volume of Fig. 13 times 0.88 for the band"
     ],
     "x8_r_44": [
       "surface tension 71 dyn/cm",
@@ -1791,11 +1851,11 @@
       "surface tension 71 dyn/cm"
     ],
     "band_high_fig": [
-      "bottom volume at 5.24 cm/s read as 0.038 cm3",
-      "bottom volume at 5.24 cm/s read as 0.044 cm3"
+      "mean volume of Fig. 13 times 0.88 for the band",
+      "mean volume of Fig. 13 times 1.12 for the band"
     ],
     "band_fig_fits": [
-      "bottom volume at 5.24 cm/s read as 0.044 cm3"
+      "mean volume of Fig. 13 times 0.88 for the band"
     ],
     "fig8_gap_min": [
       "surface tension 71 dyn/cm"
@@ -1816,13 +1876,13 @@
       "surface tension 71 dyn/cm"
     ],
     "band_low": [
-      "bottom volume at 5.24 cm/s read as 0.038 cm3",
-      "bottom volume at 5.24 cm/s read as 0.044 cm3"
+      "mean volume of Fig. 13 times 0.88 for the band",
+      "mean volume of Fig. 13 times 1.12 for the band"
     ],
     "band_high": [
       "surface tension 71 dyn/cm",
-      "bottom volume at 5.24 cm/s read as 0.038 cm3",
-      "bottom volume at 5.24 cm/s read as 0.044 cm3"
+      "mean volume of Fig. 13 times 0.88 for the band",
+      "mean volume of Fig. 13 times 1.12 for the band"
     ],
     "flip_level_17": [
       "surface tension 71 dyn/cm"
@@ -1840,16 +1900,22 @@
       "surface tension 71 dyn/cm"
     ],
     "flip_c1_edge": [
-      "surface tension 71 dyn/cm"
+      "surface tension 71 dyn/cm",
+      "mean volume of Fig. 13 times 0.88 for the band",
+      "mean volume of Fig. 13 times 1.12 for the band"
     ],
     "flip_c1_enters": [
-      "surface tension 71 dyn/cm"
+      "surface tension 71 dyn/cm",
+      "mean volume of Fig. 13 times 0.88 for the band",
+      "mean volume of Fig. 13 times 1.12 for the band"
     ],
     "flip_half_shear_high": [
       "surface tension 71 dyn/cm"
     ],
     "flip_c2_leaves": [
-      "surface tension 71 dyn/cm"
+      "surface tension 71 dyn/cm",
+      "mean volume of Fig. 13 times 0.88 for the band",
+      "mean volume of Fig. 13 times 1.12 for the band"
     ],
     "flip_c15_16": [
       "surface tension 71 dyn/cm"
@@ -1915,10 +1981,169 @@
     "recorded": 41
   },
   "rows_nan": {
+    "lvl_min_100": [
+      "wave number 1/r_e"
+    ],
+    "lvl_smallest_100": [
+      "wave number 1/r_e"
+    ],
+    "lvl_min_110": [
+      "wave number 1/r_e"
+    ],
+    "lvl_eps_one_25": [
+      "wave number 1/r_e"
+    ],
+    "lvl_eps_one_20": [
+      "wave number 1/r_e"
+    ],
+    "wide_dev1_worst": [
+      "wave number 1/r_e"
+    ],
+    "wide_dev1_harm": [
+      "wave number 1/r_e"
+    ],
+    "wide_dev1_mean": [
+      "wave number 1/r_e"
+    ],
+    "wide_dev1_max": [
+      "wave number 1/r_e"
+    ],
+    "wide_c_min": [
+      "wave number 1/r_e"
+    ],
+    "wide_c_max": [
+      "wave number 1/r_e"
+    ],
+    "larger_eps_min": [
+      "wave number 1/r_e"
+    ],
+    "larger_eps_max": [
+      "wave number 1/r_e"
+    ],
+    "c6_eps3_min": [
+      "wave number 1/r_e"
+    ],
+    "c6_eps3_max": [
+      "wave number 1/r_e"
+    ],
+    "drop_dev1_min": [
+      "wave number 1/r_e"
+    ],
+    "drop_dev1_max": [
+      "wave number 1/r_e"
+    ],
+    "drop_c_min": [
+      "wave number 1/r_e"
+    ],
+    "drop_c_max": [
+      "wave number 1/r_e"
+    ],
+    "c5_min": [
+      "wave number 1/r_e"
+    ],
+    "c5_eps_min": [
+      "wave number 1/r_e"
+    ],
+    "c6_min": [
+      "wave number 1/r_e"
+    ],
+    "c6_max": [
+      "wave number 1/r_e"
+    ],
+    "c6_eps_min": [
+      "wave number 1/r_e"
+    ],
+    "c6_eps_max": [
+      "wave number 1/r_e"
+    ],
+    "c6_harm": [
+      "wave number 1/r_e"
+    ],
+    "c6_harm_dev": [
+      "wave number 1/r_e"
+    ],
+    "c6_mean_dev": [
+      "wave number 1/r_e"
+    ],
+    "c7_min": [
+      "wave number 1/r_e"
+    ],
+    "c7_max": [
+      "wave number 1/r_e"
+    ],
+    "c7_harm": [
+      "wave number 1/r_e"
+    ],
+    "c7_radius_max": [
+      "wave number 1/r_e"
+    ],
+    "r2_dev_0.09375": [
+      "wave number 1/r_e"
+    ],
+    "r2_dev_0.75": [
+      "wave number 1/r_e"
+    ],
+    "r2_dev_1": [
+      "wave number 1/r_e"
+    ],
+    "r2_dev_1.5": [
+      "wave number 1/r_e"
+    ],
+    "r2_dev_2": [
+      "wave number 1/r_e"
+    ],
+    "r2_dev_2.5": [
+      "wave number 1/r_e"
+    ],
+    "r2_level_1": [
+      "wave number 1/r_e"
+    ],
+    "r2_level_2": [
+      "wave number 1/r_e"
+    ],
+    "readA_dev_mean": [
+      "wave number 1/r_e"
+    ],
+    "readB_factor": [
+      "wave number 1/r_e"
+    ],
+    "readB_dev": [
+      "wave number 1/r_e"
+    ],
+    "readB_dev_mean": [
+      "wave number 1/r_e"
+    ],
+    "readB_level": [
+      "wave number 1/r_e"
+    ],
+    "c9_drawn": [
+      "wave number 1/r_e"
+    ],
+    "c9_model": [
+      "wave number 1/r_e"
+    ],
+    "c9_gap": [
+      "wave number 1/r_e"
+    ],
     "c14_need_1_none": [
       "wave number 1/r_e"
     ],
     "c14_need_1_none_high": [
+      "wave number 1/r_e"
+    ],
+    "k1_phi_8": [
+      "wave number 1/r_e"
+    ],
+    "k1_phi_19": [
+      "wave number 1/r_e"
+    ],
+    "k1_phi_25": [
+      "wave number 1/r_e"
+    ],
+    "k1_phi_31": [
+      "wave number 1/r_e"
+    ],
+    "k1_phi_ay": [
       "wave number 1/r_e"
     ]
   }

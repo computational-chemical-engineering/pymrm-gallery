@@ -23,7 +23,7 @@ reference:
   note: >
     Read from the page images (journal page = PDF page + 1484): Eqs. 1-6 (p. 1486), Eqs. 7-13 (p. 1487),
     Eqs. 14-21 (p. 1488), Eqs. 22-26 (p. 1489), Eqs. 27-33 (p. 1490), Figs. 1 and 2 (p. 1491), Eq. 35
-    (p. 1492), Eq. 36 and Figs. 5-7 (p. 1493), Fig. 8 and the mean radii (p. 1494), Figs. 12 and 14 and B
+    (p. 1492), Eq. 36 and Figs. 5-7 (p. 1493), Fig. 8 and the mean radii (p. 1494), Figs. 12 to 14 and B
     (p. 1495), Eq. A5 (p. 1499). The closed form for the drainage with attraction, the class scheme and
     the fits are the page's own. No PDF and no page image is stored in the repository.
 
@@ -61,6 +61,7 @@ datasets:
   - prince1990-fig8.csv
   - prince1990-figs5-6-7.csv
   - prince1990-zero-salt.csv
+  - prince1990-fig13.csv
   - check_values.csv
 
 validation:
@@ -75,18 +76,19 @@ adds: >
   steady quadratic balance, checks.check_jacobian, checks.find_roots and checks.observed_orders.
 
 agreement: >
-  With the reconstructed kernel, equal class numbers and one fitted scale, the break-up calculation matches
-  seven of the eight drawn nodes of Fig. 1 within the chosen tolerance. With that scale and Eq. 6 as printed, the
-  computed coalescence rates exceed the drawn values at every node for the closures, length rules and partner
-  ranges tested. The factor on the ratio of drainage to contact time that would remove this
-  depends on the bubble sizes that take part, which the paper does not print, and the printed mean radii do
-  not decide it. The values are printed on the page and checked by CI.
+  With equal numbers of bubbles, an eddy wave number of one over the eddy diameter and the dissipation rate of
+  Eq. 6, the break-up calculation matches seven of the eight drawn nodes of Fig. 1 within the chosen tolerance
+  after one fitted scale. With that scale and the film thicknesses of p. 1488, the computed coalescence rate is
+  more than twice the drawn rate at every node, for the length rules and partner ranges tested. The excess
+  depends on these inputs, and Fig. 1 alone does not show which one differs; the printed mean radii alone do not
+  decide the factor on the ratio of drainage to contact time. The values are printed on the page and checked by CI.
 
 caveats: >
-  The paper prints no gas hold-up, no water properties, no class fractions for Fig. 1, no largest
-  bubble for its sums or its simulation and no value of the length in the contact time. Water properties
-  and the size ranges are CHOSEN; the hold-up is taken from the correlation of
-  Akita and Yoshida (1973), used for a column size they did not test. Verdicts on the figures rest on
-  digitised points. The dissipation rate matters: a rate above Eq. 6 brings the
-  computed coalescence curve closer to the drawn one.
-  Salt solutions are not modelled.
+  The paper prints no gas hold-up, no water properties, no class fractions for Fig. 1 (so its Eq. 34 for the
+  class numbers cannot be used), no largest bubble for its sums or its simulation and no rule for the contact
+  length of two unequal bubbles. Water properties and the size ranges are CHOSEN; the hold-up is taken from the
+  correlation of Akita and Yoshida (1973), used for a column size they did not test. The eddy wave number is taken
+  as one over the eddy diameter; with one over the eddy radius the computed coalescence rate would lie far below
+  the drawn one. Verdicts on the figures rest on digitised points. The dissipation rate matters: a rate above
+  Eq. 6 (the gas rate at the pressure of the column base, as the Notation says, gives a higher one) brings the
+  computed coalescence curve closer to the drawn one. Salt solutions are not modelled.
