@@ -103,7 +103,7 @@ say = lambda text: display(Markdown(text))    # prose whose numbers are written 
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# Everything is printed in Table 1 (p. 1334) and in Tables S1 and S2, except the wall temperature, read from Fig. 2, and three things marked CHOSEN below. The conductivity was measured on a hot plate (thesis, p. 74). The heat capacity of the sorbent was fitted by the authors to a run with inert gas, not to the run studied here, and the isotherms come from separate measurements: nothing in this page is fitted to run M3.
+# Everything is printed in Table 1 (p. 1334) and in Tables S1 and S2, except the wall temperature, read from Fig. 2, and three things marked CHOSEN below. The conductivity was measured on a hot plate (thesis, p. 74). The heat capacity of the sorbent was fitted by the authors to a run with inert gas, not to the run studied here, and the isotherms of water and of CO2 on dry sorbent were fitted by the authors to earlier measurements by Gebald et al. (2014), cited here from the supporting information (pp. S2 and S3): nothing in this page is fitted to run M3.
 
 # %%
 BASE = M.Case()              # run M3, all values from Table 1 of the paper
@@ -113,7 +113,7 @@ print(f"loading gas: water {BASE.p_w0:g} mbar, CO2 {BASE.p_c0:g} mbar -> {float(
       f"{float(S.co2(BASE.T0, BASE.p_w0, BASE.p_c0)):.2f} mol/kg CO2")
 print(f"sorbent: {S.rho_s:g} kg/m3, {S.c_s:g} J/kg/K, conductivity {1e3 * S.k:g} mW/m/K; heats of adsorption {S.dh_w / 1e3:g} (water) and {S.dh_c / 1e3:g} (CO2) kJ/mol")
 print(f"diffusivity {1e4 * BASE.D0:g} cm2/s at 310 K and ambient pressure")
-say(f"""**CHOSEN by the page.** (1) The vapour pressure of water: the paper prints no formula; Wagner and Pruss (1993) is used. (2) The start at a water pressure of {BASE.p_w0:g} mbar, as in Table 1; the humidity of 58.3 % in the text gives {M.humid(0.583):.2f} mbar. (3) "Start of the standstill" is the moment at which the air in the middle is down to 1 % of the pump pressure. The end of the standstill, in run M3 (measured and modelled) and in the runs of R3 with another wall, width or conductivity, is the moment at which the middle passes 43 °C. Molar masses are standard values.
+say(f"""**CHOSEN by the page.** (1) The vapour pressure of water: the paper prints no formula; the page uses the formula of Wagner and Pruss (1993) in its commonly quoted form, without having consulted that paper. (2) The start at a water pressure of {BASE.p_w0:g} mbar, as in Table 1; the humidity of 58.3 % in the text gives {M.humid(0.583):.2f} mbar. (3) "Start of the standstill" is the moment at which the air in the middle is down to 1 % of the pump pressure. The end of the standstill, in run M3 (measured and modelled) and in the runs of R3 with another wall, width or conductivity, is the moment at which the middle passes 43 °C. Molar masses are standard values.
 
 The CO2 isotherm was measured up to 70 °C and extrapolated by the authors to about 90 °C (supporting information, p. S3); its humidity factor rests on loadings at 23 °C (Table S3).
 
@@ -383,7 +383,7 @@ for rh, c in ((0.4, "C1"), (0.583, "C0"), (0.8, "C2")):
     ax.plot([25, 62, 100], [M.air_out(R["air", (p, rh, 20.0)])[1] for p in (25.0, 62.0, 100.0)], c + "o", label=f"model, {100 * rh:g} %")
 ax.plot(p_, [M.boiling_point(p) - M.ZERO_C for p in p_], "0.55", ls=":", label="boiling point of water")
 ax.errorbar([62], [0.5 * (B["c6_low"] + B["c6_high"])], yerr=[0.5 * (B["c6_high"] - B["c6_low"]) + 0.4], fmt="ks", ms=5, capsize=3, label="measured, 58.3 %, 10 to 32 min (spread and 0.4 K)")
-ax.set(xlabel="pressure in the bed (mbar)", ylabel="temperature of the standstill (°C)", title="The temperature of the standstill follows the pressure and the humidity (loaded at 20 °C)")
+ax.set(xlabel="pressure in the bed (mbar)", ylabel="temperature of the standstill (°C)", title="In the model the standstill follows the pressure and the humidity (loaded at 20 °C)")
 ax.legend(fontsize=7.5, ncol=2)
 plt.show()
 
@@ -426,7 +426,7 @@ The two forms differ by a flux of the gas as a whole: $D\,\nabla(c\,y_i) = D\,c\
 
 **It does not touch the message.** The level at 7 min is {R['density', 1.0].at('T_C', 7):.2f} °C in one form and {R['fraction', 1.0].at('T_C', 7):.2f} °C in the other. With mole fractions the curves for half, once and twice $D_0$ pass 80 °C within {B['c8_fraction']:.2f} min, which supports the authors' statement that the exact value of $D_0$ matters little; with the printed law they are {B['c8_density']:.1f} min apart.
 
-**What the vapour is worth.** With diffusion the middle is warm early but passes 80 °C {B['c9_delay_fraction']:.1f} min (mole fractions) to {B['c9_delay_density']:.1f} min (printed law) *later* than without, which Fig. S7 draws too: the early warmth is no gain. Up to 80 °C the centre takes the same conducted heat with and without diffusion ({B['c9_cond_80']:.1f} MJ per m³ of bed), since what the uptake released is taken back when the water leaves; but with diffusion that heat arrives later, {B['c9_cond_30']:.1f} against {B['c9_cond_30_zero']:.1f} MJ/m³ by 30 min. So diffusion "strongly" controls the heat transfer (p. 1335), as the authors write: at 7 min the middle is at {R['M3'].at('T_C', 7):.0f} °C with it and {R['D zero'].at('T_C', 7):.0f} °C without, but the gain turns into a delay. In return {100 * B['c9_co2_fraction']:.1f} % (mole fractions) or {100 * B['c9_co2_density']:.1f} % (printed law) more CO2 has left after 150 min, and the air is purged within minutes.""")
+**What the vapour is worth.** With diffusion the middle is warm early but passes 80 °C {B['c9_delay_fraction']:.1f} min (mole fractions) to {B['c9_delay_density']:.1f} min (printed law) *later* than without, which Fig. S7 draws too: the early warmth is no gain. Up to 80 °C the centre takes the same conducted heat with and without diffusion ({B['c9_cond_80']:.1f} MJ per m³ of bed), since what the uptake released is taken back when the water leaves; but with diffusion that heat arrives later, {B['c9_cond_30']:.1f} against {B['c9_cond_30_zero']:.1f} MJ/m³ by 30 min (in the centre cell of this grid, whose size sets the first number). So diffusion "strongly" controls the heat transfer (p. 1335), as the authors write: at 7 min the middle is at {R['M3'].at('T_C', 7):.0f} °C with it and {R['D zero'].at('T_C', 7):.0f} °C without, but the gain turns into a delay. In return {100 * B['c9_co2_fraction']:.1f} % (mole fractions) or {100 * B['c9_co2_density']:.1f} % (printed law) more CO2 has left after 150 min, and the air is purged within minutes.""")
 
 # %% [markdown]
 # ### R5. The waiting time
@@ -437,7 +437,7 @@ The two forms differ by a flux of the gas as a whole: $D\,\nabla(c\,y_i) = D\,c\
 print("side (mm)   thesis, Fig. 5-26 (min)   this page (min)")
 for w, t in zip(W_MM, W_T95):
     print(f"{w:>8.0f}{t:>18.1f}{B[f'c10_t{w:.0f}']:>22.1f}")
-say(f"""The largest difference is {B['c10_gap']:.1f} min. From 18 to 72 mm the time grows {B['c10_t72'] / B['c10_t18']:.1f} times, not 16 times: the wall itself needs 10 to 20 min to get hot. Only for a wall that is hot at once does the time go with the square of the width; that is an identity of the equations, and a ratio of 4 comes back to better than 1e-9. The model lets CO2 leave the sorbent at once, which the authors justify by heating times "in the order of hours" (p. 1333); the narrowest beds are outside that.""")
+say(f"""The largest difference is {B['c10_gap']:.1f} min. From 18 to 72 mm the time grows {B['c10_t72'] / B['c10_t18']:.1f} times, not 16 times: the wall itself needs 10 to 20 min to get hot. With the same wall curve for every width, the time goes with the square of the width only if the wall is hot at once: an identity of the equations, so that with such a wall the middle of the 72 mm bed reaches 80 °C after 4 times the time of the 36 mm bed. The model lets CO2 leave the sorbent at once, which the authors justify by heating times "in the order of hours" (p. 1333); the narrowest beds are outside that.""")
 
 # %% [markdown]
 # ## Validation
@@ -589,7 +589,7 @@ print(f"run time (here {time.time() - T_START:.0f} s, of which runs {T_RUNS:.0f}
 # %% [markdown]
 # **What the page does not claim.** That other sorbents stand still at 42 °C. That the temperature of the standstill of this sorbent is measured at any other pressure or humidity than those of run M3. That the waiting times of the model are right: in the one run they are not, and the page does not establish why (the authors' presumption is quoted in R1). That vapour does no good: more CO2 leaves with it. Anything about cost or ageing. Figs. 3(b), 4(b) (but for its peak in R2), S6 and S8 to S10 show the same run and are not scored; Fig. 5 gives no temperature.
 #
-# **Sources read.** The article and its supporting information in full; of the thesis, pages 15, 16, 38, 39, 43, 44, 62, 74, 86, 87, 94, 100, 107, 120 and 121. The text of the whole thesis was searched for "plateau", "stagnation", "standstill" and "flatten": none of the passages calculates that temperature.
+# **Sources read.** The article and its supporting information in full; of the thesis, pages 15, 16, 38, 39, 43, 44, 62, 74, 86, 87, 94, 100, 107, 120 and 121. The text of the whole thesis was searched for "plateau", "stagnation", "standstill" and "flatten": none of the passages calculates that temperature. Not consulted: Gebald et al. (2014), Environ. Sci. Technol. 48, 2497-2504, and Wagner and Pruss (1993).
 
 # %% [markdown]
 # ## What pymrm adds

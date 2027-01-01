@@ -38,6 +38,10 @@ origin_not_consulted:
     year: 1993
     container: "Journal of Physical and Chemical Reference Data 22, 783-787"
     note: "Vapour pressure of water, CHOSEN; the formula as commonly used, checked against an independent implementation."
+  - authors: ["Gebald, C.", "Wurzbacher, J. A.", "Borgschulte, A.", "Zimmermann, T.", "Steinfeld, A."]
+    year: 2014
+    container: "Environmental Science & Technology 48, 2497-2504"
+    note: "Measurements behind the isotherms; the fitted constants are read from Tables S1 and S2 of the supporting information."
 
 pymrm_min_version: "3.4.1"
 runtime_seconds: 228
