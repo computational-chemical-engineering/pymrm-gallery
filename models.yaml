@@ -10108,7 +10108,7 @@ models:
       it reaches a large audience outside classical reaction engineering.
       Figure 2 contains no measurements - every curve is the authors' own
       simulation - so this is a reference-solution page, not an experimental one.
-    related: [J3.3, J3.5, D1.4, J1.5, J3.10, J3.11, J3.48, J3.32, J3.20, J3.50]
+    related: [J3.3, J3.5, D1.4, J1.5, J3.10, J3.11, J3.48, J3.32, J3.20, J3.50, J3.37]
 
   - id: J3.1
     slug: butler-volmer-tafel
@@ -10463,7 +10463,7 @@ models:
       Chen et al. credit the model to Newman and his collaborators: Newman and Tiedemann (1975), Doyle, Fuller and
       Newman (1993) and Fuller, Doyle and Newman (1994), their refs. 16, 8 and 9, not consulted.
     data: {tier: 2, method: table, status: complete}
-    related: [J3.4, J3.5, J3.1, D1.4, J1.7, J3.10, J3.48, J3.19, J3.20, J3.50]
+    related: [J3.4, J3.5, J3.1, D1.4, J1.7, J3.10, J3.48, J3.19, J3.20, J3.50, J3.37]
 
   - id: J3.18
     slug: sei-growth-capacity-fade
@@ -10730,7 +10730,7 @@ models:
       - {authors: ["Fabre, S. D.", "Guy-Bouyssou, D.", "Bouillon, P.", "Le Cras, F.", "Delacourt, C."], year: 2012, container: "Journal of The Electrochemical Society 159(2) A104-A115", doi: 10.1149/2.041202jes}
       - {authors: ["Kazemi, N.", "Danilov, D. L.", "Haverkate, L.", "Dudney, N. J.", "Unnikrishnan, S.", "Notten, P. H. L."], year: 2019, container: "Solid State Ionics 334, 111-116", doi: 10.1016/j.ssi.2019.02.003}
     data: {tier: 4, method: digitised, status: partial, note: "Figs. 3, 8, 11 and 12 taken from the vector paths; Table II as printed."}
-    related: [J3.4, J3.5, J3.17, J3.1]
+    related: [J3.4, J3.5, J3.17, J3.1, J3.37]
 
   - id: J3.37
     slug: kumaresan-lithium-sulfur-cell
@@ -10741,7 +10741,8 @@ models:
       precipitation and, closely, the printed maximum of the supersaturation, and which solid volume the published curves
       correspond to from the voltage dip on.
     section: J
-    status: planned
+    status: published
+    page: pages/J3.37-kumaresan-lithium-sulfur-cell/
     tier: T2
     priority: P2
     structures: [S4, S10, S7]
@@ -10798,7 +10799,7 @@ models:
     note: >
       The electrode equations are cited in the paper, not printed; the page uses the forms of J3.4. Temperature,
       separator porosity and salt activity are not printed and are chosen by the page.
-    related: [J3.5, J3.4, J3.17, J3.18, B3.1]
+    related: [J3.5, J3.4, J3.17, J3.18, B3.1, J3.37]
 
   - id: J3.32
     slug: biesheuvel-bazant-capacitive-charging

@@ -3,7 +3,7 @@
 - **Structures:** `S4` (transient transport), `S10` (algebraic charge balance), `S7` (separator and cathode, liquid and solids)
 - **Reference:** K. Kumaresan, Y. Mikhaylik and R. E. White, J. Electrochem. Soc. 155(8), A576-A582 (2008), doi `10.1149/1.2937304`. Also read for the comparison of constants: M. Ghaznavi, PhD thesis, University of Waterloo (2015), and T. Zhang et al., Phys. Chem. Chem. Phys. 17, 22581-22586 (2015), manuscript. Not read: Ghaznavi and Chen, parts I to III; Marinescu et al. (2016), doi `10.1039/C5CP05755H`.
 - **Data:** points of the simulated curves of Figs. 3 to 7, DIGITISED (tier 4); check values from other scripts. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
