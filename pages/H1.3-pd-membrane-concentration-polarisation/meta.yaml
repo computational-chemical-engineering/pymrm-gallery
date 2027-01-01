@@ -47,8 +47,9 @@ adds: >
   scalar roots (find_roots too) and a scipy ODE.
 
 agreement: >
-  At the test condition (2-D depletion 5.677 <!-- claim: r1_depl_pct --> %, chosen inside the
-  paper's "(4–7%)", p. 623), the exact-film module with Eq. (9)'s averaged coefficient recovers
+  At the test condition (H2:N2 50:50, permeate at 5 % of the feed pressure, inlet CPC of the
+  averaged film 0.70788 <!-- claim: r5_cpc_exact -->, 2-D depletion 5.677 <!-- claim: r1_depl_pct --> %,
+  chosen inside the paper's "(4–7%)", p. 623), the exact-film module with Eq. (9)'s averaged coefficient recovers
   0.10802 <!-- claim: r1_rec_1d --> against 0.10744 <!-- claim: r1_rec_2d --> from the 2-D
   solve, but its outlet CPC, taken at the 2-D cup mean, is
   0.72028 <!-- claim: r1_cpc_avg_film --> against 0.80081 <!-- claim: r1_cpc_2d -->; a local

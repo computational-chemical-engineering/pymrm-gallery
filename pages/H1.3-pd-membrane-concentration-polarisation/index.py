@@ -18,7 +18,7 @@
 # date: 2026-11-27
 # ---
 #
-# # Caravella, Barbieri and Drioli (2009): concentration polarisation along a laminar Pd-membrane tube
+# # Caravella, Barbieri and Drioli (2009): concentration polarisation in Pd membranes, and a film with a length-averaged coefficient tested against a laminar tube
 #
 # **Catalog ID:** `H1.3` · **Structures:** `S6` (2-D steady, marched along the tube) · **Tier:** T1
 #
@@ -26,15 +26,17 @@
 # the bulk: concentration polarisation. Caravella, Barbieri and Drioli (2009) calculate the
 # fraction of the driving force that is lost in this way (CPC, their Eq. 13) from a gas film
 # with a Sherwood correlation, which for laminar flow is, read with the module length, an
-# average over the tube. This page tests such a film against a resolved 2-D laminar tube of
-# its own, with developed flow and without axial diffusion. **For a feed of equal parts hydrogen and nitrogen and a hydrogen partial-pressure depletion
-# of 5.7 % along the tube, the exact film solution (nitrogen stagnant) with this average gives
-# the hydrogen recovery of the whole tube 0.53 % high, but understates the polarisation at the
-# outlet (CPC 0.72 against 0.80). With the film relation as the paper prints it (Eq. 1 with
-# Eq. 7) the recovery is far too low (-31 %) and the outlet CPC nearly right, the latter only
-# near this composition: with 80 % hydrogen in the feed it is 0.14 too high.** This is
-# no verdict on the maps of the paper, which are for higher Re, nor on its one laminar case,
-# where by the page's estimate the flow is not developed.
+# average over the tube; this page tests such a film against a resolved 2-D laminar tube of its
+# own, with developed flow and without axial diffusion. **The test has a feed of equal parts
+# hydrogen and nitrogen, a permeate at 5 % of the feed pressure, strong polarisation (CPC 0.71
+# at the inlet, by the exact film with this average) and a hydrogen partial-pressure depletion
+# of 5.7 % along the tube. There the exact film solution (nitrogen stagnant) gives the hydrogen
+# recovery of the whole tube 0.53 % high, but understates the polarisation at the outlet (CPC
+# 0.72 against 0.80). With the film relation as the paper prints it (Eq. 1 with Eq. 7) the
+# recovery is far too low (-31 %) and the outlet CPC nearly right, the latter only near this
+# composition: with 80 % hydrogen in the feed, at the same flow, membrane and pressures, it is
+# 0.14 too high.** This is no verdict on the maps of the paper, which are for higher Re, nor on
+# its one laminar case, where by the page's estimate the flow is not developed.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -107,8 +109,8 @@ def say(text, **v):
 # flux and the permeances (Figs. 3 and 9).
 #
 # The paper computes CPC from the film model at "a generic point of the tube-in-tube
-# membrane purifier" (p. 615), with the Sherwood correlations of Eq. (9). Of its maps, at Re
-# of about 2100 to 8000 (Table 4), it says that "the results are valid in every position of
+# membrane purifier" (p. 615), with the Sherwood correlations of Eq. (9). In its section on
+# the maps, at Re of about 2100 to 8000 (Table 4), it says of its CPC calculations that "the results are valid in every position of
 # the separation equipment", given the bulk driving forces, the membrane permeance and the
 # flow there (p. 618); above Re 2100 Eq. (9) contains no length. Its one laminar case is the
 # validation against Peters et al. (Re about 115, Table 5, Fig. 10): there the authors note an
@@ -125,8 +127,8 @@ def say(text, **v):
 # the page's own extension: a 2-D laminar tube with radial diffusion, the suction of the
 # permeating hydrogen and the nonlinear Sieverts wall flux, marched along the module.
 # Resolved models of this polarisation exist: for systems with Pd-based membranes the paper
-# names its refs. [14] and [15] (p. 614), [14] is a two-dimensional reactor model, and its
-# ref. [26] is a computational fluid dynamics study of H2/CO separation membranes; this page's model is kept as simple as the film
+# names its refs. [14] and [15] as "complex 3D" models (p. 614; [14] is a two-dimensional
+# reactor model), and its ref. [26] is a computational fluid dynamics study of H2/CO separation membranes; this page's model is kept as simple as the film
 # it tests. The catalogue also cites a later paper (Int. J.
 # Hydrogen Energy, 2015); it is not available to this page, and nothing here comes from it.
 # The siblings cover the rest: `H1.1` the Sieverts closure and
@@ -1071,10 +1073,13 @@ say("Numerical uncertainty of the finding: the Richardson error estimates of the
 # - `model.film_cpc` and `film_module` use the exact film; `kind="printed_eq7"` gives the
 #   paper's Eq. (1) with Eq. (7). The module is the page's, the paper solves none. For a local
 #   CPC in developed laminar flow use a local coefficient: the local Lévêque value, or
-#   $Sh_\infty$ where that is larger; in trials with the page's model expect an outlet CPC that is up to a few hundredths too high, most at low $Da$ or a hydrogen-rich feed. The page did not test a local coefficient for a flow
+#   $Sh_\infty$ where that is larger; in trials ($\theta$ 0.01 to 0.15, $Da$ 0.5 to 100, $Gz$ 5 to 5000) this gave an
+#   outlet CPC that was at most about 0.07 too high for feeds of 20 to 80 % hydrogen and about
+#   0.15 too high in the worst case at 98 %. The page did not test a local coefficient for a flow
 #   that is still developing.
 # - The page says nothing about the turbulent branch of Eq. (9), the six-component model,
-#   the surface steps, or conditions outside 400 °C and the Table 5 pressures; other H2:N2 feeds than 50:50 were tried only in R1.
+#   the surface steps, or conditions outside 400 °C and the Table 5 pressures; other H2:N2 feeds than
+#   50:50 were tried only in R1 and in the trials of the local coefficient above.
 # - Related pages: `H1.1` (Sieverts permeation), `H1.4` (membrane reactor), `H1.7`,
 #   `A2.6`, `A2.3` (dispersion).
 

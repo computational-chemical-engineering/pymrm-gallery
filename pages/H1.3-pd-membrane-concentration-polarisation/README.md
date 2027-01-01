@@ -1,4 +1,4 @@
-# H1.3: Caravella, Barbieri and Drioli (2009), concentration polarisation along a laminar Pd-membrane tube
+# H1.3: Caravella, Barbieri and Drioli (2009): concentration polarisation in Pd membranes, and a film with a length-averaged coefficient tested against a laminar tube
 
 A. Caravella, G. Barbieri and E. Drioli, "Concentration polarization analysis in
 self-supported Pd-based membranes", *Sep. Purif. Technol.* **66**, 613-624 (2009),
@@ -8,24 +8,21 @@ A Pd membrane lets only hydrogen through, so the gas at the wall is poorer in hy
 the bulk: concentration polarisation. Caravella, Barbieri and Drioli (2009) calculate the
 fraction of the driving force that is lost in this way (CPC, their Eq. 13) from a gas film
 with a Sherwood correlation, which for laminar flow is, read with the module length, an
-average over the tube. This page tests such a film against a resolved 2-D laminar tube of
-its own, with developed flow and without axial diffusion. **For a feed of equal parts hydrogen and nitrogen and a hydrogen partial-pressure depletion of 5.7 <!-- claim: r1_depl_pct --> % along the tube, the exact film solution (nitrogen stagnant) with this average gives the hydrogen
-recovery of the whole tube 0.53 <!-- claim: r1_rec_gap_pct --> % high, but understates the polarisation at the outlet (CPC
-0.72 <!-- claim: r1_cpc_avg_film --> against 0.80 <!-- claim: r1_cpc_2d -->). With the film relation as the paper prints it (Eq. 1 with Eq. 7) the recovery is
-far too low (-31 <!-- claim: r1_rec_pr_gap_pct --> %) and the outlet CPC nearly right, the latter only near this composition: with 80 % hydrogen in the feed it is
-0.14 <!-- claim: r1_cpc_pr_gap_xin08_abs --> too high.** This is
-no verdict on the maps of the paper, which are for higher Re, nor on its one laminar case,
-where by the page's estimate the flow is not developed.
+average over the tube; this page tests such a film against a resolved 2-D laminar tube of its own, with developed flow and without axial diffusion.
+**The test has a feed of equal parts hydrogen and nitrogen, a permeate at 5 % of the feed pressure, strong polarisation (CPC 0.71 <!-- claim: r5_cpc_exact --> at the inlet, by the exact film with this average) and a hydrogen partial-pressure depletion of 5.7 <!-- claim: r1_depl_pct --> % along the tube.
+There the exact film solution (nitrogen stagnant) gives the hydrogen recovery of the whole tube 0.53 <!-- claim: r1_rec_gap_pct --> % high, but understates the polarisation at the outlet (CPC 0.72 <!-- claim: r1_cpc_avg_film --> against 0.80 <!-- claim: r1_cpc_2d -->).
+With the film relation as the paper prints it (Eq. 1 with Eq. 7) the recovery is far too low (-31 <!-- claim: r1_rec_pr_gap_pct --> %) and the outlet CPC nearly right, the latter only near this composition: with 80 % hydrogen in the feed, at the same flow, membrane and pressures, it is 0.14 <!-- claim: r1_cpc_pr_gap_xin08_abs --> too high.**
+This is no verdict on the maps of the paper, which are for higher Re, nor on its one laminar case, where by the page's estimate the flow is not developed.
 
 **Background.** The paper computes CPC from the film model at "a generic point of the
-tube-in-tube membrane purifier" (p. 615), with the Sherwood correlations of Eq. (9). Of its
-maps, at Re of "≈2100–8000" (Table 4), it says that "the results are valid in every position of
+tube-in-tube membrane purifier" (p. 615), with the Sherwood correlations of Eq. (9). In its
+section on the maps, at Re of "≈2100–8000" (Table 4), it says of its CPC calculations that "the results are valid in every position of
 the separation equipment", given the bulk driving forces, the membrane permeance and the flow
 there (p. 618); above the switch of Eq. (9) to its second branch the correlation contains no length. Its one laminar case is the comparison with Peters et al. (Table 5), for which it averages the fluxes at inlet and
 outlet (p. 623). The laminar branch of Eq. (9) contains a length L; read as the module length,
 it is the Lévêque coefficient averaged over the tube. The catalogue also cites an IJHE (2015)
 paper, which was not available: the page is built from the 2009 paper only. Resolved models of
-this polarisation exist: for systems with Pd-based membranes the paper names its refs. [14] and [15] (p. 614),
+this polarisation exist: for systems with Pd-based membranes the paper names its refs. [14] and [15] as "complex 3D" models (p. 614; [14] is a two-dimensional reactor model),
 and its ref. [26] is a computational fluid dynamics study of H2/CO separation membranes;
 this page's model is kept as simple as the film it tests.
 
@@ -122,9 +119,11 @@ this page's model is kept as simple as the film it tests.
   (1993, p. 165, Eqs. 8.3.20 and 8.3.23) pair the bulk form with the composition at the start of
   the film and that form times the exponential of phi with the composition at its end.
 - 2027-01-01: the page set the paper's sentence "the results are valid in every position of
-  the separation equipment" against a laminar tube. The sentence is said of the paper's maps, at
-  Re from about the switch of Eq. (9) upwards, above which the correlation contains no length (p. 618); the page's
-  test of a length-averaged laminar coefficient is its own and not a test of that sentence.
+  the separation equipment" against a laminar tube. The paper says it of its CPC calculations,
+  in its section on the maps (p. 618). The maps are at Re from about the switch of
+  Eq. (9) upwards, above which the correlation contains no length; for its laminar case the paper
+  averages the fluxes at inlet and outlet (p. 623). The page's test of a length-averaged laminar
+  coefficient is its own and not a test of that sentence.
 - 2027-01-01: the page stated "so the profile is still developing: a judgement, not measured"
   and gave its finding as one for the paper's test. The finding needs developed flow and
   negligible axial diffusion; at the paper's laminar Re, by the page's estimate, neither holds
@@ -133,6 +132,8 @@ this page's model is kept as simple as the film it tests.
   reaction) and `profile` for another velocity profile". A wall reaction without a net molar
   flux also needs `stefan=False`, `cpc_local()` keeps Sieverts' driving force whatever `nu`
   is, and a profile name other than 'parabolic' or 'plug' now raises a ValueError.
+- 2027-01-01: the page stated "The maps are in the turbulent branch of Eq. (9)". They are at Re of
+  about 2100 to 8000 (Table 4), and Eq. (9) uses its laminar branch up to and including 2100.
 - 2026-12-27: the notebook listed the film relations under "Not pymrm" with "scipy root finding". Their roots
   are found by `pymrm.checks.find_roots`.
 
