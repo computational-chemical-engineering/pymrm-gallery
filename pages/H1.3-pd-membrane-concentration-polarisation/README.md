@@ -9,16 +9,16 @@ the bulk: concentration polarisation. Caravella, Barbieri and Drioli (2009) calc
 fraction of the driving force that is lost in this way (CPC, their Eq. 13) from a gas film
 with a Sherwood correlation, which for laminar flow is, read with the module length, an
 average over the tube; this page tests such a film against a resolved 2-D laminar tube of its own, with developed flow and without axial diffusion.
-**The test has a feed of equal parts hydrogen and nitrogen, a permeate at 5 % of the feed pressure, strong polarisation (CPC 0.71 <!-- claim: r5_cpc_exact --> at the inlet, by the exact film with this average) and a hydrogen partial-pressure depletion of 5.7 <!-- claim: r1_depl_pct --> % along the tube.
-There the exact film solution (nitrogen stagnant) gives the hydrogen recovery of the whole tube 0.53 <!-- claim: r1_rec_gap_pct --> % high, but understates the polarisation at the outlet (CPC 0.72 <!-- claim: r1_cpc_avg_film --> against 0.80 <!-- claim: r1_cpc_2d -->).
+**The test has a feed of equal parts hydrogen and nitrogen, a permeate at 5 % of the feed pressure, strong polarisation (CPC 0.71 <!-- claim: r5_cpc_exact --> at the inlet, by the exact film with this average) and a hydrogen partial-pressure depletion of 5.7 <!-- claim: r1_depl_pct --> % along the tube;
+there the exact film solution (nitrogen stagnant) with this average gives the hydrogen recovery of the whole tube 0.53 <!-- claim: r1_rec_gap_pct --> % high, but understates the polarisation at the outlet (CPC 0.72 <!-- claim: r1_cpc_avg_film --> against 0.80 <!-- claim: r1_cpc_2d -->).
 With the film relation as the paper prints it (Eq. 1 with Eq. 7) the recovery is far too low (-31 <!-- claim: r1_rec_pr_gap_pct --> %) and the outlet CPC nearly right, the latter only near this composition: with 80 % hydrogen in the feed, at the same flow, membrane and pressures, it is 0.14 <!-- claim: r1_cpc_pr_gap_xin08_abs --> too high.**
-This is no verdict on the maps of the paper, which are for higher Re, nor on its one laminar case, where by the page's estimate the flow is not developed.
+This is no verdict on the maps of the paper, which are for higher Re, nor on its laminar test case (Re of about 115), where by the page's estimate the flow is not developed.
 
 **Background.** The paper computes CPC from the film model at "a generic point of the
 tube-in-tube membrane purifier" (p. 615), with the Sherwood correlations of Eq. (9). In its
 section on the maps, at Re of "≈2100–8000" (Table 4), it says of its CPC calculations that "the results are valid in every position of
 the separation equipment", given the bulk driving forces, the membrane permeance and the flow
-there (p. 618); above the switch of Eq. (9) to its second branch the correlation contains no length. Its one laminar case is the comparison with Peters et al. (Table 5), for which it averages the fluxes at inlet and
+there (p. 618); above the switch of Eq. (9) to its second branch the correlation contains no length. Its one case at low Re (about 115) is the comparison with Peters et al. (Table 5), for which it averages the fluxes at inlet and
 outlet (p. 623). The laminar branch of Eq. (9) contains a length L; read as the module length,
 it is the Lévêque coefficient averaged over the tube. The catalogue also cites an IJHE (2015)
 paper, which was not available: the page is built from the 2009 paper only. Resolved models of
@@ -35,7 +35,7 @@ this page's model is kept as simple as the film it tests.
 - **With the exact film and a developed velocity profile, the averaged coefficient gets the
   module total nearly right and the outlet CPC wrong.** At the test condition (Gz 500; its
   inputs are chosen so that the 2-D depletion, 5.677 <!-- claim: r1_depl_pct --> %, and the inlet CPC lie at
-  the level of the paper's one laminar case) a module built on the exact Stefan film with
+  the level of the paper's case at Re of about 115) a module built on the exact Stefan film with
   Eq. (9)'s averaged coefficient recovers 0.10802 <!-- claim: r1_rec_1d --> of the inlet H2
   against 0.10744 <!-- claim: r1_rec_2d --> from the 2-D solve
   (0.53437 <!-- claim: r1_rec_gap_pct --> %), but its outlet CPC is
@@ -72,7 +72,8 @@ this page's model is kept as simple as the film it tests.
   than modelling them. 
 - **Developed flow and no axial diffusion.** The first finding holds for a velocity profile that
   is already developed where the membrane begins, and for negligible axial diffusion, which the
-  2-D equation leaves out. The paper's laminar case does not meet this, by the page's estimate
+  2-D equation leaves out. By the page's estimate the paper's laminar case meets neither condition; a flow that
+  develops before the membrane, on which the paper says nothing, would meet only the first
   (the module length is not printed in the paper, so L/d follows from the printed Re and
   depletion, with the assumed Schmidt range): a depletion in the paper's "(4–7%)" needs L/d of
   0.033989 <!-- claim: r2_Ld_min --> to 0.14158 <!-- claim: r2_Ld_max -->, while the profile

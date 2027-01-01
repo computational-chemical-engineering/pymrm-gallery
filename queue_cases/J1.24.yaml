@@ -1,11 +1,14 @@
 id: J1.24
 section: J
-title: TVSA desorption for DAC on amine cellulose
 catalog_reference: Wurzbacher et al., Chemical Engineering Journal 283 (2016)
 priority: P2
 tier: T2
-structures: S4+S7
-status: needs-paper
+status: published
+title: "Wurzbacher et al. (2016): why the middle of a humid bed stays at 42 °C during vacuum desorption"
+source_decision: 'DECIDED BY THE PLANNER 2027-01-01 FROM THE PAGE IMAGES. PAPER AND SUPPORTING INFORMATION ON DISK, READ IN FULL. MODEL PRINTED
+  COMPLETELY (EQS. 1-29, TABLE 1, TABLES S1, S2) AND REPRODUCED. NOT PRINTED: VAPOUR PRESSURE FORMULA (CHOSEN), WALL TEMPERATURE AS NUMBERS
+  (FIG. 2, DIGITISED). MODEL IS TWO-DIMENSIONAL, NOT 1D.'
+structures: [S4, S6, S10]
 reference:
   authors:
   - Wurzbacher, J. A.
@@ -13,20 +16,19 @@ reference:
   - Brunner, S.
   - Steinfeld, A.
   year: 2016
-  title: Heat and mass transfer of temperature-vacuum swing desorption for CO2 capture
-    from air
-  container: Chemical Engineering Journal 283 1329-1338
+  title: 'Heat and mass transfer of temperature-vacuum swing desorption for CO2 capture from air'
+  container: Chemical Engineering Journal 283, 1329-1338
   doi: 10.1016/j.cej.2015.08.035
 paper:
-  on_disk: null
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Wurzbacher2016-heat-mass-transfer-TVS-desorption-CO2-air-ChemEngJ283-1329.pdf
+  supporting_information: same name with -SI.pdf
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2027-01-01'
+blocker: null
+notes: 'Eq. 20 (gradient of partial density) was what the authors solved: it makes the gap between D0 and 2 D0 in Fig. S7. J1.15 already uses
+  run M2 and holds wurzbacher2016-fig2.csv (measured and simulated humid curve): load it from there. The thesis of Wurzbacher (Diss. ETH 22172, 2015,
+  doi 10.3929/ethz-a-010432423), on disk as Wurzbacher2015-development-temperature-vacuum-swing-process-CO2-capture-air-PhD-thesis-ETH.pdf, chapters 4 and 5
+  read in part (pp. 15, 16, 38, 39, 62, 79 to 94, 100, 105, 107, 120, 121): same model, Eq. 20 confirmed in discretised form (Eq. 4.47), width study (Fig. 5-26).
+  Fig. 3-11 (p. 39) has centre temperatures at 50 to 150 mbar on another sorbent (silica gel); no water isotherm of that sorbent found in the thesis, so not computed.
+  Crossref look 2027-01-01: no update notice registered for the article.'
+updated: '2027-01-01'
