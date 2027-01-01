@@ -22,17 +22,16 @@
 #
 # **Catalog ID:** `G1.5` · **Structures:** `S3` (pellet moment BVP) + algebraic closures · **Tier:** T1
 #
-# Al-Dahhan and Dudukovic (Chem. Eng. Sci. 50 (1995) 2377-2389) measured the
-# liquid-catalyst contacting (wetting) efficiency of a bed of spheres and a bed of
-# extrudates with hexane and nitrogen at 0.31 to 4.93 MPa, and fitted eq. 9, which
-# raises wetting with the dimensionless pressure drop. They state "The mean relative
-# error is 3.7%." and "The data are bounded by ± 10%." (p. 2386). This page reads the
-# paper's own figures (the wetting efficiencies paired with their measured pressure
-# drops, the parity plot and the trend figure), evaluates eq. 9 with its printed
-# constants, and asks whether it reproduces those numbers and whether its residuals
-# are free of structure. It also solves, with pymrm, the pellet moment problem behind
-# the tracer method that produced the data. The wetting part is closed forms and
-# least squares; of pymrm it uses only `pymrm.checks.find_roots`, for one range of the prefactor.
+# In a trickle bed the liquid wets only part of the outer catalyst surface. Al-Dahhan and Dudukovic (1995)
+# measured that wetted fraction in a bed of spheres and a bed of extrudates, with hexane and nitrogen at 0.31 to
+# 4.93 MPa. At the same liquid rate, raising only the pressure from 0.31 to 3.55 MPa at about 1 cm/s of gas changed it
+# little (the paper: "increases only a little", p. 2385; 1.3 to 4.3 % for the extrudates, with a reading error of
+# 0.5 %), whereas raising the gas velocity to 8.5 cm/s as well raised it by 7.2 to 12.3 % (spheres) and 14.0 to
+# 14.4 % (extrudates); the paper ties both to the pressure drop, which its eq. 9 takes as an input. **At the
+# measured pressure gradients, with n-hexane properties and predictions above 1 set to 1, eq. 9 is within 10 % of all
+# 37 values it was fitted to (mean error 3.32 %, on average -4.46 % for the spheres, eq. 9 too low, and +2.11 % for
+# the extrudates, too high); for another bed expect larger errors: on El-Hisnawi's (1981) data the paper reports 20 % without and
+# 13 % with an estimated pressure drop (p. 2387).** Use eq. 9 with the measured pressure gradient of the bed at hand.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -118,7 +117,7 @@ def above(x, b):
 # The contacting efficiency $\eta_{CE}$ (wetted fraction of the external area) enters
 # every rate model of a partially wetted pellet (page
 # [G1.8](../G1.8-trickle-bed-partial-wetting/) consumes one). Industrial beds run at
-# high pressure, where most correlations were never tested. Al-Dahhan and Dudukovic
+# high pressure, where in 1995 most correlations had never been tested. Al-Dahhan and Dudukovic
 # argue from Holub's slit model (their eqs. 3 to 5, p. 2379) that at a fixed liquid
 # rate a larger dimensionless pressure drop, from gas velocity or gas density, thins the
 # film but spreads it, so wetting rises. They assume $\eta_{CE} \propto
@@ -136,8 +135,8 @@ def above(x, b):
 # only as $(\mu_L\rho_L^2)^{-1/9}$.
 #
 # Not covered here: the holdup panels (Figs 4c, 5c), Holub's eqs. 3 to 5 (their algebra
-# only), the flow map of Fig. 3, eq. 2, and every statement about El-Hisnawi's own
-# data. Pressure drop and holdup at pressure are the subject of page
+# only), the flow map of Fig. 3, eq. 2, and El-Hisnawi's own data (the paper's errors on them, 20 % and 13 %,
+# p. 2387, are quoted in the opening and in Reuse, not recomputed). Pressure drop and holdup at pressure are the subject of page
 # [G1.7](../G1.7-wammes-high-pressure-trickle-bed/); this page uses the measured pressure
 # drops, no pressure-drop correlation.
 
@@ -155,8 +154,9 @@ def above(x, b):
 # $\eta_{CE} = K\,L^{1/3}\varepsilon_B^{-1/3}\psi_L^{1/9}$ with
 # $K = 1.104\,(\mu_L\rho_L^2 g)^{-1/9}$: because the exponent of $Re_L$ is three times
 # that of $\psi_L/Ga_L$, the particle diameter and $(1-\varepsilon_B)$ cancel exactly.
-# Eq. 9 therefore has no particle-size dependence; the bed enters only as
-# $\varepsilon_B^{-1/3}$. Eq. 1 keeps $d_p^{-0.0672}$.
+# Eq. 9 therefore has no explicit particle size: at given $L$, $\varepsilon_B$ and $\psi_L$ it
+# drops out. Size and voidage still act through the pressure gradient in $\psi_L$. Eq. 1 keeps
+# $d_p^{-0.0672}$.
 #
 # | symbol | code | unit |
 # |---|---|---|
@@ -583,6 +583,8 @@ def r4(C, K, P, pc, rng):
     out["r4_bias_diff"] = out["r4_bias_extrudate"] - out["r4_bias_sphere"]
     out["r4_bias_diff_se"] = float(np.hypot(out["r4_bias_sphere_se"], out["r4_bias_extrudate_se"]))
     out["r4_bias_z"] = out["r4_bias_diff"] / out["r4_bias_diff_se"]
+    # eta_CE ~ (De_TF/De_LF)^(1/2) (eq. 8): the split of the beds expressed as an error in the liquid-filled diffusivity
+    out["r4_split_as_de_lf"] = (1.0 + out["r4_bias_diff"]) ** 2 - 1.0
     case_mean = pd.Series(d).groupby(P.cluster.to_numpy()).mean()       # the (bed, case) means are the units
     (cm_s, se_s), (cm_x, se_x) = (mean_se(case_mean[[c for c in case_mean.index if c.startswith(b + " ")]])
                                   for b in ("sphere", "extrudate"))
@@ -657,6 +659,23 @@ def r4(C, K, P, pc, rng):
         out[f"r4_gain_{bed}_data_min"], out[f"r4_gain_{bed}_data_max"] = float(g_data.min()), float(g_data.max())
         out[f"r4_gain_{bed}_eq9_min"], out[f"r4_gain_{bed}_eq9_max"] = float(g_eq9.min()), float(g_eq9.max())
         out[f"r4_gain_{bed}_n"] = int(ok.sum())
+        out[f"r4_gain_{bed}_rel_min"], out[f"r4_gain_{bed}_rel_max"] = float(g_data.min() - 1), float(g_data.max() - 1)
+        # pressure alone: case 4 (3.55 MPa, 1 cm/s) over case 2 (0.31 MPa, 1 cm/s) at matched L
+        c4 = P[(P.bed == bed) & (P.case == "4")]
+        e2 = ip(c4.L.to_numpy(), c2.L.to_numpy(), c2.eta.to_numpy())
+        ok4 = np.isfinite(e2)
+        g4 = c4.eta.to_numpy()[ok4] / e2[ok4]
+        # local log-log slope of case 2 at each matched L (from a 2 % step), reading SDs of both cases, independent
+        h = 0.02
+        e2p = ip(c4.L.to_numpy() * (1 + h), c2.L.to_numpy(), c2.eta.to_numpy())
+        e2m = ip(c4.L.to_numpy() * (1 - h), c2.L.to_numpy(), c2.eta.to_numpy())
+        slope = np.abs(np.log(e2p / e2m) / np.log((1 + h) / (1 - h)))
+        sdv = c4.sd_eta.to_numpy()
+        sdl = c4.sd_L.to_numpy()
+        sd_g = np.sqrt(2 * sdv ** 2 + 2 * (np.nan_to_num(slope) * sdl) ** 2)
+        out[f"r4_p4_{bed}_min"], out[f"r4_p4_{bed}_max"] = float(g4.min() - 1), float(g4.max() - 1)   # fractional changes
+        out[f"r4_p4_{bed}_n"] = int(ok4.sum())
+        out[f"r4_p4_{bed}_sd"] = float(sd_g[ok4].max())
     return out
 
 
@@ -809,11 +828,21 @@ if not (Mv["r4_perbed_m_gap_19"] > 0 and Mv["r4_perbed_n_gap_13"] > 0):
 if not 33 <= Mv["r3_n_rings"] <= 38:
     raise ValueError("stop rule: Fig. 6 ring count outside 33 to 38")
 print(f"{sum(not k.startswith('_') and not k.endswith('__margin') for k in Mv)} numbers computed")
+# The opening at the top of the page is typed text: every number in it is checked here against the computed value.
+for _lit, _val in (("7.2", 100 * (Mv["r4_gain_sphere_data_min"] - 1)), ("12.3", 100 * (Mv["r4_gain_sphere_data_max"] - 1)),
+                   ("14.0", 100 * (Mv["r4_gain_extrudate_data_min"] - 1)), ("14.4", 100 * (Mv["r4_gain_extrudate_data_max"] - 1)),
+                   ("1.3", 100 * Mv["r4_p4_extrudate_min"]), ("4.3", 100 * Mv["r4_p4_extrudate_max"]),
+                   ("0.5", 100 * Mv["r4_p4_extrudate_sd"]), ("3.32", 100 * Mv["r2_mre_capped_exp"]),
+                   ("4.46", -100 * Mv["r4_bias_sphere"]), ("2.11", 100 * Mv["r4_bias_extrudate"])):
+    if f"{_val:.{len(_lit.split('.')[1])}f}" != _lit:
+        raise ValueError(f"the opening says {_lit}, the computation gives {_val}")
+if not (Mv["r2_inside_capped_exp"] == Mv["n_points"] == 37):
+    raise ValueError("the opening says all 37 values are within 10 %")
 
 # %% [markdown]
 # ## Results
 #
-# ### R1. Eq. 9 as printed: no particle size, and El-Hisnawi in form only
+# ### R1. Eq. 9 as printed: particle size only through the pressure drop, and El-Hisnawi in form only
 #
 # Eq. 9 at the beds of Table 4 with n-hexane at 0.31 MPa, and eq. 1 beside it. The
 # paper says eq. 6 "reduces in the limit of low pressure to El-Hisnawi's correlation"
@@ -833,9 +862,9 @@ plt.show()
 say("At equal $L$ and $\\psi_L$ eq. 9 puts the extrudate bed at <<a:.4f>> times the sphere bed: this is "
     "$(\\varepsilon_{B,sph}/\\varepsilon_{B,ext})^{1/3}$ and nothing else, because doubling $d_p$ changes eq. 9 by "
     "<<g>> (the bound is 1e-12) and the full groups equal the reduced form to <<r>>. Eq. 1 puts the "
-    "extrudates at <<b:.4f>> of the spheres, through $d_p^{-0.0672}$ alone. So eq. 9 contains no particle-size effect: "
-    "its prediction for the two beds runs opposite to the authors' reading that wetting rises as the particle "
-    "diameter falls, while eq. 1 runs with it. At $\\psi_L$ = 1 eq. 9 is <<c:.3f>> of eq. 1 for the spheres and "
+    "extrudates at <<b:.4f>> of the spheres, through $d_p^{-0.0672}$ alone. So at equal $L$ and $\\psi_L$ eq. 9 contains no particle-size "
+    "effect (size acts only through the pressure drop): the two beds differ there by voidage only, while eq. 1 carries the "
+    "particle size and so runs with the authors' reading that wetting rises as the particle diameter falls. At $\\psi_L$ = 1 eq. 9 is <<c:.3f>> of eq. 1 for the spheres and "
     "<<d:.3f>> for the extrudates at $L$ = 1 kg/(m² s), and its slope in $L$ is 1/3 against 0.1461: eq. 9 "
     "reduces to El-Hisnawi's correlation in form (the $\\psi_L$ term vanishes), not in value. Eq. 9 reaches 1 at "
     "$\\psi_L$ = 1 for spheres at $L$ = <<l:.3f>> kg/(m² s) (closed form).",
@@ -932,9 +961,12 @@ ax.axhline(0, color="k", lw=0.8)
 ax.set_xlabel("$\\psi_L$"); ax.set_ylabel("$(p - e)/e$ (%)"); ax.legend(fontsize=8)
 ax.set_title("Route A residuals by bed")
 plt.show()
-say("The residuals split by bed: spheres <<bs:+pct2>> ± <<bss:pct2>> (<<n1:d>> points), extrudates <<bx:+pct2>> ± "
+say("The residuals $(p-e)/e$ split by bed (negative: eq. 9 below the data): spheres <<bs:+pct2>> ± <<bss:pct2>> (<<n1:d>> points), extrudates <<bx:+pct2>> ± "
     "<<bxs:pct2>> (<<n2:d>>), a difference of <<d:pct2>> at <<z:.1f>> two-sample standard errors (<<zc:.1f>> with the "
     "<<nc:d>> case means as units, which is the figure the G4 gate uses: the points of one case are not independent). "
+    "The paper states an experimental error below 5 % (p. 2386), and eq. 8 rests, for every point of a bed, on the "
+    "liquid-filled diffusivity read from the slope of a line (p. 2383). An error of <<de:pct0>> in that value for one bed "
+    "would also give this split: its cause is not established. "
     "The bed-offset refit puts the extrudates at <<rr:.4f>> times the spheres at equal $L$ and $\\psi_L$ (case bootstrap "
     "95 % [<<rlo:.3f>>, <<rhi:.3f>>], leave-one-case-out <<rlm:.3f>> to <<rlx:.3f>>), where eq. 9 says <<r9:.3f>>, outside "
     "both, and eq. 1 <<r1:.4f>>. Eq. 6 refitted: $c$ = <<c6:.3f>>, $n$ = <<n6:.3f>> ± <<n6s:.3f>>, $m$ = <<m6:.3f>> ± <<m6s:.3f>> (OLS "
@@ -948,7 +980,7 @@ say("The residuals split by bed: spheres <<bs:+pct2>> ± <<bss:pct2>> (<<n1:d>> 
     "<<mf:.4f>>. Each bed fitted alone gives $m$ of <<ms:.4f>> ± <<mss:.4f>> (spheres) and <<me:.4f>> ± <<mes:.4f>> "
     "(extrudates), and $n$ of <<ns_:.3f>> ± <<nss:.3f>> and <<ne:.3f>> ± <<nes:.3f>>.",
     bs=Mv["r4_bias_sphere"], bss=Mv["r4_bias_sphere_se"], n1=int((P0.bed == "sphere").sum()), bx=Mv["r4_bias_extrudate"],
-    bxs=Mv["r4_bias_extrudate_se"], n2=int((P0.bed == "extrudate").sum()), d=Mv["r4_bias_diff"], z=Mv["r4_bias_z"],
+    bxs=Mv["r4_bias_extrudate_se"], n2=int((P0.bed == "extrudate").sum()), d=Mv["r4_bias_diff"], z=Mv["r4_bias_z"], de=Mv["r4_split_as_de_lf"],
     rr=Mv["r4_bed_ratio_ext_sph"], r9=Mv["r1_ext_over_sph_eq9"], r1=Mv["r1_ext_over_sph_eq1"], c6=Mv["r4_eq6_c"],
     n6=Mv["r4_eq6_n"], n6s=Mv["r4_eq6_n_se"], m6=Mv["r4_eq6_m"], m6s=Mv["r4_eq6_m_se"], nb=Mv["r4_n"], nbs=Mv["r4_n_se"],
     mb=Mv["r4_m"], mbs=Mv["r4_m_se"], dm=Mv["r4_m_dist_19_se"], dn=abs(Mv["r4_n_dist_13_se"]), ml=Mv["r4_m_lo"],
@@ -965,11 +997,19 @@ say("The paper attributes the gain from case 2 (0.31 MPa, low gas rate) to case 
     "(p. 2386). At matched $L$ (case 2 interpolated log-log, no extrapolation) the data give <<sa:pct1>> to <<sb:pct1>> "
     "for spheres (<<ns:d>> points) and <<xa:pct1>> to <<xb:pct1>> for extrudates (<<nx:d>>); eq. 9 at the same pressure "
     "drops gives <<ea:pct1>> to <<eb:pct1>> and <<fa:pct1>> to <<fb:pct1>>. The 10 % for spheres matches the data; the "
-    "20 % for extrudates is closer to eq. 9 than to the Fig. 5 data.",
+    "20 % for extrudates is closer to eq. 9 than to the Fig. 5 data. Raising only the pressure, from case 2 to case 4 "
+    "(3.55 MPa, about 1 cm/s of gas), the paper says the wetting efficiency \"increases only a little compared to case 2\" "
+    "(p. 2385). At matched $L$ the digitised points give <<pa:pct1>> to <<pb:+pct1>> for spheres (<<pn:d>> points) and "
+    "<<qa:+pct1>> to <<qb:+pct1>> for extrudates (<<qn:d>>), with a reading error of up to <<ps:pct1>> on each ratio "
+    "(from the reading SDs of both cases and the local slope of case 2): for the spheres the change is of the order of "
+    "that error, for the extrudates it is larger.",
     sa=Mv["r4_gain_sphere_data_min"] - 1, sb=Mv["r4_gain_sphere_data_max"] - 1, ns=Mv["r4_gain_sphere_n"],
     xa=Mv["r4_gain_extrudate_data_min"] - 1, xb=Mv["r4_gain_extrudate_data_max"] - 1, nx=Mv["r4_gain_extrudate_n"],
     ea=Mv["r4_gain_sphere_eq9_min"] - 1, eb=Mv["r4_gain_sphere_eq9_max"] - 1,
-    fa=Mv["r4_gain_extrudate_eq9_min"] - 1, fb=Mv["r4_gain_extrudate_eq9_max"] - 1)
+    fa=Mv["r4_gain_extrudate_eq9_min"] - 1, fb=Mv["r4_gain_extrudate_eq9_max"] - 1,
+    pa=Mv["r4_p4_sphere_min"], pb=Mv["r4_p4_sphere_max"], pn=Mv["r4_p4_sphere_n"],
+    qa=Mv["r4_p4_extrudate_min"], qb=Mv["r4_p4_extrudate_max"], qn=Mv["r4_p4_extrudate_n"],
+    ps=max(Mv["r4_p4_sphere_sd"], Mv["r4_p4_extrudate_sd"]))
 
 # %% [markdown]
 # ### R5. El-Hisnawi's eq. 1 at 0.31 MPa
@@ -1017,8 +1057,11 @@ say("The observed orders lie between <<a:.4f>> and <<b:.4f>> (theory 2), every R
     "$\\delta_i = ((1-\\varepsilon_B)\\varepsilon_p/\\varepsilon_B)\\,r_p^2\\varepsilon_p/(15 D_e)$ is $1/15$ times "
     "the pellet term, Table 1's $(r_p^2\\varepsilon_p/8)$ is the cylinder's $1/8$. The variance of a pulse through "
     "plug flow with pellets is $2 t_f\\delta_0'\\tau_1$ (second cumulant), but Table 2, Table 1's liquid-filled lines and the two "
-    "$\\sigma_D^2$ lines of its two-phase part write the variance without the 2 (the last of these also prints its denominator without the square): at T2 Table 2's $\\sigma_D^2$ is <<t:.4f>> of the standard one, and "
-    "$D_e$ recovered from a measured variance with Table 2 is <<de:.4f>> of the true value. In eq. 8 the factor cancels "
+    "$\\sigma_D^2$ lines of its two-phase part write the variance without the 2 (the last of these also prints its denominator without the square): at T2 Table 2's $\\sigma_D^2$ is <<t:.4f>> of the standard one. "
+    "Table 2 is taken from Mills and Dudukovic (1981), whose eq. 3 (p. 895) gives the same right-hand side for "
+    "$\\sigma^2/(2\\mu_1^2)$: the 1995 table is right for half the dimensionless variance. Used as printed, with a "
+    "measured $\\sigma^2/\\mu_1^2$, it gives <<de:.4f>> of the true $D_e$. Table 1 is headed El-Hisnawi (1981); that "
+    "source is not on disk, so only its cylinder coefficient is checked here. In eq. 8 the factor cancels "
     "when the liquid-filled and two-phase variances use the same form; combining Table 1's two-phase $\\sigma^2$ "
     "line (the only one with the full form) with the liquid-filled slope would give <<mx:.5f>> times the true "
     "$\\eta_{CE}$. Which form the authors used is not stated; this page tests no tracer data.",
@@ -1129,7 +1172,10 @@ say("**G1.** Route A gives <<ma:pct2>> against \"The mean relative error is 3.7%
     "prefactor moves as $(\\mu_L\\rho_L^2)^{-1/9}$) flips it; the NIST properties between 0.31 and 4.93 MPa move the "
     "prefactor by <<ps:+pct2>>, inside that range, but the paper's \"commercial grade hexane\" properties are not printed. "
     "**G4.** The residuals split by bed (\"<<g4>>\", at <<zc:.1f>> standard errors with the case means as units, <<z:.1f>> "
-    "two-sample standard errors treating the points as independent): spheres below eq. 9, extrudates above it. "
+    "two-sample standard errors treating the points as independent): on average eq. 9 is too low for the spheres and "
+    "too high for the extrudates. The paper states an experimental error below 5 % (p. 2386), and eq. 8 rests, for every "
+    "point of a bed, on the liquid-filled diffusivity read from the slope of a line (p. 2383); an error of <<de:pct0>> in that "
+    "value for one bed would also give this split: its cause is not established. "
     "**G5.** Within the beds the exponent on $\\psi_L$ is <<m:.4f>>: 1/9 is <<g5m>> by the data (outside the bootstrap "
     "interval and every leave-one-case-out value), and the within-bed $L$ exponent <<n_:.4f>> has 1/3 <<g5n>>; eq. 6 with "
     "free exponents cannot carry the measured bed offset (it implies <<r6b:.3f>> where the data give <<rb:.3f>>), so the "
@@ -1139,15 +1185,16 @@ say("**G1.** Route A gives <<ma:pct2>> against \"The mean relative error is 3.7%
     "<<ms:.4f>> and <<me:.4f>>, both below 1/9, and $n$ of <<ns_:.3f>> and <<ne:.3f>>, both above 1/3. **G6.** Eq. 1 lies above the data at <<a:d>> of <<n5:d>> "
     "points at 0.31 MPa but within ±10 % at only <<w:d>> of <<n5:d>>, so \"within the error margin of the correlation "
     "(± 10%)\" (p. 2387) does not hold point by point. **G7.** The pellet moment problem converges at second order "
-    "onto 1/15, 1/8 and 1/3 (with film terms); Tables 1 and 2 write the reduced variance without the factor 2 of the "
-    "second cumulant, which cancels in eq. 8 only when both variances use that form. Nothing here tests the tracer "
+    "onto 1/15, 1/8 and 1/3 (with film terms); the lines for the reduced variance in Tables 1 and 2 "
+    "hold for half of it, as eq. 3 of Mills and Dudukovic (1981), the source of Table 2, prints them, which cancels in "
+    "eq. 8 only when both variances use the same form. Nothing here tests the tracer "
     "data, the holdup or Holub's model.",
     ma=Mv["r2_mre_capped_exp"], dA=Mv["g1_distance"], g1=Mv["g1_verdict"], bl=Mv["g1_band_lo"], bh=Mv["g1_band_hi"],
     mb=Mv["r3_mre_B"], g2=Mv["g2_verdict"], g3=Mv["g3_verdict"], ci=Mv["r2_n_certain_inside"], n=Mv["n_points"],
     iu=Mv["r2_inside_uncapped_exp"], g4=Mv["g4_verdict"], z=Mv["r4_bias_z"], m=Mv["r4_m"],
     g5m="excluded" if Mv["r4_m_excludes_19"] else "not excluded", n_=Mv["r4_n"],
     g5n="excluded" if Mv["r4_n_excludes_13"] else "not excluded",
-    zc=Mv["r4_bias_z_cases"], pl=Mv["r2_inside_all_pref_lo"], ph=Mv["r2_inside_all_pref_hi"], ps=Mv["r2_props_pref_shift"],
+    zc=Mv["r4_bias_z_cases"], de=Mv["r4_split_as_de_lf"], pl=Mv["r2_inside_all_pref_lo"], ph=Mv["r2_inside_all_pref_hi"], ps=Mv["r2_props_pref_shift"],
     r6b=Mv["r4_eq6_bed_ratio"], rb=Mv["r4_bed_ratio_ext_sph"], s6=Mv["r4_eq6_rms"], sb=Mv["r4_bedoffset_rms"],
     rlo=Mv["r4_ratio_lo"], rhi=Mv["r4_ratio_hi"], r9=Mv["r1_ext_over_sph_eq9"], ms=Mv["r4_m_sphere"],
     me=Mv["r4_m_extrudate"], ns_=Mv["r4_n_sphere"], ne=Mv["r4_n_extrudate"], a=Mv["r5_above"], n5=Mv["r5_n"], w=Mv["r5_within10"])
@@ -1160,8 +1207,8 @@ say("**G1.** Route A gives <<ma:pct2>> against \"The mean relative error is 3.7%
 # with Dirichlet and Robin conditions on the outward normal (`describe_bc` printed
 # above), a sparse direct solve, exact volume weights, and `observed_orders` with its
 # Richardson value. It is a second route to the 1/15, 1/8 and 1/3 that turn a tracer
-# variance into an effective diffusivity, and it is what shows that Tables 1 and 2 carry
-# those coefficients while dropping the factor 2. Everything about eq. 9 and eq. 1 (R1 to
+# variance into an effective diffusivity, and it confirms the coefficients in Tables 1 and 2.
+# The factor 2 of R6 comes from the closed-form variance, not from this solve. Everything about eq. 9 and eq. 1 (R1 to
 # R5) is closed forms and linear least squares on digitised data, apart from one
 # `find_roots` call for the range of the prefactor in R2.
 
@@ -1169,14 +1216,21 @@ say("**G1.** Route A gives <<ma:pct2>> against \"The mean relative error is 3.7%
 # ## Reuse
 #
 # - Eq. 9 is `model.eta9`; the printed constants enter through `K`. Within the range of
-#   Table 3 (0.31 to 5.0 MPa, with data to 4.93 MPa; $L$ 0.42 to 2.7 kg/(m² s), hexane and nitrogen, these two
-#   beds) it reproduces the paper's own data to the R2 error with the bed bias of R4; it
-#   carries no particle-size effect, so do not use it to compare particle sizes.
-# - For a new bed, refit $a_{bed}$, $n$ and $m$ with `model.design_bed` and `model.ols`
-#   (R4) rather than taking 1/3 and 1/9 at face value.
-# - The pellet moment coefficients of another geometry (hollow cylinder, a callable
-#   area profile in `construct_div`) come from `model.pellet_moment_coef` with the same
-#   order check.
+#   Table 3 (0.31 to 5.0 MPa, $L$ 0.42 to 2.7 kg/(m² s), hexane and nitrogen, these two
+#   beds; the wetting points cover the part of it shown in Figs 4a and 5a) it reproduces
+#   the paper's own data to the R2 error with the bed bias of R4. These are the data eq. 9
+#   was fitted to. On El-Hisnawi's (1981) data the paper itself reports a mean error of 20 % without
+#   the pressure-drop term and 13 % with an estimated one (p. 2387): expect errors of that
+#   size, not the few per cent of R2, in another bed. The particle size enters only through the
+#   pressure drop, so compute $\psi_L$ for each size before comparing sizes.
+# - If you have measured wetting efficiencies for a new bed, at several liquid rates and at
+#   least two gas flows, fit $\ln\eta = a + n\ln L + m\ln\psi_L$ rather than taking 1/3 and
+#   1/9 at face value: `X = np.column_stack([np.ones(len(L)), np.log(L), np.log(model.psi_l(dpz))])`,
+#   then `beta, se = model.ols(X, np.log(eta))`, without the points at $\eta$ = 1; the prefactor
+#   is `np.exp(beta[0])`. (`model.design_bed` knows only the two beds of this paper.)
+# - `model.pellet_moment_coef(n, nu, bi)` gives the coefficient of a slab, a long cylinder or a
+#   sphere (`nu` = 0, 1, 2), without a film or at any Bi. A hollow cylinder or another area
+#   profile is not covered: it needs its own grid, inner condition and volume weights.
 # - Related pages: [G1.8](../G1.8-trickle-bed-partial-wetting/) (a partially wetted
 #   pellet that consumes $\eta_{CE}$), [G1.7](../G1.7-wammes-high-pressure-trickle-bed/)
 #   (pressure drop and holdup at pressure), [G1.1](../G1.1-larkins-two-phase-packed-bed/)
@@ -1197,6 +1251,8 @@ STRUCTURAL = {"n_points": "digitised marker count (paired points)", "n_frame": "
               "r5_n": "count of 0.31 MPa points",
               "r5_n_case2": "count of case-2 points", "r4_gain_sphere_n": "case-5 points inside the case-2 L range",
               "r4_gain_extrudate_n": "case-5 points inside the case-2 L range",
+              "r4_p4_sphere_n": "case-4 points inside the case-2 L range",
+              "r4_p4_extrudate_n": "case-4 points inside the case-2 L range",
               "r6_slope_q_gap": "Table 2's slope times Q_L equals its sigma_D^2 for any inputs",
               "r6_eta_same_convention": "eq. 8 within one variance convention: the convention cancels"}
 BOUNDS = {"r1_dp_doubled_gap": (None, 1e-12, "identity", "n9 = 3 m9: d_p cancels from eq. 9"),

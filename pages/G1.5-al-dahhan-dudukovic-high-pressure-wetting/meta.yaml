@@ -54,7 +54,7 @@ agreement: >
   printed "The mean relative error is 3.7%."; the paper's own Fig. 6 gives 3.67 % <!-- claim: r3_mre_B --> from 33
   <!-- claim: r3_n_rings --> resolved rings. All 37 <!-- claim: r2_inside_capped_exp -->
   points lie within 10 % when capped, 36 <!-- claim: r2_inside_uncapped_exp --> when not.
-  The residuals split by bed: spheres -4.46 % <!-- claim: r4_bias_sphere -->, extrudates
+  The residuals (predicted - measured)/measured split by bed: spheres -4.46 % <!-- claim: r4_bias_sphere -->, extrudates
   +2.11 % <!-- claim: r4_bias_extrudate -->, at 5.1 <!-- claim: r4_bias_z_cases --> standard
   errors with the nine case means as units (8.1 <!-- claim: r4_bias_z --> two-sample standard
   errors); within the beds the exponent on psi_L is 0.0790 <!-- claim: r4_m --> (case bootstrap
@@ -68,5 +68,5 @@ caveats: >
   WebBook stands in for "commercial grade hexane". The tracer method (eq. 8) is a model
   and no tracer data are tested; the holdup panels, Holub's model and El-Hisnawi's own
   data are not covered. Fig. 6's pred = 1 frame may hide up to two coincident rings. Eq. 9 has no
-  particle-size term, so two beds that differ in size, voidage and shape cannot tell
-  whether wetting depends on particle size.
+  explicit particle size (it acts through the pressure drop). The two beds differ in size,
+  voidage and shape, so these data cannot isolate a size effect.
