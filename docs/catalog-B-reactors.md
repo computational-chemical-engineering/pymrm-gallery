@@ -178,7 +178,7 @@ solve, and overlaying them shows exactly where each asymptote fails.
 | G1.2 | Lockhart–Martinelli | *Chem. Eng. Prog.* 45 (1949) | Two-phase Δp framework | S3 | T0 | P1 |
 | G1.3 | Sáez–Carbonell relative permeability | *AIChE J* 31 (1985) | Δp + holdup, mechanistic | S3 | T1 | P1 |
 | G1.4 | Attou–Boyer–Ferschneider | *Chem. Eng. Sci.* 54 (1999) | Momentum-based two-fluid Δp | S3 | T1 | P2 |
-| G1.5 | Al-Dahhan–Duduković high-pressure | *Chem. Eng. Sci.* 50 (1995) | Δp, holdup, wetting at pressure | S3 | T1 | P1 |
+| G1.5 | Al-Dahhan–Duduković high-pressure | *Chem. Eng. Sci.* 50 (1995) | liquid-catalyst wetting efficiency at pressure, from a given pressure drop | S3 | T1 | P1 |
 | G1.6 | El-Hisnawi / Mills–Duduković wetting efficiency | (1982); *AIChE J* 27 (1981) | η_CE correlations | — | T1 | P1 |
 | G1.7 | Wammes–Westerterp high-pressure hydrodynamics | *Chem. Eng. Sci.* (1991) | Regime + holdup at pressure (TU/e lineage) | S3 | T1 | P1 |
 | G1.8 | Trickle-bed reactor with partial wetting | Ramachandran & Chaudhari (1983); Herskowitz & Smith, *AIChE J* 29 (1983) | Apparent rate with incomplete wetting | S8 | T1 | **P1** |
