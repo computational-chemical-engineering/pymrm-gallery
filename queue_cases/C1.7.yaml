@@ -1,31 +1,32 @@
 id: C1.7
 section: C
-title: Catalytic resonance under oscillating binding energy
 catalog_reference: Ardagh et al., ACS Catalysis 9 (2019)
 priority: P1
-tier: T3
-structures: S1
-status: needs-paper
+title: 'Ardagh et al. (2019): how fast is it worth switching a catalyst?'
+tier: T1
+structures: [S4, S1]
+status: ready
+source_decision: 'DECIDED BY THE PLANNER 2027-01-01 FROM THE PAGE IMAGES. ORIGIN, ON DISK: ACS CATAL. 9(8), 6929-6937
+  (PAGE = PDF + 6928) AND ITS SUPPORTING INFORMATION (24 PAGES). PRINTED IN FULL: EQS 1-12, ALL RATE CONSTANTS AND
+  ENERGIES, SITE DENSITY, CATALYST DENSITY AND REACTOR (SI LISTING), TABLE S1 (150 AVERAGE TURNOVER FREQUENCIES AT
+  10 AMPLITUDES AND 15 FREQUENCIES). THE MODEL CLOSES: DHSR = DHOVR + BEA - BEB, A* MOVES HALF AS MUCH AS B*.
+  NOT PRINTED: THE NUMBER OF CYCLES PER RUN, THE END POINTS OF THE WAVE EXCEPT AT 0.6 EV, ANY TRANSPORT. THE PAGE
+  ADDS THE POROUS LAYER. CRITICAL PAGE. STRUCTURES S4, S1.'
 reference:
   authors:
   - Ardagh, M. A.
   - Abdelrahman, O. A.
   - Dauenhauer, P. J.
   year: 2019
-  title: 'Principles of dynamic heterogeneous catalysis: Surface resonance and turnover
-    frequency response'
-  container: ACS Catalysis 9 6929-6937
+  title: 'Principles of Dynamic Heterogeneous Catalysis: Surface Resonance and Turnover Frequency Response'
+  container: ACS Catalysis 9(8), 6929-6937
   doi: 10.1021/acscatal.9b01606
 paper:
-  on_disk: null
-  open_access: true
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Ardagh2019-principles-dynamic-heterogeneous-catalysis-ACSCatal9-6929.pdf
+  open_access: null
+  checked: '2027-01-01'
+blocker: null
+notes: 'SI on disk beside the paper (-SI.pdf). Crossref look 2027-01-01: no correction or update registered for the
+  paper, its preprint (10.26434/chemrxiv.7790009.v1) or the follow-up 10.1039/c9cy01543d. The follow-up was not
+  readable (403) and is not needed.'
+updated: '2027-01-01'
