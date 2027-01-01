@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 from scipy.integrate import solve_ivp
 
 HERE = Path(__file__).resolve().parent
@@ -20,7 +21,7 @@ TABLE_STR = pd.read_csv(DATA / "uppal-1974-table1.csv", dtype=str, keep_default_
 
 
 def test_corrected_eq10_fold_matches_check_values():
-    """Eqs 10 and 11 at the test condition P reproduce the two folds and the ignition point of the second route."""
+    """Eqs 10 and 11 at the test condition P reproduce the two folds and the Da of the first fold of the second route."""
     m = cf.m_eq10(M.TEST_PAR)
     assert abs(m[0] / CHECK.loc["P_m1", "value"] - 1.0) < 1e-11
     assert abs(m[1] / CHECK.loc["P_m2", "value"] - 1.0) < 1e-11
@@ -59,3 +60,26 @@ def test_typed_constants_equal_the_printed_strings():
     for r in TABLE_STR.itertuples():
         beta, B = M.CASES[int(r.case)]
         assert cf.printed_equal(beta, r.beta) and cf.printed_equal(B, r.B), r
+
+
+def test_gamma_infinity_hopf_points_do_not_depend_on_the_coolant_temperature():
+    """At gamma -> infinity Eq 23's roots are the roots of tr J of the model for any x2c, and so is the region."""
+    for x2c in (-2.0, 1.5):
+        par = {"gamma": np.inf, "x2c": x2c, "beta": 3.0, "B": 19.0}
+        s, r = cf.s_eq23(par), cf.hopf_route2(par, 600)
+        assert len(s) == len(r) == 2
+        assert max(abs(a / b - 1.0) for a, b in zip(s, r)) < 1e-9
+        assert cf.region_at(par) == "IV"
+
+
+def test_cold_coolant_tank_in_region_I_of_the_limit_can_oscillate():
+    """beta = 3, B = 10: region I at gamma -> infinity, region V at gamma = 20 with x2c = -4."""
+    par = {"gamma": 20.0, "x2c": -4.0, "beta": 3.0, "B": 10.0}
+    assert cf.region_at({**par, "gamma": np.inf}) == "I"
+    assert cf.region_at(par) == "V"
+
+
+def test_steady_states_refuses_a_state_outside_its_scan():
+    """A hot state with 1 - x1 below 1e-9 raises instead of being left out."""
+    with pytest.raises(ValueError, match="outside the scan"):
+        M.steady_states(0.05, {"gamma": np.inf, "x2c": 0.0, "beta": 0.1, "B": 28.0})
