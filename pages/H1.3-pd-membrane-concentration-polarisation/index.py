@@ -1040,8 +1040,8 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 
 # %%
 say("The verdict holds for a velocity profile that is already developed where the membrane "
-    "begins, and for negligible axial diffusion, which the 2-D equation leaves out. The paper's "
-    "laminar case does not meet this, by the page's estimate, unless the flow develops before the membrane, on which the paper says nothing (the module length is not printed "
+    "begins, and for negligible axial diffusion, which the 2-D equation leaves out. By the page's "
+    "estimate the paper's laminar case meets neither condition; a flow that develops before the membrane, on which the paper says nothing, would meet only the first (the module length is not printed "
     "in the paper, so $L/d$ follows from the printed $Re$ and depletion): at its $Re$ of <<re>> a "
     "depletion of <<a>> to <<b>> % needs $L/d$ of <<l1:.2f>> to <<l2:.2f>>, while the profile "
     "needs about $<<ec>>\\,Re$ = <<dv:.1f>> diameters to develop, and the axial Péclet number "

@@ -35,7 +35,7 @@ this page's model is kept as simple as the film it tests.
 - **With the exact film and a developed velocity profile, the averaged coefficient gets the
   module total nearly right and the outlet CPC wrong.** At the test condition (Gz 500; its
   inputs are chosen so that the 2-D depletion, 5.677 <!-- claim: r1_depl_pct --> %, and the inlet CPC lie at
-  the level of the paper's one laminar case) a module built on the exact Stefan film with
+  the level of the paper's case at Re of about 115) a module built on the exact Stefan film with
   Eq. (9)'s averaged coefficient recovers 0.10802 <!-- claim: r1_rec_1d --> of the inlet H2
   against 0.10744 <!-- claim: r1_rec_2d --> from the 2-D solve
   (0.53437 <!-- claim: r1_rec_gap_pct --> %), but its outlet CPC is
@@ -72,7 +72,8 @@ this page's model is kept as simple as the film it tests.
   than modelling them. 
 - **Developed flow and no axial diffusion.** The first finding holds for a velocity profile that
   is already developed where the membrane begins, and for negligible axial diffusion, which the
-  2-D equation leaves out. The paper's laminar case does not meet this, by the page's estimate, unless the flow develops before the membrane, on which the paper says nothing
+  2-D equation leaves out. By the page's estimate the paper's laminar case meets neither condition; a flow that
+  develops before the membrane, on which the paper says nothing, would meet only the first
   (the module length is not printed in the paper, so L/d follows from the printed Re and
   depletion, with the assumed Schmidt range): a depletion in the paper's "(4–7%)" needs L/d of
   0.033989 <!-- claim: r2_Ld_min --> to 0.14158 <!-- claim: r2_Ld_max -->, while the profile

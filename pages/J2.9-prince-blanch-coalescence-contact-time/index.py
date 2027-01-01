@@ -434,7 +434,7 @@ display(Markdown("Hold-up at 5.2 cm/s for which the radius of the mean bubble vo
 _v13 = float(DATA["fig13"].bubble_volume_cm3.iloc[0])
 say("The band at 5.2 cm/s is <<bl:.3f>> to <<bh:.3f>> (rounded to 0.001). Its lower end: the rate per volume of the model curve of Fig. 5 over the rate per bubble of Fig. 11, times the mean volume without salt of Fig. 13 (<<v13:.4f>> cm³), gives <<a:.3f>>. "
     "Its upper end: the model curve of Fig. 7 over the page's rate per bubble, times the same volume, gives <<b:.3f>>. "
-    "With the rate per bubble of Fig. 14 in place of the page's the upper end is <<bf:.3f>>, from the figures of the paper alone (two model curves and the same measured volume). The correlation of Akita and Yoshida gives <<p:.3f>>. "
+    "With the rate per bubble of Fig. 14 in place of the page's the upper end is <<bf:.3f>>, from the figures of the paper alone (two model curves and the same volume). The correlation of Akita and Yoshida gives <<p:.3f>>. "
     "Fig. 6 has a smaller mean volume for the same gas rate, <<v6:.4f>> cm³, from the runs of Figs. 4 to 7; the page takes Fig. 13 because the rates per bubble of Figs. 11 and 14 belong to the salt experiments, and neither choice puts all factors in one run. With it the band would be <<l6:.3f>> to <<h6:.3f>>, and <<i8:d>> of the four cases with the eight classes "
     "and <<i12:d>> with classes up to 1.2 cm³ would lie inside it with the whole interval. "
     "With the measured point of Fig. 5 over the measured point of Fig. 12 the same product is <<m13:.3f>> (volume of Fig. 13) or <<m6:.3f>> (volume of Fig. 6). "
@@ -587,7 +587,8 @@ say("**Identities, true by construction.** The class scheme conserves the gas vo
 #
 # The page registers its claims with their checks. The break table then injects one defect, or one competing reading, at a time through
 # the configuration, and shows which claims fail. A row named "sensitivity" swaps a CHOSEN value of the page for an alternative and is no defect. In the row with the
-# wave number 1/r_e 55 claims have no value, because no factor or dissipation rate brings the level to the drawn one; they are not counted as failed.
+# wave number 1/r_e 55 claims have no value and are not counted as failed. For 53 the study stops: no factor c from 0 to 6, or no dissipation rate from 0.9 to 1.4 times
+# Eq. 6, brings the computed level to the drawn one. For two no hold-up from 0.02 to 0.45 gives the printed radius.
 
 # %%
 V = lambda r: dict(rtol=r)   # noqa: E731
