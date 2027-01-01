@@ -5,7 +5,7 @@ Wurzbacher, Gebald, Brunner and Steinfeld (2016) heated a square bed of a CO2 so
 - **Structures:** `S4`, `S6`, `S10` (a transient in two space directions; isotherms that couple all fields; an outflow fixed by the constant pressure)
 - **Reference:** J. A. Wurzbacher, C. Gebald, S. Brunner and A. Steinfeld, Chem. Eng. J. 283, 1329-1338 (2016), doi `10.1016/j.cej.2015.08.035`, with its supporting information. Of the thesis of J. A. Wurzbacher (Diss. ETH No. 22172, 2015, doi `10.3929/ethz-a-010432423`) pages 15, 16, 38, 39, 43, 44, 62, 74, 86, 87, 94, 100, 107, 120 and 121 were read (pages 15, 16, 38 and 39: another sorbent, and the temperature of its middle at five pressures).
 - **Data:** wall temperature (Fig. 2), crossing times (Fig. S7) and four desorption times (thesis, Fig. 5-26), all DIGITISED (tier 4); the measured centre curve is loaded from `J1.15`; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
