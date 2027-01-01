@@ -820,7 +820,8 @@ def critical_powers(slab, v_max=12.0):
     points = uniform_turning_points(slab, v_max)
     if len(points) != 2:
         raise ValueError(f"the uniform model has {len(points)} turning points up to "
-                         f"v = {v_max:g}, not 2: solve the full model")
+                         f"v = {v_max:g}, not 2: check the units (m, W, K, Hz; chi has "
+                         "no unit), then solve the full model")
     out = {}
     for key, (v, power) in zip(("up", "lo"), points):
         b = float(slab.biot(v))

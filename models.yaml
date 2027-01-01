@@ -12674,7 +12674,7 @@ models:
       A ceramic slab heated by a plane microwave whose absorption rises with temperature, so that the steady temperature against the
       power is S-shaped. Kriegsmann's model takes the temperature as uniform and leaves the error, of the order of the Biot number, open.
       The page solves heat conduction and the wave equation together, with the constants of Gupta et al. (1999), and compares both critical powers:
-      the uniform model puts the upper one too high in every slab compared, and the lower one in every slab that also loses heat by radiation.
+      with these constants the uniform model puts both too high; where radiation adds little to the heat loss, the lower one can also come out slightly too low.
     section: I
     status: planned
     tier: T2

@@ -20,7 +20,8 @@ acquisition:
   date: '2027-01-01'
   estimated_error: half the drawn line width, column half_line_width_kW_cm3
   completeness: both turning points at 4 cm (Fig. 1), the upper power at 2 and 3 cm (Fig. 5), the eight local extremes of the upper power
-    between 0.3 and 7.1 cm (Fig. 4). Four points of the lower-power curve of Fig. 4 and the ends of Fig. 7 are in files of their own; Figs. 2, 3, 6 and 9 to 13 are not digitised.
+    between 0.3 and 7.1 cm (Fig. 4). Four points of the lower-power curve of Fig. 4 and the ends of Fig. 7 are in files of their own; Figs. 2, 3 and 9 to 13 are not
+    digitised; the loop ends of Fig. 6 were read once (1.71, 2.53 and 3.18 cm) and are not stored.
 conditions: Table I of the paper. COMPUTED curves of the paper, not measurements.
 columns:
 - {name: figure, unit: '-', description: figure number}

@@ -26,10 +26,13 @@
 #
 # **Catalog ID:** `I2.2` · **Structures:** `S3` · **Tier:** T2
 #
-# **Microwaves heat a ceramic slab until, at a certain power, its temperature jumps; it cools again only below a second, lower power. A model that gives the whole slab one temperature puts the first power too high in every slab compared here, and the second in every slab here that also loses heat
-# by radiation.** For a 1 cm slab with the constants of Gupta et al. (1999) the excess is 4.9 % and 34 %; the second is large because the slab is then at about 2200 K, where radiation makes the heat loss rise steeply. At the first power the cause is that the inside is hotter than the faces that
-# lose the heat, and hotter ceramic absorbs more; at the second, hotter ceramic also weakens the wave in the slab, which works the other way. Dividing the model's power by one plus a third of a Biot number (surface against internal heat transfer, with half the thickness and the slope of the whole
-# heat loss) leaves at most 12 % between 0.1 and 8 cm for these constants. Both models keep all properties constant except the absorption, so these are differences between two models, not design values.
+# **Microwaves heat a ceramic slab until, at a certain power, its temperature jumps; it cools again only below a second, lower power. For the constants
+# of Gupta et al. (1999) a model that gives the whole slab one temperature puts both powers too high, by 4.9 % and 34 % for a 1 cm slab.** The inside is
+# hotter than the faces that lose the heat, and hotter ceramic absorbs more, so a slab with a temperature profile needs less power; at the second
+# power, near 2200 K, radiation makes the difference large. There hotter ceramic also weakens the wave, which works the other way: where radiation adds
+# little to the heat loss, the second power of the one-temperature model can come out slightly too low. Dividing its powers by one plus a third of a Biot
+# number (surface against internal heat transfer, with half the thickness and the slope of the whole heat loss) leaves at most 12 % between 0.1 and 8 cm
+# for these constants; in both models only the absorption changes with temperature, so these are differences between two models, not design values.
 #
 # The *uniform model* is the one with a single temperature, the *full model* the one with a temperature profile. The **excess** is the power of the uniform model over that of the full model, minus one.
 
@@ -116,7 +119,7 @@ def say(text, **v):
 
 # %% [markdown]
 # **Who did what.** Spotz, Skamser and Johnson (1995) calculated the critical temperature for runaway as a function of the Biot number, by finite differences where the temperature gradients are large (abstract; the paper was not read). Kriegsmann and
-# Varatharajah (1993), cited through Gupta et al. (1999) and not consulted, belongs to the models with a constant field and a temperature profile. Gupta et al. solved the full problem and state that the lumped model is an approximation "only in the limiting case
+# Varatharajah (1993), cited through Gupta et al. (1999) and not consulted, belongs, like the work of Spotz et al., to the models that Gupta et al. describe as having a constant field and a temperature profile (p. 4659). Gupta et al. solved the full problem and state that the lumped model is an approximation "only in the limiting case
 # of very small (and perhaps unrealistic) values of slab thickness" (p. 4665). The error of the two critical powers as a number was not found in the papers read. Spotz et al. may contain it: according to the abstract they treat both the limit of small temperature gradients and the case with large ones.
 
 # %% [markdown]
@@ -204,7 +207,7 @@ print(f"1 kW/cm3 of applied power is an incident flux of {TABLE_I.flux_per_power
 # thickness) and Fig. 8 (both powers of a 1 cm slab against the loss tangent). They are
 # **points of computed curves, not measurements**: they test whether this page solves the same equations. The reading error is taken as half the width of the drawn line.
 #
-# Fig. 7 is not used: the loops drawn in it correspond to about 2.0 kW/cm³ in Fig. 4 of the same paper, and the
+# Fig. 7 is not used as a test of the powers: the loops drawn in it correspond to about 2.0 kW/cm³ in Fig. 4 of the same paper, and the
 # caption gives 2.5. We read the loop ends of Fig. 6 in
 # the same way; in Fig. 4 they lie at 5.0 to 5.1 kW/cm³, as the caption of Fig. 6 says (5).
 #
@@ -324,7 +327,8 @@ rule_cases = {"chi = 3, 1.5 cm": case(d=1.5 * CM, chi=3.0),
               "emissivity 0, 1.25 cm": no_radiation,
               "chi = 0.7, 4 cm": case(d=4 * CM, chi=0.7),
               "chi = 0.6, 4 cm": case(d=4 * CM, chi=0.6),
-              "emissivity 0.5, 1.5 cm": case(d=1.5 * CM, emissivity=0.5)}
+              "emissivity 0.5, 1.5 cm": case(d=1.5 * CM, emissivity=0.5),
+              "chi = 3, emissivity 0.2, 1.3 cm": case(d=1.3 * CM, chi=3.0, emissivity=0.2)}
 still_air = case(h=10.0)
 arrhenius = case(**ARRHENIUS)
 bare = case(h=10.0, emissivity=0.0)
@@ -469,7 +473,8 @@ for label, f in (("full model, kW/cm3", lambda c: f"{c.full:.3f}"),
 # ### How much of the 34 % belongs to these constants
 #
 # The excess at the lower power depends strongly on how steeply the absorption rises with temperature, because a
-# steeper rise puts the lower power at a lower temperature, where radiation counts for less.
+# steeper rise puts the lower power at a lower temperature, where radiation counts for less. Gupta et al. (p. 4664) already say that this
+# steepness "determines the ignition and extinction temperatures".
 
 # %%
 print("chi   T at the lower power, K   Bi_s there   excess, upper power   excess, lower power")
@@ -675,8 +680,8 @@ fk_course = [M.fk_critical(b)[1] / b for b in np.geomspace(1e-3, 1e4, 200)]
 assert np.all(np.diff(fk_course) > 0)          # the ratio rises over the whole range
 
 # %%
-say("At the lower power the answer of the field takes the ratio from <<a:.2f>> to <<b:.2f>> (Table I, 1 cm) and from <<c:.2f>> to <<d:.2f>> "
-    "(no radiation, 1.25 cm), where it turns the sign. At the upper power it changes the ratio by less than 0.001.",
+say("At the lower power, letting the field respond to the temperature takes the ratio from <<a:.2f>> to <<b:.2f>> (Table I, 1 cm, K = 1000 W/(m K)) and from <<c:.2f>> to <<d:.2f>> "
+    "(no radiation, 1.25 cm, the same K), where it turns the sign. At the upper power it changes the ratio by less than 0.001.",
     a=split["1cm"]["held"]["lo"], b=split["1cm"]["free"]["lo"], c=split["no_radiation"]["held"]["lo"], d=split["no_radiation"]["free"]["lo"])
 say("For convection only, $f = e^v$ and an even field the critical state is known in closed form: the slab of Frank-Kamenetskii "
     "with a surface resistance (Thomas, 1958, \"On the thermal conduction equation for self-heating materials with surface cooling\", "
@@ -749,11 +754,11 @@ say("At 1 cm and the lower power, convection alone leaves <<c:.0f>> % and loss o
 
 # %%
 cases = {"still air, h = 10, 1 cm": still_air, "Arrhenius law, 1 cm": arrhenius, **rule_cases}
-print("                          upper power             lower power")
-print("case                      excess     left         excess     left     Bi_s")
+print("                                 upper power             lower power")
+print("case                             excess     left         excess     left     Bi_s")
 for name, pair in cases.items():
     u, l = pair["up"], pair["lo"]
-    print(f"{name:24s} {100 * u.excess:6.1f} % {100 * u.left:+7.1f} %    {100 * l.excess:9.1f} % {100 * l.left:+7.1f} % {l.biot:7.2f}")
+    print(f"{name:31s} {100 * u.excess:6.1f} % {100 * u.left:+7.1f} %    {100 * l.excess:9.1f} % {100 * l.left:+7.1f} % {l.biot:7.2f}")
 
 
 def count_points(**change):
@@ -766,6 +771,9 @@ def count_points(**change):
 n_uniform, full_05 = count_points(chi=0.5)
 still_ratio = still_air["up"].excess / (10.0 * 0.005 / 10.0 / 3)
 low = no_radiation["lo"]
+weak = rule_cases["chi = 3, emissivity 0.2, 1.3 cm"]["lo"]          # radiation is a small part of the loss
+weak_loss = replace(TABLE_I, emissivity=0.2).g * ((1 + weak.v)**4 - 1)        # by radiation; by convection it is v
+weak_share = weak_loss / (weak.v + weak_loss)
 
 
 def signs(results):
@@ -782,7 +790,8 @@ say("- **The lower power can also come out too low.** Without radiation at 1.25 
     "<<f:.3f>>, an excess of <<e:.1f>> %. It is also too low at K = 1000 W/(m K), so this is not an effect of a large Biot number: hotter ceramic weakens the "
     "wave, and here that outweighs its stronger absorption.\n"
     "- **How often.** Of the <<n>> slabs solved with both models the lower power is too low in <<lo>>, and in <<rlo>> of the <<rad>> "
-    "with radiation; the upper power in <<up>>.\n"
+    "with radiation; the upper power in <<up>>. The one with radiation has $\\chi$ = 3, emissivity 0.2 and 1.3 cm: there radiation is <<ws:.0f>> % of the heat "
+    "loss at the lower power, and the excess is <<we:.1f>> %.\n"
     "- **The rule can make a small error larger.** Without radiation at 1.25 cm and at $\\chi$ = 3, 1.5 cm the lower power is further off after the correction "
     "(<<a:.1f>> % and <<b:.1f>> %) than before.\n"
     "- **It can leave more where $Bi_s$ is above 1.** At $\\chi$ = 0.7 and 4 cm ($Bi_s$ = <<bi:.1f>>) it takes the excess from <<x:.0f>> % to <<y:.0f>> %, and at "
@@ -793,6 +802,7 @@ say("- **The lower power can also come out too low.** Without radiation at 1.25 
     "high, <<r:.0f>> times a third of that number: most of $Bi_s$ here is the slope of the radiation loss.",
     n=sign_count["slabs_compared"], lo=sign_count["slabs_lower_too_low"], up=sign_count["slabs_upper_too_low"] or "none",
     rad=sign_count["slabs_radiating"], rlo=sign_count["slabs_radiating_lower_too_low"] or "none", z=100 * rule_cases["chi = 0.6, 4 cm"]["lo"].left,
+    ws=100 * weak_share, we=100 * weak.excess,
     u=low.uniform, f=low.full, e=100 * low.excess, a=100 * low.left, b=100 * rule_cases["chi = 3, 1.5 cm"]["lo"].left,
     bi=rule_cases["chi = 0.7, 4 cm"]["lo"].biot, x=100 * rule_cases["chi = 0.7, 4 cm"]["lo"].excess,
     y=100 * rule_cases["chi = 0.7, 4 cm"]["lo"].left, nu="no" if n_uniform == 0 else n_uniform, m=len(full_05),
@@ -914,7 +924,7 @@ print(f"error on 400 cells over round-off at 4 cm: above 1e3 (here {above_noise:
 # ### Claims and break rows
 #
 # Every number that carries a statement is registered with its check, and has a *break row*: a
-# defect put in on purpose, which must fail that check.
+# defect put in on purpose, which must fail that check. The two counts of slabs (`slabs_compared`, `slabs_radiating`) have none: they are lengths of a list.
 
 # %%
 def two(name, pair, rule, **kw):
@@ -964,6 +974,7 @@ claims.exact("slabs_radiating", sign_count["slabs_radiating"], structural=True, 
 for name in ("slabs_lower_too_low", "slabs_upper_too_low", "slabs_radiating_lower_too_low"):
     claims.exact(name, sign_count[name], note="slabs of the list with a negative excess")
 claims.value("too_low_no_radiation", -no_radiation["lo"].excess, rtol=0.03, note="same case, as a shortfall")
+claims.value("too_low_weak_radiation", -weak.excess, rtol=0.03, note="chi = 3, emissivity 0.2, 1.3 cm, as a shortfall")
 claims.value("largest_excess_upper", top["up excess max"][1], rtol=0.01)
 claims.value("largest_excess_lower", top["lo excess max"][1], rtol=0.01)
 claims.bound("left_after_rule_upper", worst["up"], max=0.03, basis="chosen", note="0.1 to 8 cm, Table I; " + SET)
@@ -1114,6 +1125,7 @@ for name in split:
 hit("swapk", "split_upper_change", max(abs(q["free"]["lo"] - q["held"]["lo"]) for q in split.values()))
 hit("rad", "lower_excess_no_radiation", with_rad.excess)
 hit("rad", "too_low_no_radiation", -with_rad.excess)
+hit("rad", "too_low_weak_radiation", -compare(replace(TABLE_I, d=1.3 * CM, chi=3.0))["lo"].excess)
 hit("rad", "rule_worsens_no_radiation", abs(with_rad.left) - abs(with_rad.excess))
 
 hit("conv", "left_after_rule_upper", abs(rival[8, "convection"]["up"]))
@@ -1170,7 +1182,7 @@ for k, w in zip(KEYS, ("upper", "lower")):
     hit("alpha", f"biot_s_1e-4_{w}", k92_half[k].biot)
 hit("eps", "T_lower_uniform_1cm", 300 * (1 + M.uniform_turning_points(replace(TABLE_I, eps_r=20.0))[1][0]))
 hit("noise", "error_over_roundoff_4cm", over_roundoff(replace(TABLE_I, d=1e-4), scan_means(12.0)))
-print(f"{len(ROWS)} break rows; time so far (here {time.time() - T_START:.0f} s)")
+print(f"{len(ROWS)} break rows in this cell; time so far (here {time.time() - T_START:.0f} s)")
 
 # %% [markdown]
 # ## What pymrm adds

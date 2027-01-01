@@ -64,7 +64,7 @@ validation:
   - "the closed slab of Frank-Kamenetskii with a surface resistance against the full solver"
   - "the absorbed part of the wave against one minus the reflected and transmitted parts"
   - "second order on four grids, against the check value and from successive grids"
-  - "each claim has a break row that moves it"
+  - "each claim has a break row that moves it, except the two counts of slabs"
 
 adds: >
   Little for the steady problem, which solve_bvp solves as well: construct_grad and construct_div with the face values as external
@@ -72,11 +72,12 @@ adds: >
 
 agreement: >
   The full model lies within half a drawn line width of the nine lower powers read from Fig. 8, of the four read from Fig. 4, and of six of the eight extremes
-  read from Fig. 4 of Gupta et al. (1999); two maxima are drawn higher, for a reason that was not found. Those points are computed curves,
+  read from Fig. 4 of Gupta et al. (1999); two maxima are drawn higher, for a reason that was not found;
+  the upper power at 3 cm in Fig. 5 is drawn 1 % higher, 1.6 half line widths. Those points are computed curves,
   not measurements.
 
 caveats: >
   Plane wave on one face, equal loss at both faces, constant conductivity, heat-transfer coefficient and permittivity, no melting,
   no cavity. The constants are those of Table I of Gupta et al., which names no material. At the lower power the 1 cm slab is at
-  about 2200 K. The size of the error belongs to these constants; without radiation the page has slabs for which the uniform model puts the
+  about 2200 K. The size of the error belongs to these constants; with little or no radiation the page has slabs for which the uniform model puts the
   lower power too low, and the correction can make a small error larger.

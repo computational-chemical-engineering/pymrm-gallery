@@ -212,19 +212,19 @@
     },
     "slabs_compared": {
       "kind": "exact",
-      "value": 86,
+      "value": 87,
       "structural": true,
       "note": "length of the list of slabs solved with both models"
     },
     "slabs_radiating": {
       "kind": "exact",
-      "value": 82,
+      "value": 83,
       "structural": true,
       "note": "those of the list with an emissivity above 0"
     },
     "slabs_lower_too_low": {
       "kind": "exact",
-      "value": 3,
+      "value": 4,
       "note": "slabs of the list with a negative excess"
     },
     "slabs_upper_too_low": {
@@ -234,7 +234,7 @@
     },
     "slabs_radiating_lower_too_low": {
       "kind": "exact",
-      "value": 0,
+      "value": 1,
       "note": "slabs of the list with a negative excess"
     },
     "too_low_no_radiation": {
@@ -242,6 +242,12 @@
       "value": 0.011149709840029498,
       "rtol": 0.03,
       "note": "same case, as a shortfall"
+    },
+    "too_low_weak_radiation": {
+      "kind": "value",
+      "value": 0.0037168816999159082,
+      "rtol": 0.03,
+      "note": "chi = 3, emissivity 0.2, 1.3 cm, as a shortfall"
     },
     "largest_excess_upper": {
       "kind": "value",
@@ -648,6 +654,9 @@
       "radiation of Table I put back (emissivity 0.7)"
     ],
     "too_low_no_radiation": [
+      "radiation of Table I put back (emissivity 0.7)"
+    ],
+    "too_low_weak_radiation": [
       "radiation of Table I put back (emissivity 0.7)"
     ],
     "rule_worsens_no_radiation": [
