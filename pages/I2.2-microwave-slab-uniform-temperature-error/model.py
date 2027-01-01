@@ -534,8 +534,10 @@ def _limits(models, states):
 def full_turning_points(slab, grids=(200, 400), means=None, readings=None):
     """Turning points of the full model on several grids with their limits.
 
-    The whole temperature range is scanned on the coarsest grid; the finer grids
-    start from the turning points found there.
+    Mean temperatures up to v = 9 (12/chi when lower) are scanned on the coarsest
+    grid unless ``means`` is given; the finer grids start from the turning points
+    found there. With the field computed the turning points come in pairs: an odd
+    number gives a warning, because the scan stopped too early.
 
     Returns
     -------
@@ -545,6 +547,10 @@ def full_turning_points(slab, grids=(200, 400), means=None, readings=None):
     """
     models = [SlabModel(slab, n) for n in grids]
     states = [[x] for x in models[0].turning_points(means)]
+    if len(states) % 2 and slab.field != "even":
+        warnings.warn(f"{len(states)} turning point(s) found, an odd number: the scan of "
+                      "the mean temperature stopped before the last one; give a higher "
+                      "range, for example means=scan_means(14.0)", stacklevel=2)
     for old, m in zip(models[:-1], models[1:]):
         for s in states:
             s.append(m.follow(m.from_grid(old, s[-1]), step=0.01))

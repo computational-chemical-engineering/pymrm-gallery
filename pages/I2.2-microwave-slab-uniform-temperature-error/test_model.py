@@ -79,3 +79,13 @@ def test_held_field_jacobian():
     x = m.start(2.0)
     x = x * (1 + 0.1 * np.sin(np.arange(x.size)))
     assert check_jacobian(lambda y: m.residual(y, mean=2.0), x)["ok"]
+
+
+def test_short_scan_warns():
+    """1 cm, chi = 0.6: the default scan misses the lower power and says so."""
+    slab = M.Slab(chi=0.6)
+    with pytest.warns(UserWarning, match="odd number"):
+        assert len(M.full_turning_points(slab, (50, 100))) == 1
+    found = M.full_turning_points(slab, (50, 100), M.scan_means(14.0))
+    assert len(found) == 2
+    assert abs(found[1]["power"] / 8.252 - 1) < 1e-3       # reader's own solver

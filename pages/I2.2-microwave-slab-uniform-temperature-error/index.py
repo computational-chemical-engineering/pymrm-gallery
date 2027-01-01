@@ -26,13 +26,12 @@
 #
 # **Catalog ID:** `I2.2` · **Structures:** `S3` · **Tier:** T2
 #
-# **Microwaves heat a ceramic slab until, at a certain power, its temperature jumps; it cools again only below a second, lower power. For the constants
-# of Gupta et al. (1999) a model that gives the whole slab one temperature puts both powers too high, by 4.9 % and 34 % for a 1 cm slab.** The inside is
-# hotter than the faces that lose the heat, and hotter ceramic absorbs more, so a slab with a temperature profile needs less power; at the second
-# power, near 2200 K, radiation makes the difference large. There hotter ceramic also weakens the wave, which works the other way: where radiation adds
-# little to the heat loss, the second power of the one-temperature model can come out slightly too low. Dividing its powers by one plus a third of a Biot
-# number (surface against internal heat transfer, with half the thickness and the slope of the whole heat loss) leaves at most 12 % between 0.1 and 8 cm
-# for these constants; in both models only the absorption changes with temperature, so these are differences between two models, not design values.
+# **Microwaves heat a ceramic slab until, at a certain power, its temperature jumps; it cools again only below a second, lower power. For a 1 cm slab
+# with the constants of Gupta et al. (1999), a model that gives the whole slab one temperature puts the first power 4.9 % and the second 34 % too
+# high.** The inside is hotter than the faces that lose the heat, and hotter ceramic absorbs more, so a slab with a temperature profile needs less
+# power; at the second power, near 2200 K, radiation makes the difference large. Where radiation adds little to the heat loss, the second power can come
+# out slightly too low instead, because hotter ceramic also weakens the wave. For these constants, dividing both powers by one plus a third of a Biot
+# number that includes radiation leaves an error of at most 12 % between 0.1 and 8 cm; this compares two models and gives no design values.
 #
 # The *uniform model* is the one with a single temperature, the *full model* the one with a temperature profile. The **excess** is the power of the uniform model over that of the full model, minus one.
 
@@ -119,7 +118,7 @@ def say(text, **v):
 
 # %% [markdown]
 # **Who did what.** Spotz, Skamser and Johnson (1995) calculated the critical temperature for runaway as a function of the Biot number, by finite differences where the temperature gradients are large (abstract; the paper was not read). Kriegsmann and
-# Varatharajah (1993), cited through Gupta et al. (1999) and not consulted, belongs, like the work of Spotz et al., to the models that Gupta et al. describe as having a constant field and a temperature profile (p. 4659). Gupta et al. solved the full problem and state that the lumped model is an approximation "only in the limiting case
+# Varatharajah (1993), cited through Gupta et al. (1999) and not consulted, belongs, like the work of Spotz et al., to the models that Gupta et al. describe as having a constant field and a temperature profile (p. 4659; they count Spotz et al. also among the models with uniform field and temperature). Gupta et al. solved the full problem and state that the lumped model is an approximation "only in the limiting case
 # of very small (and perhaps unrealistic) values of slab thickness" (p. 4665). The error of the two critical powers as a number was not found in the papers read. Spotz et al. may contain it: according to the abstract they treat both the limit of small temperature gradients and the case with large ones.
 
 # %% [markdown]
@@ -681,7 +680,7 @@ assert np.all(np.diff(fk_course) > 0)          # the ratio rises over the whole 
 
 # %%
 say("At the lower power, letting the field respond to the temperature takes the ratio from <<a:.2f>> to <<b:.2f>> (Table I, 1 cm, K = 1000 W/(m K)) and from <<c:.2f>> to <<d:.2f>> "
-    "(no radiation, 1.25 cm, the same K), where it turns the sign. At the upper power it changes the ratio by less than 0.001.",
+    "(no radiation, 1.25 cm, the same K), where it turns the sign. At the upper power of these two slabs it changes the ratio by less than 0.001.",
     a=split["1cm"]["held"]["lo"], b=split["1cm"]["free"]["lo"], c=split["no_radiation"]["held"]["lo"], d=split["no_radiation"]["free"]["lo"])
 say("For convection only, $f = e^v$ and an even field the critical state is known in closed form: the slab of Frank-Kamenetskii "
     "with a surface resistance (Thomas, 1958, \"On the thermal conduction equation for self-heating materials with surface cooling\", "
@@ -789,8 +788,8 @@ sign_count = signs(solved)
 say("- **The lower power can also come out too low.** Without radiation at 1.25 cm the uniform model gives <<u:.3f>> kW/cm³ and the full model "
     "<<f:.3f>>, an excess of <<e:.1f>> %. It is also too low at K = 1000 W/(m K), so this is not an effect of a large Biot number: hotter ceramic weakens the "
     "wave, and here that outweighs its stronger absorption.\n"
-    "- **How often.** Of the <<n>> slabs solved with both models the lower power is too low in <<lo>>, and in <<rlo>> of the <<rad>> "
-    "with radiation; the upper power in <<up>>. The one with radiation has $\\chi$ = 3, emissivity 0.2 and 1.3 cm: there radiation is <<ws:.0f>> % of the heat "
+    "- **In which slabs.** Of the <<n>> slabs solved with both models the lower power is too low in <<lo>>, and in <<rlo>> of the <<rad>> "
+    "with radiation; the upper power in <<up>>. The slabs were chosen and most radiate strongly, so these counts are no frequency. The one with radiation has $\\chi$ = 3, emissivity 0.2 and 1.3 cm: there radiation is <<ws:.0f>> % of the heat "
     "loss at the lower power, and the excess is <<we:.1f>> %.\n"
     "- **The rule can make a small error larger.** Without radiation at 1.25 cm and at $\\chi$ = 3, 1.5 cm the lower power is further off after the correction "
     "(<<a:.1f>> % and <<b:.1f>> %) than before.\n"
@@ -923,7 +922,7 @@ print(f"error on 400 cells over round-off at 4 cm: above 1e3 (here {above_noise:
 # %% [markdown]
 # ### Claims and break rows
 #
-# Every number that carries a statement is registered with its check, and has a *break row*: a
+# The numbers that carry the conclusions are registered with their check, and each has a *break row*: a
 # defect put in on purpose, which must fail that check. The two counts of slabs (`slabs_compared`, `slabs_radiating`) have none: they are lengths of a list.
 
 # %%
@@ -1203,7 +1202,9 @@ print(f"{len(ROWS)} break rows in this cell; time so far (here {time.time() - T_
 # warns when $Bi_s$ is above 1 or a constant lies outside the cases solved on this page.
 #
 # For $Bi_s$ above about 1, or when the uniform model gives no turning point, solve the full model:
-# `full_turning_points(slab)` does this; `compare(slab)` also gives the excess of the uniform model. For constants outside
+# `full_turning_points(slab)` does this; `compare(slab)` also gives the excess of the uniform model. By default both scan the mean temperature
+# up to $v$ = 9 (or 12/$\chi$ when that is lower) and can miss the lower power: at 1 cm and $\chi$ = 0.6 they find the upper power only. With the field
+# computed the turning points come in pairs, so an odd number means that the scan was too short (`full_turning_points` warns): pass `means=scan_means(14.0)`. For constants outside
 # these cases, check one thickness with `compare`.
 
 # %%
