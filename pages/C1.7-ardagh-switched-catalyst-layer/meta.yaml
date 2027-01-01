@@ -72,7 +72,7 @@ adds: >
 agreement: >
   With our end points the printed level rates (1e3 to 1e5 Hz) come back within 10 %; over all rows up to 1e5 Hz the chosen rule is
   missed. The fall at the highest frequencies is not in the periodic solution, and we do not know why the two differ. One reading,
-  for the table only: runs that stop after one common number of cycles give it at most of the cells that can tell, on the part of the
+  tested on the table only: runs that stop after one common number of cycles give it at most of the cells that can tell, on the part of the
   way from start to level. The values are printed on the page and checked by CI.
 
 caveats: >
