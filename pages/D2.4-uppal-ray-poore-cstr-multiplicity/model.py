@@ -2,7 +2,7 @@
 
 All quantities are dimensionless. ``x1`` is the conversion, ``x2 = gamma (T - Tf)/Tf`` the scaled temperature rise,
 ``B = gamma (-dH) cAf/(rho Cp Tf)`` the scaled adiabatic rise (it contains gamma), ``beta = hA tau/(V rho Cp)`` the
-heat-transfer group (it does not contain ``Da``) and ``Da = k(Tf) tau``. ``gamma = inf`` is the limit
+heat-transfer group and ``Da = k(Tf) tau``; both are proportional to the residence time ``tau``. ``gamma = inf`` is the limit
 ``exp(x2/(1 + x2/gamma)) -> exp(x2)`` at fixed ``x2``, ``B`` and ``x2c``.
 
 Every function takes the published constants as one dict ``par = {gamma, x2c, beta, B}``, so a break-table row
@@ -61,10 +61,16 @@ def residual_jac(y, Da, par, drop_denominator=False):
 
 
 def steady_states(Da, par, n_scan=2000):
-    """Conversions x1 in (0, 1) with Da(x1) = Da (Eq 8 as f1 = 0 on the branch): every sign change, by ``find_roots``."""
+    """Conversions x1 in (0, 1) with Da(x1) = Da (Eq 8 as f1 = 0 on the branch): every sign change, by ``find_roots``.
+
+    Raises ``ValueError`` when a steady state lies outside the scanned range of conversions (1e-9 to 1 - 1e-9).
+    """
     def f(x1):
         _, d = branch_point(x1, par)
         return np.log(d / Da)
+    if f(1e-9) > 0.0 or f(1.0 - 1e-9) < 0.0:
+        raise ValueError(f"Da = {Da:g} has a steady state with x1 or 1 - x1 below 1e-9, outside the scan; "
+                         "take x1 = 0 or 1 for it, or bring Da closer to the folds")
     out = find_roots(f, 1e-9, 1.0 - 1e-9, n_scan=n_scan, xtol=1e-14)
     return list(out["roots"])
 

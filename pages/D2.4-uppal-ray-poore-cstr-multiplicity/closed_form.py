@@ -132,11 +132,11 @@ def cubic_coeffs(par):
 
 
 def s_eq23(par):
-    """Roots s1 < s2 of Eq 23 in (0, 1). At gamma -> infinity and x2c = 0 the cubic reduces to
-    B x^2 - (B + 1 + beta) x + (2 + beta) = 0 (derived from Eq 20, not printed)."""
+    """Roots s1 < s2 of Eq 23 in (0, 1). At gamma -> infinity the cubic reduces to
+    B x^2 - (B + 1 + beta) x + (2 + beta) = 0 for every x2c, because each x2c term of Eq 20 carries 1/gamma
+    (derived from Eq 20, not printed)."""
     b, B = par["beta"], par["B"]
     if np.isinf(par["gamma"]):
-        assert par["x2c"] == 0.0
         d = (B + 1 + b) ** 2 - 4 * B * (2 + b)
         if d < 0:
             return []
@@ -357,19 +357,20 @@ def table1_study(table_str, par_of=None, fold_fn=None):
                 continue
             if x is None:
                 cells.append({"case": k, "point": pt, "quantity": pt, "printed": printed_x, "computed": math.nan,
-                              "halfunits": math.nan, "round": False, "trunc": False, "margin": math.nan})
+                              "halfunits": math.nan, "round": False, "trunc": False, "cut_off": False, "margin": math.nan})
                 cells.append({"case": k, "point": pt, "quantity": DA_NAME[pt], "printed": printed_da, "computed": math.nan,
-                              "halfunits": math.nan, "round": False, "trunc": False, "margin": math.nan})
+                              "halfunits": math.nan, "round": False, "trunc": False, "cut_off": False, "margin": math.nan})
                 continue
             for qty, comp, ps in ((pt, x, printed_x), (DA_NAME[pt], Da_eq8(x, par), printed_da)):
                 hu, rnd, trc, mg = cell_test(comp, ps)
                 cells.append({"case": k, "point": pt, "quantity": qty, "printed": ps, "computed": comp,
-                              "halfunits": hu, "round": rnd, "trunc": trc and not rnd, "margin": mg})
+                              "halfunits": hu, "round": rnd, "trunc": trc and not rnd, "cut_off": trc, "margin": mg})
     n_round = sum(c["round"] for c in cells)
     n_trunc = sum(c["trunc"] for c in cells)
+    n_cut = sum(c["cut_off"] for c in cells)          # equal to the computed value cut off after the last printed digit
     n_neither = sum((not c["round"]) and (not c["trunc"]) for c in cells)
     fin = [c["margin"] for c in cells if math.isfinite(c["margin"])]
-    return {"cells": cells, "n_cells": len(cells), "round": n_round, "trunc_only": n_trunc, "neither": n_neither,
+    return {"cells": cells, "n_cells": len(cells), "round": n_round, "trunc_only": n_trunc, "cut_off": n_cut, "neither": n_neither,
             "min_margin": min(fin) if fin else math.nan, "points": points, "regions_match": n_region}
 
 

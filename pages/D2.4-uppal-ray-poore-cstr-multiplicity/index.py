@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Multiplicity and ignition/extinction: what Uppal, Ray and Poore's criteria decide for the CSTR"
-# description: "Uppal, Ray and Poore (1974) print a formula for the folds, a cubic for the Hopf points and, for infinite activation energy, the direction of the periodic branch of a non-adiabatic CSTR. An independent computation on their model tests those criteria at selected points and compares Table 1's folds, Hopf points, regions and signs."
+# description: "Uppal, Ray and Poore (1974) give formulas for when a cooled stirred tank has several steady states and when it oscillates. The folds alone do not give the range in which the tank jumps between cold and hot, and the chart for infinite activation energy cannot be used near the lines between its kinds of behaviour. An independent computation on their model tests the formulas and Table 1."
 # categories: [sec:D, struct:S1, tier:T0, data:tier0]
 # date: 2026-12-07
 # ---
@@ -26,12 +26,18 @@
 #
 # **Catalog ID:** `D2.4` · **Structures:** `S1` (two ODEs in time, a lumped CSTR) · **Tier:** T0
 #
-# Uppal, Ray and Poore (1974) print analytic criteria that decide, for a first-order exothermic reaction in a cooled
-# CSTR, where the steady states are multiple (Eqs 9 to 14), where they lose stability to oscillations (Eqs 19 to 29)
-# and in which direction the periodic branch grows (Eqs 31 to 33, for $\gamma \to \infty$), and a table of seven numerical cases (Table 1).
-# This page asks whether those criteria are right: **do the paper's analytic criteria agree with an independent
-# computation on its model, and how many cells of Table 1 does it reproduce to the printed digits?** The page evaluates selected printed
-# criteria, computes the same quantities by routes that do not use those criteria, and counts the tested Table 1 cells that agree.
+# A cooled stirred tank with an exothermic first-order reaction can have a cold and a hot steady state at the same feed, or no
+# stable steady state at all, and then it oscillates. Uppal, Ray and Poore (1974) give formulas that tell, from the heat of
+# reaction, the cooling, the activation energy and the coolant temperature, which of these a tank can show as its Damkohler number
+# Da (the rate constant at the feed temperature times the residence time) changes. **The folds, the values of Da at which the cold
+# or the hot steady state ceases to exist, do not alone give the range of Da in which the tank jumps between cold and hot, because
+# the hot state can start to oscillate first: in the paper's case 2 (infinite activation energy, coolant at feed temperature) the
+# oscillating tank falls back to the cold state at Da = 0.082 by the paper's computation, far above the fold of the hot state at
+# 0.048. Use the formulas with the real activation energy, not the paper's chart for an infinite one, when a tank lies near a line
+# between two kinds of behaviour: at a dimensionless activation energy gamma = 40 the lines have moved, and
+# four of the paper's seven tanks belong to another kind than the chart gives.** Recomputed on the
+# paper's model, the formulas are right once a slip in each of Eqs 9 and 10 is corrected, and 41 of the 44 fold and Hopf-point
+# entries compared in Table 1 agree to within one unit of the last digit.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -112,19 +118,17 @@ def say(text, **v):
 # dynamic behavior of continuous stirred tank reactors*, *Chem. Eng. Sci.* **29**(4), 967-985 (1974),
 # doi 10.1016/0009-2509(74)80089-8: the model (Eqs 1 to 4), the multiplicity criteria (Eqs 5 to 14), the stability
 # criteria (Eqs 15 to 29), the perturbation form and the direction of the periodic branch (Eqs 30 to 33), Table 1 and the figure captions.
-# **Hlavacek and Votruba, the catalogue's origin of the CSTR multiplicity analysis, were not consulted** (they are not
-# cited by the paper and not on disk), nor was the reference the paper names for case 5 (Hlavacek, Kubicek and
-# Jelinek, 1970). The paper treats the lumped CSTR only, so this page makes no statement about distributed reactors.
+# **Earlier work, as the paper gives it (p. 967):** Liljenroth (1918) and Van Heerden (1953) for multiple steady states, Bilous and
+# Amundson (1955) for their local stability, Aris and Amundson (1958) for limit cycles and a criterion for the direction in which they bifurcate.
+# The paper credits Eqs 28, 29 and 31 to 33 and the classification to Poore (its ref. 34, pp. 972 to 974). None of these was read for this page,
+# nor was the reference the paper names for case 5 (Hlavacek, Kubicek and Jelinek, 1970). The paper treats the lumped CSTR only, so this page makes no statement about distributed reactors.
 #
 # **The question** is decided by what the printed material predicts and an independent computation on its own model.
 # The paper says its analytic criteria "predict the existence and stability character of limit cycles" (abstract, p. 967). The page tests
 # selected predictions: R1 and R2 test the formula for the folds and the cubic for the Hopf points, R3 the lines
 # that bound the regions, R4 compares the folds, Hopf points and regions in Table 1, R5 tests the direction of the periodic branch and the printed signs, R6 checks the limit cycles at the
 # selected figure-caption values, and R7 compares the gamma-to-infinity classifications of Table 1 with finite-gamma results (a page
-# choice). **The message the page tests: the paper's analytic criteria agree with an independent computation on its
-# model to a relative gap of 1e-9, once two typesetting slips in Eqs 9 and 10 are corrected. Of the 44 fold and Hopf-point cells compared in Table 1,
-# 21 round to the printed entry, 20 match by truncation only and 3 match neither: case 3, Da3 is contradicted by the paper's text
-# (pp. 978-979), and case 4, s2 with Da4 is not reproduced, cause undetermined (the `Da*` column is not computed).**
+# choice).
 
 # %% [markdown]
 # ## The published model
@@ -137,7 +141,8 @@ def say(text, **v):
 #
 # $x_1$ is the **conversion** (not the concentration), $x_2 = \gamma (T - T_f)/T_f$ the temperature rise scaled by
 # $\gamma$, $B = \gamma(-\Delta H)c_{Af}/(\rho C_p T_f)$ the adiabatic rise (it contains $\gamma$),
-# $\beta = hA\tau/(V\rho C_p)$ the heat-transfer group (it does not contain $Da$) and $Da = k(T_f)\tau$. The
+# $\beta = hA\tau/(V\rho C_p)$ the heat-transfer group and $Da = k(T_f)\tau$. Both are proportional to the residence time $\tau$:
+# the criteria and diagrams change $Da$ at fixed $\beta$, which is a change of the rate constant, not of the feed rate. The
 # recycle only enters through $\tau$. The limit $\gamma \to \infty$ at fixed $x_2$, $B$ and $x_{2c}$ replaces the
 # exponent by $x_2$. The printed criteria are:
 #
@@ -152,7 +157,7 @@ def say(text, **v):
 # | line SM | $B = (1 + \beta)^3/\beta$ at $\gamma \to \infty$ | Eq 29 |
 # | direction of the periodic branch | $\delta_1$, $\delta_2$ at $\gamma \to \infty$ | Eqs 31 to 33 |
 #
-# **Two typesetting slips** are found by reading the page images against the paper's own later equations. In Eq 9
+# **Two slips** are found by reading the page images against the paper's own later equations. In Eq 9
 # the constant term is printed $1 + \beta + \beta x_{2c}^2/\gamma$ (and the denominator carries $\beta x_2$ for
 # $\beta x_{2c}$, which does not move the tested numerator roots): Eq 11 on the same page equals $b^2 - 4ac$ only with the squared bracket
 # $(1 + \beta + \beta x_{2c}/\gamma)^2$, and Eq 19 on p. 971 prints that squared bracket. In Eq 10 the numerator is
@@ -255,7 +260,7 @@ print(f"typed constants (beta, B of the seven cases; gamma of Fig. 2(e)) equal t
 # %% [markdown]
 # ## Results
 #
-# ### R1 and R2: model, groups, the slips, ignition, extinction and the Hopf points at the test condition
+# ### R1 and R2: model, groups, the slips, the folds and the Hopf points at the test condition
 #
 # At P the corrected closed forms are compared with route 2. The as-printed forms of Eqs 9 and 10 are computed
 # alongside to show what the slips would do.
@@ -282,7 +287,11 @@ def f_gaps(par=None, par_model=None, printed10=False, printed9=False):
 
 
 def f_numbers(par=None):
-    """R2: the numbers at P (folds, Hopf points, ignition, extinction, hysteresis width, frequencies)."""
+    """R2: the numbers at P (folds, Hopf points, their Da, the distance in Da between the folds, frequencies).
+
+    The keys ``Da_ignition``, ``Da_extinction`` and ``hysteresis_width`` name Da(m1), Da(m2) and their difference; they are
+    the ignition point, the extinction point and the hysteresis only of a tank that is stable up to both folds, which P is not.
+    """
     par = par or P
     m, s = cf.m_eq10(par), cf.s_eq23(par)
     Da = [cf.Da_eq8(x, par) for x in (*m, *s)]
@@ -300,9 +309,10 @@ printed_eq9 = cf.m_eq9(P, printed_constant=True)
 corrected = cf.m_eq10(P)
 say("At P the corrected Eqs 10 and 11 give the folds $m_1$ = <<a:.6f>> and $m_2$ = <<b:.6f>>, which route 2 finds as the two roots of "
     "$\\det J$ along the branch with a largest relative gap of <<g:.1e>>. The Hopf points are $s_1$ = <<s1:.6f>> and $s_2$ = <<s2:.6f>> "
-    "(largest gap <<h:.1e>>), the frequencies $\\omega_1$ = <<w1:.6f>> and $\\omega_2$ = <<w2:.6f>> (<<wg:.1e>>). The ignition point is "
-    "$Da$ = <<d1:.6f>> at $m_1$ and the extinction point $Da$ = <<d2:.6f>> at $m_2$, so the hysteresis is $Da$ = <<w:.6f>> wide; "
-    "the Hopf points sit at $Da_3$ = <<d3:.6f>> and $Da_4$ = <<d4:.6f>>, and $s_1 < m_1 < m_2 < s_2$ (region IV). "
+    "(largest gap <<h:.1e>>), the frequencies $\\omega_1$ = <<w1:.6f>> and $\\omega_2$ = <<w2:.6f>> (<<wg:.1e>>). The folds lie at "
+    "$Da$ = <<d1:.6f>> ($m_1$) and $Da$ = <<d2:.6f>> ($m_2$), <<w:.6f>> apart. They are not the ignition and extinction points of this tank: the cold state loses "
+    "stability at $Da_3$, before its fold, and the hot state is unstable between $Da_4$ and its fold. The page does not compute where the oscillation ends. "
+    "The Hopf points sit at $Da_3$ = <<d3:.6f>> and $Da_4$ = <<d4:.6f>>, and $s_1 < m_1 < m_2 < s_2$ (region IV). "
     "Eqs 19 and 20 at $x_{1s} = 0.45$ agree with the complex-step Jacobian to <<e19:.1e>> and <<e20:.1e>>.",
     a=corrected[0], b=corrected[1], g=F_GAPS["r1_fold_gap"], s1=F_NUM["r2_P_s1"], s2=F_NUM["r2_P_s2"], h=F_GAPS["r1_hopf_gap"],
     w1=F_NUM["r2_P_omega1"], w2=F_NUM["r2_P_omega2"], wg=F_GAPS["r1_omega_gap"], d1=F_NUM["r2_P_Da_ignition"],
@@ -339,6 +349,7 @@ ax.legend(fontsize=8, loc="lower right"); fig.tight_layout(); plt.show()
 # and SM (a trace-zero point coincides with a fold). The printed conditions are Eq 12 (and its limits Eqs 13 and 14) for M, Eqs 24 and 28 for S, and
 # Eq 29 for SM at $\gamma \to \infty$. At the tested parameter slices, route 2 finds the lines at the value of $B$ where the minimum of $\det J$ over the branch reaches zero
 # (the cusp), the maximum of $\operatorname{tr}J$ reaches zero (the trace roots merge), or $\operatorname{tr}J$ vanishes at the lower fold.
+# For $\gamma \to \infty$ a tank with $B$ less than both $4(1 + \beta)$ and $3 + \beta + 2\sqrt{2 + \beta}$ is in region I: one stable steady state at every $Da$ and no limit cycle (p. 974).
 
 # %%
 def f_lines(par=None, par_model=None, beta_closed_inf=3.0):
@@ -399,7 +410,7 @@ fig.tight_layout(); plt.show()
 # paper's Fig. 4, the signs of $\delta_1, \delta_2$ and $Da^*$ (where a limit cycle disappears, a global bifurcation the page does not compute).
 # Every $m$, $s$ and $Da$ cell (the numeric cells counted below) is computed from the closed forms and judged against its printed
 # string in half-units of its last digit (the verdict rules above). The region column and the sign column are checked against the ordering of
-# the computed points and the sign of $\delta_i$.
+# the computed points and the sign of $\delta_i$. The ordering does not split IIIa from IIIb, IVa from IVb or Va from Vb, as the paper's Fig. 5 does, so the region count below is for the six regions.
 
 # %%
 SIGNS = cf.parse_signs(TABLE_STR)
@@ -416,10 +427,16 @@ def f_table(fold_fn=None, par_model_of=None, cases=None, b_shift=-1.0):
     out["r4_cells_trunc_only__margin"] = out["r4_cells_neither__margin"] = study["min_margin"]
     out["r4_closest_call_halfunits"] = study["min_margin"]
     cells = pd.DataFrame(study["cells"])
+    out["r4_cells_trunc"], out["r4_cells_round_only"] = study["cut_off"], study["round"] + study["trunc_only"] - study["cut_off"]
+    out["r4_cells_trunc__margin"] = out["r4_cells_round_only__margin"] = study["min_margin"]
+    out["r4_cells_within_unit"] = int((cells.halfunits.abs() < 2.0).sum())
+    out["r4_cells_within_unit__margin"] = float((cells.halfunits.abs() - 2.0).abs().min())
     for k in (1, 2, 3, 4, 7):
         p = study["points"][k]
         if len(p["m"]) == 2:
             out[f"r2_c{k}_hysteresis_width"] = cf.Da_eq8(p["m"][0], p["par"]) - cf.Da_eq8(p["m"][1], p["par"])
+    m2_c2 = study["points"][2]["m"]
+    out["r2_c2_Da_hot_fold"] = cf.Da_eq8(m2_c2[1], study["points"][2]["par"]) if len(m2_c2) == 2 else np.nan
     c3 = cells[(cells.case == 3) & (cells.quantity == "Da3")].iloc[0]
     c4s, c4d = (cells[(cells.case == 4) & (cells.quantity == q)].iloc[0] for q in ("s2", "Da4"))
     low, high = float(PRINTED.loc["fig12_case3_Da3", "value_printed"]), float(PRINTED.loc["fig12_case3_Da2", "value_printed"])
@@ -450,14 +467,16 @@ TIMES["R4, R5 (Table 1)"] = time.time() - t_
 CELLS, STUDY, HOP = F_TAB["_cells"], F_TAB["_study"], F_TAB["_hop"]
 _tr = CELLS[CELLS["trunc"]]
 assert (_tr.halfunits > 0).all()      # the text below says the computed value is the larger in every truncation-only cell
-assert (F_TAB["r4_cells_total"], F_TAB["r4_cells_round"], F_TAB["r4_cells_trunc_only"], F_TAB["r4_cells_neither"]) == (44, 21, 20, 3)  # the counts typed in the message cell
+assert (F_TAB["r4_cells_total"], F_TAB["r4_cells_round"], F_TAB["r4_cells_trunc_only"], F_TAB["r4_cells_neither"], F_TAB["r4_cells_within_unit"]) == (44, 21, 20, 3, 41)  # 44 and 41 are typed in the opening
 _cl = CELLS.loc[CELLS["margin"].idxmin()]
 _half = 0.5 * 10.0 ** Decimal(_cl["printed"]).as_tuple().exponent
-say("Of the <<n:d>> numeric cells compared, <<r:d>> equal the rounded closed-form values, <<t:d>> more equal only their truncations (in every one the computed value "
-    "is larger by <<tmin:.2f>> to <<tmax:.2f>> half-units), and <<z:d>> match neither. The closest call to a decision boundary is <<mc:.4f>> half-units from a "
+say("Of the <<n:d>> numeric cells compared, <<co:d>> equal the computed value cut off after the last printed digit, <<ro:d>> equal only the rounded value and <<z:d>> match neither: "
+    "as a rule the entries of the table are cut off, not rounded. Counted the other way, <<r:d>> cells equal the rounded value, and the <<t:d>> that equal only the cut-off value lie "
+    "<<tmin:.2f>> to <<tmax:.2f>> half-units lower than the computed one. The closest call to a decision boundary is <<mc:.4f>> half-units from a "
     "boundary (case <<cc:d>>, ``<<cq:s>>``: the computed <<cv:.10f>> against the printed <<cp:s>> is <<ch:.4f>> half-units, a margin of <<ma:.1e>> in the quantity, far above the "
     "closed form's round-off). The region column matches in <<rg:d>> of 7 cases.",
     n=F_TAB["r4_cells_total"], r=F_TAB["r4_cells_round"], t=F_TAB["r4_cells_trunc_only"], z=F_TAB["r4_cells_neither"],
+    co=F_TAB["r4_cells_trunc"], ro=F_TAB["r4_cells_round_only"],
     mc=F_TAB["r4_cells_round__margin"], rg=F_TAB["r4_regions_match"], tmin=_tr.halfunits.min(), tmax=_tr.halfunits.max(),
     cc=int(_cl["case"]), cq=_cl["quantity"], cv=_cl["computed"], cp=_cl["printed"], ch=_cl["halfunits"], ma=F_TAB["r4_cells_round__margin"] * _half)
 neither = CELLS[(~CELLS["round"]) & (~CELLS["trunc"])]
@@ -476,15 +495,22 @@ print(neither.assign(computed=lambda d: d.computed.map(lambda v: f"{v:.8f}"), ha
 # The printed $Da_3$ = 0.1039 also exceeds the printed $Da_1$ = 0.10307 of the same case, which cannot be: $Da(m_1)$ is the largest $Da$ on the branch up to $m_2$, and $s_1 < m_1$.
 
 # %%
+_half4 = [cf.s_eq23({**M.case_par(4), "beta": M.CASES[4][0] + db, "B": M.CASES[4][1] + dB})[1]
+          for db in np.linspace(-0.05, 0.05, 11) for dB in np.linspace(-0.05, 0.05, 11)]      # half a unit of the printed beta 3.0 and B 16.2
 say("Case 3, $Da_3$: computed <<c:.8f>> against the printed 0.1039, <<h:+.1f>> half-units; the text brackets it between 0.10282 and 0.103, "
-    "<<a:.3e>> above the lower value and <<b:.3e>> below the upper one. Case 4: $s_2$ is <<hs:+.1f>> half-units and $Da_4$ <<hd:+.1f>> half-units from the printed entries.",
+    "<<a:.3e>> above the lower value and <<b:.3e>> below the upper one. Case 4: $s_2$ is <<hs:+.1f>> half-units and $Da_4$ <<hd:+.1f>> half-units from the printed entries; "
+    "with $\\beta$ and $B$ moved by up to half a unit of their last printed digit, $s_2$ stays between <<r0:.4f>> and <<r1:.4f>>, so the rounding of the inputs does not give the printed 0.9050.",
+    r0=min(_half4), r1=max(_half4),
     c=float(CELLS[(CELLS.case == 3) & (CELLS.quantity == "Da3")].computed.iloc[0]), h=F_TAB["r4_c3_Da3_halfunits"],
     a=F_TAB["r4_c3_Da3_minus_text_low"], b=F_TAB["r4_c3_text_high_minus_Da3"], hs=F_TAB["r4_c4_s2_halfunits"], hd=F_TAB["r4_c4_Da4_halfunits"])
 say("Route 2 (roots of $\\det J$ and $\\operatorname{tr}J$) reproduces every fold and Hopf point of the seven cases: largest relative gap <<gx:.1e>> in $x$ and <<gd:.1e>> in $Da$, "
     "with the same number of points found in <<ns:d>> of 7 cases. Cases 1 and 2 have trace roots $s_1$ between the folds, with $\\det A = \\omega^2$ = <<o1:.4f>> and <<o2:.4f>>, respectively. Both are saddles, and Table 1 leaves $s_1$ blank for both cases. "
-    "Hysteresis widths $Da_1 - Da_2$ of the cases with folds: "
+    "Distances $Da_1 - Da_2$ between the folds (the hysteresis of the tank in case 7 and, to <<e1:.0e>> in $Da$, in case 1; in cases 2, 3 and 4 the hot state loses stability at "
+    "$Da_4$, far above its fold, and in cases 3 and 4 the cold state loses stability at $Da_3$, before its fold: the hysteresis then runs from the $Da$ at which the oscillation ends, "
+    "which the page does not compute, up to $Da_1$ in case 2 and $Da_3$ in cases 3 and 4): "
     + ", ".join(f"case {k}: <<w{k}:.5f>>" for k in (1, 2, 3, 4, 7)) + ".",
     gx=F_TAB["r4_route_gap_x"], gd=F_TAB["r4_route_gap_Da"], ns=F_TAB["r4_route_cases_same_count"],
+    e1=cf.Da_eq8(STUDY["points"][1]["s"][1], M.case_par(1)) - cf.Da_eq8(STUDY["points"][1]["m"][1], M.case_par(1)),
     o1=CHECK_ROWS["T1_c1_s1_omega2_saddle"], o2=CHECK_ROWS["T1_c2_s1_omega2_saddle"],
     **{f"w{k}": F_TAB[f"r2_c{k}_hysteresis_width"] for k in (1, 2, 3, 4, 7)})
 
@@ -496,14 +522,15 @@ ax.scatter(np.arange(len(CELLS)), CELLS.halfunits.clip(-6, 30), c=col, s=14)
 for y_ in (-1, 0, 1, 2):
     ax.axhline(y_, color="gray", lw=0.6)
 ax.set_xlabel("Table 1 cell"); ax.set_ylabel("computed minus printed, half-units (clipped to 30)")
-ax.set_title("blue: rounds, orange: truncation only, red: neither"); fig.tight_layout(); plt.show()
+ax.set_title("blue: equals the rounded value, orange: only the cut-off value, red: neither"); fig.tight_layout(); plt.show()
 
 
 # %% [markdown]
 # ### R5: the direction of the periodic branch
 #
 # Eqs 31 to 33 (Poore, $\gamma \to \infty$ only) give $\delta_1$ and $\delta_2$: the sign says whether the periodic branch is stable or
-# unstable and on which side of the Hopf point it lies. The second route is the first Lyapunov coefficient $\ell_1$ of the model at the Hopf point
+# unstable and on which side of the Hopf point it lies. By p. 973, $\delta_1 > 0$ means a stable cycle at $Da$ to the right of $s_1$ and $\delta_1 < 0$ an unstable one to its left;
+# $\delta_2 < 0$ means a stable cycle to the left of $s_2$ and $\delta_2 > 0$ an unstable one to its right. The second route is the first Lyapunov coefficient $\ell_1$ of the model at the Hopf point
 # (Kuznetsov, *Elements of Applied Bifurcation Theory*, Eq. 3.20), computed from the model's own second and third derivatives with no use of Eqs 31 to 33.
 # The page finds that the braces of Eqs 31 and 32 have the opposite sign of $\ell_1$ at the tested Hopf points, and the two tested zero crossings agree.
 
@@ -810,20 +837,24 @@ fig.tight_layout(); plt.show()
 # %% [markdown]
 # ### R7 (a page choice): gamma = 40 against infinity
 #
-# Table 1 is at $\gamma \to \infty$. The paper says the dependence of lines S, M and SM on $\gamma$ is slight for $\gamma > 40$ (p. 974, in the paper's words about
-# the lines, a qualitative statement the page does not test). A sharper question the page can answer is how many of the seven cases keep their printed region
-# at $\gamma = 40$ by the same ordering rule of the folds and trace-zero points (route 1, and route 2 as a cross-check), and searches for a return to the printed region for each case that differs.
+# Table 1 is at $\gamma \to \infty$. The paper calls the dependence of the lines S, M and SM on $\gamma$ slight for $\gamma > 40$ and adds: "thus one could expect that these phase plots
+# for $\gamma \to \infty$ would be very close to those found for $\gamma > 40$" (p. 974). It reads this from its Fig. 2 (p. 970), which draws the lines for $\gamma$ = 10, 20, 40 and infinity at $x_{2c} = 0$.
+# This section tests that expectation on the regions of the seven cases, at the same $\beta$, $B$ and
+# $x_{2c} = 0$: which cases keep their printed region at $\gamma = 40$, and from which $\gamma$ on do the others return to it? Regions follow from the ordering of the folds and trace-zero points
+# (route 1, and route 2 as a cross-check).
 # A return to the printed region is located with `find_roots` as a sign change of a $\pm1$ label function of $\gamma$ for each case that differs at $\gamma = 40$.
 
 # %%
 def f_r7(gamma=40.0, x2c=0.0, model_x2c=None, model_beta_scale=1.0):
     """R7: classification of Table 1's seven cases at ``gamma``; the gamma above which each other case keeps its region."""
     same = same2 = 0
-    crit = {}
+    crit, regions, dist = {}, {}, {}
     for r in TABLE_STR.itertuples():
         k = int(r.case)
         par = M.case_par(k, gamma, x2c)
-        reg1 = cf.region_at(par)
+        reg1 = regions[k] = cf.region_at(par)
+        be, B_ = M.CASES[k]
+        dist[k] = min(abs(100 * (B_ / line - 1)) for line in (4 * (1 + be), cf.B_S_eq28(be), cf.B_SM_eq29(be)))
         pm = {**(par if model_x2c is None else M.case_par(k, gamma, model_x2c))}
         pm["beta"] = pm["beta"] * model_beta_scale
         reg2 = cf.region(cf.folds_route2(pm, 600), cf.hopf_route2(pm, 600))
@@ -832,6 +863,7 @@ def f_r7(gamma=40.0, x2c=0.0, model_x2c=None, model_beta_scale=1.0):
         if reg1 != r.region:
             crit[k] = cf.gamma_critical(k, r.region, g_lo=gamma, x2c=x2c)
     out = {"r7_cases_same_region": same, "r7_route2_agrees_with_route1": same2,
+           "_regions": regions, "_dist": dist,
            "_same_cases": [int(r.case) for r in TABLE_STR.itertuples() if int(r.case) not in crit]}
     out["r7_critical_cases"] = len(crit)
     # shift of the lines M, S, SM in B at beta = 3 between ``gamma`` and the limit gamma -> infinity (p. 974: "slight")
@@ -865,14 +897,32 @@ def f_r7(gamma=40.0, x2c=0.0, model_x2c=None, model_beta_scale=1.0):
     return out
 
 
+def f_cold(x2c=-4.0, gamma=20.0, beta=3.0):
+    """How far the lines M and S lie below their gamma -> infinity values (in % of B) with a coolant at ``x2c``."""
+    p = {"gamma": gamma, "x2c": x2c, "beta": beta}
+    return {"r7_M_cold_below_limit_pct": 100 * (1 - cf.B_M_eq12(p) / (4 * (1 + beta))),
+            "r7_S_cold_below_limit_pct": 100 * (1 - cf.B_S_route2(p, 8.0, 14.0) / cf.B_S_eq28(beta))}
+
+
 t_ = time.time()
 F_R7 = f_r7()
+F_COLD = f_cold()
 TIMES["R7"] = time.time() - t_
+_shift = min(F_R7[k_] for k_ in ("r7_M_shift_g40_pct", "r7_S_shift_g40_pct", "r7_SM_shift_g40_pct"))
+_moved = {k_: d_ for k_, d_ in F_R7["_dist"].items() if k_ not in F_R7["_same_cases"]}
+assert max(_moved.values()) < _shift < min(F_R7["_dist"][k_] for k_ in F_R7["_same_cases"])   # the text below says so
+assert F_R7["r7_critical_cases"] == 4                                  # typed in the opening
+assert [F_R7["_regions"][k_] for k_ in (6, 7)] == ["I", "I"]           # the text below says so
 say("At $\\gamma = 40$, <<same:d>> of 7 cases keep their printed region (cases <<sc:s>>). A return to the printed region was found at $\\gamma$ = <<c2:.3f>> for case 2, <<c4:.3f>> for case 4 "
     "(equal to $4B/(B - 4(1 + \\beta))$ = <<f4:.3f>>), <<c6:.3f>> for case 6 and <<c7:.2f>> for case 7. **The largest threshold found is $\\gamma$ = <<all:.2f>>.** "
     "Route 2 gives the same classification at $\\gamma = 40$ in <<r2:d>> of 7 cases, and on either side of the critical values (a relative 1e-3) in <<pairs:d>> of <<nc:d>>. "
-    "At $\\beta = 3$ the lines M, S and SM lie <<dm:.2f>>, <<ds:.2f>> and <<dsm:.2f>> % higher in $B$ at $\\gamma = 40$ than in the limit; p. 974 calls this dependence \"slight\", "
-    "which is qualitative and the page does not call it wrong.",
+    "At $\\beta = 3$ the lines M, S and SM lie <<dm:.2f>>, <<ds:.2f>> and <<dsm:.2f>> % higher in $B$ at $\\gamma = 40$ than in the limit. "
+    "The four cases that change lie within <<dmax:.1f>> % in $B$ of a line of the limit, which is less than each of these shifts; the three that keep their region lie at least <<dmin:.1f>> % from every line. "
+    "For these four cases the kind of phase plot expected from p. 974 is not found at every $Da$ until $\\gamma$ passes the values above: at $\\gamma = 40$ case 2 is in region <<g2:s>>, case 4 in <<g4:s>>, and cases 6 and 7 in <<g6:s>>, "
+    "where the tank has one stable steady state at every $Da$ and no limit cycle (p. 974). The test is on the region only; a case that keeps its region does not keep its $Da$ values. With a coolant colder than the feed the lines can also lie lower than in the limit: at $\\beta = 3$, $\\gamma = 20$, $x_{2c} = -4$ "
+    "line M lies <<cm:.2f>> % and line S <<cs:.2f>> % lower.",
+    dmax=max(_moved.values()), dmin=min(F_R7["_dist"][k_] for k_ in F_R7["_same_cases"]), g2=F_R7["_regions"][2], g4=F_R7["_regions"][4], g6=F_R7["_regions"][6],
+    cm=F_COLD["r7_M_cold_below_limit_pct"], cs=F_COLD["r7_S_cold_below_limit_pct"],
     same=F_R7["r7_cases_same_region"], sc=", ".join(str(c) for c in F_R7["_same_cases"]), f4=4 * M.CASES[4][1] / (M.CASES[4][1] - 4 * (1 + M.CASES[4][0])), c2=F_R7["r7_c2_gamma_critical"], c4=F_R7["r7_c4_gamma_critical"], c6=F_R7["r7_c6_gamma_critical"],
     c7=F_R7["r7_c7_gamma_critical"], all=F_R7["r7_gamma_all_same"], r2=F_R7["r7_route2_agrees_with_route1"],
     pairs=F_R7["r7_route2_critical_pairs_agree"], nc=F_R7["r7_critical_cases"],
@@ -963,7 +1013,7 @@ say("**V1**: the analytic Jacobian differs from central differences by a relativ
 # %%
 # Every claim, with a break-table row that moves it. The functions above take the defect as an argument.
 M0 = {}
-for d_ in (F_TYPED, F_GAPS, F_NUM, F_LINES, F_TAB, F_ZERO, F_R6A, F_R6B, F_R6C, F_R7, F_V1, F_V2, F_V5):
+for d_ in (F_TYPED, F_GAPS, F_NUM, F_LINES, F_TAB, F_ZERO, F_R6A, F_R6B, F_R6C, F_R7, F_COLD, F_V1, F_V2, F_V5):
     M0.update({k_: v_ for k_, v_ in d_.items() if not k_.startswith("_")})
 M0["check_values_worst_gap"] = float(max(abs(v) for v in CHECK_DEV.values()))
 M0["check_values_rows"] = len(CHECK_DEV)
@@ -1078,6 +1128,7 @@ DEFECTS = [
     ("all fifteen caption Da values 5 % high", [(f_r6a, {"shift": 1.05})]),
     ("classification at gamma = 1e4 instead of 40", [(f_r7, {"gamma": 1e4})]),
     ("classification with x2c = -0.5 instead of 0", [(f_r7, {"x2c": -0.5})]),
+    ("coolant at the feed temperature in the cold-coolant lines", [(f_cold, {"x2c": 0.0})]),
     ("route 2 of the classification with model beta 10 % high", [(f_r7, {"model_beta_scale": 1.1})]),
     ("gamma ladder 1e6, 1e7, 1e8", [(f_v2, {"gammas": (1e6, 1e7, 1e8)})]),
     ("gamma ladder on case 4, near line M, from gamma 340", [(f_v2, {"gammas": (340.0, 680.0, 1360.0), "k": 4})]),
@@ -1133,16 +1184,16 @@ for k_ in sorted(k_ for k_ in claims.metrics if claims.metrics[k_].get("structur
 # %%
 say("**The paper's analytic criteria agree with the independent computation to a relative gap of at most <<gate:.0e>>** at the "
     "points tested (the largest relative gap between the two computational routes is <<worst:.1e>>), once the "
-    "two typesetting slips in Eqs 9 and 10 are corrected. **Table 1** has <<n:d>> numeric fold and Hopf-point cells tested: <<r:d>> equal the rounded closed-form values, <<t:d>> equal only their truncations, "
-    "and <<z:d>> match neither. Of those, case 3 $Da_3$ is contradicted by the paper's own text (pp. 978-979) (a misprint, with margins <<m1:.1e>> and <<m2:.1e>> in $Da$) and "
+    "two slips in Eqs 9 and 10 are corrected. **Table 1** has <<n:d>> numeric fold and Hopf-point cells tested: <<co:d>> equal the computed value cut off after the last printed digit, <<ro:d>> equal only the rounded value "
+    "and <<z:d>> match neither: as a rule the paper cuts off rather than rounds. Of the cells that match neither, case 3 $Da_3$ is contradicted by the paper's own text (pp. 978-979) (a misprint, with margins <<m1:.1e>> and <<m2:.1e>> in $Da$) and "
     "case 4 $s_2$ with $Da_4$ is not reproduced and the page names no cause. The region column matches in <<rg:d>> of 7 cases and the signs of $\\delta_1$, $\\delta_2$ "
     "in <<sp:d>> of <<st:d>> printed entries, with the braces of Eqs 31 and 32 having the opposite sign of the first Lyapunov coefficient at <<sl:d>> of <<nh:d>> Hopf points. Of the <<ns:d>> phase-plot statements tested at the "
     "fifteen values, <<sr:d>> are reproduced. The Crank-Nicolson period and amplitude ladders have <<po:d>> and <<ao:d>> of <<ot:d>> triples outside the window [1.8, 2.2] when the maxima are averaged over cycles (a choice made after the first run; the last cycle alone puts only <<k1:d>> of <<k2:d>> orders inside it); "
-    "the linear extrapolation of the onset period has a relative gap of <<og:.1e>> from $2\\pi/\\omega_2$. At $\\gamma = 40$, <<g40:d>> of 7 cases keep their region.",
-    gate=GATE, worst=max(M0[k_] for k_ in ("r1_fold_gap", "r1_fold_Da_gap", "r1_hopf_gap", "r1_hopf_Da_gap", "r1_omega_gap", "r1_eq19_gap", "r1_eq20_gap",
+    "the linear extrapolation of the onset period has a relative gap of <<og:.1e>> from $2\\pi/\\omega_2$. At $\\gamma = 40$, <<g40:d>> of 7 cases keep their region; the other <<gc:d>> lie in another one.",
+    gc=M0["r7_critical_cases"], gate=GATE, worst=max(M0[k_] for k_ in ("r1_fold_gap", "r1_fold_Da_gap", "r1_hopf_gap", "r1_hopf_Da_gap", "r1_omega_gap", "r1_eq19_gap", "r1_eq20_gap",
                                            "r3_P_M_gap", "r3_P_S_gap", "r3_P_SM_gap", "r3_INF_M_gap", "r3_INF_S_gap", "r3_INF_SM_gap", "r4_route_gap_x", "r4_route_gap_Da",
                                            "r5_zero_line_gap_beta3", "r5_zero_line_gap_beta0p8")),
-    n=M0["r4_cells_total"], r=M0["r4_cells_round"], t=M0["r4_cells_trunc_only"], z=M0["r4_cells_neither"], m1=M0["r4_c3_Da3_minus_text_low"],
+    n=M0["r4_cells_total"], co=M0["r4_cells_trunc"], ro=M0["r4_cells_round_only"], z=M0["r4_cells_neither"], m1=M0["r4_c3_Da3_minus_text_low"],
     m2=M0["r4_c3_text_high_minus_Da3"], rg=M0["r4_regions_match"], sp=M0["r5_sign_agree_printed"], st=M0["r5_sign_printed_total"],
     sl=M0["r5_sign_agree_l1"], nh=M0["r5_hopf_points"], ns=M0["r6_statements_total"], sr=M0["r6_statements_reproduced"],
     po=M0["r6_cn_period_orders_outside_window"], ao=M0["r6_cn_amp_orders_outside_window"], ot=M0["r6_cn_period_orders_total"],
@@ -1152,7 +1203,7 @@ say("**The paper's analytic criteria agree with the independent computation to a
 # %% [markdown]
 # **What the page does not claim.** It does not claim that Eqs 31 to 33 hold at finite $\gamma$ (the paper prints them for $\gamma \to \infty$ only) or anything about $Da^*$, the global
 # bifurcation of Table 1's last column (the page computes the local bifurcation points and the cycles at the caption values, not where a cycle disappears); that the classification is
-# complete or global; that the paper is wrong about $\gamma > 40$; that the slips in Eqs 9 and 10 affected Table 1 (the table agrees with the corrected forms); anything about
+# complete or global; that a tank far from the lines changes region at finite $\gamma$; that the slips in Eqs 9 and 10 affected Table 1 (the table agrees with the corrected forms); anything about
 # distributed reactors or the sources not consulted; or any agreement with an experiment (there are no data).
 
 # %% [markdown]
@@ -1166,8 +1217,16 @@ say("**The paper's analytic criteria agree with the independent computation to a
 # %% [markdown]
 # ## Reuse
 #
-# `model.py` takes `par = {gamma, x2c, beta, B}`: change them for another cooled CSTR with a first-order reaction (`gamma = np.inf` for the large-activation-energy limit), and use
-# `closed_form.m_eq10`, `s_eq23` and `region` to place a design in the paper's regions, `steady_states` for the steady states at a given $Da$, and `cn_march` or `march_ode` for the dynamics.
+# `model.py` takes `par = {gamma, x2c, beta, B}`: change them for another cooled CSTR with a first-order reaction, and use
+# `closed_form.m_eq10`, `s_eq23` and `region_at` to place a design in the paper's regions, `steady_states` for the steady states at a given $Da$, and `cn_march` or `march_ode` for the dynamics.
+# When the feed rate changes, compute $\beta$ and $Da$ both anew and read the region again. When the hot state is unstable next to its fold ($s_1 < m_2 < s_2$), the folds do not give the jump back to the cold state: march in time.
+# When $s_1 < m_1$ the cold state is left at $s_1$, before its fold.
+#
+# Use the real $\gamma$ when it is known. `gamma = np.inf` gives the large-activation-energy limit, in which $x_{2c}$ moves the $Da$ of every fold and Hopf point, but neither their conversions nor the region.
+# The limit is not always on the safe side: with a coolant colder than the feed the lines can lie lower ($\beta = 3$, $\gamma = 20$, $x_{2c} = -4$: line M 13 % and line S 14 % lower than in the limit),
+# so that a tank in region I of the limit can oscillate ($B = 10$ is an example, checked in `test_model.py`).
+# The direction is the paper's (p. 972), which expects the effect to be small in practice; $x_{2c} = -4$ at $\gamma = 20$ is a coolant 20 % below the feed in absolute temperature.
+#
 # Related pages: `D2.1` to `D2.3` (runaway and sensitivity of tubular reactors), `D2.6` (the packed-bed wrong-way effect), `I1.2` (monolith light-off), `B1.1` and `B1.4` (multiplicity in a pellet) and
 # `J4.2` (hysteresis of a chemostat).
 #
@@ -1176,15 +1235,20 @@ say("**The paper's analytic criteria agree with the independent computation to a
 # Uppal, A., Ray, W. H. and Poore, A. B. (1974). *On the dynamic behavior of continuous stirred tank reactors.* Chemical Engineering Science **29**(4), 967-985,
 # doi 10.1016/0009-2509(74)80089-8. Read in full for this page (Eqs 1 to 33, Table 1, figure captions).
 #
-# Hlavacek, V. and Votruba, J.: the catalogue's origin of the CSTR multiplicity analysis, not consulted. The paper's reference for case 5 (Hlavacek, Kubicek and Jelinek, *Chem. Eng. Sci.* **25**, 1441, 1970) was not consulted.
+# Earlier work as the paper cites it (pp. 984 and 985), not read for this page: Liljenroth, F. G., *Chem. Metall. Eng.* **19**, 287 (1918); Van Heerden, C., *Ind. Eng. Chem.* **45**, 1242 (1953);
+# Bilous, O. and Amundson, N. R., *AIChE J.* **1**, 513 (1955); Aris, R. and Amundson, N. R., *Chem. Eng. Sci.* **7**, 121, 132, 148 (1958); Poore, A. B., *Arch. Ration. Mech.*, cited as in press.
+# The paper's reference for case 5 (Hlavacek, Kubicek and Jelinek, *Chem. Eng. Sci.* **25**, 1441, 1970) was not consulted.
 #
 # Kuznetsov, Y. A. (2004). *Elements of Applied Bifurcation Theory*, 3rd ed., Springer: Eq. 3.20 for the first Lyapunov coefficient used as the second route of R5.
 
 # %%
-# Prose literals of README.md and meta.yaml, each checked against its claim; then the claims report.
+# Prose literals of this page, README.md and meta.yaml, each checked against its claim; then the claims report.
 SAYS = {
     "r1_fold_gap": ["at most 1e-9"], "r3_P_M_gap": ["at most 1e-9"],
     "r2_P_Da_ignition": ["0.480168"], "r2_P_Da_extinction": ["0.452146"], "r2_P_hysteresis_width": ["0.028022"],
+    "r2_P_Da3": ["0.479089"], "r2_P_Da4": ["0.784743"], "r2_c2_Da_hot_fold": ["0.048"],
+    "r4_cells_trunc": ["39"], "r4_cells_round_only": ["2"], "r4_cells_within_unit": ["41"], "r7_critical_cases": ["4"],
+    "r7_M_cold_below_limit_pct": ["13"], "r7_S_cold_below_limit_pct": ["14"],
     "r4_cells_total": ["44"], "r4_cells_round": ["21"], "r4_cells_trunc_only": ["20"], "r4_cells_neither": ["3"],
     "r4_regions_match": ["7"], "r5_sign_agree_printed": ["12"], "r5_sign_printed_total": ["12"],
     "r4_c3_Da3_halfunits": ["-19.386"], "r4_c3_Da3_minus_text_low": ["0.00011"], "r4_c3_text_high_minus_Da3": ["0.000069"],

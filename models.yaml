@@ -6069,11 +6069,11 @@ models:
     slug: uppal-ray-poore-cstr-multiplicity
     title: "Multiplicity & ignition/extinction"
     description: >
-      Uppal, Ray and Poore print a formula for the folds, a cubic for the Hopf points and, for an infinite activation
-      energy, the direction of the periodic branch of a cooled CSTR with a first-order reaction, and a table of seven numerical cases.
-      An independent computation on their model tests selected criteria, compares the folds, Hopf points, regions and signs in Table 1,
-      checks the limit cycles at the selected figure-caption values and examines how far the limit of an infinite activation energy
-      carries to a finite one.
+      Uppal, Ray and Poore give formulas for when a cooled stirred tank with a first-order exothermic reaction has several
+      steady states and when it oscillates. An independent computation confirms them once a slip in each of Eqs 9 and 10 is
+      corrected. The folds alone do not give the range in which the tank jumps between cold and hot, because the hot state can
+      start to oscillate first, and the chart for infinite activation energy cannot be used near the lines between its kinds
+      of behaviour: four <!-- claim: r7_critical_cases --> of the paper's seven cases lie in another region at gamma = 40.
     section: D
     status: published
     page: pages/D2.4-uppal-ray-poore-cstr-multiplicity/
@@ -6087,9 +6087,9 @@ models:
       container: "Chemical Engineering Science 29(4) 967-985"
       doi: 10.1016/0009-2509(74)80089-8
       note: >
-        The catalogue cites Hlavacek and Votruba as the origin of the analysis (no year is given); they were not
-        consulted. The page reads this paper in full from the page images: the model, the multiplicity and stability
-        criteria, the direction of the periodic branch, Table 1 and the figure captions.
+        Earlier work as the paper gives it: Liljenroth (1918), Van Heerden (1953), Bilous and Amundson (1955), Aris and
+        Amundson (1958), and Poore for Eqs 28, 29 and 31 to 33 and the classification. None was read. The page
+        reads this paper in full from the page images: the model, the multiplicity and stability criteria, the direction of the periodic branch, Table 1 and the figure captions.
     predicts: [steady-state multiplicity, ignition and extinction points, Hopf bifurcation points, direction of the periodic branch, limit cycles]
     pymrm_api: [find_roots, continuation, newton, check_jacobian, observed_orders]
     data: {tier: 0, method: table, status: complete}

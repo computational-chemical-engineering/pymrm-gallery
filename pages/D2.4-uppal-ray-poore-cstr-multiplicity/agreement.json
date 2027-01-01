@@ -246,6 +246,24 @@
       "value": 0.004535005693999894,
       "rtol": 1e-06
     },
+    "r4_cells_trunc": {
+      "kind": "exact",
+      "value": 39,
+      "margin": 0.004535005693999894,
+      "min_margin": 1e-09
+    },
+    "r4_cells_round_only": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.004535005693999894,
+      "min_margin": 1e-09
+    },
+    "r4_cells_within_unit": {
+      "kind": "exact",
+      "value": 41,
+      "margin": 0.02928804868000001,
+      "min_margin": 1e-09
+    },
     "r2_c1_hysteresis_width": {
       "kind": "value",
       "value": 0.03750534490068946,
@@ -269,6 +287,11 @@
     "r2_c7_hysteresis_width": {
       "kind": "value",
       "value": 0.0006013466463099526,
+      "rtol": 1e-06
+    },
+    "r2_c2_Da_hot_fold": {
+      "kind": "value",
+      "value": 0.04844479866012122,
       "rtol": 1e-06
     },
     "r4_c3_Da3_halfunits": {
@@ -575,6 +598,16 @@
       "kind": "exact",
       "value": 4
     },
+    "r7_M_cold_below_limit_pct": {
+      "kind": "value",
+      "value": 12.95180722891567,
+      "rtol": 1e-06
+    },
+    "r7_S_cold_below_limit_pct": {
+      "kind": "value",
+      "value": 14.244261325400053,
+      "rtol": 1e-06
+    },
     "v1_jacobian_max_rel_error": {
       "kind": "bound",
       "value": 3.5270442526463755e-11,
@@ -655,6 +688,33 @@
     ],
     "r2_P_hysteresis_width": [
       "0.028022"
+    ],
+    "r2_P_Da3": [
+      "0.479089"
+    ],
+    "r2_P_Da4": [
+      "0.784743"
+    ],
+    "r2_c2_Da_hot_fold": [
+      "0.048"
+    ],
+    "r4_cells_trunc": [
+      "39"
+    ],
+    "r4_cells_round_only": [
+      "2"
+    ],
+    "r4_cells_within_unit": [
+      "41"
+    ],
+    "r7_critical_cases": [
+      "4"
+    ],
+    "r7_M_cold_below_limit_pct": [
+      "13"
+    ],
+    "r7_S_cold_below_limit_pct": [
+      "14"
     ],
     "r4_cells_total": [
       "44"
@@ -868,6 +928,19 @@
     "r4_closest_call_halfunits": [
       "case 2 with B 0.5 % high"
     ],
+    "r4_cells_trunc": [
+      "Eq 10 leading factor 2 as printed",
+      "cases 3 and 4 with B 0.5 % high",
+      "case 2 with B 0.5 % high"
+    ],
+    "r4_cells_round_only": [
+      "Eq 10 leading factor 2 as printed"
+    ],
+    "r4_cells_within_unit": [
+      "Eq 10 leading factor 2 as printed",
+      "cases 3 and 4 with B 0.5 % high",
+      "case 2 with B 0.5 % high"
+    ],
     "r2_c1_hysteresis_width": [
       "Eq 10 leading factor 2 as printed"
     ],
@@ -885,6 +958,10 @@
     ],
     "r2_c7_hysteresis_width": [
       "Eq 10 leading factor 2 as printed"
+    ],
+    "r2_c2_Da_hot_fold": [
+      "Eq 10 leading factor 2 as printed",
+      "case 2 with B 0.5 % high"
     ],
     "r4_c3_Da3_halfunits": [
       "cases 3 and 4 with B 0.5 % high"
@@ -1043,6 +1120,12 @@
     "r7_route2_critical_pairs_agree": [
       "route 2 of the classification with model beta 10 % high"
     ],
+    "r7_M_cold_below_limit_pct": [
+      "coolant at the feed temperature in the cold-coolant lines"
+    ],
+    "r7_S_cold_below_limit_pct": [
+      "coolant at the feed temperature in the cold-coolant lines"
+    ],
     "v2_orders_outside_window": [
       "gamma ladder on case 4, near line M, from gamma 340"
     ],
@@ -1058,7 +1141,7 @@
     ]
   },
   "rows": {
-    "defined": 29,
-    "recorded": 29
+    "defined": 30,
+    "recorded": 30
   }
 }
