@@ -72,14 +72,17 @@ over-predicts by 0.036 <!-- claim: ldf_over_prediction_max --> at worst.
 - The surface changes over a time long compared with `r²/D` (a broad front, a linear or
   mildly curved isotherm): 15 is the right constant.
 - The surface jumps: the errors of the step apply in full, also for a small step. A
-  diffusivity read with the 15 from the half-uptake time comes out at
+  diffusivity read with the 15 from the half-uptake time of a step comes out at
   1.51 <!-- claim: half_uptake_D_ratio --> times the true value.
 - Repeated steps can be worse: a pulse of length 0.166 <!-- claim: pulse_length --> `r²/D`
   gives an error of up to 0.206 <!-- claim: pulse_worst_err --> of the pulse height. Solve the sphere there.
 - A steep front in a column: Glueckauf finds the difference between the four rate
   expressions he compares in the break-through curve, except for irreversible exchange, "hardly big
-  enough to warrant the use of equations more complex than" the LDF. This page does not
-  test that.
+  enough to warrant the use of equations more complex than" the LDF. The curves he
+  shows for this (his Fig. 5, `K_d = 10`) belong to a front that travels with a constant shape,
+  as in a long bed. In the middle of that front the LDF curve lies visibly below his
+  near-theoretical one. In a short bed the front is still close to the jump at the inlet: solve
+  the sphere there. Short means that the feed fills the bed in a time well below `r²/D`. This page does not test a column.
 
 ## What pymrm adds
 
@@ -96,12 +99,24 @@ Glueckauf's Tables 3 to 5 give the exact rate and four approximations for a surf
 concentration that approaches its final value as `1 − exp(−kt)`, not for the step solved here, so they are not used.
 
 The page treats a prescribed surface concentration, a step or a linear rise. The
-coupled case, where the surface value tracks a bulk the particle is itself
-depleting, is the `S8` problem of `D1.4` and is not solved here. `J1.7` has the linear column with
+coupled case (structure `S8`), where the surface value tracks a bulk the particle is itself
+depleting, is not solved here. `J1.8` solves such a column. `J1.7` has the linear column with
 diffusion in spheres in closed form.
 
 ## Corrections
 
+- 2027-01-02: sent the reader to `D1.4` for the coupling of the particle to a bed.
+  That page uses an effectiveness factor in the bed, not a particle coupled to it.
+  `J1.8` has the coupling. The advice to replace the surface condition by a flux was
+  misleading too: without a film the surface loading stays prescribed, now by the bulk; with a
+  film a film condition has the bulk value on its right-hand side.
+- 2027-01-02: passed on Glueckauf's verdict on steep fronts without saying that the
+  curves behind it belong to a front of constant shape. In a short bed the LDF lets the foot of the front through too early.
+- 2027-01-02: advised "Fit the series" without its conditions, a constant surface concentration
+  and no film, and the Reuse section did not say that `surface_flux` holds for a surface value of 1 only and that
+  `r` is the half-thickness of a slab.
+- 2027-01-02: called the rate equation "Glueckauf's shortcut". The paper credits it to
+  Glueckauf and Coates; the constant 15 is from the paper.
 - 2026-12-22: said that near equilibrium a particle "lives in the region where 15 is a
   good constant". After a step the coefficient near equilibrium is
   9.87 <!-- claim: long_time_decay_constant -->. The 15 belongs to a surface that changes
