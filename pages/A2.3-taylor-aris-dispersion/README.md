@@ -192,7 +192,9 @@ No PDF needed: the dataset is a committed CSV.
   variance is within 5 % after about 2 equilibration times (worked out for this
   correction, not on the page).
 - 2027-01-02: the Reuse section did not say which axial dispersion to add to `k` in turbulent
-  flow and in packed beds, nor that the velocity profile must be replaced there too, nor
-  that the closed form of the floor holds in a frame that moves at the mean speed. In a
-  fixed frame the part from the axial grid is twice as large and backward Euler adds
-  `ū²Δt/2`.
+  flow and in packed beds, nor that the velocity profile must be replaced there too. It also
+  did not say that the radial coefficient must be divided by the `D` of `Pe`, that the
+  molecular `D` must be added to the eddy diffusivity, or how a porosity that changes near
+  the wall enters. The closed form of the floor holds in a frame that moves at the mean speed.
+  In a fixed frame the part from the axial grid is twice as large for the parabola, and
+  backward Euler adds `ū²Δt/2`.

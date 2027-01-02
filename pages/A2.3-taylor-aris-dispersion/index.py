@@ -1217,15 +1217,19 @@ print(f"  A = alpha_1 k/(D + k) = {A_MODAL:.4f}; the floor on n_z = 3200 is "
 #
 # **Turbulent flow and packed beds need another velocity profile and another radial
 # mixing term.** Put the velocity profile of that flow in `velocity_deviation` in place
-# of the parabola. The radial mixing is not molecular: multiply `grad` by the radial
-# profile of the eddy diffusivity or of the radial dispersion coefficient on the faces,
-# divided by the same constant $D$ that is used in `Pe`; the result is then $k$ over that $D$.
-# $k$ is inversely proportional to this radial coefficient, so keeping the molecular $D$
-# there overestimates $k$ by the ratio of the two, which in turbulent flow is orders of
-# magnitude. In a packed bed the porosity also changes near the wall. Then use the
+# of the parabola. The radial mixing is not molecular alone. In turbulent flow take the
+# eddy diffusivity plus the molecular $D$ at each face. The eddy diffusivity goes to zero
+# at the wall, and without the molecular part $k$ can grow without limit when the grid is
+# refined. In a packed bed take the radial dispersion coefficient. Divide this radial
+# coefficient by the same constant $D$ that is used in `Pe`, and multiply `grad` by it on
+# the faces; the result is then $k$ over that $D$. $k$ is inversely proportional to the
+# radial coefficient, so the molecular $D$ alone overestimates $k$ by the ratio of the two,
+# which in turbulent flow is orders of magnitude. In a packed bed the porosity also changes near the wall. Then use the
 # velocity in the pores, replace the weights `w` in `closure` by `w*eps/sum(w*eps)`, and
 # multiply `grad` (on the faces) and the source `u_dev` in `rhs` (in the cells) by the
-# porosity `eps`; the radial coefficient is then the one per unit pore area. The closure gives only the dispersion that the velocity profile causes.
+# porosity `eps`; the radial coefficient is then the one per unit pore area. If it is given
+# per unit area of the whole cross-section, it already contains `eps`: then do not
+# multiply `grad` by `eps`. The closure gives only the dispersion that the velocity profile causes.
 # Add to it the axial eddy diffusivity or the bed's own axial dispersion coefficient, not
 # the molecular $D$; a coefficient measured in a bed may already contain part of the
 # profile effect.
