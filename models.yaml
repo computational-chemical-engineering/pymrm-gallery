@@ -11652,8 +11652,8 @@ models:
       container: "Water Research 21(5) 505–515"
       doi: 10.1016/0043-1354(87)90058-3
       note: >
-        The abbreviated report in Water Research, not the IWA Scientific and
-        Technical Report No. 1 that the catalogue cites; the matrix is the same.
+        The abbreviated report in Water Research. The full report, IAWPRC
+        Scientific and Technical Report No. 1, was not read for this page.
     data: {tier: 2, method: table, status: complete}
     related: [J4.9, J4.1, J4.10]
   - id: J4.10

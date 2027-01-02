@@ -170,7 +170,7 @@ def recover_cell(nu, gamma_law, j, cell):
     cell : str
         Component whose cell is deleted and recovered. For the process-2
         nitrate cell the dinitrogen cell follows it, as nitrogen continuity
-        ties them.
+        ties them, if the dinitrogen cell is not zero on entry.
 
     Returns
     -------
@@ -395,7 +395,8 @@ class Lane:
 
     def _newton(self, fun, c0, tol, maxfev):
         # guard bound below zero (pitfalls P9): it stops overshoots towards the poles of the
-        # Monod terms; at zero it would hold the oxygen of the unaerated cells, which decays to 0
+        # Monod terms; a bound at zero takes more iterations and can stop on a fine grid, as the oxygen of
+        # the unaerated cells decays to 0
         sol = newton(fun, c0, maxfev=maxfev, tol=tol, stagnation=True, bounds=(-1e-3, None))
         if not sol.success:
             raise RuntimeError(f"lane newton failed (n={self.n}): {sol.message}")
