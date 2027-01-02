@@ -5984,8 +5984,9 @@ models:
       Barkelew's 1959 chart puts the runaway boundary of a cooled tubular
       reactor on two dimensionless groups. The page rebuilds it from a paper
       that reprints it, computes the critical point on each curve, and compares
-      the critical inlet partial pressure of the reactant with a criterion that
-      keeps the Arrhenius law.
+      the critical inlet partial pressure of the reactant with the two criteria
+      of that paper that keep the Arrhenius law and with the explicit limits of
+      the first.
     section: D
     status: published
     tier: T0
@@ -6025,9 +6026,12 @@ models:
       Richardson-extrapolated to zero, matches their stated 1.275 to 1.575 % over
       the four S-curves of their Fig. 9 and 3.512 % over S = 3 to 200; Barkelew's
       critical inlet pressure matches the criterion-1 back-integration to 1.767 %
-      mean over 600-700 K, and that disagreement factorises exactly into a
+      mean over 600-700 K, and that disagreement factorises (the product is exact and
+      the split holds for the order rate law first, then criterion) into a
       rate-law part (-5.05 to -7.70 %) and a criterion part (+2.82 to +12.73 %)
-      with opposite signs that partly cancel. The page prints a deliberate-break
+      with opposite signs that partly cancel. That holds for the first criterion
+      only: against the second, in the simplified form the paper uses, the chart
+      is well above it at the high wall temperatures. The page prints a deliberate-break
       table, a table of what each check is blind to, and one row printed because
       it cannot fail. Four Fig. 10 blow-up positions were measured as
       an independent test of the linearisation temperature; they are

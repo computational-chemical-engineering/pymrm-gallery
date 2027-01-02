@@ -23,9 +23,12 @@ u_at_tau, tangency_at_h, tangency_richardson, tangency
     Barkelew's critical point: the tangency of an ``S``-curve with the envelope.
 s_crit_tangency, s_crit_level
     The critical ``S`` for a given ``N``, by a direct root in ``ln S``.
-p0_crit_vwf
-    Van Welsenaere and Froment's criterion 1 with the true rate law, by
-    back-integration in the phase plane.
+s_crit_inflexion
+    The critical ``S`` of Morbidelli and Varma's definition of runaway.
+p0_crit_vwf, p0_crit_second, inlet_limits_vwf
+    Van Welsenaere and Froment's criterion 1 and criterion 2 (simplified form)
+    with the true rate law, by back-integration in the phase plane, and the
+    explicit limits of criterion 1 (their Eqs. 28 and 29).
 Tube
     The dimensional tube as a pymrm model, true or exponential rate law.
 profile_ivp, blowup_z, linearisations
@@ -47,7 +50,8 @@ from pymrm import NumJac, construct_convflux_upwind, construct_div, newton
 __all__ = ["Case", "kexp", "t_max_peak", "n_group", "s_group", "p0_of_s",
            "tau_max_phase", "BarkelewTube", "tau_max_pymrm", "u_at_tau",
            "tangency_at_h", "tangency_richardson", "tangency", "s_crit_tangency",
-           "s_crit_level", "p0_crit_vwf", "Tube",
+           "s_crit_level", "s_crit_inflexion", "p0_crit_vwf", "p0_crit_second",
+           "inlet_limits_vwf", "Tube",
            "profile_ivp", "blowup_z", "linearisations", "TAU_CAP", "H_TAN"]
 
 #: Cap on the dimensionless hot spot in the quadrature (deep runaway only).
@@ -159,13 +163,15 @@ def tau_max_phase(N, S, cap=TAU_CAP, rtol=1e-9, expo=np.exp, cool=1.0, order=1.0
     N, S : float
         Cooling and adiabatic groups.
     cap : float, optional
-        Stop at ``tau = cap`` and return ``cap`` (deep in the runaway region).
+        Stop at ``tau = cap`` and return ``cap`` (deep in the runaway region). The
+        hot spot stays below ``S``, so a ``cap`` above ``S`` never acts.
     rtol : float, optional
         Relative tolerance of the quadrature.
     expo, cool, order : optional
         Rate law ``y^order expo(tau)`` and the sign of the cooling term; the
-        model is ``np.exp``, ``+1`` and ``1``. Other values are defects for
-        the page's break table.
+        model is ``np.exp``, ``+1`` and ``1``. Other values of ``order`` and
+        ``expo`` extend the model (see Reuse on the page); ``cool`` other than 1
+        is a defect for the page's break table.
 
     Returns
     -------
@@ -397,11 +403,22 @@ def s_crit_tangency(N, S_lo, S_hi, tm=tau_max_phase, h=H_TAN, u_guess=None, xtol
     """Barkelew's critical ``S`` for a given ``N``: a direct root, no interpolation.
 
     Solves ``S u_t(S) = N`` in ``ln S``, with ``u_t(S)`` the extrapolated
-    tangency ``N/S`` of :func:`tangency_richardson` (``N u_t`` rises with ``S``).
+    tangency ``N/S`` of :func:`tangency_richardson` (``S u_t`` rises with ``S``).
     ``S_lo, S_hi`` bracket the root (widened if needed), for instance two
     neighbouring curves of a table. ``u_guess(S)``, an estimate of ``u_t(S)``,
     only narrows the inner bracket of each tangency search; the bracket is
     tested and the full one used when it holds no sign change.
+
+    Raises
+    ------
+    ValueError
+        When no root lies in the searched range of ``S`` (``S_lo`` to ``S_hi``,
+        widened by a factor 2 up to 12 times each way), or when the tangency
+        search itself fails at a trial ``S``: it brackets the hot spot between
+        ``tau_m = 1.7`` and ``0.7`` and finds no envelope below ``S`` of about
+        1.8. Each widening halves ``S_lo`` as well, so a bracket that lies far
+        below the root ends in this error: choose ``S_hi`` above the root. The
+        message names the range of ``S`` searched.
     """
     def u_t(S):
         def tan_h(hh):
@@ -413,14 +430,113 @@ def s_crit_tangency(N, S_lo, S_hi, tm=tau_max_phase, h=H_TAN, u_guess=None, xtol
             return tangency_at_h(S, tm, hh)[0]
         return (4.0 * tan_h(0.5 * h) - tan_h(h)) / 3.0
 
-    return _root_in_log_s(lambda lnS: np.exp(lnS) * u_t(np.exp(lnS)) - N, S_lo, S_hi,
-                          xtol=xtol)
+    def f(lnS):
+        try:
+            return np.exp(lnS) * u_t(np.exp(lnS)) - N
+        except ValueError as err:
+            raise ValueError(
+                f"s_crit_tangency: the tangency search failed at S = {np.exp(lnS):g} "
+                f"while searching S = {S_lo:g} to {S_hi:g} (widened up to a factor "
+                f"{2.0 ** 12:g} each way) for N = {N:g}; it needs S above about 1.8; "
+                f"if the root lies above S_hi, give a larger S_hi ({err})") from err
+
+    try:
+        return _root_in_log_s(f, S_lo, S_hi, xtol=xtol)
+    except ValueError as err:
+        if str(err).startswith("s_crit_tangency"):
+            raise
+        raise ValueError(f"s_crit_tangency: {err} (searched S = {S_lo:g} to {S_hi:g} "
+                         f"and its widenings, N = {N:g})") from err
 
 
 def s_crit_level(N, S_lo, S_hi, target=1.0, tm=tau_max_phase):
     """``S`` at which the hot spot equals ``target`` for a given ``N`` (criterion 1
     at ``target = 1``): a direct root in ``ln S``; ``tau_m`` rises with ``S``."""
     return _root_in_log_s(lambda lnS: tm(N, np.exp(lnS)) - target, S_lo, S_hi)
+
+
+def s_crit_inflexion(N, order=1.0, gamma=np.inf, tau0=0.0, n_scan=40, n_x=20001):
+    """Critical ``S`` at a given ``N`` by the definition of Morbidelli and Varma (1982).
+
+    The tube is critical when the temperature against conversion, for the
+    reduced tube ``d tau/dx = S - N tau / ((1 - x)^order E(tau))`` with
+    ``E = exp(tau / (1 + tau / gamma))`` (``E = exp(tau)`` for ``gamma = inf``),
+    first has an inflexion point before the hot spot (their p. 707). For
+    ``S`` above that value ``d^2 tau / dx^2`` becomes positive somewhere on the
+    rising branch. ``S`` is the root of the largest ``d^2 tau / dx^2`` along
+    the branch, bracketed on a geometric scan from ``N / 3.2`` to ``6 N``.
+    The inlet ``tau0`` is 0 for a feed at the wall temperature.
+
+    Parameters
+    ----------
+    N : float
+        Cooling group.
+    order : float, optional
+        Reaction order (1 in the model of the page; other values extend it).
+    gamma : float, optional
+        Arrhenius number ``a / T_w``; ``inf`` for the exponential law.
+    tau0 : float, optional
+        Inlet temperature in units of ``tau``.
+    n_scan, n_x : int, optional
+        Scan points in ``S`` and evaluation points in ``x``.
+
+    Returns
+    -------
+    float
+        The critical ``S``.
+
+    Raises
+    ------
+    ValueError
+        When the scan holds no sign change of the largest ``d^2 tau / dx^2``.
+    """
+    def E(t):
+        return np.exp(t / (1.0 + t / gamma)) if np.isfinite(gamma) else np.exp(t)
+
+    def top(S):
+        def f(x, y):
+            return [S - N * y[0] / ((1.0 - x) ** order * E(y[0]))]
+
+        def peak(x, y):
+            return f(x, y)[0]
+        peak.terminal, peak.direction = True, -1
+        with np.errstate(divide="ignore", invalid="ignore"):   # LSODA probes x = 1
+            r = solve_ivp(f, (0.0, 1.0 - 1e-9), [tau0], events=[peak], method="LSODA",
+                          rtol=1e-11, atol=1e-12, dense_output=True)
+        x = np.linspace(1e-6, r.t[-1] * (1.0 - 1e-9), n_x)
+        t = r.sol(x)[0]
+        d = S - N * t / ((1.0 - x) ** order * E(t))
+        dlnE = 1.0 / (1.0 + t / gamma) ** 2 if np.isfinite(gamma) else 1.0
+        q = N * t / ((1.0 - x) ** order * E(t))
+        d2 = -(N / ((1.0 - x) ** order * E(t)) * d - q * dlnE * d + q * order / (1.0 - x))
+        return float(d2.max())
+
+    Ss = np.geomspace(N / 3.2, 6.0 * N, n_scan)
+    v = np.array([top(S) for S in Ss])
+    i = np.nonzero((v[:-1] < 0) & (v[1:] >= 0))[0]
+    if len(i) == 0:
+        raise ValueError(f"s_crit_inflexion: no sign change for N = {N:g} between "
+                         f"S = {Ss[0]:g} and {Ss[-1]:g}")
+    return float(brentq(top, Ss[i[0]], Ss[i[0] + 1], xtol=1e-6))
+
+
+def _back_integrate(case, Tw, T_cr, p_cr, Bs=1.0, Cs=1.0):
+    """Inlet pressure (atm) of the trajectory through ``(T_cr, p_cr)``.
+
+    Back-integrates their Eq. 5, ``dT/dp``, from the critical point until ``T``
+    falls to ``T_w``, the inlet. ``Bs`` and ``Cs`` scale ``B`` and ``C``.
+    """
+    A, B, C = case.A, case.B * Bs, case.C * Cs
+
+    def dTdp(p, T):                                      # their Eq. 5
+        return [-B / A + (C / A) * (T[0] - Tw) / (p * kexp(case, T[0]))]
+
+    def hit_Tw(p, T):
+        return T[0] - Tw
+    hit_Tw.terminal, hit_Tw.direction = True, -1.0
+    sol = solve_ivp(dTdp, [p_cr, p_cr + 1.0], [T_cr], rtol=1e-10, atol=1e-12,
+                    events=hit_Tw, method="LSODA")
+    return float(sol.t_events[0][0])
 
 
 def p0_crit_vwf(case, Tw, Bs=1.0, Cs=1.0):
@@ -431,19 +547,83 @@ def p0_crit_vwf(case, Tw, Bs=1.0, Cs=1.0):
     scale ``B`` and ``C`` (defects for the page's blindness table; 1 in the
     model).
     """
-    A, B, C = case.A, case.B * Bs, case.C * Cs
+    B, C = case.B * Bs, case.C * Cs
     TM = t_max_peak(case, Tw)
     pM = (TM - Tw) / ((B / C) * kexp(case, TM))          # their Eq. 7 at T = T_M
+    return _back_integrate(case, Tw, TM, pM, Bs, Cs)
 
-    def dTdp(p, T):                                      # their Eq. 5
-        return [-B / A + (C / A) * (T[0] - Tw) / (p * kexp(case, T[0]))]
 
-    def hit_Tw(p, T):
-        return T[0] - Tw
-    hit_Tw.terminal, hit_Tw.direction = True, -1.0
-    sol = solve_ivp(dTdp, [pM, pM + 1.0], [TM], rtol=1e-10, atol=1e-12,
-                    events=hit_Tw, method="LSODA")
-    return float(sol.t_events[0][0])
+def p0_crit_second(case, Tw, ps_scale=1.0, n_scan=400, span=200.0):
+    """Criterion 2, simplified form, with the true rate law: critical inlet pressure (atm).
+
+    The critical trajectory of the second criterion of Van Welsenaere and
+    Froment touches the curve ``p_s(T) = T^2 / (a (B/C) k(T))`` of their
+    Eq. 18 (times ``ps_scale``, 1 in the model). The touching point is the one temperature
+    between ``T_w`` and ``T_w + span`` at which the slope ``dp/dT`` of the curve
+    equals that of the trajectory, ``A p k / (C (T - T_w) - B p k)`` (their
+    Eq. 5); the inlet pressure follows by back-integration. Any other
+    ``ps_scale`` is a defect for the page's break table.
+
+    Parameters
+    ----------
+    case : Case
+    Tw : float
+        Wall temperature (K), also the inlet temperature.
+    ps_scale : float, optional
+        Factor on the curve of Eq. 18; 1 in the model.
+    n_scan : int, optional
+        Scan points for the touching temperature.
+    span : float, optional
+        Width (K) of the scanned range above ``T_w``.
+
+    Returns
+    -------
+    float
+        Critical inlet partial pressure (atm).
+
+    Raises
+    ------
+    ValueError
+        When the scan does not hold exactly one touching point.
+    """
+    from pymrm.checks import find_roots
+    A, B, C = case.A, case.B, case.C
+
+    def ps(T):
+        return ps_scale * T ** 2 / (case.a * B / C * kexp(case, T))
+
+    def mismatch(T):
+        p, k = ps(T), kexp(case, T)
+        dps = p * (2.0 / T - case.a / T ** 2)        # dp_s/dT
+        return dps * (C * (T - Tw) - B * p * k) - A * p * k
+
+    roots = find_roots(mismatch, Tw + 1.0, Tw + span, n_scan=n_scan)["roots"]
+    if len(roots) != 1:
+        raise ValueError(f"p0_crit_second: {len(roots)} touching points for T_w = {Tw:g} K "
+                         f"between {Tw + 1.0:g} and {Tw + span:g} K")
+    return _back_integrate(case, Tw, roots[0], ps(roots[0]))
+
+
+def inlet_limits_vwf(case, Tw, term2=1.0):
+    """Lower and upper limit (atm) of criterion 1, their Eqs. 29 and 28, for ``T_0 = T_w``.
+
+    The lower limit is the top of the maxima curve plus the adiabatic rise
+    from ``T_w`` to ``T_M``, ``(T_M - T_w)/((B/C) k(T_M)) + term2 (A/B)(T_M - T_w)``;
+    the upper limit is ``(A/B)(T_M - T_w)(1/sqrt(X) + 1)^2`` with
+    ``X = A k(T_M) / C``. ``term2`` is 1 in the model; 0 drops the second term of
+    Eq. 29 (a defect for the page's break table).
+
+    Returns
+    -------
+    tuple of float
+        ``(lower, upper)``.
+    """
+    A, B, C = case.A, case.B, case.C
+    TM = t_max_peak(case, Tw)
+    lower = (TM - Tw) / ((B / C) * kexp(case, TM)) + term2 * A / B * (TM - Tw)
+    X = A / C * kexp(case, TM)
+    upper = A / B * (TM - Tw) * (1.0 / np.sqrt(X) + 1.0) ** 2
+    return float(lower), float(upper)
 
 
 class Tube:

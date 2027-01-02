@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -183,6 +183,71 @@
     "criterion_alone_dev_pct_700K": {
       "kind": "value",
       "value": 12.731339473301784,
+      "rtol": 0.0001,
+      "unit": "%"
+    },
+    "barkelew_vs_vwf_min_dev_pct": {
+      "kind": "value",
+      "value": -2.378061278815473,
+      "rtol": 0.0001,
+      "unit": "%",
+      "note": "signed smallest deviation from criterion 1 over 600-700 K"
+    },
+    "chart_vs_crit2_min_dev_pct": {
+      "kind": "value",
+      "value": -2.102984508547756,
+      "rtol": 0.0001,
+      "unit": "%",
+      "note": "criterion 2, simplified form (Eq. 18), integrated"
+    },
+    "chart_vs_crit2_max_dev_pct": {
+      "kind": "value",
+      "value": 22.177057610394947,
+      "rtol": 0.0001,
+      "unit": "%"
+    },
+    "chart_vs_lower_limit_min_pct": {
+      "kind": "value",
+      "value": 11.012850637571825,
+      "rtol": 0.0001,
+      "unit": "%",
+      "note": "explicit lower limit of criterion 1 (Eq. 29)"
+    },
+    "chart_vs_lower_limit_max_pct": {
+      "kind": "value",
+      "value": 53.318162542539646,
+      "rtol": 0.0001,
+      "unit": "%"
+    },
+    "mv_fig4_critical_S": {
+      "kind": "value",
+      "value": 14.308707373589199,
+      "rtol": 0.0001,
+      "note": "alpha^c at N = 20, gamma = 20, feed at the wall temperature; they print 14.31"
+    },
+    "mv_fig5_critical_S": {
+      "kind": "value",
+      "value": 12.491365209905666,
+      "rtol": 0.0001,
+      "note": "the same with the feed one unit of tau hotter; they print 12.49"
+    },
+    "mv_vs_printed_half_units": {
+      "kind": "bound",
+      "value": 0.2730419811332041,
+      "max": 1.0,
+      "basis": "theory",
+      "note": "largest difference from their two printed values, in half units of the last printed digit"
+    },
+    "mv_excess_S4_pct": {
+      "kind": "value",
+      "value": 44.452772784327664,
+      "rtol": 0.0001,
+      "unit": "%",
+      "note": "their critical S over the tangency's S at the same N, S = 4"
+    },
+    "mv_excess_S16_pct": {
+      "kind": "value",
+      "value": 6.587374708654581,
       "rtol": 0.0001,
       "unit": "%"
     },
@@ -483,7 +548,36 @@
   },
   "quoted": {
     "barkelew_vs_vwf_worst_dev_pct": [
+      "4.1",
       "4.1"
+    ],
+    "chart_vs_crit2_max_dev_pct": [
+      "22",
+      "22"
+    ],
+    "barkelew_vs_vwf_min_dev_pct": [
+      "-2.4"
+    ],
+    "chart_vs_crit2_min_dev_pct": [
+      "-2"
+    ],
+    "chart_vs_lower_limit_min_pct": [
+      "11"
+    ],
+    "chart_vs_lower_limit_max_pct": [
+      "53"
+    ],
+    "mv_fig4_critical_S": [
+      "14.31"
+    ],
+    "mv_fig5_critical_S": [
+      "12.49"
+    ],
+    "mv_excess_S4_pct": [
+      "44"
+    ],
+    "mv_excess_S16_pct": [
+      "7"
     ],
     "rate_law_alone_dev_pct_600K": [
       "-5.05"
@@ -699,6 +793,36 @@
     ],
     "interp_vs_root_p0_rel": [
       "interpolant through every other tangency"
+    ],
+    "chart_vs_crit2_min_dev_pct": [
+      "curve of Eq. 18 scaled by 0.8 in the second criterion"
+    ],
+    "chart_vs_crit2_max_dev_pct": [
+      "curve of Eq. 18 scaled by 0.8 in the second criterion"
+    ],
+    "chart_vs_lower_limit_min_pct": [
+      "second term of Eq. 29 left out"
+    ],
+    "chart_vs_lower_limit_max_pct": [
+      "second term of Eq. 29 left out"
+    ],
+    "barkelew_vs_vwf_min_dev_pct": [
+      "c_p multiplied by rho_g (the units trap)"
+    ],
+    "mv_fig4_critical_S": [
+      "reaction order 2 instead of 1 in their critical S"
+    ],
+    "mv_fig5_critical_S": [
+      "reaction order 2 instead of 1 in their critical S"
+    ],
+    "mv_vs_printed_half_units": [
+      "reaction order 2 instead of 1 in their critical S"
+    ],
+    "mv_excess_S4_pct": [
+      "reaction order 2 instead of 1 in their critical S"
+    ],
+    "mv_excess_S16_pct": [
+      "reaction order 2 instead of 1 in their critical S"
     ],
     "runaways_true_law": [
       "inlet pressure 0.020 atm instead of 0.017"
