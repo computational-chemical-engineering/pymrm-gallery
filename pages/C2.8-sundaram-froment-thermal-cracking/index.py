@@ -28,8 +28,8 @@
 #
 # **The steam-cracking schemes that Sundaram and Froment (1977) print for mixtures follow from
 # their single-feed fits, apart from a few adapted frequency factors.** For propylene to acetylene
-# and methane the ethane fit gives 97 times the constant of the propane fit at 800 °C. The yields
-# rule out the ethane constant: it gives a fifth of the propylene measured in a 50/50 feed at three
+# and methane the ethane fit gives 97 times the constant of the propane fit at 800 °C. In the mixtures
+# the yields rule out the ethane constant: it gives a fifth of the propylene measured in a 50/50 feed at three
 # quarters propane conversion. Row 12 in Table 6 of part II is very probably printed ten times too large:
 # it gives a fifth of the ethylene that the authors calculated. The page integrates the schemes
 # with pymrm in an isothermal tube.
@@ -174,8 +174,9 @@ def show(df, uuid, fmt=None):
 # - **Part II Table 6 row 12** (n-C4H10 → C3H6 + CH4) is printed with $A = 7.0\times10^{13}$;
 #   the page integrates $7.0\times10^{12}$ and shows the printed value beside it (R6). DECISION.
 #   Row 4 takes the value of footnote (a), as the table prescribes for n-butane with ethane.
-#   Row 17, 1-C4H8 → C6+, does not balance as printed and is kept so: one mole for one
-#   mole of a species in no other rate, it leaves the other yields unchanged.
+#   Rows 17, 22 and 23 (1-C4H8, 2-C4H8 and C3H4 → C6+) do not balance as printed and are kept
+#   so: each is one mole for one mole into a species that is in no rate, so the other
+#   yields stay practically unchanged.
 # - **Part I Table 7 row 4** is printed "C3H6 → 3C2H4", which does not balance carbon;
 #   part I Table 4 and part II Table 6 row 9 print 2C3H6 → 3C2H4, used here. DECISION;
 #   as printed is a break row.
@@ -521,6 +522,7 @@ def table6_scheme(d, column, t_c, row12=ROW12_USED, row2="P"):
     A[no == "12"] = row12
     if d["footnote_a"]:
         A[(no == "4") & (rows[column] == "x(a)").to_numpy()] = float(stated.loc["T6_footnote_a_A", "value"])
+    A[(no == "11") & (rows[column] == "x(b)").to_numpy()] = float(stated.loc["T6_footnote_b_A", "value"])
     if row2 == "E":
         A[no == "2"], E[no == "2"] = line_AE("I3", "k5", d)
     return Scheme(rows.reaction, A, E, rows.dagger == "1", Kc_forms(t_c, d["R"]), R=d["R"])
@@ -1261,7 +1263,7 @@ display(Markdown(
     f"(part II Fig. 5) says the same: measured propylene {base['R6_fig5_C3H6_measured']:.1f} wt % at "
     f"{X_B} % n-butane conversion, {base['R6_fig5_C3H6_row2_ethane']:.1f} with the ethane value "
     f"({figs['5:E corners'][:, 1].min():.1f} to {figs['5:E corners'][:, 1].max():.1f} over the other conditions). "
-    "The measurements rule out the ethane value. They do not fix the constant: at "
+    "In these mixtures the measurements rule out the ethane value. They do not fix the constant: at "
     f"{100 * X_P:.0f} % propane conversion the scheme gives {base['R6_fig4_C3H6_zero_value_X75p0']:.1f} wt % "
     f"propylene without this reaction, {base['TC_mix_wt_pct_C3H6_Xp0p75']:.2f} with the propane value and "
     f"{base['R6_fig4_C3H6_tenfold_value_X75p0']:.1f} with ten times it, against "
@@ -1275,8 +1277,8 @@ display(Markdown(
 
 # %%
 display(Markdown(
-    f"**The mixture schemes follow from the single-feed fits except for a few adapted frequency factors, and the "
-    "measured yields rule out the ethane constant where two fits disagree.** "
+    f"**The mixture schemes follow from the single-feed fits except for a few adapted frequency factors. Where two "
+    "single-feed fits disagree, the yields measured in two mixtures rule out the ethane constant.** "
     f"{base['R1_n_within_z95']} of {base['R1_n_comparisons']} estimate-line pairs lie within "
     f"{Z95:.2f} standard errors, {base['R1_n_within_z95_testable']} of the {base['R1_n_testable']} "
     f"testable ones ({base['R1_n_two_point_pairs']} sit on two-point lines and pass by construction; "
@@ -1299,7 +1301,7 @@ display(Markdown(
     f"propylene in the 50/50 feed from {base['TC_mix_wt_pct_C3H6_Xp0p75']:.2f} to "
     f"{base['TC_mix_row6E_wt_pct_C3H6_Xp0p75']:.2f} wt % at the page condition. The measured curve of "
     f"part I Fig. 4 lies at {base['R6_fig4_C3H6_measured_X75p0']:.1f} wt % there, so the data rule out the ethane "
-    "value. The cumulative "
+    "value in this mixture. The cumulative "
     f"share of the main ethane reaction is {base['TC_eth_share_r1_X0p6']:.3f} at the page "
     f"condition and {base['R4_corners_S1_end_min']:.3f} at least over the stated range up to the cap, "
     "against \"roughly 90% of the total ethane conversion\" (p. 603), with a margin of "
@@ -1502,6 +1504,20 @@ print(f"{len(ROWS)} rows; claims caught by at least one row: {int(caught.sum())}
 # ## Reuse
 
 # %%
+T6_UNBALANCED = {     # rows of part II Table 6 that `element_imbalance()` flags, all four columns
+    str(no): reaction
+    for col in ("nB_iB", "nB_E", "nB_P", "nB_E_P")
+    for no, reaction, bad in zip(
+        mix[(mix.part == "II") & mix[col].str.startswith("x", na=False)].no,
+        mix[(mix.part == "II") & mix[col].str.startswith("x", na=False)].reaction,
+        np.abs(table6_scheme(DEFAULTS, col, TC["t_c"]).element_imbalance()).max(axis=1) > 1e-9)
+    if bad}
+T6_BAD_ROWS = sorted(T6_UNBALANCED, key=int)
+T6_BAD_TEXT = (", ".join(T6_BAD_ROWS[:-1]) + " and " + T6_BAD_ROWS[-1] if len(T6_BAD_ROWS) > 1
+               else T6_BAD_ROWS[0])
+T6_BAD_REACTIONS = ", ".join(T6_UNBALANCED[n] for n in T6_BAD_ROWS)
+
+# %%
 display(Markdown(
     rf"""
 - **Constants:** take $A$ and $E$ from the CSVs, with $T = t + 273.15$ K and $E$ in
@@ -1509,14 +1525,23 @@ display(Markdown(
   In part II Table 6 row 12 use $7.0\times10^{{12}}$, not the printed $7.0\times10^{{13}}$ (R6).
 - **Mixture schemes:** the superposed constants are the single-feed ones except the rows
   listed in R3; the propane scheme's trial-and-error C3H6 ⇌ C2H2 + CH4 is the one the mixtures use.
-  Do not take the ethane fit's constant of that reaction into a mixture scheme: also in the
-  feed with 75 wt % ethane it gives {base['R6_fig5_C3H6_row2_ethane']:.1f} wt % propylene where
-  {base['R6_fig5_C3H6_measured']:.1f} was measured, at {X_B} % n-butane conversion (R6). Row 4 with ethane and
-  row 11 with propane take the values of footnotes (a) and (b) of Table 6.
-- **Reactor:** `PlugFlow` takes any `Scheme` and `Feed`. Give `Scheme` the $K_c$ of the
+  Do not take the ethane fit's constant of that reaction into a mixture scheme. The page tests it
+  at 50 and 75 wt % ethane: at 75 wt % it gives {base['R6_fig5_C3H6_row2_ethane']:.1f} wt % propylene where
+  {base['R6_fig5_C3H6_measured']:.1f} was measured, at {X_B} % n-butane conversion (R6). For ethane alone use part I Table 3 as a whole: there the
+  ethane value is the authors' own fit. For ethane with propane
+  use part I Table 7. For the other mixtures take the rows that part II Table 6 marks. Both tables are in
+  `sundaram-1977-mixture-schemes.csv`; its last four columns hold the marks of Table 6. Column A of that file
+  holds the printed main values. In all mixtures of Table 6 put $7.0\times10^{{12}}$ in row 12. Two binary
+  mixtures need one more change (footnotes of Table 6, p. 615): $3.85\times10^{{11}}$ in row 4 for n-butane with
+  ethane, and $5.553\times10^{{14}}$ in row 11 for n-butane with propane. The ternary mixture and n-butane with
+  iso-butane need no other change.
+- **Reactor:** `PlugFlow` takes any `Feed` and any `Scheme` with the rate forms of these tables;
+  write a second-order step of one species as `C2H4 + C2H4 -> C4H8`. Give `Scheme` the $K_c$ of the
   temperature you set in `Feed` (`Kc_forms` in this notebook, not in `model.py`): the two are not compared, and a mismatch shifts the
-  equilibrium without a message. Check `element_imbalance()` first: part II Table 6 row 17,
-  1-C4H8 → C6+, does not balance as printed. For a tube with a heat balance see
+  equilibrium without a message. When `solve` stops with an error, call it first at a thousandth of your volume
+  and then double the volume up to yours.
+  Check `element_imbalance()` first: part II Table 6 rows {T6_BAD_TEXT} ({T6_BAD_REACTIONS}) do not
+  balance as printed, and they make the yield of C6+ too large. For a tube with a heat balance see
   `C2.10`, for parity against measured runs `C2.1`.
 - **Related pages:** `C2.1` (Xu and Froment, kinetics from printed tables in an integral
   reactor), `C2.10` (o-xylene oxidation in a non-isothermal tube), `C2.13` (Voltz kinetics).
