@@ -39,9 +39,9 @@
 # The second criterion is the more conservative one only in the simplified form the
 # paper uses: with the full locus of inflexion points its critical pressure is 4.9 to
 # 20.5 % above that of the first. At 625 K the first criterion marks the start of the
-# sensitive region: the hot spot climbs most steeply about 10 % above its critical
-# pressure. At 700 K no steep climb follows: up to twice the critical pressure, 1 % more
-# inlet pressure raises the hot spot by less than 5 K.**
+# sensitive region: about 10 % above its critical pressure, 1 % more inlet pressure raises
+# the hot spot by 304 K. The climb weakens as the wall gets hotter: at 650 K the same 1 %
+# gives about 28 K at most, and at 700 K less than 5 K, up to twice the critical pressure.**
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -471,7 +471,7 @@ def largest_rise_1pct(case=CASE, Tw=700.0):
     return float(np.max(np.diff(hs)))
 
 
-RISE_700 = largest_rise_1pct()
+RISE_700, RISE_650 = largest_rise_1pct(), largest_rise_1pct(Tw=650.0)
 HS_019 = HS_SWEEP[-1]
 T_AD_019 = TW + CASE.B / CASE.A * P_SWEEP[-1]
 
@@ -496,8 +496,9 @@ print(f"at p0 = {P_SWEEP[-1]:.4f} atm the hot spot is {HS_019:.0f} K on 1500 cel
       f"({HS_CONV[4]:.0f} K converged), below the adiabatic {T_AD_019:.0f} K")
 print(f"steepest d ln T_max / d ln p0 at {STEEP_PCT:.1f} % above criterion 1's critical "
       f"p0 (converged, by integration in z)")
-print(f"at Tw = 700 K, from criterion 1's critical p0 to twice that value, the largest "
-      f"hot-spot rise for 1 % more p0 is {RISE_700:.1f} K (by integration in z)")
+print(f"from criterion 1's critical p0 to twice that value, the largest hot-spot rise for "
+      f"1 % more p0 is {RISE_650:.0f} K at Tw = 650 K and {RISE_700:.1f} K at 700 K "
+      f"(by integration in z)")
 
 # %% [markdown]
 # ### The runaway boundary across wall temperatures (their Fig. 8)
@@ -671,8 +672,7 @@ print(f"(T_i)_t                        : {CP_625['T2']:.2f} K   their {paper('1b
 # %% [markdown]
 # ## Validation
 #
-# Seven checks, in increasing order of how much of the page they exercise, then the
-# claims and the break table.
+# Seven checks, then the claims and the break table.
 
 # %%
 # 1. Does the parameter reading survive contact with the paper's own derived
@@ -857,8 +857,9 @@ def march(p_end, step, **kw):
     """Outcome of ``trace_inlet`` at 625 K from 0.008 atm to ``p_end`` in steps ``step``."""
     p0s = np.round(np.arange(0.008, p_end + 1e-9, step), 6)
     with warnings.catch_warnings():
-        # The prediction of a coarse step can put T below 0 K. newton moves it to the
-        # bound and warns; the line printed below gives the outcome.
+        # Near 0.0195 atm the prediction puts T below 0 K in a few cells, also in steps
+        # of 1e-4 atm. newton moves them to the bound T = 0 and warns, and kexp divides
+        # by zero there. The line printed below gives the outcome.
         warnings.simplefilter("ignore", RuntimeWarning)
         res = RunawayTube(CASE, p0s[0], TW).trace_inlet(p0s, **kw)
     end = "reaches" if res.success else "stops at"
@@ -903,9 +904,10 @@ for label, case, T in (("base case, 700 K", CASE, 700.0), ("base case, 715 K", C
                        ("R = 0.025 m, 700 K", replace(CASE, R=0.025), 700.0)):
     gap = c2_upper_below_critical_pct(case, T)
     print(f"   {label:<19}: {abs(gap):5.1f} % {'below' if gap > 0 else 'above'}"
-          + ("  (not an upper limit any more)" if gap > 0 else ""))
+          + ("  (not an upper limit any more)" if gap > 0 else "")
+          + f"; A k(Tw)/C = {case.A / case.C * kexp(case, T):.2f}")
 print(f"   R = 0.125 m, 700 K : t_tangency returns "
-      f"{t_tangency(replace(CASE, R=0.125), 700.0)} (Eq. 20 has no root there)")
+      f"{t_tangency(replace(CASE, R=0.125), 700.0)} (the root of Eq. 20 lies below the wall temperature)")
 
 # %% [markdown]
 # ### Claims: what each number is, and how it is checked
@@ -969,6 +971,8 @@ claims.value("steepest_sensitivity_above_crit_pct", STEEP_PCT, rtol=0.01,
 claims.value("dT_hotspot_1pct_from_0182_K", DT_1PCT, unit="K")
 claims.value("dT_hotspot_1pct_700K_max_K", RISE_700, rtol=1e-3, unit="K",
              note="from criterion 1's critical p0 to twice it, by integration in z")
+claims.value("dT_hotspot_1pct_650K_max_K", RISE_650, rtol=1e-3, unit="K",
+             note="as at 700 K")
 claims.value("c2_upper_below_critical_715K_pct", C2_UP_715, rtol=0.01)
 claims.value("hotspot_p0190_K", HS_019, unit="K")
 claims.bound("trace_vs_independent_K", TRACE_GAP, max=1e-6, basis="tolerance", unit="K",
@@ -1013,6 +1017,7 @@ claims.says("7.47", "dT_hotspot_5pct_converged_K")
 claims.says("304", "dT_hotspot_1pct_converged_K")
 claims.says("10", "steepest_sensitivity_above_crit_pct")  # "about 10 % higher"
 claims.says("1.6", "c2_upper_below_critical_715K_pct")  # Reuse
+claims.says("28", "dT_hotspot_1pct_650K_max_K")        # opening
 claims.says("4.6", "dT_hotspot_1pct_700K_max_K")       # printed; the text says "less than 5 K"
 claims.says("30", "n_examples")                        # The data
 claims.says("4.9", "inflexion_above_c1_min_pct")       # opening, What pymrm adds
@@ -1099,6 +1104,7 @@ _trace_trap = RunawayTube(CASE_TRAP, P_SWEEP[0], TW).trace_inlet(P_SWEEP)
 assert _trace_trap.success, _trace_trap.message
 brk(TRAP, "hotspot_p0190_K", _trace_trap.xs[-1][:, 1].max())
 brk(TRAP, "dT_hotspot_1pct_700K_max_K", largest_rise_1pct(CASE_TRAP))
+brk(TRAP, "dT_hotspot_1pct_650K_max_K", largest_rise_1pct(CASE_TRAP, 650.0))
 brk("critical p0 taken as the Eq. 28 upper limit", "steepest_sensitivity_above_crit_pct",
     steepest_over_critical_pct(UP_625))
 
@@ -1233,20 +1239,24 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # does need pymrm to be installed. For a different chemistry or tube, build a `VWFCase`
 # from its constants. The formulas hold for an irreversible pseudo-first-order reaction,
 # with feed and wall at the same constant temperature. How good the limits are depends
-# on the case. At a high wall temperature or with weak cooling the second criterion's
-# upper limit can fall below its critical pressure (by 1.6 % in the base case at 715 K,
-# check 7 of the validation), and `t_tangency` can return `nan`. Compare the limits with
-# `back_integrate`, which gives the critical pressure of either criterion, before you
-# rely on them.
+# on the case. When the reaction at the wall temperature is fast compared with the
+# cooling (`case.A / case.C * kexp(case, Tw)` above about 0.2: a hot wall, weak cooling or
+# an active catalyst), the second criterion's upper limit can fall below its critical
+# pressure (by 1.6 % in the base case at 715 K, check 7 of the validation). Above
+# $1 - 2T_w/a$ `t_tangency` returns `nan`. Compare the limits with `back_integrate`, which
+# gives the critical pressure of either criterion, before you rely on them. It returns
+# `nan` when the critical pressure is above its argument `p_top` (0.3 atm); pass a larger
+# value then.
 #
 # **The reactor.** `RunawayTube.residual` is the whole model, and
 # `RunawayTube.set_inlet` changes the inlet without rebuilding an operator. To add
-# axial dispersion, build a `construct_grad`/`construct_div` diffusion operator
-# and add it to `jac_const`, and replace the inlet dictionary by a Danckwerts
-# condition (`{"a": D, "b": v, "d": v}` with the inlet values through
-# `shapes_d`): the source term does not change. The coordinate is the contact time
-# $z'/u$, so here `v` is 1 and `D` is the dispersion coefficient divided by $u^2$, in
-# hours. To make the wall temperature vary
+# axial dispersion, call `construct_grad` with the same shape, grid, boundary conditions
+# and `shapes_d` as the convection flux, and use `div_mat @ (conv_mat - D * grad_mat)` for
+# `jac_const` and `div_mat @ (conv_bc_in - D * grad_bc_in)` for `g_inlet`. Both fluxes take
+# the Danckwerts inlet `{"a": D, "b": v, "d": v}`, with the inlet values through `shapes_d`.
+# The source term does not change. Do not leave out the `g_inlet` part: Newton then still
+# converges, to a wrong inlet state. The coordinate is the contact time $z'/u$, so here `v`
+# is 1 and `D` is the dispersion coefficient divided by $u^2$, in hours. To make the wall temperature vary
 # along the tube, give `Tw` as an array of shape `(n_z,)` together with the inlet
 # temperature: `RunawayTube(case, p0, Tw_profile, T0=T_in)`. The criteria and
 # `back_integrate` hold for a constant wall temperature only. To move to a two-phase (heterogeneous) description, the pellet equation of

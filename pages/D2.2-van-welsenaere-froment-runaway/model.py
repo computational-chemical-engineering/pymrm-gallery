@@ -182,7 +182,8 @@ def t_tangency(case, Tw, n_scan=4000):
     Returns
     -------
     float
-        ``(T_i)_t`` (K), or ``nan`` when Eq. 20 has no root in the scan.
+        ``(T_i)_t`` (K), or ``nan`` when Eq. 20 has no root above ``T_w``
+        (``A k(T_w)/C`` above ``1 - 2 T_w/a``).
     """
     K = case.A / case.C * np.exp(case.b - 20.0)
     tw = case.a / Tw
@@ -209,8 +210,9 @@ def inlet_limits(case, T_cr, Tw, T0=None):
     Eq. 27 is the general lower limit; at the first criterion's ``T_M`` it
     coincides with Eq. 29, because Eq. 8 makes ``T_M^2 = a (T_M - T_w)``.
 
-    For the second criterion the upper value can fall below the critical pressure at
-    a high wall temperature or with weak cooling; compare with :func:`back_integrate`.
+    For the second criterion the upper value can fall below the critical pressure
+    when the reaction at the wall temperature is fast compared with the cooling
+    (``A k(T_w)/C`` above about 0.2); compare with :func:`back_integrate`.
 
     Returns
     -------

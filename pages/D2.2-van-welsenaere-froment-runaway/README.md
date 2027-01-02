@@ -18,10 +18,11 @@ conservative one only in the simplified form the paper uses: with the full locus
 inflexion points its critical pressure is
 4.9 <!-- claim: inflexion_above_c1_min_pct --> to 20.5 <!-- claim: inflexion_above_c1_max_pct --> %
 above that of the first. At 625 K the first criterion marks the start of the sensitive
-region: the hot spot climbs most steeply about
-10 <!-- claim: steepest_sensitivity_above_crit_pct --> % above its critical pressure. At
-700 K no steep climb follows: up to twice the critical pressure, 1 % more inlet pressure
-raises the hot spot by less than 5 K.**
+region: about 10 <!-- claim: steepest_sensitivity_above_crit_pct --> % above its critical
+pressure, 1 % more inlet pressure raises the hot spot by
+304 <!-- claim: dT_hotspot_1pct_converged_K --> K. The climb weakens as the wall gets
+hotter: at 650 K the same 1 % gives about 28 <!-- claim: dT_hotspot_1pct_650K_max_K --> K
+at most, and at 700 K less than 5 K, up to twice the critical pressure.**
 
 - **Structures:** `S2` (plug flow with reaction)
 - **Reference:** Van Welsenaere & Froment (1970), Chem Eng Sci 25(10) 1503–1516,
