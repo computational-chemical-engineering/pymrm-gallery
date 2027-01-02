@@ -34,8 +34,9 @@
 # curves of their Figure 6; the page does not know where the factor comes from. The directions that
 # the paper gives for CO2, ethene oxide and temperature do follow from the printed parameters: at the
 # composition of that figure CO2 raises the selectivity, and ethene oxide and a higher temperature
-# lower it, whatever the factor; water, which the paper says will not affect it, changes it over the
-# plotted range by 1.08 points at 476 K and by -2.30 points at 527 K, with the factor.
+# lower it, whatever the factor; water, which the paper says hardly affects it (p. 55), changes it
+# over the plotted range, with the factor, by 1.08 points at 476 K, as in their own Figure 6, and by
+# -2.30 points at 527 K.
 # The selectivities from the stabilised rates at the authors' standard condition (Table 4) are
 # 69 to 80 %. The factor is fitted at
 # 476 K; at 500 K the three runs of Table 4 need 62.0, 100.7 and 113.1 (three fresh samples, not the
@@ -138,7 +139,7 @@ def show(frame, uuid, fmt=None):
 #   approximately equal adsorption constants, hardly affect the selectivity." Their
 #   Figure 6 shows these trends, "Selectivity calculated according to model III" (p. 56). The
 #   Conclusions say of water that "higher partial pressures of water will not affect selectivity"
-#   (p. 56);
+#   (p. 56), the abstract that all three products "affect the selectivity of the reactions" (p. 49);
 # - on temperature (p. 56): "The apparent activation energy, the combined temperature
 #   influence on the reaction rate constant, and the chemisorption of the total combustion
 #   reaction is larger than that for the epoxidation reaction, 86 and 70 kJ/mol,
@@ -653,6 +654,7 @@ def part_trends(M, c, par, F):
 
     M["water_sigma_rise_pts"] = water_rise(T)
     # the factor stays at its 476 K value: the sign of the water effect does not depend on it
+    M["water_sigma_rise_454K_pts"] = water_rise(T_EXP[0])
     M["water_sigma_rise_500K_pts"] = water_rise(T_EXP[2])
     M["water_sigma_rise_527K_pts"] = water_rise(T_EXP[3])
     zero = find_roots(water_rise, T_EXP[0], T_EXP[3])["roots"]
@@ -1034,14 +1036,15 @@ say("At every point: CO2 <<sc>> (smallest magnitude <<mc:.3f>> 1/bar), ethene ox
     "less covered ($D_2/D_1$ = <<dd:.3f>>), so water raises the selectivity at 476 K: by <<wr:.2f>> "
     "points over 0 to <<pw:g>> bar at $F_{fig6}$, which the paper calls hardly affecting it "
     "and its own Figure 6 shows as a rising line. The effect of water has no fixed sign: at the same composition, with "
-    "the printed $K_W$ pairs and the factor of 476 K it is <<w5:.2f>> points at 500 K and "
+    "the printed $K_W$ pairs and the factor of 476 K it is <<w4:.2f>> points at 454 K, <<w5:.2f>> points at 500 K and "
     "<<w6:.2f>> points at 527 K, and it changes sign at <<tw:.1f>> K. The oxygen orders at the caption point are "
     "<<no1:.3f>> (epoxidation) and <<no2:.3f>> (combustion), the \"near zero order behavior "
     "in oxygen partial pressure\" of p. 54; the ethene orders are <<ne1:.3f>> and <<ne2:.3f>>.",
     sc=M["sign_C"], mc=M["sign_margin_C"], seo=M["sign_EO"], meo=M["sign_margin_EO"],
     sw=M["sign_W"], mw=M["sign_margin_W"], dc=M["dlnratio_dPC_T"], deo=M["dlnratio_dPEO_T"],
     dw=M["dlnratio_dPW_T"], kw=M["KW2_over_KW1"], dd=M["D2_over_D1"],
-    wr=M["water_sigma_rise_pts"], pw=RANGE["W"], w5=M["water_sigma_rise_500K_pts"],
+    wr=M["water_sigma_rise_pts"], pw=RANGE["W"],
+    w4=M["water_sigma_rise_454K_pts"], w5=M["water_sigma_rise_500K_pts"],
     w6=M["water_sigma_rise_527K_pts"], tw=M["water_sign_change_K"], no1=M["nO1_T"], no2=M["nO2_T"],
     ne1=M["nE1_T"], ne2=M["nE2_T"])
 
@@ -1258,7 +1261,7 @@ for c in ("C", "EO", "W"):
     cl.exact(f"sign_{c}", M[f"sign_{c}"], margin=M[f"sign_margin_{c}"], min_margin=0.05)
     cl.value(f"dlnratio_dP{c}_T", M[f"dlnratio_dP{c}_T"], unit="1/bar")
 cl.value("water_sigma_rise_pts", M["water_sigma_rise_pts"], rtol=0.1, unit="selectivity points")
-for TT in ("500", "527"):
+for TT in ("454", "500", "527"):
     cl.value(f"water_sigma_rise_{TT}K_pts", M[f"water_sigma_rise_{TT}K_pts"], rtol=0.05,
              unit="selectivity points", note=f"water 0 to the Table 3 maximum at {TT} K, factor of 476 K")
 cl.value("water_sign_change_K", M["water_sign_change_K"], rtol=0.002, unit="K",
@@ -1520,8 +1523,8 @@ say("- **Activity.** The constants of Table 6 refer to the first series of the k
     "runs 2 and 3 of Table 4 and more for run 1 (<<a:.1f>> for $r_1$, <<b:.1f>> for $r_2$). The "
     "paper says that the activity of a batch must be corrected for (p. 56): fit it to your own "
     "sample, one factor per rate, after its rates have become constant. The fresh sample of the "
-    "paper's Figure 2 needed about 115 h for that (p. 53), and before that the ratio of its two "
-    "rates changed as well.",
+    "paper's Figure 2 needed about 115 h for that, about 75 h of them under reaction (p. 53), "
+    "and before that the ratio of its two rates changed as well.",
     lo=min(1 / rows_[k][a] for k in (1, 2) for a in ("a1", "a2")),
     hi=max(1 / rows_[k][a] for k in (1, 2) for a in ("a1", "a2")),
     a=1 / rows_[0]["a1"], b=1 / rows_[0]["a2"])
@@ -1538,9 +1541,11 @@ say("- **Models I and II.** They need no factor: as printed they give <<sI:.1f>>
 #   `BertyReactor(..., rate_law=my_rates)`. It takes `(par, T, P, F)` and returns r1, the ethene
 #   oxide formed, and r2, the CO2 formed, both in mol/(kg s); `P` holds the pressures in bar with
 #   the species [E, O, C, EO, W] on its last axis, so ethene is `P[..., 0]`, and `par` is what you
-#   give the reactor as its first argument. The constants of model II from `table6_params` alone
-#   would go into the model III law without an error, and the helpers `apparent_activation`,
-#   `orders`, `dln_ratio_dP` and `dsigma_dT` are for model III only.
+#   give the reactor as its first argument. Multiply r2 by `F` in your function; otherwise the `F`
+#   of the reactor does nothing. The reactor does not check your function: rates in other units, or
+#   r2 as ethene burnt instead of CO2 formed, give a result without an error. The constants of model II from `table6_params` alone
+#   would go into the model III law without an error, and the helpers `denominator`, `rate`,
+#   `apparent_activation`, `orders`, `dln_ratio_dP` and `dsigma_dT` are for model III only.
 # - Related pages: `D3.5` (the multitubular reactor tube with this kinetics, loading `F_fig6` from this page), `C2.10`
 #   (hot spot in a cooled fixed bed), `C2.1` (printed rate constants against the
 #   measured conversions, nothing fitted), `C2.9` (refits of a published kinetics, and whether its

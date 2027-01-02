@@ -261,6 +261,7 @@ class BertyReactor:
 
     ``rate_law`` is another rate law, a function ``(par, T, P, F) -> (r1, r2)`` in mol/(kg s)
     with the pressures ``P`` in bar and the species ``[E, O, C, EO, W]`` on the last axis.
+    ``r1`` is the ethene oxide formed, ``r2`` the CO2 formed; multiply ``r2`` by ``F`` yourself.
     Without it the reactor uses :func:`rates`, model III.
     """
 
