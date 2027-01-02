@@ -2323,3 +2323,7 @@
   metric: band_high
   date: 2027-01-01
   reason: "the band now takes the mean volume of Fig. 13, so the rows on the bottom volume of Fig. 6 at 5.24 cm/s no longer move it; the rows on the volume of Fig. 13 times 0.88 and 1.12 replace them"
+- page: J5.3
+  metric: onset_two_route_max_rel
+  date: 2027-01-02
+  reason: "break row 'second route run at rtol 1e-6 on 801 points' renamed to 'second route run at rtol 1e-6': the coarser grid did not move this claim, so the row now changes the tolerance only and still breaks the bound of 1e-10"

@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The gel effect without a switch: Chiu, Carratt and Soong's diffusion-controlled termination"
-# description: "Chiu, Carratt & Soong (1983) describe the gel effect with one equation for the termination constant, so that no critical conversion has to be chosen. With the printed tables for methyl methacrylate at the higher initiator loading the model gives onsets of 0.26, 0.35 and 0.44 at 50, 70 and 90 °C, within 0.01 of the approximate values the paper reads on its own curves; this checks the transcription and the code, not the model against measurements."
+# description: "Chiu, Carratt & Soong (1983) describe the gel effect with one equation for the termination constant, so that no critical conversion has to be chosen. With the printed tables for methyl methacrylate at the higher initiator loading the model gives onsets of 0.26, 0.35 and 0.44 at 50, 70 and 90 °C, within 0.01 of the approximate values the paper reads on its own curves; this checks the code for k_t and, to a factor of two, most of the printed constants, not the times and not the model against measurements."
 # categories: [sec:J, struct:S1, tier:T0, data:tier6, phase:liquid]
 # date: 2026-08-14
 # ---
@@ -35,8 +35,10 @@
 # within 0.01 of the approximate values (*"around"*) that the paper reads on its own
 # curves; at the lower loading the same construction misses them by up to 0.03.** The authors call the construction *"a qualitative impression"* of
 # the onset, and seven ways to draw its line spread the answer by up to 0.09. This
-# checks the transcription and the code, not the model against measurements, which the
-# paper gives only in figures.
+# checks the code for `k_t` against conversion, and would show a factor of two in most of
+# the printed constants, but not in `theta_p`, to which the onsets hardly respond. It does
+# not check the times, nor the model against measurements, which the paper gives only in
+# figures.
 #
 # ## Background
 #
@@ -311,8 +313,8 @@ C_BLUE, C_ORANGE, C_GREEN = "#0072B2", "#D55E00", "#009E73"
 C_PURPLE, C_YELLOW, C_GREY = "#CC79A7", "#E69F00", "0.45"
 
 # DETERMINISM: nothing on this page is stochastic.  No sampling, no bootstrap,
-# no random initial guess and no continuation chain - every integration starts
-# from the same t = 0 state, so no answer can depend on a sweep order.  The one
+# no random initial guess and no continuation chain - every start state is
+# fixed, so no answer can depend on a sweep order.  The one
 # pseudo-random object on the page is the test population of the moment-closure
 # identity, and it is drawn from a SEEDED generator.
 SEED = 19830348          # year and first page of the article
@@ -686,9 +688,9 @@ check(ONSET[(50, I0_HEADLINE)]["x_onset"] < ONSET[(70, I0_HEADLINE)]["x_onset"]
 
 
 # %%
-# ---- SECOND, INDEPENDENT ROUTE to the same curve: integrate in x -------------
-# The same six ODEs re-parametrised by conversion - divide eq. 10 and 12 by
-# eq. 11 - so the independent variable, the step sequence and the error control
+# ---- SECOND ROUTE to the same curve: integrate in x --------------------------
+# The initiator and radical balances re-parametrised by conversion - divide eq. 10
+# and 12 by eq. 11 - so the independent variable, the step sequence and the error control
 # are all different.  It shares the state at x = X_LO_FIT with the t-route and
 # therefore tests the integration over the sloped branch, NOT the start-up.
 def curve_x(model, nx=4001, x_lo=X_LO_FIT, x_hi=X_HI, rtol=1e-10, y_start=None):
@@ -722,10 +724,9 @@ for c in CONDITIONS:
     print(f"  {c[0]:2d} degC, I0 = {c[1]:<8g}  t-route {ONSET[c]['x_onset']:.6f}"
           f"   x-route {ONSET_X_ROUTE[c]:.6f}   rel below 1e-10 (here {ONSET_TWO_ROUTE[c]:.1e})")
 
-# That residual is NOT the arithmetic floor of the onset.  lambda_0(x) sits on a
-# strongly attracting manifold, so it prices the ATTRACTOR and not the accuracy of
-# either integration.  The floor that limits the printed digits is the RESAMPLING of
-# the curve onto a uniform grid in x, measured here.
+# That residual is the error of the integrations.  Both routes are read on the same
+# grid, so it does not contain the error of the RESAMPLING onto a uniform grid in x,
+# which limits the printed digits and is measured here.
 ONSET_NX = [2001, 4001, 8001, 16001]
 ONSET_NX_VALS = {}
 for TC in (50, 70, 90):
@@ -1234,6 +1235,50 @@ print(f"\n  LEVERAGE OF theta_t: halving and doubling it at 50 degC moves the on
       f" fitted parameter that sets where the gel effect appears.")
 
 
+# WHAT THE ONSET DOES NOT RESPOND TO, AND WHAT IT DOES: theta_t of the OTHER initiator
+# loading (eq. 31 lets theta_t depend on the loading), and a factor 10 in theta_p.
+def _onset_at(TC, I0, nx=1201, **kw):
+    m = Chiu(TC, I0, **kw)
+    cv = curve(m, nx=nx)
+    return onset_x(cv["x"], cv["Lt"], float(np.log10(m.kt0)))
+
+
+ONSET_BASE_1201 = {c: _onset_at(*c) for c in CONDITIONS}
+
+
+def other_theta_t_shifts(swap=True):
+    """Absolute change of the onset (conversion) when theta_t of the other loading is used.
+
+    One value per temperature and direction; ``swap=False`` keeps the own theta_t.
+    """
+    out = []
+    for TC in (50, 70, 90):
+        for own, other in ((0.0258, 0.01548), (0.01548, 0.0258)):
+            tt = MODELS[(TC, other if swap else own)].theta_t
+            out.append(abs(_onset_at(TC, own, theta_t=tt) - ONSET_BASE_1201[(TC, own)]))
+    return out
+
+
+def theta_p_factor_shift(param="theta_p", fac=10.0):
+    """Largest change of the onset at the higher loading for ``param`` times fac or over fac."""
+    out = []
+    for TC in (50, 70, 90):
+        m0 = MODELS[(TC, 0.0258)]
+        for f in (fac, 1.0/fac):
+            out.append(abs(_onset_at(TC, 0.0258, **{param: getattr(m0, param)*f})
+                           - ONSET_BASE_1201[(TC, 0.0258)]))
+    return float(max(out))
+
+
+_sw = other_theta_t_shifts()
+ONSET_OTHER_TT_MIN, ONSET_OTHER_TT_MAX = float(min(_sw)), float(max(_sw))
+ONSET_THETA_P_X10_MAX = theta_p_factor_shift()
+print(f"\n  theta_t of the OTHER initiator loading moves the onset by"
+      f" {ONSET_OTHER_TT_MIN:.5f} to {ONSET_OTHER_TT_MAX:.5f} in conversion\n"
+      f"  (three temperatures, both directions); a factor 10 in theta_p, up or down,"
+      f" moves the onsets of\n  the higher loading by at most {ONSET_THETA_P_X10_MAX:.5f}.")
+
+
 # %% [markdown]
 # ## Validation
 #
@@ -1698,6 +1743,9 @@ METRICS = {
     "onset_i0_shift_max": ONSET_I0_MAX,
     "onset_compressed_shift_max": ONSET_COMPRESSED_MAX,
     "onset_per_decade_theta_t": D_ONSET_D_DECADE,
+    "onset_other_theta_t_min": ONSET_OTHER_TT_MIN,
+    "onset_other_theta_t_max": ONSET_OTHER_TT_MAX,
+    "onset_theta_p_x10_max": ONSET_THETA_P_X10_MAX,
     "qss_start_max_rel": QSS_START_MAX,
     # --- Figure 13
     "dE_theta_t_0258_kcal": E_T[0.0258][0],
@@ -2072,13 +2120,13 @@ def _method_rows():
     def _xroute_coarse():
         out = {}
         for TC in (50, 70, 90):
-            xs, Lt, _ = curve_x(MODELS[(TC, 0.0258)], nx=801, rtol=1e-6)
+            xs, Lt, _ = curve_x(MODELS[(TC, 0.0258)], rtol=1e-6)
             v = onset_x(xs, Lt, ONSET[(TC, 0.0258)]["L0"])
             out["onset_two_route_max_rel"] = max(
                 out.get("onset_two_route_max_rel", 0.0),
                 abs(v/ONSET[(TC, 0.0258)]["x_onset"] - 1.0))
         return out
-    add("second route run at rtol 1e-6 on 801 points", _xroute_coarse,
+    add("second route run at rtol 1e-6", _xroute_coarse,
         ('onset_two_route_max_rel',))
 
     def _qss_start_shift():
@@ -2286,6 +2334,18 @@ def _method_rows():
         return {"onset_compressed_shift_max": v}
     add("compressed A perturbed by 1 % before the onset is recomputed", _compressed_shift,
         ('onset_compressed_shift_max',))
+
+    def _own_theta_t():
+        v = other_theta_t_shifts(swap=False)
+        return {"onset_other_theta_t_min": float(min(v)),
+                "onset_other_theta_t_max": float(max(v))}
+    add("theta_t of the own loading instead of the other loading's", _own_theta_t,
+        ('onset_other_theta_t_min', 'onset_other_theta_t_max'))
+
+    def _theta_t_x10():
+        return {"onset_theta_p_x10_max": theta_p_factor_shift("theta_t")}
+    add("theta_t changed by the factor 10 instead of theta_p", _theta_t_x10,
+        ('onset_theta_p_x10_max',))
 
     def _tgp_band():
         lo, hi = np.inf, -np.inf
@@ -2510,7 +2570,8 @@ print(f"{len(BREAKS)} defect rows run")
 
 # %%
 # ---- the coverage map, ASSERTED against METRICS key for key -----------------
-# ONE METRIC IS STRUCTURAL AND IS NAMED AS ONE.  Flipping the sign of a moment
+# FOUR METRICS ARE STRUCTURAL AND ARE NAMED SO: three counts fixed by the paper, and
+# one sign flip.  Flipping the sign of a moment
 # term that matches its chain-length sum exactly turns |rhs - lhs|/|lhs| into
 # |-2c|/|c| = 2 on ANY population, so the number is 2 by construction and no
 # perturbation can move it.  What it therefore CANNOT detect: it says the
@@ -2671,8 +2732,7 @@ for k_ in _kinds["bound"]:
     print(f"  {k_:32s} {rng:14s} [{c['basis']}]  {_v}")
 
 SECOND_ROUTES = {
-    "the constitutive curve, t-parametrised vs x-parametrised integration"
-    " (an ATTRACTOR test, not an accuracy one - see the note in that cell)":
+    "the constitutive curve, t-parametrised vs x-parametrised integration":
         "onset_two_route_max_rel",
     "the shared start state, marched lambda_0 vs the algebraic QSS root":
         "qss_start_max_rel",
@@ -2700,12 +2760,13 @@ def _shown(k_):
 
 
 print(f"\n{len(SECOND_ROUTES)} quantities computed a second way -"
-      f" {len(SECOND_ROUTES) - 1} of them by an INDEPENDENT route:")
+      f" {len(SECOND_ROUTES) - 1} of them by another route\n(a route can share the rate"
+      f" functions or a start state with the first):")
 for lbl_, k_ in SECOND_ROUTES.items():
     print(f"  {_shown(k_):28s} {lbl_}")
 print("\n  ONE OF THE SEVEN IS THE FIRST ROUTE DELIBERATELY BROKEN (the"
       " truncation companion), which\n  is why it is labelled as a"
-      " companion and not as an independent check.\n  eq. 22's pricing reads"
+      " companion and not as a second route.\n  eq. 22's pricing reads"
       " the discrete flux; the nu = 0 break row moves it by four orders.")
 # claims.report() runs in the last code cell of the page, after every number
 # the prose quotes has been checked against its claim with claims.says.
@@ -2731,6 +2792,7 @@ SAYS = {
     "onset_two_route_max_rel": ["below 1e-10"],
     "onset_resample_floor_max_rel": ["1.311e-05"],
     "onset_compressed_shift_max": ["0.01633"],
+    "onset_theta_p_x10_max": ["0.008877"],
     "onset_compressed_over_max_dev": ["1.691"],
     "onset_per_decade_theta_t": ["-0.21735"],
     "qss_start_max_rel": ["7.36e-06"],
@@ -2827,11 +2889,12 @@ region too; that reading is kept. The choice matters: without that window the ba
 
 **Two arithmetic floors, neither of which is what limits the number.** The
 resampling grid moves the onsets by **{M['onset_resample_floor_max_rel']:.3e}**
-relative, which is why five decimals are quoted, and a completely independent
-integration reproduces them to **below
-{claims.metrics['onset_two_route_max_rel']['max']:g}** relative (here
-{M['onset_two_route_max_rel']:.1e}). That second number prices the attractor,
-not the integration: `lambda_0(x)` sits on a strongly attracting manifold.
+relative, which is why five decimals are quoted, and a second integration, in
+conversion instead of time and from the same state at `x = 0.02`, reproduces them to
+**below {claims.metrics['onset_two_route_max_rel']['max']:g}** relative (here
+{M['onset_two_route_max_rel']:.1e}). That number is the error of the integrations.
+It does not contain the error of the resampling grid, because both routes are read
+on the same grid, nor an error in the start state or the rate functions, which both share.
 
 **Two of the paper's own correlations, recomputed from its own Table II.**
 Least-squares lines through Table II's values give **{M['dE_theta_t_0258_kcal']:.6f} and
@@ -2876,7 +2939,9 @@ reconstruction. The compression is true as a procedure and lossy as an identity.
 still has a parameter that sets where the gel effect appears: halving and doubling
 the fitted `theta_t` at 50 °C moves the reconstructed onset from {_pert[0]:.5f} to
 {_pert[1]:.5f}, or **{M['onset_per_decade_theta_t']:.5f} per decade**. What the model
-removes is the switch, not the fitted parameter.
+removes is the switch, not the fitted parameter. A factor 10 in `theta_p`, up or
+down, moves the onsets at the higher loading by at most
+**{M['onset_theta_p_x10_max']:.5f}**, so the onsets say little about `theta_p`.
 
 **The curvature argument of p. 353 holds at 50 °C; at 90 °C it holds only for a
 switch later than about x = 0.31.**
@@ -2939,8 +3004,8 @@ check(QSSA[(50, 0.0258)]["max_ratio"] > 2.0 > 1.0,
 check(SWITCH_D2_MAX_PRE < 0,
       "the switched counterfactual is no longer concave down before the switch")
 check(MOMENT_ID_KTC < 1e-12 < MOMENT_ID_BROKEN)
-# the two-route residual is a NUMBER, not a proof, and it is NOT the arithmetic
-# floor: it prices the attractor.  The floor is the resampling, and BOTH are
+# the two-route residual is a NUMBER, not a proof: it is the error of the
+# integrations; the floor is the resampling, and BOTH are
 # compared against the scale that matters, which is the definitional band.
 check(ONSET_TWO_ROUTE_MAX*max(ONSET[c]["x_onset"] for c in CONDITIONS) \
     < 0.1*ONSET_MAX_BAND,
@@ -3019,6 +3084,11 @@ PHI = 10.0                                   # a slab at Thiele modulus 10
 _eta, _eta_series = np.tanh(PHI)/PHI, 1.0/(1.0 + PHI**2/3.0)
 
 
+import math
+_OTT_LO = math.floor(M['onset_other_theta_t_min']*1000)/1000   # rounded outward
+_OTT_HI = math.ceil(M['onset_other_theta_t_max']*1000)/1000
+
+
 def _at_70(v):
     """relative miss at 70 degC of the Arrhenius line through the 50 and 90 degC values"""
     w = (1/TK3[1] - 1/TK3[0])/(1/TK3[2] - 1/TK3[0])
@@ -3037,9 +3107,13 @@ first-order surface reaction. It is not the algebra of a catalyst pellet (`B1.1`
 where diffusion and reaction run side by side: at a Thiele modulus of {PHI:g} the
 series form that is right at small modulus gives an effectiveness factor of
 {_eta_series:.3f} for a slab, where `tanh(phi)/phi` gives {_eta:.3f}. Where the steps
-are in series, writing the two resistances in series avoids choosing a critical
-value. It costs a time constant, here `theta_t`, and a law for how the resistance
-grows, here with `A` and `B`.
+are in series and the reaction is first order in the species that diffuses, writing
+the two resistances in series avoids choosing a critical value. Eq. 26 is such a case:
+eq. 23 writes the rate as `k_t^0 C_m C_b`, first order in the diffusing radical `C_m`. The
+central radicals `C_b` make the diffusion term proportional to `C_b`, the factor `P` of
+eq. 27: keep that factor. For a rate that is second order in the diffusing species,
+`k C_m^2`, the sum is only an approximation. The law costs a time constant, here `theta_t`, and a law
+for how the resistance grows, here with `A` and `B`.
 
 **2. Read a graphical construction the way its author described it, then price
 the description, and count the readings honestly.** The onset conversions here
@@ -3061,17 +3135,17 @@ instead of the table prices that claim: here {M['onset_compressed_shift_max']:.5
 in onset conversion, {M['onset_compressed_over_max_dev']:.3f} times the page's own
 reconstruction error. That test needs nothing but the paper.
 
-**4. A residual that does not move under a perturbation may be measuring
-something other than what you think.** The two-route onset residual, below
-{claims.metrics['onset_two_route_max_rel']['max']:g}, is unchanged across solver
-families and tolerances but moves by {M['onset_resample_floor_max_rel']:.3e} with
-the *resampling* grid, so it prices the attracting manifold, not the
-integration, and the arithmetic floor is the resampling. And a quantity formed
-from two closed-form scalars, such as eq. 22's `1 - K_22/K_exact`, is an
-algebraic identity in floating point, bit identical with the geometry set wrong.
-**Before quoting a small residual, break something it should depend on and check
-that it moves**: a coverage map generated from measured moves finds both of
-these, if the metric is wired to the quantity you claim it came from.
+**4. Find out what a small residual depends on before you quote it.** Two
+integrations, one in time and one in conversion, give onsets that agree to below
+{claims.metrics['onset_two_route_max_rel']['max']:g} relative. That is the error of the
+integrations: it grows when the one in conversion runs at a tolerance of 1e-6 instead of
+1e-10. It does not show the error of the *resampling* grid, because both routes are read
+on the same grid, nor an error in the start state or the rate functions, which both share. That grid moves the onset itself by
+{M['onset_resample_floor_max_rel']:.3e} relative, and so it limits the digits. And a
+quantity formed from two closed-form scalars, such as eq. 22's `1 - K_22/K_exact`, is
+an algebraic identity in floating point, bit identical with the geometry set wrong.
+**Before quoting a small residual, change something it should depend on and check
+that it moves. Then say what it cannot show.**
 
 **What not to reuse.** Table II's parameters belong to PMMA with the initiator whose
 `k_d` Table I gives (the paper does not name it) at three temperatures and two
@@ -3079,25 +3153,28 @@ initiator loadings, and they were chosen for the best fit of experimental data; 
 paper does not say whether the molecular weights were part of that fit. The authors
 say that the molecular weights *"compare favorably"* with the experiments, but report
 discrepancies *"around the region of rapid polymerization"*, larger for `Mw` than for
-`Mn` (p. 353). The parameters are not transferable
-to another monomer, another initiator, or another temperature range without
-refitting, and interpolation is less accurate than the
+`Mn` (p. 353). Do not use the parameters for another monomer, another initiator or
+another initiator loading without refitting: `theta_t` of one loading moves the
+computed onset at the other loading by {_OTT_LO:.3f} to {_OTT_HI:.3f} in conversion. The paper offers Figures 13 and 15 to
+estimate the parameters *"over a wide temperature range"* (p. 355), but it shows data
+at 50, 70 and 90 °C only. Interpolation between these is less accurate than the
 {100*M['compress_theta_t_max_rel']:.4f} % scatter of `theta_t` about its own
 Arrhenius lines suggests: a line through the 50 and 90 °C values misses the tabulated
 `theta_t` at 70 °C by {100*_at_70(TH_T[0.0258]):.0f} and
 {100*_at_70(TH_T[0.01548]):.0f} %. **And do not carry away
 "{M['A_null_gain']:.4f}x, non-nested, so the direction is evidence" as support
 for the Fujita form specifically**: that ratio is the gain at one admissible
-`T_gp`, it is {M['A_gain_min_at_Tgp_band_ends']:.4f}x at the other end of the
-interval the same three cells allow, and two other non-nested regressors beat
+`T_gp`; it is {M['A_gain_at_Tgp_band_lo']:.4f}x and {M['A_gain_min_at_Tgp_band_ends']:.4f}x
+at the two ends of the interval the same three cells allow, and two other non-nested regressors beat
 linear-in-`T` as well. What three points with one residual degree of freedom can
 establish is curvature, and that is what this page claims.
 
 **Related pages.** `B1.1` (diffusion and reaction side by side in a pellet, a
-different law), `A3.1` and `A3.2` (two-film and penetration: the same
-question of which resistance is rate-controlling), `J4.4` and `J4.2` (batch `S1`
-models fitted to a source's own printed tables, with the fit-versus-test
-distinction made the same way), `C1.1` (kinetics fitted from printed data).
+different law), `A3.1` (two films in series, and how much of the resistance each of them holds),
+`A3.2` (penetration theory: unsteady uptake during a fixed contact time), `J4.4` (a
+batch `S1` model fitted to the source's own printed tables, with the fit-versus-test
+distinction made the same way), `J4.2` (batch and chemostat `S1` models run with the
+constants that the paper prints, nothing fitted), `C1.1` (kinetics fitted from printed data).
 """))
 
 # %%

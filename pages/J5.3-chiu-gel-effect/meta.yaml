@@ -92,7 +92,7 @@ fit_vs_test: >
   never a validation of the model against nature.
   THE PAPER'S STATED NUMERICAL RESULTS ARE ITS OWN MODEL OUTPUT, so
   reproducing them is REPRODUCTION: two computations of the same published
-  equations, which tests transcription and implementation and nothing else.
+  equations, which tests the implementation and the transcription of the constants that these results respond to, and nothing else.
   THE ONE COMPARISON THAT WOULD BE A TEST IS NOT AVAILABLE.  The measurements
   are Marten & Hamielec's (ref 7) and appear in this paper only as markers on
   Figures 3-9, so the page establishes NOTHING about the model's empirical
@@ -120,8 +120,8 @@ scope_out:
     DIGITISED.  Conversion histories and average molecular weights, all plotted
     as markers taken from Marten & Hamielec (ref 7).  The paper's own tables and
     stated results support everything claimed here.  THE COST IS STATED PLAINLY:
-    this page shows that the model was transcribed and implemented correctly and
-    that its own internal correlations hold, and shows nothing about whether it
+    this page reproduces the paper's stated results and its internal
+    correlations, and shows nothing about whether it
     describes PMMA.
   r_m_and_r_D: >
     THE PAPER PRINTS NO NUMBER FOR EITHER RADIUS, so the size of the correction
@@ -215,11 +215,10 @@ validation:
     THE LIMIT ON THAT NUMBER IS THE SENTENCE, NOT THE ARITHMETIC: the defensible
     readings of the construction spread the answer by up to
     0.09009 <!-- claim: onset_definition_band_max -->,
-    9.33 <!-- claim: onset_band_over_max_dev --> times the largest miss, while an
-    independent integration reproduces the onsets to below
-    1e-10 <!-- claim: onset_two_route_max_rel --> relative, which prices the
-    attracting manifold lambda_0(x) rather than the accuracy of either
-    integration.  The band is a spread over the readings the notebook lists, not
+    9.33 <!-- claim: onset_band_over_max_dev --> times the largest miss, while a
+    second integration reproduces the onsets to below
+    1e-10 <!-- claim: onset_two_route_max_rel --> relative, which is the error of
+    the integrations and does not contain that of the resampling grid.  The band is a spread over the readings the notebook lists, not
     a bound over every reading of the sentence: the steepest-slope tangent lies
     outside it and is left out because its tangent point lies in the glass-effect
     region, where k_p has fallen to 0.0485 <!-- claim: steepest_kp_ratio_max --> of
@@ -227,8 +226,8 @@ validation:
   second_routes: >
     QUANTITIES COMPUTED A SECOND WAY, AND WHAT EACH ONE TESTS.  The constitutive
     curve from the ODEs re-parametrised by conversion with a different solver
-    family (below 1e-10 <!-- claim: onset_two_route_max_rel -->), which prices
-    the attracting manifold; the shared start state against the algebraic
+    family (below 1e-10 <!-- claim: onset_two_route_max_rel -->), which gives
+    the error of the integrations; the shared start state against the algebraic
     quasi-steady root of eq. 12 (7.36e-06 <!-- claim: qss_start_max_rel -->);
     eq. 26 against sympy's own integration of eq. 21 (exactly zero); eq. 22's
     error against the symbolic r_m/r_D, read off the discrete flux of the pymrm
@@ -260,8 +259,8 @@ validation:
   determinism: >
     Nothing on the page is stochastic except the test population of the
     moment-closure identity, which is drawn from a SEEDED generator (seed
-    19830348, the year and first page of the article).  Every integration starts
-    from the same t = 0 state, so no answer can depend on a sweep order.
+    19830348, the year and first page of the article).  Every start state is
+    fixed, so no answer can depend on a sweep order.
 
 what_pymrm_adds: >
   HONESTLY, VERY LITTLE TO THE PHYSICS, AND THE PAGE SAYS SO.  This is a
