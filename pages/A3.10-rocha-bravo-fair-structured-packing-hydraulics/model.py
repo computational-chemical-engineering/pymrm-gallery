@@ -65,7 +65,7 @@ class Config:
     sigma_switch: float = 0.055  # eqs. 27 and 28, N/m
     fs_static: float = 0.014     # F_s' (p. 643)
 
-    theta: float = 45.0          # corrugation angle, degrees
+    theta: float = 45.0          # corrugation angle from the horizontal (p. 651), degrees
     water: int = 20              # key of WATER
     load_scale: float = 1.0      # 0.0068/0.007 for the loads of Table II
     fig9_load: float = 0.014     # m/s, Gempak 4A series with the legend 0.035 m/s

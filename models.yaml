@@ -2756,10 +2756,12 @@ models:
     description: >
       Holdup and pressure drop of corrugated structured packings as one implicit equation. It has two roots up
       to a fold and none beyond. That the fold lies below the flooding value the model is given is an identity of
-      the model; for the paper's input of 1025 Pa/m it lies at 542 to 822 Pa/m for air and water, below the 900 to
-      1200 Pa/m the paper reports for incipient flooding. The paper's own calculated points are put back into the equation, including those near 1000 and 2000
-      Pa/m that do not solve it, and the fold load is compared with the measured flood loads. Hydraulics only:
-      part 2 (mass transfer) is not used.
+      the model; for the paper's input of 1025 Pa/m it lies at 542 to 822 Pa/m for air and water at liquid loads
+      of 0.007 to 0.035 m/s (angle of 45 degrees and water at 20 C, chosen by the page), below the 900 to 1200 Pa/m the
+      paper reports for incipient flooding in most cases. The paper's own calculated points are put back into the
+      equation, including those near 1000 and 2000 Pa/m that do not solve it, and the fold load is compared with the
+      measured gas load at 1025 Pa/m in the 11 of 26 measured series that have a readable marker on either side of it.
+      Hydraulics only: part 2 (mass transfer) is not used.
     section: A
     status: published
     page: pages/A3.10-rocha-bravo-fair-structured-packing-hydraulics/

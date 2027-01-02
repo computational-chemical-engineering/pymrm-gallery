@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Rocha, Bravo and Fair (1993): structured-packing hydraulics and its flooding fold"
-# description: "Holdup and pressure drop of corrugated structured packings as one implicit equation: two roots up to a fold, none beyond; for the paper's input of 1025 Pa/m the fold lies at 542 to 822 Pa/m for air and water, below the 900 to 1200 Pa/m the paper reports for incipient flooding."
+# description: "Holdup and pressure drop of corrugated structured packings as one implicit equation: two roots up to a fold, none beyond; for the paper's input of 1025 Pa/m the fold lies at 542 to 822 Pa/m for air and water at liquid loads of 0.007 to 0.035 m/s (angle of 45° and water at 20 °C, chosen by the page), below the 900 to 1200 Pa/m the paper reports for incipient flooding in most cases."
 # categories: [sec:A, tier:T1, data:tier4]
 # date: 2026-12-22
 # ---
@@ -32,9 +32,12 @@
 # **As the gas load rises, the solution ends at a fold, where two solutions meet, before the pressure drop reaches
 # that input: at 542 to 822 Pa/m for the paper's eight packings with air and water (liquid loads 0.007 to 0.035 m/s)
 # and at 627 to 745 Pa/m for its twelve distillation cases; the calculated points that the paper draws near 1000 and
-# 2000 Pa/m do not solve the equations, which reach 1000 Pa/m only on the second solution, at a lower gas load.** The
-# gas load at the fold is still a fair estimate of the measured load at 1025 Pa/m: within 10 % in 9 of the 11
-# measured series that can be tested directly (all 7 in distillation, 2 of the 4 in air and water), and 1.24 times
+# 2000 Pa/m do not solve the equations, which reach 1000 Pa/m only on the second solution, at a lower gas load; in 5
+# of the twelve distillation cases one more calculated point lies beyond the fold by more than the reading error, and
+# the page names no cause.**
+# The gas load at the fold is still a fair estimate of the measured load at 1025 Pa/m: within 10 % in 9 of the 11
+# measured series that have a readable marker on either side of 1025 Pa/m (all 7 in distillation, 2 of the 4 in air and
+# water; liquid loads up to 0.021 m/s), if a straight line on logarithmic axes joins the two markers, and 1.24 times
 # the measured load in the worst. The corrugation angle (45° for every packing) and the water temperature (20 °C) are
 # the page's choices, because the paper prints neither.
 #
@@ -789,19 +792,27 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 #   Compare the gas load with the fold load before iterating.
 # - **Take the lower root.** The upper one also solves the equations, at a higher holdup, and direct substitution does not converge to it.
 # - **Keep $S$ in metres.** The constants 29.12 and 71.35 are dimensional.
-# - **State the corrugation angle and the flooding input.** The angle moves the fold load strongly and the fold pressure drop weakly.
 # - **In a column model** solve `Bed.pair` per cell and check each cell against its own fold load.
 # %%
 _aw_rows = [(F / Fm) for k, u, p, a, b, Fm, F in B["_flood"] if p == "atmospheric"]
 _gw = M.WATER[20]
 _k2 = [M.Bed(D["packings"]["Gempak 2A"], M.Fluid(_gw.rg, 1010.0, _gw.mg, 1.5e-3, sg), 0.014).fold()[0] for sg in (0.0549, 0.0551)]
-say("- **The fold is an estimate and no safe limit.** In the <<n:d>> measured series of R5 the fold load is <<lo:.2f>> to <<hi:.2f>> times the measured gas load at 1025 Pa/m, "
+_th = [M.reflux_fold(D["packings"]["Gempak 2A"], D["distillation"][1.63], replace(M.C0, theta=t))[0] for t in (60.0, 30.0)]
+_pf = {p: M.study_folds(D, replace(M.C0, PF=p)) for p in (900.0, 1025.0, 1200.0)}
+_dF = [100 * (_pf[p][q][k][0] / _pf[1025.0][q][k][0] - 1) for p in (900.0, 1200.0) for q in ("_aw", "_di") for k in _pf[p][q]]
+say("- **Set the corrugation angle and the flooding input, and state them.** They go in as the last argument of `Bed` and `reflux_fold`, for example "
+    "`replace(M.C0, theta=60.0, PF=1025.0)`; without it they are 45° and 1025 Pa/m. The paper takes the angle from the horizontal (p. 651): a packing at 30° to the "
+    "vertical has `theta=60.0`. The angle moves the fold load strongly (Gempak 2A at 1.63 bar and total reflux: <<t60:.2f>> at 60°, <<t30:.2f>> at 30°) and the fold "
+    "pressure drop weakly. For other systems and packings the paper asks for an input between 900 and 1200 Pa/m (p. 643); in the <<nc:d>> air/water and distillation "
+    "cases of this page these two values change the fold load by <<d0:+.1f>> to <<d1:+.1f>> %.\n"
+    "- **The fold is an estimate and no safe limit.** In the <<n:d>> measured series of R5 the fold load is <<lo:.2f>> to <<hi:.2f>> times the measured gas load at 1025 Pa/m, "
     "and it is above the measured load in <<k:d>> of the <<m:d>> air/water series used.\n"
     "- **Check the surface tension.** Between 0.045 and 0.055 N/m the two branches of the contact angle (R6) give different answers: for Gempak 2A with a liquid of 1010 kg/m³ "
     "and 1.5 mPa s at 0.014 m/s the fold load is <<a:.2f>> at 0.0549 N/m and <<b:.2f>> at 0.0551 N/m. No fluid of the paper lies in this range, so the paper cannot decide. "
     "Eq. 27 gives the lower fold load; take it as the cautious value, also just above 0.055 N/m (`replace(M.C0, sigma_switch=1.0)`).\n"
     "- **Other methods.** The paper cites Stichlmair et al. (1989) for another calculation of pressure drop and flooding point (p. 646); it was not consulted.",
-    n=len(B["_flood"]), lo=B["c13_min"], hi=B["c13_max"], k=sum(r_ > 1 for r_ in _aw_rows), m=len(_aw_rows), a=_k2[0], b=_k2[1])
+    n=len(B["_flood"]), lo=B["c13_min"], hi=B["c13_max"], k=sum(r_ > 1 for r_ in _aw_rows), m=len(_aw_rows), a=_k2[0], b=_k2[1],
+    t60=_th[0], t30=_th[1], nc=len(_dF) // 2, d0=min(_dF), d1=max(_dF))
 
 # %% [markdown]
 # - **Related pages:** `A3.8` (random packings: wetted area and mass-transfer coefficients), `A1.1` (pressure drop of a

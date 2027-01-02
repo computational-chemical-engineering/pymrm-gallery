@@ -7,9 +7,11 @@ fold, where two solutions meet, before the pressure drop reaches that input: at 
 822 <!-- claim: c4_aw_max --> Pa/m for the paper's eight packings with air and water (liquid loads `0.007 to 0.035 m/s`) and at
 627 <!-- claim: c4_di_min --> to 745 <!-- claim: c4_di_max --> Pa/m for its twelve distillation cases; the calculated points that
 the paper draws near `1000` and `2000 Pa/m` do not solve the equations, which reach `1000 Pa/m` only on the second solution, at a
-lower gas load.** The gas load at the fold is still a fair estimate of the measured load at `1025 Pa/m`: within `10 %` in
-9 <!-- claim: c13_within --> of the 11 <!-- claim: series_used --> measured series that can be tested directly (all
-7 <!-- claim: c13_within_dist --> in distillation, 2 <!-- claim: c13_within_air --> of the `4` in air and water), and
+lower gas load; in 5 <!-- claim: dist_beyond_1pct --> of the twelve distillation cases one more calculated point lies beyond
+the fold by more than the reading error, and the page names no cause.** The gas load at the fold is still a fair estimate of the measured load at `1025 Pa/m`:
+within `10 %` in 9 <!-- claim: c13_within --> of the 11 <!-- claim: series_used --> measured series that have a readable marker on
+either side of `1025 Pa/m` (all 7 <!-- claim: c13_within_dist --> in distillation, 2 <!-- claim: c13_within_air --> of the `4` in
+air and water; liquid loads up to `0.021 m/s`), if a straight line on logarithmic axes joins the two markers, and
 1.24 <!-- claim: c13_max --> times the measured load in the worst. The corrugation angle (`45°` for every packing) and the water
 temperature (`20 °C`) are the page's choices, because the paper prints neither.
 
@@ -39,6 +41,9 @@ temperature (`20 °C`) are the page's choices, because the paper prints neither.
 
 ## Corrections
 
+- 2027-01-02: the opening said that the calculated points near `1000` and `2000 Pa/m` do not solve the equations, and did not say that some regular calculated points in distillation lie beyond the fold too. The Finding and the results gave them.
+- 2027-01-02: the opening said that 11 measured series can be tested directly. True: the measured load at `1025 Pa/m` is interpolated between two markers in these series.
+- 2027-01-02: the two short descriptions gave `542 to 822 Pa/m` for air and water without the liquid loads (`0.007 to 0.035 m/s`) and the chosen angle and water temperature. At lower loads the fold lies higher, at higher loads lower.
 - 2026-12-24: stated that "a series whose highest visible marker lies below 1025 Pa/m says nothing about where its fold lies against its measured flood". True: such a marker is a lower bound of the measured load at `1025 Pa/m`; for Gempak 4A at `0.021 m/s`, if its pressure drop rises at least with the square of the gas load, the fold load is more than `10 %` above the measured one.
 - 2026-12-24: stated that two series were not used "because they have no visible marker below it that the digitisation accepts (500 Pa/m and above)". True: their markers next below `1025 Pa/m` are partly covered by other symbols and were not digitised; three of the used pairs start below `500 Pa/m`.
 - 2026-12-24: printed the range of the holdup difference between eq. 24 and eq. 16 after the sentence on three liquid loads, as if it covered all three. True: the range is that at `0.007 m/s` only; at the two higher loads the difference is smaller.
