@@ -718,8 +718,8 @@ say("Sulfite solution: the measured $k_La$ is <<s:.2f>> times eq. 18 in the geom
     "<<s15:.2f>>, <<s30:.2f>> and <<s60:.2f>>). Water: <<w:.2f>> times in the <<nw:d>> markers of the "
     "15.2 and 30.1 cm columns (from <<w0:.2f>> to <<w1:.2f>>; by column <<w15:.2f>> and <<w30:.2f>>). "
     "In the 7.7 cm column the ratio is <<w7:.2f>> for water and <<s7:.2f>> for the sulfite solution, so "
-    "eq. 18 does not carry over to a column that narrow. Neither does the 1974 product of eqs. 19, 21 and "
-    "32: for water in that column the measured $k_La$ is <<p7:.2f>> times the product, at the measured holdup "
+    "eq. 18 does not carry over to a column that narrow. For water at 30 °C in that column the 1974 product "
+    "of eqs. 19, 21 and 32 is too high as well: the measured $k_La$ is <<p7:.2f>> times the product, at the measured holdup "
     "and the velocity that eq. 11 gives for it. Why the sulfite solution lies "
     "higher is not established here: the paper names no cause, its sulfite runs are "
     "oxidation experiments while the water runs are physical absorption, and the page cannot separate the area, "
@@ -903,7 +903,7 @@ say("The Akita-Yoshida deviation here is <<a:.2f>> times that of eq. 19 on F1.4 
 # - Sparger: the 1973 paper describes a single hole (p. 76), and the line of eq. 19 is drawn
 #   through single-orifice runs (1974, Table III and Figure 6). A perforated or porous
 #   plate can give much smaller bubbles: for glycol, Figure 8 of the 1974 paper shows plate runs
-#   with bubbles of about 2.5 and 3.6 mm, where eq. 19 gives about 10 mm. Use eqs. 11, 18, 19 and 24 for
+#   in the 15 cm column with bubbles of about 2.5 and 3.6 mm, where eq. 19 gives about 10 mm. Use eqs. 11, 18, 19 and 24 for
 #   single-orifice spargers. Eq. 32 was fitted to data with plates, at the measured bubble size.
 # - Range of eq. 11: the 1973 Table I, columns of 15 to 60 cm and gas velocities of 19 to
 #   1510 m/h.
@@ -912,8 +912,11 @@ say("The Akita-Yoshida deviation here is <<a:.2f>> times that of eq. 19 on F1.4 
 #   water in the 30.1 cm column. The $k_La$ measured in the sulfite solution is higher than eq. 18 by
 #   the factor printed in Results, in all three columns of 15.2 to 60 cm, and the 1974 product, which
 #   is close to eq. 18 on those rows too, does not repair this.
-# - Use neither eq. 18 nor the 1974 product for a 7.7 cm column: there the measured $k_La$ of
-#   water at 30 °C (1973 Figure 7) is about half of both.
+# - Do not use eq. 18 for a 7.7 cm column. The 1974 product is uncertain there. The measured
+#   $k_La$ of water at 30 °C (1973 Figure 7) is about half of both. At 20 °C (1974 Figure 12) the
+#   value calculated with eq. 32 and the measured bubble sizes is on average close to the observed
+#   $k_La$ of water, glycol and methanol in that column (ratio printed in Results). The papers do not
+#   explain this difference.
 # - The authors report that eq. 11 agrees with the holdups of Fair (1962) in columns of 47 and
 #   107 cm and of Towell (1965) in a 41 cm column, eq. 18 with Towell's $k_La$, and eq. 19 with
 #   Towell's bubble size within 20 % (1974, p. 90). This page has not checked those data.

@@ -56,7 +56,10 @@ balance per volume of liquid.
 **The ranges differ.** The 1974 correlations rest on columns of at most 30 cm and gas
 velocities below 150 m/h, the kLa coefficient of 1973 on columns of 15.2 and 30.1 cm
 without electrolyte. The holdup, the 1973 kLa and the bubble size correlations rest on runs
-with a single-orifice sparger. Neither eq. 18 nor the 1974 product holds for a 7.7 cm column. See Reuse on the page.
+with a single-orifice sparger. Eq. 18 does not hold for a 7.7 cm column. The 1974
+product is uncertain there: for water at 30 °C the measured kLa is about half of it, but at 20 °C
+the 1974 paper reports good agreement of its calculation, from measured bubble sizes, with the
+measured kLa of three liquids in that column (Figure 12). See Reuse on the page.
 
 **Eq. 23 is a power-law stand-in for the holdup correlation** that the 1974 paper
 uses up to the holdup limit it states. At that limit eq. 11 needs
@@ -78,4 +81,4 @@ the printed entry.
 - 2026-12-23: said that the 1974 correlations for bubble size, area and kL "are built on the 1973 holdup correlation". Only the explicit area, eq. 24, uses it. The kL correlation was fitted to new kLa data and confirmed on kLa data of the 1973 paper.
 - 2026-12-23: said of the Table IV run: "The glycol concentration is not stated". Table III and the text list glycol apart from the aqueous solutions, so the run is 100 % glycol; eq. 19 gives 1.10 <!-- claim: t4_dvs_eq19_over_counted --> times its counted bubble size.
 - 2027-01-02: gave the ranges of the correlations without the sparger. The holdup, the 1973 kLa and the bubble size correlations rest on runs with a single-orifice sparger; with perforated or porous plates the bubbles can be much smaller than eq. 19 gives (1974, Figure 8).
-- 2027-01-02: gave eqs. 19, 24 and 32 for "columns of at most 30 cm" without an exception for the 7.7 cm column. There the measured kLa of water is 0.49 <!-- claim: f7_product_geo_ratio_D7 --> times their product.
+- 2027-01-02: gave eqs. 19, 24 and 32 for "columns of at most 30 cm" without an exception for the 7.7 cm column. There the measured kLa of water at 30 °C is 0.49 <!-- claim: f7_product_geo_ratio_D7 --> times their product.
