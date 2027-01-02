@@ -2671,3 +2671,11 @@
   metric: check_values_worst_dev_over_rtol
   date: 2027-01-02
   reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: A2.3
+  metric: taylor_D_rel_err
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'Taylor: Eq. 25 with the mean velocity, 192 -> 48' is now 'Taylor: Eq. 25 with 48 and the centreline velocity'; same defect, same values"
+- page: A2.3
+  metric: taylor_D_inside_range
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'Taylor: Eq. 25 with the mean velocity, 192 -> 48' is now 'Taylor: Eq. 25 with 48 and the centreline velocity'; same defect, same values"
