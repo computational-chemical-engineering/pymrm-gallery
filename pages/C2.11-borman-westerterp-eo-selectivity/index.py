@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Ethene epoxidation selectivity over silver (Borman and Westerterp, 1995)"
-# description: "Do the paper's selectivity conclusions follow from its preferred model III with the printed parameters? The directions do, the level does not: as printed the model gives 99.6 % selectivity where the authors' own Figure 6 shows 66 to 75 %, and one factor on the combustion rate constant restores that figure."
+# description: "Do the paper's selectivity conclusions follow from its preferred model III with the printed parameters? The directions for CO2, ethene oxide and temperature do, the level does not: as printed the model gives 99.6 % selectivity where the authors' own Figure 6 shows 66 to 75 %, and one factor on the combustion rate constant restores that figure."
 # categories: [sec:C, struct:S1, tier:T1, data:tier4]
 # date: 2026-11-27
 # ---
@@ -31,21 +31,26 @@
 # at the condition of their Figure 6 (476 K, 0.09 bar ethene, 1.06 bar oxygen), where the authors' own
 # calculated curves lie between 66 and 75 %.**
 # One factor of 112.8 on the rate constant of the combustion reaction brings the model onto all three
-# curves of their Figure 6; the page does not know where the factor comes from. The directions of the
-# paper's conclusions do follow from the printed parameters: at the composition of that figure CO2
-# raises the selectivity, and ethene oxide and a higher temperature lower it, whatever the factor.
-# The measured selectivities at the authors' standard condition are 69 to 80 %. The factor is fitted at
+# curves of their Figure 6; the page does not know where the factor comes from. The directions that
+# the paper gives for CO2, ethene oxide and temperature do follow from the printed parameters: at the
+# composition of that figure CO2 raises the selectivity, and ethene oxide and a higher temperature
+# lower it, whatever the factor; water, which the paper says hardly affects it (p. 55), changes it
+# over the plotted range, with the factor, by 1.08 points at 476 K, as in their own Figure 6, and by
+# -2.30 points at 527 K.
+# The selectivities from the stabilised rates at the authors' standard condition (Table 4) are
+# 69 to 80 %. The factor is fitted at
 # 476 K; at 500 K the three runs of Table 4 need 62.0, 100.7 and 113.1 (three fresh samples, not the
 # batch the rate law was fitted to; the paper finds only runs 2 and 3 equal in activity), and nothing
-# here tests it above 500 K.
+# here tests it at 454 or 527 K, the other two temperatures of the experiments.
 #
 # Borman and Westerterp (1995) measured the rates of ethene epoxidation and of ethene
 # combustion over an industrial silver on alpha-alumina catalyst in an internal-recycle
 # (Berty) reactor, fitted three Langmuir-Hinshelwood rate laws, and preferred model III.
 # From it they concluded how the reaction products and the temperature move the
 # selectivity to ethene oxide. This page tests whether those conclusions follow from
-# model III with the parameters of their Table 6 as printed, and whether they match the
-# selectivity they measured at their standard condition (Table 4).
+# model III with the parameters of their Table 6 as printed, and whether the level of the
+# selectivity agrees with their own Figure 6 and with the rates they measured at their standard
+# condition. That is a single condition (Table 4), so it tests the level, not the directions.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -132,7 +137,9 @@ def show(frame, uuid, fmt=None):
 # - on products (p. 55): "An increase of the carbon dioxide partial pressure leads to a
 #   selectivity increase, while changes in the water partial pressure, in view of
 #   approximately equal adsorption constants, hardly affect the selectivity." Their
-#   Figure 6 shows these trends, "Selectivity calculated according to model III" (p. 56);
+#   Figure 6 shows these trends, "Selectivity calculated according to model III" (p. 56). The
+#   Conclusions say of water that "higher partial pressures of water will not affect selectivity"
+#   (p. 56), the abstract that all three products "affect the selectivity of the reactions" (p. 49);
 # - on temperature (p. 56): "The apparent activation energy, the combined temperature
 #   influence on the reaction rate constant, and the chemisorption of the total combustion
 #   reaction is larger than that for the epoxidation reaction, 86 and 70 kJ/mol,
@@ -647,6 +654,7 @@ def part_trends(M, c, par, F):
 
     M["water_sigma_rise_pts"] = water_rise(T)
     # the factor stays at its 476 K value: the sign of the water effect does not depend on it
+    M["water_sigma_rise_454K_pts"] = water_rise(T_EXP[0])
     M["water_sigma_rise_500K_pts"] = water_rise(T_EXP[2])
     M["water_sigma_rise_527K_pts"] = water_rise(T_EXP[3])
     zero = find_roots(water_rise, T_EXP[0], T_EXP[3])["roots"]
@@ -1028,14 +1036,15 @@ say("At every point: CO2 <<sc>> (smallest magnitude <<mc:.3f>> 1/bar), ethene ox
     "less covered ($D_2/D_1$ = <<dd:.3f>>), so water raises the selectivity at 476 K: by <<wr:.2f>> "
     "points over 0 to <<pw:g>> bar at $F_{fig6}$, which the paper calls hardly affecting it "
     "and its own Figure 6 shows as a rising line. The effect of water has no fixed sign: at the same composition, with "
-    "the printed $K_W$ pairs and the factor of 476 K it is <<w5:.2f>> points at 500 K and "
+    "the printed $K_W$ pairs and the factor of 476 K it is <<w4:.2f>> points at 454 K, <<w5:.2f>> points at 500 K and "
     "<<w6:.2f>> points at 527 K, and it changes sign at <<tw:.1f>> K. The oxygen orders at the caption point are "
     "<<no1:.3f>> (epoxidation) and <<no2:.3f>> (combustion), the \"near zero order behavior "
     "in oxygen partial pressure\" of p. 54; the ethene orders are <<ne1:.3f>> and <<ne2:.3f>>.",
     sc=M["sign_C"], mc=M["sign_margin_C"], seo=M["sign_EO"], meo=M["sign_margin_EO"],
     sw=M["sign_W"], mw=M["sign_margin_W"], dc=M["dlnratio_dPC_T"], deo=M["dlnratio_dPEO_T"],
     dw=M["dlnratio_dPW_T"], kw=M["KW2_over_KW1"], dd=M["D2_over_D1"],
-    wr=M["water_sigma_rise_pts"], pw=RANGE["W"], w5=M["water_sigma_rise_500K_pts"],
+    wr=M["water_sigma_rise_pts"], pw=RANGE["W"],
+    w4=M["water_sigma_rise_454K_pts"], w5=M["water_sigma_rise_500K_pts"],
     w6=M["water_sigma_rise_527K_pts"], tw=M["water_sign_change_K"], no1=M["nO1_T"], no2=M["nO2_T"],
     ne1=M["nE1_T"], ne2=M["nE2_T"])
 
@@ -1252,7 +1261,7 @@ for c in ("C", "EO", "W"):
     cl.exact(f"sign_{c}", M[f"sign_{c}"], margin=M[f"sign_margin_{c}"], min_margin=0.05)
     cl.value(f"dlnratio_dP{c}_T", M[f"dlnratio_dP{c}_T"], unit="1/bar")
 cl.value("water_sigma_rise_pts", M["water_sigma_rise_pts"], rtol=0.1, unit="selectivity points")
-for TT in ("500", "527"):
+for TT in ("454", "500", "527"):
     cl.value(f"water_sigma_rise_{TT}K_pts", M[f"water_sigma_rise_{TT}K_pts"], rtol=0.05,
              unit="selectivity points", note=f"water 0 to the Table 3 maximum at {TT} K, factor of 476 K")
 cl.value("water_sign_change_K", M["water_sign_change_K"], rtol=0.002, unit="K",
@@ -1498,10 +1507,14 @@ say("As printed, model III gives <<s1:.2f>> % selectivity at the Figure 6 condit
 #   `agreement.json`; `D3.5` loads it with `load_claims`, not retyped). $F = 100$
 #   is not a substitute: it misses Figure 6 by the offset shown above. Say which factor
 #   you use; the paper does not print one. The factor is fitted at 476 K: R3 above gives
-#   the factors the three runs at 500 K need, and nothing on this page tests it at 527 K.
+#   the factors the three runs at 500 K need, and nothing on this page tests it at 454 or 527 K.
 # - **Temperature.** Use the full apparent activation energies at the composition of
 #   interest, not the lumped values the paper prints: the gap between the two reactions is larger
 #   at the Figure 6 composition, so the selectivity falls faster with temperature.
+# - **Range.** The experiments cover 454 to 527 K, 0.2 to 1.0 MPa and partial pressures of 0.006 to
+#   0.18 bar ethene, 0.11 to 2.0 bar oxygen, 0.002 to 0.15 bar CO2, 0.002 to 0.12 bar ethene oxide and
+#   0.001 to 0.14 bar water (p. 51 and Table 3). The paper warns against extrapolation outside the
+#   investigated range, because the rate expressions are empirical (p. 55).
 
 # %%
 rows_ = M["_rows"]
@@ -1509,7 +1522,9 @@ say("- **Activity.** The constants of Table 6 refer to the first series of the k
     "(eq. 6). With $F_{fig6}$ they give <<lo:.1f>> to <<hi:.1f>> times the stabilised rates of "
     "runs 2 and 3 of Table 4 and more for run 1 (<<a:.1f>> for $r_1$, <<b:.1f>> for $r_2$). The "
     "paper says that the activity of a batch must be corrected for (p. 56): fit it to your own "
-    "sample, one factor per rate.",
+    "sample, one factor per rate, after its rates have become constant. The fresh sample of the "
+    "paper's Figure 2 needed about 115 h for that, about 75 h of them under reaction (p. 53), "
+    "and before that the ratio of its two rates changed as well.",
     lo=min(1 / rows_[k][a] for k in (1, 2) for a in ("a1", "a2")),
     hi=max(1 / rows_[k][a] for k in (1, 2) for a in ("a1", "a2")),
     a=1 / rows_[0]["a1"], b=1 / rows_[0]["a2"])
@@ -1522,12 +1537,19 @@ say("- **Models I and II.** They need no factor: as printed they give <<sI:.1f>>
 
 # %% [markdown]
 # - **Structure.** A 0-D gradientless reactor (S1). `BertyReactor` takes its rates from
-#   `model.rates`, which is model III. For another rate law replace that function (it takes
-#   `(par, T, P, F)` and returns r1, the ethene oxide formed, and r2, the CO2 formed, both in
-#   mol/(kg s), with `P` the pressures [E, O, C, EO, W] in bar); the constants of model II from
-#   `table6_params` alone would go into the model III law without an error.
+#   `model.rates`, which is model III. For another rate law pass your own function,
+#   `BertyReactor(..., rate_law=my_rates)`. It takes `(par, T, P, F)` and returns r1, the ethene
+#   oxide formed, and r2, the CO2 formed, both in mol/(kg s); `P` holds the pressures in bar with
+#   the species [E, O, C, EO, W] on its last axis, so ethene is `P[..., 0]`, and `par` is what you
+#   give the reactor as its first argument. Multiply r2 by `F` in your function; otherwise the `F`
+#   of the reactor does nothing. The reactor does not check your function: rates in other units, or
+#   r2 as ethene burnt instead of CO2 formed, give a result without an error. The constants of model II from `table6_params` alone
+#   would go into the model III law without an error, and the helpers `denominator`, `rate`,
+#   `apparent_activation`, `orders`, `dln_ratio_dP` and `dsigma_dT` are for model III only.
 # - Related pages: `D3.5` (the multitubular reactor tube with this kinetics, loading `F_fig6` from this page), `C2.10`
-#   (hot spot in a cooled fixed bed), `C2.1` (parity and refit of a fitted kinetics),
+#   (hot spot in a cooled fixed bed), `C2.1` (printed rate constants against the
+#   measured conversions, nothing fitted), `C2.9` (refits of a published kinetics, and whether its
+#   selectivity follows),
 #   `C2.13` (an integral reactor against the authors' calculated curves), `C1.1`
 #   (Langmuir-Hinshelwood forms).
 

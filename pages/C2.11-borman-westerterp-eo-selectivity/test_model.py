@@ -53,6 +53,22 @@ def test_forward_round_trip():
     assert abs(z1 / zE - 1.0) < 1e-9 and abs(z2 / zC - 1.0) < 1e-9
 
 
+def test_rate_law_of_the_reader():
+    """A rate law passed to the reactor is used, with the species on the last axis of P."""
+    xI, M = air_feed(0.018)
+    phi, W = 0.74 / M, 32.5e-3
+
+    def first_order(par, T, P, F):
+        return par[0] * P[..., 0], F * par[1] * P[..., 0]
+
+    k = (1.5e-3, 1.0e-3)
+    z1, z2, result, _ = BertyReactor(k, 500.0, 5.0, xI, phi, W, rate_law=first_order).solve()
+    P_E = 5.0 * outlet_fractions(xI, z1, z2)["E"]
+    expected = invert_berty(k[0] * P_E, k[1] * P_E, W, phi, xI)
+    assert result.success
+    assert np.allclose((z1, z2), expected, rtol=1e-9)
+
+
 def test_stored_claim_reproduced():
     """The committed selectivity at the Figure 6 condition (F = 1), to its claim's rtol."""
     x0 = load_claims(PAGE)["sigma_T_F1_pct"]

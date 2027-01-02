@@ -356,6 +356,13 @@
       "rtol": 0.1,
       "unit": "selectivity points"
     },
+    "water_sigma_rise_454K_pts": {
+      "kind": "value",
+      "value": 2.973516705535695,
+      "rtol": 0.05,
+      "unit": "selectivity points",
+      "note": "water 0 to the Table 3 maximum at 454 K, factor of 476 K"
+    },
     "water_sigma_rise_500K_pts": {
       "kind": "value",
       "value": -0.7041781226681199,
@@ -1095,6 +1102,19 @@
       "Table 6 r2 K_E,inf 4.0e-3 read as 4.0e-2",
       "Table 6 r1 and r2 product constants swapped (model III)",
       "Table 6 r2 K_W,inf 0.109 read as 0.098",
+      "Table 6 r1 T_ads,W 840 read as 940",
+      "Table 6 r2 T_act 14650 read as 16450",
+      "Table 6 r2 K_C 98.5 read as 89.5",
+      "Table 6 r1 K_O 84.8 read as 48.8"
+    ],
+    "water_sigma_rise_454K_pts": [
+      "r2 factor fixed at 1 (Table 6 as printed)",
+      "r2 factor fixed at 100",
+      "Figure 6 evaluated at 485 K",
+      "Table 6 r2 K_E,inf 4.0e-3 read as 4.0e-2",
+      "Table 6 r1 and r2 product constants swapped (model III)",
+      "Table 6 r2 K_W,inf 0.109 read as 0.098",
+      "Table 6 r1 K_E,inf 2.05e-7 read as 2.50e-7",
       "Table 6 r1 T_ads,W 840 read as 940",
       "Table 6 r2 T_act 14650 read as 16450",
       "Table 6 r2 K_C 98.5 read as 89.5",
