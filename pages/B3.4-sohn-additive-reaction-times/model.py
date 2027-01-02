@@ -354,7 +354,8 @@ def law_history(kin, s, Z=lambda t: 1.0, Y=lambda t: 1.0, t_end=1.0, x_stop=None
                 law_shape=None):
     """The law [42] (Sh* = inf) integrated in time (DOP853, dense output); status checked.
 
-    Returns the ``solve_ivp`` result; ``sol(t)[0]`` is the conversion. Where ``f'(0)`` is infinite
+    Returns the ``solve_ivp`` result; ``res.sol(t)[0]`` and ``res.y[0]`` are the conversion
+    (``res.y_events`` holds u = f(X) where f'(0) is infinite). Where ``f'(0)`` is infinite
     (Erofeev n > 1) the rate at X = 0 is zero and X = 0 solves [42] for all time, so there the law is
     integrated in ``u = f(X)``: ``du/dt = Y / (1/Z + s^2 p_F'(X) W'(u))``, ``X = W(u)``.
     """
