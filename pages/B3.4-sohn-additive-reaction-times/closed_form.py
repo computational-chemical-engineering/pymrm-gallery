@@ -64,7 +64,7 @@ def p_F(X, F):
     if F == 1:
         return X**2
     if F == 2:
-        return X + (1.0 - X) * np.log1p(-X)
+        return X + (1.0 - X) * np.log1p(-np.minimum(X, 1.0 - 1e-16))      # finite at X = 1
     return 1.0 - 3.0 * (1.0 - X) ** (2.0 / 3.0) + 2.0 * (1.0 - X)
 
 
