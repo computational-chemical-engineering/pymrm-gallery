@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Barkelew's runaway diagram"
-# description: "Barkelew's 1959 chart puts the runaway boundary of a cooled tubular reactor on two dimensionless groups. The page rebuilds it from a paper that reprints it, computes the critical point on each curve, and compares the critical inlet partial pressure of the reactant with a criterion that keeps the Arrhenius law."
+# description: "Barkelew's 1959 chart puts the runaway boundary of a cooled tubular reactor on two dimensionless groups. The page rebuilds it from a paper that reprints it, computes the critical point on each curve, and compares the critical inlet partial pressure of the reactant with the two criteria of that paper that keep the Arrhenius law and with the explicit limits of the first."
 # categories: [sec:D, struct:S2, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-08-01
 # ---
@@ -27,16 +27,18 @@
 # **Catalog ID:** `D2.1` · **Structures:** `S2` (plug flow with reaction) · **Tier:** T0
 #
 # A cooled tubular reactor runs away when the heat it makes outruns the heat the
-# wall can take. For plug flow with constant properties, one irreversible first-order
-# reaction, a feed at the constant wall temperature and a rate that rises
-# exponentially with temperature, the balances contain only two dimensionless groups,
-# $N$ (cooling) and $S$ (adiabatic temperature rise). **Under these conditions one
-# chart holds the runaway boundary of every tube, and for the base case computed
-# here, at wall temperatures of 600 to 700 K, its critical inlet partial pressure of
-# the reactant is within 4.1 % of a criterion that keeps the Arrhenius law, the net
-# of two larger differences that partly cancel.** The chart is Barkelew's (1959); this page rebuilds it from a
-# paper that reprints it, Van Welsenaere and Froment (1970), which also supplies the
-# base case and the criterion.
+# wall can take. For plug flow with constant properties, gas and catalyst at the same
+# temperature and partial pressure, one irreversible first-order reaction, a feed at the constant wall
+# temperature and a rate that rises exponentially with temperature, the balances
+# contain only two dimensionless groups, $N$ (cooling) and $S$ (adiabatic temperature
+# rise). **Under these conditions one chart holds the runaway boundary of every tube
+# that is long enough to contain the hot spot. For the base case computed here, at wall
+# temperatures of 600 to 700 K, its critical inlet partial pressure of the reactant is
+# within 4.1 % of the first of two published criteria that keep the Arrhenius law, the
+# net of two larger differences that partly cancel, but up to 22 % above the second in
+# the simplified form that its authors use.** The chart is Barkelew's (1959); this page
+# rebuilds it from a paper that reprints it, Van Welsenaere and Froment (1970), which
+# also supplies the base case and both criteria.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -76,7 +78,7 @@ from pymrm import NewtonBreakdown
 from gallery_utils import load_data, load_meta, cite_data, Claims
 from model import (Case, kexp, t_max_peak, n_group, p0_of_s, tau_max_phase,
                    tau_max_pymrm, u_at_tau, tangency_at_h, tangency, s_crit_tangency,
-                   s_crit_level, p0_crit_vwf,
+                   s_crit_level, p0_crit_vwf, p0_crit_second, inlet_limits_vwf, s_crit_inflexion,
                    Tube, profile_ivp, blowup_z, linearisations, TAU_CAP, H_TAN)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
@@ -287,7 +289,9 @@ claims = Claims(PAGE.split("-")[0])
 # Fig. 8, where they mark Barkelew's predictions against their own, that
 # *"Barkelew's predictions agree extremely well with these based upon the present
 # methods"*. Their Fig. 8 shows that comparison as marker positions only, so this
-# page does not read it; it recomputes **both** sides.
+# page does not read it; it recomputes both sides against their first criterion, and
+# then sets the chart also against their second criterion and the explicit limits of
+# the first.
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -811,18 +815,79 @@ print(CMP[CMP.Tw.isin([600., 625., 650., 675., 700.])].to_string(
 
 
 # %% [markdown]
+# #### The chart against the second criterion and the explicit limits
+#
+# Section 5 compares the chart with their first criterion. Their Fig. 8 draws more:
+# both criteria that keep the true rate law, each with its explicit lower and upper
+# limit and their mean, with Barkelew's marks among them. The second criterion calls a tube critical
+# when the trajectory in the $p$-$T$ plane touches their curve $p_s$ (Eq. 18), the
+# simplified locus of the inflexion points, before the hot spot, of the temperature along
+# the tube; the first calls it
+# critical when the hot spot reaches $T_M$. The explicit limits of the first criterion,
+# for a feed at the wall temperature, are their Eq. 29 (lower) and Eq. 28 (upper). The
+# chart is set against all four below, at the same wall temperatures and in critical
+# inlet partial pressure: the second criterion by back-integration from its touching
+# point, the limits by their formulas (`p0_crit_second` and `inlet_limits_vwf` in
+# `model.py`, written apart from `D2.2`).
+
+# %%
+def chart_vs_criteria(cmp, case=CASE, ps_scale=1.0, term2=1.0):
+    """Barkelew's critical p0 against four references, in %, at each wall temperature.
+
+    The references are criterion 1 (integrated, already in ``cmp``), criterion 2
+    (integrated, the simplified form of Eq. 18) and the explicit lower and upper
+    limits of criterion 1. ``ps_scale`` and ``term2`` are defects for the break table.
+    """
+    second = np.array([p0_crit_second(case, Tw, ps_scale=ps_scale) for Tw in cmp.Tw])
+    lower, upper = np.array([inlet_limits_vwf(case, Tw, term2=term2) for Tw in cmp.Tw]).T
+    bk = cmp["p0 Barkelew"].to_numpy()
+    return pd.DataFrame({"Tw": cmp.Tw.to_numpy(),
+                         "criterion 1, integrated %": cmp["dev Barkelew vs VWF %"].to_numpy(),
+                         "criterion 2, integrated %": (bk / second - 1.0) * 100,
+                         "criterion 1, lower limit %": (bk / lower - 1.0) * 100,
+                         "criterion 1, upper limit %": (bk / upper - 1.0) * 100})
+
+
+CH4 = chart_vs_criteria(CMP)
+CH4_SHOW = CH4[CH4.Tw.isin([600., 625., 650., 675., 700.])]
+print("Barkelew's critical p0 against each reference, in % (positive: the chart allows a "
+      "higher inlet pressure)\n"
+      + CH4_SHOW.to_string(index=False, float_format=lambda v: f"{v:9.2f}")
+      + "\n\nover Tw = 600-700 K the chart against\n"
+      + "".join(f"  {c:28s}: {CH4[c].min():+7.2f} to {CH4[c].max():+7.2f} %\n"
+                for c in CH4.columns[1:]))
+
+# %% [markdown]
+# Against the first criterion the chart differs by -2.4 % to +4.1 %. Against the
+# second criterion, in the simplified form that the paper uses, it differs by -2 % to
+# +22 %: at the high wall temperatures the chart allows a higher inlet pressure than
+# that criterion does. That sign holds for the simplified locus; with the full locus of
+# the inflexion points of the temperature along the tube, which
+# [`D2.2`](../D2.2-van-welsenaere-froment-runaway/) computes for the same wall
+# temperatures, the second criterion lies above the first and above the chart. Against the
+# explicit lower limit of the first criterion the chart allows 11 to 53 % more. That limit
+# lies below the first criterion by construction. Their Example 1, at a wall temperature of
+# 625 K, calls it *"entirely safe"* (p. 1512).
+
+# %% [markdown]
 # #### The two approximations, separated
 #
 # Section 5's comparison mixes two different things: Barkelew's *criterion* (the
 # envelope tangency instead of $\tau_m = 1$) and Barkelew's *rate law* (the
 # exponential instead of the true Arrhenius factor). Their Fig. 8 puts his values
-# next to theirs and the text says the two *"agree extremely well"*, but a reader
-# cannot tell how much of whatever difference remains is which. The paper does
+# next to theirs and the text says *"Barkelew's predictions agree extremely well
+# with these based upon the present methods"* (p. 1512). That sentence covers both of
+# their criteria, and at 700 K the chart is 22 % above the second one in its simplified
+# form. Against
+# the first criterion a reader cannot tell how much of whatever difference remains
+# is which. The paper does
 # say his values were obtained *"using the modified rate equation"*, so it is not
 # hiding the mixture; it simply does not decompose it.
 #
-# Computing the intermediate case (their criterion, his rate law) separates
-# them exactly, because the critical $p^0$ factorises into the two steps:
+# Computing the intermediate case (their criterion, his rate law) splits the
+# difference in two, because the critical $p^0$ factorises into the two steps. The
+# product is exact; the split holds for the order in which the two steps are taken, the
+# rate law first and then the criterion:
 #
 # $$
 # \frac{p^0_{\mathrm{Barkelew}}}{p^0_{\mathrm{VWF,\ true}}}
@@ -914,8 +979,8 @@ plt.show()
 # more than the total discrepancy; the tangency criterion sits above $\tau_m = 1$
 # and pushes the other way by a growing amount. The two have opposite sign at
 # every wall temperature and the total is smaller in magnitude than either
-# component at all of them. So for this tube the *"agree extremely well"* of the
-# paper is better than either approximation taken alone. Section 5 states both
+# component at all of them. So against the first criterion the agreement of the chart
+# is better than that of either approximation taken alone. Section 5 states both
 # directions: the modified rate equation runs away earlier, and the paper's first
 # criterion is *"slightly more conservative than Barkelew's"*. Froment (1967, Fig. 2) shows the
 # rate-law part as hot spot against inlet temperature for a similar tube. The page adds
@@ -1478,6 +1543,42 @@ print(f"critical N/S with the Arrhenius law kept, gamma = a/T_w = {GAMMA_625:.2f
           index=False, float_format=lambda v: f"{v:8.4f}"))
 
 # %% [markdown]
+# #### Morbidelli and Varma's critical $S$ against the tangency
+#
+# Morbidelli and Varma (1982) call a tube critical when the temperature against
+# conversion first gets an inflexion point before the hot spot (their p. 707). That is
+# another event than Barkelew's tangency, and it comes later: at the same $N$ their
+# critical $S$ is higher. `s_crit_inflexion` computes it from that definition. It is
+# tested on the two critical values they print on p. 710, $\alpha^c$ = 14.31 in their
+# Fig. 4 and 12.49 in their Fig. 5 ($\gamma = 20$, $n = 1$, $\beta = 20$, feed at the wall
+# temperature and one unit of $\tau$ above it). Then it is evaluated at the $N$ of the
+# tangency on the curves $S = 4$ and $S = 16$, for the first-order reaction with the
+# exponential rate law.
+
+# %%
+MV_PRINTED = (14.31, 12.49)   # their p. 710: Fig. 4 (feed at T_w) and Fig. 5 (feed one unit of tau hotter)
+
+
+def morbidelli_study(order=1.0):
+    """Their critical S at N = 20, gamma = 20 (two feeds), and its excess over the tangency."""
+    mv = (s_crit_inflexion(20.0, order=order, gamma=20.0),
+          s_crit_inflexion(20.0, order=order, gamma=20.0, tau0=1.0))
+    half_units = max(abs(v - p) for v, p in zip(mv, MV_PRINTED)) / 0.005
+    excess = {}
+    for S in (4.0, 16.0):
+        N = tangency(S)[0] * S                         # N at the tangency of the curve S
+        excess[S] = (s_crit_inflexion(N, order=order) / S - 1.0) * 100
+    return mv, half_units, excess
+
+
+MV, MV_HALF_UNITS, MV_EXCESS = morbidelli_study()
+print(f"critical S of their definition at N = 20, gamma = 20: {MV[0]:.3f} (they print "
+      f"{MV_PRINTED[0]}), {MV[1]:.3f} for the hotter feed ({MV_PRINTED[1]});\n"
+      f"the largest difference is {MV_HALF_UNITS:.2f} half units of their last digit\n\n"
+      "their critical S at the N of the tangency, first order, exponential rate law\n"
+      + "".join(f"  S = {S:4.0f}: {MV_EXCESS[S]:+6.2f} % above the tangency's S\n" for S in MV_EXCESS))
+
+# %% [markdown]
 # ### Claims
 #
 # Every number the page states is registered below with how it is checked
@@ -1533,6 +1634,28 @@ claims.value("rate_law_alone_dev_pct_700K", DEC["rate law alone %"].iloc[-1], rt
 claims.value("criterion_alone_dev_pct_600K", DEC["criterion alone %"].iloc[0], rtol=1e-4, unit="%")
 claims.value("criterion_alone_dev_pct_700K", DEC["criterion alone %"].iloc[-1], rtol=1e-4,
              unit="%")
+# the chart against the second criterion and the explicit limits of the first
+claims.value("barkelew_vs_vwf_min_dev_pct", CH4["criterion 1, integrated %"].min(), rtol=1e-4,
+             unit="%", note="signed smallest deviation from criterion 1 over 600-700 K")
+claims.value("chart_vs_crit2_min_dev_pct", CH4["criterion 2, integrated %"].min(), rtol=1e-4,
+             unit="%", note="criterion 2, simplified form (Eq. 18), integrated")
+claims.value("chart_vs_crit2_max_dev_pct", CH4["criterion 2, integrated %"].max(), rtol=1e-4,
+             unit="%")
+claims.value("chart_vs_lower_limit_min_pct", CH4["criterion 1, lower limit %"].min(), rtol=1e-4,
+             unit="%", note="explicit lower limit of criterion 1 (Eq. 29)")
+claims.value("chart_vs_lower_limit_max_pct", CH4["criterion 1, lower limit %"].max(), rtol=1e-4,
+             unit="%")
+# Morbidelli and Varma's definition of runaway
+claims.value("mv_fig4_critical_S", MV[0], rtol=1e-4,
+             note="alpha^c at N = 20, gamma = 20, feed at the wall temperature; they print 14.31")
+claims.value("mv_fig5_critical_S", MV[1], rtol=1e-4,
+             note="the same with the feed one unit of tau hotter; they print 12.49")
+claims.bound("mv_vs_printed_half_units", MV_HALF_UNITS, max=1.0, basis="theory",
+             note="largest difference from their two printed values, in half units of "
+                  "the last printed digit")
+claims.value("mv_excess_S4_pct", MV_EXCESS[4.0], rtol=1e-4, unit="%",
+             note="their critical S over the tangency's S at the same N, S = 4")
+claims.value("mv_excess_S16_pct", MV_EXCESS[16.0], rtol=1e-4, unit="%")
 claims.value("p0_crit_vwf_at_625K", P0_VWF_625, rtol=1e-6, unit="atm")
 claims.value("p0_crit_barkelew_at_625K", P0_BK_625, rtol=1e-5, unit="atm")
 claims.bound("p0_crit_vwf_vs_printed_pct", VWF_VS_PRINTED, max=0.0303, basis="theory", unit="%",
@@ -1607,6 +1730,17 @@ claims.value("arrhenius_vs_exp_ns_S4_pct", ARR_D[4.0], rtol=1e-4, unit="%",
 
 # prose
 claims.says("4.1", "barkelew_vs_vwf_worst_dev_pct")     # opening
+claims.says("22", "chart_vs_crit2_max_dev_pct")
+claims.says("-2.4", "barkelew_vs_vwf_min_dev_pct")        # the chart against the second criterion
+claims.says("4.1", "barkelew_vs_vwf_worst_dev_pct")
+claims.says("-2", "chart_vs_crit2_min_dev_pct")
+claims.says("22", "chart_vs_crit2_max_dev_pct")
+claims.says("11", "chart_vs_lower_limit_min_pct")
+claims.says("53", "chart_vs_lower_limit_max_pct")
+claims.says("14.31", "mv_fig4_critical_S")                # Morbidelli and Varma
+claims.says("12.49", "mv_fig5_critical_S")
+claims.says("44", "mv_excess_S4_pct")
+claims.says("7", "mv_excess_S16_pct")
 claims.says("-5.05", "rate_law_alone_dev_pct_600K")     # assumptions
 claims.says("-7.70", "rate_law_alone_dev_pct_700K")
 claims.says("0.5", "zeta_peak_S4")                      # PyMRM implementation
@@ -1752,6 +1886,27 @@ _p0_coarse = [float(np.exp(_s_of_n_coarse(np.log(N)))) * CASE.A * Tw ** 2 / (CAS
 brk("interpolant through every other tangency", "interp_vs_root_p0_rel",
     float(np.max(np.abs(np.array(_p0_coarse) - CMP["p0 Barkelew"]) / CMP["p0 Barkelew"])))
 
+# --- the second criterion and the explicit limits ---------------------------------
+CH4_PS = chart_vs_criteria(CMP, ps_scale=0.8)
+for metric, col, fn in (("chart_vs_crit2_min_dev_pct", "criterion 2, integrated %", "min"),
+                        ("chart_vs_crit2_max_dev_pct", "criterion 2, integrated %", "max")):
+    brk("curve of Eq. 18 scaled by 0.8 in the second criterion", metric,
+        float(getattr(CH4_PS[col], fn)()))
+CH4_T2 = chart_vs_criteria(CMP, term2=0.0)
+for metric, col, fn in (("chart_vs_lower_limit_min_pct", "criterion 1, lower limit %", "min"),
+                        ("chart_vs_lower_limit_max_pct", "criterion 1, lower limit %", "max")):
+    brk("second term of Eq. 29 left out", metric, float(getattr(CH4_T2[col], fn)()))
+brk(TRAP, "barkelew_vs_vwf_min_dev_pct", CMP_T["dev Barkelew vs VWF %"].min())
+
+# --- Morbidelli and Varma's definition: second order in place of first ------------
+MV2, MV2_HALF, MV2_EXCESS = morbidelli_study(order=2.0)
+MVO = "reaction order 2 instead of 1 in their critical S"
+brk(MVO, "mv_fig4_critical_S", MV2[0])
+brk(MVO, "mv_fig5_critical_S", MV2[1])
+brk(MVO, "mv_vs_printed_half_units", MV2_HALF)
+brk(MVO, "mv_excess_S4_pct", MV2_EXCESS[4.0])
+brk(MVO, "mv_excess_S16_pct", MV2_EXCESS[16.0])
+
 # --- the linearisation of the rate law ------------------------------------------
 TML = "linearise the rate about T_M instead of T_w"
 _dec_tm = decompose(critical_pressures(T2=T_M2, kk=k_at_TM))
@@ -1866,8 +2021,8 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # taken apart.** Section 5's comparison is qualitative in the text and graphical
 # in Fig. 8, and mixes rate laws: Barkelew's values use his exponential, theirs
 # use the true Arrhenius factor. Computing the intermediate case (their criterion,
-# his rate law) factorises the difference exactly into a rate-law part and a
-# criterion part. Section 5 states the direction of each, and Froment (1967, Fig. 2)
+# his rate law) factorises the difference into a rate-law part and a criterion part;
+# the product is exact, the split holds for that order of the two steps. Section 5 states the direction of each, and Froment (1967, Fig. 2)
 # shows the rate-law part as hot spot against inlet temperature for a similar tube; the
 # page adds both sizes in the critical inlet partial pressure and shows that they partly
 # cancel for this tube.
@@ -1892,14 +2047,22 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # %% [markdown]
 # ## Reuse
 #
-# The diagram holds for one first-order reaction in plug flow with the feed at the
-# wall temperature. For such a tube compute $N = C/(A k_w)$ and
+# The diagram holds for one first-order reaction in plug flow, with gas and catalyst at
+# the same temperature and partial pressure, the feed at the wall temperature, a rate that rises
+# exponentially with temperature, and a tube long enough to contain the hot spot. For
+# such a tube compute $N = C/(A k_w)$ and
 # $S = a(\Delta T)_{ad}/T_w^2$ (`n_group`, `s_group` in `model.py`) and read the
 # critical $S$ off the tangency locus. Nothing in `BarkelewTube` or `tau_max_phase`
 # is specific to this chemistry. At the same $N$ and $S$ a feed hotter than the
 # wall gives a higher hot spot than the chart, the unsafe side, and a colder feed a
-# lower one; Morbidelli and Varma (1982, Fig. 3) give critical curves for other feed
-# temperatures.
+# lower one. Morbidelli and Varma (1982, Fig. 3) give critical curves for other feed
+# temperatures at $\gamma = 20$. They call a tube critical when the temperature against
+# conversion first gets an inflexion before the hot spot. That is a later point than
+# the tangency: for a first-order reaction with the exponential rate law it allows an
+# $S$ that is 44 % higher at $S = 4$ and 7 % higher at $S = 16$, at the $N$ of the
+# tangency. Do not mix their curves with this chart: the definitions
+# differ, and the two critical $S$ also shift by different amounts with the feed
+# temperature.
 #
 # Three ways to extend it:
 #
@@ -1913,14 +2076,19 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 #   for the order in hand, with the inlet rate in $N$: for order $n$,
 #   $N = C/[A k_w (p^0)^{n-1}]$, which then depends on the inlet partial pressure,
 #   while $S$ keeps its definition. Morbidelli
-#   and Varma (1982, Fig. 2) give critical curves for orders 0 to 3. To cross-check
+#   and Varma (1982, Fig. 2) give critical curves for orders 0 to 3, by their own definition of runaway (see above). To cross-check
 #   with pymrm, change `BarkelewTube.reaction` to $\max(y,0)^n \mathrm{e}^{\tau}$. For
 #   $n < 1$ the reactant runs out at a finite length and Newton can fail on a domain
 #   that reaches beyond it: solve `BarkelewTube` directly on a domain
 #   that ends between the hot spot and that point, instead of calling `tau_max_pymrm`,
 #   whose locating solve starts on a domain of 1. For order one half, start with a short
 #   domain (0.02), lengthen it by 20 % at a time until the largest $\tau$ is no longer
-#   in the last cells, and solve again on 1.1 to 1.3 times that position. For lower
+#   in the last cells, and solve again on 1.1 to 1.3 times that position. This works at
+#   the tangency and at higher $N/S$ (tried for $S = 3$, 16 and 200, against the
+#   quadrature). In the runaway region, with $N/S$ below the critical value, Newton can
+#   fail before the hot spot is found; use the quadrature there, with `cap` larger than
+#   $S$: `tau_max_phase` stops at $\tau = 20$ by default and returns 20 when the hot spot
+#   is higher. For lower
 #   orders at small $S$ the reactant can run out at the hot spot itself; use the
 #   quadrature there.
 # - **Keep the true Arrhenius factor.** Replace $\mathrm{e}^{\tau}$ by
@@ -1928,7 +2096,7 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 #   family gains a third parameter. The two groups are then enough only in the limit
 #   $\gamma \to \infty$: at $S = 4$ and the $\gamma$ of the base case at 625 K the
 #   critical $N/S$ is 14 % lower than on the chart. Morbidelli and Varma (1982, Fig. 2)
-#   give the critical curves for $\gamma = 20$, 100 and $\infty$;
+#   give the critical curves for $\gamma = 20$, 100 and $\infty$, by their own definition of runaway (see above);
 #   [`D2.3`](../D2.3-morbidelli-varma-generalised-sensitivity/) treats their
 #   generalized criterion.
 # - **Add axial dispersion.** Build a `construct_grad`/`construct_div` diffusion
@@ -1941,9 +2109,18 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 #
 # For the explicit closed-form criteria in dimensional variables, and the full
 # comparison of their two criteria over the operating plane, see
-# [`D2.2`](../D2.2-van-welsenaere-froment-runaway/). This page and that one are
-# two answers to the same question, and they disagree by a few percent in a
-# direction that depends on the wall temperature.
+# [`D2.2`](../D2.2-van-welsenaere-froment-runaway/). This page and that one
+# answer the same question. From 600 to 700 K the critical inlet partial pressure of
+# the chart differs from their first criterion, taken by integration, by -2.4 % to
+# +4.1 %. It differs from their second criterion, in the simplified form the paper uses,
+# by -2 % to +22 %; with the full locus of the inflexion points of the
+# temperature along the tube, which `D2.2` computes, that criterion lies above the first
+# and above the chart. In practice: from 650 to 700 K there are inlet pressures that the
+# chart calls safe and the simplified second criterion calls runaway, so the chart is the
+# less cautious of the two there. With the full locus it is the other way round: the chart
+# is the more cautious one. The chart is 11 to 53 % above the explicit lower limit of the first
+# criterion, which their Example 1, at 625 K, calls entirely safe. Only against the first
+# criterion do the two pages agree to 4.1 %.
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
