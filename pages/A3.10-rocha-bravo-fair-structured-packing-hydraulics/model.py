@@ -702,7 +702,7 @@ def study_floods(D, cfg):
         rows.append((k, r["U_LS_m_s"], r["pressure_bar"], a, b, Fm, F))
     q, air = np.array(q), np.array([row[2] == "atmospheric" for row in rows])
     used = sum(r["dPdZ_below_Pa_m"] < cfg.PF <= r["dPdZ_above_Pa_m"] for r in D["brackets"])
-    short, g4a, g4a_max, g4a_bound = [], math.nan, math.nan, math.nan
+    short, g4a, g4a_max, g4a_bound, bx = [], math.nan, math.nan, math.nan, math.nan
     for r in D["highest"]:
         if r["dPdZ_highest_Pa_m"] >= cfg.PF:
             continue
@@ -712,12 +712,14 @@ def study_floods(D, cfg):
             F = reflux_fold(D["packings"][r["packing"]], D["distillation"][float(r["pressure_bar"])], cfg)[0]
         short.append((r["figure"], r["packing"], r["U_LS_m_s"], r["pressure_bar"], r["F_s_highest"], r["dPdZ_highest_Pa_m"], F,
                       r["F_s_highest"] / F, r["note"]))
+        if r["packing"] == "Sulzer BX" and str(r["pressure_bar"]) == "0.33":
+            bx = r["F_s_highest"] / F
         if r["packing"] == "Gempak 4A" and str(r["U_LS_m_s"]) == "0.021":
             g4a = r["F_s_highest"] / F
             # a pressure drop that rises at least with the square of the load: the load at PF is at most this
             g4a_max = r["F_s_highest"] * (cfg.PF / r["dPdZ_highest_Pa_m"]) ** 0.5
             g4a_bound = F / g4a_max
-    return {"series_used": int(used), "g4a_021_ratio": g4a, "g4a_021_load_max": g4a_max, "g4a_021_bound": g4a_bound, "_series_all": len(D["highest"]), "_not_reached": short,
+    return {"series_used": int(used), "g4a_021_ratio": g4a, "g4a_021_load_max": g4a_max, "g4a_021_bound": g4a_bound, "bx_033_ratio": bx, "bx_033_bound": 1 / bx, "_series_all": len(D["highest"]), "_not_reached": short,
             "c13_within": int(np.sum(abs(q - 1) <= cfg.within)), "c13_within_air": int(np.sum(abs(q[air] - 1) <= cfg.within)),
             "c13_within_dist": int(np.sum(abs(q[~air] - 1) <= cfg.within)), "c13_both": both, "c13_neither": out,
             "c13_min": q.min(), "c13_max": q.max(), "c13_mean": q.mean(), "_flood": rows,

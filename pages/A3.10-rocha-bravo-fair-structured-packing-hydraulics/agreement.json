@@ -439,6 +439,16 @@
       "value": 1.5454953340291349,
       "rtol": 0.001
     },
+    "bx_033_ratio": {
+      "kind": "value",
+      "value": 1.2045038796465584,
+      "rtol": 0.001
+    },
+    "bx_033_bound": {
+      "kind": "value",
+      "value": 0.830217334205211,
+      "rtol": 0.001
+    },
     "c13_both": {
       "kind": "exact",
       "value": 5,
@@ -1025,6 +1035,18 @@
       "flooding input 1200 Pa/m"
     ],
     "g4a_021_load_max": [
+      "flooding input 1200 Pa/m"
+    ],
+    "bx_033_ratio": [
+      "exponent 4 for 5 in eq. 20",
+      "K2 without its size term",
+      "60 deg for every packing",
+      "flooding input 1200 Pa/m"
+    ],
+    "bx_033_bound": [
+      "exponent 4 for 5 in eq. 20",
+      "K2 without its size term",
+      "60 deg for every packing",
       "flooding input 1200 Pa/m"
     ],
     "c13_both": [
