@@ -209,6 +209,9 @@ def inlet_limits(case, T_cr, Tw, T0=None):
     Eq. 27 is the general lower limit; at the first criterion's ``T_M`` it
     coincides with Eq. 29, because Eq. 8 makes ``T_M^2 = a (T_M - T_w)``.
 
+    For the second criterion the upper value can fall below the critical pressure at
+    a high wall temperature or with weak cooling; compare with :func:`back_integrate`.
+
     Returns
     -------
     tuple of float
@@ -527,7 +530,9 @@ def critical_p0(case, Tw, lo, hi, target=None, xtol=1e-12, grow=1.01, max_grow=3
     estimate (the paper's Eq. 30 mean is not a bound): while the hot spot at
     ``hi`` is still below the target, ``hi`` is raised by the factor ``grow``,
     at most ``max_grow`` times. Keep ``hi`` close: far above the critical value
-    Newton from the inlet state does not converge (``RuntimeError``).
+    Newton from the inlet state does not converge (``RuntimeError``). The
+    temperature maximum must lie inside the tube (``length``); otherwise the
+    outlet temperature is taken for the hot spot.
 
     Parameters
     ----------

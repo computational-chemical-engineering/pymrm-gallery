@@ -17,9 +17,11 @@ above that criterion's own value from integration. The second criterion is the m
 conservative one only in the simplified form the paper uses: with the full locus of
 inflexion points its critical pressure is
 4.9 <!-- claim: inflexion_above_c1_min_pct --> to 20.5 <!-- claim: inflexion_above_c1_max_pct --> %
-above that of the first. The first criterion marks the start of the sensitive region: at
-625 K the hot spot climbs most steeply about
-10 <!-- claim: steepest_sensitivity_above_crit_pct --> % above its critical pressure.**
+above that of the first. At 625 K the first criterion marks the start of the sensitive
+region: the hot spot climbs most steeply about
+10 <!-- claim: steepest_sensitivity_above_crit_pct --> % above its critical pressure. At
+700 K no steep climb follows: up to twice the critical pressure, 1 % more inlet pressure
+raises the hot spot by less than 5 K.**
 
 - **Structures:** `S2` (plug flow with reaction)
 - **Reference:** Van Welsenaere & Froment (1970), Chem Eng Sci 25(10) 1503–1516,
@@ -66,9 +68,11 @@ against experiment.
    `001353` for 0.01353 atm. Excellent for prose, unusable for parameters.
    Everything numeric here was read from a 600 dpi page render.
 
-The check that the reading is right costs nothing and is in the notebook:
-quantities the paper prints (ln K, t_w, T_M and the Example 1 bracket) each
-depend on the whole parameter table, and none was used to obtain it.
+The check of the reading costs nothing and is in the notebook: it recomputes
+quantities that the paper prints and that were not used to obtain the table. Together
+they test every constant except the velocity `u`: t_w and T_M depend on `a`, ln K on `b`
+and the groups A and C, and the Example 1 bracket on all constants but `u`. The velocity
+only converts the contact time into a length.
 
 ## What the page adds
 
@@ -93,10 +97,12 @@ so the simplification is what makes the second criterion the more conservative o
 The pymrm reactor confirms the criterion-1 values, and `pymrm.continuation`
 draws the hot spot through the runaway region: at 625 K, 1 % more inlet pressure
 from 0.0182 atm raises it by 304 <!-- claim: dT_hotspot_1pct_converged_K --> K
-(converged in the grid). The steepest relative sensitivity lies about
+(converged in the grid). At 625 K the steepest relative sensitivity lies about
 10 <!-- claim: steepest_sensitivity_above_crit_pct --> % above criterion 1's critical
-inlet pressure: the criterion marks the start of the sensitive region, not the
-cliff. On the default 1500 cells the steep part is under-resolved by a few kelvin
+inlet pressure: there the criterion marks the start of the sensitive region, not the
+cliff. At 700 K there is no cliff up to twice the critical pressure: 1 % more inlet
+pressure raises the hot spot by less than 5 K (largest rise
+4.6 <!-- claim: dT_hotspot_1pct_700K_max_K --> K). On the default 1500 cells the steep part is under-resolved by a few kelvin
 (3.1 <!-- claim: hotspot_grid_err_0182_K --> K at 0.0182 atm).
 
 ## Rebuilding the page
@@ -146,3 +152,12 @@ No PDF is needed to rebuild: both datasets are committed CSVs.
 - 2026-12-22: stated that the 30 example values are all the numbers printed in Section 6, and
   that the paper's integrations are fourth-order Runge-Kutta; Section 6 prints a few more,
   listed in the data sidecar, and the paper does not give the order.
+- 2027-01-02: stated that the criteria carry over unchanged to another chemistry. The
+  formulas do; the second criterion's upper limit can fall below its critical pressure at a
+  high wall temperature or with weak cooling, in the base case by
+  1.6 <!-- claim: c2_upper_below_critical_715K_pct --> % at 715 K.
+- 2027-01-02: stated that each printed quantity used to check the parameter reading depends
+  on the whole parameter table; t_w and T_M depend on `a` only, and none of them tests `u`.
+- 2027-01-02: stated without a wall temperature that the first criterion marks the start of
+  the sensitive region; that holds at 625 K, and at 700 K no steep climb follows up to twice
+  the critical pressure.

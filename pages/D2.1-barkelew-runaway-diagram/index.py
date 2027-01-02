@@ -382,8 +382,9 @@ print(par.to_string(index=False) + "\n\n"
 def parameter_reading(case):
     """Four derived quantities the paper prints, recomputed from the parameter table.
 
-    They were not used to obtain the table, so a lost decimal point anywhere in
-    it, or the c_p x rho_g trap, shows here.
+    They were not used to obtain the table. t_w and T_M test a; ln K tests b and the
+    groups A and C; the adiabatic rise tests B/A. A lost decimal point in any constant
+    except u, or the c_p x rho_g trap, shows in at least one of them.
     """
     rows = [
         ("t_w  (Eq. 21b)", case.a / 625.0, V["t_w_at_Tw625"]),
@@ -400,7 +401,7 @@ def parameter_reading(case):
 
 CHK5 = parameter_reading(CASE)
 print("The parameter reading, against four numbers the paper prints and that\n"
-      "were not used to obtain it (a single lost decimal breaks all four):\n"
+      "were not used to obtain it (together they test every constant except u):\n"
       + CHK5.to_string(index=False, float_format=lambda v: f"{v:.4f}"))
 
 
@@ -1213,7 +1214,7 @@ print("\n".join(lines))
 # | 2 | the $\tau_m = 1$ point lies right of the tangency, every $S$ | the sign and ordering claim of Section 5 | magnitude; it is a sign test |
 # | 3 | Barkelew's critical $p^0$ against the criterion 1 back-integration | the dimensional group definitions and the reference temperature | **nothing about $B$**: it is invariant under any rescaling of $B$ down to floating point, structurally and not by luck, hence blind to $(-\Delta H)$, $\rho_b$ and $p_B^0$, measured below. It is also nearly blind to $C$, including the $c_p\rho_g$ trap, which check 5 catches instead |
 # | 4 | pymrm against the phase-plane quadrature | the operator assembly, the discretisation, **and the reduced model as the finite-volume route transcribes it**: the two routes do *not* share a `reaction` function, and a defect in `BarkelewTube.reaction` alone makes the pymrm solve fail, measured below | a defect written identically into *both* transcriptions, and everything dimensional: it lives entirely inside the reduced system |
-# | 5 | the parameter reading against four printed derived quantities | a lost decimal point anywhere in the table, and the $c_p\rho_g$ trap | none of the model |
+# | 5 | the parameter reading against four printed derived quantities | a lost decimal point in any constant of the table except $u$, and the $c_p\rho_g$ trap | none of the model |
 #
 # Checks 1 and 3 are the ones that carry weight, and they are **blind to different
 # things**: 1 lives entirely inside the dimensionless system and cannot see a

@@ -37,12 +37,12 @@ acquisition:
 
 validation:
   independent_check: >
-    Four derived quantities the paper prints, each depending on the whole
-    parameter set and none of which was used to obtain it, are recomputed on
+    Four derived quantities the paper prints, which together depend on every
+    parameter except u and none of which was used to obtain it, are recomputed on
     the page: t_w (their Eq. 21b, printed 21.818), ln K (Eq. 22, printed
     -2.055), T_M (Eq. 8, printed 656.6 K) and the adiabatic rise (Eq. 32,
-    printed 521.09 K at p0 = 0.0125 atm). A single mis-set decimal point
-    anywhere in the table breaks all four.
+    printed 521.09 K at p0 = 0.0125 atm). A mis-set decimal point
+    in any constant except u changes at least one of them.
   duplicate_reading: >
     Page D2.2 carries the same table from a separate reading of the same
     journal page, made on 2026-07-26. The two transcriptions agree
