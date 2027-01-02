@@ -2679,3 +2679,11 @@
   metric: taylor_D_inside_range
   date: 2027-01-02
   reason: "break row renamed, not removed: 'Taylor: Eq. 25 with the mean velocity, 192 -> 48' is now 'Taylor: Eq. 25 with 48 and the centreline velocity'; same defect, same values"
+- page: B2.3
+  metric: sbs_twin_double_reactant_batch
+  date: 2027-01-02
+  reason: "the sentence of Reuse that quoted 0.30 advised a second run with another reactant content, which is not enough; it now quotes the refitted gaps. The value is unchanged, printed by a code cell and tagged in the README"
+- page: B2.3
+  metric: sbs_twin_double_reactant_plug
+  date: 2027-01-02
+  reason: "the sentence of Reuse that quoted 0.46 advised a second run with another reactant content, which is not enough; it now quotes the refitted gaps. The value is unchanged, printed by a code cell and tagged in the README"
