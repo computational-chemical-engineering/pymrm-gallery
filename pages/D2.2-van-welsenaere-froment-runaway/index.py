@@ -857,9 +857,9 @@ def march(p_end, step, **kw):
     """Outcome of ``trace_inlet`` at 625 K from 0.008 atm to ``p_end`` in steps ``step``."""
     p0s = np.round(np.arange(0.008, p_end + 1e-9, step), 6)
     with warnings.catch_warnings():
-        # Near 0.0195 atm the prediction puts T below 0 K in a few cells, also in steps
-        # of 1e-4 atm. newton moves them to the bound T = 0 and warns, and kexp divides
-        # by zero there. The line printed below gives the outcome.
+        # In the march to 0.021 atm (steps of 1e-4 atm) the prediction near 0.0195 atm
+        # puts T below 0 K in up to 12 cells. newton moves them to the bound T = 0 and
+        # warns, and kexp divides by zero there. The line printed below gives the outcome.
         warnings.simplefilter("ignore", RuntimeWarning)
         res = RunawayTube(CASE, p0s[0], TW).trace_inlet(p0s, **kw)
     end = "reaches" if res.success else "stops at"
@@ -1239,14 +1239,16 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # does need pymrm to be installed. For a different chemistry or tube, build a `VWFCase`
 # from its constants. The formulas hold for an irreversible pseudo-first-order reaction,
 # with feed and wall at the same constant temperature. How good the limits are depends
-# on the case. When the reaction at the wall temperature is fast compared with the
-# cooling (`case.A / case.C * kexp(case, Tw)` above about 0.2: a hot wall, weak cooling or
-# an active catalyst), the second criterion's upper limit can fall below its critical
-# pressure (by 1.6 % in the base case at 715 K, check 7 of the validation). Above
-# $1 - 2T_w/a$ `t_tangency` returns `nan`. Compare the limits with `back_integrate`, which
-# gives the critical pressure of either criterion, before you rely on them. It returns
-# `nan` when the critical pressure is above its argument `p_top` (0.3 atm); pass a larger
-# value then.
+# on the case. Let $X$ be `case.A / case.C * kexp(case, Tw)`, the rate at the wall
+# temperature relative to the cooling. Above $X$ of about 0.3 (a hot wall, weak cooling or
+# an active catalyst) the second criterion's upper limit falls below its critical
+# pressure: by 1.6 % in the base case at 715 K ($X = 0.32$, check 7 of the validation),
+# and by much more at larger $X$. Above $X = 1 - 2T_w/a$ (the paper's Eq. A-4) the second
+# criterion has no critical point above the wall temperature: `t_tangency` returns `nan`,
+# and `critical_points` stops with a `ValueError`. Compare the limits with
+# `back_integrate`, which gives the critical pressure of either criterion, before you rely
+# on them. It returns `nan` when the critical pressure is above its argument `p_top`
+# (0.3 atm); pass a larger value then.
 #
 # **The reactor.** `RunawayTube.residual` is the whole model, and
 # `RunawayTube.set_inlet` changes the inlet without rebuilding an operator. To add
