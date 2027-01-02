@@ -49,8 +49,9 @@
 # The converter calculation is done twice, by adaptive quadrature and by a pymrm
 # plug-flow solve. The two k$'$ tables, the activation energy, the heat of reaction in
 # the equilibrium correlation and the gas-composition table are recomputed and
-# compared as well. Table 3, the input of the converter calculation, is taken as
-# printed. The numbers are in the Results.
+# compared as well. Table 3, an input of the converter calculation, is taken as
+# printed. The optimum curve of Fig. 16 is recomputed and not compared. The numbers
+# are in the Results.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -1350,8 +1351,8 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 # defects proved from neighbouring equations, the 425 °C average slip, the
 # pyrite-gas identification, the equal-parameter discrimination that confirms the
 # SO$_3$ retardation on the reprinted data, the finding that the bracketed k$'$ is not
-# an amplified row, and the finding that the paper gives the aromatic-side constants
-# in figures only, with no table and no printed value.
+# the row that eq. (14) amplifies most, and the finding that the paper gives the
+# aromatic-side constants in figures only, with no table and no printed value.
 
 # %% [markdown]
 # ## Reuse
@@ -1364,7 +1365,7 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 # - **For SO$_2$ oxidation**, use the eq. (13a) form with $\alpha_{\mathrm{eq}}$ from
 #   the paper's eq. (8). It holds when the conversion is not too low (the rate goes to
 #   infinity at zero conversion) and when pore diffusion does not limit the rate; for
-#   the technical catalyst the paper uses eq. (15). Note both printed defects
+#   the catalyst tablets of the technical converter the paper uses eq. (15). Note both printed defects
 #   documented above before transcribing (13a)/(14)/(16) from the paper.
 # - **The equilibrium correlation** $^{10}\!\log K = 9880/T - 9.34$ is for
 #   $K = p_{\mathrm{SO}_3}^2/(p_{\mathrm{SO}_2}^2\,p_{\mathrm{O}_2})$ with pressures in atm
@@ -1372,23 +1373,29 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 #   with other equilibrium data before design use. `model.alpha_eq(T, s, w)` is
 #   self-contained.
 # - **The converter class** `OptimumProfileConverter` is the `C2.1` plug-flow pattern
-#   with a single conversion field. Substitute a rate $r(\alpha)$ that keeps its
-#   meaning up to $\alpha = 0.97$, because `solve()` starts from a line from 0.05 to
-#   0.97. For eq. (6), divided by the inlet pressure $(p_R)_0$, this asks for
-#   $\beta (p_R)_0 \le (p_{\mathrm{O}_2})_0$; with less oxygen the solve can report success
-#   at a conversion that the oxygen does not allow. For an adiabatic bed use
-#   $r(\alpha, T(\alpha))$ with $T = T_0 + \Delta T_{\mathrm{ad}}\,\alpha$ in the same
-#   single field. A bed that exchanges heat through its wall needs $T$ as a second
-#   field, and a subclass with its own shape, inlet values and starting profile.
+#   with a single conversion field. Substitute a rate $r(\alpha)$ that is finite up to
+#   $\alpha = 0.97$, because `solve()` starts from a line from 0.05 to 0.97. Give
+#   `solve(alpha_max=...)` the highest conversion that the feed allows. For eq. (6),
+#   divided by the inlet pressure $(p_R)_0$, that is the smaller of 1 (the default)
+#   and $(p_{\mathrm{O}_2})_0/(\beta (p_R)_0)$. Above it this rate is positive again,
+#   and in a long bed Newton can converge to such a profile; `solve()` then stops with
+#   an error. Use quadrature of $1/r$ instead. For an adiabatic bed use $r(\alpha,
+#   T(\alpha))$ with $T = T_0 + \Delta T_{\mathrm{ad}}\,\alpha$ in the same single
+#   field. The class starts at $\alpha = 0$. For a later bed solve for $x = \alpha -
+#   \alpha_{\mathrm{in}}$, with the rate $r(\alpha_{\mathrm{in}} + x, T)$ and $T =
+#   T_{\mathrm{in}} + \Delta T_{\mathrm{ad}}\,x$. `alpha_eq` takes one temperature at
+#   a time; use a spline of it in the rate. A bed that exchanges heat through its wall
+#   needs $T$ as a second field, and a subclass with its own shape, inlet values and
+#   starting profile.
 # - **The optimum curve**: `OptimumCurve` builds the optimum temperature curve for the
 #   rate $A(T)(1-\alpha')/\alpha'^p$ with eq. (8) as equilibrium. For another rate
 #   with the same equilibrium, subclass it and override `rate` and `dlnr_dT`; for
 #   another equilibrium, override `T_eq` too.
 # - **Citing this paper**: it supports the two-step redox *rate form*, the SO$_2$
 #   application, and the converter design method. Its own test of the redox step is
-#   that $k_2$ should be the same for all aromatics at one temperature. It reports
-#   this as confirmed, except for toluene, for which it gives no cause (journal page
-#   48). It gives the rate constants of the
+#   that $k_2$ should be the same for all aromatics on one catalyst at one
+#   temperature. It reports this as confirmed, except for toluene, for which it gives
+#   no cause (journal page 48). It gives the rate constants of the
 #   aromatic oxidations in figures only, without units on the axes, and it explicitly
 #   disclaims mechanistic proof; quote the authors' own reply to J. M. Smith
 #   when tempted to write "the MvK mechanism was demonstrated in 1954".

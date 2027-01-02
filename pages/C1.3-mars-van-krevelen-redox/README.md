@@ -98,8 +98,9 @@ curve is recomputed from the model, not traced.
 
 - 2027-01-02: Reuse advised to "substitute any $r(\alpha)$" in
   `OptimumProfileConverter`. `solve()` starts from a line from 0.05 to 0.97, so the
-  rate must keep its meaning up to 0.97. With eq. (6) and too little oxygen the solve
-  can report success at a conversion that the oxygen does not allow.
+  rate must be finite up to 0.97. With eq. (6) in a long bed it could report success
+  above the highest conversion that the feed allows, also when there is enough oxygen.
+  It now takes that limit (`alpha_max`) and stops with an error above it.
 - 2027-01-02: said that for adiabatic beds the quadrature "shortcut no longer
   applies". It does apply, bed by bed: in an adiabatic bed with one reaction the
   temperature follows from the conversion. It no longer applies to a bed that
@@ -107,7 +108,7 @@ curve is recomputed from the model, not traced.
 - 2027-01-02: the opening compared converter 1 with "the catalyst that reaches 97 %".
   The quarter is a share of all the catalyst, that of both converters.
 - 2027-01-02: the opening said that every printed intermediate is recomputed. Table 3,
-  the input of the converter calculation, is taken as printed.
+  an input of the converter calculation, is taken as printed.
 - 2027-01-02: called the bracketed k′ "an outlier" in two places.
   2 <!-- claim: table2_rows_further_from_block_than_bracketed --> unbracketed rows lie further from their blocks.
 - 2027-01-02: Reuse left out conditions: the MvK source term is for one reactant
@@ -139,8 +140,8 @@ curve is recomputed from the model, not traced.
 - 2026-11-03: said the bracketed k′ was "explained quantitatively" and that the
   authors' decision to "bracket exactly this row and no other is what eq. (14)
   predicts". Eq. (14) moves the bracketed row's k′ by
-  13.7 <!-- claim: bracketed_row_sensitivity_pct --> % for a half-point conversion
-  error, while 5 <!-- claim: table2_rows_more_sensitive_than_bracketed --> unbracketed
+  13.7 <!-- claim: bracketed_row_sensitivity_pct --> % when its
+  conversion goes from half a point below to half a point above, while 5 <!-- claim: table2_rows_more_sensitive_than_bracketed --> unbracketed
   rows move more, up to 62.8 <!-- claim: table2_max_sensitivity_pct --> %. Its
   distance from its block does not single it out either:
   2 <!-- claim: table2_rows_further_from_block_than_bracketed --> unbracketed rows lie
