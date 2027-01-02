@@ -150,7 +150,7 @@ caveats: >
   composition is likewise assumed (a printed Table 4 pair); the Table 4 feed
   richest in SO2 cannot reach the converter-2 target at all. The two-point
   Arrhenius line through Table 3 is extrapolated above 570 C along the optimum
-  curve exactly as the paper's own calculation must have done. The
+  curve. The
   discrimination compares equal-parameter forms only; a two-parameter LH form
   cannot be ranked fairly on 2-4 points per block and is not. Kuster's and
   Neumann's originals were not consulted (origin_not_consulted in the sidecars);
