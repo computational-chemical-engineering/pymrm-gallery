@@ -1311,9 +1311,10 @@ say("The agreement at the standard rows does not hold at every H2S level (table 
     "<<d:.2f>> near 0.07 kmol/m3.",
     a=M["R3_S37_548_over_598_0p04"], b=M["R3_Smeas_548_over_598_0p04"],
     cc=M["R3_S37_548_over_598_top"], d=M["R3_Smeas_548_over_598_top"])
-say("Twelve feeds near 0.02 kmol/m3 H2S have both rates at all three temperatures. Over the steps of "
-    "25 K, S of eqs 3/7 deviates most from the measured step at the lowest C_DBT (0.008 kmol/m3): by "
-    "<<u:+.1%>> from 548 to 573 K and by <<v:+.1%>> from 573 to 598 K. The printed bounds of the "
+say("Twelve feeds near 0.02 kmol/m3 H2S have both rates at all three temperatures. Over each step "
+    "of 25 K, take S at the lower temperature divided by S at the higher one. This ratio from eqs 3/7 "
+    "deviates most from the measured ratio at the lowest C_DBT (0.008 kmol/m3): by <<u:+.1%>> for "
+    "548/573 K and by <<v:+.1%>> for 573/598 K. The printed bounds of the "
     "hydrogenolysis rate are widest there, <<w1:.0%>> to <<w2:.0%>> of the rate.",
     u=M["_steps"][7][2], v=M["_steps"][7][3], w1=min(M["_ci_low_DBT"]), w2=max(M["_ci_low_DBT"]))
 
@@ -1767,8 +1768,11 @@ say("- **Rates.** The paper offers its equations for preliminary estimates (p. 6
     "Tables 2-4, but read C_DBT in rows 9 and 10 of Table 4 as 0.0153 and 0.0617: the paper and the "
     "CSV file have 0.153 and 0.617. A feed without H2S lies outside the tables: eq 5 then gives "
     "<<z3:.1f>> to <<z1:.1f>> times the hydrogenolysis rate of eq 3 (C_DBT <<cd0>>, C_H2 <<ch0>> kmol/m3), "
-    "and the paper found \"scattered and irreproducible rates\" without H2S and needed "
-    "at least 0.02 kmol/m3 H2S for a stable catalyst (p. 665). The tables vary one concentration at a time: where two of them differ from the "
+    "and the paper found \"scattered and irreproducible rates\" without H2S (p. 665). "
+    "It found at least 0.02 kmol/m3 H2S necessary to stabilise the catalyst (p. 665). The two lowest-H2S "
+    "rows of each table (0.0013 to 0.0015 and 0.0115 to 0.0118 kmol/m3) lie well below that. They were "
+    "measured with periodic activity checks at the standard conditions (p. 665). The rate equations do not "
+    "describe a loss of activity. The tables vary one concentration at a time: where two of them differ from the "
     "standard values the paper prints no rate (the full set of data is in Broderick's thesis, "
     "p. 665), and the equations can differ much (at 573 K, C_DBT <<c1>>, C_H2 <<c2>> and C_H2S "
     "<<c3>> kmol/m3, eq 5 gives <<k:.2f>> times the hydrogenolysis rate of eq 3). Do not use "
@@ -1799,8 +1803,9 @@ say("- **Rates.** The paper offers its equations for preliminary estimates (p. 6
 #   changes: a feed just above that limit in case a, or a high conversion, needs many steps.
 #   For another rate law rewrite
 #   `_rates`, as `PlugFlowCheckEq5` does for eq 5. For another network rewrite also `_rhs`, and the
-#   hydrogen check at the start of `march`: it counts 2 and `nH` H2 per DBT, so it refuses feeds
-#   that are enough for a network that uses less. `march` also raises a `ValueError` when the
+#   hydrogen check at the start of `march`: it counts the larger of 2 and `nH` H2 per
+#   DBT converted, so it refuses feeds that are enough for a network that uses less (and in case b
+#   some feeds that are enough for eqs 3 and 7). `march` also raises a `ValueError` when the
 #   hydrogen is used up at the end of a step. Constants of
 #   another equation passed as `p3` are marched in eq 3 without a warning.
 # - Related pages: `C2.1` (printed rate constants against the measured conversions, nothing

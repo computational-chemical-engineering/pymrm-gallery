@@ -2327,3 +2327,347 @@
   metric: onset_two_route_max_rel
   date: 2027-01-02
   reason: "break row 'second route run at rtol 1e-6 on 801 points' renamed to 'second route run at rtol 1e-6': the coarser grid did not move this claim, so the row now changes the tolerance only and still breaks the bound of 1e-10"
+- page: C2.9
+  metric: R3_S37_over_Smeas_top_548
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_S57_over_Smeas_top_548
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_Smeas_top_over_low_548
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_S37_top_over_low_548
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_local_logslope_meas_548
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_logslope_meas_sigmas10_from_0_548
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_local_logslope_S37_548
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_logslope_meas_sigmas_from_0_548
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_S37_over_Smeas_0p012_548
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_dSdC_first_548
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_dSdC_last_548
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_rel_S37_over_Smeas_top_548
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_rel_S37_over_Smeas_low_548
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_rel_S37_top_over_low_548
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_chi2_max_548
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_chi2_max_10pct_548
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_chi2_nomax_548
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_chi2_nomax_10pct_548
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_S37_over_Smeas_top_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_S57_over_Smeas_top_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_Smeas_top_over_low_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_S37_top_over_low_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_local_logslope_meas_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_logslope_meas_sigmas10_from_0_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_local_logslope_S37_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_logslope_meas_sigmas_from_0_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_S37_over_Smeas_0p012_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_dSdC_first_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_dSdC_last_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_rel_S37_over_Smeas_top_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_rel_S37_over_Smeas_low_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_rel_S37_top_over_low_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_chi2_max_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_chi2_max_10pct_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_chi2_nomax_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_chi2_nomax_10pct_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_S37_over_Smeas_top_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_S57_over_Smeas_top_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_Smeas_top_over_low_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_S37_top_over_low_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_local_logslope_meas_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_logslope_meas_sigmas10_from_0_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_local_logslope_S37_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_logslope_meas_sigmas_from_0_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_S37_over_Smeas_0p012_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_dSdC_first_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_dSdC_last_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_rel_S37_over_Smeas_top_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_rel_S37_over_Smeas_low_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_rel_S37_top_over_low_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_chi2_max_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_chi2_max_10pct_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_chi2_nomax_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_chi2_nomax_10pct_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_Smeas_548_over_598_low
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_S37_548_over_598_low
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_Smeas_548_over_598_0p012
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_S37_548_over_598_0p012
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_Smeas_548_over_598_0p02
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_S37_548_over_598_0p02
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_Smeas_548_over_598_0p04
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_S37_548_over_598_0p04
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_Smeas_548_over_598_top
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_S37_548_over_598_top
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R4_S37_step_548_573_below_meas
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R4_S37_step_573_598_above_meas
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_S37_0p2_over_0p0682_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R3_S57_0p2_over_0p0682_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R4_Smeas_std_548
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R4_Smeas_std_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R4_Smeas_std_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R4_Smeas_548_over_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R4_dEapp_meas_Jkmol
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R4_S17_548_over_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R4_S37_548_over_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R4_S57_548_over_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R4_Ssummary_548_over_598
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R4_S37_ratio_gap_sigmas
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R4_Ssummary_ratio_gap_sigmas
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R5_top_S37_over_Sinlet_min
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R6_fig10_corner_S_cd0p032
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R6_fig10_corner_S_limit_cd0
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R6_fig10_corner_round_min
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R6_fig10_corner_round_max
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: R6_Smeas_H2_top_over_low_573
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"
+- page: C2.9
+  metric: check_values_worst_dev_over_rtol
+  date: 2027-01-02
+  reason: "break row renamed, not removed: 'S as in the abstract, r_HDS/r_HYD' is now 'S as on p. 664, r_HDS/r_HYD'; same defect, same values"

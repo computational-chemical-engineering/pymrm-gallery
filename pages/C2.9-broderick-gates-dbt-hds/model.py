@@ -294,9 +294,9 @@ class PlugFlowCheck:
         """March from X = 0 to ``X_end`` in ``N`` equal steps; returns secant over inlet
         ratios ``HDS``, ``HYD``, ``S`` (arrays over rows) and the Newton iteration count.
 
-        Raises ``ValueError`` when the feed holds too little hydrogen for eqs 3 and 7 (2 and
-        ``nH`` H2 per DBT) and when the hydrogen is used up at
-        the end of a step."""
+        Raises ``ValueError`` when the feed C_H2 is not above ``max(2, nH) X_end`` times the
+        feed C_DBT (0 in place of 2 with ``hds=False``), and when the hydrogen is used up at the
+        end of a step."""
         n, nf = self.n, self.NF
         h2_use = np.maximum(2.0 * self.hds, self.nH) * X_end * self.CD0
         if np.any(self.CH0 <= h2_use):
