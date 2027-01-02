@@ -368,3 +368,4 @@ fixer_pass_2: >
   sigma = 0 collapses side-by-side onto independent) is outside the dispatch's
   scope and is left for the maintainer; it is true, and the page's caveats
   already say it elsewhere.
+crossref_updates: 'Crossref 2027-01-02: no correction of the paper registered.'
