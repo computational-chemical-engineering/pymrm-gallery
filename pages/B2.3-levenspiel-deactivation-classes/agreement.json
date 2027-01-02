@@ -1222,12 +1222,12 @@
     },
     "two_runs_batch_par_vs_ser": {
       "kind": "value",
-      "value": 0.016912145725532755,
+      "value": 0.01691214564843219,
       "rtol": 0.05
     },
     "two_runs_batch_ser_vs_par": {
       "kind": "value",
-      "value": 0.01829740101050033,
+      "value": 0.018297373110039202,
       "rtol": 0.05
     },
     "two_runs_plug_par_vs_ser": {
@@ -1247,12 +1247,12 @@
     },
     "two_runs_mixed_ser_vs_par": {
       "kind": "value",
-      "value": 0.025917544587437995,
+      "value": 0.025917544216547413,
       "rtol": 0.05
     },
     "two_runs_smallest": {
       "kind": "value",
-      "value": 0.016912145725532755,
+      "value": 0.01691214564843219,
       "rtol": 0.05
     },
     "sbs_twin_half_flow_batch": {
@@ -1289,6 +1289,66 @@
       "value": 0.46026410497949655,
       "rtol": 0.05
     },
+    "sbs_refit_reactant_batch": {
+      "kind": "value",
+      "value": 0.00010259943576215562,
+      "rtol": 0.05
+    },
+    "sbs_refit_reactant_plug": {
+      "kind": "value",
+      "value": 0.0019165903558190616,
+      "rtol": 0.05
+    },
+    "sbs_refit_reactant_mixed": {
+      "kind": "value",
+      "value": 0.00039770949848524196,
+      "rtol": 0.05
+    },
+    "sbs_refit_reactant_flow_batch": {
+      "kind": "value",
+      "value": 0.01624627071559914,
+      "rtol": 0.05
+    },
+    "sbs_refit_reactant_flow_plug": {
+      "kind": "value",
+      "value": 0.04248892748272672,
+      "rtol": 0.05
+    },
+    "sbs_refit_reactant_flow_mixed": {
+      "kind": "value",
+      "value": 0.02298668636578449,
+      "rtol": 0.05
+    },
+    "sbs_refit_poison_batch": {
+      "kind": "value",
+      "value": 0.063993036288612,
+      "rtol": 0.05
+    },
+    "sbs_refit_poison_plug": {
+      "kind": "value",
+      "value": 0.11721704115783223,
+      "rtol": 0.05
+    },
+    "sbs_refit_poison_mixed": {
+      "kind": "value",
+      "value": 0.09311558289984032,
+      "rtol": 0.05
+    },
+    "sbs_refit_reactant_largest": {
+      "kind": "value",
+      "value": 0.0019165903558190616,
+      "rtol": 0.05
+    },
+    "sbs_refit_reactant_flow_smallest": {
+      "kind": "value",
+      "value": 0.01624627071559914,
+      "rtol": 0.05
+    },
+    "sbs_refit_poison_smallest": {
+      "kind": "value",
+      "value": 0.063993036288612,
+      "rtol": 0.05
+    },
     "two_runs_batch_free_n": {
       "kind": "value",
       "value": 0.003161379096072742,
@@ -1310,6 +1370,11 @@
       "max": 1e-09,
       "basis": "tolerance",
       "note": "k_d C_A^n' at one held C_A does not contain the feed; LSODA rtol 1e-11"
+    },
+    "constC_feed_ratio_sbs": {
+      "kind": "value",
+      "value": 0.8095238095238096,
+      "rtol": 0.05
     },
     "bed_spatial_err_n1_exp": {
       "kind": "value",
@@ -1580,7 +1645,7 @@
       "value": 0.5289,
       "max": 0.9,
       "basis": "chosen",
-      "note": "largest share of the 10000-evaluation budget used by any of the 88 production fits; 0 capped fits needs it below 1, and 0.9 keeps a margin"
+      "note": "largest share of the 10000-evaluation budget used by any of the 97 production fits; 0 capped fits needs it below 1, and 0.9 keeps a margin"
     },
     "sep_optimiser_overstated": {
       "kind": "exact",
@@ -1676,14 +1741,23 @@
     "sbs_twin_double_poison_batch": [
       "0.21"
     ],
-    "sbs_twin_double_reactant_plug": [
-      "0.46"
-    ],
-    "sbs_twin_double_reactant_batch": [
-      "0.30"
-    ],
     "two_runs_batch_free_n": [
       "3.2e-3"
+    ],
+    "sbs_refit_reactant_batch": [
+      "1.0e-4"
+    ],
+    "sbs_refit_reactant_plug": [
+      "1.9e-3"
+    ],
+    "sbs_refit_reactant_flow_smallest": [
+      "0.016"
+    ],
+    "sbs_refit_poison_smallest": [
+      "0.064"
+    ],
+    "constC_feed_ratio_sbs": [
+      "0.81"
     ],
     "two_runs_mixed_sbs_vs_par": [
       "2.1e-4"
@@ -1964,6 +2038,45 @@
     ],
     "sbs_twin_double_reactant_plug": [
       "reactant raised by 10 %, not doubled"
+    ],
+    "sbs_refit_reactant_batch": [
+      "the poison content doubled instead"
+    ],
+    "sbs_refit_reactant_plug": [
+      "the poison content doubled instead"
+    ],
+    "sbs_refit_reactant_mixed": [
+      "the poison content doubled instead"
+    ],
+    "sbs_refit_reactant_flow_batch": [
+      "without the run at half the flow rate"
+    ],
+    "sbs_refit_reactant_flow_plug": [
+      "without the run at half the flow rate"
+    ],
+    "sbs_refit_reactant_flow_mixed": [
+      "without the run at half the flow rate"
+    ],
+    "sbs_refit_poison_batch": [
+      "the reactant content doubled instead"
+    ],
+    "sbs_refit_poison_plug": [
+      "the reactant content doubled instead"
+    ],
+    "sbs_refit_poison_mixed": [
+      "the reactant content doubled instead"
+    ],
+    "sbs_refit_reactant_largest": [
+      "the poison content doubled instead"
+    ],
+    "sbs_refit_reactant_flow_smallest": [
+      "without the run at half the flow rate"
+    ],
+    "sbs_refit_poison_smallest": [
+      "the reactant content doubled instead"
+    ],
+    "constC_feed_ratio_sbs": [
+      "the poison in excess (sigma = 0.01)"
     ],
     "two_runs_batch_free_n": [
       "the reaction order held at 1 (the first-order entry)"
