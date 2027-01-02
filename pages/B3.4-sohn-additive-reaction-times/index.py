@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Sohn's law of additive reaction times: where its error is largest"
-# description: "Sohn (1978) adds the kinetic time and the diffusion time of a reacting pellet. For a porous sphere with first-order gas kinetics and no gas-film resistance the law runs ahead of the exact conversion by up to 0.092 (Erofeev kinetics n = 1) and 0.083 (n = 3), at a modulus of 2.97 and 2.45, not at 1, where the paper places it. The page computes the exact pellet two ways with pymrm, checked against independent shooting and Chebyshev values, over moduli from 0.3 to 10."
+# description: "Sohn (1978) adds the kinetic time and the diffusion time of a reacting pellet. For a porous isothermal sphere with first-order gas kinetics, constant diffusivity and no gas-film resistance the law runs ahead of the exact conversion by up to 0.092 (Erofeev kinetics n = 1) and 0.083 (n = 3), at a modulus of 2.97 and 2.45, not at 1, where the paper places it. The page solves the exact pellet with pymrm as a boundary-value problem for moduli from 0.3 to 10, and by a time march at modulus 1 and for rate constants that rise in time. Independent shooting and Chebyshev values check them."
 # categories: [sec:B, struct:S3, struct:S1, tier:T1, data:tier4, phase:gas-solid]
 # date: 2026-12-09
 # ---
@@ -31,14 +31,16 @@
 # first-order gas kinetics, constant diffusivity, no gas-film resistance and Erofeev solid kinetics, the conversion it
 # predicts runs ahead of the exact one by up to 0.092 ($n = 1$) and 0.083 ($n = 3$) for a modulus (reaction rate against pore diffusion) from 0.3 to 10. This largest
 # error lies at a modulus $\hat\sigma_N$ of 2.97 and 2.45, near the edge of the diffusion-controlled regime, not at 1, where
-# Sohn places it and where it is 0.043 and 0.056. The law runs ahead because it contains no diffusion resistance at the start of
-# the reaction.**
+# Sohn places it and where it is 0.043 and 0.056. The law runs ahead because the time it adds
+# for diffusion is too short at low conversion: that time grows with the square of the conversion, but the delay that
+# diffusion causes in the exact pellet grows about in proportion to the conversion.**
 #
 # Sohn (1978) proposes that the time a solid pellet needs to reach a conversion $X$ is the sum of the time it needs
 # without intrapellet diffusion resistance and the time it needs under diffusion control (his Eq. [1]). He calls the law
 # "exact for the reaction of a nonporous solid" (p. 89), extends to other solid kinetics a rule already shown for the
-# shrinking core and the grain model (pp. 89, 90), compares it with exact porous-pellet curves at one modulus
-# (Figs. 1 and 2), and states that this modulus is the one "for which the deviation between the exact and the
+# shrinking core and the grain model (pp. 89, 90), compares it with exact porous-pellet curves at one constant
+# modulus (Figs. 1 and 2) and for two rate constants that rise in time (Figs. 7 and 8), and states that the modulus of
+# Figs. 1 and 2 is the one "for which the deviation between the exact and the
 # approximate solutions is largest" (p. 92). He prints no number for the deviation. This page computes the exact
 # pellet two ways (a time-free BVP and Sohn's time march, which share the grid and the spatial operators), checks both against independent shooting and Chebyshev values, measures the law's error across the modulus range 0.3 to 10, and tests where it peaks.
 
@@ -195,9 +197,14 @@ C, lab = cf.CONST, cf._lab
 # - **D3 varying $k$.** The gas equation integrates with the unweighted exposure, the kinetics with the $Z$-weighted
 #   one, so the profile of $\omega$ at a given $X$ changes. Sohn says the same of a changing temperature (p. 94).
 #   Figs. 7 and 8 need the time march (route P2).
-# - **D5 why the law errs early.** $p_{F_p}'(0) = 0$, so [39] gives $dX/dt^{\ast}_N(0) = 1/g_N'(0)$: the law has no
-#   diffusion resistance at $X = 0$. The exact initial rate ($n = 1$, sphere) is the effectiveness factor
-#   $3(\phi\coth\phi - 1)/\phi^2$, $\phi^2 = 6\hat\sigma_N^2$. The law runs ahead early (D5) and, at $\hat\sigma_N = 1$, behind late (R2).
+# - **D5 why the law errs early.** At low conversion the law's diffusion time $\hat\sigma_N^2\,p_{F_p}(X)$ is proportional to
+#   $X^2$, while the exact delay $t^{\ast}_N - f(X)$ is about proportional to $X$: the law's diffusion time is too short there, also at the
+#   largest gaps of R3 ($X$ about 0.2). For
+#   $n = 1$ the rates differ from the start: the law's initial rate is $1/g_N'(0) = 1$, the exact one (sphere) is the
+#   effectiveness factor $3(\phi\coth\phi - 1)/\phi^2$, $\phi^2 = 6\hat\sigma_N^2$. For $n = 3$ both start alike, because
+#   $W'(0) = 0$ and the solid consumes no gas at $t = 0$. The gap opens after that: to first order
+#   $z = t^{\ast}_N - \hat\sigma_N^2 t^{\ast 3}_N (1 - \eta^2)$ in the sphere, which gives a delay of $\tfrac{2}{5}\hat\sigma_N^2 X$ for $X \to 0$.
+#   The law runs ahead early and, at $\hat\sigma_N = 1$, behind late (R2).
 # - **D6 march variable.** The march advances $z$, not $\omega$: for $n = 3$, $d\omega/dt \propto \omega^{2/3}$ at
 #   $\omega = 0$ admits the spurious solution $\omega = 0$; in $z$ the rate is $\psi$, smooth.
 
@@ -214,7 +221,7 @@ C, lab = cf.CONST, cf._lab
 SIGMAS = cf.SIGMAS
 CHOSEN = [
     ("Sh* (porous cases)", "inf", "BC [30]; the legends print no Sh*"),
-    ("modulus scan SIGMAS", ", ".join(f"{s:g}" for s in SIGMAS), "spans both criteria, a decade beyond each"),
+    ("modulus scan SIGMAS", ", ".join(f"{s:g}" for s in SIGMAS), "from the lower criterion to 3.3 times the upper one"),
     ("deviation metric M1", "max over t of X_law - X_exact", "what Figs. 1-2 display; 'deviation' is not defined in the paper"),
     ("second reading M2", "(t_law - t_exact)/t_exact at X = 0.5, 0.9", "the law is a statement about times"),
     ("time windows", "(0, inf) for R3; (0, t_0.999] for R5", "the whole history; R5 stops where X = 0.999"),
@@ -712,7 +719,7 @@ $\\Delta X_{max}(1.5) - \\Delta X_{max}(1)$ = <<m3:.4f>> (<<m1:.4f>> for $n = 1$
 next): for $n = 3$ M2 is largest at 1.5 among the moduli 1, 1.5, 2, 3, and the peak near the diffusion-control edge belongs to the law-ahead gap M1. The one reading where Sohn
 is nearly right is the late underprediction for $n = 3$: its most negative value over 0.7 to 1.5 peaks at $\\hat\\sigma_N$ =
 <<sm:.4f>> (<<vm:.4f>>). The grain model ($F_g = 3$) has the same shape: <<g1:.4f>>, <<g2:.4f>>, <<g3:.4f>> at
-$\\hat\\sigma_N$ = 1, 2, 3. Why (D5): the law has no diffusion resistance at $X = 0$, so it runs ahead early; at $\\hat\\sigma_N = 1$ it falls behind late (R2).""",
+$\\hat\\sigma_N$ = 1, 2, 3. Why (D5): at low conversion the law's diffusion time grows with $X^2$ and the exact delay about with $X$, so the law runs ahead early; at $\\hat\\sigma_N = 1$ it falls behind late (R2).""",
     a1=R["R3_dXmax_n1_s1"], a3=R["R3_dXmax_n3_s1"], s1=R["R3_peak_sigma_n1"], p1=R["R3_peak_dXmax_n1"],
     s3=R["R3_peak_sigma_n3"], p3=R["R3_peak_dXmax_n3"], q1=R["R3_ratio_peak_to_s1_n1"], q3=R["R3_ratio_peak_to_s1_n3"],
     m3=R["R3_margin_s1p5_minus_s1_n3"], m1=R["R3_margin_s1p5_minus_s1_n1"], c1=R["r3_peak_minus_1p5_n1"],
@@ -989,11 +996,15 @@ RUNTIME = dict(contract=T_CONTRACT, results=T_RESULTS, validation=T_VALID, break
 #   needed for the whole comparison, and the shooting check route also needs an entry in `closed_form.Z_MAX`
 #   (indexed by name, `KeyError` when missing); each function raises a `ValueError` for a name it does not know. D1 holds for any $f$ as
 #   long as the gas kinetics are first order and $D_e$ and $k$ are constant.
-# - **Another shape:** `Pellet(..., F=1)` is the slab (used in V1); the law then uses $p_1$.
-# - **Varying conditions:** `March(..., Z=..., Y=...)` takes any histories; a varying concentration alone needs no
-#   march (D2).
+# - **Another shape:** `F=1` is the slab, `F=2` the long cylinder and `F=3` (the default) the sphere. Give `F` to the pellet
+#   and to the law: `Pellet(400, s, kin, F=1)` (400 cells; `kin` is "n1", "n3" or "grain"; `March` and `ramp_P2` take only "n1" and "n3") and `closed_form.X_law(t, kin, s, F=1)`. `gap_extreme_P1`, `crossing_P1`,
+#   `departure_P1` and `ramp_P2` pass one `F` on to both. R2 to R5 are for the sphere.
+# - **Varying conditions:** `March(..., Z=..., Y=...)` takes your own histories, and `law_history` gives the law under the
+#   same ones. $Z$ and $Y$ are ratios to the values at $t = 0$, so both start at 1; a march stops with an error
+#   when $Y$ or $Z$ starts at zero. It can also stop when $Y$ rises again later from zero or nearly zero. `law_history`
+#   needs $Z > 0$ at all times (a zero gives a `ZeroDivisionError`). A varying concentration alone needs no march: use `Pellet` at $\tau = \int Y\,dt$ (D2).
 # - **Not covered:** the conversion gap at a finite $Sh^{\ast}$ (D1 gives the time), a non-isothermal pellet, a varying $D_e$, gas kinetics other than first order,
-#   temperature histories other than Fig. 7's and the linear family.
+#   check values for temperature histories other than Fig. 7's and the linear family.
 # - Related: `B3.1` (nonporous limit, `Shell`), `B3.2` (grain law [17]), `B3.3`, `B1.1` (effectiveness factor in D5),
 #   `B1.2` (the $V_p/A_p$ length scale).
 

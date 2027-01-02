@@ -61,6 +61,35 @@ def test_march_kinetics_without_second_derivative_raises():
             M.March(20, 1.0, name).run(0.1, t_end=0.1)
 
 
+@pytest.mark.parametrize("F, t_cross, gap", ((1, 1.5386160, 0.0479911), (2, 1.6339000, 0.0470983)))
+def test_shape_reaches_the_law(F, t_cross, gap):
+    """Values of a separate shooting solution (n = 1, modulus 1)."""
+    assert abs(M.crossing_P1("n1", 1.0, 200, F=F) - t_cross) < 4e-4
+    assert abs(M.gap_extreme_P1("n1", 1.0, 200, F=F)[0] - gap) < 2e-5
+    assert abs(M.ramp_P2(lambda t: 1.0, 1.0, 100, 0.02, F=F)["gap"] - gap) < 1e-4
+    assert 0.0 < M.departure_P1("n1", 1.0, "diff", 100, F=F) < 1.0
+
+
+def test_law_history_at_constant_conditions_is_the_law():
+    for kin in ("n1", "n3", "grain"):
+        sol = M.law_history(kin, 1.0, t_end=1.0)
+        assert abs(float(sol.sol(1.0)[0]) - float(cf.X_law(1.0, kin, 1.0))) < 1e-9
+    sol = M.law_history("n3", 1.0, t_end=5.0, x_stop=0.5)
+    assert abs(sol.t_events[0][0] - float(cf.t_law(0.5, "n3", 1.0))) < 1e-9
+
+
+def test_delay_at_low_conversion():
+    """D5, n = 3: the exact delay goes to 0.4 s^2 X, the law's diffusion time to s^2 X^2 / 3."""
+    X = M.Pellet(400, 1.0, "n3").X(0.03)
+    assert abs((0.03 - float(cf.f_kin(X, "n3"))) / X - 0.4) < 4e-3
+    assert abs(float(cf.p_F(1e-3, 3)) / 1e-6 - 1.0 / 3.0) < 1e-3
+
+
+def test_history_that_starts_at_zero_raises():
+    with pytest.raises(RuntimeError, match="newton failed"):
+        M.March(50, 1.0, "n1", Y=lambda t: t).run(0.01, t_end=0.1)
+
+
 def test_stored_claim():
     stored = load_claims("B3.4-sohn-additive-reaction-times")
     assert abs(stored["R2_Xexact_n1_s1_t1"] - CHECK.loc["R2_Xexact_n1_s1_t1", "value"]) < 1e-7

@@ -88,7 +88,7 @@ class Pellet:
     kin : {"n1", "n3", "grain"}
         Local kinetics f: Erofeev n = 1, 3 [36], or the grain law g_3 ([16]).
     F : int
-        Pellet shape factor F_p (3 sphere, 1 slab).
+        Pellet shape factor F_p (3 sphere, 2 long cylinder, 1 slab).
     modulus_factor, length_scale, reaction_shift, flux_read
         Defects of the break table (module docstring).
     """
@@ -201,9 +201,12 @@ def gap_extreme_P1(kin, s, n, sign=1, n_scan=40, t_lo=1e-3, law_shape=None, **de
 
 
 def crossing_P1(kin, s, n, lo=0.2, hi=5.0, law_shape=None, **defects):
-    """The one time where the law and the exact conversion cross (find_roots, raises unless one)."""
+    """The one time where the law and the exact conversion cross (find_roots, raises unless one).
+
+    ``F`` among the keywords sets the shape of the pellet and of the law.
+    """
     pel = Pellet(n, s, kin, **defects)
-    law = _law(kin, s, 3, defects.get("length_scale", "half"), law_shape)
+    law = _law(kin, s, defects.get("F", 3), defects.get("length_scale", "half"), law_shape)
     out = find_roots(lambda t: law(t) - pel.X(t), lo, hi, n_scan=24, xtol=1e-13)
     if len(out["roots"]) != 1:
         raise RuntimeError(f"{len(out['roots'])} crossings ({kin}, s = {s}): {out['message']}")
@@ -214,17 +217,19 @@ def departure_P1(kin, s, which, n, n_scan=48, **defects):
     """R4: largest ``|X_exact - asymptote|`` over time on one grid of route P1.
 
     ``which = "kin"``: the kinetic asymptote [33], ``X = W(t)``; ``"diff"``: the
-    diffusion asymptote [35], ``s^2 p_3(X) = t``. Log scan from t = 1e-4 to the
-    law's time of X = 1 - 1e-6, refined by a bounded maximisation.
+    diffusion asymptote [35], ``s^2 p_F(X) = t``. Log scan from t = 1e-4 to the
+    law's time of X = 1 - 1e-6, refined by a bounded maximisation. ``F`` among the
+    keywords sets the shape of the pellet and of the asymptote.
     """
     from closed_form import X_diff
+    F = defects.get("F", 3)
     pel = Pellet(n, s, kin, **defects)
 
     def dev(t):
-        ref = float(W(t, kin)) if which == "kin" else X_diff(t, s)
+        ref = float(W(t, kin)) if which == "kin" else X_diff(t, s, F)
         return abs(pel.X(t) - ref)
 
-    ts = np.geomspace(1e-4, float(t_law(1.0 - 1e-6, kin, s)), n_scan)
+    ts = np.geomspace(1e-4, float(t_law(1.0 - 1e-6, kin, s, F)), n_scan)
     d = np.array([dev(t) for t in ts])
     i = int(np.argmax(d))                  # scan of the whole window, refined below
     if i in (0, n_scan - 1):
@@ -347,9 +352,20 @@ class March:
 
 def law_history(kin, s, Z=lambda t: 1.0, Y=lambda t: 1.0, t_end=1.0, x_stop=None, F=3, length_scale="half",
                 law_shape=None):
-    """The law [42] (Sh* = inf) integrated in time (DOP853, dense output); status checked."""
+    """The law [42] (Sh* = inf) integrated in time (DOP853, dense output); status checked.
+
+    Returns the ``solve_ivp`` result; ``res.sol(t)[0]`` and ``res.y[0]`` are the conversion
+    (``res.y_events`` holds u = f(X) where f'(0) is infinite). Where ``f'(0)`` is infinite
+    (Erofeev n > 1) the rate at X = 0 is zero and X = 0 solves [42] for all time, so there the law is
+    integrated in ``u = f(X)``: ``du/dt = Y / (1/Z + s^2 p_F'(X) W'(u))``, ``X = W(u)``.
+    """
     s_l = _s_eff(s, F, length_scale)
     sh = law_shape or F
+    in_u = float(dW(0.0, kin)) == 0.0      # W'(0) = 1/f'(0)
+
+    def rhs_u(t, y):
+        X = min(float(W(y[0], kin)), 1.0 - 1e-14)
+        return [Y(t) / (1.0 / Z(t) + s_l**2 * float(dp_F(X, sh)) * float(dW(y[0], kin)))]
 
     def rhs(t, y):
         X = min(y[0], 1.0 - 1e-14)
@@ -358,12 +374,15 @@ def law_history(kin, s, Z=lambda t: 1.0, Y=lambda t: 1.0, t_end=1.0, x_stop=None
     ev = None
     if x_stop is not None:
         def ev(t, y):
-            return y[0] - x_stop
+            return (float(W(y[0], kin)) if in_u else y[0]) - x_stop
         ev.terminal, ev.direction = True, 1
-    sol = solve_ivp(rhs, (0.0, t_end), [0.0], method="DOP853", rtol=1e-12, atol=1e-15, dense_output=True,
+    sol = solve_ivp(rhs_u if in_u else rhs, (0.0, t_end), [0.0], method="DOP853", rtol=1e-12, atol=1e-15, dense_output=True,
                     events=ev)
     if sol.status not in (0, 1):
         raise RuntimeError(f"law integration failed: {sol.message}")
+    if in_u:
+        u_of_t = sol.sol
+        sol.y, sol.sol = W(sol.y, kin), lambda t: W(u_of_t(t), kin)
     return sol
 
 
@@ -373,12 +392,13 @@ def ramp_P2(case_Z, s, n, dt, kin="n1", x_stop=0.9995, t_sigma3=None, theta=0.5,
     and the law's relative time error at X = 0.9 and 0.3 (``relt90``, ``relt30``).
 
     Step values are joined by a cubic spline; t_0.999 and t_0.9 are its roots (find_roots) and the
-    extreme a bounded maximisation refined from the step values in the window.
+    extreme a bounded maximisation refined from the step values in the window. ``F`` among the
+    keywords sets the shape of the pellet and of the law.
     """
     m = March(n, s, kin, Z=case_Z, theta=theta, **defects)
     t, X = m.run(dt, x_stop=x_stop, t_min=t_sigma3 or 0.0)
-    law = law_history(kin, s, Z=case_Z, t_end=t[-1], length_scale=defects.get("length_scale", "half"),
-                      law_shape=law_shape)
+    law = law_history(kin, s, Z=case_Z, t_end=t[-1], F=defects.get("F", 3),
+                      length_scale=defects.get("length_scale", "half"), law_shape=law_shape)
     Xs = CubicSpline(t, X)
     gap = CubicSpline(t, law.sol(t)[0] - X)
     roots = find_roots(lambda x: Xs(x) - 0.999, 0.5 * t[-1], t[-1], n_scan=64, xtol=1e-14)["roots"]
