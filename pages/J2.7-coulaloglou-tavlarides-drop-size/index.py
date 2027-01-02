@@ -956,7 +956,7 @@ say("At 310 rpm and $\\phi$ = 0.10, $d_{32}(S)$ = 0.250 mm has <<n:d>> root on $
     "value <<gs:.1e>>). There the model gives $\\omega_v$ = <<om:.4f>> min$^{-1}$, "
     "<<r:.4f>> times the printed calc 1.026 (<<hu:.0f>> half-units); over the rounding band of "
     "the 6 % the ratio runs from <<lo:.4f>> to <<hi:.4f>>, so the printed value lies "
-    "<<inb>> the band. Recalibrated at feed mean diameters of <<f1:g>> and <<f2:g>> mm (the latter enters at the last "
+    "<<inb>> the band. Recalibrated at feed mean diameters of <<f1:g>> and <<f2:g>> mm (the latter enters for the larger part at the last "
     "pivot, <<xl:.2f>> mm) the ratio runs from <<flo:.4f>> to <<fhi:.4f>>: the unprinted feed moves it. Counted per cm$^3$ "
     "($C_3/V_T$), the calibration gives $S$ = <<spv:.2f>> and $\\omega_v$ = <<opv:.3e>>, "
     "<<rpv:.3e>> times the printed value: of the two, only counts per vessel, the paper's own definition, comes near it. "

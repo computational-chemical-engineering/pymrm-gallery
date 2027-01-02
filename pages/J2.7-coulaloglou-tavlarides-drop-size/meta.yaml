@@ -53,7 +53,7 @@ agreement: >
   -1.0951 <!-- claim: r5_pooled_m --> ± 0.0106 <!-- claim: r5_pooled_se -->, which excludes -6/5; neither reading reaches -6/5.
 
 caveats: >
-  The constants were fitted to data of Figs. 3 and 4 at phi 0.05, S is calibrated to one printed
+  The constants were fitted to the drop size distributions and coalescence frequencies at phi 0.05, S is calibrated to one printed
   model result, and the physical properties and the size of the feed drops are not printed;
   the figure reads carry the reading errors of their sidecars. The Fig. 2 width is not
   reproduced and no cause is named.
