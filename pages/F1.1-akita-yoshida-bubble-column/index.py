@@ -13,7 +13,7 @@
 # %% [markdown]
 # ---
 # title: "Akita and Yoshida: gas holdup and kLa in bubble columns"
-# description: "The 1973 kLa correlation of Akita and Yoshida matches the water data that went into its coefficient, but not the higher kLa they measured in a sodium sulfite solution. Also checked: their holdup correlation against the printed ranges, and the 1974 area times kL against the 1973 kLa."
+# description: "At the measured gas holdup, the 1973 kLa correlation of Akita and Yoshida matches the water data at 30 °C that went into its coefficient, but not the higher kLa they measured in a sodium sulfite solution. Also checked: their holdup correlation against the printed ranges, and the 1974 area times kL against the 1973 kLa."
 # categories: [sec:F, struct:S1, tier:T0, data:tier2, phase:gas-liquid]
 # date: 2026-11-19
 # ---
@@ -34,7 +34,8 @@
 # correlation. Their 1974 paper splits $k_La$ into the interfacial area and the
 # liquid-side coefficient $k_L$; the product of the two is 1.07 times the 1973 correlation, an
 # agreement that the authors state themselves. They fitted $k_L$ to new $k_La$ data, taken
-# with other spargers, and then confirmed it on $k_La$ data of the 1973 paper.
+# with perforated and porous plates instead of a single orifice, and then confirmed it on
+# single-orifice $k_La$ data of the 1973 paper.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -310,21 +311,42 @@ def one_root(f, lo, hi, what, log=False):
 
 
 # %%
-def fig67_ratio(K, C):
-    """Measured k_L a of 1973 Figures 6 and 7 over eq. 18 at the measured holdup.
+def water30(C):
+    """(rho, nu, gamma, D_L) of water at 30 C, with rho = 1 and gamma as gamma/rho.
 
-    The sulfite solution takes its 1974 Table II row. Water at 30 C is not in that
-    table: nu and D_L follow from the Galilei and Schmidt numbers the 1973 Table II
-    prints for the 15.2 cm column, and gamma/rho from its Bond number."""
-    g, t2, f = C.g, C.t2, C.f67
+    It is not in the 1974 Table II: nu and D_L follow from the Galilei and Schmidt
+    numbers the 1973 Table II prints for the 15.2 cm column, and gamma/rho from its
+    Bond number."""
+    g, t2 = C.g, C.t2
     w = t2[(t2.system == "water-oxygen") & (t2.temp_C.astype(float) == 30)
            & (t2.D_cm.astype(float) == 15.2)].iloc[0]
     D0 = float(w.D_cm) / 100
     nu_w = np.sqrt(g * D0**3 / (float(w.NGa_em10) * 1e10))
-    water30 = (1.0, nu_w, g * D0**2 / (float(w.NBo_em3) * 1e3), nu_w / (float(w.NSc_em3) * 1e3))
+    return 1.0, nu_w, g * D0**2 / (float(w.NBo_em3) * 1e3), nu_w / (float(w.NSc_em3) * 1e3)
+
+
+def product_ratio_narrow(K, C):
+    """Measured k_L a of water in the 7.7 cm column (1973 Figure 7) over the product of
+    eqs. 19, 21 and 32, at the measured holdup and the velocity eq. 11 gives for it."""
+    f = C.f67[(C.f67.figure == 7) & np.isclose(C.f67.D_cm, 7.7)]
+    rho, nu, gam, DL = water30(C)
+    D, eps = 0.077, f.eps.to_numpy(float)
+    Bo, Ga = groups(D, rho, nu, gam, C.g)
+    Fr = eps / (1 - eps)**K["holdup_power"] / (K["c1"] * Bo**K["a_Bo"] * Ga**K["b_Ga"])
+    dvs = dvs_eq19(D, Bo, Ga, Fr, K)
+    return (f.kla_per_h.to_numpy(float) / 3600
+            / (kl_eq32(dvs, rho, nu, gam, DL, C.g, K) * 6 * eps / dvs))
+
+
+def fig67_ratio(K, C):
+    """Measured k_L a of 1973 Figures 6 and 7 over eq. 18 at the measured holdup.
+
+    The sulfite solution takes its 1974 Table II row, water at 30 C the properties
+    of `water30`."""
+    g, f = C.g, C.f67
     D, eps, kla = (f[c].to_numpy(float) for c in ("D_cm", "eps", "kla_per_h"))
     fig, D, out = f.figure.to_numpy(), D / 100, np.empty(len(f))
-    for n_, (rho, nu, gam, DL) in ((6, si_props(C.props, "sulfite_20")), (7, water30)):
+    for n_, (rho, nu, gam, DL) in ((6, si_props(C.props, "sulfite_20")), (7, water30(C))):
         s_ = fig == n_
         Bo, Ga = groups(D[s_], rho, nu, gam, g)
         out[s_] = kla[s_] / 3600 / kla_eq18(D[s_], nu, DL, Bo, Ga, eps[s_], K)
@@ -378,6 +400,9 @@ def study(K, C):
     M["t4_dvs_eq19_mm"] = 1e3 * dvs_eq19(D_, *groups(D_, rho, nu, gam, g),
                                          K["t4_UG_m_h"] / 3600 / np.sqrt(g * D_), K)
     M["t4_dvs_eq19_over_counted"] = M["t4_dvs_eq19_mm"] / dvs
+    for u in (10, 150):   # the same liquid in a 15 cm column
+        M[f"dvs_eq19_glycol_{u}_mm"] = 1e3 * dvs_eq19(0.15, *groups(0.15, rho, nu, gam, g),
+                                                      u / 3600 / np.sqrt(g * 0.15), K)
     for k, v in (("mu2", mu2), ("mu3", mu3), ("dvs_mm", dvs), ("dg_mm", dg), ("sigma", sig)):
         M[f"t4_{k}_over_printed"] = v / K[f"t4_{k}"]
     M["t4_n_total_gap"] = N - K["t4_n_total"]
@@ -530,6 +555,7 @@ def study(K, C):
         for Dc in sorted(set(D67[sel])):
             v = r67[sel & (D67 == Dc)]
             M[f"f{fig_}_geo_ratio_D{int(Dc)}"] = float(np.exp(np.mean(np.log(v))))
+    M["f7_product_geo_ratio_D7"] = float(np.exp(np.mean(np.log(product_ratio_narrow(K, C)))))
     M["_R"] = R
     return M
 
@@ -576,7 +602,10 @@ say("From the unrounded fractions, $\\mu_2' = <<mu2:.4f>>$ mm² and $\\mu_3' = <
     qg=M["t4_dg_mm_over_printed"], qs=M["t4_sigma_over_printed"],
     ident=M["t4_lognormal_dvs_identity"])
 say("Eq. 19 gives $d_{vs}$ = <<e:.2f>> mm for this run with the 100 % glycol properties, <<q:.3f>> "
-    "times the counted value.", e=M["t4_dvs_eq19_mm"], q=M["t4_dvs_eq19_over_counted"])
+    "times the counted value. That run had a single-orifice sparger. For the same liquid in a 15 cm column "
+    "eq. 19 gives <<a:.1f>> mm at 10 m/h and <<b:.1f>> mm at 150 m/h.",
+    e=M["t4_dvs_eq19_mm"], q=M["t4_dvs_eq19_over_counted"],
+    a=M["dvs_eq19_glycol_10_mm"], b=M["dvs_eq19_glycol_150_mm"])
 
 # %% [markdown]
 # ### The dimensionless groups of the 1973 Table II
@@ -689,14 +718,17 @@ say("Sulfite solution: the measured $k_La$ is <<s:.2f>> times eq. 18 in the geom
     "<<s15:.2f>>, <<s30:.2f>> and <<s60:.2f>>). Water: <<w:.2f>> times in the <<nw:d>> markers of the "
     "15.2 and 30.1 cm columns (from <<w0:.2f>> to <<w1:.2f>>; by column <<w15:.2f>> and <<w30:.2f>>). "
     "In the 7.7 cm column the ratio is <<w7:.2f>> for water and <<s7:.2f>> for the sulfite solution, so "
-    "eq. 18 does not carry over to a column that narrow. Why the sulfite solution lies "
+    "eq. 18 does not carry over to a column that narrow. Neither does the 1974 product of eqs. 19, 21 and "
+    "32: for water in that column the measured $k_La$ is <<p7:.2f>> times the product, at the measured holdup "
+    "and the velocity that eq. 11 gives for it. Why the sulfite solution lies "
     "higher is not established here: the paper names no cause, its sulfite runs are "
     "oxidation experiments while the water runs are physical absorption, and the page cannot separate the area, "
     "$k_L$ and an effect of the reaction in these data.",
     s=M["f6_wide_geo_ratio"], ns=M["f6_wide_n"], s0=M["f6_wide_min_ratio"], s1=M["f6_wide_max_ratio"],
     s15=M["f6_geo_ratio_D15"], s30=M["f6_geo_ratio_D30"], s60=M["f6_geo_ratio_D60"],
     w=M["f7_wide_geo_ratio"], nw=M["f7_wide_n"], w0=M["f7_wide_min_ratio"], w1=M["f7_wide_max_ratio"],
-    w15=M["f7_geo_ratio_D15"], w30=M["f7_geo_ratio_D30"], w7=M["f7_geo_ratio_D7"], s7=M["f6_geo_ratio_D7"])
+    w15=M["f7_geo_ratio_D15"], w30=M["f7_geo_ratio_D30"], w7=M["f7_geo_ratio_D7"], s7=M["f6_geo_ratio_D7"],
+    p7=M["f7_product_geo_ratio_D7"])
 
 # %% [markdown]
 # ### The calculated and observed $k_La$ of the 1974 Figure 12
@@ -852,8 +884,12 @@ say("The Akita-Yoshida deviation here is <<a:.2f>> times that of eq. 19 on F1.4 
 #
 # - The functions `holdup_eq11`, `kla_eq18`, `dvs_eq19`, `kl_eq32` and `a_eq24` can be
 #   lifted into a reactor model as closures for holdup and mass transfer. Lengths and
-#   properties are in SI, the groups of the column come from `groups`, the constants from
-#   the dictionary `K`, and `holdup_eq11` takes $c_1$ as its last argument.
+#   properties are in SI. `groups` gives the Bond and Galilei numbers of the column. The
+#   Froude number is $U_G/\sqrt{gD}$ with $U_G$ in m/s. The constants come from the
+#   dictionary `K`, and `holdup_eq11` takes $c_1$ as its last argument.
+# - The ratios of eq. 18 to the measured $k_La$ in Results are at the measured holdup. A
+#   model has to take the holdup from eq. 11. The deviations of eq. 11 printed in Results
+#   then enter the $k_La$ of eq. 18 with the power 1.1, and the area of eq. 21 in proportion.
 # - $k_La$ and $a$ are per volume of aerated liquid (gas plus liquid): divide by
 #   $1-\varepsilon_G$ for a balance per volume of liquid.
 # - For $k_La$, eq. 18 and the product of eqs. 19, 21 and 32 are not the same
@@ -864,14 +900,23 @@ say("The Akita-Yoshida deviation here is <<a:.2f>> times that of eq. 19 on F1.4 
 # - Use eq. 11 itself rather than eq. 23 outside the holdup window of Validation 3.
 # - The 1973 paper suggests the larger coefficient for electrolyte solutions; the page
 #   applies it to the sulfite rows only.
+# - Sparger: the 1973 paper describes a single hole (p. 76), and the line of eq. 19 is drawn
+#   through single-orifice runs (1974, Table III and Figure 6). A perforated or porous
+#   plate can give much smaller bubbles: for glycol, Figure 8 of the 1974 paper shows plate runs
+#   with bubbles of about 2.5 and 3.6 mm, where eq. 19 gives about 10 mm. Use eqs. 11, 18, 19 and 24 for
+#   single-orifice spargers. Eq. 32 was fitted to data with plates, at the measured bubble size.
 # - Range of eq. 11: the 1973 Table I, columns of 15 to 60 cm and gas velocities of 19 to
 #   1510 m/h.
 # - Range of eq. 18: its coefficient was read from the 1973 Figure 9, whose legend has
 #   water, glycol and its solutions, glycerol solutions and methanol in the 15.2 cm column, and
 #   water in the 30.1 cm column. The $k_La$ measured in the sulfite solution is higher than eq. 18 by
 #   the factor printed in Results, in all three columns of 15.2 to 60 cm, and the 1974 product, which
-#   is close to eq. 18 on those rows too, does not repair this. Do not use it for a 7.7 cm
-#   column.
+#   is close to eq. 18 on those rows too, does not repair this.
+# - Use neither eq. 18 nor the 1974 product for a 7.7 cm column: there the measured $k_La$ of
+#   water at 30 °C (1973 Figure 7) is about half of both.
+# - The authors report that eq. 11 agrees with the holdups of Fair (1962) in columns of 47 and
+#   107 cm and of Towell (1965) in a 41 cm column, eq. 18 with Towell's $k_La$, and eq. 19 with
+#   Towell's bubble size within 20 % (1974, p. 90). This page has not checked those data.
 # - Range of eqs. 19, 24 and 32: columns of at most 30 cm, gas velocities below 150 m/h and,
 #   for the bubble sizes, holdups below 0.14. The figures behind them show no
 #   electrolyte solution, and the authors ask for further studies with electrolytes (1974, p. 90). They expect the correlations to hold "probably" up to 60 cm, 1500 m/h and
