@@ -343,3 +343,6 @@ first criterion, which their Example 1, at 625 K, calls entirely safe.
 - 2026-10-30: the Reuse advice said the validation section already changes
   `reaction` to another reaction order; it does so in the quadrature route
   (`tau_max_phase(order=...)`), not in `BarkelewTube`.
+- 2027-01-02: stated that one lost decimal point anywhere in the parameter table breaks all
+  four printed quantities that check its reading; t_w and T_M depend on `a` only, and none
+  of the four tests the velocity `u`.

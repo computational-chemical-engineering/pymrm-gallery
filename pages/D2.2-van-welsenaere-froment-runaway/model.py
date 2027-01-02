@@ -182,7 +182,8 @@ def t_tangency(case, Tw, n_scan=4000):
     Returns
     -------
     float
-        ``(T_i)_t`` (K), or ``nan`` when Eq. 20 has no root in the scan.
+        ``(T_i)_t`` (K), or ``nan`` when Eq. 20 has no root above ``T_w``
+        (``A k(T_w)/C`` above ``1 - 2 T_w/a``, the paper's Eq. A-4).
     """
     K = case.A / case.C * np.exp(case.b - 20.0)
     tw = case.a / Tw
@@ -208,6 +209,10 @@ def inlet_limits(case, T_cr, Tw, T0=None):
 
     Eq. 27 is the general lower limit; at the first criterion's ``T_M`` it
     coincides with Eq. 29, because Eq. 8 makes ``T_M^2 = a (T_M - T_w)``.
+
+    For the second criterion the upper value falls below the critical pressure
+    when the reaction at the wall temperature is fast compared with the cooling
+    (``A k(T_w)/C`` above about 0.3); compare with :func:`back_integrate`.
 
     Returns
     -------
@@ -527,7 +532,9 @@ def critical_p0(case, Tw, lo, hi, target=None, xtol=1e-12, grow=1.01, max_grow=3
     estimate (the paper's Eq. 30 mean is not a bound): while the hot spot at
     ``hi`` is still below the target, ``hi`` is raised by the factor ``grow``,
     at most ``max_grow`` times. Keep ``hi`` close: far above the critical value
-    Newton from the inlet state does not converge (``RuntimeError``).
+    Newton from the inlet state does not converge (``RuntimeError``). The
+    temperature maximum must lie inside the tube (``length``); otherwise the
+    outlet temperature is taken for the hot spot.
 
     Parameters
     ----------

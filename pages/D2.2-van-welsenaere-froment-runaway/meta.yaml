@@ -45,9 +45,9 @@ adds: >
   full locus of the inflexion points its critical inlet pressure is 0.01805 atm at
   625 K, 9 % above the first criterion's, and 4.9 to 20.5 % above it from 600 to
   700 K. The pymrm reactor confirms the criterion-1 values, and pymrm
-  continuation draws the hot spot through the runaway region (304 K for 1 %
-  more inlet pressure at 0.0182 atm, converged in the grid; steepest about 10 %
-  above criterion 1's critical inlet pressure).
+  continuation draws the hot spot through the runaway region (at 625 K: 304 K
+  for 1 % more inlet pressure at 0.0182 atm, converged in the grid, and the steepest
+  rise about 10 % above criterion 1's critical inlet pressure).
 
 agreement: >
   0.054 % mean absolute deviation over 30 of the values printed in Section 6, worst

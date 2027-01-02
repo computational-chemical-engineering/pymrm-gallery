@@ -33,12 +33,12 @@ acquisition:
 validation:
   independent_check: >
     The reading is confirmed by four of the paper's own derived quantities,
-    which depend on the whole parameter set at once and none of which was used
+    which together depend on every parameter except u, and none of which was used
     to obtain it. Recomputing from this file gives ln K = -2.0568 against their
     -2.055 (their Eq. 22), t_w = 21.8176 against 21.818 (Eq. 21b),
     T_M = 656.62 K against 656.6 K (Eq. 8), and the Example 1 bracket 0.01353
-    to 0.01976 atm against their 0.01353 to 0.01976. A single mis-set decimal
-    point anywhere in the table breaks all four.
+    to 0.01976 atm against their 0.01353 to 0.01976. A mis-set decimal
+    point in any constant except u changes at least one of them.
   units_trap: >
     c_p is printed as kcal/m3.degC, i.e. it already includes the gas density.
     Multiplying by rho_g "to fix the units" changes C = 2U/(c_p R) by a factor
