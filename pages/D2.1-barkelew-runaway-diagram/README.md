@@ -105,6 +105,9 @@ the chart differs by -2.1 <!-- claim: chart_vs_crit2_min_dev_pct --> % to
 +22.2 <!-- claim: chart_vs_crit2_max_dev_pct --> % over T_w = 600–700 K; with the full
 locus of the inflexion points of the temperature along the tube, which `D2.2` computes
 for the same wall temperatures, that criterion lies above the first and above the chart.
+In practice: from 650 to 700 K there are inlet pressures that the chart calls safe and the
+simplified second criterion calls runaway, so the chart is the less cautious of the two
+there. With the full locus it is the other way round: the chart is the more cautious one.
 Against the explicit lower limit of the first criterion (their Eq. 29) the chart allows
 +11.0 <!-- claim: chart_vs_lower_limit_min_pct --> % to
 +53.3 <!-- claim: chart_vs_lower_limit_max_pct --> % more. That limit lies below the
