@@ -1529,15 +1529,17 @@ display(Markdown(
   at 50 and 75 wt % ethane: at 75 wt % it gives {base['R6_fig5_C3H6_row2_ethane']:.1f} wt % propylene where
   {base['R6_fig5_C3H6_measured']:.1f} was measured, at {X_B} % n-butane conversion (R6). For ethane alone use part I Table 3 as a whole: there the
   ethane value is the authors' own fit. For ethane with propane
-  use part I Table 7. For the other mixtures take the rows that part II Table 6 marks (last four columns of
-  `sundaram-1977-mixture-schemes.csv`). Column A of that file holds the main values. Two binary mixtures need
-  another $A$ (footnotes of Table 6, p. 615): $3.85\times10^{{11}}$ in row 4 for n-butane with ethane, and
-  $5.553\times10^{{14}}$ in row 11 for n-butane with propane. The ternary mixture takes column A.
+  use part I Table 7. For the other mixtures take the rows that part II Table 6 marks. Both tables are in
+  `sundaram-1977-mixture-schemes.csv`; its last four columns hold the marks of Table 6. Column A of that file
+  holds the printed main values. In all mixtures of Table 6 put $7.0\times10^{{12}}$ in row 12. Two binary
+  mixtures need one more change (footnotes of Table 6, p. 615): $3.85\times10^{{11}}$ in row 4 for n-butane with
+  ethane, and $5.553\times10^{{14}}$ in row 11 for n-butane with propane. The ternary mixture and n-butane with
+  iso-butane need no other change.
 - **Reactor:** `PlugFlow` takes any `Feed` and any `Scheme` with the rate forms of these tables;
   write a second-order step of one species as `C2H4 + C2H4 -> C4H8`. Give `Scheme` the $K_c$ of the
   temperature you set in `Feed` (`Kc_forms` in this notebook, not in `model.py`): the two are not compared, and a mismatch shifts the
-  equilibrium without a message. When `solve` stops with an error, call it first at a much smaller volume and then double
-  the volume up to yours.
+  equilibrium without a message. When `solve` stops with an error, call it first at a thousandth of your volume
+  and then double the volume up to yours.
   Check `element_imbalance()` first: part II Table 6 rows {T6_BAD_TEXT} ({T6_BAD_REACTIONS}) do not
   balance as printed, and they make the yield of C6+ too large. For a tube with a heat balance see
   `C2.10`, for parity against measured runs `C2.1`.

@@ -93,7 +93,7 @@ The page
   1.70 <!-- claim: TC_mix_row6E_wt_pct_C3H6_Xp0p75 -->. From half conversion on the measured propylene
   is 3.3 <!-- claim: R6_fig4_measured_over_ethane_min --> to
   5.8 <!-- claim: R6_fig4_measured_over_ethane_max --> times what the ethane value gives, so the data
-  rule out the ethane value in these mixtures. They do not fix the constant: propylene is
+  rule out the ethane value in this feed. They do not fix the constant: propylene is
   10.9 <!-- claim: R6_fig4_C3H6_zero_value_X75p0 --> wt % with the constant at zero and
   7.0 <!-- claim: R6_fig4_C3H6_tenfold_value_X75p0 --> with ten times the propane value.
 

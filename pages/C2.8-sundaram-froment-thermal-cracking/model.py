@@ -344,7 +344,7 @@ class PlugFlow:
         Raises RuntimeError when it does not converge or ends at negative flows, and pymrm's
         NewtonBreakdown for a singular Jacobian. After an error the state and ``L`` of the last
         converged call are kept. From the feed state this can happen at a high conversion:
-        call it first at a much smaller volume, then double the volume."""
+        call it first at a thousandth of the volume, then double the volume."""
         res = newton(self.residual, self.u.copy(), args=(float(L),), maxfev=maxfev,
                      tol=1e-11, stagnation=True)
         if not res.success:
