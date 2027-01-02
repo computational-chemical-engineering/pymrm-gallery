@@ -55,3 +55,12 @@ def test_stored_claim_reproduced():
     assert sol.success
     x0 = stored["eta_ignited_pymrm"]
     assert abs(eta - x0) <= 0.05 * abs(x0)
+
+
+def test_michaelis_menten_needs_a_bound():
+    """A rate with a pole below zero: with the bound Newton gives the shooting value."""
+    k = 0.2
+    y, eta, res = Pellet("sphere", 400).solve_nonlinear(
+        5.0, lambda y: (1 + k) * y / (k + y), bounds=(0.0, np.inf))
+    assert res.success and y.min() > 0
+    assert abs(eta - 0.60091) < 2e-4      # shooting from the centre, DOP853, rtol 1e-11
