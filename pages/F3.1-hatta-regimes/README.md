@@ -1,7 +1,8 @@
 # F3.1: Hatta number and the gas-liquid reaction regimes
 
 When a gas dissolves into a liquid that reacts with it, the reaction multiplies the
-absorption rate by the enhancement factor E, which depends on the Hatta number
+absorption rate by the enhancement factor E, for the same concentrations of dissolved
+gas at the surface and in the bulk of the liquid. E depends on the Hatta number
 Ha (reaction against diffusion in the liquid film) and on E_i, the value
 of E for an infinitely fast reaction. **For a stagnant film with an irreversible
 reaction, first order in each reactant, and no dissolved gas left in the bulk liquid,
@@ -72,6 +73,14 @@ cases.
 
 ## Corrections
 
+- 2027-01-02. The advice on a gas-side resistance, in the table of the Reuse section, gave
+  the instantaneous factor as `1 + q/a_0` and did not say that `q` must then be scaled with the
+  dissolved-gas concentration in equilibrium with the bulk gas. With the `q` that the
+  page defines, `E` comes out too high: by 5 to 26 % in four cases worked out for
+  this correction (not on the page).
+- 2027-01-02. The opening said that the reaction multiplies the absorption rate by E. That
+  holds for the same concentrations at the surface and in the bulk. With a gas-side
+  resistance the surface concentration falls, and the rate rises by less than E.
 - 2026-11-19. The page said "DeCoursey is worst in the transition between the
   fast and instantaneous regimes". It is worst at
   Ha = 1.43 <!-- claim: decoursey_worst_ha -->,
