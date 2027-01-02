@@ -806,7 +806,7 @@ print("rows that do not fail their claim: "
 # itself depleting. That is the `S8` nested coupling. Keep a surface condition that has
 # the bulk value on its right-hand side: the loading in equilibrium with the bulk or, with a
 # film, a film condition ($D\,\partial q/\partial r' + (k_f/K)\,q = k_f c$ for a linear
-# isotherm $q = Kc$). Pass that value as an external unknown (`shapes_d` in
+# isotherm $q = Kc$, with $q$ per volume of particle and $c$ per volume of fluid). Pass that value as an external unknown (`shapes_d` in
 # `construct_grad`), and subtract the uptake of the particles from the bed balance: per
 # volume of particles it is $(\nu+1)D/r$ times $\partial q/\partial r'$ at the surface. With a
 # constant $D$ and a linear isotherm these operators are assembled once.
@@ -828,8 +828,10 @@ print("rows that do not fail their claim: "
 # - For a steep front in a long column, see what Glueckauf found for the break-through curve
 #   (*Background*). The curves he shows for it (his Fig. 5, $K_d = 10$) belong to a front that
 #   travels with a constant shape. In a short bed the front is still close to the jump at the
-#   inlet: solve the sphere there. Short means that the feed fills the bed in a time well
-#   below $r^2/D$. This page does not test a column.
+#   inlet: solve the sphere there. Short means that the feed saturates the bed in a time well
+#   below $r^2/D$. That time is the amount the bed holds at the feed concentration, divided by
+#   the amount fed per unit of time. It is not the residence time of the fluid. This page does
+#   not test a column.
 #
 # **Related pages.** [`B1.1`](../B1.1-thiele-weisz-hicks/) (steady diffusion with
 # reaction in a catalyst pellet),

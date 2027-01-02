@@ -1377,13 +1377,15 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 #   $\alpha = 0.97$, because `solve()` starts from a line from 0.05 to 0.97. Give
 #   `solve(alpha_max=...)` the highest conversion that the feed allows. For eq. (6),
 #   divided by the inlet pressure $(p_R)_0$, that is the smaller of 1 (the default)
-#   and $(p_{\mathrm{O}_2})_0/(\beta (p_R)_0)$. Above it this rate is positive again,
-#   and in a long bed Newton can converge to such a profile; `solve()` then stops with
-#   an error. Use quadrature of $1/r$ instead. For an adiabatic bed use $r(\alpha,
+#   and $(p_{\mathrm{O}_2})_0/(\beta (p_R)_0)$. Further above it this rate becomes
+#   positive again, and in a long bed Newton can converge to such a profile; `solve()`
+#   then stops with an error. Use quadrature of $1/r$ instead. For an adiabatic bed use $r(\alpha,
 #   T(\alpha))$ with $T = T_0 + \Delta T_{\mathrm{ad}}\,\alpha$ in the same single
 #   field. The class starts at $\alpha = 0$. For a later bed solve for $x = \alpha -
 #   \alpha_{\mathrm{in}}$, with the rate $r(\alpha_{\mathrm{in}} + x, T)$ and $T =
-#   T_{\mathrm{in}} + \Delta T_{\mathrm{ad}}\,x$. `alpha_eq` takes one temperature at
+#   T_{\mathrm{in}} + \Delta T_{\mathrm{ad}}\,x$, and lower `alpha_max` by
+#   $\alpha_{\mathrm{in}}$ too: without that a false profile can pass. The rate must then
+#   be finite up to $\alpha_{\mathrm{in}} + 0.97$. `alpha_eq` takes one temperature at
 #   a time; use a spline of it in the rate. A bed that exchanges heat through its wall
 #   needs $T$ as a second field, and a subclass with its own shape, inlet values and
 #   starting profile.

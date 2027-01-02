@@ -82,7 +82,9 @@ over-predicts by 0.036 <!-- claim: ldf_over_prediction_max --> at worst.
   shows for this (his Fig. 5, `K_d = 10`) belong to a front that travels with a constant shape,
   as in a long bed. In the middle of that front the LDF curve lies visibly below his
   near-theoretical one. In a short bed the front is still close to the jump at the inlet: solve
-  the sphere there. Short means that the feed fills the bed in a time well below `r²/D`. This page does not test a column.
+  the sphere there. Short means that the feed saturates the bed in a time well below `r²/D`.
+  That time is the amount the bed holds at the feed concentration, divided by the amount fed per
+  unit of time. It is not the residence time of the fluid. This page does not test a column.
 
 ## What pymrm adds
 
