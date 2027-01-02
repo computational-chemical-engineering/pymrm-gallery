@@ -16,13 +16,13 @@
 
 # %% [markdown]
 # ---
-# title: "Population balance equation: what Hulburt and Katz's Laguerre moment closure and its two adequacy guides decide"
-# description: "Hulburt and Katz (1964) close the moment equations of a population balance with the leading term of a Laguerre series, outline higher-level closures and offer two guides to adequacy. On the balance's own diffusion-controlled growth case, which has an exact solution, the page measures how large the closure's miss is and which guide tracks it."
+# title: "Population balance equation: how far Hulburt and Katz's Laguerre moment closure misses, and which adequacy guide tracks the miss"
+# description: "Hulburt and Katz (1964) close the moment equations of a population balance with the leading term of a Laguerre series, outline higher-level closures and offer two guides to adequacy. On the paper's own batch case with diffusion-controlled growth, which has an exact solution, the page measures how large the closure's miss is and which guide tracks it."
 # categories: [sec:J, struct:S1, struct:S11, tier:T0, data:tier6, phase:liquid-solid]
 # date: 2026-12-07
 # ---
 #
-# # Population balance equation: what Hulburt and Katz's Laguerre moment closure and its two adequacy guides decide
+# # Population balance equation: how far Hulburt and Katz's Laguerre moment closure misses, and which adequacy guide tracks the miss
 #
 # **Catalog ID:** `J2.1` · **Structures:** `S11` (the balance in the size coordinate, growth as an upwind flux), `S1` (the closed moment equations, a batch initial-value problem) · **Tier:** T0
 #
@@ -549,7 +549,7 @@ axs[1].set_xlabel("$\\rho$"); axs[1].set_title("reconstructed $f^*$ at $\\tau$ =
 lim2, lim3 = F_R3["_lim"]
 static_exact = {"static $\\mu_{-1}$, Eq 3.12": F_R3["_st"]["mm1_l2"], "dynamic $m_1$, $l = 2$": 1 + lim2["e1"]}
 axs[2].bar(range(2), list(static_exact.values()), color=["C2", "C0"]); axs[2].axhline(1.0, color="k", lw=0.8)
-axs[2].set_xticks(range(2)); axs[2].set_xticklabels(["static $\\mu_{-1}$\\n(exact moments)", "dynamic $m_1$\\n($l = 2$)"], fontsize=8)
+axs[2].set_xticks(range(2)); axs[2].set_xticklabels(["static $\\mu_{-1}$\n(exact moments)", "dynamic $m_1$\n($l = 2$)"], fontsize=8)
 axs[2].set_ylim(0.8, 1.02); axs[2].set_title("ratio to the exact value, $\\tau \\to \\infty$")
 fig.tight_layout(); plt.show()
 
@@ -764,7 +764,7 @@ for k_ in sorted(k_ for k_ in claims.metrics if claims.metrics[k_].get("structur
 say("**For the empty-start batch case with the paper's diffusion-controlled growth law, the first-moment misses have limits ($\\tau \\to \\infty$) of 1 - $\\sqrt{15}/4$ = <<l2:.2%>> for the leading term and <<l3:.2%>> for the next term, "
     "and on the grid both misses stay below them (at <<g2:d>> and <<g3:d>> of <<n:d>> grid times). "
     "The stability of the earlier moments estimates the leading-term miss within a factor of 2 at <<sb:d>> of <<n:d>> grid times, understating it at long times (smallest ratio <<smin:.3f>>), "
-    "while the consistency check of Eq 3.14, which tests the third moment and not the first, is at least <<cm:.1f>> times the first-moment miss at <<cc:d>> of <<n:d>> grid times; against the third moment itself the check is <<m3a:.2f>> to <<m3b:.2f>> times the leading term's miss of that moment. "
+    "while the consistency check of Eq 3.14, which tests the third moment and not the first, is at least <<cm:.1f>> times the first-moment miss at <<cc:d>> of <<n:d>> grid times; the check is <<m3a:.2f>> to <<m3b:.2f>> times the error of the third moment that Eq 3.14 computes, not of the one that the closed equations carry (Eq 3.15). "
     "Beyond $\\tau$ = <<tc:.1f>> the check one level up, which tests the fourth moment, is the larger of the two checks although its closure has the smaller first-moment miss, at <<wb:d>> of <<bp:d>> grid times.** "
     "Within a factor of 2 means $0.5 \\le \\text{stab}/|e_1(2)| \\le 2$, which holds at <<sb:d>> of <<n:d>> grid points (the smallest ratio is <<smin:.3f>>, so the band's margin is <<smg:.3f>>) and in the limit (<<slim:.4f>>); "
     "The check exceeding the first-moment miss at least twofold means $\\text{chk}_2/|e_1(2)| > 2$, which holds at <<cc:d>> of <<n:d>> points (smallest <<cmin:.3f>>, limit <<clim:.4f>>). The next term beats the leading term at <<cb:d>> of <<n:d>> points. "
@@ -777,7 +777,7 @@ say("**For the empty-start batch case with the paper's diffusion-controlled grow
     v5=F_V5["v5_gap_second_route"], ru=F_V5["v5_ratio_uncertainty"])
 
 # %% [markdown]
-# **What the page does not claim.** That the closure is inadequate in general: it tests one growth law, one nucleation law, an empty start and a constant environment. That the paper's statement that "a very small number of terms of the Laguerre series will generally be found adequate" is refuted: the page quantifies this case, and the paper gives no numerical tolerance for adequacy. That the paper computed this case (it prints no example). That the consistency check is useless: it is several times the first-moment miss, but close to the leading term's miss of the third moment, which is what it tests. That the paper is the origin of the population balance. Anything from Ramkrishna (2000). Any experimental agreement (there are no data). That the page's ladders say anything about other growth laws.
+# **What the page does not claim.** That the closure is inadequate in general: it tests one growth law, one nucleation law, an empty start and a constant environment. That the paper's statement that "a very small number of terms of the Laguerre series will generally be found adequate" is refuted: the page quantifies this case, and the paper gives no numerical tolerance for adequacy. That the paper computed this case (it prints no example). That the consistency check is useless: it is several times the first-moment miss, but close to the error of the third moment that Eq 3.14 computes, which is what it tests. That the paper is the origin of the population balance. Anything from Ramkrishna (2000). Any experimental agreement (there are no data). That the page's ladders say anything about other growth laws.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -789,9 +789,14 @@ say("**For the empty-start batch case with the paper's diffusion-controlled grow
 # %% [markdown]
 # ## Reuse
 #
-# `model.FVBalance(case, cells_per_unit, par)` builds the constant operator for a growth law $G(\rho)$ and a nucleation flux; replace `growth` and `nucleation_value` for another growth law or nuclei of one size at the lower end of the domain, and read the moments with `moment`.
-# `closed_form.a13`, `k_n` and `gamma_params` give the Laguerre closures of any level from the moments and are the place to test another closure. Related pages: `J2.2` (MSMPR crystalliser, steady population balance; planned), `J2.6` (Smoluchowski coagulation, closed forms),
-# `J2.7` (drop breakage and coalescence by fixed pivots) and `J5.6` (the Smith-Ewart equations for emulsion polymerisation, a batch moment problem).
+# `model.FVBalance(case, cells_per_unit, par, rho_max=...)` builds the constant operator for a growth law $G(\rho) > 0$ and a constant flux of nuclei of one size at the lower end of the domain. For another growth law replace both `growth` and `nucleation_value`; the second must return the nucleation flux divided by $G(1)$.
+# Set `rho_max` well beyond the largest size reached: what passes it is lost without a warning. Read the moments with `moment`.
+#
+# To test another closure in the closed system of case D, replace `closed_form.mm1_l2`, call `solve_closed(taus, level=2)` and compare the first moment with `m_D(1, taus)`. `solve_closed` has levels 2 and 3 only.
+# `closed_form.gamma_params`, `k_n` and `a13` evaluate the Laguerre closures from given moments. For $\mu_{-1}$ they need $\lambda > 1$, that is $\mu_2 < 2\mu_1^2/\mu_0$, and they do not test it: below that the result is negative. For a narrow size distribution (large $\lambda$) round-off spoils the higher levels, so compare successive levels.
+#
+# Related pages: `J2.2` (MSMPR crystalliser, steady population balance; planned), `J2.6` (Smoluchowski coagulation, closed forms),
+# `J2.7` (drop breakage and coalescence by fixed pivots) and `J5.6` (the Smith-Ewart equations for emulsion polymerisation, a batch moment problem). `J2.12` solves a balance on a size axis with high-resolution schemes, the closest page for another growth law.
 #
 # ## References
 #
