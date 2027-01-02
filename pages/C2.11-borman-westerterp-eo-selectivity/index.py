@@ -1542,7 +1542,8 @@ say("- **Models I and II.** They need no factor: as printed they give <<sI:.1f>>
 #   oxide formed, and r2, the CO2 formed, both in mol/(kg s); `P` holds the pressures in bar with
 #   the species [E, O, C, EO, W] on its last axis, so ethene is `P[..., 0]`, and `par` is what you
 #   give the reactor as its first argument. Multiply r2 by `F` in your function; otherwise the `F`
-#   of the reactor does nothing. The reactor does not check your function: rates in other units, or
+#   of the reactor does nothing. `F_fig6` is for model III only: with another rate law leave `F` at
+#   its default of 1, unless you have a factor of your own. The reactor does not check your function: rates in other units, or
 #   r2 as ethene burnt instead of CO2 formed, give a result without an error. The constants of model II from `table6_params` alone
 #   would go into the model III law without an error, and the helpers `denominator`, `rate`,
 #   `apparent_activation`, `orders`, `dln_ratio_dP` and `dsigma_dT` are for model III only.

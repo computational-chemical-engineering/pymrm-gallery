@@ -5266,8 +5266,9 @@ models:
       chain is intact (over all fits, the sum of squares of the printed constants
       departs from the printed phi_min by a relative
       0.0253 <!-- claim: R1_max_abs_ratio_minus_1_all30 --> at most, once two
-      misprinted concentrations are corrected). At the standard H2S concentration
-      (0.02 kmol/m3) eqs 3/7 follow the measured temperature effect; at the
+      misprinted concentrations and the operator misprinted in eq 10 are
+      corrected). At the standard feed (C_DBT 0.032, C_H2 0.19 to 0.20, C_H2S
+      0.02 kmol/m3) eqs 3/7 follow the measured temperature effect; at the
       highest H2S they give 3.21 <!-- claim: R3_S37_over_Smeas_top_548 -->,
       3.06 <!-- claim: R3_S37_over_Smeas_top_573 --> and
       2.56 <!-- claim: R3_S37_over_Smeas_top_598 --> times the measured

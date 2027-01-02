@@ -7,8 +7,9 @@ doi:10.1002/aic.690270419.
 (eqs 3 and 7) overstate the selectivity, hydrogenation over hydrogenolysis, at high H2S: at the
 highest H2S concentration tested (about 0.07 kmol/m3) they give 2.6 <!-- claim: R3_S37_over_Smeas_top_598 --> (598 K) to 3.2 <!-- claim: R3_S37_over_Smeas_top_548 --> (548 K)
 times the measured value.** With the paper's eq 5 for hydrogenolysis the factor is 1.29 <!-- claim: R3_S57_over_Smeas_top_598 --> to
-1.45 <!-- claim: R3_S57_over_Smeas_top_548 -->. At 0.02 kmol/m3 H2S the equations follow the measured temperature effect to within 9 % <!-- claim: R4_S37_step_548_573_below_meas -->
-over each step of 25 K. The selectivity still rises between the two highest H2S
+1.45 <!-- claim: R3_S57_over_Smeas_top_548 -->. At the standard feed (0.02 kmol/m3 H2S, 0.032 DBT, 0.19 to 0.20 H2) eqs 3 and 7 follow
+the measured temperature effect on the selectivity to within 9 % <!-- claim: R4_S37_step_548_573_below_meas -->
+over each step of 25 K; over all feeds near 0.02 kmol/m3 H2S the largest deviation is 15 % <!-- claim: R4_S37_step_gap_max_feeds -->. The selectivity still rises between the two highest H2S
 concentrations; the data neither show nor exclude the constant maximum that the paper reads
 from its Figure 9. The page rebuilds the fits from the printed rates.
 
@@ -29,7 +30,7 @@ chain from the printed data to the conclusion, without digitising anything:
   (0.039 <!-- claim: R1_printed_over_marg_min --> to
   1.18 <!-- claim: R1_printed_over_marg_max --> times the marginal ones); the page prints its
   own;
-- at the standard H2S concentration (0.02 kmol/m3) eqs 3/7 follow the temperature effect:
+- at the standard feed (C_DBT 0.032, C_H2 0.19 to 0.20, C_H2S 0.02 kmol/m3) eqs 3/7 follow the temperature effect:
   S(548)/S(598) is 2.737 <!-- claim: R4_Smeas_548_over_598 --> measured against
   2.665 <!-- claim: R4_S37_548_over_598 --> from eqs 3/7 and
   2.580 <!-- claim: R4_Ssummary_548_over_598 --> from the Summary
@@ -75,15 +76,23 @@ chain from the printed data to the conclusion, without digitising anything:
   highest H2S;
 - Figure 10 is drawn at an H2 concentration the data never reach and extends beyond them in
   temperature and H2S; its corner lies outside the data in every stated coordinate; its label "63.4", read as S at the corner, needs C_DBT =
-  0.00184 <!-- claim: R6_fig10_cd_for_63p4 -->, and the Summary's printed digits alone allow
+  0.00184 <!-- claim: R6_fig10_cd_for_63p4 -->, and the Summary's printed digits alone allow S from
   28.1 <!-- claim: R6_fig10_corner_round_min --> to
-  108.7 <!-- claim: R6_fig10_corner_round_max --> at its corner.
+  108.7 <!-- claim: R6_fig10_corner_round_max --> at its corner (C_DBT 0.032).
 
 The data fit eqs 5 and 6 better than eq 3 with the same number of constants, as the paper notes
 for eq 5; which of the two forms, and which adsorption mechanism, is right is not decided here.
 
 ## Corrections
 
+- 2027-01-02: "to within 9 %" at 0.02 kmol/m3 H2S stood without its feed. It holds at the
+  standard C_DBT and C_H2; at C_DBT 0.008 the deviation over a step is 15 % <!-- claim: R4_S37_step_gap_max_feeds -->.
+- 2027-01-02: the finding said that the fits are intact once two concentrations of Table 4 are
+  corrected. The three fits of eq 10 also need "1 +" for the printed "1 x".
+- 2027-01-02: the Reuse section advised eq 5 with eq 7 without a range, and a comparison with
+  Tables 2-4 without saying that the CSV file keeps the two misprinted concentrations of Table 4.
+- 2027-01-02: `PlugFlowCheck` with another network returned numbers after the hydrogen had run
+  out; it now raises an error. `PlugFlowCheckEq5` ignored `hds=False` and `power3`.
 - 2027-01-02: the Reuse section called `C2.1` "parity and refit of a fitted kinetics". Nothing is
   fitted on `C2.1`.
 - 2026-11-29: the page attached the selectivity ratio 1.201 <!-- claim: R4_Ediff_only_548_over_598 --> to the quoted intrinsic gap "by 1.1 x 10^7 J/kg mol". It belongs to the Summary's difference of its two intrinsic energies,
@@ -98,8 +107,8 @@ for eq 5; which of the two forms, and which adsorption mechanism, is right is no
   H2S; curves with and without a maximum both fit the H2S series at 573 and 598 K, so the data
   neither show nor exclude one.
 - 2026-12-23: stated without a condition that eqs 3/7 reproduce the temperature effect on the
-  selectivity. That holds at the standard H2S concentration, 0.02 kmol/m3; at the two highest
-  H2S levels they overstate it.
+  selectivity. That holds at the standard feed (C_DBT 0.032, C_H2 0.19 to 0.20, C_H2S
+  0.02 kmol/m3); at the two highest H2S levels they overstate it.
 - 2026-12-23: called `PlugFlowCheck` a reusable march for any two-route kinetics. It marches
   eqs 3 and 7 with the DBT stoichiometry only, for a feed with more H2 than the conversion uses.
 - 2026-12-23: stated that the paper prints its full rate data set and fits ten rate equations.
