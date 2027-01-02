@@ -163,7 +163,8 @@ def tau_max_phase(N, S, cap=TAU_CAP, rtol=1e-9, expo=np.exp, cool=1.0, order=1.0
     N, S : float
         Cooling and adiabatic groups.
     cap : float, optional
-        Stop at ``tau = cap`` and return ``cap`` (deep in the runaway region).
+        Stop at ``tau = cap`` and return ``cap`` (deep in the runaway region). The
+        hot spot stays below ``S``, so a ``cap`` above ``S`` never acts.
     rtol : float, optional
         Relative tolerance of the quadrature.
     expo, cool, order : optional
@@ -415,7 +416,9 @@ def s_crit_tangency(N, S_lo, S_hi, tm=tau_max_phase, h=H_TAN, u_guess=None, xtol
         widened by a factor 2 up to 12 times each way), or when the tangency
         search itself fails at a trial ``S``: it brackets the hot spot between
         ``tau_m = 1.7`` and ``0.7`` and finds no envelope below ``S`` of about
-        1.8. The message names the range of ``S`` searched.
+        1.8. Each widening halves ``S_lo`` as well, so a bracket that lies far
+        below the root ends in this error: choose ``S_hi`` above the root. The
+        message names the range of ``S`` searched.
     """
     def u_t(S):
         def tan_h(hh):
@@ -434,8 +437,8 @@ def s_crit_tangency(N, S_lo, S_hi, tm=tau_max_phase, h=H_TAN, u_guess=None, xtol
             raise ValueError(
                 f"s_crit_tangency: the tangency search failed at S = {np.exp(lnS):g} "
                 f"while searching S = {S_lo:g} to {S_hi:g} (widened up to a factor "
-                f"{2.0 ** 12:g} each way) for N = {N:g}; it needs S above about 1.8 "
-                f"({err})") from err
+                f"{2.0 ** 12:g} each way) for N = {N:g}; it needs S above about 1.8; "
+                f"if the root lies above S_hi, give a larger S_hi ({err})") from err
 
     try:
         return _root_in_log_s(f, S_lo, S_hi, xtol=xtol)

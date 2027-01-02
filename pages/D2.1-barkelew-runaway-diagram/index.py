@@ -28,7 +28,7 @@
 #
 # A cooled tubular reactor runs away when the heat it makes outruns the heat the
 # wall can take. For plug flow with constant properties, gas and catalyst at the same
-# temperature, one irreversible first-order reaction, a feed at the constant wall
+# temperature and partial pressure, one irreversible first-order reaction, a feed at the constant wall
 # temperature and a rate that rises exponentially with temperature, the balances
 # contain only two dimensionless groups, $N$ (cooling) and $S$ (adiabatic temperature
 # rise). **Under these conditions one chart holds the runaway boundary of every tube
@@ -819,9 +819,10 @@ print(CMP[CMP.Tw.isin([600., 625., 650., 675., 700.])].to_string(
 #
 # Section 5 compares the chart with their first criterion. Their Fig. 8 draws more:
 # both criteria that keep the true rate law, each with its explicit lower and upper
-# limit, with Barkelew's marks among them. The second criterion calls a tube critical
+# limit and their mean, with Barkelew's marks among them. The second criterion calls a tube critical
 # when the trajectory in the $p$-$T$ plane touches their curve $p_s$ (Eq. 18), the
-# simplified locus of the inflexion points before the hot spot; the first calls it
+# simplified locus of the inflexion points, before the hot spot, of the temperature along
+# the tube; the first calls it
 # critical when the hot spot reaches $T_M$. The explicit limits of the first criterion,
 # for a feed at the wall temperature, are their Eq. 29 (lower) and Eq. 28 (upper). The
 # chart is set against all four below, at the same wall temperatures and in critical
@@ -861,10 +862,12 @@ print("Barkelew's critical p0 against each reference, in % (positive: the chart 
 # second criterion, in the simplified form that the paper uses, it differs by -2 % to
 # +22 %: at the high wall temperatures the chart allows a higher inlet pressure than
 # that criterion does. That sign holds for the simplified locus; with the full locus of
-# the inflexion points, which [`D2.2`](../D2.2-van-welsenaere-froment-runaway/)
-# computes, the second criterion lies above the first. Against the explicit lower
-# limit of the first criterion, which their Example 1 calls *"entirely safe"* (p. 1512),
-# the chart allows 11 to 53 % more.
+# the inflexion points of the temperature along the tube, which
+# [`D2.2`](../D2.2-van-welsenaere-froment-runaway/) computes for the same wall
+# temperatures, the second criterion lies above the first and above the chart. Against the
+# explicit lower limit of the first criterion the chart allows 11 to 53 % more. That limit
+# lies below the first criterion by construction. Their Example 1, at a wall temperature of
+# 625 K, calls it *"entirely safe"* (p. 1512).
 
 # %% [markdown]
 # #### The two approximations, separated
@@ -2045,7 +2048,7 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # ## Reuse
 #
 # The diagram holds for one first-order reaction in plug flow, with gas and catalyst at
-# the same temperature, the feed at the wall temperature, a rate that rises
+# the same temperature and partial pressure, the feed at the wall temperature, a rate that rises
 # exponentially with temperature, and a tube long enough to contain the hot spot. For
 # such a tube compute $N = C/(A k_w)$ and
 # $S = a(\Delta T)_{ad}/T_w^2$ (`n_group`, `s_group` in `model.py`) and read the
@@ -2057,7 +2060,9 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # conversion first gets an inflexion before the hot spot. That is a later point than
 # the tangency: for a first-order reaction with the exponential rate law it allows an
 # $S$ that is 44 % higher at $S = 4$ and 7 % higher at $S = 16$, at the $N$ of the
-# tangency. Use their curves for the trend, and do not mix them with this chart.
+# tangency. Do not mix their curves with this chart: the definitions
+# differ, and the two critical $S$ also shift by different amounts with the feed
+# temperature.
 #
 # Three ways to extend it:
 #
@@ -2081,7 +2086,9 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 #   in the last cells, and solve again on 1.1 to 1.3 times that position. This works at
 #   the tangency and at higher $N/S$ (tried for $S = 3$, 16 and 200, against the
 #   quadrature). In the runaway region, with $N/S$ below the critical value, Newton can
-#   fail before the hot spot is found; use the quadrature there. For lower
+#   fail before the hot spot is found; use the quadrature there, with `cap` larger than
+#   $S$: `tau_max_phase` stops at $\tau = 20$ by default and returns 20 when the hot spot
+#   is higher. For lower
 #   orders at small $S$ the reactant can run out at the hot spot itself; use the
 #   quadrature there.
 # - **Keep the true Arrhenius factor.** Replace $\mathrm{e}^{\tau}$ by
@@ -2102,13 +2109,14 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 #
 # For the explicit closed-form criteria in dimensional variables, and the full
 # comparison of their two criteria over the operating plane, see
-# [`D2.2`](../D2.2-van-welsenaere-froment-runaway/). This page and that one are
+# [`D2.2`](../D2.2-van-welsenaere-froment-runaway/). This page and that one
 # answer the same question. From 600 to 700 K the critical inlet partial pressure of
 # the chart differs from their first criterion, taken by integration, by -2.4 % to
 # +4.1 %. It differs from their second criterion, in the simplified form the paper uses,
-# by -2 % to +22 %; with the full locus of the inflexion points, which `D2.2` computes,
-# that criterion lies above the first. It is 11 to 53 % above the explicit lower limit of
-# the first criterion, which their Example 1 calls entirely safe. Only against the first
+# by -2 % to +22 %; with the full locus of the inflexion points of the
+# temperature along the tube, which `D2.2` computes, that criterion lies above the first
+# and above the chart. The chart is 11 to 53 % above the explicit lower limit of the first
+# criterion, which their Example 1, at 625 K, calls entirely safe. Only against the first
 # criterion do the two pages agree to 4.1 %.
 
 # %%

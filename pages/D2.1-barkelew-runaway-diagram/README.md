@@ -2,7 +2,7 @@
 
 A cooled tubular reactor runs away when the heat it makes outruns the heat the
 wall can take. For plug flow with constant properties, gas and catalyst at the same
-temperature, one irreversible first-order reaction, a feed at the constant wall
+temperature and partial pressure, one irreversible first-order reaction, a feed at the constant wall
 temperature and a rate that rises exponentially with temperature, the balances
 contain only two dimensionless groups, *N* (cooling) and *S* (adiabatic temperature
 rise). **Under these conditions one chart holds the runaway boundary of every tube
@@ -97,18 +97,21 @@ is more conservative below and less above. At 625 K the criterion-1
 back-integration reproduces their printed 0.01651 atm to within its rounding,
 **below 0.0303 <!-- claim: p0_crit_vwf_vs_printed_pct --> %**.
 
-**The chart against the paper's other references.** Their Fig. 8 draws two criteria
-and the explicit limits of the first. Against their second criterion, integrated in the
+**The chart against the paper's other references.** Their Fig. 8 draws,
+for both criteria, the critical value by integration, a lower and an upper limit and
+the mean of the two. Against their second criterion, integrated in the
 simplified form of their Eq. 18 that the paper uses, the critical inlet pressure of
 the chart differs by -2.1 <!-- claim: chart_vs_crit2_min_dev_pct --> % to
 +22.2 <!-- claim: chart_vs_crit2_max_dev_pct --> % over T_w = 600–700 K; with the full
-locus of the inflexion points, which `D2.2` computes, that criterion lies above the
-first. Against the explicit lower limit of the first criterion (their Eq. 29), which
-their Example 1 calls "entirely safe" (p. 1512), the chart allows
+locus of the inflexion points of the temperature along the tube, which `D2.2` computes
+for the same wall temperatures, that criterion lies above the first and above the chart.
+Against the explicit lower limit of the first criterion (their Eq. 29) the chart allows
 +11.0 <!-- claim: chart_vs_lower_limit_min_pct --> % to
-+53.3 <!-- claim: chart_vs_lower_limit_max_pct --> % more. Their sentence "Barkelew's
++53.3 <!-- claim: chart_vs_lower_limit_max_pct --> % more. That limit lies below the
+first criterion by construction. Their Example 1, at a wall temperature of 625 K, calls
+it "entirely safe" (p. 1512). Their sentence "Barkelew's
 predictions agree extremely well with these based upon the present methods" (p. 1512)
-covers both criteria; the chart is within 4.1 <!-- claim: barkelew_vs_vwf_worst_dev_pct --> %
+covers both criteria, their limits and the means; the chart is within 4.1 <!-- claim: barkelew_vs_vwf_worst_dev_pct --> %
 of the first and up to 22.2 <!-- claim: chart_vs_crit2_max_dev_pct --> % above the second in its
 simplified form.
 
@@ -141,9 +144,9 @@ below 0.05 <!-- claim: tube_richardson_vs_march_K --> K from it.
 
 **Morbidelli and Varma's critical curves are another event.** They call a tube
 critical when the temperature against conversion first gets an inflexion before the hot
-spot (their p. 707), a later point than the tangency. The page reproduces their two
-printed critical values, 14.31 <!-- claim: mv_fig4_critical_S --> (Fig. 4) and
-12.49 <!-- claim: mv_fig5_critical_S --> (Fig. 5), on p. 710, to within the rounding
+spot (their p. 707), a later point than the tangency. The page reproduces two of
+the critical values that they print, 14.31 <!-- claim: mv_fig4_critical_S --> (Fig. 4) and
+12.49 <!-- claim: mv_fig5_critical_S --> (Fig. 5), both on p. 710, to within the rounding
 of their last digit. At the *N* of the tangency their critical *S* is
 44 <!-- claim: mv_excess_S4_pct --> % higher at S = 4 and
 7 <!-- claim: mv_excess_S16_pct --> % higher at S = 16 (first order, exponential rate
@@ -264,10 +267,11 @@ the chart differs from their first criterion, taken by integration, by
 criterion, in the simplified form the paper uses, by
 -2.1 <!-- claim: chart_vs_crit2_min_dev_pct --> % to
 +22.2 <!-- claim: chart_vs_crit2_max_dev_pct --> %; with the full locus of the
-inflexion points, which `D2.2` computes, that criterion lies above the first. It is
+inflexion points of the temperature along the tube, which `D2.2` computes, that criterion
+lies above the first and above the chart. The chart is
 11.0 <!-- claim: chart_vs_lower_limit_min_pct --> % to
 53.3 <!-- claim: chart_vs_lower_limit_max_pct --> % above the explicit lower limit of the
-first criterion, which their Example 1 calls entirely safe.
+first criterion, which their Example 1, at 625 K, calls entirely safe.
 
 ## Corrections
 
@@ -285,11 +289,11 @@ first criterion, which their Example 1 calls entirely safe.
 - 2027-01-02: stated that "one chart holds the runaway boundary of every tube" for
   "one irreversible first-order reaction, a feed at the constant wall temperature and a
   rate that rises exponentially with temperature". The paper's model also has gas and
-  catalyst at the same temperature, and the chart holds for a tube long enough to
+  catalyst at the same temperature and partial pressure, and the chart holds for a tube long enough to
   contain the hot spot.
 - 2027-01-02: offered Morbidelli and Varma's curves as "critical curves for other feed
-  temperatures" beside this chart. Their definition of runaway is an inflexion before the
-  hot spot, a later point than the tangency: at the *N* of the tangency their critical
+  temperatures" beside this chart. The definition of runaway that they use is an inflexion of
+  the temperature against conversion before the hot spot, a later point than the tangency: at the *N* of the tangency their critical
   *S* is 44 <!-- claim: mv_excess_S4_pct --> % higher at S = 4 and
   7 <!-- claim: mv_excess_S16_pct --> % higher at S = 16.
 - 2026-12-23: stated that the exponential rate law is wrong in the unsafe direction.

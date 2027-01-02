@@ -25,7 +25,7 @@ validation:
   - the ordering claim of Section 5, that tau_m/S = 1/S lies right of the tangency, over 13 values of S
   - Barkelew's critical inlet partial pressure against the criterion-1 back-integration with the true rate law, 600-700 K, split into a rate-law part and a criterion part (the product is exact, the split holds for that order of the two steps)
   - the same critical pressure against the second criterion, integrated in the simplified form of their Eq. 18, and against the explicit lower and upper limits of the first criterion (their Eqs. 29 and 28), 600-700 K
-  - Morbidelli and Varma's critical S from their definition of runaway, against the two values they print (their p. 710), and its excess over the tangency at the same N
+  - Morbidelli and Varma's critical S from their definition of runaway, against two values they print (their p. 710), and its excess over the tangency at the same N
   - the critical N/S read at tau_m = 1.275 for every S against the tangency, at 25 values of S from 3 to 200
   - the pymrm reduced tube against an adaptive phase-plane quadrature that transcribes the reduced model separately, with the observed order of convergence
   - the pymrm dimensional tube against the marched profiles of their Fig. 3, refined to 16000 cells with a Richardson estimate
@@ -71,7 +71,7 @@ caveats: >
   definition of his dimensionless temperature is not written out in Section 5; it
   is printed in Froment (1967, Ind. Engng Chem. 59(2) 18, p. 19), reference 3 of
   that paper. The chart holds for one first-order reaction in plug flow, with gas and
-  catalyst at the same temperature, the feed at the wall temperature, the exponential
+  catalyst at the same temperature and partial pressure, the feed at the wall temperature, the exponential
   rate law and a tube long enough to contain the hot spot; other orders, other feed
   temperatures and the Arrhenius law move the boundary. No figure was digitised
   into the committed data. Four
