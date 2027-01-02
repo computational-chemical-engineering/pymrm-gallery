@@ -422,7 +422,7 @@
     "series_used": {
       "kind": "exact",
       "value": 11,
-      "note": "of 26 measured series, DIGITISED: a digitised marker below and one above 1025 Pa/m"
+      "note": "of 26 measured series, DIGITISED: a visible marker below and one above 1025 Pa/m"
     },
     "g4a_021_ratio": {
       "kind": "value",
