@@ -35,8 +35,8 @@
 # a film-drainage coalescence efficiency for drops in locally isotropic turbulence, with four
 # fitted constants. The exponent $-6/5$ is that of the classical
 # $d_{32}/D \propto We^{-0.6}$. The page solves the steady population balance of the
-# continuous-flow vessel, and compares the exponent in the model, in its printed curves and in
-# the data.
+# continuous-flow vessel, and compares the exponent in the model, in the printed curves of
+# Fig. 3 and in the data of Fig. 3.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -126,7 +126,9 @@ def say(text, **v):
 # The paper's own points in Fig. 5 are not used either. It draws the data at $\phi$ = 0.10 again,
 # but the two at 280 and 310 rpm read about 0.02 mm lower than in Fig. 3, so that a slope
 # through its five points is steeper and does not exclude $-6/5$. The caption of Fig. 2 (0.255 mm at
-# 310 rpm) agrees with Fig. 3.
+# 310 rpm) agrees with Fig. 3. The model line of Fig. 5 is not used either. Its exponent is about
+# $-1.4$ when the power input is taken proportional to $N^{\ast 3}$, and at 310 rpm it reads about
+# 0.23 mm, where the caption of Fig. 2 gives a calculated 0.250 mm.
 
 # %% [markdown]
 # ## The published model
@@ -193,7 +195,7 @@ def say(text, **v):
 # - **A5 feed** Gaussian in volume (eq. 32), mean diameter 1 mm, standard deviation 0.1 of the
 #   mean volume; material under A2; R3 and R5 give its band.
 # - **A6 grid** pivots $x_k = x_1 2^{k/q}$, $x_1 = 10^{-8}$ cm$^3$ (27 µm), 17 doublings (to
-#   1.36 mm; a feed above the last pivot enters at that pivot).
+#   1.36 mm; of a feed above the last pivot only the small end enters, most of it at that pivot).
 # - **A7** the daughter distribution normalised on $[0, v']$ instead of the printed 2.4.
 
 # %%
@@ -253,7 +255,7 @@ class Cfg:
     march_inc: float = 1e-3   # the paper's stop rule of the marching iteration (p. 1293): relative change per increment
     theta_unit: float = 1.0   # theta = theta_min times this (60: reading A, theta in s)
     fig1: object = field(default_factory=lambda: FIG1)
-    feeds: tuple = (0.06, 0.2)   # feed mean diameters (cm) of the feed band, beside d0; above the last pivot: at that pivot
+    feeds: tuple = (0.06, 0.2)   # feed mean diameters (cm) of the feed band, beside d0; above the last pivot: mostly at that pivot
     reuse_vol: float = 2.0    # vessel volume of the reuse check over V_T
     reuse_c3: float = 1.0     # factor on the C3 of the reuse check
 
@@ -1368,7 +1370,11 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # ## Reuse
 #
 # - The kernels are functions of $S$, $X$, $N^{\ast}$, $\phi$ and a `Params` object; another
-#   system changes $S$ and $X$ (and the vessel's $D$, $V_T$, $\theta$). Give $\theta$ in minutes;
+#   system changes $S$ and $X$ (and the vessel's $D$, $V_T$, $\theta$). The constants $C_1$ to $C_4$ were
+#   fitted to one liquid pair at a holdup of 0.05, and the model was compared with data of that
+#   pair at 190 to 310 rpm and holdups up to 0.15. The paper asks for tests with other
+#   properties and operating conditions (p. 1295). A result for another system is an
+#   extrapolation. Give $\theta$ in minutes;
 #   the frequencies that come out are per minute. To work in seconds, divide $C_1$ and $C_3$
 #   by 60 and give $\theta$ in seconds.
 # - $C_3$ belongs to the paper's 12 l vessel with its 10 cm impeller. For a vessel of the same
@@ -1378,11 +1384,14 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 #   proportions the rule does not hold: the kernels take the dissipation as a fixed number times
 #   $N^{\ast 3}D^2$ (p. 1291), so they do not see that the same impeller spreads its power over
 #   more liquid. This follows from the equations and is not a tested scale-up rule.
-# - Choose `octaves` so that the last pivot lies above the feed drops: a feed above it is put
-#   at the last pivot without a warning.
+# - Choose `octaves` so that the last pivot lies above the feed drops and also above the largest
+#   drops that coalescence forms: pairs whose volume passes the last pivot do not coalesce in the
+#   code. There is no warning, so repeat the run with a few more octaves; $d_{32}$ must not
+#   change. Of a feed above the last pivot only the small end of its Gaussian enters, rescaled to
+#   the full flow.
 # - `SteadyPBE` takes any $q$; the fixed pivot converges at second order here, so two grids
-#   and one Richardson step give values to about the fifth digit.
-# - Related pages: `J2.1` (the general population balance), `J2.2` (MSMPR crystalliser),
+#   ($q$ = 4 and 8, or finer) and one Richardson step give values to about the fifth digit.
+# - Related pages: `J2.1` (the general population balance),
 #   `J2.4` (the fixed pivot), `J2.5` (QMOM), `J2.6` (Smoluchowski aggregation kinetics),
 #   `J2.8` and `J2.9` (other kernels).
 
