@@ -175,7 +175,7 @@ nothing in the validation depends on the choice.
 - **Oxygen decays to zero in the unaerated cells.** A Newton bound at zero takes more iterations,
   and on a fine grid the iteration can stop on that bound. A guard bound just below zero,
   `bounds=(-1e-3, None)`, converges, if the rates are smooth through zero. With rates
-  clipped at zero it does not.
+  clipped at zero it often does not converge, or takes many more iterations.
 - **The PDF text layer is unusable** for this paper's tables: 1/Y_H comes out as
   `I / r~` and (4.57-Y_A)/Y_A as `4 . 5 7 - Y4 / Y,~`. Journal pages 506, 507 and
   513 were rendered at 600 dpi and read as images.
