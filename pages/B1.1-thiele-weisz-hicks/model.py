@@ -107,7 +107,7 @@ class Pellet:
         self.numjac = NumJac(self.shape)
 
     def eta_from(self, y, phi):
-        """Effectiveness factor ``(nu + 1)/phi^2 dy/du`` at the surface.
+        """Effectiveness factor ``(nu + 1)/phi^2 dy/du`` at the surface, for ``R(1) = 1``.
 
         Parameters
         ----------
@@ -157,13 +157,15 @@ class Pellet:
         phi : float
             Thiele modulus.
         rate : callable
-            Pointwise dimensionless rate ``R(y)``.
+            Pointwise dimensionless rate ``R(y)``, 1 at ``y = 1``.
         y_init : numpy.ndarray, optional
             Initial guess (default: the uniform pellet, ``y = 1``). Where
-            several steady states exist, the guess decides which one is found.
+            several steady states exist, the guess decides which one is found,
+            and above the upper fold of :func:`wh_rate` the default often fails.
         **newton_kwargs
             Options for :func:`pymrm.newton` (default ``maxfev=60``,
-            ``tol=1e-11``).
+            ``tol=1e-11``). A rate with a pole below ``y = 0``, such as
+            Michaelis-Menten, needs ``bounds=(0.0, np.inf)``.
 
         Returns
         -------
@@ -189,8 +191,10 @@ def wh_rate(beta, gamma):
     """Dimensionless Weisz-Hicks rate with the Prater relation folded in.
 
     ``R(y) = y exp[gamma beta (1 - y) / (1 + beta (1 - y))]``. It is smooth and
-    first order through ``y = 0``, so a Newton iterate that overshoots below
-    zero is pulled back (pitfalls P9); it needs no clipping and no bound.
+    first order through ``y = 0`` (pitfalls P9), so it needs no clipping and no
+    bound. Newton at a fixed Thiele modulus still needs a close guess: above the
+    upper fold the guess ``y = 1`` often fails. Start from a nearby point of
+    :func:`trace_branch` and check ``result.success``.
 
     Parameters
     ----------

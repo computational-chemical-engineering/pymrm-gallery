@@ -5,7 +5,8 @@ it would have at surface conditions throughout; in an isothermal pellet with
 first-order kinetics it never exceeds 1. When the reaction heats the pellet
 strongly, eta can pass 100, and the same pellet can have three steady states: cold, ignited, and an
 unstable one between them. For a sphere without film resistance and with an
-activation energy of 20 R T_s, the three states exist for Thiele moduli from
+activation energy of 20 R T_s, the three states exist for Thiele moduli
+R sqrt(k/D_eff) (radius R, rate constant k at the surface temperature) from
 0.297 <!-- claim: phi_fold_lower --> to 0.572 <!-- claim: phi_fold_upper --> at
 a Prater number (largest relative temperature rise) beta = 0.6, and eta reaches
 151 <!-- claim: eta_max_beta08 --> at beta = 0.8. Such beta are of the
@@ -90,3 +91,9 @@ effectiveness-factor data exists elsewhere and would make a good companion page.
   numbers (`B1.6`); solving it as a second field with its own film condition covers that.
 - 2026-12-22: stated that at phi = 100 the error grows "because the surface layer is
   thinner than a cell"; at n_r = 200 the layer, 1/phi, is two cells thick.
+- 2027-01-02: advised under "Reuse", for other kinetics, to "keep the rate smooth and first
+  order through zero". That is not enough: a Michaelis-Menten rate meets it and has a pole
+  below zero, and Newton can then converge to negative concentrations and report success.
+  Give `bounds=(0.0, np.inf)`. The rate must also be 1 at the surface for `eta_from`.
+- 2027-01-02: listed `D1.4` as a fixed bed with resolved pellets; that page uses the
+  isothermal closed form of eta in the bed.

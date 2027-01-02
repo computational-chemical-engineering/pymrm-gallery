@@ -3080,8 +3080,8 @@ models:
     description: >
       The effectiveness factor from Thiele's isothermal pellet to Weisz and Hicks'
       non-isothermal one. With a heat release near the upper limit that Weisz and
-      Hicks estimate, eta exceeds 100 and three steady states coexist at one Thiele
-      modulus; at the heat release estimated for gel-type oxide catalysts at 600 K,
+      Hicks estimate and an activation energy of 20 R T_s, eta exceeds 100 and three
+      steady states coexist at one Thiele modulus; at the heat release estimated for gel-type oxide catalysts at 600 K,
       eta stays at or below 1.
     section: B
     status: published
