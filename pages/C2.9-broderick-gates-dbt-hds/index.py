@@ -1772,7 +1772,7 @@ say("- **Rates.** The paper offers its equations for preliminary estimates (p. 6
     "It found at least 0.02 kmol/m3 H2S necessary to stabilise the catalyst (p. 665). The two lowest-H2S "
     "rows of each table (0.0013 to 0.0015 and 0.0115 to 0.0118 kmol/m3) lie well below that. They were "
     "measured with periodic activity checks at the standard conditions (p. 665). The rate equations do not "
-    "describe a loss of activity. The tables vary one concentration at a time: where two of them differ from the "
+    "describe a loss of activity: below 0.02 kmol/m3 H2S the rate can fall with time on stream (Figure 1 shows this for a feed without H2S). The tables vary one concentration at a time: where two of them differ from the "
     "standard values the paper prints no rate (the full set of data is in Broderick's thesis, "
     "p. 665), and the equations can differ much (at 573 K, C_DBT <<c1>>, C_H2 <<c2>> and C_H2S "
     "<<c3>> kmol/m3, eq 5 gives <<k:.2f>> times the hydrogenolysis rate of eq 3). Do not use "

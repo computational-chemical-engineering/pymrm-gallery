@@ -705,8 +705,8 @@ print("   on the discretisation through the rate integrals, little against the l
 print("\n   Substituting 20/7 and 32/7 closes the same lane to below 1e-8 at every grid")
 print(f"   (here {study_max(RS_EXACT, 'COD'):.0e}), with nothing else changed anywhere.")
 print("   In practice the printed rounding mis-states the oxygen requirement by")
-print(f"   {100 * leak150 / otr150:.3f} %: irrelevant for design. The leak is the rounding alone, and it goes")
-print("   with the exact fractions. That is strong evidence that no single coefficient in the COD balance was misread.")
+print(f"   {100 * leak150 / otr150:.3f} %: irrelevant for design. The leak comes from the rounding")
+print("   alone: with the exact fractions it is gone. That is strong evidence that no single coefficient in the COD balance was misread.")
 
 
 def zg_study(nu_m=None, n=150, **kw):

@@ -1002,7 +1002,7 @@ RUNTIME = dict(contract=T_CONTRACT, results=T_RESULTS, validation=T_VALID, break
 # - **Varying conditions:** `March(..., Z=..., Y=...)` takes your own histories, and `law_history` gives the law under the
 #   same ones. $Z$ and $Y$ are ratios to the values at $t = 0$, so both start at 1; a march stops with an error
 #   when $Y$ or $Z$ starts at zero. It can also stop when $Y$ rises again later from zero or nearly zero. `law_history`
-#   needs $Z > 0$ at all times (a zero gives a `ZeroDivisionError`). A varying concentration alone needs no march: use `Pellet` at $\tau = \int Y\,dt$ (D2).
+#   needs $Z > 0$ at all times (a zero gives a `ZeroDivisionError`, or only a warning when `Z` returns a NumPy number). A varying concentration alone needs no march: use `Pellet` at $\tau = \int Y\,dt$ (D2).
 # - **Not covered:** the conversion gap at a finite $Sh^{\ast}$ (D1 gives the time), a non-isothermal pellet, a varying $D_e$, gas kinetics other than first order,
 #   check values for temperature histories other than Fig. 7's and the linear family.
 # - Related: `B3.1` (nonporous limit, `Shell`), `B3.2` (grain law [17]), `B3.3`, `B1.1` (effectiveness factor in D5),

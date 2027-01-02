@@ -33,7 +33,7 @@
 # that input: at 542 to 822 Pa/m for the paper's eight packings with air and water (liquid loads 0.007 to 0.035 m/s)
 # and at 627 to 745 Pa/m for its twelve distillation cases; the calculated points that the paper draws near 1000 and
 # 2000 Pa/m do not solve the equations, which reach 1000 Pa/m only on the second solution, at a lower gas load; in 5
-# of the twelve distillation cases the last calculated point below these also lies beyond the fold, by more than the 1 %
+# of the twelve distillation cases the next lower calculated point also lies beyond the fold, by more than the 1 %
 # reading error in gas load, and the page names no cause.**
 # The gas load at the fold is still a fair estimate of the measured load at 1025 Pa/m: within 10 % in 9 of the 11
 # measured series in which the page digitised a marker on either side of 1025 Pa/m (all 7 in distillation, 2 of the 4 in air and
@@ -565,7 +565,7 @@ say("The Gempak 4A series at 0.021 m/s (Fig. 8) is one of them: its highest visi
     bf=BX[4], bp=BX[5], br=B["bx_033_ratio"], bb=np.ceil(100 * B["bx_033_bound"]) / 100,
     f=G4A[4], p=G4A[5], g=B["g4a_021_ratio"], ff=G4A[6], u=B["series_used"], a=B["_series_all"], w=B["c13_within"], n=len(B["_flood"]),
     m=B["g4a_021_load_max"], e=np.floor(100 * (B["g4a_021_bound"] - 1)), e2=np.floor(100 * (G4A[6] / (1.42 * (1025 / 820) ** 0.5) - 1)))
-say("Although the fold lies below the printed range of flooding pressure drops, its gas load is close to the measured one at 1025 Pa/m in most series, though not in the two series above, Gempak 4A at 0.021 m/s and Sulzer BX at 0.33 bar, which are outside the count. In <<w:d>> of <<n:d>> series the two agree "
+say("Although the fold lies below the printed range of flooding pressure drops, its gas load is close to the measured one at 1025 Pa/m in most of the series that pass the rule. Outside the count, Gempak 4A at 0.021 m/s and Sulzer BX at 0.33 bar miss the 10 %, and Gempak 2A at 0.33 bar, whose highest marker lies below 1025 Pa/m, is close to that limit. In <<w:d>> of <<n:d>> series the two agree "
     "within 10 % after interpolation between two markers. Without interpolation the statement is weaker: in <<b:d>> series the fold is within 10 % "
     "of both markers (with the fold loads 1 % higher it would be <<bu:d>>, the margin of the count being <<bm:.2f>> % of a ratio), in <<o:d>> it is within 10 % of neither. The ratio runs from <<lo:.3f>> to <<hi:.3f>>, mean <<m:.3f>>. At 15 and 25 °C the count is <<w15:d>> and "
     "<<w25:d>>. The constants of the model were fitted to the air/water data, so the four air/water series are no independent test; the "
@@ -687,7 +687,7 @@ SPEC = [  # (name, kind, options)
     ("c13_within", "exact", E_(B["_c13_margin"], "of 11 DIGITISED measured series, 20 C")),
     ("c13_within_dist", "exact", E_(B["_c13_margin"], "of 7 DIGITISED distillation series")),
     ("c13_within_air", "exact", E_(B["_c13_margin"], "of 4 DIGITISED air/water series, 20 C")),
-    ("series_used", "exact", dict(note="of 26 measured series, DIGITISED: a visible marker below and one above 1025 Pa/m")),
+    ("series_used", "exact", dict(note="of 26 measured series, DIGITISED: a digitised marker below and one above 1025 Pa/m")),
     ("g4a_021_ratio", "value", V(1e-3)), ("g4a_021_bound", "value", V(1e-3)), ("g4a_021_load_max", "value", V(1e-3)),
     ("bx_033_ratio", "value", V(1e-3)), ("bx_033_bound", "value", V(1e-3)),
     ("c13_both", "exact", E_(B["_c13_both_margin"], "of 11, within 10 % of both markers")), ("c13_neither", "exact", dict(note="of 11, within 10 % of neither marker")),
@@ -808,8 +808,8 @@ _pf = {p: M.study_folds(D, replace(M.C0, PF=p)) for p in (900.0, 1025.0, 1200.0)
 _dF = {p: [100 * abs(_pf[p][q][k][0] / _pf[1025.0][q][k][0] - 1) for q in ("_aw", "_di") for k in _pf[p][q]] for p in (900.0, 1200.0)}
 say("- **State the corrugation angle and the flooding input.** They go in as the last argument of `Bed` and `reflux_fold`, for example "
     "`replace(M.C0, theta=45.0, PF=1025.0)`; without it they are 45° and 1025 Pa/m. Keep 45° for the packings of the paper: its calculated points fit "
-    "<<l0:.1f>>° to <<l1:.1f>>°, Sulzer BX included (R3). The paper takes the angle from the horizontal (p. 651), so 30° to the vertical is `theta=60.0`. The page has no "
-    "packing with a known other angle to test that on. With 60° for the packings of R5 the fold load is <<s0:.2f>> to <<s1:.2f>> times the measured load, and within 10 % in "
+    "<<l0:.1f>>° to <<l1:.1f>>°, Sulzer BX included (R3). For another packing give its own angle, from the horizontal as in the paper (p. 651): 30° to the vertical is `theta=60.0`. "
+    "This is not tested, because the page has no packing with a known other angle. With 60° for the packings of R5 the fold load is <<s0:.2f>> to <<s1:.2f>> times the measured load, and within 10 % in "
     "<<s2:d>> of the <<n:d>> series. The angle moves the fold load strongly (Gempak 2A at 1.63 bar and total reflux: $F_s$ = <<t30:.2f>> at 30°, <<t60:.2f>> at 60°) and the fold "
     "pressure drop weakly. For other systems and packings the paper asks for an input between 900 and 1200 Pa/m (p. 643); in the <<nc:d>> air/water and distillation "
     "cases of this page 900 Pa/m lowers the fold load by <<d0:.1f>> to <<d1:.1f>> % and 1200 Pa/m raises it by <<d2:.1f>> to <<d3:.1f>> %.\n"
