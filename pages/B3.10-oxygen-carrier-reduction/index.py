@@ -256,8 +256,8 @@ _low = min(B["particle_rows"], key=lambda q: q["lowest"])
 NAME = {"Cu": "copper", "Fe": "iron", "Ni": "nickel"}
 say("**Abad et al. (2007) give copper and iron oxygen-carrier amounts for a chemical-looping fuel reactor; they follow from the reaction rates printed in the same paper, "
     "<<k:d>> of <<N:d>> for H₂ or CO alone, at 99.5 % fuel and 30 % carrier conversion.** "
-    "In the paper's reactor model, with the gas in plug flow and no resistance between bubbles and emulsion, 99.9 % fuel takes "
-    "<<c:.1f>> to <<d:.1f>> % more copper or iron carrier. "
+    "In the paper's reactor model, with the gas in plug flow and no resistance between bubbles and emulsion, a fuel conversion of 99.9 % takes "
+    "<<c:.1f>> to <<d:.1f>> % more copper or iron carrier than one of 99.5 %. "
     "In the page's particle model, going from 90 to 250 µm, which the paper found to have no effect (p. 1847), lengthens "
     "the time to half conversion by less than 5 % while the pore tortuosity factor is below about <<g:.1f>>, or <<j:.1f>> with molecular diffusion, "
     "5 % fuel and the rounded oxygen capacity taken unfavourably. "
@@ -647,25 +647,30 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 #   balance (Adánez et al. 2012, Eq. 4), which this page does not treat. The function assumes a fully oxidised feed. If you use Eq. 14 with a tabulated mean, check which conversion the mean belongs
 #   to (`slip_of_mean`).
 # - **The estimate has no bubble-emulsion resistance** and, for copper, extrapolates the kinetics by 150 K. Adánez et
-#   al. (2012, p. 264) put the effect of this exchange resistance on the inventory at a factor of 2 to 10. A
-#   bubbling-bed model such as the one of `E2.1` is the place to add it; `E2.1` treats a first-order reaction on a
-#   catalyst, so the grain orders of this page and the solid conversion have to be put in.
+#   al. (2012, p. 264) write that this exchange resistance can multiply the inventory needed for full conversion by 2
+#   to 10 (citing their ref 200). A bubbling-bed model such as the one of `E2.1` is the place to add it; `E2.1` treats
+#   a first-order reaction on a catalyst, so the grain orders of this page and the solid conversion have to be put in.
 # - **Another carrier:** the tables hold only the paper's three carriers, and a new column is ignored, so call the
 #   functions directly. `a1 = rate_at_unity(react, "Fe", n)` takes a reactivity at 20 % fuel and 30 % solid conversion
 #   for spherical grains (`"Cu"` for plates); `phi = characteristic_reactivity(sphere, dx=...)` takes the solid
 #   conversion of your reactor and raises an error outside the range of its root search (printed below the list); then
 #   call `inventory`. Take the reactivity at the temperature and the total pressure of your reactor: at 20 % fuel the
-#   pressure alone changes it (Table 3).
+#   pressure alone changes it (Table 3); the paper says the same of its kinetic parameters (p. 1844).
 # - **If equilibrium limits the gas conversion,** as on nickel, give `inventory` the equilibrium mole fraction of the
-#   fuel as `ye` (for a pure feed 1 minus the maximum conversion). Without `ye` it also returns an amount above that
-#   maximum, without a message. R4 shows how much the nickel result depends on where the term is used.
+#   fuel as `ye` (for a pure feed 1 minus the maximum conversion). Without `ye` the amount is too small, and the
+#   function also returns one above that maximum, without a message. With `ye` it returns `nan` there. If your test
+#   gas contained product, the measured reactivity holds the term too. Then give `rate_at_unity` its own `ye`: (1
+#   minus the maximum conversion) times the sum of the fuel and product fractions of the test gas. R4 shows how much
+#   the nickel result depends on where the term is used.
 # - **The particle:** `t50(phi2, n, sphere, size)` needs $\phi^2$, the order and the grain shape. `phi2_star(n,
 #   sphere)[2]` is the critical $\phi^2$ of a 250 µm particle against a 90 µm one at an effect of 5 %, and $D_e = R^2
 #   S_0/(\phi^2 C_0)$ follows with R = 125 µm. `size` in `t50` is the number of grid cells, not the particle size; the
-#   particle size enters through $\phi^2 \propto R^2$. 40 cells are enough where `t50` runs. For low orders it stops with
-#   the error `pore gas not converged` at large $\phi^2$: in our trials it ran up to 18 for order 0.5, 30 for order
-#   0.65 and 60 for order 0.8, and stopped at 20, 35 and 70. For diameters $d_1 < d_2$ the size effect is `t50(phi2,
-#   n, sphere, 40) / t50(phi2*(d1/d2)**2, n, sphere, 40) - 1`, with `phi2` that of $d_2$.
+#   particle size enters through $\phi^2 \propto R^2$. 40 cells are enough where `t50` runs. For orders below 1 it
+#   stops with the error `pore gas not converged` at large $\phi^2$: in our trials with 40 cells it ran up to 18 for
+#   order 0.5, 30 for order 0.65 and 60 for order 0.8, and stopped at 20, 35 and 70. That it runs does not make the
+#   value valid: for plates $t_{50}/\tau$ passes 1 near 29 for order 0.65 and near 26 for order 0.8 (next item). For
+#   diameters $d_1 < d_2$ the size effect is `t50(phi2, n, sphere, 40) / t50(phi2*(d1/d2)**2, n, sphere, 40) - 1`,
+#   with `phi2` that of $d_2$.
 # - **Do not run either grain shape past the point where the outer grains are used up** ($\theta = 1$, so check that the returned
 #   $t_{50}/\tau$ is below 1): the uptake $g$ is then wrong, and the code gives no message.
 # - **Related pages:** `B3.1` (shrinking core), `B3.2` (grain model), `B3.4` (additive reaction times), `B3.5` (loss of capacity over
