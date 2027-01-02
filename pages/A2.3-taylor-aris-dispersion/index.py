@@ -1217,13 +1217,18 @@ print(f"  A = alpha_1 k/(D + k) = {A_MODAL:.4f}; the floor on n_z = 3200 is "
 #
 # **Turbulent flow and packed beds need another velocity profile and another radial
 # mixing term.** Put the velocity profile of that flow in `velocity_deviation` in place
-# of the parabola. The radial mixing is not molecular: multiply `grad` by the radial profile of the eddy
-# diffusivity or of the radial dispersion coefficient on the faces. The closure then gives only
-# the dispersion that the velocity profile causes. Add to it the axial eddy diffusivity
-# or the bed's own axial dispersion coefficient, not the molecular $D$; a coefficient
-# measured in a bed may already contain part of the profile effect. $k$ is inversely
-# proportional to that coefficient, so keeping the molecular $D$ overestimates $k$ by
-# the ratio of the two, which in turbulent flow is orders of magnitude.
+# of the parabola. The radial mixing is not molecular: multiply `grad` by the radial
+# profile of the eddy diffusivity or of the radial dispersion coefficient on the faces,
+# divided by the same constant $D$ that is used in `Pe`; the result is then $k$ over that $D$.
+# $k$ is inversely proportional to this radial coefficient, so keeping the molecular $D$
+# there overestimates $k$ by the ratio of the two, which in turbulent flow is orders of
+# magnitude. In a packed bed the porosity also changes near the wall. Then use the
+# velocity in the pores, replace the weights `w` in `closure` by `w*eps/sum(w*eps)`, and
+# multiply `grad` (on the faces) and the source `u_dev` in `rhs` (in the cells) by the
+# porosity `eps`; the radial coefficient is then the one per unit pore area. The closure gives only the dispersion that the velocity profile causes.
+# Add to it the axial eddy diffusivity or the bed's own axial dispersion coefficient, not
+# the molecular $D$; a coefficient measured in a bed may already contain part of the
+# profile effect.
 #
 # **Where this feeds the rest of the gallery.** The axial-dispersion coefficient of
 # laminar flow in an open tube is a lumped stand-in for this calculation. In a packed
@@ -1244,8 +1249,9 @@ print(f"  A = alpha_1 k/(D + k) = {A_MODAL:.4f}; the floor on n_z = 3200 is "
 # is not a settling time. Check the floor against its closed form over the target. In a
 # frame that moves at the mean speed, as here, it is
 # $\langle\lvert u'\rvert\rangle\Delta z/2$. In a fixed frame it is
-# $\langle\lvert u\rvert\rangle\Delta z/2$, twice as much in a tube, and backward Euler
-# with steps $\Delta t$ adds $\bar u^2\Delta t/2$ there. Correct for it, or use a scheme
+# $\langle\lvert u\rvert\rangle\Delta z/2$, twice as much for the parabola, and backward Euler
+# with steps $\Delta t$ adds $\bar u^2\Delta t/2$ there. `History.rate` does not show this
+# last part, `window_dispersion` does. Correct for it, or use a scheme
 # without numerical dispersion.
 #
 # **Careful with the velocity convention.** $u_0$ here is the centreline value, as

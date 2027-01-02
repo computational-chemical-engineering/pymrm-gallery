@@ -31,10 +31,10 @@
 # pressure drop raises the holdup, up to a flooding pressure drop that the user puts in, 1025 Pa/m in the paper.
 # **As the gas load rises, the solution ends at a fold, where two solutions meet, before the pressure drop reaches
 # that input: at 542 to 822 Pa/m for the paper's eight packings with air and water (liquid loads 0.007 to 0.035 m/s)
-# and at 627 to 745 Pa/m for its twelve distillation cases; the calculated points that the paper draws near 1000 and
-# 2000 Pa/m do not solve the equations, which reach 1000 Pa/m only on the second solution, at a lower gas load; in 5
-# of the twelve distillation cases the calculated point just below these also lies beyond the fold, where the
-# equations have no solution, by more than the 1 % reading error in gas load, and the page names no cause.**
+# and at 627 to 745 Pa/m for its twelve distillation cases. The paper also draws calculated points near 1000 and
+# 2000 Pa/m. They do not solve the equations, which reach 1000 Pa/m only on the second solution, at a lower gas load.**
+# In 5 of the twelve distillation cases the last calculated point before them also lies at a gas load where the
+# equations have no solution, by more than the 1 % reading error in gas load; the page did not find the cause.
 # The gas load at the fold is still a fair estimate of the measured load at 1025 Pa/m: within 10 % in 9 of the 11
 # measured series in which the page digitised a marker on either side of 1025 Pa/m (all 7 in distillation, 2 of the 4 in air and
 # water; liquid loads up to 0.021 m/s), if a straight line on logarithmic axes joins the two markers, and 1.24 times
@@ -638,7 +638,7 @@ print(f"exact Jacobian of the pair against central differences: ok = {JAC['ok']}
 # ### Claims and break table
 #
 # Each claim is registered with its check. The break table injects one defect or one competing reading at a time and shows
-# which claims fail.
+# which claims fail. Each row reruns only the studies named in the code, so the number of failed claims is a lower limit.
 
 # %%
 V = lambda r=1e-6: dict(rtol=r)   # noqa: E731
@@ -806,12 +806,15 @@ _gw = M.WATER[20]
 _k2 = [M.Bed(D["packings"]["Gempak 2A"], M.Fluid(_gw.rg, 1010.0, _gw.mg, 1.5e-3, sg), 0.014).fold()[0] for sg in (0.0549, 0.0551)]
 _th = [M.reflux_fold(D["packings"]["Gempak 2A"], D["distillation"][1.63], replace(M.C0, theta=t))[0] for t in (60.0, 30.0)]
 _f60 = M.study_floods(D, replace(M.C0, theta=60.0))
+_bx45, _bx60 = ([F / Fm for k, u, p, a, b, Fm, F in t["_flood"] if k == "Sulzer BX"] for t in (B, _f60))   # 1.63 and 4.14 bar
 _pf = {p: M.study_folds(D, replace(M.C0, PF=p)) for p in (900.0, 1025.0, 1200.0)}
 _dF = {p: [100 * abs(_pf[p][q][k][0] / _pf[1025.0][q][k][0] - 1) for q in ("_aw", "_di") for k in _pf[p][q]] for p in (900.0, 1200.0)}
 say("- **State the corrugation angle and the flooding input.** They go in as the last argument of `Bed` and `reflux_fold`, for example "
     "`replace(M.C0, theta=45.0, PF=1025.0)`; without it they are 45° and 1025 Pa/m. Keep 45° for the packings of the paper: its calculated points fit "
-    "<<l0:.1f>>° to <<l1:.1f>>°, Sulzer BX included (R3). For another packing give its own angle, from the horizontal as in the paper (p. 651): 30° to the vertical is `theta=60.0`. "
-    "This is not tested, because the page has no packing with a known other angle. With 60° for the packings of R5 the fold load is <<s0:.2f>> to <<s1:.2f>> times the measured load, and within 10 % in "
+    "<<l0:.1f>>° to <<l1:.1f>>°, Sulzer BX included (R3). For a packing with another angle the model is uncertain, as Sulzer BX shows. "
+    "Taylor and Krishna (1993, p. 362, citing Bravo et al., 1985) give 60° for it, but the calculated points of this paper fit <<lb:.1f>>°. With 60° its fold load is "
+    "<<b60a:.2f>> and <<b60b:.2f>> times the measured load at 1.63 and 4.14 bar, with 45° <<b45a:.2f>> and <<b45b:.2f>> times. So compute the fold load with 45° and with the packing's own angle, "
+    "and take the lower one as the cautious value; this is tested for Sulzer BX only. The angle is counted from the horizontal as in the paper (p. 651): 30° to the vertical is `theta=60.0`. With 60° for the packings of R5 the fold load is <<s0:.2f>> to <<s1:.2f>> times the measured load, and within 10 % in "
     "<<s2:d>> of the <<n:d>> series. The angle moves the fold load strongly (Gempak 2A at 1.63 bar and total reflux: $F_s$ = <<t30:.2f>> at 30°, <<t60:.2f>> at 60°) and the fold "
     "pressure drop weakly. For other systems and packings the paper asks for an input between 900 and 1200 Pa/m (p. 643); in the <<nc:d>> air/water and distillation "
     "cases of this page 900 Pa/m lowers the fold load by <<d0:.1f>> to <<d1:.1f>> % and 1200 Pa/m raises it by <<d2:.1f>> to <<d3:.1f>> %.\n"
@@ -823,6 +826,7 @@ say("- **State the corrugation angle and the flooding input.** They go in as the
     "- **Other methods.** The paper cites Stichlmair et al. (1989) for another calculation of pressure drop and flooding point (p. 646); it was not consulted.",
     n=len(B["_flood"]), lo=B["c13_min"], hi=B["c13_max"], k=sum(r_ > 1 for r_ in _aw_rows), m=len(_aw_rows), a=_k2[0], b=_k2[1],
     t60=_th[0], t30=_th[1], nc=len(_dF[900.0]), d0=min(_dF[900.0]), d1=max(_dF[900.0]), d2=min(_dF[1200.0]), d3=max(_dF[1200.0]),
+    lb=B["c2_bx"], b45a=_bx45[0], b45b=_bx45[1], b60a=_bx60[0], b60b=_bx60[1],
     l0=B["c2_min"], l1=B["c2_max"], s0=_f60["c13_min"], s1=_f60["c13_max"], s2=_f60["c13_within"])
 
 # %% [markdown]

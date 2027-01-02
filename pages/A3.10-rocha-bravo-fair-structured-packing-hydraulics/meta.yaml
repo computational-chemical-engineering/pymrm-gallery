@@ -27,7 +27,16 @@ reference:
     groups (p. 651). The fold condition, the contraction ratio, the slope and the elasticity are the page's own. No
     PDF and no page image is stored in the repository.
 
+also:
+  - authors: ["Taylor, R.", "Krishna, R."]
+    year: 1993
+    container: "Multicomponent Mass Transfer, Wiley, p. 362"
+    note: "Read for one number only: the channel flow angle of Sulzer BX, 60 degrees, which it takes from Bravo et al. (1985)."
 origin_not_consulted:
+  - authors: ["Bravo, J. L.", "Rocha, J. A.", "Fair, J. R."]
+    year: 1985
+    container: "as cited by Taylor and Krishna (1993), p. 362, for the dimensions of Sulzer BX"
+    note: "Not on disk; not consulted."
   - authors: ["Rocha, J. A.", "Bravo, J. L.", "Fair, J. R."]
     container: "part 2 (mass transfer), announced on p. 651"
     note: "Not on disk; nothing of it is used or stated."
