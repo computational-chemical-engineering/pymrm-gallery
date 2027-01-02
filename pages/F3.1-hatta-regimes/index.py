@@ -26,7 +26,8 @@
 # **Catalog ID:** `F3.1` · **Structures:** `S3` (1D steady BVP) · **Tier:** T0
 #
 # When a gas dissolves into a liquid that reacts with it, the reaction multiplies the
-# absorption rate by the enhancement factor $E$, which depends on the Hatta number
+# absorption rate by the enhancement factor $E$, for the same concentrations of dissolved
+# gas at the surface and in the bulk of the liquid. $E$ depends on the Hatta number
 # $\mathrm{Ha}$ (reaction against diffusion in the liquid film) and on $E_i$, the value
 # of $E$ for an infinitely fast reaction. **For a stagnant film with an irreversible
 # reaction, first order in each reactant, and no dissolved gas left in the bulk liquid,
@@ -105,7 +106,8 @@ claims = Claims(PAGE.split("-")[0])
 #   film and the rate is set by how fast the co-reactant can be supplied.
 #
 # The **enhancement factor** $E$ measures how much faster absorption is than
-# physical dissolution alone. For a pseudo-first-order reaction it has an exact
+# physical dissolution alone, at the same concentrations at the surface and in the
+# bulk. For a pseudo-first-order reaction it has an exact
 # closed form. For the second-order case that actually occurs in practice, CO₂
 # into an amine, for instance, it does not, and two approximations
 # are widely used: Van Krevelen and Hoftijzer's implicit expression (1948) and
@@ -127,7 +129,7 @@ claims = Claims(PAGE.split("-")[0])
 # $$
 #
 # $$
-# \mathrm{Ha} = \frac{\delta\sqrt{k_2 B_b/D_A}}{1} = \frac{\sqrt{k_2 B_b D_A}}{k_L},
+# \mathrm{Ha} = \delta\sqrt{k_2 B_b/D_A} = \frac{\sqrt{k_2 B_b D_A}}{k_L},
 # \qquad
 # q = \frac{D_B B_b}{\nu D_A A_i}, \qquad E_i = 1 + q ,
 # $$
@@ -774,8 +776,8 @@ print(f"rows that fail no claim: {idle or 'none'}; claims with no row: {missing 
 # | Reversible reaction / equilibrium | extend `rate`, both boundary dictionaries and the start profile to three fields, and let `Film` and `solve_second_order` accept `n_c = 3` |
 # | Surface renewal instead of a film | a transient penetration solve (`S4`) averaged over the exponential age distribution, as on `F3.3` |
 # | Non-depleted bulk, $a(1) = a_b > 0$ | set the first entry of `d` in the right-hand boundary dictionary to $a_b$ and divide the result of `enhancement` by $1 - a_b$; both formulas on this page assume $a_b = 0$ |
-# | Gas-side resistance | in the left-hand boundary dictionary set the first entry of `a` to 1 and those of `b` and `d` to $\mathrm{Bi}$, the gas-side over the liquid-side coefficient on a liquid-concentration basis. `enhancement` then returns the overall flux $J$; the interface value is $a_0 = 1 - J/\mathrm{Bi}$, $E = J/a_0$, and the instantaneous factor at the interface is $1 + q/a_0$ |
-# | Couple to a column | where the bulk is depleted of dissolved gas, evaluate $E$ at the local $\mathrm{Ha}$ and $E_i$ and multiply $k_L$ by it in the column balance. $E_i$ contains the interface concentration $A_i$: with a gas-side resistance solve $\mathrm{Bi}\,(1 - a_0) = E\,a_0$ in each cell, with $E$ taken at $1 + q/a_0$ |
+# | Gas-side resistance | scale $a$ and $q$ with $A^*$, the dissolved-gas concentration in equilibrium with the bulk gas, instead of $A_i$, and give `solve_second_order` $1 + q$ with this $q$. In the left-hand boundary dictionary set the first entry of `a` to 1 and those of `b` and `d` to $\mathrm{Bi}$, the gas-side over the liquid-side coefficient on a liquid-concentration basis. `enhancement` then returns the overall flux $J$; the interface value is $a_0 = A_i/A^* = 1 - J/\mathrm{Bi}$, $E = J/a_0$, and the instantaneous factor at the interface is $1 + q/a_0$ |
+# | Couple to a column | where the bulk is depleted of dissolved gas, evaluate $E$ at the local $\mathrm{Ha}$ and $E_i$ and multiply $k_L$ by it in the column balance. $E_i$ contains the interface concentration $A_i$: with a gas-side resistance scale $q$ with $A^*$ as in the row above and solve $\mathrm{Bi}\,(1 - a_0) = E\,a_0$ for $a_0 = A_i/A^*$ in each cell, with $E$ taken at $1 + q/a_0$ |
 #
 # DeCoursey's relation belongs with a surface-renewal model; compared with a
 # film solution, most of its error at the slow-to-fast transition is that model
