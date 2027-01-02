@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -60,3 +61,15 @@ def test_split_routes_and_stored_claim():
     assert abs(pym - split) < 0.3
     x0 = load_claims(PAGE)["split_converter1_pct_quad"]
     assert abs(split - x0) <= 0.05 * abs(x0)
+
+
+def test_solve_rejects_a_conversion_above_the_limit():
+    """Eq. (6) in a long bed: a converged profile above the limit raises, a short bed is right."""
+    def rate(ratio, k2):    # eq. (6) with n = 1, k1 = 1; ratio = beta (p_R)0 / (p_O2)0
+        return lambda a: 1.0 / (1.0 / (1.0 - a) + ratio / (k2 * (1.0 - ratio * a)))
+    assert abs(OptimumProfileConverter(rate(0.225, 0.02), 10.0, 1000).solve().outlet()
+               - 0.71352) < 2e-3
+    with pytest.raises(RuntimeError, match="above alpha_max"):
+        OptimumProfileConverter(rate(0.225, 0.02), 40.0, 2000).solve()
+    with pytest.raises(RuntimeError, match="above alpha_max"):
+        OptimumProfileConverter(rate(1.33, 3.0), 3.0, 2000).solve(alpha_max=1 / 1.33)

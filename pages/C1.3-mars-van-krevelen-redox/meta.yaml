@@ -94,8 +94,8 @@ adds: >
   not state the plant's feed): converter 1 takes
   23.6 <!-- claim: split_converter1_pct_quad --> per cent against the paper's 23, by
   adaptive quadrature and by a pymrm plug-flow solve
-  0.08 <!-- claim: split_routes_gap_points --> split-points apart, with nothing
-  fitted in the chain. Across the six printed feeds that can reach the target the
+  0.08 <!-- claim: split_routes_gap_points --> split-points apart on
+  2000 cells, with nothing fitted in the chain. Across the six printed feeds that can reach the target the
   split runs from 22.47 <!-- claim: feed_split_min_pct --> to
   23.73 <!-- claim: feed_split_max_pct -->, so the unstated plant feed does not
   undermine it. An equal-parameter discrimination on the reprinted Neumann data
@@ -127,7 +127,7 @@ agreement: >
   authors' own computed k' columns. The quantitative results: catalyst split
   23.6 <!-- claim: split_converter1_pct_quad --> per cent for converter 1 against
   the printed 23 (two routes 0.08 <!-- claim: split_routes_gap_points --> points
-  apart); E_app = 8.58 <!-- claim: Eapp_kcal_per_mol --> kcal/mol against "about 9";
+  apart on 2000 cells); E_app = 8.58 <!-- claim: Eapp_kcal_per_mol --> kcal/mol against "about 9";
   van 't Hoff 22.6 <!-- claim: vantHoff_dH_kcal_per_mol_SO3 --> against 23 kcal/mol;
   Neumann k' held-out blocks 3.80 % <!-- claim: neumann_test_mean_dev --> mean
   deviation (2.00 % <!-- claim: neumann_test_mean_dev_power2 --> under the
@@ -149,9 +149,8 @@ caveats: >
   reading) is a reconstruction, not a fact about 1928. The converter feed
   composition is likewise assumed (a printed Table 4 pair); the Table 4 feed
   richest in SO2 cannot reach the converter-2 target at all. The two-point
-  Arrhenius line through Table 3 is extrapolated above 570 C along the optimum
-  curve exactly as the paper's own calculation must have done. The
-  discrimination compares equal-parameter forms only; a two-parameter LH form
+  Arrhenius line through Table 3 is extrapolated above 570 C and below
+  445 C along the optimum curve. The discrimination compares equal-parameter forms only; a two-parameter LH form
   cannot be ranked fairly on 2-4 points per block and is not. Kuster's and
   Neumann's originals were not consulted (origin_not_consulted in the sidecars);
   every data value is as this paper prints it, which is the correct basis for a

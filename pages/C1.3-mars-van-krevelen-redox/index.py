@@ -26,29 +26,32 @@
 #
 # **Catalog ID:** `C1.3` · **Structures:** `S1` (1D steady plug flow) · **Tier:** T0
 #
-# Every partial-oxidation kinetics paper that writes
+# The rate law
 #
 # $$\dot n_R=\frac{1}{\dfrac{1}{k_1\,p_R}+\dfrac{\beta}{k_2\,p_{\mathrm{O}_2}^{\,n}}}$$
 #
-# cites Mars and van Krevelen (1954).
+# carries the names of Mars and van Krevelen (1954).
 #
 # **The paper derives the two-step (redox) rate law for the oxidation of aromatics
 # over vanadium oxide, but gives the aromatic rate constants in figures only; its
 # tables all belong to the oxidation of SO$_2$. From its printed numbers its worked converter
 # design reproduces to within one split-point: with every conversion at its optimum
-# temperature, the converter that takes SO$_2$ to 81 % needs a little less than a quarter
-# of the catalyst that reaches 97 % (the paper: 23 : 77). The feed is assumed, because the
-# paper does not state it; the split changes little over the other printed feeds that can
-# reach 97 %. On the SO$_2$ conversions that the paper reprints from Neumann, the integrated
-# rate law, with its retardation by SO$_3$, fits better than a first-order form without
-# retardation and than Boreskov's power law, which is extrapolated here: the paper gives
-# it for 45 to 60 % conversion, and nearly all rows lie above that. A good fit supports the
-# rate law and does not prove the mechanism.**
+# temperature, the first converter (0 to 81 % of the SO$_2$) needs a little less than
+# a quarter of all the catalyst, and the second (81 to 97 %) needs the rest (the
+# paper: 23 : 77). The feed is assumed, because the paper does not state it; the split
+# changes little over the other printed feeds that can reach 97 %. On the SO$_2$
+# conversions that the paper reprints from Neumann, the integrated rate law, with its
+# retardation by SO$_3$, fits better than a first-order form without retardation and
+# than Boreskov's power law, which is extrapolated here: the paper gives it for 45 to
+# 60 % conversion, and nearly all rows lie above that. A good fit supports the rate
+# law and does not prove the mechanism.**
 #
 # The converter calculation is done twice, by adaptive quadrature and by a pymrm
-# plug-flow solve. Every printed intermediate on the way (two k$'$ tables, an
-# activation energy, an equilibrium correlation, a gas-composition table) is
-# recomputed and compared. The numbers are in the Results.
+# plug-flow solve. The two k$'$ tables, the activation energy, the heat of reaction in
+# the equilibrium correlation and the gas-composition table are recomputed and
+# compared as well. Table 3, an input of the converter calculation, is taken as
+# printed. The optimum curve of Fig. 16 is recomputed and not compared. The numbers
+# are in the Results.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -1162,7 +1165,7 @@ display(Markdown(f"""Read against the paper:
    for which the paper does not say whether sulphur or pyrite was burnt, fit pyrite-roaster gas ($\\nu$ = {T4['table4_nu_bestfit']:.3f} fitted
    against 11/8 = 1.375, with sulphur burning excluded at {T4['table4_sulphur_over_pyrite']:.0f}
    times the rms).
-5. **The one bracketed k$'$ is an outlier, not the row eq. (14) amplifies most**:
+5. **The one bracketed k$'$ is not the row eq. (14) amplifies most**:
    {_n_more} unbracketed rows are more sensitive to a conversion error."""))
 
 # %% [markdown]
@@ -1333,13 +1336,13 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 # and adaptive quadrature reproduces it without any PDE machinery. The pymrm
 # solve adds (i) a second, independently discretised route to the printed
 # 23 : 77, upwind finite volumes plus Newton, converging on the quadrature value
-# at the order printed above, and (ii) the reusable reactor object: the moment
-# the temperature profile stops being prescribed (adiabatic beds with interstage
-# cooling, the configuration the paper's Fig. 11 actually shows), the quadrature
-# shortcut no longer applies and the plug-flow structure here extends directly,
-# with the MvK source term unchanged. The rate law itself is one line of source
-# term, which is exactly why this kinetics became the workhorse it is. The
-# `pymrm.checks` helpers locate every root on this page (equilibrium
+# at the order printed above, and (ii) the reusable reactor object. It also takes an
+# adiabatic bed (the paper's Fig. 11 belongs to such beds, with heat exchangers
+# between them), where the temperature follows from the conversion. Quadrature handles
+# that case too, bed by bed. It no longer applies when a bed exchanges heat through
+# its wall: then the temperature is a second unknown, and the plug-flow structure here
+# can be extended with a second field. The rate law itself is one line of source term.
+# The `pymrm.checks` helpers locate every root on this page (equilibrium
 # conversions, optimum temperatures, rate constants, crossings) by a scan of the
 # physical range that raises unless it finds exactly one, and measure the
 # observed order of the plug-flow route.
@@ -1347,35 +1350,59 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 # Beyond reproduction, the page contributes the audit: the two printed-equation
 # defects proved from neighbouring equations, the 425 °C average slip, the
 # pyrite-gas identification, the equal-parameter discrimination that confirms the
-# SO$_3$ retardation on the reprinted data, the bracketed k$'$ shown to be an outlier
-# rather than an amplified row, and the finding that the paper gives the
+# SO$_3$ retardation on the reprinted data, the finding that the bracketed k$'$ is not
+# the row that eq. (14) amplifies most, and the finding that the paper gives the
 # aromatic-side constants in figures only, with no table and no printed value.
 
 # %% [markdown]
 # ## Reuse
 #
-# - **The MvK source term** for any partial-oxidation model:
-#   `r = 1/(1/(k1*p_R) + beta/(k2*p_O2**n))`, one line, with `beta` from the
-#   product distribution, not fitted. For SO$_2$-type reversible cases, use the
-#   eq. (13a) form with $\alpha_{\mathrm{eq}}$ from the paper's eq. (8), but note
-#   both printed defects documented above before transcribing (13a)/(14)/(16)
-#   from the paper.
-# - **The equilibrium correlation** $^{10}\!\log K = 9880/T - 9.34$ carries its
-#   own check (the van 't Hoff slope against the printed 23 kcal/mol), and
-#   `model.alpha_eq(T, s, w)` is self-contained.
-# - **The converter class** `OptimumProfileConverter` is the `C2.1` plug-flow
-#   pattern with a single conversion field; substitute any $r(\alpha)$, or promote
-#   $T$ to a second field for adiabatic staging. `OptimumCurve` builds the
-#   optimum temperature curve for the rate $A(T)(1-\alpha')/\alpha'^p$ with eq. (8) as
-#   equilibrium; for another rate, subclass it and override `rate` and `dlnr_dT`.
+# - **The MvK source term** for one reactant at steady state, when no product slows
+#   the rate: `r = 1/(1/(k1*p_R) + beta/(k2*p_O2**n))`, one line, with `beta` from the
+#   product distribution, not fitted. Several reactions on the same surface share one
+#   oxygen coverage: `theta = k2*p_O2**n/(k2*p_O2**n + sum(beta_i*k_i*p_i))` and
+#   `r_i = k_i*p_i*theta` (eq. (4) written for several reactants; not in the paper).
+# - **For SO$_2$ oxidation**, use the eq. (13a) form with $\alpha_{\mathrm{eq}}$ from
+#   the paper's eq. (8). It holds when the conversion is not too low (the rate goes to
+#   infinity at zero conversion) and when pore diffusion does not limit the rate; for
+#   the catalyst tablets of the technical converter the paper uses eq. (15). Note both printed defects
+#   documented above before transcribing (13a)/(14)/(16) from the paper.
+# - **The equilibrium correlation** $^{10}\!\log K = 9880/T - 9.34$ is for
+#   $K = p_{\mathrm{SO}_3}^2/(p_{\mathrm{SO}_2}^2\,p_{\mathrm{O}_2})$ with pressures in atm
+#   and $T$ in K. The printed 23 kcal/mol checks its slope, not the 9.34; compare it
+#   with other equilibrium data before design use. `model.alpha_eq(T, s, w)` is
+#   self-contained.
+# - **The converter class** `OptimumProfileConverter` is the `C2.1` plug-flow pattern
+#   with a single conversion field. Substitute a rate $r(\alpha)$ that is finite up to
+#   $\alpha = 0.97$, because `solve()` starts from a line from 0.05 to 0.97. Give
+#   `solve(alpha_max=...)` the highest conversion that the feed allows. For eq. (6),
+#   divided by the inlet pressure $(p_R)_0$, that is the smaller of 1 (the default)
+#   and $(p_{\mathrm{O}_2})_0/(\beta (p_R)_0)$. Above it this rate is positive again,
+#   and in a long bed Newton can converge to such a profile; `solve()` then stops with
+#   an error. Use quadrature of $1/r$ instead. For an adiabatic bed use $r(\alpha,
+#   T(\alpha))$ with $T = T_0 + \Delta T_{\mathrm{ad}}\,\alpha$ in the same single
+#   field. The class starts at $\alpha = 0$. For a later bed solve for $x = \alpha -
+#   \alpha_{\mathrm{in}}$, with the rate $r(\alpha_{\mathrm{in}} + x, T)$ and $T =
+#   T_{\mathrm{in}} + \Delta T_{\mathrm{ad}}\,x$. `alpha_eq` takes one temperature at
+#   a time; use a spline of it in the rate. A bed that exchanges heat through its wall
+#   needs $T$ as a second field, and a subclass with its own shape, inlet values and
+#   starting profile.
+# - **The optimum curve**: `OptimumCurve` builds the optimum temperature curve for the
+#   rate $A(T)(1-\alpha')/\alpha'^p$ with eq. (8) as equilibrium. For another rate
+#   with the same equilibrium, subclass it and override `rate` and `dlnr_dT`; for
+#   another equilibrium, override `T_eq` too.
 # - **Citing this paper**: it supports the two-step redox *rate form*, the SO$_2$
-#   application, and the converter design method. It gives the rate constants of the
+#   application, and the converter design method. Its own test of the redox step is
+#   that $k_2$ should be the same for all aromatics on one catalyst at one
+#   temperature. It reports this as confirmed, except for toluene, for which it gives
+#   no cause (journal page 48). It gives the rate constants of the
 #   aromatic oxidations in figures only, without units on the axes, and it explicitly
 #   disclaims mechanistic proof; quote the authors' own reply to J. M. Smith
 #   when tempted to write "the MvK mechanism was demonstrated in 1954".
 # - Related pages: `C2.1` (LHHW-family kinetics in the same plug-flow pattern),
-#   `B1.4`/`B1.6` (the internal-diffusion analysis the paper's eq. (15)
-#   parallels), and `C1.1` (LHHW origin) for the contrast between
+#   `B1.1` (the effectiveness factor) and `B1.4` (the Weisz-Prater criterion) for the
+#   internal diffusion behind the paper's eq. (15), and `C1.1` (LHHW origin) for the
+#   contrast between
 #   adsorption-equilibrium and redox closures.
 
 # %%

@@ -526,12 +526,20 @@ class OptimumProfileConverter:
         g = self.g_const + self.jac_const @ u.reshape((-1, 1)) - g_rxn.reshape((-1, 1))
         return g, self.jac_const - jac_rxn
 
-    def solve(self, maxfev=100, strict=True):
-        """Newton from a linear profile; raises ``RuntimeError`` unless it converges."""
+    def solve(self, maxfev=100, strict=True, alpha_max=1.0):
+        """Newton from a linear profile; raises ``RuntimeError`` unless it converges.
+
+        ``alpha_max`` is the highest conversion that the feed allows. A rate such as
+        eq. (6) is positive again above it, so Newton can converge to a profile that
+        has no physical meaning. With ``strict`` such a profile raises too.
+        """
         u0 = np.linspace(0.05, 0.97, self.shape[0]).reshape(self.shape)
         result = newton(self.residual, u0, maxfev=maxfev)
         if strict and not result.success:
             raise RuntimeError(f"OptimumProfileConverter.solve: {result.message}")
+        if strict and np.max(result.x) > alpha_max + 1e-6:
+            raise RuntimeError("OptimumProfileConverter.solve: converged to a conversion of "
+                               f"{np.max(result.x):.3g}, above alpha_max = {alpha_max:.3g}")
         self.alpha, self.result = result.x.reshape(self.shape), result
         return self
 
