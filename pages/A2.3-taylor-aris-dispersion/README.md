@@ -10,9 +10,10 @@ which is what a lumped dispersion coefficient predicts, is then still 30 % <!-- 
 short, and comes within 5 % only
 from `τ` = 1.24 <!-- claim: tau_variance_5pct_modal -->, 18.2 <!-- claim: variance_5pct_equilibration_times -->
 radial equilibration times or 31.0 <!-- claim: tube_length_variance_5pct -->
-tube radii of travel. To predict the spread
-within a few per cent, a lumped axial dispersion coefficient applied from the inlet of a
-laminar tube therefore needs a residence time of tens of equilibration times.**
+tube radii of travel. At this Peclet
+number or a higher one, a lumped axial dispersion coefficient applied from the inlet of a
+laminar tube therefore needs a residence time of tens of equilibration times to predict
+the variance within a few per cent.**
 
 At high Peclet number the dispersion coefficient is far larger than the molecular
 diffusivity, and it gets *smaller* as the solute diffuses faster.
@@ -56,7 +57,7 @@ concentration dependence of `D`, not a scatter, so this alone is a loose test.
 
 `u₀` is the **centreline** velocity, as in Taylor's paper. The mean is `u₀/2`,
 so the equivalent form is `k = a²ū²/(48 D)`. Using the mean velocity with 192
-gives an answer four times too small, the commonest way to get this wrong.
+gives an answer four times too small.
 
 ## What the page adds
 
@@ -89,7 +90,7 @@ above the series in every band,
 the bias of backward Euler and the radial grid in the fitted decay rate. Read off
 a single mesh the same times are biased low (0.2115 <!-- claim: tau_settle_3pct_n3200 -->
 for ±3 % at `n_z = 3200`), and a band
-narrower than the floor is never entered.
+narrower than the floor is crossed and left again.
 
 The series is scipy, not pymrm; pymrm supplies the operators of the closure and
 the 2-D transient (`construct_grad`, `construct_div`, `construct_convflux_upwind`).
@@ -183,3 +184,15 @@ No PDF needed: the dataset is a committed CSV.
   adsorption included, is a lumped stand-in for this calculation, and that the slug
   stays symmetric. The first holds for laminar flow in an open tube only; the slug is
   nearly symmetric, with a skewness of 0.28 <!-- claim: skewness_tau0.2 --> at τ = 0.2.
+- 2027-01-02: stated that on a coarse mesh a band narrower than the numerical-dispersion
+  floor "is never entered". The rate crosses such a band and leaves it through the top, so
+  the first entry into a band is not a settling time.
+- 2027-01-02: stated, without a condition, that the variance needs tens of equilibration
+  times. That holds at high Peclet number. At a centreline Peclet number of 5 the
+  variance is within 5 % after about 2 equilibration times (worked out for this
+  correction, not on the page).
+- 2027-01-02: the Reuse section did not say which axial dispersion to add to `k` in turbulent
+  flow and in packed beds, nor that the velocity profile must be replaced there too, nor
+  that the closed form of the floor holds in a frame that moves at the mean speed. In a
+  fixed frame the part from the axial grid is twice as large and backward Euler adds
+  `ū²Δt/2`.
