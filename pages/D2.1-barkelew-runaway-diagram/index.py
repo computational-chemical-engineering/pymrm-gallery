@@ -2115,7 +2115,10 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # +4.1 %. It differs from their second criterion, in the simplified form the paper uses,
 # by -2 % to +22 %; with the full locus of the inflexion points of the
 # temperature along the tube, which `D2.2` computes, that criterion lies above the first
-# and above the chart. The chart is 11 to 53 % above the explicit lower limit of the first
+# and above the chart. In practice: from 650 to 700 K there are inlet pressures that the
+# chart calls safe and the simplified second criterion calls runaway, so the chart is the
+# less cautious of the two there. With the full locus it is the other way round: the chart
+# is the more cautious one. The chart is 11 to 53 % above the explicit lower limit of the first
 # criterion, which their Example 1, at 625 K, calls entirely safe. Only against the first
 # criterion do the two pages agree to 4.1 %.
 
