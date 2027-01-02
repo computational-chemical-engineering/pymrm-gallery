@@ -531,7 +531,7 @@ class OptimumProfileConverter:
 
         ``alpha_max`` is the highest conversion that the feed allows (for a later bed
         solved for ``alpha - alpha_in``: that value minus ``alpha_in``). A rate such as
-        eq. (6) becomes positive again further above it, so Newton can converge to a
+        eq. (6) can become positive again further above it, so Newton can converge to a
         profile that has no physical meaning. With ``strict`` such a profile raises too.
         """
         u0 = np.linspace(0.05, 0.97, self.shape[0]).reshape(self.shape)

@@ -829,7 +829,7 @@ print("rows that do not fail their claim: "
 #   (*Background*). The curves he shows for it (his Fig. 5, $K_d = 10$) belong to a front that
 #   travels with a constant shape. In a short bed the front is still close to the jump at the
 #   inlet: solve the sphere there. Short means that the feed saturates the bed in a time well
-#   below $r^2/D$. That time is the amount the bed holds at the feed concentration, divided by
+#   below $r^2/D$. That time is the amount the particles of the bed take up at the feed concentration, divided by
 #   the amount fed per unit of time. It is not the residence time of the fluid. This page does
 #   not test a column.
 #
