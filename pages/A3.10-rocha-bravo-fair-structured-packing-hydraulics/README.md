@@ -7,8 +7,8 @@ fold, where two solutions meet, before the pressure drop reaches that input: at 
 822 <!-- claim: c4_aw_max --> Pa/m for the paper's eight packings with air and water (liquid loads `0.007 to 0.035 m/s`) and at
 627 <!-- claim: c4_di_min --> to 745 <!-- claim: c4_di_max --> Pa/m for its twelve distillation cases; the calculated points that
 the paper draws near `1000` and `2000 Pa/m` do not solve the equations, which reach `1000 Pa/m` only on the second solution, at a
-lower gas load; in 5 <!-- claim: dist_beyond_1pct --> of the twelve distillation cases the last calculated point below
-these also lies beyond the fold, by more than the `1 %` reading error in gas load, and the page names no cause.** The gas load at the fold is still a fair estimate of the measured load at `1025 Pa/m`:
+lower gas load; in 5 <!-- claim: dist_beyond_1pct --> of the twelve distillation cases the next lower calculated
+point also lies beyond the fold, by more than the `1 %` reading error in gas load, and the page names no cause.** The gas load at the fold is still a fair estimate of the measured load at `1025 Pa/m`:
 within `10 %` in 9 <!-- claim: c13_within --> of the 11 <!-- claim: series_used --> measured series in which the page digitised a marker on
 either side of `1025 Pa/m` (all 7 <!-- claim: c13_within_dist --> in distillation, 2 <!-- claim: c13_within_air --> of the `4` in
 air and water; liquid loads up to `0.021 m/s`), if a straight line on logarithmic axes joins the two markers, and
@@ -43,7 +43,7 @@ temperature (`20 °C`) are the page's choices, because the paper prints neither.
 
 ## Corrections
 
-- 2027-01-02: the data file of the highest measured markers gave `236 Pa/m` for Sulzer BX at `0.33 bar` and called the true highest hidden. True: it is partly visible in Fig. 13, at about `714 Pa/m` and 1.205 <!-- claim: bx_033_ratio --> times the fold load, so this series misses the `10 %` test. The two rows of Flexipac 2 were too low (`1509` and `1747 Pa/m`; read again as `1890` and `2740`); no count changes.
+- 2027-01-02: the data file of the highest measured markers gave `236 Pa/m` for Sulzer BX at `0.33 bar` and called the true highest hidden. True: it is partly visible in Fig. 13, at about `714 Pa/m` and 1.205 <!-- claim: bx_033_ratio --> times the fold load, so this series misses the `10 %` test. The two rows of Flexipac 2 were too low (`1509` and `1747 Pa/m`; read again as `1890` and `2740`). The file also called the highest marker of Gempak 2A and Maxpak at `4.14 bar` hidden; no higher measured marker can be seen there. For Gempak 2A the file gave the gas load of another marker at the same pressure drop, `1.222`; the one at the highest gas load is at `1.42`, or 0.57 times the fold load instead of 0.49. No count changes.
 - 2027-01-02: the opening said that the calculated points near `1000` and `2000 Pa/m` do not solve the equations, and did not say that some regular calculated points in distillation lie beyond the fold too. The Finding and the results gave them.
 - 2027-01-02: the opening said that 11 measured series can be tested directly. True: the measured load at `1025 Pa/m` is interpolated between two markers in these series.
 - 2027-01-02: the two short descriptions gave `542 to 822 Pa/m` for air and water without the liquid loads (`0.007 to 0.035 m/s`) and the chosen angle and water temperature. At lower loads the fold lies higher, at higher loads lower.
