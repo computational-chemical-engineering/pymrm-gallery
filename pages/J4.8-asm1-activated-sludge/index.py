@@ -27,17 +27,18 @@
 # **Catalog ID:** `J4.8` · **Structures:** `S1` (reaction network), `S4` · **Tier:** T1
 #
 # The IAWPRC Activated Sludge Model No. 1 (Henze and others, 1987) is one table: 8
-# biological processes down the side, 13 components across the top, and a
-# stoichiometric coefficient in each box. **Once dinitrogen, which the table leaves out,
+# biological processes down the side, 13 components across the top, a stoichiometric
+# coefficient in each box where the process changes the component, and the process
+# rates in the last column. **Once dinitrogen, which the table leaves out,
 # is added as a component, the printed table conserves charge and nitrogen exactly in
 # every process and COD in 6 of them; the other two miss by exactly the two-decimal
 # rounding of two printed conversion factors.** In a plug-flow lane at an operating
-# point chosen here, with the same return-sludge solids at every unaerated fraction, the
-# effluent holds least inorganic nitrogen, about 10.5 g N m⁻³, with half of the lane
+# point and with parameter values chosen here, with the same return-sludge solids at
+# every unaerated fraction, the effluent holds least inorganic nitrogen, about 10.5 g N m⁻³, with half of the lane
 # unaerated. The paper advises no more than 50 %, because of sludge settling. The raw water
 # then needs 3.4 mol m⁻³ of alkalinity to keep the outlet at the paper's alkalinity limit,
-# against 6.5 mol m⁻³ with no unaerated zone; part of both comes from nitrogen those solids
-# release.
+# against 6.5 mol m⁻³ with no unaerated zone, part of which comes from nitrogen those
+# solids release.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -162,6 +163,9 @@ claims = Claims(PAGE.split("-")[0])
 # $$\gamma_\text{COD}(S_{NH}) = 0,\qquad
 #   \gamma_\text{COD}(S_{N_2}) = -\tfrac{24}{14} = -\tfrac{12}{7},\qquad
 #   \gamma_\text{COD}(S_{NO}) = -\tfrac{64}{14} = -\tfrac{32}{7}. $$
+#
+# The last value is that of nitrate. Table 1 calls $S_{NO}$ nitrate and nitrite nitrogen;
+# this page treats all of it as nitrate.
 #
 # **The paper's own two conversion factors are two differences on that one scale:**
 #
@@ -347,7 +351,7 @@ for k in ("Y_H", "Y_A", "f_P", "i_XB", "i_XP", "mu_hat_H", "K_S", "K_OH", "K_NO"
 # nitrate arriving at the anoxic zone is *predicted* by the nitrification
 # downstream, not assumed. **Oxygen decays to zero in the unaerated cells**, so the
 # rates are written smooth through zero and Newton gets a guard bound just below it,
-# `bounds=(-1e-3, None)`; a bound at zero would hold those cells and stop the iteration.
+# `bounds=(-1e-3, None)`; a bound at zero reaches the same lane in more iterations.
 #
 # **What is specified rather than predicted.** The solids of the return sludge, and
 # with them the mixed-liquor solids entering the lane. In a real plant they are set by
@@ -1035,19 +1039,25 @@ print("   continuity at all: no kinetic parameter appears in any of the checks a
 #
 # **The continuity test is the reusable part, and it is not specific to ASM1.**
 # Any Petersen-matrix model (ASM2, ASM3, ADM1, a mixed-culture bioprocess written
-# in the same format) carries composition vectors that must annihilate every row.
+# in the same format) carries composition vectors that must annihilate every row, if
+# every component that carries the quantity is in the table.
 # `model.continuity(nu, gamma[law])` needs only the composition vector and the
-# matrix. Run it *before* you run the model: it catches sign errors, dropped terms
-# and transcription slips that a simulation will happily absorb into a slightly
-# wrong oxygen demand.
+# matrix. Run it *before* you run the model: it catches a wrong sign, a dropped term or
+# a wrong number in one cell, which a simulation will happily absorb into a slightly
+# wrong oxygen demand. It does not see a row that is reversed or left out as a whole, or
+# a coefficient in the column of another component with the same composition, such as
+# X_S for S_S.
 #
 # **Solving continuity for a missing cell is how you should fill one in.** Check 2
 # above recovers printed coefficients from the balances (`model.recover_cell`). The same
 # call fills an unknown coefficient, entered as zero, when each balance has one unknown:
 # a new aerobic process gets its oxygen, ammonium and alkalinity cells this way, from
-# COD, nitrogen and charge in that order. An anoxic process has a fourth unknown, the
-# nitrogen gas. Tie it first, $\nu_{N_2} = -\nu_{NO}$, and solve COD for the pair;
-# `recover_cell` does that only for process 2. Without the tie the row comes out as
+# COD, nitrogen and charge in that order; write each result into the row before the next
+# call. An anoxic process has a fourth unknown, the nitrogen gas, tied to the nitrate by
+# $\nu_{N_2} = -\nu_{NO}$. Leave its S_N2 cell at zero and call `recover_cell` for S_NO
+# with the COD vector of nitrate reduced to nitrogen gas,
+# `composition_vectors(COMPS, cod_no=sp.Rational(-20, 7))["COD"]`. Set S_N2 to minus the
+# result, and go on with nitrogen and charge. Without the tie the row comes out as
 # nitrate reduction to ammonium, with all three balances closed and the nitrate cell
 # $-7(1-Y_H)/(32\,Y_H)$ in place of $-7(1-Y_H)/(20\,Y_H)$.
 #
@@ -1060,7 +1070,7 @@ print("   continuity at all: no kinetic parameter appears in any of the checks a
 # `newton` for the steady state. `NumJac` with no `axes_diagonals` is right here
 # because the source is pointwise; add `axes_diagonals=[0]` the moment a source term
 # reads a neighbouring cell (a biofilm flux, a settling velocity). A recycle, a return
-# sludge, or any inlet that depends on the state, goes into the same Newton system
+# sludge, or any other inlet that is linear in the state at fixed flows, goes into the same Newton system
 # through `shapes_d` and a constant coupling matrix, as in `Lane.__init__`. Swapping
 # ASM1 for another network means replacing `rates`, the matrix, the parameters, the
 # index map and the feed; `Lane` also needs a component named `S_O`, a dummy if the
@@ -1076,10 +1086,10 @@ print("   continuity at all: no kinetic parameter appears in any of the checks a
 # such source, so their balances do not show the error.
 #
 # **Related pages.** [`J4.10`](../J4.10-wanner-gujer-multispecies-biofilm/)
-# (heterotrophs and autotrophs competing for oxygen in a biofilm), `I1.2` (a reaction
-# network with strong switching behaviour), [`C2.1`](../C2.1-xu-froment-smr/)
-# (a multi-reaction network validated against measurements rather than against
-# itself).
+# (heterotrophs and autotrophs competing for oxygen in a biofilm),
+# [`I1.2`](../I1.2-catalytic-converter-lightoff/) (light-off of a monolith catalytic
+# converter), [`C2.1`](../C2.1-xu-froment-smr/) (a multi-reaction network compared with
+# measurements, which are among the data its constants were fitted to).
 #
 # **Cite the source, not this page:** Henze, M., Grady, C. P. L. Jr, Gujer, W.,
 # Marais, G. v. R. and Matsuo, T., *A general model for single-sludge wastewater

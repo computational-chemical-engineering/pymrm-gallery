@@ -6,17 +6,18 @@ From Henze, M., Grady, C. P. L. Jr, Gujer, W., Marais, G. v. R. & Matsuo, T.,
 abbreviated report of IAWPRC Scientific and Technical Report No. 1.
 
 The IAWPRC Activated Sludge Model No. 1 (Henze and others, 1987) is one table: 8
-biological processes down the side, 13 components across the top, and a
-stoichiometric coefficient in each box. **Once dinitrogen, which the table leaves out,
+biological processes down the side, 13 components across the top, a stoichiometric
+coefficient in each box where the process changes the component, and the process
+rates in the last column. **Once dinitrogen, which the table leaves out,
 is added as a component, the printed table conserves charge and nitrogen exactly in
 every process and COD in 6 <!-- claim: cod_closed_count --> of them; the other two miss by exactly the two-decimal
 rounding of two printed conversion factors.** In a plug-flow lane at an operating
-point chosen here, with the same return-sludge solids at every unaerated fraction, the
+point and with parameter values chosen here, with the same return-sludge solids at every unaerated fraction, the
 effluent holds least inorganic nitrogen, about 10.5 <!-- claim: tn_at_optimum_fine --> g N m⁻³, with half of the lane
 unaerated. The paper advises no more than 50 %, because of sludge settling. The raw water
 then needs 3.4 <!-- claim: alk_need_f50 --> mol m⁻³ of alkalinity to keep the outlet at the paper's alkalinity limit,
-against 6.5 <!-- claim: alk_need_f0 --> mol m⁻³ with no unaerated zone; part of both comes from nitrogen those solids
-release.
+against 6.5 <!-- claim: alk_need_f0 --> mol m⁻³ with no unaerated zone, part of which comes from nitrogen those
+solids release.
 
 ## Contents
 
@@ -173,7 +174,8 @@ nothing in the validation depends on the choice.
   iteration.
 - **Oxygen decays to zero in the unaerated cells.** With rates clipped at zero and a Newton
   bound at zero the iteration can stop on that bound on a fine grid. Rates that are smooth
-  through zero, with a guard bound just below it, `bounds=(-1e-3, None)`, converge.
+  through zero, with a guard bound just below it, `bounds=(-1e-3, None)`, converge; with
+  these rates a bound at zero reaches the same lane in more iterations.
 - **The PDF text layer is unusable** for this paper's tables: 1/Y_H comes out as
   `I / r~` and (4.57-Y_A)/Y_A as `4 . 5 7 - Y4 / Y,~`. Journal pages 506, 507 and
   513 were rendered at 600 dpi and read as images.
@@ -231,3 +233,13 @@ they admit no free parameter.
   towards that level and stays below it (the notebook prints the range). A panel title said
   "denitrification gives back half of it"; half is the ratio per gram of nitrogen, not the
   share this lane recovers.
+- 2027-01-02. The page said of the two alkalinity needs "part of both comes from nitrogen
+  those solids release". That holds with no unaerated zone, not with half of the lane
+  unaerated.
+- 2027-01-02. The page said the table has "a stoichiometric coefficient in each box". A box is
+  blank where the process does not change the component.
+- 2027-01-02. The page advised to tie nitrogen gas to nitrate with `recover_cell` in process 2.
+  The function makes that tie only when the nitrogen gas cell is already filled; the reuse
+  section now gives the call for an empty cell.
+- 2027-01-02. The page said a Newton bound at zero "would hold those cells and stop the
+  iteration". With the smooth rates of this page it reaches the same lane in more iterations.

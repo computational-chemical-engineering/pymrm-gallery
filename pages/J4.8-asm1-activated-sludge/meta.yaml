@@ -86,7 +86,7 @@ caveats: >
   dispersion; the settler is a separation point, as the paper allows, so the
   dissolved components of the return sludge equal the lane outlet, except oxygen,
   which is taken as used up; the return-sludge solids are imposed rather than set
-  by a sludge age, and they release nitrogen, which raises the alkalinity needed. The unaerated fractions above 0.50 are outside the range the
+  by a sludge age, and they release nitrogen, which raises the alkalinity needed with no unaerated zone. The unaerated fractions above 0.50 are outside the range the
   paper advises. Continuity
   constrains stoichiometry only - it says nothing about whether the rate
   expressions or the parameter ranges are right.
