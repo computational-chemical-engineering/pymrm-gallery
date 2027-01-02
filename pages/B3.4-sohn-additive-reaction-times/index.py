@@ -997,11 +997,12 @@ RUNTIME = dict(contract=T_CONTRACT, results=T_RESULTS, validation=T_VALID, break
 #   (indexed by name, `KeyError` when missing); each function raises a `ValueError` for a name it does not know. D1 holds for any $f$ as
 #   long as the gas kinetics are first order and $D_e$ and $k$ are constant.
 # - **Another shape:** `F=1` is the slab, `F=2` the long cylinder and `F=3` (the default) the sphere. Give `F` to the pellet
-#   and to the law: `Pellet(400, s, kin, F=1)` (400 cells; `kin` is "n1", "n3" or "grain") and `closed_form.X_law(t, kin, s, F=1)`. `gap_extreme_P1`, `crossing_P1`,
+#   and to the law: `Pellet(400, s, kin, F=1)` (400 cells; `kin` is "n1", "n3" or "grain"; `March` and `ramp_P2` take only "n1" and "n3") and `closed_form.X_law(t, kin, s, F=1)`. `gap_extreme_P1`, `crossing_P1`,
 #   `departure_P1` and `ramp_P2` pass one `F` on to both. R2 to R5 are for the sphere.
 # - **Varying conditions:** `March(..., Z=..., Y=...)` takes your own histories, and `law_history` gives the law under the
 #   same ones. $Z$ and $Y$ are ratios to the values at $t = 0$, so both start at 1; a march stops with an error
-#   when $Y$ or $Z$ starts at zero, and when $Y$ rises again from zero later. `law_history` needs $Z > 0$. A varying concentration alone needs no march: use `Pellet` at $\tau = \int Y\,dt$ (D2).
+#   when $Y$ or $Z$ starts at zero. It can also stop when $Y$ rises again later from zero or nearly zero. `law_history`
+#   needs $Z > 0$ at all times (a zero gives a `ZeroDivisionError`). A varying concentration alone needs no march: use `Pellet` at $\tau = \int Y\,dt$ (D2).
 # - **Not covered:** the conversion gap at a finite $Sh^{\ast}$ (D1 gives the time), a non-isothermal pellet, a varying $D_e$, gas kinetics other than first order,
 #   check values for temperature histories other than Fig. 7's and the linear family.
 # - Related: `B3.1` (nonporous limit, `Shell`), `B3.2` (grain law [17]), `B3.3`, `B1.1` (effectiveness factor in D5),
