@@ -3703,9 +3703,10 @@ models:
       predecessors the paper derives them from, and the four reactors meet the
       paper's own closed forms (15), (19), (22) and (28)-(31), the last on all
       four printed branches d = 0, 1, 2, 3 - and then measures the question the
-      paper poses, by solving all four classes in all four of its batch-solids
-      contactings and fitting every class to every other class's response (64
-      fits, all parameters free). ONE run at ONE flow rate hardly shows the class;
+      paper poses, by solving all four classes in its batch, plug-flow and
+      mixed-flow reactors, the last also with C_A held, and fitting every class to
+      every other class's response (64 fits, the reaction order given and all
+      other parameters free). ONE run at ONE flow rate hardly shows the class;
       a second run at half the flow rate does, with the reaction order known: one set of constants for both runs
       then leaves at least 1.69e-2 <!-- claim: two_runs_smallest --> RMS in
       conversion between parallel and series in the batch, the bed and the
@@ -3720,9 +3721,11 @@ models:
       0.32 <!-- claim: sbs_twin_double_poison_plug --> in conversion in the bed
       when it is doubled) or another reactant content at the same poison content
       (0.46 <!-- claim: sbs_twin_double_reactant_plug --> in the bed when it is
-      doubled). The rest is about one run.
-      ALL FOUR DEVICES ARE EXACTLY DEGENERATE SOMEWHERE, by five identity families
-      the paper does not state: in any well-mixed fluid at constant flow the
+      doubled), against the same parallel constants. With refitted constants the
+      other reactant content needs the second flow rate as well: parallel decay
+      with n' = 0 does not respond to it either. The rest is about one run.
+      ALL FOUR DEVICES ARE EXACTLY DEGENERATE SOMEWHERE, by five identity families,
+      of which the paper states only the first (n' = 0, p. 267): in any well-mixed fluid at constant flow the
       performance relation makes C_R = kappa C_A^n a at every instant, so in one run series
       deactivation of order (n', d) IS parallel deactivation of order
       (n n', d + n') for any n (below 1e-8 over nine order combinations at
@@ -3769,8 +3772,9 @@ models:
       recommended device is then priced: it gives d cleanly whatever n' is, but
       naming the class needs a SET of runs spanning 0.204 in C_A/C_A0 at 5 %
       precision on k'_d (0.111 at 2 %), root-found (two runs at the same C_A
-      with another feed C_A0 single out series only: k'_d changes there and not
-      for parallel or independent decay) - and that 0.204 is an ORDER,
+      and poison content with another feed C_A0 single out series only: k'_d rises
+      there, does not change for parallel or independent decay, and falls when a
+      poison is used up) - and that 0.204 is an ORDER,
       not a design constant: swept over the two unprinted choices it hides (where
       the level set starts, how many levels) it ranges 0.073 to 0.382. Its
       one-knob/two-constraint
@@ -3783,7 +3787,7 @@ models:
       pymrm bed (ConvFluxTVD, one newton solve per fluid profile, outlet on the
       extrapolated face) meets an independent quadrature at second order in
       space and in time, each axis refined with the other's error cancelled
-      (1.6e-6 in conversion at production settings), and with the fluid accumulation term
+      (1.5e-6 in conversion at production settings), and with the fluid accumulation term
       retained it prices the pseudo-steady assumption the paper states on p. 269:
       first order in eps (slope 1.000), crossing the stated resolution at eps* = 4.3e-3, i.e.
       about four minutes of run for a 1 s fluid residence time, of the
@@ -3901,14 +3905,16 @@ models:
       and its sigma -> 0 limit (exactly degenerate with independent deactivation)
       is reported separately.
 
-      SCOPE: the recycle contacting of Fig. 1d is out, as the paper itself says it
-      "offers no particular advantage"; so are the flowing-solids devices of
+      SCOPE: the recycle contacting of Fig. 1d is out: at high recycle rates it
+      approaches the mixed reactor, and except for that the paper says it "offers no
+      particular advantage" (p. 270); so are the flowing-solids devices of
       Fig. 1's lower row.
 
       NUMERICS WORTH COPYING: the activity is marched in w = (a^(1-d) - 1)/(1-d),
       the paper's own linearising substitution behind eqs. (28)-(32). It removes
-      a^d from every right-hand side and makes the finite-time extinction of d < 1
-      (the printed d = 0 case) ordinary rather than stiff; with a terminal event
+      a^d from the decay equation (the poison balance of side-by-side decay keeps
+      it), and for d < 1 (the printed d = 0 case) the run only has to stop where the
+      activity is used up; with a terminal event
       at extinction it cut this page's separability sweep from tens of minutes to
       a few. Whole page: about 660 s (the central-difference Jacobian
       and the identifiability profiles doubled it from 310 s).

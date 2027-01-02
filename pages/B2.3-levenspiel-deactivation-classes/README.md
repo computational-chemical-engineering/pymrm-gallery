@@ -13,8 +13,8 @@ run at half the flow rate (in a batch, half the fluid) tells these two apart if
 the order of the main reaction is known: one set of constants for both runs then
 leaves at least 0.016 <!-- claim: two_runs_smallest --> in all three reactors. A
 poison in the feed that is used up still looks like parallel decay after both
-runs, and shows when the poison content or the reactant content of the feed is
-changed. In a packed bed the spent catalyst also tells, because only under
+runs, and shows in a third run with another poison content or another reactant
+content of the feed. In a packed bed the spent catalyst also tells, because only under
 series decay does the inlet stay fully active. These results are for first-order
 rates, runs of three decay times, and a conversion on fresh catalyst of
 0.60 <!-- claim: fresh_conversion_mixed --> to
@@ -103,9 +103,17 @@ because none is reported.
   0.21 <!-- claim: sbs_twin_double_poison_batch --> in the batch, and doubling
   the reactant content at the same poison content by up to
   0.46 <!-- claim: sbs_twin_double_reactant_plug --> and
-  0.30 <!-- claim: sbs_twin_double_reactant_batch -->, because the parallel
-  $\lambda$ goes as $C_{\rm A0}^{\,n'}$ and side-by-side with a first-order
-  reaction does not respond.
+  0.30 <!-- claim: sbs_twin_double_reactant_batch -->, against the same parallel
+  constants. Refitted constants are the harder test. Over the first run and one
+  with the poison doubled, one parallel set still leaves an RMS of about
+  0.064 <!-- claim: sbs_refit_poison_smallest --> or more in the three reactors. Over
+  the first run and one with the reactant doubled it leaves only
+  1.0e-4 <!-- claim: sbs_refit_reactant_batch --> in the batch,
+  4.0e-4 <!-- claim: sbs_refit_reactant_mixed --> in the mixed reactor and
+  1.9e-3 <!-- claim: sbs_refit_reactant_plug --> in the bed, because parallel decay
+  with $n' = 0$ does not respond to the reactant content either. A third run at half
+  the flow rate removes that: one set then leaves about
+  0.016 <!-- claim: sbs_refit_reactant_flow_smallest --> or more.
 - **The reaction order must be known for that, and a batch cannot give it.** The
   fits above take $n$ as known. In the bed and the mixed reactor the conversions
   on fresh catalyst at the two flow rates give it. In a batch they do not, since
@@ -121,7 +129,9 @@ because none is reported.
   | parallel / series | second flow rate, $n$ free, batch | no (3.2e-3 <!-- claim: two_runs_batch_free_n -->) |
   | side-by-side / parallel | second flow rate, batch and bed | no |
   | side-by-side / parallel | second flow rate, mixed reactor | no (2.1e-4 <!-- claim: two_runs_mixed_sbs_vs_par -->) |
-  | side-by-side / parallel | other poison or reactant content | yes (bed, batch: see above) |
+  | side-by-side / parallel | second run, other poison content | yes (about 0.064 <!-- claim: sbs_refit_poison_smallest --> or more, all three reactors) |
+  | side-by-side / parallel | second run, other reactant content | no (leaves 1.9e-3 <!-- claim: sbs_refit_reactant_largest --> in the bed, less in the other two) |
+  | side-by-side / parallel | other reactant content and a second flow rate | yes (about 0.016 <!-- claim: sbs_refit_reactant_flow_smallest --> or more, all three reactors) |
 - **Separability of one run measured, not asserted: 64 fits, and little is
   separable.** Every class is fitted to every other class's response with all
   its parameters free ($\kappa$, $\lambda$, $d$, $n'$, and $\sigma$ for
@@ -175,8 +185,9 @@ because none is reported.
   reverses sign (+0.1404 <!-- claim: bed_profile_contrast_par --> vs
   -0.8229 <!-- claim: bed_profile_contrast_ser -->): the activity rises along the bed for
   parallel decay and falls for series, the reverse of the deposit. One assay of
-  the spent catalyst reads that off. The profile singles out series, and a flat
-  one independent decay; parallel and side-by-side have the same inlet activity
+  the spent catalyst reads that off. The profile singles out series. A flat
+  one means independent decay, or a poison in the feed in such excess that its content
+  hardly falls along the bed. Parallel and side-by-side have the same inlet activity
   and, at $n = n' = d = 1$, the same profile (below
   1e-8 <!-- claim: bed_profile_sbs_vs_parallel_twin -->). This is `B2.2`'s result that parallel coke descends
   along the bed and consecutive coke ascends, reached from the opposite direction, with `B2.2`'s own numbers
@@ -208,11 +219,13 @@ because none is reported.
   root-finding at 5 % over $C_{\rm LO}$ = 0.05–0.40 and 3–9 levels gives
   0.073 <!-- claim: constC_span_prec5pct_min --> to
   0.382 <!-- claim: constC_span_prec5pct_max -->, monotone in the starting
-  level. Two runs at the same $C_{\rm A}$ with a different feed single out series
-  decay: $k'_d$ does not change under parallel or independent decay, and under
-  series decay a feed 20 %
-  richer changes it by a factor 1.333 <!-- claim: constC_feed_ratio_series --> (at
-  $C_{\rm A} = 0.4\,C_{\rm A0}$, $n' = 1$).
+  level. Two runs at the same $C_{\rm A}$ and the same poison content with a
+  different reactant feed single out series decay: only there does $k'_d$ rise with
+  the feed. A feed 20 % richer changes it by a factor
+  1.333 <!-- claim: constC_feed_ratio_series --> under series decay (at
+  $C_{\rm A} = 0.4\,C_{\rm A0}$, $n' = 1$) and by a factor
+  0.81 <!-- claim: constC_feed_ratio_sbs --> when a poison is used up
+  ($\sigma = 0.8$, $d = 1$); under parallel or independent decay it does not change.
 - **One knob, two constraints, with an exact blind spot at $d = 1$.** With a
   poison that is consumed, holding $C_{\rm A}$ does not hold $C_{\rm P}$. But
   the consumption rate goes as $a^{d-1}$, so at $d = 1$ it is *constant* and
@@ -344,7 +357,8 @@ Runtime: about 11 minutes per run.
   for series decay. It is the other way round; those words fit the coke deposit.
 - 2026-12-22: stated that no experiment in a batch or a bed can distinguish
   side-by-side from parallel decay. No single run can; a second run with another
-  poison content or another reactant content of the feed does.
+  poison content of the feed does. Another reactant content does so only together
+  with a run at another flow rate.
 - 2026-12-22: called the $\sigma = 0$ row the paper's own protocol for eq. (6)
   and said that the page confirms it. With $C_{\rm P}$ held and the poison
   consumed, the order read off $\tau'$ is $2 - 1/d$, not $d$; the activity must
@@ -355,3 +369,14 @@ Runtime: about 11 minutes per run.
 - 2026-12-22: stated without exception that parallel, series and independent
   decay stay distinct in the batch. Parallel and independent coincide there at
   $\kappa = \lambda$.
+- 2027-01-02: stated (also in the entry of 2026-12-22 on side-by-side decay, now
+  corrected) that a second run with another reactant content of the feed separates
+  side-by-side from parallel decay. Parallel decay with $n' = 0$ and refitted
+  constants describes both runs; a run at another flow rate is needed as well.
+- 2027-01-02: stated that a flat activity profile along the bed means independent
+  decay. A poison in the feed in large excess gives a flat profile too.
+- 2027-01-02: stated that the page solves all four of the paper's batch-solids
+  contactings. It leaves out the recycle reactor; its fourth case is the mixed
+  reactor with $C_{\rm A}$ held.
+- 2027-01-02: called all five identity families unstated in the paper. The paper
+  states the first one ($n' = 0$, p. 267).
