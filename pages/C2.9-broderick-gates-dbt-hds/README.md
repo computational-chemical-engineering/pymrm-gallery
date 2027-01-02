@@ -84,6 +84,8 @@ for eq 5; which of the two forms, and which adsorption mechanism, is right is no
 
 ## Corrections
 
+- 2027-01-02: the Reuse section called `C2.1` "parity and refit of a fitted kinetics". Nothing is
+  fitted on `C2.1`.
 - 2026-11-29: the page attached the selectivity ratio 1.201 <!-- claim: R4_Ediff_only_548_over_598 --> to the quoted intrinsic gap "by 1.1 x 10^7 J/kg mol". It belongs to the Summary's difference of its two intrinsic energies,
   1.0e7 <!-- claim: T0_summary_dEterm_Ediff_Jkmol --> J/kmol; the quoted value gives a larger ratio.
 - 2026-11-29: the page rounded the largest departure from the printed phi_min and the gap of eq 3/7

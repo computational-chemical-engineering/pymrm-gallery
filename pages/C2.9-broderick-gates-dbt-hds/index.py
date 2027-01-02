@@ -1747,8 +1747,8 @@ say("- **Rates.** The paper offers its equations for preliminary estimates (p. 6
 #   that names the hydrogen. For another rate law rewrite
 #   `_rates`, as `PlugFlowCheckEq5` does for eq 5; for another network also `_rhs`. Constants of
 #   another equation passed as `p3` are marched in eq 3 without a warning.
-# - Related pages: `C2.1` (parity and refit of a fitted kinetics), `C2.11` (does a selectivity
-#   follow from the printed model), `C2.7` (audit of printed standard errors and apparent
+# - Related pages: `C2.1` (printed rate constants against the measured conversions, nothing
+#   fitted), `C2.11` (does a selectivity follow from the printed model), `C2.7` (audit of printed standard errors and apparent
 #   activation energy), `C2.10`, and `D3.9` (trickle-bed hydrotreater of Korsten and
 #   Hoffmann, with other kinetics).
 

@@ -258,12 +258,18 @@ class BertyReactor:
     Unknowns ``zE, zC`` scaled by ``scale`` (the expected conversions) so both are of
     order one (pitfall P7); the rates are model III at the outlet composition, with
     activity ``a1`` on ``r1``, ``a2`` on ``r2`` and the factor ``F`` on ``r2``.
+
+    ``rate_law`` is another rate law, a function ``(par, T, P, F) -> (r1, r2)`` in mol/(kg s)
+    with the pressures ``P`` in bar and the species ``[E, O, C, EO, W]`` on the last axis.
+    Without it the reactor uses :func:`rates`, model III.
     """
 
     # the operating condition of one run (T, P, feed, flow, mass), the two activities,
     # the r2 factor and the scale of the unknowns
     # codehealth: allow params -- one Berty run: operating condition, activities, factor
-    def __init__(self, par, T, P_total, xI, phi, W, F=1.0, a1=1.0, a2=1.0, scale=(1e-2, 1e-2)):
+    def __init__(self, par, T, P_total, xI, phi, W, F=1.0, a1=1.0, a2=1.0, scale=(1e-2, 1e-2),
+                 rate_law=None):
+        self.rate_law = rates if rate_law is None else rate_law
         self.par, self.T, self.P_total, self.xI = par, T, P_total, xI
         self.phi, self.W, self.F, self.a1, self.a2 = phi, W, F, a1, a2
         self.scale = np.asarray(scale, dtype=float).reshape(1, 2)
@@ -272,7 +278,7 @@ class BertyReactor:
     def outlet_rates(self, zE, zC):
         """``(r1, r2)`` at the outlet composition of conversions ``zE, zC``."""
         P = pressures(outlet_fractions(self.xI, zE, zC), self.P_total)
-        r1, r2 = rates(self.par, self.T, P, self.F)
+        r1, r2 = self.rate_law(self.par, self.T, P, self.F)
         return self.a1 * r1, self.a2 * r2
 
     def _g(self, u):

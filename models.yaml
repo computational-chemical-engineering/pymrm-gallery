@@ -5228,8 +5228,8 @@ models:
     description: >
       Do the selectivity conclusions of Borman and Westerterp (1995) follow from
       their preferred model III with the printed Table 6? At the composition of
-      their Figure 6 the directions do: CO2 raises the selectivity, ethene oxide
-      and temperature lower it. The level does not: the model gives
+      their Figure 6 the directions for CO2, ethene oxide and temperature do: CO2
+      raises the selectivity, the other two lower it. The level does not: the model gives
       99.6 <!-- claim: sigma_T_F1_pct --> % where the authors' own calculated
       curves lie at 66 <!-- claim: fig6_curves_min_pct --> to
       75 <!-- claim: fig6_curves_max_pct --> %. One factor of
