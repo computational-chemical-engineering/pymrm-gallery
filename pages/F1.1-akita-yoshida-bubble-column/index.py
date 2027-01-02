@@ -915,8 +915,9 @@ say("The Akita-Yoshida deviation here is <<a:.2f>> times that of eq. 19 on F1.4 
 # - Do not use eq. 18 for a 7.7 cm column. The 1974 product is uncertain there. The measured
 #   $k_La$ of water at 30 °C (1973 Figure 7) is about half of both. At 20 °C (1974 Figure 12) the
 #   value calculated with eq. 32 and the measured bubble sizes is on average close to the observed
-#   $k_La$ of water, glycol and methanol in that column (ratio printed in Results). The papers do not
-#   explain this difference.
+#   $k_La$ of water, glycol and methanol in that column (ratio printed in Results). The water points
+#   of Figure 12 lie between 3 and 22 per hour, those at 30 °C between 22 and 157 per hour. So the
+#   two figures differ in $k_La$ as well as in temperature. The papers do not explain the difference.
 # - The authors report that eq. 11 agrees with the holdups of Fair (1962) in columns of 47 and
 #   107 cm and of Towell (1965) in a 41 cm column, eq. 18 with Towell's $k_La$, and eq. 19 with
 #   Towell's bubble size within 20 % (1974, p. 90). This page has not checked those data.
