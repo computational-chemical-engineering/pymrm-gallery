@@ -1,0 +1,30 @@
+dataset_id: gupta-1999-fig4-lower
+title: 'Fig. 4 of Gupta et al. (1999): lower power against slab thickness, four thicknesses (computed curve)'
+status: complete
+source:
+  authors: ["Gupta, N.", "Midha, V.", "Balakotaiah, V.", "Economou, D. J."]
+  year: 1999
+  title: Bifurcation Analysis of Thermal Runaway in Microwave Heating of Ceramics
+  container: Journal of The Electrochemical Society 146(12), 4659-4665
+  doi: 10.1149/1.1392690
+  access: Read from a filed copy of the article, 2027-01-01; no PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 4 (p. 4662), the curve labelled "Extinction locus"
+  tool: pdftoppm -r 300 and the script digitise_gupta_fig4_lower.py (numpy, Pillow), kept outside the repository
+  procedure: Linear axes from the centres of the four frame lines. On the pixel row of each thickness the centre of the drawn line,
+    mean of three rows; the tick marks on the frame are left out.
+  resolution: 300 ppi; 0.023 kW/cm3 per pixel
+  operator: Claude Opus 5.6 (assisted)
+  date: '2027-01-01'
+  estimated_error: half the drawn line width, column half_line_width_kW_cm3
+  completeness: four thicknesses, 2, 3, 3.25 and 4 cm. A second reader took the same four points independently; the two readings differ by
+    less than 0.01 kW/cm3.
+conditions: Table I of the paper. COMPUTED curve of the paper, not measurements.
+columns:
+- {name: figure, unit: '-', description: figure number}
+- {name: point, unit: '-', description: 'lower power (extinction in the paper) and the slab thickness'}
+- {name: thickness_cm, unit: cm, description: slab thickness}
+- {name: power_kW_cm3, unit: kW/cm3, description: 'applied power (1/2) omega eps1 E0^2, axis value times 10'}
+- {name: half_line_width_kW_cm3, unit: kW/cm3, description: half the width of the drawn line at the point}

@@ -1,0 +1,5 @@
+figure,point,thickness_cm,power_kW_cm3,half_line_width_kW_cm3
+4,lower power d=2 cm,2.00,1.0520,0.0925
+4,lower power d=3 cm,3.00,0.9364,0.0925
+4,lower power d=3.25 cm,3.25,0.8247,0.0963
+4,lower power d=4 cm,4.00,0.6243,0.0809

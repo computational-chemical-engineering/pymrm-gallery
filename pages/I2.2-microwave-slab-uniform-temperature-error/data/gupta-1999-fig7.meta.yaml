@@ -1,0 +1,30 @@
+dataset_id: gupta-1999-fig7
+title: 'Fig. 7 of Gupta et al. (1999): thickness at the ends of its loops, and the upper power of Fig. 4 at those thicknesses'
+status: complete
+source:
+  authors: ["Gupta, N.", "Midha, V.", "Balakotaiah, V.", "Economou, D. J."]
+  year: 1999
+  title: Bifurcation Analysis of Thermal Runaway in Microwave Heating of Ceramics
+  container: Journal of The Electrochemical Society 146(12), 4659-4665
+  doi: 10.1149/1.1392690
+  access: Read from a filed copy of the article, 2027-01-01; no PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Figs. 7 (p. 4663) and 4 (p. 4662)
+  tool: pdftoppm -r 300 and the script digitise_gupta_fig7.py (numpy, Pillow), kept outside the repository
+  procedure: Linear axes from the centres of the frame lines. The end of a loop is the largest or smallest thickness on the centre of
+    the drawn line; the power is the centre of the upper-power curve of Fig. 4 on the pixel row of that thickness, mean of three rows.
+  resolution: 300 ppi; 0.0091 cm (Fig. 7) and 0.023 kW/cm3 (Fig. 4) per pixel
+  operator: Claude Opus 5.6 (assisted)
+  date: '2027-01-01'
+  estimated_error: half the drawn line width along the axis, columns half_line_width_cm and fig4_half_line_width_kW_cm3
+  completeness: the right end of the S curve and both ends of the two closed loops of Fig. 7
+conditions: Table I of the paper; the caption of Fig. 7 gives 2.5 kW/cm3. COMPUTED curves of the paper, not measurements.
+columns:
+- {name: figure, unit: '-', description: figure number}
+- {name: point, unit: '-', description: which end of which curve}
+- {name: thickness_cm, unit: cm, description: slab thickness at that end}
+- {name: half_line_width_cm, unit: cm, description: half the width of the drawn line in Fig. 7}
+- {name: fig4_power_kW_cm3, unit: kW/cm3, description: upper power drawn in Fig. 4 at that thickness}
+- {name: fig4_half_line_width_kW_cm3, unit: kW/cm3, description: half the width of the drawn line in Fig. 4 along the power axis}

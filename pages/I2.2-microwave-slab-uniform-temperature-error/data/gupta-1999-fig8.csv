@@ -1,0 +1,14 @@
+figure,point,tan_d0,power_kW_cm3,half_line_width_kW_cm3
+8,lower power d=1 cm,0.0002,4.524,0.047
+8,lower power d=1 cm,0.0005,3.495,0.045
+8,lower power d=1 cm,0.001,2.806,0.043
+8,lower power d=1 cm,0.0012,2.635,0.044
+8,lower power d=1 cm,0.002,2.194,0.044
+8,lower power d=1 cm,0.005,1.520,0.034
+8,lower power d=1 cm,0.01,1.115,0.030
+8,lower power d=1 cm,0.02,0.798,0.025
+8,lower power d=1 cm,0.03,0.646,0.027
+8,upper power d=1 cm,0.005,4.473,0.129
+8,upper power d=1 cm,0.01,2.273,0.078
+8,upper power d=1 cm,0.02,1.165,0.045
+8,upper power d=1 cm,0.03,0.799,0.034

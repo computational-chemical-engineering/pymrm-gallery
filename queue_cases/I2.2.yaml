@@ -1,28 +1,26 @@
 id: I2.2
 section: I
-title: Thermal runaway in microwave-heated materials
 catalog_reference: Kriegsmann, Journal of Applied Physics 71 (1992)
 priority: P2
 tier: T2
-structures: S3
-status: needs-paper
+status: published
+title: "Kriegsmann (1992): thermal runaway of a microwave-heated ceramic slab, and the error of taking its temperature as uniform"
+source_decision: 'DECIDED BY THE PLANNER 2027-01-01 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (PAGE = PDF + 1958). ALL EQUATIONS
+  PRINTED; NO CONSTANT OF FIGS. 1-4 AND NO RESULT AS A NUMBER. CONSTANTS AND AN INDEPENDENT FULL SOLUTION FROM GUPTA ET AL. 1999
+  (J. ELECTROCHEM. SOC. 146, 4659), TABLE I AND FIGS. 1, 4, 5 (OPEN COPY, TO BE FILED).'
+structures: [S3]
 reference:
   authors:
   - Kriegsmann, G. A.
   year: 1992
   title: 'Thermal runaway in microwave heated ceramics: A one-dimensional model'
-  container: Journal of Applied Physics 71 1960-1966
+  container: Journal of Applied Physics 71(4) 1960-1966
   doi: 10.1063/1.351191
 paper:
-  on_disk: null
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Kriegsmann1992-thermal-runaway-microwave-heated-ceramics-1D-model-JApplPhys71-1960.pdf
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2027-01-01'
+blocker: null
+notes: 'Second source: Gupta, Midha, Balakotaiah, Economou 1999, doi 10.1149/1.1392690. Printed alpha = hd/2K does not fit Eqs. 5c,d (factor 2); four
+  smaller misprints (ledger M2-M5). Crossref 2027-01-01: no correction of either paper registered.'
+updated: '2027-01-01'

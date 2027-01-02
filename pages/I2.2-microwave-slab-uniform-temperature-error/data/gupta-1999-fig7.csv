@@ -1,0 +1,6 @@
+figure,point,thickness_cm,half_line_width_cm,fig4_power_kW_cm3,fig4_half_line_width_kW_cm3
+7,"S curve, right end",3.666,0.032,2.019,0.189
+7,"loop 2, left end",4.210,0.027,1.981,0.166
+7,"loop 2, right end",5.349,0.032,2.081,0.189
+7,"loop 3, left end",6.409,0.032,2.000,0.139
+7,"loop 3, right end",7.054,0.027,2.100,0.146

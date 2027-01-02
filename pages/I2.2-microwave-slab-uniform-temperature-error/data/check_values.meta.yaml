@@ -1,0 +1,27 @@
+dataset_id: check-values
+title: "Independent check values: both critical powers of the uniform and the full model, the thickness scan, and the closed Frank-Kamenetskii slab"
+status: complete
+source:
+  authors: ["Kriegsmann, G. A."]
+  year: 1992
+  title: "Thermal runaway in microwave heated ceramics: A one-dimensional model"
+  container: "Journal of Applied Physics 71(4), 1960-1966"
+  doi: 10.1063/1.351191
+  access: >
+    The equations are Eqs. 4, 5, 9, 10, 13, 14 and 15 of Kriegsmann (1992), pp. 1962-1964; the constants are those of Table I of
+    Gupta et al. (1999), J. Electrochem. Soc. 146, 4659-4665, doi 10.1149/1.1392690, p. 4661. The values are computed, not read from the papers.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script i22_check_values.py (numpy and scipy: Chebyshev collocation with 64 intervals, brentq, bounded search), 2027-01-01; no pymrm, no page code"
+  date: 2027-01-01
+  estimated_error: "below the rtol of each row; the 1 cm rows were compared with scipy solve_bvp (below 1e-8) and with 96 intervals (below 1e-9)"
+conditions: >
+  Table I of Gupta et al. (1999) at 0.1 to 8 cm; rows named arr use the Arrhenius law with the constants 1000 and 10, rows named h10 a
+  heat-transfer coefficient of 10 W/m2 K; rows named fk the closed slab with an even field.
+notes: "182 rows; the script's output, unchanged. The rows Bi_hd_over_K_1cm, R_radiation, k_1cm, k1_1cm and the flux factor guard the transcription only."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
