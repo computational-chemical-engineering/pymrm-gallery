@@ -7095,9 +7095,9 @@ models:
     slug: akita-yoshida-bubble-column
     title: "Akita and Yoshida: gas holdup and kLa in bubble columns"
     description: >
-      The 1973 kLa correlation of Akita and Yoshida matches the water data that went
-      into its coefficient, but not the higher kLa they measured in a sodium sulfite
-      solution. Also checked: their holdup correlation against the printed ranges, and
+      At the measured gas holdup, the 1973 kLa correlation of Akita and Yoshida matches
+      the water data at 30 °C that went into its coefficient, but not the higher kLa they
+      measured in a sodium sulfite solution. Also checked: their holdup correlation against the printed ranges, and
       the 1974 area times kL against the 1973 kLa. A correlation page; it calls no
       pymrm operator.
     section: F
