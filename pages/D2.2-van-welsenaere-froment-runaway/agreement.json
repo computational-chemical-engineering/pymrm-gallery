@@ -162,6 +162,25 @@
       "rtol": 0.05,
       "unit": "K"
     },
+    "dT_hotspot_1pct_700K_max_K": {
+      "kind": "value",
+      "value": 4.626238191224161,
+      "rtol": 0.001,
+      "unit": "K",
+      "note": "from criterion 1's critical p0 to twice it, by integration in z"
+    },
+    "dT_hotspot_1pct_650K_max_K": {
+      "kind": "value",
+      "value": 28.244402877740526,
+      "rtol": 0.001,
+      "unit": "K",
+      "note": "as at 700 K"
+    },
+    "c2_upper_below_critical_715K_pct": {
+      "kind": "value",
+      "value": 1.5640830450164733,
+      "rtol": 0.01
+    },
     "hotspot_p0190_K": {
       "kind": "value",
       "value": 1164.674525837026,
@@ -312,6 +331,15 @@
     "steepest_sensitivity_above_crit_pct": [
       "10"
     ],
+    "c2_upper_below_critical_715K_pct": [
+      "1.6"
+    ],
+    "dT_hotspot_1pct_650K_max_K": [
+      "28"
+    ],
+    "dT_hotspot_1pct_700K_max_K": [
+      "4.6"
+    ],
     "n_examples": [
       "30"
     ],
@@ -454,6 +482,12 @@
     "hotspot_p0190_K": [
       "c_p multiplied by rho_g (the units trap)"
     ],
+    "dT_hotspot_1pct_700K_max_K": [
+      "c_p multiplied by rho_g (the units trap)"
+    ],
+    "dT_hotspot_1pct_650K_max_K": [
+      "c_p multiplied by rho_g (the units trap)"
+    ],
     "steepest_sensitivity_above_crit_pct": [
       "critical p0 taken as the Eq. 28 upper limit"
     ],
@@ -476,6 +510,9 @@
       "Eq. 28 without the square"
     ],
     "mean_error_c2_max_pct": [
+      "Eq. 28 without the square"
+    ],
+    "c2_upper_below_critical_715K_pct": [
       "Eq. 28 without the square"
     ],
     "criterion1_brackets_exact": [

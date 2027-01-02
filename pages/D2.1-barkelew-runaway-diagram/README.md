@@ -284,7 +284,7 @@ first criterion, which their Example 1, at 625 K, calls entirely safe.
   the simplified form the paper uses, the chart is up to
   22.2 <!-- claim: chart_vs_crit2_max_dev_pct --> % above.
 - 2027-01-02: stated that the two pages "disagree by a few percent in a direction that
-  depends on the wall temperature". That holds for the first criterion only: against the
+  depends on the wall temperature". The few percent hold for the first criterion only: against the
   second criterion the chart differs by -2.1 <!-- claim: chart_vs_crit2_min_dev_pct --> % to
   +22.2 <!-- claim: chart_vs_crit2_max_dev_pct --> %, and against the explicit lower
   limit of the first criterion by +11.0 <!-- claim: chart_vs_lower_limit_min_pct --> % to
@@ -343,3 +343,6 @@ first criterion, which their Example 1, at 625 K, calls entirely safe.
 - 2026-10-30: the Reuse advice said the validation section already changes
   `reaction` to another reaction order; it does so in the quadrature route
   (`tau_max_phase(order=...)`), not in `BarkelewTube`.
+- 2027-01-02: stated that one lost decimal point anywhere in the parameter table breaks all
+  four printed quantities that check its reading; t_w and T_M depend on `a` only, and none
+  of the four tests the velocity `u`.

@@ -539,12 +539,12 @@
       "Taylor: elapsed time 240 s read as 420 s"
     ],
     "taylor_D_rel_err": [
-      "Taylor: Eq. 25 with the mean velocity, 192 -> 48",
+      "Taylor: Eq. 25 with 48 and the centreline velocity",
       "Taylor: tube radius 0.0252 read as 0.0522 cm",
       "Taylor: mean velocity in Eq. 25, 192 kept"
     ],
     "taylor_D_inside_range": [
-      "Taylor: Eq. 25 with the mean velocity, 192 -> 48",
+      "Taylor: Eq. 25 with 48 and the centreline velocity",
       "Taylor: tube radius 0.0252 read as 0.0522 cm",
       "Taylor: mean velocity in Eq. 25, 192 kept"
     ],

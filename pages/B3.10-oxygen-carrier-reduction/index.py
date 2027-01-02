@@ -104,7 +104,7 @@ def table(head, rows):
 # oxidise nearly all the gas while it rises through the bed. The circulation rate of the solids sets how much oxygen is
 # supplied; the reaction rate sets the amount held, the solids inventory in kg per MW of fuel, which therefore
 # follows from the reduction kinetics. Abad et al. measured the kinetics by thermogravimetry on two carriers supported on
-# alumina, Fe60Al-FG and Ni40Al-FG (freeze granulated); the constants of the third, Cu10Al-I (impregnated), are from an
+# alumina, Fe60Al-FG and Ni40Al-FG (freeze granulated); the constants of the third, Cu10Al-I (impregnated), are from a
 # work of the same authors that the paper cites (its ref 16), and the reactivities at 2.0 MPa from another (its ref 21). They give the inventories for H₂, for CO and for a syngas.
 #
 # The paper calls its reactor estimate preliminary (pp. 1850 and 1853) and says that "higher solids inventories
@@ -256,7 +256,8 @@ _low = min(B["particle_rows"], key=lambda q: q["lowest"])
 NAME = {"Cu": "copper", "Fe": "iron", "Ni": "nickel"}
 say("**Abad et al. (2007) give copper and iron oxygen-carrier amounts for a chemical-looping fuel reactor; they follow from the reaction rates printed in the same paper, "
     "<<k:d>> of <<N:d>> for H₂ or CO alone, at 99.5 % fuel and 30 % carrier conversion.** "
-    "Asking for 99.9 % fuel takes <<c:.1f>> to <<d:.1f>> % more carrier. "
+    "In the paper's reactor model, with the gas in plug flow and no resistance between bubbles and emulsion, a fuel conversion of 99.9 % takes "
+    "<<c:.1f>> to <<d:.1f>> % more copper or iron carrier than one of 99.5 %. "
     "In the page's particle model, going from 90 to 250 µm, which the paper found to have no effect (p. 1847), lengthens "
     "the time to half conversion by less than 5 % while the pore tortuosity factor is below about <<g:.1f>>, or <<j:.1f>> with molecular diffusion, "
     "5 % fuel and the rounded oxygen capacity taken unfavourably. "
@@ -432,14 +433,16 @@ say("The critical $\\phi^2$ is that of the 250 µm particle at which $t_{50}$ is
     "<<t:.1f>>, the smallest value in the table.", a=B["c15_small_max"], b=B["c15_large_min"], c=100 * B["c16_effect_max"], t=min(q["t_star"] for q in B["particle_rows"]))
 table(["tortuosity for 5 %", "as chosen", "molecular diffusion in series", "5 % fuel at the surface", "uptake from $(1-\\varepsilon)\\rho_m$", "first two together"],
       [[f"{NAME[q['o']]}, {q['g']}", f"{q['t_star']:.1f}", f"{q['series']:.1f}", f"{q['dilute']:.1f}", f"{q['grain']:.1f}" if q["o"] != "Cu" else "same", f"{q['lowest']:.1f}"] for q in B["particle_rows"]])
+_gr = min((q for q in B["particle_rows"] if q["o"] != "Cu"), key=lambda q: q["lowest"] * q["grain"] / q["t_star"])
 # the critical tortuosity goes as 1/R_OC; half unit of the printed R_OC: 0.005
 _two = [[_P[o, "CO"]["t_star"] / (1 + h / src.carrier[o]["R_OC"]) for h in (0.005, -0.005)] for o in ("Fe", "Cu")]
 say("The last table changes one reading at a time and then the first two together. Molecular diffusion uses binary diffusivities in N₂ of 7.8e-5 (H₂) and 2.0e-5 m²/s (CO) at 298 K, scaled with $T^{1.75}$ (CHOSEN "
     "round values, not from the paper); 5 % fuel is the lowest content in the paper's kinetic tests (p. 1845); $\\rho_m$ is the printed molar density of the grains, so this reading counts all the solid of the iron and nickel carriers as active oxide (Table 1: 60 and 40 wt %), an upper bound on the uptake; it is not applied to copper. The order of the six cases depends on these readings: "
     "with molecular diffusion and 5 % fuel together, <<jg>> on <<jo>> comes out lowest, at <<j:.1f>>. The rounding of $R_{OC}$ alone spreads the chosen values over <<f0:.1f>> to <<f1:.1f>> (CO on iron) and <<c0:.1f>> to <<c1:.1f>> (CO on copper), so these two "
-    "are not ranked against each other. With the rounding of $R_{OC}$ taken the unfavourable way as well (the printed capacity rounded up), the lowest of all becomes <<ja:.1f>>. Gas stored in the pores is at most <<s:.1e>> of the oxygen in the solid, which justifies the quasi-steady gas. A gas film is left out; the paper found no effect of gas flow rate or "
+    "are not ranked against each other. With the rounding of $R_{OC}$ taken the unfavourable way as well (the printed capacity rounded up), the lowest of all becomes <<ja:.1f>>; the uptake from the grain density is not included in it, and together with molecular diffusion and 5 % fuel it gives <<gu:.1f>> for <<gg>> on <<go>>. Gas stored in the pores is at most <<s:.1e>> of the oxygen in the solid, which justifies the quasi-steady gas. A gas film is left out; the paper found no effect of gas flow rate or "
     "sample weight (p. 1847). A film would lower these values.",
-    jg=_low["g"], jo=NAME[_low["o"]], j=_low["lowest"], ja=B["r6_lowest_all"], f0=_two[0][0], f1=_two[0][1], c0=_two[1][0], c1=_two[1][1], s=B["r6_storage"])
+    jg=_low["g"], jo=NAME[_low["o"]], j=_low["lowest"], ja=B["r6_lowest_all"], f0=_two[0][0], f1=_two[0][1], c0=_two[1][0], c1=_two[1][1], s=B["r6_storage"],
+    gu=_gr["lowest"] * _gr["grain"] / _gr["t_star"], gg=_gr["g"], go=NAME[_gr["o"]])
 
 # %%
 fig, ax = plt.subplots(1, 3, figsize=(13.5, 4.2))
@@ -643,17 +646,31 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 #   Set `phi` with `characteristic_reactivity(sphere, dx=...)` for your own solid conversion: it follows from the circulation rate by the oxygen
 #   balance (Adánez et al. 2012, Eq. 4), which this page does not treat. The function assumes a fully oxidised feed. If you use Eq. 14 with a tabulated mean, check which conversion the mean belongs
 #   to (`slip_of_mean`).
-# - **The estimate has no bubble-emulsion resistance** and, for copper, extrapolates the kinetics by 150 K. Adánez et al. (2012, p. 264) put its effect on the inventory at a factor of 2 to 10. A bubbling-bed model such as
-#   the one of `E2.1` is the place to add the exchange resistance; `E2.1` treats a first-order reaction on a catalyst, so the grain orders
-#   of this page and the solid conversion have to be put in.
-# - **Another carrier:** the tables hold only the paper's three carriers, and a new column is ignored, so call the functions directly.
-#   `a1 = rate_at_unity(react, "Fe", n)` takes a reactivity at 20 % fuel and 30 % solid conversion for spherical grains (`"Cu"` for
-#   plates); `phi = characteristic_reactivity(sphere, dx=...)` takes the solid conversion of your reactor and raises an error outside the range
-#   of its root search (printed below the list); then call `inventory`. For the particle, `t50(phi2, n, sphere, size)` needs $\phi^2$, the order and the grain
-#   shape. `phi2_star(n, sphere)[2]` is the critical $\phi^2$ of a 250 µm particle against a 90 µm one at an effect of 5 %, and
-#   $D_e = R^2 S_0/(\phi^2 C_0)$ follows with R = 125 µm. `size` in `t50` is the number of grid cells, not the particle size (40 is enough); the particle size
-#   enters through $\phi^2 \propto R^2$. For diameters $d_1 < d_2$ the size effect is
-#   `t50(phi2, n, sphere, 40) / t50(phi2*(d1/d2)**2, n, sphere, 40) - 1`, with `phi2` that of $d_2$.
+# - **The estimate has no bubble-emulsion resistance** and, for copper, extrapolates the kinetics by 150 K. Adánez et
+#   al. (2012, p. 264) write that this exchange resistance can multiply the inventory needed for full conversion by 2
+#   to 10 (citing their ref 200). A bubbling-bed model such as the one of `E2.1` is the place to add it; `E2.1` treats
+#   a first-order reaction on a catalyst, so the grain orders of this page and the solid conversion have to be put in.
+# - **Another carrier:** the tables hold only the paper's three carriers, and a new column is ignored, so call the
+#   functions directly. `a1 = rate_at_unity(react, "Fe", n)` takes a reactivity at 20 % fuel and 30 % solid conversion
+#   for spherical grains (`"Cu"` for plates); `phi = characteristic_reactivity(sphere, dx=...)` takes the solid
+#   conversion of your reactor and raises an error outside the range of its root search (printed below the list); then
+#   call `inventory`. Take the reactivity at the temperature and the total pressure of your reactor: at 20 % fuel the
+#   pressure alone changes it (Table 3); the paper says the same of its kinetic parameters (p. 1844).
+# - **If equilibrium limits the gas conversion,** as on nickel, give `inventory` the equilibrium mole fraction of the
+#   fuel as `ye` (for a pure feed 1 minus the maximum conversion). Without `ye` the amount is too small, and the
+#   function also returns one above that maximum, without a message. With `ye` it returns `nan` there. If your test
+#   gas contained product, the measured reactivity holds the term too. Then give `rate_at_unity` its own `ye`: (1
+#   minus the maximum conversion) times the sum of the fuel and product fractions of the test gas. R4 shows how much
+#   the nickel result depends on where the term is used.
+# - **The particle:** `t50(phi2, n, sphere, size)` needs $\phi^2$, the order and the grain shape. `phi2_star(n,
+#   sphere)[2]` is the critical $\phi^2$ of a 250 µm particle against a 90 µm one at an effect of 5 %, and $D_e = R^2
+#   S_0/(\phi^2 C_0)$ follows with R = 125 µm. `size` in `t50` is the number of grid cells, not the particle size; the
+#   particle size enters through $\phi^2 \propto R^2$. 40 cells are enough where `t50` runs. For orders below 1 it
+#   stops with the error `pore gas not converged` at large $\phi^2$: in our trials with 40 cells it ran up to 18 for
+#   order 0.5, 30 for order 0.65 and 60 for order 0.8, and stopped at 20, 35 and 70. That it runs does not make the
+#   value valid: for plates $t_{50}/\tau$ passes 1 near 29 for order 0.65 and near 26 for order 0.8 (next item). For
+#   diameters $d_1 < d_2$ the size effect is `t50(phi2, n, sphere, 40) / t50(phi2*(d1/d2)**2, n, sphere, 40) - 1`,
+#   with `phi2` that of $d_2$.
 # - **Do not run either grain shape past the point where the outer grains are used up** ($\theta = 1$, so check that the returned
 #   $t_{50}/\tau$ is below 1): the uptake $g$ is then wrong, and the code gives no message.
 # - **Related pages:** `B3.1` (shrinking core), `B3.2` (grain model), `B3.4` (additive reaction times), `B3.5` (loss of capacity over

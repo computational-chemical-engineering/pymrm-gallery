@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -55,3 +56,10 @@ def test_backward_euler_step_is_linear_and_converges():
     fb = M.FVBalance("D", 16, P)
     f, nit = fb.solve_implicit(P["tau_D"], 48)
     assert nit <= 2 and abs(fb.moment(f, 0) / P["tau_D"] - 1.0) < 1e-9
+
+
+def test_an_unknown_closure_is_refused():
+    """``solve_closed`` has levels 2 and 3 and two closure names; anything else raises."""
+    for kw in ({"level": 4}, {"closure": "lognormal"}):
+        with pytest.raises(ValueError, match="no closure"):
+            cf.solve_closed([P["tau_D"]], par=P, **kw)

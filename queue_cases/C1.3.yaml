@@ -99,3 +99,5 @@ doi_source: >
   ("doi:10.1016/S0009-2509(54)80005-4") was checked against the document's
   running head, title and page range. Upgraded from api-verified to
   verified-against-the-document.
+
+crossref_updates: 'Crossref 2027-01-02: no correction of the paper registered.'

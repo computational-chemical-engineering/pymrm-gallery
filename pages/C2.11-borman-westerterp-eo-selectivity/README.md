@@ -64,8 +64,8 @@ The details, one line each:
   covers all 3 <!-- claim: f3_interval_forms_inside --> factors the printed forms give, so it
   cannot be tested, and the page does not adopt it as the cause;
 - at the Figure 6 composition CO2 raises and ethene oxide lowers the selectivity, and it falls
-  with temperature, for any factor. The effect of water has no fixed sign: at the same composition
-  it raises the selectivity at 476 K, by 1.08 <!-- claim: water_sigma_rise_pts --> points over the
+  with temperature, for any factor. The effect of water has no fixed sign, and its size depends on
+  the factor. At the same composition and with the factor, it raises the selectivity at 476 K, by 1.08 <!-- claim: water_sigma_rise_pts --> points over the
   plotted range, and lowers it from 490 <!-- claim: water_sign_change_K --> K on, with the printed K_W
   pairs; at other compositions the sign changes at another temperature (at the Figure 6 composition the
   change is 2.97 <!-- claim: water_sigma_rise_454K_pts --> points at 454 K, -0.70 <!-- claim: water_sigma_rise_500K_pts -->
@@ -110,7 +110,7 @@ The page says what factor the paper's own curves imply, never why. `D3.5` loads
   temperature lower the selectivity); the level does not.
 - 2026-12-23: "water raises the selectivity" was stated without its conditions. At the Figure 6
   composition water raises the selectivity at 476 K, by 1.08 <!-- claim: water_sigma_rise_pts -->
-  points over the plotted range, and lowers it from 490 <!-- claim: water_sign_change_K --> K on; at
+  points over the plotted range with the factor, and lowers it from 490 <!-- claim: water_sign_change_K --> K on; at
   other compositions the sign changes at another temperature.
 - 2026-12-23: "so the defect below cannot be seen inside the table" is withdrawn. The rounding
   check does not show it, but the lumped rate constants of the three models do: at 476 K r2/r1 is

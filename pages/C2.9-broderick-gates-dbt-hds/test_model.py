@@ -10,7 +10,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims, load_data  # noqa: E402
-from model import PlugFlowCheck, rate, secant_closed_form_eq7  # noqa: E402
+from model import PlugFlowCheck, PlugFlowCheckEq5, rate, secant_closed_form_eq7  # noqa: E402
 
 PAGE = HERE.name
 P3_573 = {"k": 69.3e-6, "KD": 8.7, "KH": 3.2, "KS": 75.0}     # Table 5, eq 3, 573 K
@@ -63,3 +63,28 @@ def test_march_refuses_feed_without_enough_hydrogen():
     pf = PlugFlowCheck(P3_573, P7_573, 0.129, 0.0756, 0.0682, nH=5.0, fS=1.0)
     with pytest.raises(ValueError, match="hydrogen"):
         pf.march(0.14, 16)
+
+
+def test_march_stops_when_another_network_uses_up_the_hydrogen():
+    """With 4 H2 per hydrogenolysis the check at the start passes and the march itself stops."""
+    import pytest
+
+    class FourH2(PlugFlowCheck):
+        def _rhs(self, X, Y, sref):
+            out = super()._rhs(X, Y, sref)
+            r3, r7 = self._rates(X, Y[:, 0] * self.CH0, Y[:, 1] * self.CS0)
+            out[:, 0] -= 2 * r3 * self.CD0 / (r3 + r7) / self.CH0
+            return out
+
+    with pytest.raises(ValueError, match="runs out in the bed"):
+        FourH2(P3_573, P7_573, 0.129, 0.055, 0.0013).march(0.14, 50)
+    assert np.isfinite(FourH2(P3_573, P7_573, 0.129, 0.2, 0.0013).march(0.14, 50)["HDS"][0])
+
+
+def test_eq5_options():
+    """``hds=False`` switches eq 5 off, and ``power3`` of eq 3 is refused."""
+    import pytest
+    p5 = {"k": 205e-6, "KD": 16.4, "KH": 3.20, "KS": 518.0}      # Table 5, eq 5, 573 K
+    assert PlugFlowCheckEq5(p5, P7_573, 0.032, 0.19, 0.021, hds=False).r3in[0] == 0.0
+    with pytest.raises(TypeError, match="power3"):
+        PlugFlowCheckEq5(p5, P7_573, 0.032, 0.19, 0.021, power3=1.0)

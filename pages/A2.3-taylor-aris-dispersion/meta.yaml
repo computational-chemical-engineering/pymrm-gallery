@@ -50,7 +50,7 @@ adds: >
   its upwind numerical-dispersion floor is removed, 0.58 % above the series in
   every band. Read off a single mesh, the same settling times are biased low by
   the floor (0.2115 instead of 0.2318 for the 3 % band at n_z = 3200), and a
-  band narrower than the floor is never entered. The series is evaluated in
+  band narrower than the floor is crossed and left again. The series is evaluated in
   scipy, not a pymrm feature; pymrm supplies the operators of the closure and of
   the 2-D transient.
 

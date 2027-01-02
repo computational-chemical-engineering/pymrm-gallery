@@ -4,14 +4,15 @@
 over vanadium oxide, but gives the aromatic rate constants in figures only; its
 tables all belong to the oxidation of SO₂. From its printed numbers its worked converter
 design reproduces to within one split-point: with every conversion at its optimum
-temperature, the converter that takes SO₂ to 81 % needs a little less than a quarter
-of the catalyst that reaches 97 % (the paper: 23 : 77). The feed is assumed, because the
-paper does not state it; the split changes little over the other printed feeds that can
-reach 97 %. On the SO₂ conversions that the paper reprints from Neumann, the integrated
-rate law, with its retardation by SO₃, fits better than a first-order form without
-retardation and than Boreskov's power law, which is extrapolated here: the paper gives
-it for 45 to 60 % conversion, and nearly all rows lie above that. A good fit supports the
-rate law and does not prove the mechanism.**
+temperature, the first converter (0 to 81 % of the SO₂) needs a little less than a
+quarter of all the catalyst, and the second (81 to 97 %) needs the rest (the paper: 23
+: 77). The feed is assumed, because the paper does not state it; the split changes
+little over the other printed feeds that can reach 97 %. On the SO₂ conversions that
+the paper reprints from Neumann, the integrated rate law, with its retardation by SO₃,
+fits better than a first-order form without retardation and than Boreskov's power law,
+which is extrapolated here: the paper gives it for 45 to 60 % conversion, and nearly
+all rows lie above that. A good fit supports the rate law and does not prove the
+mechanism.**
 
 Read from a scan of the paper itself. Every numeric on this page comes off cropped renders at the scan's
 **native 300 ppi**; the text layer was used for nothing.
@@ -95,6 +96,27 @@ curve is recomputed from the model, not traced.
 
 ## Corrections
 
+- 2027-01-02: Reuse advised to "substitute any $r(\alpha)$" in
+  `OptimumProfileConverter`. `solve()` starts from a line from 0.05 to 0.97, so the
+  rate must be finite up to 0.97. With eq. (6) it could report success
+  above the highest conversion that the feed allows, also when there is enough oxygen.
+  It now takes that limit (`alpha_max`) and stops with an error above it.
+- 2027-01-02: said that for adiabatic beds the quadrature "shortcut no longer
+  applies". It does apply, bed by bed: in an adiabatic bed with one reaction the
+  temperature follows from the conversion. It no longer applies to a bed that
+  exchanges heat through its wall.
+- 2027-01-02: the opening compared converter 1 with "the catalyst that reaches 97 %".
+  The quarter is a share of all the catalyst, that of both converters.
+- 2027-01-02: the opening said that every printed intermediate is recomputed. Table 3,
+  an input of the converter calculation, is taken as printed.
+- 2027-01-02: called the bracketed k′ "an outlier" in two places.
+  2 <!-- claim: table2_rows_further_from_block_than_bracketed --> unbracketed rows lie further from their blocks.
+- 2027-01-02: Reuse left out conditions: the MvK source term is for one reactant
+  without retardation by a product; eq. (13a) is for conversions that are not too low
+  and without a pore-diffusion limit; the printed heat of reaction checks the slope of
+  eq. (8) only; another equilibrium in `OptimumCurve` also needs `T_eq`.
+- 2027-01-02: Reuse sent the reader to `B1.6` for internal diffusion. The
+  effectiveness factor is on `B1.1`.
 - 2026-12-22: said "Every number in the paper is in the SO₂ application", that the
   aromatic-side constants "are not in the paper at all" and that anyone quoting
   such constants "is quoting a later fit, not this paper". Every *table* is in the
@@ -104,7 +126,7 @@ curve is recomputed from the model, not traced.
 - 2026-12-22: said "`OptimumCurve` builds the optimum temperature curve for any rate
   whose temperature derivative is known". The class takes no rate: it is written for
   A(T)(1 − α′)/α′^p with eq. (8) as equilibrium, and another rate needs a subclass
-  that overrides `rate` and `dlnr_dT`.
+  that overrides `rate` and `dlnr_dT`, and another equilibrium also `T_eq`.
 - 2026-12-22: said "Four printed defects", counting Table 4's unstated gas origin.
   Nothing printed there is wrong; there are three.
 - 2026-12-22: said the converter split was computed "from printed inputs alone". The
@@ -118,8 +140,8 @@ curve is recomputed from the model, not traced.
 - 2026-11-03: said the bracketed k′ was "explained quantitatively" and that the
   authors' decision to "bracket exactly this row and no other is what eq. (14)
   predicts". Eq. (14) moves the bracketed row's k′ by
-  13.7 <!-- claim: bracketed_row_sensitivity_pct --> % for a half-point conversion
-  error, while 5 <!-- claim: table2_rows_more_sensitive_than_bracketed --> unbracketed
+  13.7 <!-- claim: bracketed_row_sensitivity_pct --> % when its
+  conversion goes from half a point below to half a point above, while 5 <!-- claim: table2_rows_more_sensitive_than_bracketed --> unbracketed
   rows move more, up to 62.8 <!-- claim: table2_max_sensitivity_pct --> %. Its
   distance from its block does not single it out either:
   2 <!-- claim: table2_rows_further_from_block_than_bracketed --> unbracketed rows lie

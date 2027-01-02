@@ -292,7 +292,11 @@ class PlugFlowCheck:
 
     def march(self, X_end, N, scheme="trapezoid", tol=1e-12):
         """March from X = 0 to ``X_end`` in ``N`` equal steps; returns secant over inlet
-        ratios ``HDS``, ``HYD``, ``S`` (arrays over rows) and the Newton iteration count."""
+        ratios ``HDS``, ``HYD``, ``S`` (arrays over rows) and the Newton iteration count.
+
+        Raises ``ValueError`` when the feed C_H2 is not above ``max(2, nH) X_end`` times the
+        feed C_DBT (0 in place of 2 with ``hds=False``), and when the hydrogen is used up at the
+        end of a step."""
         n, nf = self.n, self.NF
         h2_use = np.maximum(2.0 * self.hds, self.nH) * X_end * self.CD0
         if np.any(self.CH0 <= h2_use):
@@ -324,6 +328,8 @@ class PlugFlowCheck:
                 raise RuntimeError(f"newton failed at step {i}: {res.message}")
             iters += res.nit if hasattr(res, "nit") else 0
             Y = np.asarray(res.x).reshape(n, nf)
+            if np.any(Y[:, 0] <= 0):
+                raise ValueError(f"hydrogen runs out in the bed before X = {X1:.3g}")
         s = Y[:, 4] * sref
         qbp, qhy = Y[:, 2] * self.CD0, Y[:, 3] * self.CD0
         with np.errstate(divide="ignore", invalid="ignore"):
@@ -333,7 +339,8 @@ class PlugFlowCheck:
         return out
 
     def ivp(self, X_end, rtol):
-        """The same equations by ``solve_ivp`` Radau (second route; shares the rhs)."""
+        """The same equations by ``solve_ivp`` Radau (second route; shares the rhs, does not
+        check the hydrogen)."""
         sref = self.CD0 * X_end / (self.r3in + self.r7in)
         y0 = np.zeros((self.n, self.NF))
         y0[:, 0] = y0[:, 1] = 1.0
@@ -349,14 +356,18 @@ class PlugFlowCheck:
 
 
 class PlugFlowCheckEq5(PlugFlowCheck):
-    """``PlugFlowCheck`` with eq 5 in place of eq 3; ``p3`` holds the constants of eq 5."""
+    """``PlugFlowCheck`` with eq 5 in place of eq 3; ``p3`` holds the constants of eq 5.
+
+    ``hds=False`` switches eq 5 off; ``power3`` belongs to eq 3 and is refused here."""
 
     # codehealth: allow params -- passes the arguments of PlugFlowCheck through
     def __init__(self, *args, half5=True, **kwargs):
+        if "power3" in kwargs:
+            raise TypeError("power3 is the exponent of eq 3; eq 5 does not use it")
         self.half5 = half5
         super().__init__(*args, **kwargs)
 
     def _rates(self, X, CH, CS):
         CD = self.CD0 * (1 - X)
-        return (rate(5, self.p3, CD, CH, CS, half5=self.half5),
+        return (self.hds * rate(5, self.p3, CD, CH, CS, half5=self.half5),
                 rate(7, self.p7, CD, CH, 0.0))

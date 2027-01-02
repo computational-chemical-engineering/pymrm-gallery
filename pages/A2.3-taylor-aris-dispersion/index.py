@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Taylor–Aris dispersion: how a velocity profile becomes a diffusivity, and how long that takes"
-# description: "In laminar tube flow a slug ends up spreading as if by diffusion, far faster than molecular diffusion at high Peclet number. The growth rate of its variance settles on Taylor's value early; the variance itself, which a lumped dispersion coefficient predicts, needs tens of radial equilibration times to come within a few per cent. Computed by two routes and set against Taylor's capillary runs."
+# description: "In laminar tube flow a slug ends up spreading as if by diffusion, far faster than molecular diffusion at high Peclet number. The growth rate of its variance settles on Taylor's value early; at high Peclet number the variance itself, which a lumped dispersion coefficient predicts, needs tens of radial equilibration times to come within a few per cent. The dispersion coefficient is computed by two routes, the times by a transient series that a 2-D simulation checks up to 1.2 a²/D, and three of Taylor's capillary runs are recomputed."
 # categories: [sec:A, struct:S3, struct:S6, tier:T0, data:tier2, phase:liquid]
 # date: 2026-07-27
 # ---
@@ -33,10 +33,10 @@
 # (Taylor's) from $\tau = tD/a^2 = 0.20$ on, with $a$ the tube radius and $D$ the
 # molecular diffusivity. The variance itself, which is what a lumped dispersion
 # coefficient predicts, is then still 30 % short, and comes within 5 % only from
-# $\tau = 1.24$, about 18 radial equilibration times or 31 tube radii of travel. To
-# predict the spread within a few per cent, a lumped axial dispersion coefficient
-# applied from the inlet of a laminar tube therefore needs a residence time of tens
-# of equilibration times.**
+# $\tau = 1.24$, about 18 radial equilibration times or 31 tube radii of travel. At
+# this Peclet number or a higher one, a lumped axial dispersion coefficient applied
+# from the inlet of a laminar tube therefore needs a residence time of tens of
+# equilibration times to predict the variance within a few per cent.**
 #
 # Taylor explained in 1953 how a velocity profile and radial molecular diffusion
 # together act as an axial diffusivity, and turned the effect into a way of measuring
@@ -139,8 +139,9 @@ claims = Claims(PAGE.split("-")[0])
 # $$
 #
 # Written with the mean velocity $\bar u = u_0/2$ this is the more familiar
-# $k = a^2\bar u^2/48D$: the same number. The factor of four between the two
-# forms is the commonest way to get this wrong. Eq. 25 is the shear contribution
+# $k = a^2\bar u^2/48D$: the same number, because $\bar u^2$ is a
+# quarter of $u_0^2$. Do not use the constant of one form with the velocity of the other:
+# that is an error of a factor of four. Eq. 25 is the shear contribution
 # alone. With axial molecular diffusion kept, the coefficient is $D + k$, a result
 # due to Aris (1956). Below, "Taylor's rate" stands for $D + k$.
 #
@@ -563,7 +564,7 @@ plt.show()
 # $\langle\lvert u'\rvert\rangle = u_0/4$, enters the dispersion directly. A floor
 # shifts every settling time: the rate enters a band from below, so it enters
 # early by $\ln(1 + \text{floor}/b)/\lambda$, and a band narrower than the floor
-# is never entered at all. The settling check of the validation section measures
+# is crossed and left again through the top. The settling check of the validation section measures
 # both and removes the shift.
 
 # %% [markdown]
@@ -1056,7 +1057,7 @@ _, _Dmean = taylor_inversion(u0=TAY["centreline_velocity"] / 2)
 MEAN_ROW = "Taylor: mean velocity in Eq. 25, 192 kept"
 # the opposite slip: the mean-velocity form of Eq. 25 (48) fed with the centreline velocity
 _, _D48 = taylor_inversion(divisor=48.0)
-FORM_ROW = "Taylor: Eq. 25 with the mean velocity, 192 -> 48"
+FORM_ROW = "Taylor: Eq. 25 with 48 and the centreline velocity"
 brk(FORM_ROW, "taylor_D_rel_err", abs(_D48 / TAY["inferred_diffusivity"] - 1))
 brk(FORM_ROW, "taylor_D_inside_range", bool(LO <= _D48 <= HI))
 brk("Taylor: tube radius 0.0252 read as 0.0522 cm", "taylor_D_rel_err",
@@ -1169,16 +1170,16 @@ print("rows that do not fail their claim: " + (", ".join(f"{n} -> {m}" for n, m 
 # $\frac{k}{D+k}\,\frac{1}{15\,\tau}$. When the rate is within 5 %
 # ($\tau = 0.20$) the variance is still 30 % short; it is within 5 % only from
 # $\tau = 1.24$, about 18 equilibration times or 31 tube radii of travel at the mean
-# velocity ($\mathrm{Pe}\,\tau/2$ at Pe = 50), and within 1 % from $\tau = 6.19$. For
-# an error of a few per cent, a lumped axial dispersion coefficient applied from the
-# inlet therefore needs a residence time of tens of equilibration times
-# $a^2/(3.83^2 D)$: the order-of-magnitude margin in Taylor's inequality is real.
+# velocity ($\mathrm{Pe}\,\tau/2$ at Pe = 50), and within 1 % from $\tau = 6.19$. At
+# this Peclet number or a higher one, a lumped axial dispersion coefficient applied from
+# the inlet therefore needs a residence time of tens of equilibration times
+# $a^2/(3.83^2 D)$ for an error of a few per cent: the order-of-magnitude margin in Taylor's inequality is real.
 #
 # **What the page measures about the numerics.** First-order upwind adds a floor
 # to the simulated rate, in closed form $\mathrm{Pe}\,\Delta z/8$ over
 # $1 + \mathrm{Pe}^2/192$, and a floor biases every settling time low, because
-# the rate enters a band from below. A band narrower than the floor is never
-# entered at all, however long the run. Refinement removes the floor only in the
+# the rate enters a band from below. In a band narrower than the floor the
+# rate does not stay, however long the run: it crosses the band and leaves it above. Refinement removes the floor only in the
 # limit, at first order; a scheme without numerical dispersion would remove it at
 # the source. On this page the floor shift $\ln(1 + \text{floor}/b)/\lambda$
 # removes it from each mesh's settling times, and the corrected times agree
@@ -1214,11 +1215,24 @@ print(f"  A = alpha_1 k/(D + k) = {A_MODAL:.4f}; the floor on n_z = 3200 is "
 # (`sum(w * u)`), so that the pinned singular system is consistent; check 1 shows
 # what the exact mean costs.
 #
-# **Turbulent flow and packed beds need another radial mixing term.** There the
-# radial mixing is not molecular: multiply `grad` by the radial profile of the eddy
-# diffusivity or of the radial dispersion coefficient on the faces. $k$ is inversely
-# proportional to that coefficient, so keeping the molecular $D$ overestimates $k$ by
-# the ratio of the two, which in turbulent flow is orders of magnitude.
+# **Turbulent flow and packed beds need another velocity profile and another radial
+# mixing term.** Put the velocity profile of that flow in `velocity_deviation` in place
+# of the parabola. The radial mixing is not molecular alone. In turbulent flow take the
+# eddy diffusivity plus the molecular $D$ at each face. The eddy diffusivity goes to zero
+# at the wall, and without the molecular part $k$ can grow without limit when the grid is
+# refined. In a packed bed take the radial dispersion coefficient. Divide this radial
+# coefficient by the same constant $D$ that is used in `Pe`, and multiply `grad` by it on
+# the faces; the result is then $k$ over that $D$. $k$ is inversely proportional to the
+# radial coefficient, so the molecular $D$ alone overestimates $k$ by the ratio of the two,
+# which in turbulent flow is orders of magnitude. In a packed bed the porosity also changes near the wall. Then use the
+# velocity in the pores, replace the weights `w` in `closure` by `w*eps/sum(w*eps)`, and
+# multiply `grad` (on the faces) and the source `u_dev` in `rhs` (in the cells) by the
+# porosity `eps`; the radial coefficient is then the one per unit pore area. If it is given
+# per unit area of the whole cross-section, it already contains `eps`: then do not
+# multiply `grad` by `eps`. The closure gives only the dispersion that the velocity profile causes.
+# Add to it the axial eddy diffusivity or the bed's own axial dispersion coefficient, not
+# the molecular $D$; a coefficient measured in a bed may already contain part of the
+# profile effect.
 #
 # **Where this feeds the rest of the gallery.** The axial-dispersion coefficient of
 # laminar flow in an open tube is a lumped stand-in for this calculation. In a packed
@@ -1234,10 +1248,15 @@ print(f"  A = alpha_1 k/(D + k) = {A_MODAL:.4f}; the floor on n_z = 3200 is "
 #
 # **Do not read a settling time off one mesh.** The criterion "the growth rate
 # stays within a band" is met sooner on a coarse grid, because first-order upwind
-# lifts the whole curve above the target by a floor proportional to $\Delta z$,
-# and a band narrower than that floor is never entered. Check the floor against
-# its closed form, $\langle\lvert u'\rvert\rangle\Delta z/2$ over the target, and
-# correct for it, or use a scheme without numerical dispersion.
+# lifts the whole curve by a floor proportional to $\Delta z$. A band narrower than
+# that floor is crossed and left again through the top, so the first entry into a band
+# is not a settling time. Check the floor against its closed form over the target. In a
+# frame that moves at the mean speed, as here, it is
+# $\langle\lvert u'\rvert\rangle\Delta z/2$. In a fixed frame it is
+# $\langle\lvert u\rvert\rangle\Delta z/2$, twice as much for the parabola, and backward Euler
+# with steps $\Delta t$ adds $\bar u^2\Delta t/2$ there. `History.rate` does not show this
+# last part, `window_dispersion` does. Correct for it, or use a scheme
+# without numerical dispersion.
 #
 # **Careful with the velocity convention.** $u_0$ here is the centreline value, as
 # in Taylor's paper. Using the mean velocity in Eq. 25 without changing 192 to 48
@@ -1248,7 +1267,7 @@ print(f"  A = alpha_1 k/(D + k) = {A_MODAL:.4f}; the floor on n_z = 3200 is "
 # **Related pages.** [`A2.1`](../A2.1-danckwerts-boundary-conditions/) closes the
 # axial dispersion model that this page justifies for a laminar tube; [`A4.9`](../A4.9-duncan-toor/)
 # (multicomponent diffusion); [`D2.2`](../D2.2-van-welsenaere-froment-runaway/)
-# (the plug-flow limit this relaxes); `J1.5`.
+# (a plug-flow model of a fixed bed, without axial dispersion); `J1.5`.
 #
 # **Cite the source, not this page:** Taylor, G. I., *Dispersion of soluble matter
 # in solvent flowing slowly through a tube*, Proc. R. Soc. Lond. A **219**(1137)

@@ -320,6 +320,9 @@ class Particle:
 
         Read with ``compute_boundary_values``, which returns gradients along
         ``+rho``, so this is the flux into the particle per unit diffusivity.
+        Valid only for a surface value of 1, the value in ``self.bc``. For another
+        surface value take the flux at the end of a step as the change of the mean
+        over that step, divided by ``(nu + 1) * dt``.
         """
         q = np.asarray(q, dtype=float).reshape(self.n_r, -1)
         if self.flux_from == "cell":

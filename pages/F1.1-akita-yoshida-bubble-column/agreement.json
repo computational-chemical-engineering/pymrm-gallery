@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -118,6 +118,16 @@
     "t4_dvs_eq19_over_counted": {
       "kind": "value",
       "value": 1.1016797151513937,
+      "rtol": 1e-06
+    },
+    "dvs_eq19_glycol_10_mm": {
+      "kind": "value",
+      "value": 12.237005755902102,
+      "rtol": 1e-06
+    },
+    "dvs_eq19_glycol_150_mm": {
+      "kind": "value",
+      "value": 8.84187179047794,
       "rtol": 1e-06
     },
     "t4_mu2_over_printed": {
@@ -496,6 +506,11 @@
       "value": 0.9306368583151835,
       "rtol": 1e-06
     },
+    "f7_product_geo_ratio_D7": {
+      "kind": "value",
+      "value": 0.48864881787867004,
+      "rtol": 1e-06
+    },
     "eps_hi_mad_over_F14_eq19": {
       "kind": "value",
       "value": 0.9633565135577767,
@@ -629,6 +644,22 @@
       "Table IV n_bubbles row 3: 452 -> 462",
       "Table IV x_mm row 10: 12.3 -> 12.8",
       "Table IV row 10 (10.1-15.0 mm) dropped"
+    ],
+    "dvs_eq19_glycol_10_mm": [
+      "c_dvs 26 -> 28.6",
+      "p_dvs -0.50 -> -0.55",
+      "q_dvs -0.12 -> -0.132",
+      "r_dvs -0.12 -> -0.132",
+      "gravity 9.81 -> 9.7",
+      "viscosity_cP of glycol_100 x 1.05"
+    ],
+    "dvs_eq19_glycol_150_mm": [
+      "c_dvs 26 -> 28.6",
+      "p_dvs -0.50 -> -0.55",
+      "q_dvs -0.12 -> -0.132",
+      "r_dvs -0.12 -> -0.132",
+      "gravity 9.81 -> 9.7",
+      "viscosity_cP of glycol_100 x 1.05"
     ],
     "t4_mu2_over_printed": [
       "t4_mu2 16.268 -> 17.8948",
@@ -1361,6 +1392,24 @@
       "p_Bo 0.62 -> 0.682",
       "q_Ga 0.31 -> 0.341",
       "eps_exp 1.1 -> 1.21",
+      "gravity 9.81 -> 9.7",
+      "1973 Table II NSc_em3 row 3: 0.295 -> 0.259",
+      "Figures 6 and 7 kla_per_h x 1.05",
+      "Figures 6 and 7 eps x 1.05"
+    ],
+    "f7_product_geo_ratio_D7": [
+      "c1 0.20 -> 0.22",
+      "a_Bo 1/8 -> 0.1375",
+      "b_Ga 1/12 -> 0.0841667",
+      "holdup_power 4 -> 4.4",
+      "c_dvs 26 -> 28.6",
+      "p_dvs -0.50 -> -0.55",
+      "q_dvs -0.12 -> -0.132",
+      "r_dvs -0.12 -> -0.132",
+      "c_kl 0.5 -> 0.55",
+      "sc_kl 1/2 -> 0.55",
+      "ga_kl 1/4 -> 0.275",
+      "bo_kl 3/8 -> 0.4125",
       "gravity 9.81 -> 9.7",
       "1973 Table II NSc_em3 row 3: 0.295 -> 0.259",
       "Figures 6 and 7 kla_per_h x 1.05",

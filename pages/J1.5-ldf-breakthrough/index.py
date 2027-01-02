@@ -103,17 +103,17 @@ def brk(row, metric, broken):
 # diffusion equation in the radial one. Solving the inner problem at every axial
 # node and every time step is expensive, and in 1955 it was impossible.
 #
-# Glueckauf's shortcut is to keep only the particle's *mean* loading $\bar q$ and
-# let it relax towards the surface value:
+# The shortcut is to keep only the particle's *mean* loading $\bar q$ and let it relax
+# towards the surface value. The paper credits this form to Glueckauf and Coates
+# (its Eq. 3, p. 1541), for which an empirical value of $14D/r^2$ had been recommended:
 #
 # $$
 # \frac{\mathrm{d}\bar q}{\mathrm{d}t} = k\,(q^{*} - \bar q).
 # $$
 #
 # The whole radial profile collapses into one number. The question the paper
-# answers is what $k$ should be, and his answer, $k = 15D/r^2$, is the reason
-# this is called the *linear driving force* approximation and why the 15 turns up
-# in essentially every subsequent adsorption model.
+# answers is what $k$ should be, and Glueckauf's answer is $k = 15D/r^2$. The rate is
+# proportional to the difference $q^{*} - \bar q$: this is the *linear driving force* (LDF).
 #
 # The paper is careful about the limits: Glueckauf compares four candidate
 # expressions and concludes that the LDF is "fully adequate" for linear or
@@ -121,7 +121,8 @@ def brk(row, metric, broken):
 # held near equilibrium. For steeper fronts another expression follows the particle
 # better, yet for the break-through curve of a column he finds the difference "hardly
 # big enough to warrant the use of equations more complex than" the LDF, except for
-# irreversible exchange ($K_d > 100$). This page does not solve a column. It takes the
+# irreversible exchange ($K_d > 100$). The curves he shows for it belong to a front of
+# constant shape (p. 1550). This page does not solve a column. It takes the
 # hardest single change for the particle, a sudden step in surface concentration,
 # and a gradual one, a linear rise, and puts numbers on both.
 
@@ -795,17 +796,23 @@ print("rows that do not fail their claim: "
 # ## Reuse
 #
 # **The particle is the reusable part.** `Particle` is a bare transient
-# diffusion solve; `nu=1` is a cylinder and `nu=0` a slab, with parabolic-profile
-# constants 8 and 3 and slowest-mode constants 5.783 and 2.467 (*Validation 5*).
+# diffusion solve; its `surface_flux` holds for a surface value of 1 only.
+# `nu=1` is a long cylinder of radius $r$ and `nu=0` a slab of half-thickness $r$, open on
+# both faces, with parabolic-profile constants 8 and 3 and slowest-mode constants 5.783
+# and 2.467 (*Validation 5*).
 #
 # **Coupling it to a column.** In a real breakthrough calculation the surface
 # value $q^*$ is not fixed: it tracks a bulk concentration that the particle is
-# itself depleting. That is the `S8` nested coupling: replace the Dirichlet
-# surface condition with a flux matched to the bed equation, exactly as
-# [`D1.4`](../D1.1-froment-fixed-bed-ladder/) does for a catalyst pellet. This page is the inner problem of that pair, and the
-# LDF is what lets it be skipped. The constant operators stay as they are; only
-# the surface boundary value becomes an external unknown (`shapes_d` in
-# `construct_grad`).
+# itself depleting. That is the `S8` nested coupling. Keep a surface condition that has
+# the bulk value on its right-hand side: the loading in equilibrium with the bulk or, with a
+# film, a film condition ($D\,\partial q/\partial r' + (k_f/K)\,q = k_f c$ for a linear
+# isotherm $q = Kc$, with $q$ per volume of particle and $c$ per volume of fluid). Pass that value as an external unknown (`shapes_d` in
+# `construct_grad`), and subtract the uptake of the particles from the bed balance: per
+# volume of particles it is $(\nu+1)D/r$ times $\partial q/\partial r'$ at the surface. With a
+# constant $D$ and a linear isotherm these operators are assembled once.
+# [`J1.8`](../J1.8-grm-labelled-protein-breakthrough/) solves a column in this way, with a
+# film and a resolved bead at every position. This page is the inner problem of such a
+# column, and the LDF is what lets it be skipped.
 #
 # **When you can use the shortcut.** What counts is how fast the surface value changes
 # compared with $r^2/D$, not how far the particle is from equilibrium. If it changes over
@@ -814,14 +821,22 @@ print("rows that do not fail their claim: "
 # also for a small step close to equilibrium, because the problem is linear.
 #
 # - Do not take $D$ from a step-uptake experiment with the 15: read at half uptake, it
-#   comes out at 1.51 times the true value. Fit the series.
+#   comes out at 1.51 times the true value. Fit the series instead, if the surface
+#   concentration stays constant during the uptake and the film resistance is negligible.
 # - Repeated steps, as in a fast pressure-swing cycle, can be worse than one step: a pulse
 #   that lasts $0.166\,r^2/D$ gives an error of up to 0.206 of the pulse height. Solve the sphere there.
-# - For a steep front in a column, see what Glueckauf found for the break-through curve
-#   (*Background*); this page does not test it.
+# - For a steep front in a long column, see what Glueckauf found for the break-through curve
+#   (*Background*). The curves he shows for it (his Fig. 5, $K_d = 10$) belong to a front that
+#   travels with a constant shape. In a short bed the front is still close to the jump at the
+#   inlet: solve the sphere there. Short means that the feed saturates the bed in a time well
+#   below $r^2/D$. That time is the amount the particles of the bed take up at the feed concentration, divided by
+#   the amount fed per unit of time. It is not the residence time of the fluid. This page does
+#   not test a column.
 #
-# **Related pages.** [`B1.1`](../B1.1-thiele-weisz-hicks/) (the steady version of
-# the same particle), [`D1.4`](../D1.1-froment-fixed-bed-ladder/) (the nested coupling),
+# **Related pages.** [`B1.1`](../B1.1-thiele-weisz-hicks/) (steady diffusion with
+# reaction in a catalyst pellet),
+# [`J1.8`](../J1.8-grm-labelled-protein-breakthrough/) (a column with a resolved bead at
+# every position),
 # [`J1.1`](../J1.1-langmuir-isotherm/) (the Langmuir isotherm),
 # [`J1.7`](../J1.7-rosen-solid-diffusion-breakthrough/) (the coupled linear column with
 # diffusion in spheres, in closed form).

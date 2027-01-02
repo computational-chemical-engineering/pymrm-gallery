@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Thiele modulus and the Weisz–Hicks non-isothermal pellet"
-# description: "The effectiveness factor from Thiele's isothermal pellet to Weisz and Hicks' non-isothermal one. With a heat release near the upper limit that Weisz and Hicks estimate, η exceeds 100 and three steady states coexist at one Thiele modulus; at the heat release estimated for gel-type oxide catalysts at 600 K, η stays at or below 1."
+# description: "The effectiveness factor from Thiele's isothermal pellet to Weisz and Hicks' non-isothermal one. With a heat release near the upper limit that Weisz and Hicks estimate and an activation energy of 20 R T_s, η exceeds 100 and three steady states coexist at one Thiele modulus; at the heat release estimated for gel-type oxide catalysts at 600 K, η stays at or below 1."
 # categories: [sec:B, struct:S3, struct:S10, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-07-25
 # ---
@@ -32,14 +32,16 @@
 # kinetics it never exceeds 1. When the reaction heats the pellet strongly, η can pass
 # 100, and the same pellet can have three steady states: cold, ignited, and an unstable
 # one between them. For a sphere without film resistance and with an activation energy of
-# $20\,R_g T_s$, the three states exist for Thiele moduli from 0.297 to 0.572 when complete
+# $20\,R_g T_s$, the three states exist for Thiele moduli $R\sqrt{k/D_{\mathrm{eff}}}$
+# (radius $R$, rate constant $k$ at the surface temperature) from 0.297 to 0.572 when complete
 # depletion would heat the centre by a fraction $\beta = 0.6$ of the surface temperature,
 # and η reaches 151 at $\beta = 0.8$. Such $\beta$ are of the order of the upper limit
 # that Weisz and Hicks estimate; at the largest value they give for gel-type oxide
 # catalysts at 600 K, about 0.02, η stays at or below 1.**
 #
-# Thiele solved the isothermal pellet in 1939 with a formula still used daily; Weisz and
-# Hicks added the heat of reaction in 1962.
+# Thiele solved the isothermal pellet in 1939. Weisz and Hicks computed in 1962 how the heat
+# of reaction changes η, with a relation between temperature and concentration that they
+# credit to Damköhler (1943) and Prater (1958).
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -94,7 +96,7 @@ claims = Claims(PAGE.split("-")[0])
 # for small $\phi$ (kinetics-controlled), $\eta\to$ (const)$/\phi$ for large
 # $\phi$ (diffusion-controlled).
 #
-# Weisz and Hicks (1962) removed the isothermal assumption. An exothermic reaction
+# Weisz and Hicks (1962) computed the pellet that is not isothermal. An exothermic reaction
 # heats the pellet interior, the rate constant rises exponentially with
 # temperature, and the two effects fight: depletion lowers the rate, heating
 # raises it. When $\beta$ and $\gamma$ (defined below) are large, heating can win
@@ -1058,15 +1060,17 @@ print("claims with no failing row:", ", ".join(_open) or "none")
 # | Change | Where |
 # |---|---|
 # | Different geometry | `Pellet(geom=...)`, or pass a callable `nu`, the area $A(u)$, for an arbitrary area profile; `eta_from` then needs the factor $A(1)/\int_0^1 A\,\mathrm{d}u$ in place of `NU[geom] + 1` |
-# | Non-first-order kinetics | replace `wh_rate`; keep the rate smooth and first order through zero (pymrm pitfall P9); `NumJac` picks up the new derivative automatically |
+# | Non-first-order kinetics | replace `wh_rate` by a rate scaled to 1 at $y = 1$, because `eta_from` assumes that (then $\phi^2 = R^2 r(c_s)/(D_{\mathrm{eff}} c_s)$); `NumJac` picks up the new derivative automatically. Keep the rate smooth, also below $y = 0$ (pymrm pitfall P9). A Michaelis–Menten rate $(1+K)\,y/(K+y)$ has a pole at $y = -K$: pass `bounds=(0.0, np.inf)` to `solve_nonlinear`, because without it Newton can converge to negative concentrations and report success |
 # | External film resistance | isothermal: change the surface condition to `{"a": 1, "b": Bi_m, "d": Bi_m}`. Non-isothermal: `wh_rate` then holds only if the heat and mass Biot numbers are equal; otherwise solve the temperature as a second field with its own film condition (`B1.6`) |
-# | Multiple reactants | give the field shape `(n_r, n_c)`; `NumJac` couples the last (field) axis in full by default |
+# | Multiple reactants | give the field shape `(n_r, n_c)`; `NumJac` couples the last (field) axis in full by default. Every field is scaled with its own surface concentration. Let `i` be the key reactant, with a rate column equal to 1 at the surface and $\phi$ based on its $D_i$ and $c_{i,s}$. For the column of reactant $j$ multiply that rate by $\lvert\nu_j\rvert D_i c_{i,s}/(\lvert\nu_i\rvert D_j c_{j,s})$. Start Newton from `n_r * n_c` values. `eta_from` reads the last field only: for the key reactant take the row `-n_c + i` of `flux_mat` and of `flux_bc`. The pin row of `CentrePinned` needs `n_r * n_c` columns too; call `pymrm.continuation` with your own start vector, because `trace_branch` starts from `n_r` values |
 # | Another multiplicity problem | pin a quantity along which the branch is single-valued, make the parameter an unknown (`CentrePinned`), and sweep with `pymrm.continuation` |
 # | Couple to a reactor | this is the inner problem of `D1.4`; export `eta` or the surface flux |
 #
 # **Related pages:** `B1.2` Aris generalised modulus · `B1.4` Weisz–Prater
-# criterion · `B1.6` Prater relation, and its failure under a film · `D1.4` fixed bed with resolved pellets · `J4.7` immobilised enzyme
-# particle (same equation, Michaelis–Menten kinetics) · `A4.9` Duncan–Toor
+# criterion · `B1.6` Prater relation, and its failure under a film · `D1.4` fixed bed with diffusion
+# inside the pellets (on the page of `D1.1`, which uses the isothermal closed form of $\eta$
+# in the bed) · `J4.7` immobilised enzyme particle (planned; the same equation with
+# Michaelis–Menten kinetics) · `A4.9` Duncan–Toor
 # (shares `S3`).
 #
 # ## References

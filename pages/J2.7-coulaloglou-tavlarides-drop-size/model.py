@@ -194,8 +194,10 @@ class SteadyPBE:
     x1, octaves : float, int
         Smallest pivot (cm3) and the number of volume doublings of the grid.
     d0, rel0 : float
-        Feed: Gaussian in v, mean diameter d0 (cm), standard deviation rel0 times the mean volume.
-        Feed drops above the last pivot are put at the last pivot, without a warning.
+        Feed: the number at a pivot is proportional to the Gaussian in v at that pivot (mean volume
+        that of d0 (cm), standard deviation rel0 times it), without the pivot width. The mean volume
+        by number is then 1 % low at rel0 = 0.1 and 15 % low at 0.3. Of a feed above the last pivot
+        only the part of the Gaussian on the grid enters, rescaled to the full flow, without a warning.
     coalescence : bool
         False drops K (breakage and throughflow only).
     """
