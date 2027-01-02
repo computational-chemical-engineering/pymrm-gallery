@@ -172,8 +172,11 @@ def closed_rhs(tau, y, level=2, closure="laguerre", k3_scale=1.0, printed=False)
 
     ``dm1/dtau = m_(-1) + 1`` with ``m_(-1)`` from the closure, ``dm3/dtau = 3 m1 + 1``. ``level`` 2 is Eq 3.12,
     level 3 is the derived closed form of A.13 at ``n = -1``. ``closure="mono"`` replaces the closure by the
-    one-size form; ``printed=True`` evaluates the level-3 closure through A.13 as printed.
+    one-size form; ``printed=True`` evaluates the level-3 closure through A.13 as printed. Another ``level`` or
+    ``closure`` raises ``ValueError``.
     """
+    if level not in (2, 3) or closure not in ("laguerre", "mono"):
+        raise ValueError(f"no closure for level={level!r}, closure={closure!r}")
     m0, m2 = tau, tau + tau * tau
     m1, m3 = y
     if 2.0 * m1 * m1 - m0 * m2 <= 0.0:
