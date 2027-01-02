@@ -33,8 +33,8 @@
 # that input: at 542 to 822 Pa/m for the paper's eight packings with air and water (liquid loads 0.007 to 0.035 m/s)
 # and at 627 to 745 Pa/m for its twelve distillation cases; the calculated points that the paper draws near 1000 and
 # 2000 Pa/m do not solve the equations, which reach 1000 Pa/m only on the second solution, at a lower gas load; in 5
-# of the twelve distillation cases the next lower calculated point also lies beyond the fold, by more than the 1 %
-# reading error in gas load, and the page names no cause.**
+# of the twelve distillation cases the calculated point just below these also lies beyond the fold, where the
+# equations have no solution, by more than the 1 % reading error in gas load, and the page names no cause.**
 # The gas load at the fold is still a fair estimate of the measured load at 1025 Pa/m: within 10 % in 9 of the 11
 # measured series in which the page digitised a marker on either side of 1025 Pa/m (all 7 in distillation, 2 of the 4 in air and
 # water; liquid loads up to 0.021 m/s), if a straight line on logarithmic axes joins the two markers, and 1.24 times
@@ -566,7 +566,7 @@ say("The Gempak 4A series at 0.021 m/s (Fig. 8) is one of them: its highest visi
     bf=BX[4], bp=BX[5], br=B["bx_033_ratio"], bb=np.ceil(100 * B["bx_033_bound"]) / 100,
     f=G4A[4], p=G4A[5], g=B["g4a_021_ratio"], ff=G4A[6], u=B["series_used"], a=B["_series_all"], w=B["c13_within"], n=len(B["_flood"]),
     m=B["g4a_021_load_max"], e=np.floor(100 * (B["g4a_021_bound"] - 1)), e2=np.floor(100 * (G4A[6] / (1.42 * (1025 / 820) ** 0.5) - 1)))
-say("Although the fold lies below the printed range of flooding pressure drops, its gas load is close to the measured one at 1025 Pa/m in most of the series that pass the rule. Outside the count, at least two series miss the 10 %: Gempak 4A at 0.021 m/s and Sulzer BX at 0.33 bar, as shown above. Gempak 2A at 0.33 bar is close to that limit: its highest marker, at <<gp:.0f>> Pa/m, lies at <<gr:.2f>> times the fold load, so its fold load is at most <<gb:.2f>> times the measured one. Whether it passes cannot be decided without a marker above 1025 Pa/m. In <<w:d>> of <<n:d>> series the two agree "
+say("Although the fold lies below the printed range of flooding pressure drops, its gas load is close to the measured one at 1025 Pa/m in most of the series that pass the rule. Outside the count, at least two series miss the 10 %: Gempak 4A at 0.021 m/s and Sulzer BX at 0.33 bar, as shown above. Gempak 2A at 0.33 bar is close to that limit: its highest marker, at <<gp:.0f>> Pa/m, lies at <<gr:.2f>> times the fold load, so its fold load is at most <<gb:.2f>> times the measured one. Whether it lies within 10 % cannot be decided without a marker above 1025 Pa/m. In <<w:d>> of <<n:d>> series the two agree "
     "within 10 % after interpolation between two markers. Without interpolation the statement is weaker: in <<b:d>> series the fold is within 10 % "
     "of both markers (with the fold loads 1 % higher it would be <<bu:d>>, the margin of the count being <<bm:.2f>> % of a ratio), in <<o:d>> it is within 10 % of neither. The ratio runs from <<lo:.3f>> to <<hi:.3f>>, mean <<m:.3f>>. At 15 and 25 °C the count is <<w15:d>> and "
     "<<w25:d>>. The constants of the model were fitted to the air/water data, so the four air/water series are no independent test; the "

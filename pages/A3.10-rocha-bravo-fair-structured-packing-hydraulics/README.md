@@ -7,8 +7,8 @@ fold, where two solutions meet, before the pressure drop reaches that input: at 
 822 <!-- claim: c4_aw_max --> Pa/m for the paper's eight packings with air and water (liquid loads `0.007 to 0.035 m/s`) and at
 627 <!-- claim: c4_di_min --> to 745 <!-- claim: c4_di_max --> Pa/m for its twelve distillation cases; the calculated points that
 the paper draws near `1000` and `2000 Pa/m` do not solve the equations, which reach `1000 Pa/m` only on the second solution, at a
-lower gas load; in 5 <!-- claim: dist_beyond_1pct --> of the twelve distillation cases the next lower calculated
-point also lies beyond the fold, by more than the `1 %` reading error in gas load, and the page names no cause.** The gas load at the fold is still a fair estimate of the measured load at `1025 Pa/m`:
+lower gas load; in 5 <!-- claim: dist_beyond_1pct --> of the twelve distillation cases the calculated point
+just below these also lies beyond the fold, where the equations have no solution, by more than the `1 %` reading error in gas load, and the page names no cause.** The gas load at the fold is still a fair estimate of the measured load at `1025 Pa/m`:
 within `10 %` in 9 <!-- claim: c13_within --> of the 11 <!-- claim: series_used --> measured series in which the page digitised a marker on
 either side of `1025 Pa/m` (all 7 <!-- claim: c13_within_dist --> in distillation, 2 <!-- claim: c13_within_air --> of the `4` in
 air and water; liquid loads up to `0.021 m/s`), if a straight line on logarithmic axes joins the two markers, and

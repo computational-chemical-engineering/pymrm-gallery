@@ -1382,7 +1382,8 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 #   `solve()` then stops with an error. Use quadrature of $1/r$ instead. For $n = 1/2$ the
 #   rate is undefined where the oxygen is used up: set a negative $p_{\mathrm{O}_2}$ to
 #   zero in it. In a bed long enough to use up the oxygen `solve()` can still stop;
-#   then use the quadrature. For an adiabatic bed use $r(\alpha,
+#   then use the quadrature. It ends where the oxygen is used up; beyond that point the
+#   conversion no longer changes. For an adiabatic bed use $r(\alpha,
 #   T(\alpha))$ with $T = T_0 + \Delta T_{\mathrm{ad}}\,\alpha$ in the same single
 #   field. The class starts at $\alpha = 0$. For a later bed solve for $x = \alpha -
 #   \alpha_{\mathrm{in}}$, with the rate $r(\alpha_{\mathrm{in}} + x, T)$ and $T =
