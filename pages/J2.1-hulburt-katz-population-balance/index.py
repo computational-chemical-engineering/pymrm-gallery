@@ -792,11 +792,11 @@ say("**For the empty-start batch case with the paper's diffusion-controlled grow
 # `model.FVBalance(case, cells_per_unit, par, rho_max=...)` builds the constant operator for a growth law $G(\rho) > 0$ and a constant flux of nuclei of one size at the lower end of the domain. For another growth law replace both `growth` and `nucleation_value`; the second must return the nucleation flux divided by $G(1)$.
 # Set `rho_max` well beyond the largest size reached: what passes it is lost without a warning. Read the moments with `moment`.
 #
-# To test another closure in the closed system of case D, replace `closed_form.mm1_l2`, call `solve_closed(taus, level=2)` and compare the first moment with `m_D(1, taus)`. `solve_closed` has levels 2 and 3 only.
+# To test another closure in the closed system of case D, replace `closed_form.mm1_l2`, call `solve_closed(taus, level=2)` and compare the first moment with `m_D(1, taus)`. `solve_closed` has levels 2 and 3 only. It stops when $\lambda$ falls to 1, also with your closure.
 # `closed_form.gamma_params`, `k_n` and `a13` evaluate the Laguerre closures from given moments. For $\mu_{-1}$ they need $\lambda > 1$, that is $\mu_2 < 2\mu_1^2/\mu_0$, and they do not test it: below that the result is negative. For a narrow size distribution (large $\lambda$) round-off spoils the higher levels, so compare successive levels.
 #
 # Related pages: `J2.2` (MSMPR crystalliser, steady population balance; planned), `J2.6` (Smoluchowski coagulation, closed forms),
-# `J2.7` (drop breakage and coalescence by fixed pivots) and `J5.6` (the Smith-Ewart equations for emulsion polymerisation, a batch moment problem). `J2.12` solves a balance on a size axis with high-resolution schemes, the closest page for another growth law.
+# `J2.7` (drop breakage and coalescence by fixed pivots) and `J5.6` (the Smith-Ewart equations for emulsion polymerisation, a batch moment problem). `J2.5` tests another closure, the quadrature method of moments, on the same growth law. `J2.12` solves growth on a size axis with high-resolution schemes, also for growth that depends on size.
 #
 # ## References
 #

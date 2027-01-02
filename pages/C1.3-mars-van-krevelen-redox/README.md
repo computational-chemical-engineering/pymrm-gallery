@@ -98,7 +98,7 @@ curve is recomputed from the model, not traced.
 
 - 2027-01-02: Reuse advised to "substitute any $r(\alpha)$" in
   `OptimumProfileConverter`. `solve()` starts from a line from 0.05 to 0.97, so the
-  rate must be finite up to 0.97. With eq. (6) in a long bed it could report success
+  rate must be finite up to 0.97. With eq. (6) it could report success
   above the highest conversion that the feed allows, also when there is enough oxygen.
   It now takes that limit (`alpha_max`) and stops with an error above it.
 - 2027-01-02: said that for adiabatic beds the quadrature "shortcut no longer

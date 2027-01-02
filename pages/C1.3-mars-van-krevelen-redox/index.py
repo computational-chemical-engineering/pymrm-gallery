@@ -1381,7 +1381,8 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 #   positive again, and Newton can converge to such a profile, in a short bed too;
 #   `solve()` then stops with an error. Use quadrature of $1/r$ instead. For $n = 1/2$ the
 #   rate is undefined where the oxygen is used up: set a negative $p_{\mathrm{O}_2}$ to
-#   zero in it. For an adiabatic bed use $r(\alpha,
+#   zero in it. In a bed long enough to use up the oxygen `solve()` can still stop;
+#   then use the quadrature. For an adiabatic bed use $r(\alpha,
 #   T(\alpha))$ with $T = T_0 + \Delta T_{\mathrm{ad}}\,\alpha$ in the same single
 #   field. The class starts at $\alpha = 0$. For a later bed solve for $x = \alpha -
 #   \alpha_{\mathrm{in}}$, with the rate $r(\alpha_{\mathrm{in}} + x, T)$ and $T =
@@ -1389,7 +1390,7 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 #   $\alpha_{\mathrm{in}}$ too: without that a false profile can pass. The rate must then
 #   be finite up to $\alpha_{\mathrm{in}} + 0.97$. `alpha_eq` takes one temperature at
 #   a time; use a spline of it over a
-#   wide range, such as 600 to 1400 K, in the rate. A bed that exchanges heat through its wall
+#   wide range, such as 600 to 1400 K with a point every 20 K, in the rate. A bed that exchanges heat through its wall
 #   needs $T$ as a second field, and a subclass with its own shape, inlet values and
 #   starting profile.
 # - **The optimum curve**: `OptimumCurve` builds the optimum temperature curve for the
