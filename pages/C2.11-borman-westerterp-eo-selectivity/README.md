@@ -10,14 +10,18 @@ Westerterp (1995) for ethene epoxidation over silver gives a selectivity to ethe
 calculated curves lie between 66 <!-- claim: fig6_curves_min_pct --> and
 75 <!-- claim: fig6_curves_max_pct --> %.** One factor of 112.8 <!-- claim: F_fig6 --> on the rate
 constant of the combustion reaction brings the model onto all three curves of their Figure 6;
-the page does not know where the factor comes from. The directions of the paper's conclusions do
-follow from the printed parameters: at the composition of that figure CO2 raises the selectivity,
-and ethene oxide and a higher temperature lower it, whatever the factor. The measured
-selectivities at the authors' standard condition are 69 <!-- claim: sigma_meas_row3_pct --> to
+the page does not know where the factor comes from. The directions that the paper gives for
+CO2, ethene oxide and temperature do follow from the printed parameters: at the composition of that
+figure CO2 raises the selectivity, and ethene oxide and a higher temperature lower it, whatever the
+factor; water, which the paper says hardly affects it (p. 55), changes it over the plotted range,
+with the factor, by 1.08 <!-- claim: water_sigma_rise_pts --> points at 476 K, as in their own
+Figure 6, and by -2.30 <!-- claim: water_sigma_rise_527K_pts --> points at 527 K. The selectivities
+from the stabilised rates at the authors' standard condition (Table 4) are 69 <!-- claim: sigma_meas_row3_pct --> to
 80 <!-- claim: sigma_meas_row1_pct --> %. The factor is fitted at 476 K; at 500 K the three runs
 of Table 4 need 62.0 <!-- claim: F_row1 -->, 100.7 <!-- claim: F_row2 --> and
 113.1 <!-- claim: F_row3 --> (three fresh samples, not the batch the rate law was fitted to; the
-paper finds only runs 2 and 3 equal in activity), and nothing here tests it above 500 K.
+paper finds only runs 2 and 3 equal in activity), and nothing here tests it at 454 or 527 K, the other two
+temperatures of the experiments.
 
 The details, one line each:
 
@@ -63,13 +67,14 @@ The details, one line each:
   with temperature, for any factor. The effect of water has no fixed sign: at the same composition
   it raises the selectivity at 476 K, by 1.08 <!-- claim: water_sigma_rise_pts --> points over the
   plotted range, and lowers it from 490 <!-- claim: water_sign_change_K --> K on, with the printed K_W
-  pairs; at other compositions the sign changes at another temperature (at the Figure 6
-  composition the change is -0.70 <!-- claim: water_sigma_rise_500K_pts --> points at 500 K and
-  -2.30 <!-- claim: water_sigma_rise_527K_pts --> points at 527 K). The paper says changes in
-  the water partial pressure "hardly affect the selectivity" (p. 55). At the Figure 6 composition the
-  apparent activation energies are 78.9 <!-- claim: Eapp1_T_kJmol --> and
-  103.3 <!-- claim: Eapp2_T_kJmol --> kJ/mol, a larger gap than the lumped values the paper
-  prints;
+  pairs; at other compositions the sign changes at another temperature (at the Figure 6 composition the
+  change is 2.97 <!-- claim: water_sigma_rise_454K_pts --> points at 454 K, -0.70 <!-- claim: water_sigma_rise_500K_pts -->
+  points at 500 K and -2.30 <!-- claim: water_sigma_rise_527K_pts --> points at 527 K). The abstract
+  says that the products, water among them, "affect the selectivity of the reactions" (p. 49). The text
+  says that changes in the water partial pressure "hardly affect the selectivity" (p. 55), and the
+  Conclusions say that higher water pressures "will not affect selectivity" (p. 56). At the Figure 6
+  composition the apparent activation energies are 78.9 <!-- claim: Eapp1_T_kJmol --> and 103.3 <!-- claim: Eapp2_T_kJmol -->
+  kJ/mol, a larger gap than the lumped values the paper prints;
 - eq. 8 gives r3/r1 = 0.727 <!-- claim: r3_over_r1_T --> at the Figure 6 condition, outside
   the range the paper prints (printed as r1/r3). The paper also reports no systematic deviation
   of the rates at higher ethene oxide pressures (p. 56), which does not depend on this ratio.
@@ -90,6 +95,16 @@ The page says what factor the paper's own curves imply, never why. `D3.5` loads
 
 ## Corrections
 
+- 2027-01-02: the Reuse section called `C2.1` "parity and refit of a fitted kinetics". Nothing is
+  fitted on `C2.1`; the refits of a published kinetics are on `C2.9`.
+- 2027-01-02: the opening said "The directions of the paper's conclusions do follow from the printed
+  parameters" and left out water. The directions for CO2, ethene oxide and temperature
+  follow. For water the paper says "affect" (abstract), "hardly affect" (p. 55) and "will not affect"
+  (p. 56); with the factor, model III gives 1.08 <!-- claim: water_sigma_rise_pts --> points at 476 K,
+  as in the paper's own Figure 6, and -2.30 <!-- claim: water_sigma_rise_527K_pts --> points at 527 K.
+- 2027-01-02: the Reuse advice "For another rate law replace that function" did not say how. A
+  function `rates` defined in the notebook was ignored without an error. `BertyReactor` now takes
+  your function as `rate_law`.
 - 2026-12-23: the description said the paper's selectivity conclusions do not follow as printed.
   The directions do follow (at the Figure 6 composition CO2 raises, ethene oxide and a higher
   temperature lower the selectivity); the level does not.
