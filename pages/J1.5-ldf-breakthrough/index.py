@@ -105,7 +105,7 @@ def brk(row, metric, broken):
 #
 # The shortcut is to keep only the particle's *mean* loading $\bar q$ and let it relax
 # towards the surface value. The paper credits this form to Glueckauf and Coates
-# (its Eq. 3, p. 1541), for which an empirical constant of 14 had been recommended:
+# (its Eq. 3, p. 1541), for which an empirical value of $14D/r^2$ had been recommended:
 #
 # $$
 # \frac{\mathrm{d}\bar q}{\mathrm{d}t} = k\,(q^{*} - \bar q).
@@ -113,7 +113,7 @@ def brk(row, metric, broken):
 #
 # The whole radial profile collapses into one number. The question the paper
 # answers is what $k$ should be, and Glueckauf's answer is $k = 15D/r^2$. The rate is
-# proportional to the difference $q^{*} - \bar q$, hence the name *linear driving force*.
+# proportional to the difference $q^{*} - \bar q$: this is the *linear driving force* (LDF).
 #
 # The paper is careful about the limits: Glueckauf compares four candidate
 # expressions and concludes that the LDF is "fully adequate" for linear or
@@ -121,7 +121,8 @@ def brk(row, metric, broken):
 # held near equilibrium. For steeper fronts another expression follows the particle
 # better, yet for the break-through curve of a column he finds the difference "hardly
 # big enough to warrant the use of equations more complex than" the LDF, except for
-# irreversible exchange ($K_d > 100$). This page does not solve a column. It takes the
+# irreversible exchange ($K_d > 100$). The curves he shows for it belong to a front of
+# constant shape (p. 1550). This page does not solve a column. It takes the
 # hardest single change for the particle, a sudden step in surface concentration,
 # and a gradual one, a linear rise, and puts numbers on both.
 
@@ -804,8 +805,10 @@ print("rows that do not fail their claim: "
 # value $q^*$ is not fixed: it tracks a bulk concentration that the particle is
 # itself depleting. That is the `S8` nested coupling. Keep a surface condition that has
 # the bulk value on its right-hand side: the loading in equilibrium with the bulk or, with a
-# film, a film condition. Pass that value as an external unknown (`shapes_d` in
-# `construct_grad`), and take the flux into the particle out of the bed balance. With a
+# film, a film condition ($D\,\partial q/\partial r' + (k_f/K)\,q = k_f c$ for a linear
+# isotherm $q = Kc$). Pass that value as an external unknown (`shapes_d` in
+# `construct_grad`), and subtract the uptake of the particles from the bed balance: per
+# volume of particles it is $(\nu+1)D/r$ times $\partial q/\partial r'$ at the surface. With a
 # constant $D$ and a linear isotherm these operators are assembled once.
 # [`J1.8`](../J1.8-grm-labelled-protein-breakthrough/) solves a column in this way, with a
 # film and a resolved bead at every position. This page is the inner problem of such a
@@ -825,7 +828,8 @@ print("rows that do not fail their claim: "
 # - For a steep front in a long column, see what Glueckauf found for the break-through curve
 #   (*Background*). The curves he shows for it (his Fig. 5, $K_d = 10$) belong to a front that
 #   travels with a constant shape. In a short bed the front is still close to the jump at the
-#   inlet: solve the sphere there. This page does not test a column.
+#   inlet: solve the sphere there. Short means that the feed fills the bed in a time well
+#   below $r^2/D$. This page does not test a column.
 #
 # **Related pages.** [`B1.1`](../B1.1-thiele-weisz-hicks/) (steady diffusion with
 # reaction in a catalyst pellet),

@@ -80,8 +80,9 @@ over-predicts by 0.036 <!-- claim: ldf_over_prediction_max --> at worst.
   expressions he compares in the break-through curve, except for irreversible exchange, "hardly big
   enough to warrant the use of equations more complex than" the LDF. The curves he
   shows for this (his Fig. 5, `K_d = 10`) belong to a front that travels with a constant shape,
-  as in a long bed. In a short bed the front is still close to the jump at the inlet: solve the
-  sphere there. This page does not test a column.
+  as in a long bed. In the middle of that front the LDF curve lies visibly below his
+  near-theoretical one. In a short bed the front is still close to the jump at the inlet: solve
+  the sphere there. Short means that the feed fills the bed in a time well below `r²/D`. This page does not test a column.
 
 ## What pymrm adds
 
@@ -106,12 +107,13 @@ diffusion in spheres in closed form.
 
 - 2027-01-02: sent the reader to `D1.4` for the coupling of the particle to a bed.
   That page uses an effectiveness factor in the bed, not a particle coupled to it.
-  `J1.8` has the coupling. The advice to replace the surface condition by a flux was wrong too:
-  the condition keeps its form, and its right-hand side follows the bulk.
-- 2027-01-02: passed on Glueckauf's verdict on steep fronts without its condition, a front of
-  constant shape. In a short bed the LDF lets the foot of the front through too early.
+  `J1.8` has the coupling. The advice to replace the surface condition by a flux was
+  misleading too: without a film the surface loading stays prescribed, now by the bulk; with a
+  film a film condition has the bulk value on its right-hand side.
+- 2027-01-02: passed on Glueckauf's verdict on steep fronts without saying that the
+  curves behind it belong to a front of constant shape. In a short bed the LDF lets the foot of the front through too early.
 - 2027-01-02: advised "Fit the series" without its conditions, a constant surface concentration
-  and no film, and did not say that `surface_flux` holds for a surface value of 1 only and that
+  and no film, and the Reuse section did not say that `surface_flux` holds for a surface value of 1 only and that
   `r` is the half-thickness of a slab.
 - 2027-01-02: called the rate equation "Glueckauf's shortcut". The paper credits it to
   Glueckauf and Coates; the constant 15 is from the paper.
