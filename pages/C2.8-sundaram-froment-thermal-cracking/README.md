@@ -9,7 +9,7 @@ doi:10.1016/0009-2509(77)80226-1.
 **The steam-cracking schemes that Sundaram and Froment (1977) print for mixtures follow from their
 single-feed fits, apart from a few adapted frequency factors.** For propylene to acetylene and
 methane the ethane fit gives 97 <!-- claim: R3_C3H6_C2H2_ethane_over_propane_k_800 --> times the
-constant of the propane fit at 800 °C. The yields rule out the ethane constant: it gives a fifth of
+constant of the propane fit at 800 °C. In the mixtures the yields rule out the ethane constant: it gives a fifth of
 the propylene measured in a 50/50 feed at three quarters propane conversion. Row 12 in Table 6 of part II is
 very probably printed ten times too large: it gives a fifth of the ethylene that the authors
 calculated. The page integrates the schemes with pymrm in an isothermal tube.
@@ -49,9 +49,10 @@ The page
   10 <!-- claim: R3_partI_T7_rows --> rows of part I Table 7 and
   17 <!-- claim: R3_partII_T6_identical --> of 23 <!-- claim: R3_partII_T6_rows --> rows of
   part II Table 6 are identical in A and E to their cited source (part I row 4 printed
-  "C3H6 -> 3C2H4", read as 2C3H6 -> 3C2H4; the counts use the main column, and footnotes (a) and (b)
-  of Table 6 give row 4 the ethane value "3.85 x 10^11" and row 11 the propane value
-  "5.553 x 10^14" in the n-butane mixtures); the adapted frequency
+  "C3H6 -> 3C2H4", read as 2C3H6 -> 3C2H4; the counts use the main column, and footnote (a)
+  of Table 6 gives row 4 the ethane value "3.85 x 10^11" for n-butane with ethane, footnote (b)
+  gives row 11 the propane value "5.553 x 10^14" for n-butane with propane, and the ternary
+  mixture has neither); the adapted frequency
   factors are part I row 7 and part II rows 4, 11, 12, 13 and 19 (row 1 differs in the last digit of E),
   and part II calls those of rows 12, 13 and 19 "slightly adapted";
 - finds a probable misprint in a frequency factor: part II Table 6 row 12 (n-C4H10 -> C3H6 + CH4) is printed with
@@ -92,7 +93,7 @@ The page
   1.70 <!-- claim: TC_mix_row6E_wt_pct_C3H6_Xp0p75 -->. From half conversion on the measured propylene
   is 3.3 <!-- claim: R6_fig4_measured_over_ethane_min --> to
   5.8 <!-- claim: R6_fig4_measured_over_ethane_max --> times what the ethane value gives, so the data
-  rule out the ethane value. They do not fix the constant: propylene is
+  rule out the ethane value in these mixtures. They do not fix the constant: propylene is
   10.9 <!-- claim: R6_fig4_C3H6_zero_value_X75p0 --> wt % with the constant at zero and
   7.0 <!-- claim: R6_fig4_C3H6_tenfold_value_X75p0 --> with ten times the propane value.
 
@@ -119,7 +120,7 @@ The page
   decide it: 7.0 x 10^13 is very probably a misprint for 7.0 x 10^12.
 - 2026-12-23: "the feeds, equivalent volumes and temperature profiles of the mixture runs are not
   printed" and "The mixture fits themselves cannot be tested". Feed compositions and measured yield
-  curves are printed (part I Fig. 4, part II Figs 4 to 6), and they rule out the ethane constant of
+  curves are printed (part I Fig. 4, part II Figs 4 to 6), and in the mixtures they rule out the ethane constant of
   C3H6 = C2H2 + CH4.
 - 2026-12-23: "compares every printed Arrhenius line with the estimates it summarises". The n-butane
   lines are not tested, the propane lines at 800 C only and the iso-butane lines at 775 C only.
@@ -131,3 +132,14 @@ The page
   to consider for an ethane-rich feed. For the feed with 75 wt % ethane of part II Fig. 5 it gives
   1.6 <!-- claim: R6_fig5_C3H6_row2_ethane --> wt % propylene at 61.3 % n-butane conversion, where
   4.8 <!-- claim: R6_fig5_C3H6_measured --> was measured.
+- 2027-01-02: "Row 4 with ethane and row 11 with propane take the values of footnotes (a) and (b) of
+  Table 6." Table 6 marks footnote (a) only in the column of n-butane with ethane and footnote (b) only in
+  the column of n-butane with propane; the column of the ternary mixture has plain crosses in both rows and
+  takes the main values.
+- 2027-01-02: "The yields rule out the ethane constant: it gives a fifth of the propylene measured in a
+  50/50 feed at three quarters propane conversion." The measured yields that rule it out are those of
+  two mixtures, ethane with propane (part I Fig. 4) and ethane with n-butane (part II Fig. 5). For ethane
+  alone the ethane value is the authors' own fit (part I Table 2 and p. 603), and the page tests nothing
+  between 75 wt % and pure ethane.
+- 2027-01-02: "Check `element_imbalance()` first: part II Table 6 row 17, 1-C4H8 → C6+, does not balance
+  as printed." Rows 17, 22 and 23 do not balance as printed (1-C4H8, 2-C4H8 and C3H4 → C6+).

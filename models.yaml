@@ -5187,7 +5187,7 @@ models:
       Steam cracking of ethane, propane and butanes by molecular schemes fitted
       per feed: the chain of printed constants from per-temperature estimates to
       Arrhenius lines to the superposed mixture schemes, and the mixture schemes
-      in an isothermal plug flow against the printed yield curves. The measured
+      in an isothermal plug flow against the printed yield curves. In the mixtures the measured
       propylene rules out the ethane value of the two constants of one
       reaction, and a printed frequency factor is very probably a misprint.
     section: C

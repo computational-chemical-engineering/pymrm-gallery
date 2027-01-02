@@ -147,13 +147,21 @@ def parse_reaction(text):
     return side(left), side(right), reversible
 
 
+def _require_two_reactants(reaction, dagger, reactants):
+    """Raise ValueError for a second-order (dagger) step without exactly two reactant terms."""
+    if dagger and len(reactants) != 2:
+        raise ValueError(f"second-order step {reaction!r} needs two reactant terms; write 2A as A + A")
+
+
 class Scheme:
     """A molecular reaction scheme from printed reaction strings and Arrhenius parameters.
 
     Rate laws (part I Table 1 for ethane; for the others read from the units of A, as the
     papers print rate equations only for ethane and iso-butane): a step without a dagger
     is first order in its first reactant, ``r = k C_a``, also for ``2C3H6 -> ...``; a
-    dagger step is ``r = k C_a C_b``; a reversible step is ``r = k (C_a - prod C_p / K_c)``.
+    dagger step is ``r = k C_a C_b`` and needs exactly two reactant terms (write ``2A`` as
+    ``A + A``, otherwise a ValueError is raised); a reversible step is
+    ``r = k (C_a - prod C_p / K_c)`` with each product counted once whatever its coefficient.
 
     Parameters
     ----------
@@ -196,6 +204,7 @@ class Scheme:
                 self.nu[i, species.index(s)] -= c
             for c, s in prod:
                 self.nu[i, species.index(s)] += c
+            _require_two_reactants(self.reactions[i], self.dagger[i], reac)
             idx = [species.index(s) for _, s in reac]
             self.first.append(idx[:2] if self.dagger[i] else idx[:1])
             self.prod_idx.append([species.index(s) for _, s in prod])
@@ -330,12 +339,19 @@ class PlugFlow:
         return g, self.jac_const - jac_rxn
 
     def solve(self, L, maxfev=50):
-        """Newton from the last state (a warm start); raises unless it converges."""
+        """Newton from the last state (a warm start); raises unless it converges.
+
+        For a high conversion call it at a small volume first and double the volume: from
+        the feed state Newton can stop or end at negative flows (then this raises)."""
         res = newton(self.residual, self.u.copy(), args=(float(L),), maxfev=maxfev,
                      tol=1e-11, stagnation=True)
         if not res.success:
             raise RuntimeError(f"PlugFlow.solve at L = {L}: {res.message}")
-        self.u, self.L, self.result = res.x.reshape(self.shape), float(L), res
+        u = res.x.reshape(self.shape)
+        if u[:, :self.ns].min() < -1e-6:      # flows in units of F_t0
+            raise RuntimeError(f"PlugFlow.solve at L = {L}: converged to negative flows; "
+                               "call solve at a small volume first and double the volume")
+        self.u, self.L, self.result = u, float(L), res
         return self
 
     def backward_error(self):

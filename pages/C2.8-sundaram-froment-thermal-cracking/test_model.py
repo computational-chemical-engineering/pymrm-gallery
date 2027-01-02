@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -49,6 +50,15 @@ def test_reaction1_closed_form():
     assert abs((X[0] - 0.6) / (X[1] - 0.6) - 2.0) < 0.05
     F, _ = march(feed, V)
     assert abs(feed.conversion(F, "C2H6") - 0.6) < 1e-9
+
+
+def test_second_order_step_of_one_species():
+    """A dagger step needs two reactant terms: ``2A`` is refused, ``A + A`` gives k C^2."""
+    with pytest.raises(ValueError, match="A \\+ A"):
+        Scheme(["2C2H4 -> C4H8"], [5.0], [0.0], [True])
+    sch = Scheme(["C2H4 + C2H4 -> C4H8"], [5.0], [0.0], [True])
+    C = np.array([[0.3, 0.0]])
+    assert abs(sch.rates(C, sch.rate_constants(800.0))[0, 0] - sch.rate_constants(800.0)[0] * 0.3 ** 2) < 1e-15
 
 
 def test_stored_claim_reproduced():
