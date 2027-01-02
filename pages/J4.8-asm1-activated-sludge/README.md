@@ -16,8 +16,8 @@ point and with parameter values chosen here, with the same return-sludge solids 
 effluent holds least inorganic nitrogen, about 10.5 <!-- claim: tn_at_optimum_fine --> g N m⁻³, with half of the lane
 unaerated. The paper advises no more than 50 %, because of sludge settling. The raw water
 then needs 3.4 <!-- claim: alk_need_f50 --> mol m⁻³ of alkalinity to keep the outlet at the paper's alkalinity limit,
-against 6.5 <!-- claim: alk_need_f0 --> mol m⁻³ with no unaerated zone, part of which comes from nitrogen those
-solids release.
+against 6.5 <!-- claim: alk_need_f0 --> mol m⁻³ with no unaerated zone, part of which comes from nitrogen the
+return-sludge solids release.
 
 ## Contents
 
@@ -172,10 +172,10 @@ nothing in the validation depends on the choice.
 - **A fixed point on the inlet value contracts at about the returned share of the
   inlet** per iterate; placing the returns inside the Newton system removes the
   iteration.
-- **Oxygen decays to zero in the unaerated cells.** With rates clipped at zero and a Newton
-  bound at zero the iteration can stop on that bound on a fine grid. Rates that are smooth
-  through zero, with a guard bound just below it, `bounds=(-1e-3, None)`, converge; with
-  these rates a bound at zero reaches the same lane in more iterations.
+- **Oxygen decays to zero in the unaerated cells.** A Newton bound at zero takes more iterations,
+  and on a fine grid the iteration can stop on that bound. A guard bound just below zero,
+  `bounds=(-1e-3, None)`, converges, if the rates are smooth through zero. With rates
+  clipped at zero it does not.
 - **The PDF text layer is unusable** for this paper's tables: 1/Y_H comes out as
   `I / r~` and (4.57-Y_A)/Y_A as `4 . 5 7 - Y4 / Y,~`. Journal pages 506, 507 and
   513 were rendered at 600 dpi and read as images.
@@ -242,4 +242,4 @@ they admit no free parameter.
   The function makes that tie only when the nitrogen gas cell is already filled; the reuse
   section now gives the call for an empty cell.
 - 2027-01-02. The page said a Newton bound at zero "would hold those cells and stop the
-  iteration". With the smooth rates of this page it reaches the same lane in more iterations.
+  iteration". It usually reaches the same lane in more iterations; on a fine grid it can stop.

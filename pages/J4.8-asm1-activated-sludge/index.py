@@ -37,8 +37,8 @@
 # every unaerated fraction, the effluent holds least inorganic nitrogen, about 10.5 g N m⁻³, with half of the lane
 # unaerated. The paper advises no more than 50 %, because of sludge settling. The raw water
 # then needs 3.4 mol m⁻³ of alkalinity to keep the outlet at the paper's alkalinity limit,
-# against 6.5 mol m⁻³ with no unaerated zone, part of which comes from nitrogen those
-# solids release.
+# against 6.5 mol m⁻³ with no unaerated zone, part of which comes from nitrogen the
+# return-sludge solids release.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -351,7 +351,8 @@ for k in ("Y_H", "Y_A", "f_P", "i_XB", "i_XP", "mu_hat_H", "K_S", "K_OH", "K_NO"
 # nitrate arriving at the anoxic zone is *predicted* by the nitrification
 # downstream, not assumed. **Oxygen decays to zero in the unaerated cells**, so the
 # rates are written smooth through zero and Newton gets a guard bound just below it,
-# `bounds=(-1e-3, None)`; a bound at zero reaches the same lane in more iterations.
+# `bounds=(-1e-3, None)`; a bound at zero takes more
+# iterations and can stop on that bound on a fine grid.
 #
 # **What is specified rather than predicted.** The solids of the return sludge, and
 # with them the mixed-liquor solids entering the lane. In a real plant they are set by
@@ -704,8 +705,8 @@ print("   on the discretisation through the rate integrals, little against the l
 print("\n   Substituting 20/7 and 32/7 closes the same lane to below 1e-8 at every grid")
 print(f"   (here {study_max(RS_EXACT, 'COD'):.0e}), with nothing else changed anywhere.")
 print("   In practice the printed rounding mis-states the oxygen requirement by")
-print(f"   {100 * leak150 / otr150:.3f} %: irrelevant for design, and decisive as evidence that")
-print("   the transcription is right.")
+print(f"   {100 * leak150 / otr150:.3f} %: irrelevant for design, and strong evidence that")
+print("   no single coefficient in the COD balance was misread.")
 
 
 def zg_study(nu_m=None, n=150, **kw):
@@ -1056,7 +1057,7 @@ print("   continuity at all: no kinetic parameter appears in any of the checks a
 # call. An anoxic process has a fourth unknown, the nitrogen gas, tied to the nitrate by
 # $\nu_{N_2} = -\nu_{NO}$. Leave its S_N2 cell at zero and call `recover_cell` for S_NO
 # with the COD vector of nitrate reduced to nitrogen gas,
-# `composition_vectors(COMPS, cod_no=sp.Rational(-20, 7))["COD"]`. Set S_N2 to minus the
+# `asm.composition_vectors(COMPS, cod_no=sp.Rational(-20, 7))["COD"]`. Set S_N2 to minus the
 # result, and go on with nitrogen and charge. Without the tie the row comes out as
 # nitrate reduction to ammonium, with all three balances closed and the nitrate cell
 # $-7(1-Y_H)/(32\,Y_H)$ in place of $-7(1-Y_H)/(20\,Y_H)$.
