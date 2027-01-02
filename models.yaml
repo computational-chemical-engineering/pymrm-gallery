@@ -1735,9 +1735,9 @@ models:
       In laminar tube flow a slug ends up spreading as if by diffusion, at high
       Peclet number far faster than by molecular diffusion, and slower as the
       solute diffuses faster. The growth rate of its variance settles on Taylor's
-      value early; the variance itself, which a lumped dispersion coefficient
-      predicts, needs tens of radial equilibration times to come within a few
-      per cent.
+      value early; at high Peclet number the variance itself, which a lumped
+      dispersion coefficient predicts, needs tens of radial equilibration times to
+      come within a few per cent.
     section: A
     status: published
     tier: T0
@@ -1754,8 +1754,8 @@ models:
       container: "Proc. R. Soc. Lond. A 219 186–203"
       doi: 10.1098/rspa.1953.0139
     note: >
-      Strong "pymrm improves the original" candidate: solve the real 2D problem
-      and show where the 1D effective coefficient breaks down at short times.
+      Solves the 2-D problem beside Taylor's coefficient and shows how long a slug must
+      travel before the lumped coefficient predicts its variance. Taylor's Eq. 25 itself stands.
     related: [A2.1, A2.5, J6.9, J6.7, A2.7, A2.11]
 
   - id: A2.11
