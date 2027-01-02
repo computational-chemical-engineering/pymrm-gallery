@@ -64,7 +64,7 @@ adds: >
   constants of C3H6 = C2H2 + CH4, 97.4 <!-- claim: R3_C3H6_C2H2_ethane_over_propane_k_800 -->
   times apart, the propane one "estimated by trial and error" (part I p. 605),
   decides the propylene yield of the 50/50 ethane-propane feed; the measured curve of
-  part I Fig. 4 rules out the ethane value in the mixtures.
+  part I Fig. 4 rules out the ethane value in that feed.
 
 agreement: >
   21 <!-- claim: R1_n_within_z95_count --> of 22 <!-- claim: R1_n_comparisons -->

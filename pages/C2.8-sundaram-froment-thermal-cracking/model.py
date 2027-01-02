@@ -339,10 +339,12 @@ class PlugFlow:
         return g, self.jac_const - jac_rxn
 
     def solve(self, L, maxfev=50):
-        """Newton from the last state (a warm start); raises unless it converges.
+        """Newton from the last state (a warm start).
 
-        For a high conversion call it at a small volume first and double the volume: from
-        the feed state Newton can stop or end at negative flows (then this raises)."""
+        Raises RuntimeError when it does not converge or ends at negative flows, and pymrm's
+        NewtonBreakdown for a singular Jacobian. After an error the state and ``L`` of the last
+        converged call are kept. From the feed state this can happen at a high conversion:
+        call it first at a much smaller volume, then double the volume."""
         res = newton(self.residual, self.u.copy(), args=(float(L),), maxfev=maxfev,
                      tol=1e-11, stagnation=True)
         if not res.success:
