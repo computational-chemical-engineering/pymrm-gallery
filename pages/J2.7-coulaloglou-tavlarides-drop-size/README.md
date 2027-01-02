@@ -14,7 +14,7 @@ liquid-liquid dispersions", *Chem. Eng. Sci.* **32**, 1289-1297 (1977),
 doi:10.1016/0009-2509(77)85023-9. The page rebuilds the paper's breakage, daughter,
 collision and film-drainage kernels in a steady population balance for a continuous-flow
 stirred vessel (fixed pivots, `pymrm.newton`) and compares the exponent of d32 in the model, in the
-printed curves and in the data. The paper does not state the -6/5 law for d32, but assumes this exponent
+printed curves of Fig. 3 and in the data of Fig. 3. The paper does not state the -6/5 law for d32, but assumes this exponent
 for the drops available for coalescence (p. 1292).
 
 ## Findings
@@ -83,15 +83,19 @@ for the drops available for coalescence (p. 1292).
 - Give theta in minutes: theta = `10 min` meets g(v) and the breakage peak of Fig. 1 and comes closer than
   theta = `600 s` to Figs. 2 and 3. The frequencies are then in 1/min with N* in rev/s, as on the axis of
   Fig. 4; for a calculation in seconds divide C1 and C3 by 60 and give theta in s. The unprinted feed
-  moves S and the slopes (R3, R5): a larger feed steepens the model's slope. The paper's printed model
-  lines, which need no choice of feed, are flatter than -6/5 as well.
+  moves S and the slopes (R3, R5): a larger feed steepens the model's slope. The paper's model
+  lines in Fig. 3, which need no choice of feed from the page, are flatter than -6/5 as well. Its model line in
+  Fig. 5 is steeper, with an exponent of about `-1.4`.
 - C3 belongs to the paper's 12 l vessel with its `10 cm` impeller. For a vessel of the same proportions
   and volume V in cm3 set `VT` to V, scale `D` with the cube root of V and use C3 x 12000/V. At the same
   theta, holdup and N*^3 D^2 (power per volume) d32 is then unchanged:
   0.2500 <!-- claim: reuse_24l_d32_mm --> mm at `24 l` for the Fig. 2 point. For other proportions the rule does not hold, and it is
   not a tested scale-up rule.
-- Choose `octaves` so that the last pivot lies above the feed drops: a feed above it is put at the last
-  pivot without a warning (the feed of `2 mm` in the feed band enters at `1.36 mm`).
+- Choose `octaves` so that the last pivot lies above the feed drops and also above the largest drops that
+  coalescence forms: pairs whose volume passes the last pivot do not coalesce in the code. There is no
+  warning, so repeat the run with a few more octaves; d32 must not change. Of a feed above the last pivot
+  only the small end of its Gaussian enters, rescaled to the full flow (the feed of `2 mm` in the feed band
+  enters for the larger part at `1.36 mm`).
 - Eq. 25 is used with the exponent 4 (eqs. 23, 24, 27), eq. 32 with its sign and variance
   corrected, and the daughter distribution normalised on [0, v'].
 - The fixed pivot converges at second order (V3); the 15 conditions use q = 8 and 16 with one
@@ -112,6 +116,12 @@ for the drops available for coalescence (p. 1292).
 
 ## Corrections
 
+- 2027-01-02. The page said that "The paper's printed model lines" are flatter than -6/5. That holds for the
+  three lines of Fig. 3; the model line of Fig. 5 is steeper, with an exponent of about `-1.4`.
+- 2027-01-02. The advice on `octaves` asked only for a last pivot above the feed drops. With small feed drops
+  that is not enough: coalescence beyond the last pivot is left out without a warning, and d32 comes out too
+  small. The page also listed `J2.2`, which is planned and has no page, and did not say that the constants come
+  from one liquid pair.
 - 2026-11-29. The page said "Counts per vessel and frequencies in 1/s are the reading that
   reproduces the paper." and "The paper's own data lie between: flatter than -6/5, steeper than
   the reconstruction". Counts per vessel hold, but theta = `10 min` read as `600` s contradicts
